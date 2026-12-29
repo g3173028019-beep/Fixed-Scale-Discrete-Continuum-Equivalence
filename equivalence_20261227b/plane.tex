@@ -1,0 +1,699 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Five heat observations on a planar lattice},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Research article \quad 28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Five heat observations on a planar lattice}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1.}}
+\usepackage{adjustbox}
+
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Aset}{\mathcal A}
+\newcommand{\Obs}{\mathcal C}
+\newcommand{\Zset}{\mathcal Z}
+\newcommand{\End}{\hfill\(\square\)}
+\newcommand{\eqn}[2]{\tag{#1}\label{#2}}
+\newcommand{\subhead}[1]{\Needspace{5\baselineskip}\subsection{#1}}
+\begin{document}
+
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
+Five heat observations on a planar lattice\par}
+\vspace{.45em}
+{\large\itshape The dimension required by a finite number of observations at fixed spacing\par}
+\vspace{.8em}
+
+\textbf{Abstract.}
+Fix one positive heat time on a closed connected Riemannian manifold of any dimension. A reversible stochastic step on the full square lattice reproduces the entire low spectral band and all stationary correlations with up to five factors at distinct times. One lattice, at any prescribed positive spacing, works for all positive integer waits. The construction realizes multiplication by a band function as an exact compression between arbitrary heat states. An orthogonal change of basis puts a small spectral perturbation in band form. Paths of increasing lengths then implement the compression with bounded jumps in the plane. For generic smooth metrics in each dimension \(d\ge2\), companion results then give minimum dimensions one and two through four and five observations respectively. Through six no finite dimension suffices generically.
+
+\section{The comparison and the planar theorem}
+
+Let \(Y\) be a closed connected smooth Riemannian manifold, with normalized volume \(\mu\), nonnegative Laplacian \(\Delta\) and \(K=e^{-\tau\Delta}\) at a fixed \(\tau>0\). Fix \(0<\Lambda<\infty\) and take the \emph{entire} real band
+\[
+       V=\one_{[0,\Lambda]}(\Delta)L^2(\mu),\qquad
+       \beta=e^{-\tau\Lambda},
+\]
+and suppose it contains a nonconstant function. For multiplication \(M_f h=fh\), an observation of order \(s\) is the multilinear form
+\[
+  \big\langle 1,M_{f_1}K^{k_1}M_{f_2}\cdots
+                        K^{k_{s-1}} M_{f_s}1\big\rangle ,
+       \qquad f_j\in V,\quad k_j\in\{1,2,\ldots\}.                 \eqn{1}{word}
+\]
+The order counts insertions. Every wait can be arbitrarily long.
+
+An atomic realization in dimension \(n\) uses finitely or countably many sites in \(\R^n\) at mutual distances at least \(a>0\), strictly positive probability masses \(\nu\) and a reversible stochastic step \(P\) with a finite jump bound. One linear isometry on \(V\) must preserve \(1\), intertwine the band steps, have bounded representatives, and map onto \(\one_{[\beta,1]}(P)L^2(\nu)\). The forms \eqref{word} must agree under this same identification. No map from sites to points of \(Y\) is given.
+
+\result{Theorem FP.}For every \(Y,V,\tau,a\) as above there is a realization through order five on all of \(a\Z^2\). The step is positive semidefinite, all loops and nearest-neighbor pairs communicate, and its nonzero entries have a common positive lower bound. The band functions have finite image. In fact there is a real linear isometry \(U:L^2(\mu)\to L^2(\nu)\) with
+\begin{align}
+ U1&=1,\qquad PU=UK,\qquad \one_{[\beta,1]}(P)L^2(\nu)=UV,       \eqn{2}{spectral}\\
+ (Uu)(Uv)-U(uv)&\in\ker P\quad(u,v\in V),                        \eqn{3}{pair}\\
+ U^*M_{Uf}U&=M_f\quad(f\in V).                                   \eqn{4}{compression}
+\end{align}
+The last identity holds on the whole smooth Hilbert space. The parameters of the chain may depend on \(Y,V,\tau,a\), but are fixed across all observations.
+
+The elementary spacing stays positive throughout. The isometry is constructed from spectral coefficients and conditional moments. It need not preserve pointwise products outside the identities above. In particular, this comparison makes no assertion that normalized volume, which has no atoms in positive dimension, is isomorphic to the lattice probability measure.
+
+\newpage
+\section{Why the fifth observation changes the dimension}
+
+For a word of length five, self-adjointness writes its value as
+\[
+   \left\langle K^{k_2}\big((K^{k_1}f_1)f_2\big),\
+            M_{f_3} K^{k_3}\big(f_4(K^{k_4}f_5)\big)\right\rangle .   \eqn{5}{split}
+\]
+The two outside propagations stay in \(V\). The two inward propagations annihilate the pair errors in \eqref{pair}. Thus \eqref{spectral} transports the two vectors in \eqref{split}, and \eqref{compression} gives the exact value of the middle insertion. Shorter words follow by padding with units. This proof even permits \(k_1=k_4=0\) or either of them zero. Only \(k_2,k_3\) must be positive here.
+
+The difference between compression and multiplication on the image matters. For a general \(h\in L^2(\mu)\), \eqref{compression} allows \(M_{Uf}Uh-UM_f h\) to have a component in \((\ran U)^\perp\) that survives the next step. A sixth factor can test the squared norm of such a component.
+
+\subhead{Companion theorems and the sharp thresholds}
+
+The following four inputs are used only for the dimension comparison. We cite the companion volumes \emph{Dimension and equivalence at a fixed scale} (27 December 2026) and \emph{The dimension required by observations} (28 December 2026). The proof of FP is independent of them.
+
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=.25em]
+\item \textbf{CF, four insertions} (27 December, Ch.~46). For every source and band of Section~1, all observations through four admit a realization on \(a\Z\), with positive semidefinite step and the entire cutoff.
+\item \textbf{F5, obstruction on a line} (28 December, Part~2, \emph{Five observations exclude a line for generic smooth metrics}). In each smooth dimension \(d\ge2\), residually every normalized positive-energy eigenfunction \(f\) and the unit exclude a bounded-jump separated line model through five at every fixed positive step. The atomic probe is bounded, has the prescribed eigenvalue, and the step has \(\sup\sigma(P|_{1^\perp})<1\).
+\item \textbf{EC, cyclic squares} (27 December, Ch.~39). Residually for \(d\ge2\), every such \(f\) has \(\overline{\operatorname{span}}\{K^j f^2:j\ge1\}=L^2(\mu)\).
+\item \textbf{E and CE, exponential growth} (27 December, Chs.~36--37). Residually for \(d\ge2\), matching all orders for \(1,f\) with a bounded atomic eigenprobe implies exponential growth of support balls, precluding every finite Euclidean dimension.
+\end{enumerate}
+
+Here residual refers to the smooth topology on metrics of a fixed closed connected manifold. Each residual assertion holds simultaneously for every \(\tau>0\), and in dimension two also within each fixed smooth conformal class.
+
+\result{Corollary.}On the intersection of those residual sets the minimum positive dimension for any nontrivial complete band is
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Observations through order & \quad 4\quad &\quad 5\quad & 6\\
+\midrule
+Minimum \(n\)&1&2&No finite dimension\\
+\bottomrule
+\end{tabular}
+\end{center}
+The smooth dimension can in particular be four. The full cutoff implies the gap in F5, since on the orthogonal complement of the band the spectral upper bound is \(\beta<1\). Restricting to a single eigenprobe preserves the relevant words. Thus CF, F5 and FP give the first two entries.
+
+\newpage
+\subhead{Why six insertions force all orders in the cyclic case}
+
+For completeness we give the short argument of CF, Section~7. Take \(Kf=b f\), \(0<b<1\), with cyclic square and suppose a reversible atomic comparison for the unit and \(f\) agrees through six. Denote the atomic image by \(g\). Four-letter words with outside waits one and central wait \(j+k\), divided by \(b^2\), identify the Gram matrices of \(K^j f^2\) and \(P^j g^2\) for \(j\ge1\). Their isometry \(J\) extends by cyclicity to \(L^2(\mu)\), and \(PJ=JK\) by shifting the power. Testing against the unit and the eigenprobe gives \(J1=1,\ Jf=g\), since their projections and their full norms agree. In particular \(P g^2=J K f^2\).
+
+For \(h=K^j f^2\) the fifth words determine the projection of \(P M_g Jh\) onto \(\ran J\) as \(J K M_f h\), by pairing against \(J K^k f^2\), \(k\ge1\). The sixth words determine its full squared norm as \(\|K M_f h\|^2\), using two copies of \(h\) and central wait two. All waits are positive. Thus \(P M_g Jh=J K M_f h\). By linearity, density and boundedness this holds for all \(h\). Iterating and pairing against the unit gives every positive-gap word for \(1,f\). Theorems E and CE yield the last entry of the table. \End
+
+\section{The finite-dimensional basis choice}
+
+Three requirements in FP must hold in the same coordinates. The high heat must act locally, the middle factor must have the prescribed compression, and vectors from products of low modes must stay small after division by the square root of the local probability.
+
+Sections~3--4 construct a finite array with small spectral values and a freely chosen terminal measurement. Sections~5--8 assemble the arrays and place them in the plane. Sections~9--10 turn the resulting operators into a positive stochastic step. We use real coordinates and write \(T^*\) for transpose on real matrices.
+
+\result{Lemma 1.}Suppose a smooth map \(\mathcal A:O(N)\to\operatorname{Sym}_N(\R)\) satisfies
+\[
+                \mathcal A(DU)=D\mathcal A(U)D
+                         \quad\text{for every diagonal sign matrix }D .
+\]
+Given at most \(q\ge1\) vectors in \(\R^N\), one can choose \(U\) taking them into the first \(q\) coordinates and giving \(\mathcal A(U)_{ij}=0\) whenever \(|i-j|>q\).
+
+\textit{Proof.}
+For \(q\ge N\) this is immediate. Otherwise take an orthonormal basis \(v_i\) whose first \(q\) vectors span a space containing the prescribed family. Fix the first \(q\) rows of \(U\) to be the \(v_i^*\) for \(i\le q\). The remaining frames constitute a compact copy of \(O(N-q)\) with a free action of the last \(N-q\) row signs. The number of lower-triangular equations \(i>j+q\) is \((N-q)(N-q-1)/2\), the dimension of this manifold.
+
+Consider first \(\mathcal A_0(U)=U B U^*\) with
+\[
+           B=\sum_{j=1}^{N-q}(v_{j+q}v_j^*+v_jv_{j+q}^*).
+\]
+At a zero of the prescribed entries, writing \(u_j\) for the \(j\)-th row transposed, \(Bu_j\) lies in the first \(j+q\) row span. Induction on \(j\) forces \(u_{j+q}=\pm v_{j+q}\), since the component of \(Bu_j\) perpendicular to the first \(j+q-1\) rows is \(\pm v_{j+q}\). There is exactly one orbit of zeros.
+
+
+\newpage
+\subhead{A parity argument for the zero set}
+
+At the all-positive frame the derivative in equation \((i,j)\) on a skew tangent matrix \(X\) in the last \(N-q\) rows is
+\[
+             X_{i,j+q}+X_{i,j-q}-X_{i-q,j}-X_{i+q,j},
+\]
+omitting unavailable entries. The first term is the variable in column \(j+q\). All others use smaller columns in the lower triangle or vanish. The derivative is invertible, and signs preserve regularity.
+
+If \(\mathcal A\) had no zero of these equations, use the homotopy
+\[
+         (1-s)\mathcal A_0(U)+s\mathcal A(U)+s(1-s)U Z U^*,
+                    \qquad 0\le s\le1,
+\]
+with \(Z\) an auxiliary symmetric matrix. On the interior, differentiation in \(Z\) maps onto the prescribed entries. Apply Sard's theorem to projection of the interior zero manifold onto the \(Z\)-space. For a regular value \(Z\) the equations are transverse in \((s,U)\) on the interior. The starting endpoint is already regular and the other has no zeros. The zero set is a compact smooth one-manifold with boundary. Quotienting by the free sign action gives a compact one-manifold with exactly one boundary point, impossible since every interval component has two. \End
+
+\section{A finite heat matrix on paths of increasing length}
+
+The size of the following device is allowed to grow faster than any polynomial in the energy scale \(E\). Its logarithm must be \(o(E)\). The smallness of the heat multipliers will pay for this growth.
+
+Fix an integer \(B\ge2\). For \(E\ge R\) let \(T\) be diagonal of size \(N\), with entries \(e^{-\tau\lambda_i}\) where \(1+\lambda_i\ge E\). Take \(s\ge0\) integral, and \(N\le N'\le s+BN\). Assume
+\[
+                   \log(2+s+N')=o(E)
+                    \quad\text{uniformly as }R\to\infty .
+\]
+The same \(R\) will be used for all blocks. Put \(\eta=e^{-\tau R/2}\). For \(1\le j\le N'\) take one path of slots \((j,v)\) at integer depths
+\[
+                    0\le v\le l_j=s+(B+2)j+2 .                 \eqn{6}{length}
+\]
+Depth zero will carry the measurements. We refer to it as the terminal level.
+
+\result{Lemma 2.}For all sufficiently large \(R\), given at most \(q\ge1\) prescribed inputs, one can find an invertible \(N\times N\) matrix \(P_0\) with \(\|P_0\|\le1\), \(\|P_0^{-1}\|\le1+o(1)\), such that every isometry \(O:\R^N\to\R^{N'}\) with
+\[
+                      O_{ui}=0\quad (u>s+Bi)                    \eqn{7}{flag}
+\]
+admits an isometry \(Q\) into the slots and a symmetric positive semidefinite \(S\) on them. They satisfy
+\[
+             SQ=QT,\qquad \|S\|\le5\eta,\qquad
+             (Qz)_{\rm terminal}=OP_0 z .                        \eqn{8}{device}
+\]
+Each nonzero matrix entry of \(S\) has both row and depth displacement at most \((B+2)q\).
+
+For each prescribed \(z\) the output is a norm-convergent sum \(\sum_{b\ge0}z_b\) with
+\[
+ \|z_b\|\le2e^{-\tau E b/4}\|z\|,\qquad
+      \max(u,v)\le C_B\big(1+s+(b+1)q\big)
+                   \quad\text{on }\supp z_b.                    \eqn{9}{degree}
+\]
+The order of choice matters. The terminal isometry \(O\) may depend on \(P_0\).
+
+\newpage
+\subhead{The small spectral block}
+
+\textit{Proof of Lemma 2.}
+First use only the \(N\) active paths. Put \(D=e^{\tau E/32}\), \(L_*=\max_{j\le N'} l_j\), and on each path use the quadratic form
+\[
+                \sum_{v=2}^{l_j}(x_v-x_{v-1})^2+
+                                   (x_1-x_0/\sqrt D)^2 .
+\]
+Let \(L_0\) be the direct sum, \(J_0\) the isometry onto its kernel taking each basis vector to the normalized \((\sqrt D,1,\ldots,1)\) on its own path. Row sums give \(\|L_0\|\le4\). The nonzero spectrum is at least \(g=L_*^{-2}\). Indeed the difference from the kernel vector with the same terminal value \(x_0\) telescopes from the edge errors. Cauchy--Schwarz gives squared distance at most \(l_j^2\) times the form.
+
+Write \(J_\partial\) for the inclusion of the one slot \(v=l_j\) from each path and \(C_0=\diag((D+l_j)^{-1/2})\). For a symmetric matrix \(A\) set
+\[
+         L(A)=L_0+J_\partial C_0^{-1} A C_0^{-1}J_\partial^* .    \eqn{10}{perturb}
+\]
+We will prescribe the action on its small spectral subspace exactly. Define
+\[
+     \Theta=T/\eta,\qquad
+     \|\Theta\|\le \chi_E=e^\tau e^{-\tau E/2},
+                            \qquad r_E=e^{-\tau E/6}.
+\]
+For the analytic estimates extend \(A\) to complex symmetric matrices and use transpose, without complex conjugation, throughout the power series. On \(\|A\|\le2r_E\) the perturbation norm is at most \(2(D+L_*)r_E=o(g)\) by the size assumption. The spectral projection \(\Pi(A)\) inside the circle of radius \(g/2\) around zero is therefore given by a uniformly convergent resolvent series on the contour. In particular
+\[
+   \|\Pi(A)-J_0J_0^{\mathsf T}\|\le C(D+L_*)\|A\|/g=o(1).
+\]
+The matrices
+\[
+ W(A)=\Pi(A)J_0\big(J_0^{\mathsf T}\Pi(A)J_0\big)^{-1/2},\qquad
+ F(A)=W(A)^{\mathsf T}L(A)W(A)
+\]
+are analytic by the binomial series, with norms at most 2 and 20 respectively. For real symmetric \(A\), \(W(A)\) is an isometry onto the chosen spectral subspace and \(F(A)\) gives the restricted action. Since \(L_0J_0=0\) and \(J_\partial^*J_0=C_0\), one has \(F(0)=0\) and \(DF(0)[A]=A\).
+
+Scalar Cauchy estimates along lines and testing the output against unit vectors give a dimension-independent bound
+\[
+             \|F(A)-A\|\le C\|A\|^2/r_E^2
+                                  \quad(\|A\|\le r_E/2).
+\]
+On \(\|A\|\le2\chi_E\) apply the derivative estimate to this remainder on a line disk of radius \(\chi_E\). We obtain \(\|DF(A)-I\|\le C\chi_E/r_E^2=o(1)\). For every real symmetric \(T'\) of norm at most \(\chi_E\), the map \(A\mapsto T'-(F(A)-A)\) is thus a strict contraction of the real symmetric ball of radius \(2\chi_E\) into itself. Its fixed point \(A=\Psi(T')\) is smooth by the implicit function theorem. Conjugating with signs constant on each path and using uniqueness shows that \(\Psi\) is equivariant under conjugation by diagonal signs. The spectrum outside the selected block remains positive by the gap estimate.
+
+\newpage
+\subhead{Locality of the perturbation}
+
+Apply Lemma 1 to \(\mathcal A(U)=\Psi(U\Theta U^*)\) with the prescribed inputs. It gives \(U\) sending them into the first \(q\) coordinates and \(A=\mathcal A(U)\) of bandwidth at most \(q\). Consequently
+\[
+         \eta L(A) W(A)U=W(A)U T,\qquad 0\le L(A)\le5I.
+\]
+The terminal block \(P_0\) of \(W(A)U\) is invertible with the asserted bounds. In fact the smallest terminal singular value of \(W(0)\) is at least \((1+L_*/D)^{-1/2}\), and
+\(\|W(A)-W(0)\|=O(\chi_E/r_E)=o(1)\).
+
+Expand \(W(A)=\sum_{b\ge0} W_b(A)\) in homogeneous terms. Cauchy estimates give
+\[
+         \|W_b(A)\|\le2(2\chi_E/r_E)^b\le 2e^{-\tau E b/4}.
+\]
+Each occurrence of the perturbation in \eqref{perturb} changes the path index by at most \(q\). The unperturbed resolvent and \(J_0\) preserve this index. Thus in the projection series the term of degree \(b\) connects indices at distance at most \(bq\). This stays true in the binomial series and its products because degrees and bandwidth bounds add. For a prescribed \(z\), the vector \(W_b(A)Uz\) therefore uses only paths \(j\le(b+1)q\).
+
+\subhead{Rotations with different ending depths}
+
+Now give any \(O\) satisfying \eqref{flag}. Complete it to an orthogonal matrix of size \(N'\), also called \(O\). The extra columns satisfy \eqref{flag} by \(N'\le s+BN\). Include the unused paths with the unperturbed form and zero input.
+
+Eliminate the columns of \(O\) by ordinary adjacent-row rotations, working upwards in each column. In column \(c\) one need never eliminate row \(u>s+Bc\), since earlier columns only touched smaller rows. Schedule each retained rotation of rows \(u-1,u\), \(u>c\), at time
+\[
+                       t(c,u)=s+(B+2)c-u+1 .
+\]
+These times are positive. They preserve the order in a column. A tie or reversal between columns \(c<c'\) requires \(u'-u\ge(B+2)(c'-c)\), so only rotations on disjoint pairs are interchanged. The recorded rotations give the same elimination after reordering. By time \(l_i\) the first \(i\) columns have become signed coordinate vectors and all later rotations fix their rows.
+
+Let \(R_0=O\), \(R_v=G_v R_{v-1}\), with \(G_v\) the layer of disjoint rotations at time \(v\), using the identity for an empty layer. At depth \(v\) use \(R_v\) restricted to indices \(l_j\ge v\). This restriction is orthogonal because every omitted index is already isolated. Let \(S\) be \(\eta\) times the levelwise conjugate of the direct sum of \(L(A)\) and the unperturbed padding paths. Let \(Q\) be the corresponding rotation of \(W(A)U\) padded by zeros.
+
+At any fixed depth the unperturbed diagonal is scalar except for a path ending there, whose index is already isolated. A coupling between consecutive levels is scalar on continuing paths and becomes that scalar times the restriction of a single layer, connecting row indices at distance at most one. Entries of the perturbation join isolated endpoints \(j,j'\) with \(|j-j'|\le q\), so \(|l_j-l_{j'}|\le(B+2)q\). This proves the claimed displacement and \eqref{device}. In the transformed degree-\(b\) contribution, column \(j\le(b+1)q\) can use only \(u\le s+Bj+v\), because each layer moves a row by at most one. Together with \(v\le l_j\) and orthogonality, this proves \eqref{degree}. \End
+
+
+\newpage
+\section{The heat spectrum and a reference motion}
+
+We apply the finite construction to many spectral blocks. It is helpful to fix first the motion that will supply the positive stationary masses. All spaces of functions and all matrices are real from here on.
+
+\subhead{The low spectrum and positivity margin}
+
+Choose a real orthonormal eigenbasis \(1,\phi_i\), \(i\ge1\), in increasing order of energy with repetitions. Write \(\lambda_i\) for the energies, \(b_i=e^{-\tau\lambda_i}\), \(M_i=\|\phi_i\|_\infty\), and \(f_p=\phi_p\), \(1\le p\le m\), for the observed nonconstant modes. Set
+\[
+   f=(f_1,\ldots,f_m),\qquad
+   A^p_{ik}=\int_Y f_p\phi_i\phi_k\,d\mu,\qquad
+                       \Obs=\conv f(Y).
+\]
+The norm of each matrix \(A^p\) is at most \(M_p\). The heat density relative to \(\mu\) has a positive minimum \(c_*\), by strict positivity on a connected manifold and compactness. We use the standard elliptic bounds
+\[
+  \#\{i:1+\lambda_i\le E\}=O(E^{d/2}),\qquad
+   M_i\le C(1+\lambda_i)^C,\qquad \sum_i b_i M_i^2<\infty ,
+\]
+where \(d=\dim Y\). They follow from Weyl counting, elliptic regularity and Sobolev embedding. In particular the kernel expansion converges absolutely and uniformly.
+
+Whenever the two shifted energies \(1+\lambda_i,1+\lambda_k\) differ by a factor at least two, for each \(L>0\) one has
+\[
+                |A^p_{ik}|\le C_L(1+\max(\lambda_i,\lambda_k))^{-L}.
+                                                                   \eqn{11}{rapid}
+\]
+Indeed the \(l\)-fold commutator of \(\Delta\) with \(M_{f_p}\) has order at most \(l\), by the scalar principal symbol. Its entry is \((\lambda_i-\lambda_k)^l A^p_{ik}\), while its norm on \(\phi_k\) is \(O_l((1+\lambda_k)^{l/2})\). Increase \(l\) to obtain \eqref{rapid}. For the finitely many fixed products \(f_pf_i\), \(i,p\le m\), smoothness also gives rapid spectral tails directly by powers of \(\Delta\).
+
+Fix \(0<\epsilon\le1/8\) so that \(12\epsilon\sum_i b_iM_i^2<c_*/4\). Put
+\[
+ c=\frac{(1+\epsilon^2)^{3/2}-1}{3\epsilon^2},\qquad
+ \sigma=\frac{\epsilon\sqrt{1-c}}{\sqrt{1+\epsilon^2}},\qquad
+ r=\frac{1+\epsilon\sqrt c}{\sqrt{1+\epsilon^2}}>1 .
+\]
+Here \(1/2\le c<1\) by the mean value theorem. These constants will give a small perturbation of low-mode evaluations with the correct third moments. Choose \(0<\delta<1/8\) so \(r>1+10\delta\).
+
+The convex body \(\Obs\) contains a ball about zero since \(f\) has mean zero, identity covariance and full-support sampling measure. Choose \(\kappa>0\) so \(\pm\kappa e_p\in\Obs\). Fix finitely many nonnegative continuous \(u_l\) of positive integral and finitely many tuples \(g_\alpha\in(1+\delta/4)\Obs\) such that
+\[
+   v_l=\frac{\int u_l f\,d\mu}{\int u_l\,d\mu},\qquad
+        r\conv\{v_l\}\supset (1+6\delta)\Obs,\qquad
+                   \conv\{g_\alpha\}\supset\Obs .                \eqn{12}{alphabet}
+\]
+Indeed approximate the support function uniformly on the unit sphere by finitely many evaluations. Its positive lower bound converts a sufficiently small additive error to a relative error. For the first inclusion replace evaluations by averages in small neighborhoods. For the second enlarge the chosen evaluations by \(1+\delta/4\).
+
+\newpage
+\subhead{A motion on the cells}
+
+Use cells \(x\in\Z^2\), joining all pairs at sup distance one, of degree \(D_*=8\). Choose \(t\in(0,1/16)\) and \(\theta_0\in(0,\pi/2)\) sufficiently small that
+\[
+ 9t<\beta,\qquad
+ \left(\frac{[(1-t^2)^{1/2}\cos\theta_0]^{-1}-1}{\sigma^3}\right)^2
+                    \sum_{p=1}^m M_p^2<1/4 .                   \eqn{13}{small}
+\]
+Set \(\rho=t^2/D_*\) and \(\pi_x=\pi_0\rho^{\|x\|_\infty}\), normalized to total mass one. The number at radius \(j\) is at most \(D_*^j\), so \(\pi_0\ge1-t^2\). In particular
+\[
+           \pi_x^{-1/2}\le C_t\exp(c_t\|x\|_\infty).             \eqn{14}{mass}
+\]
+Choose for each nonroot cell a parent one step closer to zero. Move to the parent with probability \(1-6t\), to each child with probability \((1-6t)\rho\), along each remaining edge \(xy\) with probability \((t/D_*)\min(1,\pi_y/\pi_x)\), and otherwise hold. Write \(\mathcal B\) for this reversible motion and \(\widehat{\mathcal B}_{xy}=\sqrt{\pi_x/\pi_y}\mathcal B_{xy}\) for its symmetric counting matrix.
+
+Holding is at least \(4t\) everywhere and at most \(6t\) away from zero. The parent and child parts in counting coordinates have combined norm at most \(2t\), since the parent pullback has norm at most \(\sqrt{D_*\rho}\). Remaining off-diagonal terms have norm at most \(t\) by row and column sums. Thus \(\mathcal B\ge0\) in quadratic form. On functions vanishing at zero its Rayleigh quotient is at most \(9t\). A larger quotient on \(1^\perp\) together with the constant would give a two-dimensional subspace with all quotients larger, contradicting that codimension-one bound. Hence
+\[
+             \|\mathcal B|_{1^\perp}\|\le9t<\beta .
+\]
+All positive entries of both matrices are at least some fixed \(b_*>0\), since adjacent mass ratios are between \(\rho\) and \(\rho^{-1}\).
+
+\section{The two parts of the high spectrum}
+
+Fix integer widths \(W,T\) large enough that for every probe
+\[
+ M_p\left[\frac{(\pi/(2W))^2}{2\sin^2\theta_0}
+                       +1-\cos\left(\frac{\pi}{2T}\right)\right]
+                         \le\kappa\delta/(16m).                 \eqn{15}{width}
+\]
+In trigonometric expressions \(\pi\) denotes the usual circle constant. Fix integers \(C_*>2T+W+4\) and \(A_*>2d+10\). The only remaining scale choice is one large finite \(R\). Use shifted energy thresholds
+\[
+ E_j=R^{A_*^j}\quad (0\le j<C_*),\qquad
+ E_{j+C_*}=\exp(\sqrt{E_j})\quad (j\ge0).                        \eqn{16}{scales}
+\]
+For sufficiently large \(R\) one has \(E_{j+1}\ge E_j^{A_*}\) for every \(j\). The first exponential eventually exceeds \(R^{A_*^{C_*}}\), and then the induction uses \(\sqrt{E_{j+1}}\ge A_*\sqrt{E_j}\). In particular, uniformly in \(j\),
+\[
+ \log E_{j+C_*}=\sqrt{E_j}=o(E_j),\qquad
+ E_{j+1}^{d/2+1}=o\big(\log E_{j+C_*+2}\big).                    \eqn{17}{scaleest}
+\]
+The first estimate permits the finite matrices of Lemma 2. The second will keep their planar regions from accumulating at one cell.
+
+\newpage
+\subhead{A gradual change of weights}
+
+Take \(I=\{i\ge1:1+\lambda_i<R\}\), containing the observed indices, and
+\[
+      H_j=\operatorname{span}\{\phi_i:E_j\le1+\lambda_i<E_{j+1}\},
+          \qquad H=\bigoplus_{j\ge0}H_j .
+\]
+We also use \(H_j,H\) as index sets in matrix subscripts and membership tests. Increase \(\theta_j\) from \(\theta_0\) to \(\pi/2\) in \(W\) equal increments and keep it there. For \(i\in H_j\) put
+\[
+        u_i^*=\cos\theta_j,\quad v_i^*=\sin\theta_j,\quad
+        U_0=\diag(u_i^*),\quad V_0=\diag(v_i^*),\qquad
+                     I_*=\{i\in H:u_i^*>0\}.
+\]
+The stars distinguish scalar weights from other functions. The primary indices \(I_*\) are below \(E_W\), polynomial in \(R\). Their labels will occupy the root cell. We suppress zero components when using \(U_0\) as a map into these indices. The secondary part on the other cells will represent the high matrices
+\[
+ B^p_{ik}=\frac{1-u_i^*u_k^*}{v_i^*v_k^*} A^p_{ik},\qquad
+       U_0 A^p U_0+V_0 B^p V_0=A^p\quad\text{on }H .             \eqn{18}{splitmat}
+\]
+The factor is one on a single block. It differs from one on neighboring blocks by at most \((\pi/(2W))^2/(2\sin^2\theta_0)\), by the bound on \(1-\cos(\theta_j-\theta_{j+1})\). It is bounded everywhere since \(V_0^{-1}\) is bounded. Equivalently \(B^p=V_0^{-1}(A^p-U_0 A^p U_0)V_0^{-1}\) on \(H\).
+
+\subhead{Cross entries to be realized}
+
+The low modes occur at every cell. Their products with the observed modes must have the correct high projection. For \(p\le m,\ i\in I\) put \(h_{pi}=(A^p_{ik})_{k\in H}\). Prescribe the root entries \(r_{pi,k}\), \(k\in I_*\), by
+\[
+ r_{pi,k}=
+ \begin{cases}
+  u_k^* A^p_{ik}/\sqrt{\pi_0}, &i\le m,\\
+  A^p_{ik}/(\sqrt{\pi_0}u_k^*),&i>m,\ k\in H_0,\\
+  A^p_{ik},&i>m,\ k\in I_*\setminus H_0 .
+ \end{cases}
+\]
+Extend them by zero off \(I_*\), and set
+\[
+       z_{pi}=V_0^{-1}(h_{pi}-\sqrt{\pi_0}\,U_0 r_{pi}),\qquad
+          \Zset=\{z_{pi}:p\le m,\ i\in I\},\qquad q=m|I| .       \eqn{19}{cross}
+\]
+For \(i\le m\) we have \(z_{pi}=V_0h_{pi}\). For \(i>m\) the entire first block vanishes, and beyond it \eqref{rapid} applies since the shifted energies there exceed \(2R\). Thus, for every \(L>0\),
+\[
+                  \|z|_{H_j}\|\le C_L E_j^{-L}
+                     \quad(z\in\Zset,\ j\ge0).                 \eqn{20}{fast}
+\]
+The constants are uniform in the growing list. For \eqref{fast}, sum the coefficient bounds on dyadic shells of the actual higher energy from \(E_j\) to infinity. Each shell costs only a polynomial in its own scale. The same argument applied to \eqref{rapid} gives Hilbert--Schmidt norm \(O_L(E_k^{-L})\) for the rectangle between \(H_k\) and \(\bigoplus_{j\le k-2}H_j\), even after bounded entrywise factors. This avoids any polynomial loss in the much larger endpoint \(E_{k+1}\).
+
+
+\newpage
+\section{Realizing the secondary matrices}
+
+We seek an isometry \(Q\) from \(H\) to a countable set of slots, a symmetric operator \(S\) and real diagonal matrices \(D_p\) on the slots satisfying
+\[
+        SQ=QK|_H,\qquad 0\le S\le5\eta I,\qquad
+        Q^*D_pQ=B^p,\qquad (D_p(b))_{p=1}^m\in(1+2\delta)\Obs    \eqn{21}{secondary}
+\]
+at each slot \(b\), where \(\eta=e^{-\tau R/2}\). The matrices \(D_p\) will be zero away from the terminal levels. We use orthogonal sums of Lemma 2, extending each input map by zero off its chosen indices. In each application prescribe the restrictions of the vectors in \(\Zset\) \emph{after} applying the input scalings in that summand. Take the same integer \(B\ge\max(2,s_0+1)\) throughout, where \(s_0\) is the number of tuples \(g_\alpha\) in \eqref{alphabet}.
+
+\subhead{Overlapping groups}
+
+On the block-index axis let
+\[
+        w(j)=\cos\left(\frac{\pi k}{2T}\right)e_a+
+                       \sin\left(\frac{\pi k}{2T}\right)e_{a+1},
+                 \qquad j=aT+k,\quad 0\le k<T .
+\]
+Here \(e_a\) are formal coordinate vectors indexed from zero. Group \(a\) consists of all indices in the at most \(2T\) consecutive blocks with \(w_a(j)\ne0\). Omit empty groups. For a group of size \(N\), with first block \(j\), use scale \(E_j\), offset \(s=0\) and \(N'=(s_0+1)N\). By \eqref{scaleest} the width satisfies \(\log(2+N')=o(E_j)\). Scale the input at \(i\in H_k\) by \(\sqrt{1-\delta}\,w_a(k)\). Since Lemma 2 is isometric before scaling, the total squared norm spent by all groups is \(1-\delta\) per input coordinate, with zero off-diagonal Gram entries.
+
+On this group choose positive semidefinite matrices \(G_\alpha\) summing to \(I\) and satisfying
+\[
+                \sum_\alpha (g_\alpha)_p G_\alpha
+                                   =(A^p_{ik})_{i,k\ {\rm in\ group}}.
+\]
+Indeed take a positive finite cubature for the finitely many products \(\phi_i\phi_k\) and \(f_p\phi_i\phi_k\). It exists by the convex hull theorem applied to their joint values on the compact space. With points \(y_z\) and masses \(p_z\), write \(f(y_z)=\sum_\alpha a_{z\alpha}g_\alpha\) as a convex combination by \eqref{alphabet}. Use \(G_\alpha=\sum_z p_z a_{z\alpha}\Phi(y_z)\Phi(y_z)^*\), with \(\Phi\) the vector of modes in the group.
+
+For the unrotated terminal matrix \(P_0\) from Lemma 2 set
+\[
+            H_\alpha=(1-\delta/4)P_0^{-*}G_\alpha P_0^{-1},
+                       \qquad H_{\rm extra}=I-\sum_\alpha H_\alpha ,
+\]
+where \(P_0^{-*}=(P_0^{-1})^*\). All are positive semidefinite for large \(R\), by the inverse bound. For each of the \(s_0+1\) matrices factor \(H_\alpha=J_\alpha^*J_\alpha\) with \(J_\alpha\) square and column \(i\) supported on the first \(i\) rows. This follows by choosing an output basis of the square root adapted to successive column spans, including for a singular matrix. Stack the factors with rows interleaved, first row of every factor, then second row of every factor, and so on. This yields a terminal isometry \(O\) satisfying \eqref{flag}.
+
+\newpage
+Give ordinary factor rows the tuple \(g_\alpha/[(1-\delta)(1-\delta/4)]\) and extra rows zero. These values satisfy \eqref{secondary} since
+\[
+          1+\delta/4\le(1+2\delta)(1-\delta)(1-\delta/4)
+                          \qquad(0<\delta<1/8).
+\]
+Using \(OP_0\) and summing the groups now gives exactly \(\langle w(j),w(k)\rangle A^p_{i i'}\) at \(i\in H_j,\ i'\in H_k\). Denote the remaining discrepancy from \(B^p\) by \(Z^p\). It vanishes on diagonal blocks. Each adjacent rectangular block has norm at most \(\kappa\delta/(16m)\) by \eqref{width} and \eqref{splitmat}. The discrepancy between \(H_k\) and any union of earlier blocks up to \(k-2\) has norm \(O_L(E_k^{-L})\) by the last estimate of Section~6.
+
+\subhead{Interactions at a bounded block distance}
+
+For each probe \(p\) and each \(j<k\) with \(k-j\le C_*+1\) use a separate summand for the nonzero rectangular block \(Z=Z^p_{H_j,H_k}\). Set \(\omega=2\|Z\|/\kappa\). On each side use its own device from Lemma 2 with scale \(E_j\) or \(E_k\), offset zero and twice its input dimension as width. Each has subexponential size in its own scale. Scale the input on both sides by \(\sqrt\omega\). For their terminal matrices \(P_j,P_k\) before scaling,
+\[
+                        M=P_j^{-*} Z P_k^{-1}/(\omega\kappa)      \eqn{22}{rect}
+\]
+is a contraction for sufficiently large \(R\).
+
+Choose two isometries \(O_j,O_k\) with \(O_j^*O_k=M\), interpreting missing rows as zeros, and with column \(i\) of either list supported on the first \(2i\) rows. To see this, realize the positive semidefinite matrix
+\[
+                         \begin{pmatrix}I&M\\M^*&I\end{pmatrix}
+\]
+as a Gram matrix. Alternate the two lists of columns, omitting nonexistent columns. A basis adapted to successive spans gives the support bound. Each list therefore needs at most twice its own column count, as required for its own device.
+
+At the terminal level pair the two sides at identical row indices wherever both exist. Apply
+\[
+                     (u,v)\longmapsto
+                       \big((u+v)/\sqrt2,(u-v)/\sqrt2\big)
+\]
+to every such pair, conjugating the motions as well. Give the new slots the respective tuples \(+\kappa e_p,-\kappa e_p\), zero elsewhere. Before the pair change the measured matrix on these slots is \(\left(\begin{smallmatrix}0&\kappa\\ \kappa&0\end{smallmatrix}\right)\) for the specified probe. Hence its input rectangle is exactly \(\omega\kappa P_j^* M P_k=Z\), with its transpose and no other contribution. The Gram cost on each side is \(\omega\) per coordinate. Only coincident spatial indices have been mixed.
+
+\subhead{All more distant interactions at one upper block}
+
+For each \(k\ge C_*+2\) and each \(p\) take a single rectangle
+\[
+        Z=Z^p_{\mathcal L_k,H_k},\qquad
+                       \mathcal L_k=\bigoplus_{j=0}^{k-C_*-2}H_j .
+\]
+Skip zero matrices. This time \(\omega=2\|Z\|/\kappa=O_L(E_k^{-L})\) for every \(L>0\). The total lower dimension satisfies
+\[
+        N_{\rm low}\le C E_{k-C_*-1}^{d/2}
+                         \le C\log E_k                           \eqn{23}{low}
+\]
+by \eqref{scales} and \(E_{k-C_*}\ge E_{k-C_*-1}^{A_*}\).
+
+\newpage
+Use \(\sqrt\omega\) on every input. On each nonempty lower \(H_j\) run its own device, with scale \(E_j\), offset zero, no padding and identity terminal change. Concatenate their row intervals at every depth, leaving the slot blank wherever a path has already ended. The unscaled lower terminal matrix \(P_{\rm low}\) is a direct sum of the lower \(P_j\)'s. Its inverse norm is their maximum, at most \(1+o(1)\). Lower row indices after translation and all their depths are \(O(1+N_{\rm low})\). The translation has not increased the length of any individual path.
+
+On \(H_k\), of dimension \(N\), take scale \(E_k\), offset \(s=N_{\rm low}\), and \(N'=N_{\rm low}+N\). These meet the size conditions by \eqref{scaleest} and \eqref{low}. In \eqref{rect} use \(P_{\rm low}\) in place of \(P_j\). For the resulting contraction take
+\[
+                    O_k=\begin{pmatrix} M\\J\end{pmatrix},
+                 \qquad J^*J=I-M^*M,
+\]
+with column \(i\) of \(J\) in its first \(i\) rows. This satisfies \eqref{flag}. Its first \(N_{\rm low}\) rows match all lower terminals. The same two-by-two changes and tuples give precisely \(Z\). There are at most two slots at any given row and depth, regardless of the number of lower blocks. In particular a fixed lower block can meet arbitrarily high ones without paying for their sizes in its own spectral perturbation.
+
+\subhead{Completing the isometry}
+
+An input is incident with at most two adjacent interactions per probe, of combined Gram cost over all probes at most \(\delta/4\) by \eqref{width}. Among the other interactions of bounded index difference there are at most \(2(C_*+1)m\) incidences. In the combined rectangles an input from \(H_j\) occurs at most once per probe on the upper side and at most once per larger \(k\) per probe on the lower side. The total cost for all nonadjacent interactions is at most
+\[
+                    C_L\Big(E_j^{-L}+\sum_{k>j} E_k^{-L}\Big),
+\]
+uniformly below \(\delta/4\) for large \(R\). Together with the groups this leaves a nonnegative diagonal Gram deficit \(\diag(\xi_i)\). On each nonempty \(H_j\) use one last device with \(s=0\), no padding, \(O=I\), inputs scaled by \(\sqrt{\xi_i}\), and zero multiplier tuples. This completes \(Q^*Q=I\). The direct sum has the required norm and sign, and the matrix equalities extend to bounded operators by isometry and bounded diagonal tuples. We have proved \eqref{secondary}.
+
+\section{Placement and probability weights}
+
+Give each summand a block index. Use the first participating block for a group, its own block for the Gram completion, the lower block for a pair at bounded index difference, and the upper block for a combined rectangle. Only boundedly many summands have any given index, since \(T,C_*,m\) are fixed.
+
+Put \(a_j=\lceil\log E_j\rceil\) and \(L_R=(B+3)(q+1)\). In a summand of index \(j\) put each slot with row \(u\ge1\) and depth \(v\ge0\) at the cell
+\[
+             x=\left(a_j+\left\lfloor\frac{u-1}{L_R}\right\rfloor,
+                              \left\lfloor\frac{v}{L_R}\right\rfloor\right)
+                               \in\Z^2 .                        \eqn{24}{layout}
+\]
+Use the concatenated lower row in the combined rectangles. The displacement bound in Lemma 2 and the coincidence of every paired terminal imply that all nonzero entries of \(S\) connect equal cells or cells at sup distance one. Each summand contributes at most \(2L_R^2\) slots per cell.
+
+
+\newpage
+A summand with index \(j\) lies within the annulus
+\[
+          a_j\le\|x\|_\infty\le C E_{j+C_*+2}^{d/2+1}.            \eqn{25}{annulus}
+\]
+Indeed all its inputs have shifted energy below \(E_{j+C_*+2}\). The largest row index and depth are bounded by a fixed multiple of the number of its inputs plus a constant, by \eqref{length}, the chosen widths and \eqref{low}. Weyl counting gives \eqref{annulus}. By \eqref{scaleest} the right endpoint is strictly below \(a_{j+2C_*+3}\) uniformly in \(j\) for large \(R\). At most \(2C_*+3\) different indices can meet a cell. Thus the number of slots in every cell is polynomial in \(R\), uniformly over the plane. Pad by zeros where necessary. There are no secondary slots at the root.
+
+\subhead{The estimate on the prescribed vectors}
+
+Write \((Qz)_x\) for the vector of slots at \(x\). The required estimate is
+\[
+            \sup_{x\ne0,\ z\in\Zset}
+                \frac{\|(Qz)_x\|}{\sqrt{\pi_x}}\le C_L R^{-L}
+                                       \qquad\text{for every }L>0. \eqn{26}{weighted}
+\]
+In each group, completion or bounded-distance pair of index \(j\), the norm of the scaled restriction of a prescribed \(z\) is \(O_L(E_j^{-L})\) by \eqref{fast}. In a combined rectangle of index \(j\), the same estimate holds even on the entire lower part. Its common scale factor \(\sqrt\omega\) decreases faster than every inverse power of \(E_j\) and the input norms are bounded.
+
+For the term of degree \(b\) in Lemma 2, \eqref{degree} and \eqref{layout} give
+\[
+               \|x\|_\infty\le C(1+\log E_j+b).
+\]
+Indeed \(q/L_R\le1\) and the offset \(s\) is zero or \(O(\log E_j)\). The row translations on the lower side of a combined rectangle are also \(O(\log E_j)\). For that lower side take the direct sum of all degree-\(b\) contributions, using \eqref{degree} with \(E\ge R\) on each. Its norm is bounded by \(2e^{-\tau Rb/4}\) times the norm of the whole scaled lower input, independent of the number of lower blocks. The terminal pair changes preserve the norm within each cell.
+
+By \eqref{mass} the cost of dividing by \(\sqrt{\pi_x}\) is therefore at most \(C E_j^{C'} e^{C'b}\) at degree \(b\). Summing the bounds gives at most
+\[
+                 C_L E_j^{C'-L}
+                          \sum_{b\ge0}\exp\big[(C'-\tau R/4)b\big]
+\]
+per contributing summand. The series is uniformly bounded at large \(R\). Increasing \(L\) and using bounded overlap proves \eqref{weighted}. This is the reason a polynomial spectral tail of arbitrarily high order suffices despite exponential decay of stationary masses in spatial distance.
+
+\section{Finite conditional probability laws}
+
+At each cell we will use an orthonormal list consisting of the constant, low labels \(Y_i\) for \(i\in I\), and a vector \(C_x\) of extra labels. The root extra labels are primary modes \(Y_k\), \(k\in I_*\). The other cells have secondary slots as in Section~7. All cells will use the same finite set of outcomes and probabilities. Only the values of the extra labels may vary with \(x\).
+
+\newpage
+\subhead{Low labels and the root}
+
+Use a common finite positive cubature for products through degree three of all the low and primary modes, including the test functions \(u_l,u_l f_p\) of \eqref{alphabet} in the list of integrands. Let \(y\) be its sample. Independently take a symmetric sign \(Z_0\) and independent low auxiliaries \(V_i\). For \(i\le m\) let \(V_i\) be \(0,\sqrt2,-\sqrt2\) with probabilities \(1/2,1/4,1/4\). For other low indices use symmetric signs. Put
+\[
+             Y_i=\frac{1+\epsilon\sqrt c\,Z_0}{\sqrt{1+\epsilon^2}}
+                              \phi_i(y)+\sigma V_i .             \eqn{27}{labels}
+\]
+The low labels are centered with identity covariance. Their third moments equal the corresponding smooth integrals, since
+\[
+                   \frac{1+3c\epsilon^2}{(1+\epsilon^2)^{3/2}}=1.
+\]
+Terms with one auxiliary vanish by centering, those with two by zero mean of the remaining smooth function, and those with three by parity. Pointwise,
+\[
+            |Y_i-\phi_i(y)|\le4\epsilon M_i,\qquad |Y_i|\le2M_i
+                                \quad(i\in I).                    \eqn{28}{lowbd}
+\]
+Here \(M_i\ge1\). The variables \(T_{pi}=V_pV_i-\delta_{pi}\), retaining one copy of each unordered pair \(p\le m,\ i\in I\), are centered, bounded by 2, orthonormal and orthogonal to every \(V_i\). This uses \(\E V_p^4=2\) on the diagonal.
+
+At zero use \eqref{labels} also for the primary indices, with new auxiliary vector
+\[
+ \begin{split}
+     F_k&=\sum_{p,i}\sigma^{-3}(r_{pi,k}-A^p_{ik})T_{pi},\qquad
+                              G=\E FF^*,\\
+     (V_k)_{k\in I_*}&=F+(I-G)^{1/2}\omega_0 ,
+ \end{split}                                                     \eqn{29}{primary}
+\]
+where \(\omega_0\) is a vector of independent symmetric signs independent of previous variables. Again use each unordered pair once, since the prescriptions agree when both members are observed. The contribution to \(\|G\|\) from \(i>m\) is bounded by the left-hand expression of the second inequality in \eqref{small}. For each \(p\) the coefficient matrix is just a submatrix of \(A^p\) on the first primary block multiplied by \(\sigma^{-3}((\sqrt{\pi_0}\cos\theta_0)^{-1}-1)\). For \(i\le m\) the finitely many smooth pair tails give a contribution tending to zero. Thus \(\|G\|\le1/2\) for large \(R\).
+
+All low and primary auxiliaries now have identity covariance. A third moment with an observed auxiliary and two primary ones vanishes by simultaneous negation of the low variables and centering of the independent signs. With one low and one primary auxiliary it equals the corresponding coefficient in \eqref{primary}. Expansion of \eqref{labels} gives full orthonormality, including the unit, and
+\[
+          \E_0 Y_pY_iY_k=r_{pi,k},\qquad
+          \E_0 Y_pY_kY_{k'}=A^p_{kk'}
+                  \quad(i\in I,\ k,k'\in I_*).                  \eqn{30}{rootmom}
+\]
+The norm of the primary label vector is polynomially bounded in \(R\). Indeed \(\|F\|\) is bounded by \(\sqrt{\|G\|}\) times the norm of the \(T\)-vector, and the primary mode count and suprema are polynomial in \(R\).
+
+\newpage
+\subhead{Simultaneous secondary labels}
+
+Away from zero let \(D_p(x)\) denote the diagonal matrix of the slot values from \eqref{secondary}. Define
+\[
+   d_{pi,x}=(Qz_{pi})_x/\sqrt{\pi_x},\qquad
+   F=\sigma^{-2}\sum_{p,i}d_{pi,x}T_{pi},\qquad G=\E FF^* .
+\]
+All sums again use unordered pairs. By \eqref{weighted} and the polynomial number of pairs, \(\|F\|\) is uniformly smaller than every inverse power of \(R\), so \(G\le\delta I\) for large \(R\). The desired second moments of the extra labels under multiplication by \(Y_p\) are diagonal, but \(G\) need not be diagonal.
+
+For each slot \(b\) let \(D(b)\) be its tuple of diagonal values. By \eqref{alphabet} and \((1+2\delta)/(1-\delta)\le1+6\delta\), write
+\[
+          \frac{D(b)}{1-\delta}=r\sum_l\alpha_{lb}v_l,
+                          \qquad 0=r\sum_l\gamma_l v_l
+\]
+with convex coefficients. Set
+\[
+              H_l=(1-\delta)\diag_b(\alpha_{lb})
+                                  +\gamma_l(\delta I-G).
+\]
+These matrices are positive semidefinite and
+\[
+                  \sum_l H_l=I-G,\qquad
+                 r\sum_l(v_l)_p H_l=D_p(x).                     \eqn{31}{decomp}
+\]
+Thus the part representing zero absorbs the entire covariance correction.
+
+On the event \(\Aset=\{Z_0=1,\ V_1=\cdots=V_m=0\}\), of fixed positive probability, the observed tuple is \(r f(y)\). Put
+\[
+       W_l=\frac{\one_{\Aset}}{\mathbb P(\Aset)}
+                         \frac{u_l(y)}{\int u_l\,d\mu},\qquad
+       C_x=F+\sum_l\sqrt{W_l}\,H_l^{1/2}\omega_l,
+\]
+using independent vectors of symmetric signs \(\omega_l\), independent of all previous variables. The \(W_l\)'s are uniformly bounded, and cubature gives \(\E W_l=1,\ \E Y_p W_l=r(v_l)_p\). By \eqref{decomp} the extra labels are centered with identity covariance, and they are orthogonal to the low labels by the orthogonality of the \(T_{pi}\). In addition,
+\[
+                \E_x Y_pY_i C_x=d_{pi,x},\qquad
+               \E_x Y_p C_x C_x^*=D_p(x).                        \eqn{32}{slotmom}
+\]
+In the first equation the only contribution is the pair of auxiliaries against \(F\). For the second, \(\E Y_p FF^*=0\) by centering of the smooth part and parity of the low auxiliaries. Terms with a single sign vanish and the remaining terms give \eqref{decomp}. Since \(0\le H_l\le I\), the number of slots is polynomial and the list of \(l\)'s is fixed, the norm of \(C_x\) is polynomially bounded in \(R\), uniformly in \(x\).
+
+Use the same finite product probability space at every cell, retaining unused signs as separate outcomes and padding the slot lists off the root to a common length. Write its strictly positive masses as \(\nu_0(z)\). These probabilities and the values \(Y_i(z)\) of all low labels are common across cells. In particular the observed functions have finite image. Their values have been chosen to allow the conditional moments \eqref{rootmom} and \eqref{slotmom} while keeping \eqref{lowbd}.
+
+\newpage
+\section{The stochastic step and its realized subspace}
+
+Let the site masses on outcomes \(z\) in cell \(x\) be \(\nu(x,z)=\pi_x\nu_0(z)\). Use
+\[
+      \mathcal Q h=(U_0h,QV_0 h),\qquad
+      \mathcal S=\diag(b_i:i\in I_*)\oplus S .
+\]
+The first component is at zero and the second is in the secondary slots. The map \(\mathcal Q\) is an isometry on \(H\) because \(U_0^2+V_0^2=I\), and \(\mathcal S\mathcal Q=\mathcal Q K|_H\).
+
+For a function \(G\) take its conditional mean, the low coefficients \(\E_x Y_iG\) and the normalized extra coefficients \(\sqrt{\pi_x}\E_x C_xG\). They give orthogonal coordinate spaces, using the cell probability norm on means and low coefficients and the counting norm on extra coefficients. Define \(P\) by their orthogonal sum
+\[
+          \mathcal B\quad\oplus\quad
+             \bigoplus_{i\in I} b_i\mathcal B
+                   \quad\oplus\quad \mathcal S
+                   \quad\oplus\quad 0 ,
+\]
+where zero acts on the unused orthogonal complement. The operator is self-adjoint, positive semidefinite and fixes the unit.
+
+\subhead{Entrywise positivity and the cutoff}
+
+For \(\mathcal B_{xx'}>0\) divide the entry from \((x,z)\) to \((x',z')\) by \(\mathcal B_{xx'}\nu_0(z')\). Direct substitution of the normalized coordinates gives
+\[
+     1+\sum_{i\in I} b_iY_i(z)Y_i(z')+
+                 \frac{C_x(z)^*\mathcal S_{xx'}C_{x'}(z')}
+                                    {\widehat{\mathcal B}_{xx'}} . \eqn{33}{transition}
+\]
+The constant and the low sum differ from the smooth heat density at the two sampled points by less than \(c_*/2\) for large \(R\). By \eqref{lowbd} the error per product is at most \(12\epsilon M_i^2\), and the omitted heat tail tends to zero absolutely. The last term in \eqref{transition} is bounded by \(5e^{-\tau R/2}\) times a polynomial in \(R\) divided by \(b_*\). This estimate includes the primary block. For large \(R\) the quotient is at least \(c_*/4\). There are no other entries by \eqref{layout}. Thus one sufficiently large finite \(R\) gives a reversible stochastic step with a common positive probability floor on all allowed pairs.
+
+On means and on every low channel the part orthogonal to cell constants has norm at most \(9t<\beta\). The constant-in-cell low modes outside the observed band have multipliers strictly below \(\beta\), and \(5\eta<\beta\) for our choice of \(R\). Hence only the unit and the observed labels occur in the closed cutoff.
+
+Number the \(M\) conditional outcomes \(0,\ldots,M-1\) and put the site \((x,z)\) at
+\[
+                         a(Mx_1+z,x_2).
+\]
+This gives all of \(a\Z^2\). The support includes every nearest-neighbor pair and loop, and the maximum jump length is at most \(a\sqrt{(2M-1)^2+1}\). The terminal positions of the finite path arrays are auxiliary coefficient slots. Each actual lattice site is one outcome of a finite law.
+
+\newpage
+\subhead{The common isometry}
+
+Define \(U1=1,\ U\phi_i=Y_i\) for \(i\in I\), and for \(h\in H\) put
+\[
+                  (Uh)(x,z)=
+                       C_x(z)^*(\mathcal Q h)_x/\sqrt{\pi_x}.
+\]
+By conditional orthonormality and \eqref{secondary} this is a unital isometry with \(PU=UK\). The cutoff just checked therefore gives \eqref{spectral}.
+
+For each observed \(p\) and low \(i\), the normalized extra coefficient vector of \(Y_pY_i\), by \eqref{rootmom} and \eqref{slotmom}, is
+\[
+             \big(\sqrt{\pi_0}\,r_{pi}, Q z_{pi}\big).
+\]
+Its compression under \(\mathcal Q^*\) equals \(\sqrt{\pi_0}U_0 r_{pi}+V_0 z_{pi}=h_{pi}\) by \eqref{cross}. When \(i\le m\) we have the stronger equality
+\[
+          \big(\sqrt{\pi_0}\,r_{pi},Qz_{pi}\big)
+                         =\big(U_0 h_{pi},Q V_0 h_{pi}\big)
+                         =\mathcal Q h_{pi}.                    \eqn{34}{pairvec}
+\]
+In every cell the mean and all low coefficients of the product have the smooth values by the low triple moments. Thus \eqref{pairvec} places the error of an observed pair entirely in the unused zero channel of \(P\). Products with the unit are exact. This proves \eqref{pair} by bilinearity.
+
+The weaker compressed equality for all low \(i\) gives every low-high entry of \eqref{compression}. For \(h,h'\in H\), the primary third moments and \eqref{slotmom} give
+\begin{align*}
+ \langle Uh,M_{Y_p}Uh'\rangle
+     &=\langle U_0 h,A^p U_0 h'\rangle+
+                              \langle QV_0h,D_p QV_0h'\rangle\\
+     &=\langle h,(U_0 A^p U_0+V_0 B^p V_0)h'\rangle
+       =\langle h,M_{f_p}h'\rangle .
+\end{align*}
+The primary coordinates are extended by zero in the first term. We used \eqref{secondary} and \eqref{splitmat}. The low-low entries follow from the common third tensor. The entries with the unit follow from isometry. All the observed multipliers are bounded on the two spaces, so these identities prove \eqref{compression} on the full Hilbert space. Section~2 now gives every word claimed in FP. \End
+
+\subhead{What remains distinguishable}
+
+For a cyclic square the particular lattice constructed here must fail at order six, even without any generic assumption. Each site row \(h_x=U^*(\one_x/\nu(x))\), now with \(x\) a site, has finite spectral support. Indeed a cell has finitely many slots and each belongs to a finite summand, and the low list is finite. Every row has constant coefficient one, so a polynomial in \(K\) extracts the constant from any row by finite interpolation.
+
+If six observations agreed for a cyclic eigenprobe \(f\), the propagated pairs would force the same isometry \(U\) by density and \eqref{pair}. The argument of Section~2 would give \(PM_{Uf}U=UKM_f\). Taking adjoints shows that both \(K\) and \(M_f K\) send each row into a finite span of neighboring rows. Starting with the extracted constant, two applications of \(M_f K\) produce \(b f^2\), where \(Kf=b f\). This would give the square finite spectral support, contradicting cyclicity. The agreement through five therefore has a precise boundary. It imposes no identification of the two full algebras of functions.
+
+\end{document}

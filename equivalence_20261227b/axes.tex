@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Two axes and a four-dimensional heat record},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Research article \quad 28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Two axes and a four-dimensional heat record}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1.}}
+\usepackage{adjustbox}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\sphere}{\SU\times S^1}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\topc}{^{\mathsf T}}
+\begin{document}
+
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
+Two axes and a four-dimensional heat record\par}
+\vspace{.45em}
+{\large\itshape A sharp alternative for exact realization at fixed spacing\par}
+\vspace{.8em}
+
+\textbf{Abstract.} A family of homogeneous metrics on \(\sphere\) has the same complete first band, the same probability law of its observed functions and the same ranks of propagated words from the unit at every length. Yet the least dimension of a separated Euclidean realization with bounded jumps is five for parallel axes and infinite at every nonzero tilt. In the latter case we prove an exponential lower bound on the supremum of support-ball sizes. The proof uses finite-dimensional quotients of five short words at one fixed heat time. Within the family, a single fourth-order tensor recovers the relative angle and thus determines which alternative holds.
+
+\section{The family and the realization problem}
+
+Take left-invariant vector fields \(X_x,X_y,X_z\) on \(\SU\) with \([X_x,X_y]=X_z\) and cyclic permutations. Put \(J_i=\mathrm{i}X_i\), \(J_v=\sum v_iJ_i\), \(J^2=\sum J_i^2\), and \(H=-\mathrm{i}\partial_\theta\) on the circle, where \(\mathrm{i}^2=-1\). For unit vectors \(v,a\in\R^3\) and \(0<b<1\), consider
+\begin{equation}
+   \Delta=J^2+J_v^2+b HJ_a+H^2,\qquad
+   K=\exp(-\tau\Delta),\qquad \tau>0.                             \label{family}
+\end{equation}
+This is a nonnegative Laplacian. The cometric in the real invariant frame has group block \(I+vv\topc\), mixed column \(-ba/2\) and last entry one. It is positive definite. The fields have zero divergence for Haar probability, the normalized Riemannian volume.
+
+Let \(V\) be the full band of energies at most one. The data are its inner product, unit and step, and all stationary multilinear expressions
+\begin{equation}
+      \langle 1,M_{f_1}K^{h_1}M_{f_2}\cdots K^{h_{d-1}}M_{f_d}1\rangle ,
+             \qquad f_i\in V,\quad h_i\in\{1,2,\ldots\},           \label{record}
+\end{equation}
+where \(M_f\) is multiplication. A comparison has countably many sites with positive probability masses, a reversible stochastic step \(P\), and one linear isometry of the real band onto the full spectral subspace of \(P\) on \([e^{-\tau},1]\). It preserves the unit, the restricted step and all of \eqref{record} using bounded representatives. Euclidean dimension \(n\) means the sites admit a placement in \(\R^n\) with prescribed separation \(\sigma>0\) and a common finite jump bound.
+
+\result{Theorem 1.}For every fixed \(\tau,\sigma>0\), such a Euclidean comparison exists exactly when
+\[
+                          |a\cdot v|=1\qquad\text{and}\qquad n\ge5.
+\]
+For \(|a\cdot v|<1\), every reversible comparison satisfies
+\begin{equation}
+                 \sup_y |B_{102k+76}(y)|\ \ge\ 8\cdot2^k
+                        \qquad(k=0,1,\ldots),                   \label{growth}
+\end{equation}
+where \(B_R(y)\) counts the sites within \(R\) edges of \(y\) in the support of \(P\). This lower bound even permits additional hidden spectrum in the cutoff. The center may depend on \(k\).
+
+The geometric distinction comes from the action on starting vectors other than the unit. In both cases the unit generates a space of dimension of order \(k^4\) through length \(k\). A tilted axis forces much larger ranks on selected finite-dimensional blocks, uniformly over their nonzero vectors. Every atomic model must see each such block from some site. This gives \eqref{growth} without any prescribed correspondence of points, change in heat time or refinement of the spacing.
+
+\newpage
+\section{The first band and the parallel case}
+
+\subsection{The same observed space for every angle}
+
+In spin \(j\in\frac12\N_0\), use the orthonormal weight basis \(e_r\), \(-j\le r\le j\), in steps of one. The generators satisfy
+\[
+    J_z e_r=r e_r,\qquad (J_x+\mathrm{i}J_y)e_r
+             =\sqrt{(j-r)(j+r+1)}\,e_{r+1},\qquad J^2=j(j+1)I.
+\]
+These formulas follow on normalized monomials of \(\operatorname{Sym}^{2j}\C^2\). By the Peter--Weyl decomposition, the coefficient functions
+\(\langle u,\rho_j(g)w\rangle e^{\mathrm{i}m\theta}\), \(m\in\Z\), give mutually orthogonal blocks indexed by \((j,m)\) of dimension \((2j+1)^2\). The infinitesimal matrices in \eqref{family} act on the right vector \(w\). We use complexification for rank calculations.
+
+At \(j=1/2,m=0\), the energy is \(3/4+1/4=1\), and at \(j=0,|m|=1\) it is again one. For \(j=1/2,\ m\ne0\) the lower bound \(1+m^2-b|m|/2\) exceeds one. For \(j\ge1\) the lower bound is
+\[
+                    j(j+1)+m^2-bj|m|\ \ge\ j+3j^2/4>1 .
+\]
+Thus \(V\) consists precisely of the unit, the four quaternion coordinates and the two circle coordinates. It separates points. In particular the observed probability law is constant across the family. Each nonconstant observed coordinate has multiplier \(e^{-\tau}\), so all tensors through length three agree by moving the two outer waits onto the end factors. For fixed \(v,b\), the separate records of the two factors also agree at every length as \(a\) varies.
+
+The space of half words formed by at most \(k\) operations \(KM_f\) from \(1\) is the sum of the full blocks \(2j+|m|\le k\). Each step changes the bound by at most one. Conversely multiplication by the fundamental coefficients spans all constituents of spin \(j\) tensored with spin \(1/2\), namely \(j+1/2\) and, for \(j>0\), \(j-1/2\). This decomposition follows by symmetric multiplication and the alternating contraction. Coefficients of a tensor product are spanned by products of coefficients, and the circle letters shift \(m\) by one. The heat is invertible on every finite block, proving the assertion by induction. The rank, unchanged by allowing arbitrary positive waits, is
+\begin{equation}
+          \sum_{t=0}^k(t+1)^2(2k-2t+1)
+                    =\frac{(k+1)(k+2)(k^2+3k+3)}6 .             \label{unitrank}
+\end{equation}
+
+\subsection{Two earlier results giving sharpness at alignment}
+
+For \(|a\cdot v|=1\) rotate the axes and orient the circle so both directions are \(e_z\). Left \(\SU\), the right axial circle and circle translations act transitively and isometrically. Each right weight line is simple. Thus the action is multiplicity-free with weights \((j,r,m)\) and energy \(j(j+1)+r^2+bmr+m^2\). The quadratic part has determinant \(1-b^2/4>0\). The separating-band lower bound for multiplicity-free homogeneous spaces with nonsingular quadratic energy \cite[Chs.~24 and 27, Theorem IH]{prior} gives \(n\ge 4+1\) at one step.
+
+For the upper bound let \(s\) be the left weight. The labels \(2j,2|r|,2|s|,|m|\) have bounded fibers and change by a bounded amount under multiplication by any observed coordinate. Conjugation reverses the weights and frequency, so a real orthonormal basis has the same property. The bounded-change label theorem \cite[Ch.~7, Theorem D]{prior} gives a reversible positive semidefinite realization on the full lattice of any prescribed spacing in dimension five or higher, with the entire cutoff and all positive-gap words. These two earlier results are the inputs for the parallel case.
+
+\newpage
+\section{Sitewise rank and five short words}
+
+\subsection{Transferring word ranks without matching points}
+
+The measured Gram matrices of the half words in Section 2 are obtained by taking inner products and joining the two terminal waits. Reversibility makes this true on the atomic side as well. Equality of the data forces a unital isometry
+\begin{equation}
+          U:L^2(\sphere)\longrightarrow \ell^2(w),\qquad
+          PU=UK,\qquad P M_{\widetilde f} U=U K M_f,             \label{intertwine}
+\end{equation}
+where \(w_y\) is the mass at site \(y\) and \(\widetilde f\) denotes the bounded representative of \(f\in V\). Indeed send each half word to its atomic counterpart. Equality of Gram matrices makes this assignment well-defined, and the block exhaustion in \eqref{unitrank} gives density. Prepending a letter gives the identities, including the unit letter. The band identification agrees with \(U\) since the band is invariant and its restricted step invertible.
+
+Set \(h_y=U^*(\mathbf1_y/w_y)\). These vectors have dense linear span. Taking adjoints in \eqref{intertwine}, using conjugate letters if needed, gives
+\[
+              (M_f K)U^*=U^*M_{\widetilde f}P .
+\]
+Consequently a product of at most \(R\) operators \(M_fK\) applied to \(h_y\) belongs to the span of rows \(h_{y'}\) in \(B_R(y)\) when this ball is finite. Only that case needs consideration for a lower bound.
+
+\result{Lemma 2.}Suppose a nonzero finite-dimensional block projection intertwines certain products of the \(M_f K\) with matrices \(L_i\). Charge each \(L_i\) the number of original letters in its product. If products of total cost at most \(R\) applied to \emph{every} nonzero block vector span at least \(D\) dimensions, then \(\sup_y|B_R(y)|\ge D\).
+
+Indeed some \(h_y\) has nonzero projection by totality. The rank in that projection is no greater than the number of rows in the ball. Thus there is no need to reach a high-frequency input from the unit in a bounded number of steps.
+
+\subsection{The returning circle words}
+
+Assume now \(c=|v\cdot a|<1\). Rotate the axes and choose the sign of \(v\) so that \(a=e_z\), \(v=u e_x+c e_z\), \(u=\sqrt{1-c^2}>0\). Put
+\[
+      Q=(uJ_x+cJ_z)^2,\qquad B=bJ_z,\qquad
+      F_h=\exp[-\tau(Q+(m+h)B)],\qquad h=0,\pm1,\pm2 .
+\]
+At fixed spin, left index and initial frequency \(m\), use \(K,M_{\exp(\pm \mathrm{i}\theta)}K\). Moving out by one or two circle shifts and back gives, up to nonzero scalar factors,
+\begin{equation}
+              L_0=F_0,\qquad L_{\pm1}=F_{\pm1}F_0,\qquad
+              L_{\pm2}=F_{\pm1}F_{\pm2}F_{\pm1}F_0 .             \label{loops}
+\end{equation}
+Their respective costs are \(1,2,4\). The omitted spin Casimir and circle-square terms contribute scalars and cannot affect product spans. Each complete word preserves the block. For \(c=0\) it also preserves the parity chains specified below.
+
+For \(M=8\cdot2^k\) choose an odd prime \(p>M\). We will find a \(p\)-dimensional block where the costs in Lemma 2 suffice with \(D=M\) and \(R=102k+76\). The central problem is a uniform rank estimate over all nonzero starting vectors.
+
+Sections 4 and 5 show that failure of this estimate at infinitely many frequencies would persist after arbitrary substitutions for the diagonal factors in five specified eigenbases. Sections 6--8 construct a substitution whose word ranks contradict that consequence. The proof uses only the circle shifts inside these blocks. The group coordinates ensure that the blocks belong to the reached representation.
+
+\newpage
+\section{Independence of the shifted eigenvalues}
+
+We first derive the freedom to test rank using special auxiliary matrices. Throughout this proof \(p\) and the metric parameters are fixed. Consider the algebraic eigenvalue branches of \(Q+sB\) for a complex variable \(s\) near positive infinity. They have convergent Laurent expansions \(\lambda_i(s)=b r_i s+O(1)\) with distinct real slopes \(b r_i\), because \(B+Q/s\) has simple limiting eigenvalues on the chosen block. Order them by increasing slope. Their continuations around loops avoiding the finite discriminant set permute these labels. We need transitivity of this permutation group.
+
+\subsection{Oblique axes}
+
+For \(0<c<1\) take the full integer spin \(j=(p-1)/2\). In the \(J_v\) basis the pencil is tridiagonal with nonzero consecutive off-diagonal entries for all real \(s\ne0\). Hence the spectrum is simple there, since its eigenvector is determined by its first entry. At zero each positive double eigenvalue \(r^2\) has derivatives \(\pm b c r\). Indeed the weights \(r,-r\) differ by at least two, so the transverse linear generator has no entry between them. Projecting the original basis onto the isolated pair gives an analytic frame. Subtracting \(r^2I\) and dividing by \(s\) in that frame gives distinct eigenvalues at zero. Thus the two analytic branches exchange their ordered positions on crossing zero.
+
+Continue along the real axis from large positive to large negative \(s\), with small detours at crossings, and return by a large semicircle. At infinity the slope labels are unchanged. In positions \(0,\ldots,p-1\) the resulting permutation is reversal composed with \((1\,2),(3\,4),\ldots,(p-2\,\,p-1)\). Starting at zero it visits successively the descending positive even indices and ascending odd indices in alternation, beginning \(p-1,1,p-3,3\), and returns to zero after one full cycle.
+
+\subsection{Perpendicular axes}
+
+For \(c=0\) take spin \(j=p-1/2\). The operator \(J_x^2\) changes weights by zero or two, so we may restrict to \(r_i=-j+2i,\ 0\le i<p\). The pencil on this chain is irreducible symmetric tridiagonal on the entire real axis. Its spectrum is simple, so the same continuation gives reversal without swaps. At zero its \(p\) eigenvalues must be exactly \((l+1/2)^2\), \(0\le l<p\), since these are all possible values in the full space.
+
+For any monodromy orbit \(S\), the sum of its branches is single-valued and bounded near every finite point by the matrix norm, so its singularities are removable. It grows at most linearly at infinity, hence is affine. Its slope is \(b\sum_{i\in S}r_i=-b|S|/2\), since reversal preserves \(S\) and \(r_i+r_{p-1-i}=-1\). At zero the first derivative of every eigenvalue branch except the lowest vanishes. For \(l>0\), \(J_z\) has zero compression to the pair of \(J_x\)-weights \(\pm(l+1/2)\), which differ by at least three. Thus the derivative of the lowest branch equals the trace derivative \(-bp/2\). A nonempty orbit must therefore have size \(p\).
+
+\subsection{A consequence of prime degree}
+
+In either case the transitive group contains a \(p\)-cycle by orbit-stabilizer and Cauchy's theorem. The rational subspace of vectors with coordinate sum zero is irreducible even under that cycle alone. Its minimal polynomial \(1+x+\cdots+x^{p-1}\) is irreducible by Eisenstein after translation. The finite set of branch points with nontrivial local permutation is nonempty, since small based loops about finite discriminant points generate the monodromy.
+
+\newpage
+\section{A polynomial substitution at one fixed time}
+
+\subsection{No relation across the five shifts}
+
+Write \(\lambda_i(s)\), \(0\le i<p\), for the branches on the selected block. Use simultaneous continuation on the complement of all shifted discriminant sets. The projection onto each individual group is onto, since one may avoid the extra finite set by small deformations of loops. The rational zero-sum modules for distinct shifts \(h\) are pairwise inequivalent. Indeed the finite nonempty branch sets are different translates. A small based loop at a point belonging to just one of two such sets acts nontrivially on exactly one of those two modules. The permutation action on zero-sum vectors is faithful.
+
+It follows that
+\begin{equation}
+  \sum_{h,i} n_{hi}\lambda_i(s+h)\text{ constant},\qquad
+  n_{hi}\in\Z,\quad \sum_i n_{hi}=0\text{ for each }h
+                    \quad\Longrightarrow\quad n_{hi}=0 .          \label{indep}
+\end{equation}
+Indeed summation defines an equivariant map from the direct sum of the five modules to algebraic germs modulo constants. Its kernel contains no full summand because of the distinct slopes. A nonzero kernel would contain a minimal nonzero invariant subspace. Each nonzero projection of this subspace would be an isomorphism onto one summand by irreducibility. Inequivalence permits just one such projection, contradicting the absence of a full summand in the kernel.
+
+\subsection{From infinitely many failed ranks to independent substitutions}
+
+\result{Lemma 3.}Fix a cost \(R\) and target rank \(M\). Call a tuple of five matrices deficient if some nonzero vector has rank less than \(M\) under the words in \eqref{loops} of cost at most \(R\), including the empty word. If the heat tuple is deficient at infinitely many positive integer frequencies \(m\), then at every sufficiently large real \(s\) it stays deficient when the five matrices are assigned arbitrary diagonal values in the respective eigenbases of \(Q+(s+h)B\).
+
+The deficient set is Zariski closed in the matrix entries. Impose all size-\(M\) minors of the list of word vectors on the product with projective starting-vector space. Projecting this closed incidence gives a closed set by properness of projective space \cite{projective}. The set is invariant under independent nonzero scalings of the five matrices, since each word rescales by one scalar. Taking multihomogeneous parts of its defining polynomials preserves vanishing, so use finitely many such equations.
+
+Expand one equation on the five spectral decompositions. The projections are algebraic and analytic in \(1/s\) at zero by simplicity there. Combining identical multi-indices gives the finite expression
+\begin{equation}
+          \sum_{\ell} C_\ell(s)e^{g_\ell(s)},\qquad
+          g_\ell(s)=-\tau\sum_{h,i}\ell_{hi}\lambda_i(s+h).        \label{expansion}
+\end{equation}
+The coefficients are algebraic and analytic in \(1/s\) near zero. The nonnegative integer arrays \(\ell\) have a fixed total at each \(h\). Thus distinct exponents differ by nonconstant algebraic functions by \eqref{indep}. Group the terms by real linear slope \(d\) at infinity. Each group is \(e^{ds}\) times an analytic function of \(1/s\). If any grouped coefficient is nonzero, the first nonzero Taylor term in the group of largest surviving slope dominates along the positive real axis. Infinitely many integer zeros are impossible. Hence \eqref{expansion} vanishes as a germ.
+
+\newpage
+\subsection{Independence over algebraic functions}
+
+For a nonconstant difference \(g=g_\ell-g_{\ell'}\), \(e^g\) cannot be algebraic. Every continuation of \(g\) is bounded near all finite points by the matrix norms, and at infinity has at most a simple pole. Some continuation must have a pole. Otherwise the elementary symmetric functions of the finite monodromy orbit of \(g\) would extend to bounded entire functions, hence constants. The analytic germ would then take values in a fixed finite set and would be constant. On a branch with a pole, \(e^g\) grows exponentially along a suitable ray. An algebraic function has at most polynomial growth there by the root bound on its defining equation. Any extra finite exceptional set of a putative algebraic exponential can be avoided in the continuation.
+
+Suppose a nontrivial relation over algebraic functions existed among the exponentials in \eqref{expansion}. Divide a shortest such relation by one full term to obtain \(1+\sum_j a_j e^{d_j}=0\), where the \(a_j\) are nonzero algebraic functions and the \(d_j\) are nonconstant exponent differences. Differentiation preserves algebraicity of the coefficients by implicit differentiation. Minimality forces each \(a'_j+a_j d'_j=0\), so each \(a_j e^{d_j}\) is constant. This contradicts the preceding paragraph.
+
+Every \(C_\ell(s)\) therefore vanishes individually. These are precisely the coefficients obtained on replacing the five sets of eigenvalue factors by independent variables. Taking a common neighborhood of infinity for the finite defining list proves Lemma 3. The scalar substitutions, including zeros, occur only in this polynomial test. All the measured operators still use the prescribed positive heat time. \(\square\)
+
+\section{A triangular limit of the relative eigenbases}
+
+The substitution lemma leaves the five eigenbases fixed at each \(s\). Their differences are small at high frequency. A diagonal change of coordinates retains the terms that control rank.
+
+\subsection{Which perturbation terms survive}
+
+Work first on the full spin space, even in the perpendicular case. Put \(N=J_x+\mathrm{i}J_y\), \(D_s=s^{J_z}\). Let \(V_s\) be the real orthogonal eigenbasis matrix of \(Q+sB\) tending to \(I\) at positive infinity. This choice is analytic in \(1/s\) by simplicity of \(B\). For a matrix \(T\) put
+\[
+             \widehat T=D_s V_s^{-1} T V_s D_s^{-1}.
+\]
+We prove that \(s^{-1}\widehat J_x,s^{-1}\widehat J_y,s^{-1}\widehat J_z\) tend to polynomials \(X,Y,Z\) in \(N\) with zero constant terms. Convergence of the unscaled eigenvectors alone would not ensure this.
+
+Let \(\mathcal D_r\) be the span of words of length at most \(r\) in \(N,N^*,J_z\). Their commutators are linear in these generators. The derivation rule gives
+\[
+                     [\mathcal D_r,\mathcal D_t]
+                                      \subset \mathcal D_{r+t-1}
+                                             \qquad(r,t\ge1).
+\]
+Every monomial has a definite displacement in the weight index, equal to the number of \(N\)'s minus that of \(N^*\)'s. Retaining a given displacement preserves the filtration. In \(\mathcal D_r\) the displacement \(r\) component is a scalar multiple of \(N^r\).
+
+\newpage
+Set \(\epsilon=1/s\). Diagonalize \(B+\epsilon Q\) to successive Taylor orders by multiplying the eigenvector frame on the right by \(\exp(\epsilon^r L_r)\), \(r=1,2,\ldots\), starting at \(I\). At every stage the order-\(h\) coefficient of the conjugated pencil belongs to \(\mathcal D_{h+1}\), initially true at orders zero and one. To remove the off-diagonal part at order \(r\), solve \([B,L_r]\) equal to its negative. This divides each nonzero displacement \(d\) by \(bd\) and yields a real skew-symmetric \(L_r\in\mathcal D_{r+1}\). Commutation with \(\epsilon^r L_r\) raises the order by \(r\) and the degree bound by at most \(r\), proving the induction. The resulting frame agrees to the computed order with \(V_s\) because the limiting diagonal is simple and the remaining off-diagonal entries have higher order, as seen from the simple spectral projections.
+
+Applying the same commutator estimate to each generator gives its order-\(h\) coefficient in \(\mathcal D_{h+1}\) after conjugation by \(V_s\). The remaining conjugation by \(D_s\) scales displacement \(d\) by \(s^d\). After multiplication by \(s^{-1}\), only displacement \(h+1\) can survive from that coefficient. Taking the Taylor order beyond \(2j\), the largest possible displacement, controls the remainder. This proves the asserted polynomial limits. The linear terms of \(X,\mathrm{i}Y\) are both \(N/2\), and \(Z\) starts at order two.
+
+\subsection{Computing the change of basis}
+
+Write \(\zeta\) for \(N\) and work modulo \(\zeta^{2j+1}\). Set \(W=uX+cZ\). The Casimir, diagonalization of the pencil and its commutator with \(J_v\) give
+\begin{equation}
+          X^2+Y^2+Z^2=0,\qquad
+          W^2+bZ=0,\qquad \zeta W'=u \mathrm{i}Y .                  \label{limits}
+\end{equation}
+Indeed \(s^{-1}\widehat{Q+sB}\to bJ_z\), whereas \(s^{-2}\widehat{Q+sB}\to0\). For the last identity use \([Q+sB,J_v]=sbu \mathrm{i}J_y\) and \([J_z,N^r]=rN^r\). Consequently
+\[
+    (\zeta W')^2=W^2(1+2cW/b+W^2/b^2),\qquad W=u\zeta/2+\cdots .
+\]
+With \(w=u\zeta/(2b)\) and \(D(w)=1-cw-u^2w^2/4\), the series \(W_*=b w/D(w)\) solves this equation. Indeed
+\[
+                     (D-wD')^2=D^2+2cwD+w^2 .
+\]
+A change of the degree-\(r\) coefficient of \(W\), \(r\ge2\), changes the difference of the two sides first in degree \(r+1\), by \(2(r-1)(u/2)\) times that change. Hence \(W=W_*\) through degree \(2j-1\), enough to recover \(Z=-b w^2/D(w)^2\) through degree \(2j\).
+
+Define the analytic germ \(\Phi_*\) by
+\begin{equation}
+           \Phi_*(0)=1,\qquad
+           \zeta\Phi_*'(\zeta)/\Phi_*(\zeta)=b w^2/D(w)^2 .
+                                                                    \label{germ}
+\end{equation}
+For each fixed integer shift \(h\) we obtain
+\begin{equation}
+            D_s V_s^{-1}V_{s+h}D_s^{-1}\longrightarrow\Phi_*(N)^h .
+                                                                    \label{relative}
+\end{equation}
+The left side diagonalizes \(s^{-1}\widehat{Q+(s+h)B}\), tending to \(bJ_z+h b Z\), with distinct diagonal entries. Equation \eqref{germ} gives \(\Phi_*^h J_z\Phi_*^{-h}=J_z+hZ\). The proposed limiting eigenbasis has unit diagonal, and the diagonal entries on the left tend to one since diagonal conjugation leaves them unchanged. Simple eigenlines converge, and the indicated nonzero coordinate on each limiting line fixes the normalization. This proves \eqref{relative} despite the unbounded diagonal scalings.
+
+\newpage
+\section{Orders of products on one chain}
+
+If \(c>0\), put \(z=N\) and \(\Phi(z)=\Phi_*(z)\). If \(c=0\), the series \(\Phi_*\) is even and \(V_s\) preserves the two parity chains. On the chosen chain put \(z=N^2\) and \(\Phi_*(\zeta)=\Phi(\zeta^2)\). In either case a fixed positive diagonal rescaling identifies the selected space with \(\C[z]/(z^p)\). The basis vectors are \(e_i=z^i\), \(0\le i<p\), and \(z\) acts by multiplication. The limit in \eqref{relative} is now multiplication by \(\Phi^h\).
+
+The germ \(\Phi\) has constant coefficient one. For \(c>0\) its linear coefficient vanishes and all higher coefficients are positive, by integrating \eqref{germ} and exponentiating. For \(c=0\) every coefficient is positive, since
+\[
+                 \frac{\Phi'(z)}{\Phi(z)}
+                       =\frac1{8b}\left(1-\frac{z}{16b^2}\right)^{-2}.
+\]
+In both cases \(\Phi'/\Phi=U_0/V_0\) with \(\deg U_0\le1,\ \deg V_0\le4,\ V_0(0)=1\), and the logarithmic derivative has a double pole. For \(c>0\) this follows from the two simple nonzero roots of \(D(w)\). Thus \(\Phi\) is nonrational, since the logarithmic derivative of a rational function has only simple poles.
+
+\subsection{A doubling estimate for leading orders}
+
+For \(q>1\) put \(H_q(z)=\Phi(z)/\Phi(z/q)\), and before truncation let
+\[
+         \mathcal F_l(q)=\Span_{\C}
+              \left\{\prod_{i=0}^{l-1}H_q(q^{-i}z)^{a_i}:
+                                     a_i\in\{0,1,\ldots,8\}\right\}.
+\]
+The order of a nonzero series is its lowest nonzero degree. Write \(S_M=\{0,\ldots,M\}\) with \(1\) deleted only if \(\Phi'(0)=0\).
+
+\result{Lemma 4.}If \(M=8\cdot2^k\), \(l=2+3k\), then for every sufficiently large \(q\) the space \(\mathcal F_l(q)\) has representatives of all orders in \(S_M\), with leading coefficient one and with finite coefficientwise limits as \(q\to+\infty\).
+
+For \(l=2\) and \(\Phi'(0)\ne0\), use powers through eight of \(H_q-1\) and normalize. Otherwise write \(\Phi=1+p_2 z^2+p_3 z^3+\cdots\), \(p_2,p_3>0\). The two expressions
+\[
+           q^2(H_q(z/q)-1),\qquad
+                      H_q(z)-1-q^2(H_q(z/q)-1)
+\]
+have orders two and three, respectively. Indeed the quadratic terms cancel in the second expression, leaving cubic coefficient \(p_3(1-q^{-3})(1-q^{-1})\). Their leading coefficients tend to \(p_2,p_3\). Products give every required order through eight within the exponent bounds.
+
+Suppose the claim holds at \(M,l\). For its normalized representative \(f_{r,q}\), \(q^r f_{r,q}(z/q)\) tends to \(z^r\). Multiplication by \(1\) or \(H_q(z)\) gives elements of \(\mathcal F_{l+1}(q)\) whose limits span
+\[
+         \mathcal E=\{A(z)+B(z)\Phi(z):
+                            A,B\in\Span(z^r:r\in S_M)\}.
+\]
+The dimension is \(2|S_M|\ge2M\) by nonrationality. We next bound the number of gaps among its attainable orders, then fill those gaps before returning to finite \(q\).
+
+\newpage
+Every nonzero member \(F=A+B\Phi\) has order at most \(2M+4\). The pure cases follow from \(\Phi(0)=1\). If \(A,B\ne0\), the expression
+\[
+    BV_0 F'-(B'V_0+BU_0)F
+              = BV_0 A'-(B'V_0+BU_0)A
+\]
+is a polynomial of degree at most \(2M+3\). It cannot vanish identically, since \(A/B\) would have the same logarithmic derivative as \(\Phi\), making \(\Phi\) rational. Its order is at least \(\ord F-1\). Thus truncation at degree \(2M+4\) is injective on \(\mathcal E\). Row reduction supplies at least \(2M\) distinct orders in \(0,\ldots,2M+4\), leaving at most five gaps. All orders in \(S_M\) are present as monomials.
+
+Use the two fresh factors at indices \(l+1,l+2\). Their linear combinations and products can tend, after scalar normalization, to \(z^r\) for each \(r=0,2,3,4,5,6\). When \(\Phi'(0)\ne0\), take powers of \(q^{l+1}(H_q(q^{-(l+1)}z)-1)\). Otherwise substitute \(q^{-(l+1)}z\) into the two expressions at the start of the proof and multiply them by \(q^{2(l+1)}\) and \(q^{3(l+1)}\) respectively. They tend to \(p_2z^2,p_3z^3\), and the required products fit the exponent bounds.
+
+For \(M<n\le2M\), at least one of \(n,n-2,n-3,n-4,n-5,n-6\) occurs in \(\mathcal E\). The six candidates are nonnegative since \(M\ge8\). The fresh factors therefore yield representatives of all orders in \(S_{2M}\) in the limit. On just these coefficient positions, the matrix of the limiting representatives is triangular with nonzero diagonal. The finite-\(q\) matrices are consequently invertible for all sufficiently large \(q\), with convergent inverses. Use these inverses to obtain individual coordinate vectors at these positions. The structurally missing degree one, when present, vanishes on every actual series. Hence the orders at finite \(q\) are exact and the normalized series still converge coefficientwise. This closes the induction. \(\square\)
+
+\section{Two rank-one products}
+
+Fix \(M=8\cdot 2^k\), a prime \(p>M\) and \(q\) from Lemma 4. Let \(A e_i=q^i e_i\) and \(E_i=e_i e_i\topc\) in the polynomial coordinates. Suppose for contradiction that at infinitely many positive integer frequencies there is a nonzero vector, allowed to depend on the frequency, for which the rank target of Section 3 fails. By Lemma 3 choose the diagonal values
+\begin{equation}
+           A,\quad A^{-1},\quad E_0,\quad I+E_{p-1},\quad I+E_{p-2}
+                  \quad\text{at shifts }0,1,2,-1,-2              \label{choice}
+\end{equation}
+in the respective orthonormal eigenbases for every sufficiently large real \(s\).
+
+Use the \(V_s\) basis and the two diagonal rescalings of Sections 6 and 7. Write \(T_h\) for the transformed relative eigenbasis, so \(T_h\to\Phi^h\) by \eqref{relative}. Denote the specialized matrices in these coordinates by the same letters \(F_h\). We have
+\[
+    F_0=A,\quad F_1=T_1A^{-1}T_1^{-1},\quad F_2=T_2 E_0 T_2^{-1},
+                  \quad F_{-i}=I+T_{-i} E_{p-i} T_{-i}^{-1}\quad(i=1,2).
+\]
+The limits of \(L_0,L_1\) are \(A\) and \(\Phi A^{-1}\Phi^{-1}A=H_q(z)\), since \(Af(z)A^{-1}=f(qz)\) on multiplication operators. They preserve the top line. To obtain a lower bound valid even on that line we use two more products before passing to the limit.
+
+\newpage
+\subsection{Normalizing the return from the top two positions}
+
+In the spans at costs two and four, respectively, use
+\begin{align*}
+        U_1&=L_{-1}-L_0=(F_{-1}-I)A,\\
+        U_2&=L_{-2}-3L_{-1}+2L_0
+                         =F_{-1}(F_{-2}-I)F_{-1}A .
+\end{align*}
+The second identity uses \(F_{-1}^2=3F_{-1}-2I\). Put \(G_1=I,\ G_2=F_{-1}\). Inserting the coordinate projectors gives
+\begin{equation}
+    L_2 U_i=
+        (F_1 T_2 e_0)
+        \underbrace{(e_0\topc T_2^{-1} F_1 A G_i T_{-i}e_{p-i})}_{\chi_i}
+        (e_{p-i}\topc T_{-i}^{-1}G_i A).                         \label{rankone}
+\end{equation}
+The scalar \(\chi_i\) tends to zero. We claim it is nonzero at every sufficiently large \(s\). To see this consider the transposed entry
+\[
+          \widetilde\chi_i=e_{p-i}\topc T_{-i}^{-1}G_i A F_1 T_2 e_0 .
+\]
+Temporarily undo both diagonal changes of basis, retaining the real orthogonal \(V_s\) basis. The \(T_h\) are then orthogonal and \(G_i,A,F_1\) symmetric, so the two scalars agree by transposition. If \(d_0,\ldots,d_{p-1}\) are the entries of the combined diagonal scaling, conjugation multiplies the first entry by \(d_0/d_{p-i}\) and the second by its reciprocal. In the scaled coordinates we therefore have exactly
+\[
+                \chi_i=(d_0/d_{p-i})^2\,\widetilde\chi_i.
+\]
+Now \(A F_1\to\Phi(qz)/\Phi(z)\). For \(i=2\), the extra term in \(G_2\) has limiting image in the line of \(e_{p-1}\), killed by \(e_{p-2}\topc\Phi^2\). Thus
+\[
+               \lim_{s\to+\infty}\widetilde\chi_i
+                       =[z^{p-i}]\,\Phi(z)^{i+1}\Phi(qz)>0 .
+\]
+Here \([z^r]\) denotes coefficient extraction. The strict inequality uses \(p-i\ge2\) and the positivity established in Section 7. This proves the claim.
+
+Divide each product in \eqref{rankone} by its own \(\chi_i\) at the given finite \(s\). This is a scalar multiple in a span of cost at most eight. Taking limits now gives
+\begin{equation}
+            R_i=w_*\,e_{p-i}\topc\Phi(z)^i A,\qquad
+                            w_*=\Phi A^{-1}\Phi e_0 .
+                                                                    \label{return}
+\end{equation}
+The constant coefficient of \(w_*\) is one. The operator \(R_1\) takes any nonzero multiple of \(e_{p-1}\) to a nonzero multiple of \(w_*\). The operator \(R_2\) does the same on all vectors of order \(p-2\), irrespective of their top coefficient.
+
+\subsection{Extending the estimate to every starting vector}
+
+Set \(l=2+3k\). Products of the two limiting operators \(H_q(z)\) and \(A\) of the form
+\[
+            H_q(z)^{a_0}A\,H_q(z)^{a_1}A\cdots
+                              H_q(z)^{a_{l-1}}A,\qquad 0\le a_i\le8 ,
+\]
+have cost at most \(17l\). Their span is the span of \(f(q^{l-1}z)A^l\) for \(f\in\mathcal F_l(q)\), by commuting the dilations to the right and reversing the list of exponents. The scalar substitution preserves orders.
+
+\newpage
+For a nonzero input \(\xi\in\C[z]/(z^p)\), let \(d=p-1-\ord\xi\). If \(d\ge M\), the representatives in Lemma 4 give at least \(M\) surviving vectors of distinct leading orders. If \(d<M\) and \(d\in S_M\), first use the representative of order \(d\), then \(R_1\) in \eqref{return} to reach a nonzero multiple of \(w_*\). The remaining possibility \(d=1\) in the case of a missing linear term is covered directly by \(R_2\). In both short cases apply the first argument to \(w_*\), since \(p-1\ge M\). Hence every nonzero input gives rank at least \(M\) at cost
+\[
+                       2(17l)+8=102k+76 .
+\]
+
+To finish the contradiction, at each large \(s\) take a unit vector witnessing deficient rank in the scaled coordinates. All words in \(A,L_1,\chi_1^{-1}L_2U_1,\chi_2^{-1}L_2U_2\) at costs \(1,2,8,8\) belong to the original spans at the same or smaller cost. Every size-\(M\) minor of the resulting vectors vanishes. Along a sequence tending to infinity the unit witnesses have a convergent subsequence with nonzero limit. The four normalized matrices have finite limits, so the minors still vanish. This contradicts the preceding rank bound.
+
+At every sufficiently large positive integer \(m\) on the selected block, the \emph{actual} heat words therefore give the required rank from every nonzero input. All limits above tested a polynomial consequence of rank failure at fixed \(\tau\). Lemma 2 proves \eqref{growth}. For a separated Euclidean placement with jump cap \(L\), disjoint balls of radius \(\sigma/2\) instead give
+\[
+                           |B_R(y)|\le(1+2RL/\sigma)^n .
+\]
+This contradicts \eqref{growth} in each finite dimension. Together with Section 2 this completes Theorem 1. \(\square\)
+
+\section{Recovering the angle from four observations}
+
+\result{Theorem 5.}Among the metrics \eqref{family}, the band inner product, unit, step and fourth tensor with gaps \(1,1,1\) determine \(b\) and \(|a\cdot v|\). These numbers classify the metrics up to isometry. No decomposition of the supplied band into group and circle coordinates is required.
+
+On the real space \(E=V\ominus\R 1\) the step is \(e^{-\tau}I\). Move the outer heat factors in the fourth tensor onto the end arguments and multiply by \(e^{2\tau}\). This gives
+\begin{equation}
+                    \mathcal T(f,g,h,k)=\langle fg,K(hk)\rangle .
+                                                                    \label{fourth}
+\end{equation}
+Use the corresponding form on \(\operatorname{Sym}^2E\) with the inner product of symmetric matrices. Its kernel equals that of multiplication because \(K\) is strictly positive in quadratic form.
+
+In the model let \(E=U\oplus Z_1\) be the four group and two circle coordinates, normalized to \(2x_i\) for \(x\in S^3\) and \(\sqrt2\,y_i\) for \(y\in S^1\). The kernel is the single line
+\[
+                        \R\big(I_U/4-I_{Z_1}/2\big).
+\]
+Indeed changing the sign of \(x\) shows the mixed part of a vanishing quadratic must vanish. Each remaining restriction must be constant on its own sphere, giving precisely this relation. The eigenvalue multiplicities four and two in any nonzero kernel matrix recover \(U\) and \(Z_1\).
+
+\newpage
+\subsection{The quadratic and mixed blocks}
+
+For a unit axis \(w\), let \(C_w\) be twice the real infinitesimal action of \(X_w\) on \(U\). Thus \(J_w=\mathrm{i} C_w/2\) there, and \(C_w\) is skew-symmetric with \(C_w^2=-I\) by the spin-\(1/2\) formulas. Extending linearly and polarizing gives
+\[
+                 C_w C_{w'}+C_{w'} C_w=-2(w\cdot w')I .
+\]
+The circle derivative on \(Z_1\) is a skew orthogonal complex structure \(C_\theta\), determined up to sign by the metric on this two-dimensional space.
+
+On trace-free symmetric matrices on \(U\), the product map sends \(A_0\) to \(4x\topc A_0x\). Its squared norm factor is \(4/3\) for the trace inner product, since the uniform fourth moment on \(S^3\) is the sum of the three index pairings divided by \(4\cdot6\). This follows by rotation invariance and contracting twice using \(|x|=1\). Its image is the spin-one coefficient space at circle frequency zero, by the tensor product rule, centering and dimension nine. The two energies there are two and three. Therefore the top eigenspace of the compression of \eqref{fourth} to the trace-free matrices is precisely
+\[
+                \mathcal C=\{A_0=A_0\topc,\ \tr A_0=0,\ [A_0,C_v]=0\}.
+\]
+Indeed the smaller energy means annihilation by \(J_v\), or invariance under the right axial circle. That action on quadratic forms is orthogonal conjugation.
+
+The real skew matrices commuting with every member of \(\mathcal C\) form exactly \(\R C_v\). In the complex structure \(C_v\), the space \(\mathcal C\) consists of the trace-free Hermitian \(2\times2\) matrices. The three Pauli matrices in this space generate \(M_2(\C)\) as a real algebra, including \(\mathrm{i}I\) by their triple product. A real-linear map commuting with the algebra is complex linear and scalar. Its skew part is the required line.
+
+Next pair \(f\otimes g,h\otimes k\in U\otimes Z_1\) by \eqref{fourth}. Multiplication here is isometric by product Haar measure. The mixed generator is \(2I+(b/2) C_a\otimes C_\theta\), so the resulting operator is
+\[
+        S=e^{-2\tau}\left(\cosh(\tau b/2)I
+                        -\sinh(\tau b/2)\,C_a\otimes C_\theta\right).
+\]
+The tensor product of the two skew structures is a symmetric involution of trace zero. The trace-free part of \(S\) therefore recovers the line of \(C_a\). Normalize the two recovered skew matrices to square to \(-I\). The invariants are
+\[
+           b=\frac{1}{\tau}\log\frac{\lambda_{\max}(S)}{\lambda_{\min}(S)},
+                  \qquad |a\cdot v|=\tfrac14|\tr(C_v\topc C_a)|.
+\]
+Two pairs of axes with the same absolute cosine differ by a rotation after choosing the sign of \(v\), which leaves \eqref{family} unchanged. Such a rotation comes from an inner automorphism of \(\SU\). This proves Theorem 5. \(\square\)
+
+Within this family the fourth tensor thus decides which full-record dimension threshold holds. The result does not determine arbitrary smooth or atomic laws from four observations.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{prior} Fixed-scale mathematics project.
+\emph{Dimension and equivalence at a fixed scale. Proofs and research notes}.
+27 December 2026. Chapters 7, 24 and 27, Theorems D, MH and IH.
+\bibitem{projective} The Stacks Project.
+\href{https://stacks.math.columbia.edu/tag/01W7}{Projective morphisms},
+Lemma 29.44.5, and
+\href{https://stacks.math.columbia.edu/tag/01W0}{Proper morphisms},
+Definition 29.42.1.
+\end{thebibliography}
+\endgroup
+\end{document}

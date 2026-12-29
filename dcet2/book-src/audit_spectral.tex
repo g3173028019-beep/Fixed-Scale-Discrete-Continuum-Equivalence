@@ -1,0 +1,102 @@
+\chapter{Independent audit of S and S2, with a common half-line of times}\label{ch:audit_spectral}
+
+\textbf{Finding.} \hyperref[ch:lead_spectral]{Theorem S and Corollary S2} pass the audit. Two details make the quantifiers and bottom scale explicit. In the rooted obstruction start the net construction one level earlier when the first operational radius exceeds one. In the finite-list statement without a sign hypothesis the times may be chosen sufficiently late. It makes no claim that an arbitrarily prescribed early interval contains such a list. Section 5 extends the construction to every time \(t\ge t_0\) on the same array, with a jump cap of order \(1+t\).
+
+\section{1. Placement, dimensional cost and mass balance}
+
+The basis graph is connected. Its component at the unit spans a reducing subspace for all the generating multiplications and all spectral projections, so the definition of the reached space forces the full list. The upper proof requires no multiplicity bound on this graph. Condition S1 implies uniform finite valence.
+
+Take the finite core \(E\) of energy at most \(D\), including zero. For each moving index the dyadic cell side is between \(h/2\) and \(h\), where \(h=d_\Gamma(u,E)\). The seed interpolation between cell centers changes by a bounded amount on intersecting neighboring cells, including the last step before the height doubles. At that step only \(1/2^j\) of the center displacement of order \(2^j\) remains. All balls at height at least \(4R\) see comparable cell sizes. All cells along a path of nested dyadic partitions of side at most the largest encountered side lie in a common cell of that side. This holds for the entire ball by taking the largest side on the ball and using its connectivity. Hence each graph type contributes only \(O_n(1)\) clusters to that ball.
+
+In a seed cube of side \(R\), clusters of height between \(R\) and \(T\) contribute \(O_n(1)\) cells per type: the displacement is \(O(h)\) and the cell side is comparable to \(h\). Their number of types is at most \(|E|V_\Gamma(\lceil T\rceil)\). Thus both hypotheses of \hyperref[ch:placement_anchored]{anchored placement PA} hold with an admission constant allowed to depend on \(E\). In particular the fixed-ratio annulus bound suffices for the critical log profile. PA allows integer placement correction at most \(h/2\) in maximum norm independently of that admission constant. Along with the seed displacement this is more than enough for S5. The proof uses PA\textquotesingle s joint finite-subset version across disconnected components, so occupancy is bounded jointly. The placement constant, occupancy and edge lengths may depend on the eventual core. No extra radial coordinate is needed. I checked this application and the uniform anchoring conclusion as stated in PA, using its placement theorem as an input.
+
+The flow estimate uses a different uniformity. A monotone route from \(F_u(x)\) to \(x\) stays within sup distance \(5h\) of \(x\), so it meets a prescribed location at most once as an outgoing route and \(\mu(x)/\mu(y)\le\beta^{-5nh}\) there. There are at most \((10h+1)^n\) such bases. The factor \(|E|\) in the type count cancels the denominator of the moving masses. Choosing \(\delta\) small with \(\delta\beta^{-5n}<1\) makes the total outgoing amount at most half the buffer at every location. Moving only the corresponding buffer pieces one edge suffices, since intermediate inflows and outflows cancel. Absolute convergence follows from the same majorant. The moving clusters keep their original type and cell masses. Location mass is now exactly \(\mu\). The head\textquotesingle s conditional fraction equals \(p_o\) everywhere. The buffer provides a uniform lower bound on \(1-p_o\) for this fixed \(\delta\).
+
+\section{2. Profiles, local averages and independence of the core}
+
+The untruncated exponential vectors of neighboring graph indices have coordinate ratios between \(e^{-\eta}\) and \(e^\eta\). The omitted squared tail is at most \(\sum_{l>L}V_\Gamma(l)e^{-2\eta l}\), tending to zero uniformly, while the surviving central entry is one. Thus the profile tolerance can be met by choosing \(\eta\) small, \(L\) large and then the transition length \(T\) large, independently of \(D\). The shorter spherical arc has nonnegative coefficients in its two endpoint vectors. In ratio coordinates \(\alpha_i\) it is constant separately on heads and nonheads. At heights \(T+1\) and \(T+2\) the two prescriptions both give \(e_o\), so a neighbor of a profile averaged by location never introduces an unaccounted moving-type ratio. At height zero all neighbors have ratio one. A nonzero triple with an observed index among \(i,j\) thus has \(\omega_{ij}=1\), including the diagonal case.
+
+For a moving support \(A\) of the last stage, its moving types lie within \(L\) of its defining center of height \(>L\). Connecting any two through that center avoids the core. Their partition sides have bounded ratios because heights differ by at most \(2L\) and the minimum is at least one. Grouping in the coarsest cell gives conditional type proportions \(p_u/p_A\). If the support includes the head, the other heights are bounded by \(2T+2+L\). The diameter then follows from S5. A head-only support at the plateau can use its singleton groups. The buffer is absent from these groups, so splitting it cannot alter the conditional probabilities.
+
+A moving type occurs in at most \(V_\Gamma(L)\) such supports. Head incidence is \(O(|E|)\), since all eligible centers lie within a fixed distance of the core. Ratios \(p_A/\min_{u\in A}p_u\) are \(O(1)\) without the head and \(O(|E|)\) with it. These estimates involve no occupancy bound from PA. The deficits in \(E'\) are nonnegative diagonal entries because its incidence normalizer \(M\) bounds the number of summands at each cluster. Each \(E_A\) is a nonnegative orthogonal projection of row sum one on its own types and zero elsewhere.
+
+Let \(B_0=(I+E_*+E'+JH_XJ^*)/4\). For \(\beta=1/32\) the one-coordinate motion of \textit{D, Section 4} has lower quadratic bound \(1-(2/5)(1+1/4)^2>0\) and upper bound \(\theta_0=1-(2/5)(1-1/4)^2=31/40\) off constants. The product has the same gap. Thus \(B_0\) is positive semidefinite with norm at most \(\theta=(3+\theta_0)/4<1\) off constants. Its \(N\)-th power dominates \(4^{-N}\) times each summand entrywise, by retaining that summand once and identities in the other factors. This needs no commutation among the summands.
+
+For a profile using \(E_*\) one has \(E_*(\alpha_i^2)=1\) because the head fraction is fixed. For a last-stage support, \(E_A(\alpha_i^2)=1/p_A\) on the group and \(E_A(\alpha_i\alpha_j)=\langle w_i,w_j\rangle/p_A\) whenever the averaging profile has that support. Therefore the last two channel types in S8 are orthogonal projections on their active clusters. They fix \(\alpha_i\) and give the stated S9 overlap on all edges. At height zero the same formulas follow from \(B1=1\). The absolute entry bound comes from \(M=O(|E|)\), \(p_A/\min p_u=O(|E|)\), and the factor \(4^N\). The other parameters are independent of \(D\). More explicitly for the noncore channels one may use
+
+\ResearchDisplay{AS1}{%
+0\le W_i\le C_0 |E|^2\,4^N B_0^N
+                       \quad\text{entrywise},
+}
+
+with \(C_0\) independent of \(N,D\). In particular the choice of \(D\) in S10 is noncircular. Even profiles of small height with infinite support in type space give only \(O(|E|)\) active indices per cluster. Every other active index is within the fixed radius \(L\) of its moving type.
+
+\section{3. Conditional signs, entrywise positivity and all cutoffs}
+
+For the specified \(\epsilon\), the parameter \(c\) lies in \((0,1)\) by the mean value theorem applied to \((1+s)^{3/2}\). Write \(Z\) for the shared independent sign. The cubature and all signs are independent before applying the conditional matrix square root. The symmetric correction matrix \(F\) has diagonal zero because \(\omega_{ii}=1\). Its absolute row sums are bounded by \(\chi V_\Gamma(1)\sum_{p\in O}\|\phi_p\|_\infty/\kappa<1/2\), using \(|T_{pij}|\le\|\phi_p\|_\infty\). Thus \(I+F\) is positive definite and its square root has absolute row sums at most two by the convergent binomial series. Given the observed signs, the unobserved noise is centered with covariance \(I+F\). Its unconditional covariance is the identity, since \(\mathbb EF=0\). It is orthogonal to all observed signs.
+
+For an observed \(p\), expanding the conditional triple gives
+
+\ResearchDisplay{}{%
+\mathbb E(A_p A_i A_j)
+  =\frac{1+3c\epsilon^2}{(1+\epsilon^2)^{3/2}}\,T_{pij}
+                             +\kappa\,\mathbb E(V_pV_iV_j).
+}
+
+The first coefficient is one. Mixed terms vanish by centering of the noise or the single cubature factor. For unobserved \(i,j\) the last expectation equals \(\mathbb E(\xi'_p F_{ij})\). If either is observed it vanishes by sign symmetry or conditional centering, exactly where no correction is needed. These calculations also give conditional means zero and covariance the identity. Cubature requires only finitely many continuous functions in each cluster. Their count and the number of signs are bounded uniformly after fixing \(D\).
+
+For a neighboring pair of clusters the quotient of the transition by its cluster \(B\)-entry and destination conditional mass equals
+
+\ResearchDisplay{}{%
+1+\sum_{i\in E\setminus\{0\}} e^{-t\lambda_i} A_i A_i'
+         + \sum_{i\notin E} e^{-t\lambda_i} A_i A_i'
+                                        \frac{W_i(z,z')}{B(z,z')}.
+}
+
+Absent indices contribute zero. The first sum differs from the core part of the smooth kernel by at most \(12\epsilon\sum_i e^{-t_0\lambda_i}M_i^2\), since \(|A_i-\phi_i|\le4\epsilon M_i\) and \(|A_i|\le2M_i\). The omitted smooth tail and actual channel tail together cost at most S10. Both errors are strictly below \(c_*/4\), giving a positive quotient. On a zero \(B\)-entry the whole matrix entry is zero by AS1. Row sums follow by conditional centering. Reversibility follows by the self-adjoint block formula.
+
+More explicitly the site Hilbert space splits into the conditional constant channel, one copy of each channel supported on the active cluster set of \(i\), and an orthogonal remainder. Every \(W_i\) is zero on inputs supported outside its active set, except that the core is active everywhere. The blocks are \(B\), \(e^{-t\lambda_i}W_i\), and zero respectively. This proves positive semidefiniteness and commutation for the common family. Although the \(W_i\) need not commute with one another, they act on different orthogonal channel summands.
+
+The only constant-channel eigenline above the spectral threshold is the true constant. The core channels each have exactly the type-constant direction with the designated eigenvalue \(e^{-t\lambda_i}\) and every other direction strictly below \(e^{-t\Lambda}\). All noncore indices have \(\lambda_i>D>\Lambda\) and contraction blocks. It follows that the \emph{closed} cutoff is exact, including all multiplicities and any actual endpoint eigenvalue. The same holds for every smaller complete cutoff. A mixed product of \(k\) steps with total time \(s\) has the same conclusion at \(e^{-s\Lambda}\), since the off-constant bound is at most \(\theta^{Nk}<e^{-s\Lambda}\) on the fixed interval. No semigroup identity is required on the hidden directions.
+
+The constant channel of \(M_{U\phi_p}U\phi_i\) is \(\delta_{pi}\alpha_i=\delta_{pi}\). Its \(j\)-th conditional coefficient on the active set is \(\alpha_i\omega_{ij}T_{pij}\) for a nonzero triple and zero otherwise. The restriction to active \(j\)\textquotesingle s disappears under \(W_j\). Formula S9 cancels the correction, giving exactly \(P_t M_{U\phi_p}U=U K_t M_{\phi_p}\) after adding the unit case and extending by boundedness. Composition gives all strictly positive mixed gaps. The final duplication of outcomes simply adds null channels. Each microscopic nearest-neighbor pair is within one block or in adjacent location blocks, where positivity was proved. The bounded jumps and full lattice are in the original \(n\) coordinates, at the fixed prescribed spacing.
+
+\section{4. S2 and the rooted summability test}
+
+For an infinite set of steps, all translates of one evaluation row by single listed times belong to a bounded-dimensional one-ball span. The exponential interpolation matrix is invertible on distinct times and distinct energies, so each row has uniformly finite spectral support in the sense of distinct energies. For rank \(r>n\) the same conclusion follows on a fixed large radius by the \(\binom{l+r}{r}\) distinct sums and \(O((1+l)^n)\) packing, as in \hyperref[ch:lead_frame]{F}. Positive powers of one heat suffice to interpolate separately on each row because the eigenmultipliers are nonzero. The coefficients of these polynomials need no uniform bound. The vector \(1\) therefore lies in every fixed-radius row span. Every energy projection and then every measured multiplication costs only a bounded increase of radius on row spans, by applying the projection and \(M_p K\) identities one row at a time.
+
+For the uniform volume bound start from any energy, choose a row with a nonzero projection to it and follow paths of bounded detection length. The resulting vectors have different target energies and are independent. From the constant the chosen paths and vectors can be the same at every microscopic center. Simple energies give detection in one step. With bounded multiplicity the stipulated uniform detection condition suffices. An arbitrary path of nonzero matrix blocks alone does not. The upper theorem applies to the basis graph in that extension since its balls project inside energy balls with uniformly bounded fibers, even if adjacent basis indices project to a single energy.
+
+For the rooted defect estimate make the following bottom-scale convention explicit. In \hyperref[ch:orders_return]{O9} take \(X_{-1}=X\), choose a maximal \(s_0\)-separated subset \(X_0\) of \(X\), then nested maximal \(s_i\)-separated subsets \(X_i\subset X_{i-1}\), \(s_i=C'8^i\). The shift from the original singleton convention is useful when \(C'\) is large. Assign nearest parents at every level beginning with \(X_{-1}\to X_0\). Each level-\(i\) cube about its center then contains the ball of radius \(\lfloor s_i/4\rfloor\), including \(i=0\), and lies in the radius-\(2s_i\) ball. Choose \(C'\) sufficiently large for the propagation constants. Every such cube contains the common space of dimension \(b_i=|B_G(0,8^i)|\) in its row span.
+
+Inside a level-\(m\) cube \(Q\), Euclidean packing bounds the number of sites of a descendant level-\(i\) cube by \(C s_i^n\). Thus the number \(A_i\) of these cubes is at least \(|Q|/(C s_i^n)\). The O9 defect inequality gives
+
+\ResearchDisplay{}{%
+|Q|+b_{m-1}\ge b_0 A_0+\sum_{i=1}^{m-1}(b_i-b_{i-1})A_i .
+}
+
+The left side is at most \(2|Q|\). Dividing by \(|Q|\) and letting \(m\) grow proves summability of the increments against \(8^{-in}\), hence of \(b_i\,8^{-in}\) by summing the geometric tail. Monotonicity gives the equivalent dyadic test. This verifies S3--S4 even for growth with no regular power asymptotic.
+
+Consequently the S2 upper and lower statements match the declared growth hypotheses. At noninteger exponent they agree, and at an integer exponent the rooted obstruction and the uniform upper profile test different quantities. The claim about the existence of \emph{some} list of rank greater than the desired dimension allows free choice of sufficiently late times. Any nondegenerate sufficiently late interval contains arbitrarily many rationally independent times. No sign assumption is removed for a prescribed early interval by this argument.
+
+\section{5. One array for the entire time half-line}
+
+\textbf{Extension AS.} Positivity of the reached kernel at the single initial time \(t_0>0\) suffices for one common array for every \(t\ge t_0\). The steps commute and preserve all the cutoffs and all mixed words in S. Their jump radii are bounded by \(C(1+t)\), hence uniformly on compact subintervals.
+
+Indeed the reached kernel represents \(K_t\Pi_{\mathcal H}\). For \(t\ge t_0\) it is the full heat \(K_{t-t_0}\) acting on the first variable of the kernel at \(t_0\). Positivity and constant preservation of full heat retain its lower bound \(c_*\). Choose the profiles, \(\epsilon,\chi\) and the cluster construction as in S, but put
+
+\ResearchDisplay{}{%
+\nu=\frac{\Lambda}{-\log\theta},\qquad
+          N(t)=1+\lfloor\nu t\rfloor,\qquad B_t=B_0^{N(t)}.
+}
+
+Use \(B_t\) also on the core channels, leaving the noncore projections fixed. The bound off constants is \(\theta^{N(t)}<e^{-t\Lambda}\). By AS1 the positivity loss due to noncore channels is now bounded by
+
+\ResearchDisplay{}{%
+16 C_0 |E|^2\sum_{\lambda_i>D}
+                      e^{-t(\lambda_i-\nu\log 4)}M_i^2.
+}
+
+Take \(D>\max(\Lambda,\nu\log 4)\), so this is largest at \(t_0\). As \(D\) increases it tends to zero there by the same exponential tail and polynomial core count. The full choice of \(D\) is again made just once. The powers of \(B_0\) commute, and for any composition \(\sum_j N(t_j)>\nu\sum_j t_j\), proving the strict hidden bound at the total time. All averaged cluster steps have finite propagation and the channel bound confines every step to the support of \(B_t\), which proves the claimed jump growth.
+
+A uniform jump cap over an unbounded time set is impossible here, even for reversible steps with negative spectral values. Indeed the full cutoff makes the upper spectral bound off constants at most \(e^{-t\lambda_1}\to0\). With a fixed cap each row has finitely many possible neighbors. Along a sequence tending to infinity, countable diagonal extraction would give an entrywise limit \(P\) which is reversible and stochastic, since the row sums are finite, and satisfies \(P\le\Pi_{\rm const}\) by testing finitely supported vectors. In symmetric counting coordinates the positive semidefinite matrix \(\Pi_{\rm const}-P\) has diagonal at most \(\pi_x\) and off-diagonal \(\sqrt{\pi_x\pi_y}\) for every pair farther apart than the cap. Equality in the Gram Cauchy--Schwarz bound forces the two Gram vectors divided by \(\sqrt{\pi_x},\sqrt{\pi_y}\) to be equal unit vectors. Every pair of sites has a third site far from both, so all normalized Gram vectors coincide. This gives \(\Pi_{\rm const}-P=\Pi_{\rm const}\), contradicting stochasticity. The site set is infinite and unbounded by separation and the infinite reached dimension, since powers of a nonconstant smooth probe are linearly independent on a connected manifold.

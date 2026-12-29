@@ -1,0 +1,95 @@
+\chapter{RL. A rigidity obstruction for branching positive lifts}\label{ch:regular_lifts}
+
+\section{1. The class of lifts}
+
+Suppose that a countable set of locations \(Y\) carries a graph metric and that labels range over a triangulated lattice \(X=\mathbb Z^d\), \(d\ge1\). We use the ordinary coordinate edges for distances and, for chains, the fixed staircase triangulation of each unit cube. Its one-skeleton and the coordinate metric are uniformly equivalent. Consider three data:
+
+\begin{itemize}
+\tightlist
+\item
+  \(A\) is a connected bounded-degree graph of states, with two maps \(\pi:A\to X\) and \(f:A\to Y\). The label map \(\pi\) is Lipschitz. The location map \(f\) is regular, in the sense of bounded edge jumps and uniformly finite point fibers.
+\item
+  Each state \(a\) has positive weight \(w_a\). For every neighboring pair \(p,q\) in the coordinate lattice there are nonnegative weights on edges between the two fibers, with row and column sums exactly \(w_a\) at every incident state of those fibers. Some edge weights can be zero. No total mass normalization of a fiber is assumed. This is a family of positive transport couplings. We require a nonempty state set. In particular every lattice path lifts, one edge at a time, from any chosen state above its initial vertex.
+\item
+  For one fixed cube width, namely a single unit cube \(C=p+\{0,1\}^d\), the connected components of the induced graph on \(\pi^{-1}(C)\) have uniformly bounded diameters in \(A\). We will call this the one-cube condition.
+\end{itemize}
+
+For example, take a probability distribution on \(Y\) for each frequency, with uniformly bounded overlap of the sets where these distributions are positive and couplings supported at a uniformly bounded distance for each neighboring pair. Let the states be the positive incidences, joining them by edges of the couplings. One can work in any connected component. The location fibers are uniformly finite by the overlap, and every neighboring label can be reached. Even infinitely many locations per frequency are allowed. The one-cube condition is a further constraint on connectivity, absent from the coupling equations alone.
+
+\textbf{Theorem RL.} Suppose \(Y\) is the quasi-transitive one-skeleton of a complex satisfying the complex hypotheses of \hyperref[ch:regular]{RG} in dimension \(d\), with the filling and finite top-cycle conditions over the reals. If the first two conditions hold and \textbf{for each fixed radius} the components above lattice balls of that radius have uniformly bounded diameters, then a pointed limit of the states is quasi-isometric to \(Y\), and \(Y\) admits a large-scale Lipschitz quotient onto \(\mathbb Z^d\). More explicitly, there is a Lipschitz map \(g:Y\to\mathbb R^d\) and constants \(B,C<\infty\) such that for every \(y\in Y\), \(p\in\mathbb Z^d\),
+
+\ResearchDisplay{RL1}{%
+\exists z\in Y:\quad
+      d_Y(y,z)\le C(1+\|p-g(y)\|_1),\qquad
+                    \|g(z)-p\|_1\le B .
+}
+
+In particular there are no such lifts into \(\mathbb H_3(\mathbb Z)\times\mathbb Z^{d-3}\), \(d\ge3\), or any quasi-isometric graph. The conclusion also holds for a graph quasi-isometric to a torsion-free finitely generated nonabelian nilpotent group of Hirsch length \(d\). The cell maps of \textit{PT2} are one special situation. The present obstruction allows local monodromy, variable weights and unboundedly many states of a given label.
+
+The argument first needs the one-cube condition, and later a stronger bounded-component condition in order to compare tagged chains. We isolate exactly where it is used below.
+
+\section{2. The lifted fundamental cycle}
+
+Form a simplicial complex \(Z\) as the order complex of pairs \((C,U)\), where \(C\) is a cubical face in \(X\) (vertices and top cubes included) and \(U\) is a connected component of the graph induced by the states above its vertices. Order the pairs by simultaneous inclusion. Use only the positive coupling edges for these tags, so each component over a single vertex is a single state. Extra edges of \(A\) remain available for the ambient distances and the larger box component used in Section 3. Every component \(U\) has states over every vertex of its face by successive edge lifts. It is finite by the one-cube condition and bounded degree. Its total mass per vertex of \(C\) is independent of that vertex. Indeed all coupling edges inside this face starting in \(U\) end in \(U\), so summing the row and column conditions proves equality across each edge.
+
+The map \(p:Z\to X'\) forgetting the tag is simplicial, with \(X'\) the barycentric subdivision of the lattice cubes. Each top simplex of \(Z\) is a maximal flag of faces above a maximal flag in a unit cube. It is uniquely determined by this base flag and the starting state over its vertex, since increasing a face takes a component to a unique containing component. Give it the orientation of the projected simplex in the oriented Euclidean space. Give it coefficient \(w_a\), where \(a\) is this starting state. The sum \(\Omega\) of these oriented simplices with their weights is a locally finite real top cycle.
+
+To check this, deleting an intermediate face leaves two possible insertions. Their tags are forced by the lower component. The coefficients agree and orientations cancel on the common facet. Deleting the final face leaves the two adjacent cubes, again with equal coefficients. Deleting the initial vertex leaves an edge component and higher faces. The coefficient sum over the states at one end of the edge equals the sum at its other end by mass balance, proving cancellation there. Local finiteness follows because each state or component is finite and belongs to boundedly many lifts of incident faces.
+
+Choose one state \(a(C,U)\in U\) at each vertex of \(Z\). Vertices of a simplex have their chosen states within a fixed distance \(D\) of one another, using the one-cube hypothesis. We take \(D\ge1\). The projection \(p\) of a vertex and the label of its chosen state differ by a bounded distance.
+
+\section{3. A nonzero transfer near every state}
+
+Triangulate the target as in RG. If a quasi-isometry from the original location graph to this one-skeleton is needed, compose \(f\) with it. It preserves regularity. Use the construction of RG with the map from \(Z^{(0)}\) to \(Y\) obtained by applying \(f\) to each chosen state. The small component tags of the target chains now refer to \textbf{states in \(A\)}, joining them when their \(A\)-distance is at most \(D\). Use real coefficients. Thus for each scale \(R\ge R_0\) there is a chain map \(P_R\) on \(Z\) supported over such target tags, with \(R_0\) independent of \(R\). The tags have \(A\)-diameter at most \(D B_R\), with \(B_R=M\sup_y |B_Y(y,R)|\), by regularity. Every surviving simplex in \(P_R\alpha\) has a tag containing all chosen states of \(\alpha\). This holds also for the construction by first making an untagged chain map \(P\) and appending the tags. Each tagged vertex corresponds to a component of states. Here the filling conditions over the reals matter. Vanishing of finite top cycles follows over any field from the two-simplex incidence condition and connectedness of the dual graph.
+
+Use a return chain map \(Q_R\) to \(X'\), choosing at each tagged vertex the label of one state in its tag. Identify this label with the barycentric vertex of the corresponding zero-face. The labels in a tag have diameter \(O(B_R)\), and all facet tags contain the original tag. Inductively filling in \(X'\) gives a uniform support bound at each \(R\). The composition \(Q_R P_R\) and \(p\) are augmented chain maps on finite chains, and have a homotopy \(H_R\) controlled over the base, constructed by filling their difference on each simplex as in RG. In particular all entries of \(H_R\alpha\) lie in a fixed radius \(L_R\) about \(p(\alpha)\). There is no need to define \(p\) or \(Q_R\) on locally finite chains in this step.
+
+Fix a state \(a\). Take a large finite cubical box \(K\) about \(\pi(a)\) with boundary distance greater than \(L_R+10d+10\). In the graph induced by \(\pi^{-1}(K)\), take the component \(U_K\) containing \(a\). It has uniformly bounded diameter at this fixed \(R\), by the assumed diameter bound above balls applied to a containing ball. Thus \(U_K\) is finite. Restrict \(\Omega\) to the flags over \(K\) starting at states of \(U_K\), obtaining the finite chain \(\Omega_K\). Its boundary projects to the boundary of \(K\), by exactly the cancellations of Section 2. Its projection is the oriented box chain with a single positive coefficient, the total mass of \(U_K\) over \(\pi(a)\). This follows by chaining couplings inside \(K\).
+
+Since \(X'\) has no chains in degree \(d+1\), the identity
+
+\ResearchDisplay{}{%
+Q_RP_R\Omega_K-p\Omega_K=H_R\partial\Omega_K
+}
+
+holds in top degree, with an immaterial choice of sign for the homotopy. On a base simplex incident to \(\pi(a)\) the right side vanishes. Thus some tagged simplex carrying a nonzero coefficient of \(P_R\Omega_K\) contributes at this chosen simplex. For a fixed \(R\), the support bound for \(Q_R\) is also uniform over all states in a given tag. Increase the box size in advance to exceed this bound plus \(L_R+10d+10\) in boundary distance. All states in the contributing tag then have labels a fixed distance inside \(K\).
+
+One further point is needed here, because the tags used the \(D\)-power of \(A\). Enlarge the same boundary buffer also by \(D\operatorname{Lip}(\pi)+10d\). Paths in a contributing tag can be replaced by \(A\)-paths in \(\pi^{-1}(K)\), since their vertices lie within \(D\) of its states. So any flag contributing to that tag in the global \(P_R\Omega\) has its starting state in \(U_K\), and its whole unit cube lies in \(K\). The global coefficient therefore agrees with the nonzero local coefficient. All states in this tag lie within a bounded distance \(E_R\) of \(a\) in \(A\), independently of \(a\). The two uses of bounded component sizes were the one-cube control in constructing \(\Omega\), and this bound \(E_R\) at each fixed large \(R\).
+
+Consequently over balls centered within bounded distance of \textbf{every} state, the construction of RG supplies nonzero transfer data of any fixed radius. All the representatives can be taken in \(A\)-distance \(E'_R\) of that state. They lie in the selected large component containing representatives of the contributing small-scale tags. The projected radius, adjacency constant and cardinality cap are uniform independently of \(R\). Signs can be handled by orienting a target simplex once and propagating choices across adjacent facets. If the target has an orientation-reversing dual loop, a nonzero total cannot be propagated around it on the tested ball. Otherwise orient the simplices coherently there. Across every adjacent pair, orienting by propagation makes ordinary real totals agree within each tagged component, as in RG.
+
+\section{4. A pointed limit with no holes}
+
+Consider pointed limits of \(A\) marked by \(f\) and by \(\pi-\pi(a)\), where \(a\) denotes the chosen center. Recenter \(Y\) by graph automorphisms into a finite set of origins. All jump and cardinality bounds pass to the limit. The map \(\pi\) continues to lift every lattice path with one edge per step, since the property for one edge is local. The existence of balanced data of each fixed radius passes as well, even without passing the weights to the limit. Indeed the states used lie within \(E'_R\) and the numerical conditions on the selected data depend only on a finite list of distances and incidences, with finitely many possibilities under the fixed bounds. A real solution for one such pattern remains a solution for the same pattern in a pointed limit. One can use a finite set of base vertices for the target dual graph if the complexes have cocompact automorphism groups. If only the target graph is quasi-transitive, keep its recentered triangulation as a mark, passing to pointed limits of the marked target graph as well. The resulting complexes have the same bounds and dual graph comparison.
+
+For every such pointed limit there is a further recentering limit with a quasi-section \(s:Y\to A'\), with
+
+\ResearchDisplay{}{%
+d_Y(f's(y),y)\le C_0
+}
+
+where \(f'\) is the limiting location map. Use the extraction of \textit{PD2} with real coefficients. The proof needs only a nonzero total and equality of signed contributions within distance components. At a split into at least two nonzero totals, at least one differs from the full total, so either side of its isolating cut has nonzero total. The argument applies on dual balls of the limiting target and composes with the bounded-distance one-skeleton to dual-graph map. In particular \(C_0\) depends \textbf{only} on the fixed projection error and this last bounded distance, independently of the resulting edge bound of the section.
+
+For any pointed limit let
+
+\ResearchDisplay{}{%
+N=\sup_{y\in Y}\#(f')^{-1}(B_Y(y,C_0)).
+}
+
+It is an integer bounded by the original fiber and volume bounds. Choose a pointed limit minimizing \(N\) among all recentering limits, including further iterated limits. The latter are again recentering limits by diagonal extraction, and \(N\) cannot increase under these limits. Pass once more to obtain the quasi-section above while retaining minimality.
+
+If \(s(Y)\) is not coarsely dense, choose new centers at distances tending to infinity from it in \(A'\). In any resulting limit the corresponding value of \(N\) is at most \(N-1\). Indeed a finite collection of \(N\) vertices over a single \(C_0\)-ball in the limit would stabilize back near these centers. Over the same ball there is one more vertex given by \(s\) of its center, outside every such neighborhood. This is impossible. Thus the quasi-section is coarsely onto. Taking \(g=\pi' s\) gives (RL1). To see this, lift a shortest lattice path from \(\pi's(y)\) to \(p\) and choose \(s(z)\) a bounded distance from its terminal state. The lower quasi-isometry inequality for \(s\) bounds \(d_Y(y,z)\) as required.
+
+\section{5. The nilpotent target}
+
+For a nonabelian torsion-free nilpotent lattice of Hirsch length \(d\), take its cocompact contractible Lie model with a lifted finite triangulation. In particular the real filling assumption is satisfied, and no orientation problem arises. A map as in (RL1) transfers by quasi-isometry to a map on the group. On rescaling by radii tending to infinity, (RL1) gives a Lipschitz quotient from its asymptotic cone to \(\mathbb R^d\). Explicitly use a dense countable subset of the limiting metric space, choose approximating points and extract convergent rescaled values after subtracting the value at the origin. Extend the map by the common Lipschitz bound. The witnesses in (RL1) for approximating lattice points stay in bounded rescaled balls and hence admit converging subsequences. The fixed additive errors disappear. This proves the uniform ball-surjectivity estimate at every limit point.
+
+The cone is the graded Carnot group of the nilpotent lattice with a left-invariant sub-Finsler metric. By Pansu differentiability, a Lipschitz quotient to \(\mathbb R^d\) has a surjective graded homomorphism as its derivative at almost every point. Indeed the rescaled maps at a differentiability point have the same ball-surjectivity estimate, and compactness passes it to the derivative. Every homomorphism to the additive Euclidean group kills the commutator. The first layer has dimension strictly smaller than \(d\) for a nonabelian nilpotent group of Hirsch length \(d\). This is a contradiction. For the two cited geometric facts see \href{https://arxiv.org/pdf/1704.06999}{Cohen and Pengitore, Sections 2--3}. In the Heisenberg product the cone is directly the real Heisenberg product with its dilations. This proves the nilpotent assertion. \(\square\)
+
+\section{\texorpdfstring{6. Removing the large-box hypothesis in degree \(d+1\)}{6. Removing the large-box hypothesis in degree d+1}}
+
+\textbf{Theorem RL2.} Suppose \(Y\) is quasi-isometric to a nonabelian torsion-free nilpotent lattice of Hirsch length \(d\) and growth degree \(d+1\). Then even under the one-cube condition alone, the lifts of Section 1 do not exist. It suffices that the one-cube condition hold for components \textbf{using just the coupling edges}. Moreover each coupling may be signed real with absolutely summable rows and columns, provided every state has positive finite marginal weight over every adjacent pair involving its label.
+
+\textbf{Proof.} Apply \hyperref[ch:nil_collapse]{NC} at each desired fixed label radius \(T\). It gives an integer \(r(T)\) such that from every state one can reach within distance \(r(T)\) a state \(a\) whose component over the label ball of radius \(T\) about \(\pi(a)\) has diameter less than \(r(T)\). Take \(T\) large enough to contain the box needed for Section 3 for the chosen scale \(R\), centered at its selected state. The component \(U_K\) there has bounded diameter. Thus the required small tagged data at each finite radius are available a bounded distance from every state. Their distance bound increases by the finite offset \(r(T)\). This suffices for Section 4. At no point are signs of individual edge weights used. A positive marginal guarantees a nonzero incident coupling edge and hence path lifting. Finite-component mass balance follows by summation over the finite components. This proves the result. \(\square\)
+
+In particular the existence of a single uniformly light model of the incidence map is a stronger hypothesis than needed for exclusion. A putative exact lift in this target class must allow arbitrarily long components over even one-cube label sets. This obstruction concerns the actual coupling graph, so unused long edges inserted into a larger ambient graph cannot evade it.

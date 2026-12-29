@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Two dimension problems at fixed spacing},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Two dimension problems \quad 28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Spectral observations and discrete geometry}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\linespread{1.075}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{.56em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rd}[1]{\par\smallskip{\color{accent}\sffamily\small\textbf{Proofs}\enspace #1\par}}
+\newcommand{\lead}[1]{{\color{ink}\bfseries #1}}
+
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Two dimension problems at fixed spacing\par}
+\vspace{.55em}
+{\large\itshape Five observations at several times and compact errors on a flat torus\par}
+\vspace{.8em}
+
+\lead{How many discrete coordinates are forced by what we can measure?}
+On one fixed product of spheres, three coordinates suffice for five observations at two independent times. The sixth forces at least seven. At rational time rank two the universal minimum through five observations is still either three or four. For all orders with compact multiplication errors on the first square four-torus band, the minimum lies between thirteen and fifteen. We resolve several sharp variants and derive restrictions on the models that could close either gap.
+
+\section*{Results at a glance}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.63\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}@{}}
+\toprule
+\textbf{Requirement} & \textbf{Conclusion}\\
+\midrule
+Five observations on a fixed product $S^2\times S^2$ with an embedding band, at any finite time rank $r$ & Exactly $r+1$ coordinates\\
+Six or seven observations on the same product & At least $3r+1$\\
+Eight observations on the same product & No finite placement\\
+Five observations on the smooth torus of Theorem RX, for every finite rank-two time list & Exactly 3 coordinates\\
+The same RX data with simultaneous smoothing requirements $(s_j,p_j)$, $s_j>0$, $p_j>2$ & 3 if $\inf_j s_j/(1-2/p_j)>0$, otherwise 4\\
+Five observations on arbitrary closed smooth four-manifolds at a fixed rank-two list & 3 or 4 in the worst case\\
+All orders, first square four-torus band, one step, compact multiplication errors & 13 to 15 coordinates\\
+The same compactness condition, measuring graph ball sizes instead & A model with $|B_r(x)|\asymp r^{14}$ uniformly in $x$\\
+\bottomrule
+\end{tabular}
+
+\subsection{Which dimension?}
+In a Euclidean comparison the sites form a separated subset of $\R^n$ at some prescribed minimum spacing $a>0$. All steps have a common finite jump bound. The least such $n$ is the placement dimension. A placement gives a uniform upper volume bound by packing. The reverse implication can fail, including for the graph constructed here.
+
+A graph may also be studied on its own, with one positive length on each edge. We make explicit when a statement uses only an upper bound on graph balls. Every comparison in the report uses fixed measurements and fixed steps. All limits of estimates are tests of a single system, with its elementary scale held fixed.
+
+\rd{This report follows the earlier overview. The accompanying proof volume is numbered continuously. Chapters 244--357 give the new arguments and their internal reviews.}
+
+\newpage
+\section{What five observations determine}
+
+Let $L$ be the nonnegative Laplacian on a closed connected smooth four-manifold with probability volume. Fix the entire spectral band $V$ through $\Lambda$, containing $1$ and a nonconstant function. Write $K_t=e^{-tL}$. A record consists of the multilinear forms
+\[
+   \big\langle 1,M_{f_1}K_{s_1}M_{f_2}\cdots
+                   K_{s_{j-1}} M_{f_j}1\big\rangle,\qquad f_i\in V .
+\]
+For $j\le5$, each gap is any nonempty composition of the prescribed steps. Their positive times $t_i$ span a two-dimensional vector space over $\mathbb Q$. We require one common model for all words including all orders of the steps.
+
+On the discrete side, reversible Markov operators $P_i$ share a probability law $\pi$ with strictly positive site masses. One unknown unital band isometry supplies all bounded representatives $g_f$. It must identify the whole cutoff of $P_i$ on $[e^{-t_i\Lambda},1]$, including its action. Sites and continuum points have no prescribed correspondence.
+
+\subsection{Reconstruction by the measured inner products}
+Write $E_\lambda$ for the spectral projection of $L$. Define
+\[
+ Z_\lambda=\Span\{E_\lambda(fh):f,h\in V\},\qquad
+ \HH_2=\bigoplus_\lambda Z_\lambda,\qquad
+ A_f=\Pi_{\HH_2}M_f|_{\HH_2}.
+\]
+The span of positively propagated pairs is dense in $\HH_2$. To isolate an energy use powers of one heat step, successively removing lower energies and dividing by the desired multiplier. Four observations give all inner products between these pairs. For band eigenfunctions the outside heat factors are nonzero known scalars. This determines a unique isometry into each chosen comparison, satisfying
+\[
+ U K_s(fh)=P_\alpha(g_f g_h),\qquad P_iU=UK_{t_i}.
+\]
+Here $\alpha$ is any composition of total time $s$. The central letter of a five-factor word gives $U^* M_{g_f}U=A_f$ by density. The reverse calculation recovers every measured word from these identities and the band action.
+
+\subsection{Where information is missing}
+Let $\Pi=UU^*$. The component $(I-\Pi)M_{g_f}U$ remains unconstrained by this compression alone. Its squared norm enters a longer record. Any argument that transports the entire multiplication operator must supply another hypothesis or derive that extra equality.
+
+\rd{\chap{15, 22--29, 250, 252}. The upper construction in Chapter 22 uses generators $2\sigma_a$ before its final squaring step.}
+
+\newpage
+\section{An exact threshold on one smooth four-torus}
+
+\result{Theorems RX and EM.} There exists a metric of Gevrey order three on $\T^4$ and a complete finite band such that the following rule holds for that band and every larger complete finite band. The metric works simultaneously for every finite positive list of rational rank two. For any collection of requested norm bounds
+\[
+       Ue^{-s_j L}:\HH_2\longrightarrow L^{p_j}(\pi),
+       \qquad s_j>0,\quad 2<p_j\le\infty ,
+\]
+the minimum placement dimension is
+\[
+ \boxed{\quad
+ n_{\min}=\begin{cases}
+       3,&\displaystyle\inf_j\frac{s_j}{1-2/p_j}>0,\\[4pt]
+       4,&\displaystyle\inf_j\frac{s_j}{1-2/p_j}=0 .
+ \end{cases}\quad}
+\]
+An empty collection has infimum $+\infty$. Each requested operator must be bounded. The constants may depend on the request. The operator acts on the smooth side before the forced isometry, so no extra microscopic times are required.
+
+\subsection{The slope is necessary}
+Write $x=1-2/p$. In any cubic-growth model, the Fourier construction yields arbitrarily large scales $X$ and a unit vector $v$ of energy at most $C_0X$ with
+\[
+ \|\mathbf1_{B_{\lfloor a_0X\rfloor}^c}gUv\|_2
+                  \ge c\sqrt X\,e^{-X^{5/6}} .
+\]
+Here $a_0>0$ is fixed after the model is chosen and is independent of $p$. The gap of a lazy step gives an exponentially small exterior stationary mass. H\"older's inequality and boundedness of $g$ imply $\log\|Uv\|_p\ge c_1xX-X^{5/6}-O(1)$. Any requested bound gives an upper estimate $s C_0X+O_{s,p}(1)$. Consequently $s\ge c_2 x$ with a common positive $c_2$.
+
+\subsection{Why the same bound suffices}
+RX excludes a plane and supplies a three-dimensional comparison with an $L^\infty$ bound at any one chosen time $b>0$. For $b$ below the displayed infimum, complex interpolation between $U$ and $Ue^{-bL}$ gives the required $L^{2/(1-x)}$ bound at $bx$. Subsequent heat contraction handles all larger times. RX supplies a four-dimensional model bounded into $L^\infty$ for every positive time.
+
+\rd{\chap{244--246, 276, 287, 298}. The exact rule is for this explicit source.}
+
+\newpage
+\section{How much regularity can vary within the record}
+
+For the same RX data define a function on $[0,1]$ by
+\[
+ S_U(x)=\inf\{s\ge0:\ Ue^{-sL}\text{ is bounded from }\HH_2
+                       \text{ to } L^{2/(1-x)}(\pi)\},
+\]
+with exponent infinity at $x=1$. All finite Lipschitz functions arising this way in three dimensions have an exact description. They are the convex functions $S$ of that class with $S(0)=0$ and $\inf_{x>0}S(x)/x>0$. Each can be attained with boundedness at every threshold. For instance $S(x)=x+x^2$ occurs.
+
+\subsection{How the construction prescribes a function}
+Interpolation of each energy vector's norms gives convexity after an arbitrarily small extra heat time absorbs the polynomial eigenvalue count. For the converse use the supporting-line representation
+\[
+      S(x)=\max_{b_-\le b\le b_+}\{bx-A(b)\},\qquad
+      A(b)=\max_{0\le y\le1}(by-S(y)).
+\]
+A sparse sequence of active directions is split between a main component and additional cells. Along subsequences of energy $\lambda$ the cell mass contributes logarithmic rate $bx\lambda$, and the inserted coefficient contributes $-A(b)\lambda$. A summable factor permits attainment at the boundary. Orthogonality within the cell recovers the lower bound without cancellation. The construction keeps the cutoffs and all five-factor data. Section 4 extends this construction to all convex profiles.
+
+\subsection{What happens for typical metrics}
+A different theorem on any fixed closed smooth four-manifold uses an arbitrarily slowly increasing finite function $H(X)\to\infty$. For a residual set of metrics depending on $H$, any cubic-growth comparison must, for each $\delta>0$, have arbitrarily large $X$ at which a fraction at least $1-\delta$ of the positive eigenlines through $X$ satisfy
+\[
+   \|\mathbf1_{B_{\lfloor a_0X^2\rfloor}^c}gU\phi_i\|_2>X^{-H(X)} .
+\]
+Here $a_0>0$ can depend on the model and $\delta$. In particular taking $H(X)=\log(2+X)$ forces quadratic logarithmic costs in $L^p$ for each fixed $p>2$ along these cuts. Each separate active square direction still belongs to every finite $L^p$ for bounded observed labels.
+
+\rd{\chap{245--246, 254--255, 276, 280, 287, 298}. The explicit metric and the residual statements have separate quantifiers.}
+
+
+
+\newpage
+\section{All possible smoothing profiles on this torus}
+
+\result{Theorems XP and XPF.} For the data of RX the exact set of three-dimensional profiles consists of the functions $S:[0,1]\to[0,\infty]$ satisfying
+\[
+  \boxed{S(0)=0,\qquad S\ \text{convex},\qquad
+                 S(x)\ge cx\ \text{for some }c>0\text{ and all }x.}
+\]
+Convexity has its extended-real meaning. Each finite threshold can be attained in one model. This remains true on the full cubic lattice with all nearest neighbors, positive loops, and a uniform positive floor on the nonzero probabilities of the prescribed steps.
+
+\subsection{A discontinuous example}
+Take $S(x)=x$ on $[0,1)$ and $S(1)=\infty$. Every finite $p>2$ then works at time $1-2/p$ in the same model, while no finite time supplies an $L^\infty$ bound. The divergence occurs at the last exponent. In contrast, a uniform bound on the requested norms as $p\to\infty$ would pass to the limit on every finite set of sites.
+
+\subsection{How to protect the measured low moments}
+Choose lines $b_jx-a_j$ whose limsup equals $S(x)$ and which eventually lie below it at every fixed point of its finite domain. Supporting lines handle the interior. A sequence of steeper lines converging at the last finite endpoint allows an upward jump there.
+
+On a sparse group of energies near $T$, split off a coefficient $\epsilon e^{-a_jT-T^{9/10}}$. Send one linear combination to distance proportional to $b_jT$. Its last row annihilates all prescribed low columns after multiplication by monomials of the two heat values through a chosen degree. Delay the first mixing of rows until that single row has come back. The remaining path coordinates fit in radius $O_j(T^{3/4})$ by triangular waves. At most twenty added slots share a cell. This leaves the low data and the probability floor intact.
+
+A family admits one jump bound precisely when its profiles admit a common positive lower slope. Even the stationary masses, labels and supports may be shared. For any $\epsilon>0$, all transition probabilities of all nonempty mixed products can be kept within factors $e^{\pm\epsilon}$ across that family.
+
+\rd{\chap{303--308}. Relative closeness concerns every product. The absolute floor concerns the original finite list of steps.}
+
+\newpage
+\section{Attainment at the boundary}
+
+A profile is an infimum. Boundedness at the infimum is additional information. For a finite strictly convex Lipschitz profile $S$ as above, consider
+\[
+  E_U=\{x\in[0,1]:\ Ue^{-S(x)L}:\HH_2\to L^{2/(1-x)}(\pi)
+                                         \text{ is bounded}\}.
+\]
+As before use $p(1)=\infty$.
+
+\result{Theorem XB.} The possible $E_U$ are exactly the countable unions of relatively closed sets in $[0,1]$ containing zero in the union. They occur on the same smooth four-torus for the same record and the same threshold function. The constructions retain commuting positive semidefinite transitions, complete cutoffs and a uniform positive lower bound for the nonzero transitions of the list.
+
+For example, with $S(x)=x+x^2$, boundedness at time $S(x)$ can hold precisely at rational $x$. It can also hold everywhere or only at zero. Above the graph, all three models have the boundedness in question.
+
+\subsection{Why this is the precise topological condition}
+The norm at the threshold is a supremum of continuous tests, obtained by using finite spectral inputs and finite site restrictions. Its sublevel sets are closed. Conversely write the desired set as an increasing union of closed sets $F_k$. Outside each $F_k$ select compact test layers with slightly larger open neighborhoods. Give these layers height $k$. A point in the union is exposed to only bounded heights. A point outside is exposed to arbitrarily large heights.
+
+For the support line at $y$ of slope $b(y)$, the difference from the graph at $x$ is at most $(x-y)(b(x)-b(y))$. Partitioning the values of $y+b(y)$ into intervals of size $T^{-1/2}$ therefore needs only $O(\sqrt T)$ contacts to achieve error $1/T$. At each contact a finite group at energies in $[T,2T]$ realizes the chosen height, up to a constant in the logarithm of the norm. The groups occupy disjoint sets of cells, so their contributions to the operator norm combine by a supremum. Their offsets cost $O(T^{11/12})$ in the two remaining coordinates. The first coordinate sets the desired inverse mass to within a constant factor.
+
+\subsection{The complete domain criterion}
+Theorem XA also covers affine pieces, infinite thresholds and endpoint jumps. In the strip $0\le x\le1$, $s\ge0$, the possible sets of pairs $(x,s)$ giving boundedness are exactly the convex $F_\sigma$ sets containing $(0,0)$, upward closed in $s$ and contained in $s\ge cx$ for some $c>0$. Here $F_\sigma$ means a countable union of closed subsets of the strip. Equivalently, for any allowed profile the attained boundary set must contain zero, be $F_\sigma$, lie in the finite domain, and intersect each affine segment in an interval, allowing empty intersections. These conditions suffice.
+
+\rd{\chap{315--318}. The two-parameter domain refers to one fixed RX record.}
+
+\newpage
+\section{Three-coordinate constructions and a counterexample}
+
+\result{A scalar test.} Suppose $V=\Span\{1,f\}$, $A=A_f$. Let
+$d_\mu(R)=\|\Pi_{Z_\mu}A\Pi^{\HH_2}_{1+L<R}\|$. A sufficient condition for three coordinates is that for some fixed $C,b>0$ and an unbounded sequence of $R$,
+\[
+ \#\{\mu:R\le1+\mu\le T,\ d_\mu(R)>e^{-T}\}
+                  \le CR^b(1+T)\qquad(T\ge1).
+\]
+Two separate families of paths serve a sparse energy list and the small columns of its complement. An isometric two-by-two compression realizes arbitrary interaction between the lists for this scalar test. The result has commuting positive semidefinite transitions on the entire lattice.
+
+\subsection{Allowing unbounded ranks}
+For a finite tuple $A^p=A_{f_p}$ use dyadic shells $H_j$ at energies $1+\lambda\in[E_j,2E_j)$, $E_j=2^j$. A sufficient decomposition on the high shells is $A^p=D^p+B^p+Y^p+Z^p$. In a common energy basis, $D^p$ may be bounded diagonal. Chapter 288 also allows bounded-dimensional fibres with a finite list of internal energy offsets. Each $B^p_{jk}$ maps between fixed subspaces $W_k,W_j$ of uniformly bounded dimension and vanishes on $W_k^\perp$. The entries of $Z^p$ connect only equal or adjacent shells. A sufficient count for the other terms is
+\[
+ \sum_{\substack{p,\,j\le k,\,l\ge1\\s_l(Y^p_{jk})>e^{-t}}}
+     E_k^3+\#\{(p,i,i'):i\le i',\ |Z^p_{ii'}|>e^{-t}\}
+                         \le C(1+t)^3 .
+\]
+Every listed singular direction and entry is realized, including the infinite remainder. Hidden transitions need not commute.
+
+\subsection{Why these decompositions cannot settle the universal question}
+On a residual set of metrics with a cyclic square, compress $M_f$ to $[aE,bE]$ with $0<a<b$. In dimension four, subtract any matrix sending each input eigenvector to at most $k$ output energy levels, with $k$ fixed. At least $cE^2$ singular values of the difference stay above a fixed positive constant. This survives rank-$o(E^2)$ corrections. The summable remainders above have norm tending to zero on high shells. Hence this construction misses those generic targets. The obstruction concerns the proposed decomposition.
+
+\rd{\chap{247--250, 277--278, 288--289, 298--299}.}
+
+\newpage
+\section{One four-manifold for every rational time rank}
+
+\result{Theorems NM and NR.} There exists one smooth metric on $S^2\times S^2$ with a complete band $V$ through energy five whose values embed the manifold. Its active pair count is asymptotic to one quarter of the full Weyl count. For every nonempty finite list of positive times with rational rank $r$,
+\[
+  \boxed{n_{\min}(\text{through five})=r+1 .}
+\]
+The metric and band are fixed before the list. The model may depend on that list. At rank two this gives an unrestricted minimum of three with order $E^2$ active energies through $E$. At ranks three and above it is one less than the worst-case minimum for smooth four-manifolds.
+
+\subsection{Why the density is one quarter}
+Perturb the round metric by a small even conformal density on the two-sphere. In each factor the unit and its first three odd eigenfunctions form the low band. The first square can be made nonzero on every even eigenline. Each factor's pair space then consists of all even functions plus its first odd triple. Choose a relative scale close to one to separate all sums of active energies. The product band is the entire tensor product of the two four-dimensional bands. Its two odd triples already separate points.
+
+The even-even sector is the function space on the product of two antipodal quotient surfaces, with one quarter of the product volume. The sectors involving a low odd triple add only $O(E)$ directions to the count.
+
+\subsection{How to obtain the upper bound}
+Each factor has a finite-rank compression of each odd multiplication, by parity. On the product, multiplication in one factor alone has infinite rank because of the other factor's identity. A separate moving orthonormal basis in each factor makes the first heat banded and places the finite lists of multiplication vectors at the beginning. A shared scalar path for each remaining generator implements its heat. Adjusting the final edge makes the normalized amplitude at the opposite end identical for every tensor mode. That common amplitude allows exact fifth compression there. The two row indices and $r-1$ path indices supply $r+1$ coordinates.
+
+\rd{\chap{319--324, 339--341}. The Gevrey-32 version in Chapter 319 addresses rank two. For the simultaneous statement we choose a smooth density.}
+
+\newpage
+\section{The volume forced by a fifth observation}
+
+For the preceding simultaneous example, the metric can be chosen to obey a quantitative strengthening. At any center of a comparison and every sufficiently large radius $D$ in the union graph,
+\[
+                    |B_D|\ge cD^{\,r+1/2}.
+\]
+For $r\ge2$ the exponent improves to $r+2/3$ at arbitrarily large radii. It holds at every sufficiently large radius if one independent ratio has finite irrationality exponent. For $r=2$ these exponents are $5/2$ and $8/3$. Both force three Euclidean coordinates. The proof does not assert that either real exponent is optimal.
+
+\subsection{Obtaining frequency intervals at every large dyadic scale}
+Use even spherical polynomials of degree at most $B^2$ and independent perturbations of norm at most $e^{-8\log^2 B}$ on dyadic scales $B$. The series converges in every smooth norm. In each of order $B$ separated spectral intervals near energy $B^2$, one perturbation direction changes a smooth spectral cutoff of the first eigenfunction's squared gradient with speed bounded below.
+
+The comparison on a line of perturbations uses a finite difference of two smooth spectral cutoffs, bounded by Fourier inversion and the differentiated unitary groups. Conditioning on all other dyadic scales, the set of bad parameters on that line has tiny length. The sum of failure probabilities is finite. Consequently one fixed density works at every sufficiently large dyadic scale, with no randomness in the model.
+
+\subsection{Counting the translated inputs}
+An additional gap and visibility argument gives order $B^2$ individual even lines in the same frequency range. One positive step recovers this many independent second-sphere directions from the corresponding square, at cost at most $e^{C B^4}$ by exponential interpolation. At graph radius of order $B^4$ the stationary tail pays this cost. Multiplication in the first factor supplies many higher separated spectral intervals, each seeing the same input space. The variation bound for vector exponential polynomials then forces all its order-$D^r$ translates to be independent after truncation.
+
+At selected scales two independent times give the same number of inputs at cost $e^{C B^3}$, yielding the improved exponent. This use of several sums changes the interpolation cost without changing the observed band.
+
+\rd{\chap{320, 324, 339--348}. The fourth-order minimum on this product lies between $r$ and $r+1$ for $r\ge2$.}
+
+\newpage
+\section{Why a sixth observation forces at least seven coordinates}
+
+The same smooth product used in Section 7 has the following bounds. The factor metrics, embedding band and finite time list remain fixed. Write $r$ for the rational rank of the list.
+
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}p{.35\linewidth}p{.3\linewidth}p{.24\linewidth}@{}}
+\toprule
+\textbf{Orders measured} & \textbf{Minimum dimension} & \textbf{Rank two}\\
+\midrule
+Through four & $r$ or $r+1$ & $2$ or $3$\\
+Through five & $r+1$ & $3$\\
+Through six or seven & At least $3r+1$ & At least $7$\\
+Through eight or more & Infinite & Infinite\\
+\bottomrule
+\end{tabular}
+
+\subsection{What is gained at the sixth factor}
+Pairing two propagated triples now recovers an isometry $U$ on the whole smooth Hilbert space. If $b$ is an observed letter with discrete representative $g_b$, one has
+\[
+                 P_tM_{g_b}U v=U K_t M_b v
+                                      \quad(v\in\HH_2).
+\]
+This gives an exact adjoint relation on the site rows. Let $E_i,O_i$ denote even and odd functions on sphere $i$. Choose the first odd eigenfunctions $f,h$ on the two spheres, and let $G=\Span\{h\}$. Begin with the projections of site rows onto $O_1\otimes G$. The first adjoint sends these into $E_1\otimes G$ after a heat and multiplication by $f$. Projection from $E_1\otimes O_2$ onto that smaller space is onto at the level of projected row spans. The second adjoint, using $h$, then gives a family in $E_1\otimes E_2$.
+
+At each of the two stages the translates of the new space by the $\binom{D+r}{r}$ distinct time sums of degree at most $D$ are independent. The reason is a heat-range obstruction on the individual spheres. If $u$ and $f u$ are heat vectors at any positive times, $u$ must be constant. An odd input therefore vanishes. In a putative relation, canceling its smallest time shows that the corresponding new vector would have to be a heat vector. This proves independence, without any spacing assumption on the sums.
+
+\rd{\chap{349--355}. The sixth factor gives the displayed identity on $\HH_2$. Extending it to the entire triple space requires further observations.}
+
+\newpage
+\section{The starting rank and the eighth factor}
+
+\subsection{The initial odd sector costs another family of translates}
+To get a growing input space in $O_1\otimes G$, use first-factor even inputs tensored with $h$, and all three observed first-factor odd coordinates. Their differentials span the cotangent space uniformly, since the triple embeds the first sphere. For any normalized positive even input, the sum of the squared norms of the three gradient pairings is bounded below. High-frequency tests can therefore see the entire growing input space when the three outputs are considered together.
+
+The test uses ordinary polynomials on narrow output windows. A linear dependence of the translated truncated columns yields a vector exponential polynomial with a controlled number of changes of direction and of derivative signs. On a suitable window its normalized direction has a polynomial approximation with error exponentially small in the square of the logarithm of the frequency. A conditional perturbation argument gives a larger lower bound for the same test. Thus the translates are independent.
+
+With the two further stages of Section 9, the rank at radius $4D+2$ is bounded below by
+\[
+                    \frac{k-1}{3}\binom{D+r}{r}^{\!3},
+\]
+where $k$ is of order $D^{1/2}$ at every large scale and can be of order $D^{2/3}$ along an unbounded sequence for independent times. This gives $D^{13/2}$ and $D^{20/3}$ at rank two. Neither bound proves that a seven-coordinate model exists.
+
+\subsection{At eight the multiplication identity holds on the triple space}
+Now one can apply the adjoint repeatedly without any parity projection. The factor heat-range test uses a density that is analytic on no round coordinate patch. The product rule would otherwise recover the density as a quotient of expressions in heat vectors and their first derivatives, and the elliptic derivative estimates force analyticity on a disk.
+
+On the additional probability-one nonresonance event of Chapter 356, the factor word span from a nonzero input has dimension at least $2\cdot4^{D-1}+2$ at length $D\ge1$. Chapter 357 treats arbitrary tensor inputs, giving
+\[
+              |B_D(o)|\ge(2\cdot4^{D-1}+2)^2 .
+\]
+All finite separated Euclidean placements have polynomial upper growth. This rules them out at order eight on the very same target.
+
+For context, \href{https://arxiv.org/pdf/2610.40859\#page=17}{F\"urst, Hekkelman and Leimbach, Theorem 20} prove generic spectral nonresonance over the space of smooth metrics. Chapter 356 verifies the event separately for the particular probability law with antipodal symmetry on each factor. The product itself has additive resonances.
+
+\rd{\chap{349--357}. The exponential count is a lower bound on sites. Equality of the minimum smooth word-span count does not provide an atomic construction.}
+
+\newpage
+\section{A lower bound on what the pair projection must do}
+
+For each prescribed rank-two list there is a smooth four-torus with simple spectrum and a cyclic first square for which the following restrictions hold. This is the source of Theorem TX, chosen separately from RX. Write $f$ for its first normalized nonconstant eigenfunction and $g$ for the bounded representative. In column notation put
+\[
+  W=(P_u M_g P_s g^2)_{u,s},\qquad
+  V'=(K_u M_f K_s f^2)_{u,s}.
+\]
+The times abbreviate specified compositions. The records imply
+\[
+       U^*W=V',\qquad W^*W-(V')^*V'=W^*(I-\Pi)W\ge0 .
+\]
+The difference consists of sixth-order discrepancies after nonzero outside factors have been removed. Five observations determine the projected columns but leave this difference free.
+
+\subsection{Rank and spatial transfer}
+At accuracy $e^{-T}$ the propagated pair family admits approximants of dimension $O(T)$. After an extra multiplication and propagation the rank bound is $O(T^{3/2})$. The second order is achieved on the TX source along a sequence of cuts. The proof uses two groups of sums of the prescribed times and separated Fourier perturbations. Rational approximants to an independent ratio supply the spacings at the chosen scales.
+
+Let $\chi_D$ be the ball projection from any fixed site. If $|B_D|=O(D^3)$, there are arbitrarily large integers $D$ and $c,C>0$ for which, simultaneously at every smooth time $s\ge0$,
+\[
+ s_{\lfloor cD\rfloor}\!
+ \left((I-\chi_D)Ue^{-sL}U^*\chi_{\lceil CD^{2/3}\rceil}\right)
+                    \ge e^{-C(D^{2/3}+s\sqrt D)} .
+\]
+At $s=0$ this is a statement about $\Pi$. The outside rank cannot be explained by a fixed number of exceptional modes. At $s\ge D^{1/6}$ ordinary Weyl counting gives the matching order in the exponent. At zero, imposing decay faster than $e^{-C D^{2/3}}$ for every $C$ across a fixed fractional gap, after removal of $o(D)$ directions, makes the worst-case minimum four. A separate four-dimensional model attains the borderline rate on the same data.
+
+\rd{\chap{29, 251--254, 279}. One metric works for a prescribed countable family of lists if the successful sequences may vary.}
+
+\newpage
+\section{Two tests on unmeasured transition directions}
+
+Let $\HH_{\rm hid}=(I-\Pi)L^2(\pi)$ for the TX source. It reduces all the transitions. Both tests below are necessary in a hypothetical cubic model, with a spectral gap above off constants for a listed step. Complete cutoffs supply that gap.
+
+\subsection{A discrepancy that cannot become compact}
+For independent times set $A=P_1^2$, $B=P_2^2$, $\xi=t_2/t_1$ and $C=B-A^\xi$. The discrepancy vanishes on the measured space and on the common kernel. Remove both to obtain $\HH_*$. Then
+\[
+       0\in\sigma_{\rm ess}(C|_{\HH_*}),\qquad
+       \|C|_{\HH_*}\|_{\rm ess}\ge\eta>0 .
+\]
+In fact on annuli of inner and outer radii $r/4$ and $r$, the compression has $cr$ singular values at least $\eta/2$ along a sequence. At other scales the average $(A+B)/2$ has at least $cD$ hidden directions in $[e^{-M\sqrt D},bD^{-2/3}]$. The latter intervals exclude zero. Adding a common kernel cannot supply the directions. No commutation of the hidden steps is used.
+
+\subsection{Polynomial tests at the origin}
+Set $H$ equal to the average of the squared steps, or of the steps themselves when all are positive semidefinite. Let $E_D$ denote its hidden projection onto $[e^{-M\sqrt D},bD^{-2/3}]$. At arbitrarily large $D$, for every independent pair and every real polynomial $p$ of degree at most $aD^{1/8}$ with largest absolute coefficient one, one has
+\[
+    s_{\lfloor c D\rfloor}\big(E_D p(P_i,P_j)E_D\big)
+                        \ge e^{-C D^{2/3}} .
+\]
+Use the order $P_i^u P_j^v$ in each monomial. A Chebyshev filter retains the smooth measured directions needed for the projection bound while suppressing the rest of the high spectrum. Exact locality forces a contribution from the hidden part.
+
+For commuting transitions the hidden joint spectrum near zero cannot be confined to the zero set of any nonzero real-analytic germ in the two chosen coordinates, even up to finite-dimensional exceptions. The irrational-power graph itself need not be analytic at zero. The first test covers that case.
+
+\rd{\chap{256, 280, 290--291, 299}. No additional heat responses are postulated.}
+
+\newpage
+\section{What a successful cubic model must accommodate}
+
+\subsection{A count of independent matrix entries}
+Take $N$ positive spectral lines in a generic simple spectrum. One measured first multiplier on these lines has $N(N+1)/2$ entries on and above its diagonal. The finite moment submersion theorem implies that these numbers are algebraically independent over the rationals on a residual set. Cyclicity of the square puts all these entries in the measured data.
+
+Suppose the images of the $N$ lines occupy just $m$ slots, and the heat and multiplier matrices have bounded degree. A finite local heat compression has only $O(m)$ real entries available as parameters. Its measured eigenvalues are algebraic over these entries. Even allowing arbitrary hidden multiplicities, solving the eigenvector equations adds at most $m$ free parameters in total because distinct eigenvalues have independent eigenspaces. The measured multiplier matrix therefore forces
+\[
+                 m\gtrsim N^2\asymp E^4
+\]
+for a shell of energy $E$ in dimension four. A cubic placement within radius $O(E)$ has only $O(E^3)$ slots. With infinite support a quantitative version still leaves order $E^2$ independent directions outside any such ball. These ranks say nothing about the amplitudes of the escaping parts.
+
+\subsection{Why stable rank alone is also insufficient}
+For the TX source a commuting five-coordinate comparison can have only linear stable rank among all bounded affine combinations of central lifts, even allowing large cancellations. The uncompressed translated columns attain cubic stable rank at exponential accuracy. Their measured projection has order at most $D^{3/2}$. Thus one cannot obtain a supercubic obstruction by asserting that these bounded lifts always have too many stable directions.
+
+\subsection{Accuracy of higher moments}
+On RX, any prescribed finite collection of continuous functions of the observed tuple can be matched to arbitrary operator-norm accuracy after compression while keeping the five measured factors exact. The geometric constants may vary with the accuracy. A specific quadratic compression cannot agree exactly on any atomic model. At fixed spectral gap, separation and jump bound, the error has a positive lower bound. A probability floor for each separate model does not remove this distinction.
+
+\rd{\chap{325--330}. The two-path obstruction in Chapter 326 requires the specified form of a realization. The product construction uses a single shared path at rank two.}
+
+\newpage
+\section{All orders on the square four-torus}
+
+Now take one prescribed heat step on a flat $d$-torus. The band contains the signed basis phases $\chi_{\pm e_i}$ and $1$. Require all orders at positive integer gaps. In this case all Fourier modes are reached. Write $J$ for the isometry determined by the full family of measured words and $K$ for the heat step. For each observed $f$ impose the additional condition
+\[
+                   M_{Jf}J-JM_f\text{ is compact}.
+\]
+Compactness concerns the entire reached space. It does not assert pointwise agreement of all multiplication operations.
+
+\subsection{Where thirteen comes from}
+Let $Q$ include the prescribed time, $Q(p)=D(p,p)>0$ for $p\ne0$. On Fourier sequences set
+\[
+  K(p)=e^{-Q(p)},\qquad X^w(p)=e^{2D(p,w)},\qquad T_v h(p)=h(p-v).
+\]
+After scalar factors are removed the products have labels $(b,v,w)$ for $K^b X^w T_v$ with multiplication
+\[
+ (b,v,w)(b',v',w')=(b+b',v+v',w+w'+b'v).
+\]
+The heat count and endpoint vary linearly in the word length. The accumulated displacement $w$ varies quadratically in each coordinate. The signed letters and idle steps fill a positive cone of these labels. Hence a ball of word radius $R$ contains order
+\[
+                          R^{1+d+2d}=R^{3d+1}
+\]
+different labels. Compactness and the row-independence theorem KF give a single site for which any prescribed finite set of distinct labels acts independently on its row. The site may depend on the set. Positive words act by local linear combinations of nearby rows, so the required number of sites is at least the same order.
+
+For $d=4$ this proves $n\ge13$. The known upper construction gives $n\le15$. Negative powers occasionally used for algebraic elimination on sequences are never inverse physical steps. The lower count uses no fixed dictionary between frequencies and sites.
+
+\rd{KF in the 27 December dependency. See also \chap{89, 262--265}.}
+
+
+
+\newpage
+\section{A graph with exactly fourteenth-power growth}
+
+\result{Theorem EV.} For any flat $d$-torus and complete finite cutoff containing the signed basis phases, at any fixed time and spacing there is a positive semidefinite reversible stochastic comparison with strictly positive stationary masses, all positive-gap words, the exact cutoff and compact multiplication errors. Its support graph satisfies
+\[
+         c r^{3d+2}\le |B(x,ar)|\le C r^{3d+2}\qquad(r\ge1)
+\]
+uniformly at every site, when every nonloop edge has length $a$.
+
+\subsection{Why the extra factor is exactly linear}
+The group of heat labels has growth order $r^{3d+1}$. The construction gives each principal Fourier row its own finite tree. Splits are placed at geometrically decreasing distances from the terminal level. At each split, two packets in each child suffice to absorb the reverse couplings required for symmetry. This keeps the added graph coordinate of uniformly linear growth. Pair corrections between distant frequencies use the central coordinates of the same group. The number of active labels at a location stays bounded after the construction parameters have been fixed.
+
+The completion supplies positive transitions and the complete cutoff. The principal row errors tend to zero because neighboring Fourier profiles differ by a quantity tending to zero. The remaining rows have vanishing tail norm. This proves compactness on the whole reached space.
+
+\subsection{Why the placement question survives}
+The graph contains the generator edges of the product of the nonabelian label group and an integer line. A separated placement in the equal growth dimension would yield a Lipschitz injection of that group into the integer lattice of the same growth degree. The nilpotent group obstruction excludes it. This argument uses a subgraph of this particular comparison.
+
+A different construction embeds in $\R^{15}$ when $d=4$. For every nondecreasing $h\to\infty$ and fixed $\delta>0$ it can satisfy
+\[
+ \begin{aligned}
+     |B_{\rm graph}(x,r)|&\le Cr^{14}h(r),\\
+     |X\cap B_{\rm Eucl}(z,ar)|&\le Cr^{14}(\log(2+r))^8
+                                      (\log\log(16+r))^{8+\delta}.
+ \end{aligned}
+\]
+Both counting exponents there are fourteen, although its graph volume ratio to $r^{14}$ is unbounded. These two constructions should be kept distinct.
+
+\rd{\chap{257--259, 281, 292, 300}. The geometric obstruction and its hypotheses are checked in Chapter 300.}
+
+\newpage
+\section{The spectrum that thirteen coordinates would require}
+
+Let $m=3d+1$ and assume a uniform graph bound $C(1+r)^m$. For each large $R$, row independence gives a center $x$ off any prescribed finite set with reached rank at least $cR^m$ in $B_R(x)$. Choose $S=B_s(x)$ with $R\le s\le2R$ and inner boundary size $e\le CR^{m-1}$ by averaging shells. Work in symmetric counting coordinates. Put
+\[
+  F=\operatorname{ran}(\mathbf1_S J),\quad D=\dim F,\quad
+  H=J^*|_F,\quad B=E_F P|_F,\qquad A=E_F M_{J\chi_\nu}|_F ,
+\]
+where $E_F$ is the orthogonal projection and $T$ the Fourier shift for $\nu$.
+
+\subsection{A finite-rank identity with no inverse norm}
+The map $H$ is injective. Up to codimension $2e$ the true $P$ maps $F$ into $F$ and equals $B$. Its failure to do so comes from outgoing edges and missing inputs on the boundary. The propagated identities for both signs give $HA B=TKH$ and $HA^*B=T^{-1}KH$ on the same subspace. Thus $\dim\ker B\le2e$ and $A$ agrees with a unitary $V$ up to rank $4e$. The smooth identity
+\[
+          T^k K T^{-2k} K T^k=e^{-2Q(\nu) k^2} K^2
+\]
+then implies, by telescoping,
+\[
+ \operatorname{rank}
+      (V^k B V^{-2k} B V^k-e^{-2Q(\nu) k^2} B^2)\le (24k+8)e .
+\]
+A vector in the kernel cannot avoid the singular directions of $B$ below $e^{-Q(\nu)k^2}$ on both applications of $B$. Counting conditions and removing the actual kernel gives at least $D/2-(12k+8)e$ nonzero absolute eigenvalues of $P_{SS}$ below or at that threshold.
+
+\subsection{A consequence for actual transitions}
+Take $k$ a small fixed multiple of $R$. At least $cR^m$ nonzero absolute eigenvalues are at most $e^{-c'R^2}$. Even disjoint pieces of bounded diameter must supply such eigenvalues in positive density. This excludes any fixed finite alphabet of real transition probabilities. For rational probabilities at least $cR^m$ individual rows require log denominator $\gtrsim R^2$. Negative eigenvalues and an arbitrary exact kernel were allowed.
+
+\rd{\chap{260--261, 282--284, 294, 301}.}
+
+\newpage
+\section{How widely the small eigenvalues must spread}
+
+\result{Theorem EW.} For every $t>0$ and $W\ge0$ the same compressed operator $B$ satisfies
+\[
+ \frac{\#\{j:t\le |\lambda_j(B)|\le te^W\}}D
+         \le C\left(\frac{(1+\sqrt W)e}{D}\right)^{1/8}.
+\]
+The estimate is independent of the window's location. It applies even when $W=0$ and $t$ is chosen after inspecting the matrix.
+
+\subsection{The equal-sum calculation}
+For $B_i=V^{ki}BV^{-ki}$, $1\le i\le N$, products with $i+j=l+h$ and $i<l<h<j$ satisfy
+\[
+  B_i B_j=\exp[-2Q(\nu) k^2(l-i)(j-l)]\, B_l B_h
+                              \quad\text{up to rank }O(kNe).
+\]
+Commutators have the same rank bound. Apply the fixed-degree rational filter
+\[
+ f(x)=\frac{x^2}{t^2+x^2}\frac{b^2}{b^2+x^2},
+        \qquad b=te^W .
+\]
+It is at least $1/4$ on the absolute window. Group products $f(B_i)f(B_j)$ by $i+j$. In the squared Hilbert--Schmidt norm of each group, cross terms have trace bounded by $O(kNe)+D e^{-(l-i)}$ for $k$ of order $1+\sqrt W$. Only the two outer factors must be divided by their argument. The two inner factors absorb the transferred product. Cauchy--Schwarz and $N\asymp(D/(ke))^{1/2}$ give the estimate when $ke<D$ and $e>0$.
+
+\subsection{What this restricts}
+The full principal matrix differs from the orthogonal block decomposition by rank at most $2e$. On the selected balls at least $cR^m$ nonzero absolute eigenvalues of the actual matrix remain below $e^{-c'R^2}$ outside any $cR^{1/8}$ specified windows of log width one.
+
+Even a pair of positive transition values chosen afresh for the ball cannot cover all but a vanishing fraction of its rows. More generally, with fixed-degree rational expressions in one common real parameter, order $R^m$ rows require logarithmic coefficient height of order at least $R^2$ or failure of that representation. The proof first bounds how many windows cover most eigenvalues of small pieces, then chooses the pieces.
+
+\rd{\chap{297, 302}. With the phase values also counted, Chapter 295 gives a separate bound for an arbitrary moving finite list.}
+
+\newpage
+\section{A sharp bound for many spectral intervals}
+
+The previous estimate has a stronger form. Let $\mathcal I$ be a union of $k$ intervals of total length $W$ in the logarithm of the absolute eigenvalue. With $e$ the inner boundary count as before, one has
+\[
+ \boxed{\#\{\lambda\in\sigma(B):\lambda\ne0,\
+                 \log|\lambda|\in\mathcal I\}\le C e(k+\sqrt W).}
+\]
+In particular every nonzero magnitude has multiplicity at most $Ce$. For the actual principal matrix on the selected balls, order $R^m$ tiny nonzero eigenvalues remain outside any $cR$ intervals of total log width at most $cR^2$, for sufficiently small fixed $c$. The hidden part may supply additional spectrum.
+
+\subsection{A ratio of two consecutive translates}
+Write $q=e^{-2Q(\nu)}$. Fill the kernel of $B$ by identity at rank cost $O(e)$. The ratio $(VBV^{-1})B^{-1}$ has an invertible Hermitian representative $X$ up to another rank $O(e)$. The exact quadratic identity implies
+\[
+                  V^{-1}XV=q^{-1}X\quad\text{up to rank }O(e).
+\]
+Thus at most $Ce$ absolute eigenvalues of $X$ occur in $(qt,t]$ for any $t>0$. Let $f_t(x)=x^2/(x^2+t^2)$. For $h\ge2$ the transport estimate is
+\[
+   \tr\{ f_h(X)^2[f_{t/h}(B)-f_t(B)]\}\le Ce .
+\]
+Its constant is independent of $h$. Apply it in both directions, with $X$ and $qX^{-1}$. Away from $[q/h,h]$ in absolute $X$ spectrum at least one weight is bounded below. The omitted middle costs $O(e(1+\log h))$ just once for the whole list. Covering the windows costs $O(e(k+W/\log h))$. Choosing $\log h=\max(1,\sqrt W)$ proves the bound.
+
+\subsection{What can converge}
+Normalize the nonzero spectral counts on $F$ by $D$ and rescale $-\log|\lambda|$ by $R^2$, allowing arbitrary recentering. Any vague limit at finite locations has a density in weak $L^2$, with a uniform bound. Mass may escape to infinity. A one-direction cyclic-shift example realizes the square-root order in the algebraic estimate.
+
+\rd{\chap{309, 312}. Absolute continuity is for the reached compression alone.}
+
+\newpage
+\section{Limits of arguments using the probabilities alone}
+
+\result{Two freely varying logarithmic scales.} Suppose the transition entries on the selected balls are drawn from a fixed finite list of algebraic relations in $x_R,y_R>0$, of positive degree in the entry. If
+\[
+       -R^{-2}\log x_R\to\alpha>0,\qquad
+       -R^{-2}\log y_R\to\beta>0,\qquad \alpha/\beta\notin\mathbb Q ,
+\]
+with both limits finite, a positive fraction of the rows must fail this description. The claim concerns a hypothetical critical comparison. The list can allow different choices of algebraic branch at different sites. A separate version allows entry-specific rational expressions with growing integer coefficients.
+
+\subsection{Why two parameters yield an obstruction}
+Discarding a small fraction of sites reduces the graph to bounded pieces. For each fixed size there are finitely many algebraic choices. The logarithms of squared eigenvalues of a piece can be studied through the coefficients of $\det(I+zA^2)$ for its symmetric matrix $A$. Their orders come from the lowest monomials in two local parameters. A sum of truncated orders has a concave extension in the truncation level and the ratio of the orders.
+
+At rational ratios $p/q$, this extension is affine in the truncation variable between consecutive multiples of $1/q$. One-sided differentiation in the ratio, applied along rational approximants, forces the limiting spectral measure for an irrational ratio to be singular. This contradicts the positive mass outside all sufficiently short lists of intervals of small total length. The proof treats the deletion error before taking finer rational grids.
+
+\subsection{Why extending the proof needs another idea}
+A sequence of finite positive definite stochastic matrices on thirteen-dimensional grid boxes can have a uniformly bounded number of transition values per box and a nonzero absolutely continuous component of its rescaled logarithmic spectral law. The construction uses weighted trees and nested triangular maps of edge costs. Its transition values can vary with the box. This example has no claimed torus isometry. It shows that general volume, reversibility, positivity and the stated one-sided spectral dispersion alone allow much more freedom than the two-parameter obstruction suggests.
+
+\rd{\chap{295, 302, 309--314}. The finite-box counterexample leaves the exact single-step torus minimum open.}
+
+\newpage
+\section{Null directions and the cost of a critical placement}
+
+\subsection{A partition test on transition columns}
+On the critical balls of radius comparable to $R$, let $\rho(A)$ be the rank of the full outgoing transition matrix on inputs supported on $A$. A partition $\mathcal P$ of a ball $S$ into sets of size at most $b$ must satisfy
+\[
+                \sum_{A\in\mathcal P}\rho(A)-\rho(S)
+                          \ge c R^{13}/b,\qquad 1\le b\le c'R .
+\]
+The left side is exactly the number of independent null directions lost if one permits only those supported in single parts. The sets need not be connected. The same lower count survives after the missing directions are mapped by a prescribed signed phase and projected onto the measured space.
+
+The proof replaces the compressed phase on each part by a unitary up to controlled rank on its row span. Each row of the heat matrix touches only boundedly many parts. Their characteristic polynomials give one recurrence. Moving the shift through the heat changes the recurrence variable by a strict dilation. The two matrix recurrences admit a polynomial left inverse of degree $O(b)$ because the two root circles are separated.
+
+\subsection{How ill-conditioned a coordinate system must be}
+In every local Laurent presentation of the critical rank, the ratio of largest to smallest nonzero singular value must reach at least $e^{cR^3}$ on a selected surrounding ball. This holds for norms in which a time shift is a scalar times a unitary, including arbitrary common transverse inner products. In charts of group radius $O(R)$, coefficients at central distances at least $\epsilon R^2$ have squared mass at most $C e^{-c_\epsilon R^3}$ times the mass of the enlarged chart. A large support can therefore be very difficult to detect by numerical truncation.
+
+\subsection{The remaining geometric issue}
+A single group label assigned to every nonzero site with bounded edge speed must have subleading image volume at the critical dimension. Leading exponents of linear combinations on nearby sites need not be values of any individual row. In dimension fourteen a bounded number of subquadratic moving central windows is excluded for formal local circuits under the clock and angular restrictions of Chapter 334. Identities that hold only after evaluation are outside that argument.
+
+\rd{\chap{331--338}. For the linear improvement in $b$ use Chapter 336. Neither the nullity estimate nor the conditioning bound excludes all variable-coefficient models.}
+
+\newpage
+\section{Where a further proof must use more information}
+
+\subsection{The first problem}
+A three-dimensional construction for all smooth targets would have to carry a generic high-energy multiplication matrix on the paired space while respecting its exact heat action. Bounded numbers of coupled energy levels per column do not suffice. The fifth observation permits an extra orthogonal component after multiplication. One route to a four-dimensional obstruction would be to derive incompatible requirements on that component from finite propagation and positivity. The polynomial tests of Chapter 291 already exclude many small joint spectra. A hidden space with a sufficiently rich joint spectrum remains possible under the known tests.
+
+\subsection{The second problem}
+For any critical placement, a physical ball of radius $r$ admits polynomial coordinates on a bounded list of anchors with group radius $O(r)$. Nested charts have exact transition matrices once the scales are sufficiently separated. At an individual site the same row can occupy many monomials. For every choice of coordinates there must be macroscopic spread in the heat exponent and in each central coordinate, even after the recenterings allowed in Chapters 269--270.
+
+A tempting step is to assign each independent direction its leading group exponent and then transport these labels locally. An explicit digit construction in Chapter 293 has additive ranks and surface-order defects at every dyadic scale. It defeats that inference even though the total space is invariant. It lacks the exact one-step locality of a comparison. A successful proof along this route must use that stronger condition.
+
+\subsection{An additional test that does change the count}
+If the same reached rows must also support a bounded-propagation response at a second irrationally related time, the lower count becomes $d+2(2d+1)$, hence $22$ when $d=4$. A finite-rank error in that response is insufficient to avoid the count. A single-time record requires no such response. This explains why applying the two-time count to the original compact-error problem would be invalid.
+
+\subsection{Scope of the conclusions}
+The dimensions in this report concern exact realization of stated observations and, where imposed, the regularity of their forced representatives. The full spaces of measurable functions on a countable probability space and on a smooth manifold carry different multiplication structures. No equivalence of those entire structures follows from the measured words.
+
+\rd{\chap{262--275, 284--286, 293, 296, 301}. The checkpoint lists the source files, independent audits and questions to resume.}
+\end{document}

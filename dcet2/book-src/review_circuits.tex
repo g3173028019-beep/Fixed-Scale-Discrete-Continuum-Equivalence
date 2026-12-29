@@ -1,0 +1,152 @@
+\clearpage\phantomsection\addcontentsline{toc}{part}{11  /  Checks on compact errors}
+\renewcommand{\partlabel}{11 / Checks on compact errors}
+\chapter{Independent review of polynomial spectra and the common circuit}\label{ch:review_circuits}
+
+\textbf{Verdict.} I find no blocking mathematical defect in \hyperref[ch:circuits]{CS and CS-A}, \hyperref[ch:circuits_examples]{the examples CX}, \hyperref[ch:circuits_upper]{the lattice construction CU} or \hyperref[ch:circuits_volume]{the graph construction CV} under the hypotheses below. The general lower power certified by CS-A is \(p_*+q\), where \(q\) is selected using the images in \(V_2/V_3\). The upper Euclidean dimension is \(d+p_*+2\). Its proof works with all \(d\) shift directions for arbitrary lists. Those directions are labels of a formal construction there. Independently acting translates on an actual row require the additional argument on the lower-bound side.
+
+I checked the coefficient filtration, the reduction to the difference-module proof, the word induction, the arithmetic examples, the geometric and Gram estimates for the shared frame, the extra clock and central coordinates of CV and the cutoff on mixed products. Section 7 also verifies the subsequent \hyperref[ch:circuits_polyvolume]{polynomial extension CPV}, including its cancellation by Fourier orientation, and reports the limited scope of the finite diagnostic.
+
+\section{1. Scope and the forced common space}
+
+Require one unital real band isometry, equality of \textbf{all} stationary scalar words with each gap an arbitrary nonempty ordered composition of the listed steps, and the complete cutoff and restricted action of each primitive step. Complexify using conjugation. The lower bound uses bounded degree, compact multiplication errors into the entire atomic space on the whole reached continuum space, both signs of each basis phase, and nonzero Fourier multipliers. The polynomial filtration and its growth count remain essential. Strict positivity of the half-step densities (CS1) enters the construction alone. Positivity at full step does not by itself prove that hypothesis.
+
+The Gram argument survives noncommuting microscopic steps. Joining a reversed adjoint word to another word gives a concatenation in the allowed order, with a nonempty central run of steps. Pairing against the unit uses stationarity. Every character is obtained up to a nonzero scalar along a word of signed phases, since every intermediate Fourier multiplier is nonzero. For a measured vector, identification with the given band image follows by applying one listed step to its product with the unit and using invertibility on the finite band. Thus the reached isometry is common to the list and (CS6) holds. Taking adjoints exchanges the signed phases and produces the two choices of sign in (CS7), together with the idle letter.
+
+\section{2. Independent shifts}
+
+The constant-free translations \(\tau_v F=F(\cdot+v)-F(v)\) form a representation. Their differences decrease polynomial degree. The finite binomial expansion with integral generalized binomial coefficients works for both positive and negative shift coordinates. In particular the lattice of exponent polynomials is finitely generated and torsion free. The intersections with its decreasing rational filtration are saturated, so a basis adapted to the filtration exists. A shift from layer \(a\) into a coordinate of weight \(h\ge a\) has degree at most \(h-a\) in the shift parameters. This verifies the weighted box estimates and the fraction argument in CS, including on the kernel sublattice below.
+
+In the no-shift case, for every sufficiently late frequency \(p\) there is \textbf{some} \(x_p\) outside the prescribed finite set that sees every point of the fixed translate. At a site the estimate for replacing \(g_s\) by its phase follows by writing \(g_s=Z_s a\), \(a\ge0\), and expanding \((a^2-1)u\) using both signed defects. Division by \(a+1\) has no singularity even at a zero. Compactness and the finite telescope then give the stated missing-site estimate. A fixed finite set of sites has vanishing weight by Bessel\textquotesingle s inequality on each evaluation row. The site can depend on \(p\).
+
+On a generic integral line every nonzero difference of the chosen exponent polynomials remains of its actual positive degree. In the determinant at consecutive large arguments, any inverted pair from distinct nonlinear groups can be exchanged at a gain in the exponent tending to infinity. There are only finitely many permutations. The within-group block signs give a Vandermonde determinant in the distinct linear factors after row and column scalings, with a nonzero ratio to a minimizing term independent of the starting argument. This proves the no-shift independence, including the all-linear case.
+
+For a minimal dependent subset of directions remove \(v_i\). Modulo \(V_3\) the images of \(\tau_{-v_k}-I\) and \(\tau_{v_k}-I\) agree as subspaces. Condition (CS3) gives a \textbf{rational} functional \(\lambda\) killing \(V_3\) and the retained images but nonzero on the removed one. Therefore
+
+\ResearchDisplay{}{%
+\psi(F)=\lambda((\tau_{-v_i}-I)F)
+}
+
+kills \(V_2\) and is invariant under every shift. Its image on \(\Lambda\) is a nonzero finitely generated subgroup of \(\mathbb Q\), hence becomes \(\mathbb Z\) after rescaling. Because the translates generate \(\Lambda\) and have the same \(\psi\) as the original generators, one actual step has value \(a>0\) after choosing the sign.
+
+With \(\psi(F_0)=1\), use \(U(F_0)\) as last variable. On the algebra with \(F\in\ker\psi\) and just the retained shifts, degree \(\max\lambda(F)\) is additive. The multiplication preserves the weight grading and the two highest homogeneous pieces have nonzero product in the skew domain. Conjugation by \(U(F_0)\) changes a retained shift by the polynomial \(F_0-\tau_{-v}F_0\), on which \(\lambda\) vanishes. Conjugation by the removed shift preserves degree on coefficients by \(\psi(F)=0\). The finite binomial expansion gives
+
+\ResearchDisplay{}{%
+\lambda(\tau_{-jv_i}F_0-F_0)=j,
+}
+
+since the second and later differences belong to \(V_3\). Thus the coefficient of \(U^b\) gains degree \(jb\), including negative powers, as required in (CS9). Scalars from the actual exponentials contribute no weight.
+
+These identities justify use of \textit{KF, Sections 2--5}. The roots can be chosen to escape every fixed exceptional neighborhood while their retained translates are independent in increasing boxes. Bounded degree makes each fixed exceptional neighborhood finite. The retained localization keeps the root nonzero. For each fixed integer \(B\), the \(B\)-th power of the chosen actual step involves only finitely many other rows, all with the same uniform recurrence box. The cyclic slope of the root can be used first and extended to this finite list by the surjectivity argument of KF. The slope is bounded using the original box relation on the nonzero image of the root, even if its minimal relation uses larger fraction coefficients. In the descending series, the step size in the \textbf{levels} depends on that rational slope and the integral \(U\)-power, independently of the rational weights \(\lambda(F)\). The normalized coefficient degree at the top level has lower bound \(-Cn-O(1)\) along an unbounded sequence, and every fixed level has upper bound \(Cn+O(1)\). The linear constant depends only on the original finite box and the fixed weights. The intercepts and number of summands can depend on \(B\). The factor \(U((P_{j_0}-aF_0)B)\) adds only a constant degree for fixed \(B\), while raising the level by \(aB\) adds \(aBn\). Choosing \(aB>2C\) before sending \(n\) along the unbounded sequence gives the contradiction. This uses no unobserved negative physical step.
+
+\section{3. Counting positive words and checking the examples}
+
+On label pairs the product has the minus translation convention in CS. For two zero-endpoint words with exponents \(F_A,F_B\) and the two connecting words \(Z,Z'\) of endpoints \(te_i,-te_i\), the first exponent in the swap construction is
+
+\ResearchDisplay{}{%
+F_A+F_Z+\tau_{-te_i}F_B+\tau_{-te_i}F_{Z'} .
+}
+
+Subtracting the swapped exponent cancels both connecting costs. The leading increment of \(I-\tau_{-te_i}\) on \(V_a/V_{a+2}\) is \(t(I-\tau_{-e_i})\). Thus a degree-\(a\) digit gains precisely the next power of \(t\) modulo the next filtration subspace. The two lengths need not be equal because the experiment allows every finite positive word and an identity vector. At each fixed filtration depth doubling earlier lengths a fixed number of times still costs \(O(t)\). All concatenated digit blocks have zero endpoint. Taking the earliest quotient with a differing digit sum proves distinctness by independence of its selected basis and ordinary base-\(2^a\) uniqueness. A fixed right path for an endpoint preserves that distinctness. The intermediate path may use any signed basis directions. Only the final endpoint must lie in the retained subgroup for CS-A. This gives \(R^{p_*+q}\) independent outputs at one center for dyadic \(R\), and the monotonicity adjustment is valid.
+
+The \(d\) derivatives of one positive top form are real linearly independent, since a vanishing directional derivative makes it constant along the corresponding line through zero. This proves \(c_2\ge d\). It also gives \(q=d\) if all top-degree terms span one rational line. For a fixed positive definite quadratic form and rational time rank \(r\), the column spaces in distinct basis directions form a rational direct sum of \(d\) copies of the time span, so \(p_*=r+2rd\), \(q=d\). The same directional argument in the common diagonal basis works for simultaneously diagonal forms.
+
+For varying quadratic forms, \(r\) counts quadratic classes and \(s\) counts their rational column span. The filtration by successive scalar coefficients in CX has total column increments \(s_\ell\) and bounds each corresponding symmetric matrix increment by \(s_\ell(s_\ell+1)/2\). Filling maximal blocks of size \(d\) and one remainder maximizes this convex sum. The reverse construction keeps a rationally independent list of full coefficient identity matrices and any partial projection before extending the list. Replacing the matrices other than \(I\) by \(I+\delta B\), \(\delta\) positive rational and sufficiently small, preserves both rational spans and separates the entire first band from all higher modes. Thus (CX1) classifies the pair \(r,s\).
+
+For a direct check that \(r,s\) do not determine \(q\), take \(d=2\) and in each case use \(I,I+\delta B\). With \(B=\operatorname{diag}(1,2)\) one has \(q=2\). With
+
+\ResearchDisplay{}{%
+B=\begin{pmatrix}0&1\\1&1\end{pmatrix}
+}
+
+the eigenvalues are \((1\pm\sqrt5)/2\), so no nonzero rational vector is an eigenvector. Hence \(v,Bv\) span \(\mathbb Q^2\) for each nonzero integral \(v\), giving \(q=1\). Both pairs have \(r=s=2\) and the same first band for small rational \(\delta>0\). This distinction concerns the proof of the lower power, with no assertion that the true minima differ.
+
+For the homogeneous examples the exponential and logarithm connecting derivatives to differences are finite rational polynomials in the nilpotent operators. For the radial quartic the second derivative space has dimension \(d(d+1)/2\) and the third derivative space has dimension \(d\). For the sum of separate powers of degree \(2k\), each order from one through \(2k-1\) supplies \(d\) independent coordinate powers. Substituting these increments gives \(m=13,41,59\) in the three stated four-dimensional cases and \(m=1+dk(2k+1)\) in the general separate-power family. A common large \(t\) for all integer \(k\ge1\) follows by Gaussian domination of the nonconstant half-step sum on the integer lattice.
+
+\section{4. Shared high frame, coefficient equations and placement}
+
+The upper construction uses the plus translation convention because its rows read the input at \(k+v\). Replacing \(v\) by \(-v\) identifies the two groups. Each right generator changes a weight-\(a\) coefficient by \(O(t^{a-1})\) after \(O(t)\) preceding letters. Counting the resulting boxes and then fixing \(v\) gives the full and fiber powers \(m,p_*\) of CU. The application of \hyperref[ch:placement]{PF} uses exactly \(k=p_*+1\) new integer coordinates and \(p_* /(p_*+1)<\gamma<1\). There is one extra depth and \(d\) velocities. In particular \(n=d+p_*+2\), with enough coordinates for both anchor blocks since \(p_*\ge1+2d\).
+
+The first choice of the common angular perturbation must use all the finitely many lower bounds (CS1) and upper bounds on the sums of the half-step coefficients. With those choices, \textit{KT, Sections 2--3} supplies the same angular arrays, Gram budgets and allowable real diagonal tuples. The far cosine profiles with mesh \(R^\sigma\) have bounded overlap and \(O(R^{-\sigma})\) change on each fixed shift as in \textit{CT, Section 2}. Their variation times \(\tan t\) in the ramp calculation is \(O(R_0^{-2})\). The reciprocal leftover amplitude is polynomially bounded uniformly on its positive support. These estimates use no degree of a heat polynomial.
+
+For the raw states the exact exponent increment is
+
+\ResearchDisplay{}{%
+P_j(k+v)-P_j(k_*+v)
+    =(\tau_vP_j)(k)-(\tau_vP_j)(k_*).
+}
+
+This verifies (CU5) with its negative half exponent. The reference point may be nonintegral because no state is sampled there. Each state has a chain of positive updates after a bounded initial shift, since reversal reuses a preceding state. The bound \(L=O(R^{1/4})\) makes all the accumulated velocities \(o(R)\). Positive definiteness at top degree and the finite list therefore give simultaneous upper and lower estimates at \(k_*+v\) after choosing \(\epsilon_0\) small and letting \(R\) be sufficiently large. Every nonzero raw slot remains far above the auxiliary cutoff. The scalar coefficient is \(O(e^{-cR^2})\) even when degrees differ.
+
+The induction for the Hermitian solver uses the \textbf{union} of states before solving separately for each step. All signs are retained even on nodes created for a different step. The synthesis identity \(B_{\ell-1}^*F_{\ell-1}=F_\ell\) sends a prior adjoint edge back to a raw state. Only the principal tuple shifts the slot before that identity, as in \textit{KL, Section 3}. Its finite offset is included. The ratios of amplitudes are \(R^{B_0}\) for a direct requirement and \(R^{2B_0}\) for reversal. The group increments remain in a fixed finite set and its inverses after merging states, bounding both incoming and outgoing degrees. The loss \(O_{B_0}(L\log R)\) in the log coupling bound is subquadratic. Each ordinary positive-depth Gram is diagonal, while opposite tuples cancel the weighted Gram. The number of states and windows is polynomial at each scale, so one choice of \(B_0\) and then \(H\) suffices.
+
+For the physical motion the slot cost is
+
+\ResearchDisplay{}{%
+D M^2=O(R^{\gamma/4+2d\sigma})
+                       = O(R^{(1+\gamma)/8})=o(R^{1/4}).
+}
+
+The terminal separation \(L^\gamma\) dominates the mesh. During an encounter only the two consecutive slots can coincide. Distinct same-scale windows are distinguished by a tile coordinate or a residue, and different scales by their dyadic coordinate. The maximum size of the residue offset is \(O(L^2)=O(R^{1/2})\). These estimates verify the Lipschitz terminal assignment and its extension. Movement at bounded shifts in the graph of \(\Phi\) and its bounded-width terminal incidences furnish the common lists of \textit{CR}.
+
+For a real probe list put \(D_0=[I,A_1,\ldots,A_{M_0}]\). Then
+
+\ResearchDisplay{}{%
+\mathcal F^*\mathcal G_j
+                                =D_0^*\Lambda_{j,\rm out}D_0 .
+}
+
+This is Hermitian even when \(A_i\) and \(\Lambda_j\) do not commute. Subtracting earlier Hermitian couplings preserves the corresponding compatibility of remaining charges. Every incidence in the outer solver has \(b_p>0\) by the fixed near margin. At bounded spatial distance the stationary weight ratios are bounded. The detour inequality (CU7) gives the absolute summability bound in \textit{CR, Section 5} for each step. On the near part the contributing columns are replicated everywhere with the identical factor \(\sqrt{\mu(y)}\), so the local Gram rows are exactly \(\mu(y)\) times their global rows, including the head block. The near and outer equations add to (CU3). The ordinary complex solution can be taken on its real and imaginary rows with diagonal tuples unchanged, while the conjugate head law is already on its real form.
+
+\section{5. Exact thresholds and arbitrary mixed gaps}
+
+Let the common band be the entire primitive cutoff space at each prescribed threshold and let \(\beta_j>0\) be the half-step thresholds. On the global low plane every half-step acts by its true diagonal multipliers \(\lambda_j\). The remaining global low modes are strictly below their respective thresholds. The location-motion power is chosen independently of \(H\), larger than all required spatial displacements and with complementary norm below \(\min_j\beta_j/2\). On the high channels the constructed self-adjoint operators have norm smaller than every inverse power of \(H\), uniformly for the fixed finite list. The unused directions are zero. The simultaneous positive low bracket and fixed lower bound on every high incidence absorb the high correction, with only polynomial factors from channel counts and conditional suprema. This gives nonnegative reversible half-steps fixing the unit, with strict positive transitions over adjacent or equal locations.
+
+At the low-to-high boundary the head amplitude one gives the lifted conditional coefficient \(1/\sqrt{p_0}\). At the high-to-low boundary the head coefficient \(1/p_0\) and zero ordinary coefficient average to one under the common cluster motion. No other mixing terms arise by the angular law and the high compressed equations. Thus with the same \(J\) and observed \(g\) for all \(j\), the half-step \(B_j\) satisfies \(B_jJ=JK_j^{1/2}\) and \(B_jM_gJ=JK_j^{1/2}M_f\). Multiplying on the left by \(B_j\) supplies (CS6) for \(P_j^{\rm at}=B_j^2\). In a mixed gap the rightmost primitive step propagates the measured insertion and the earlier factors then act by their common intertwining on the reached space. Induction from the right, ending at the stationary unit, recovers the entire record.
+
+For clarity, let \(E\) be the common retained image. Self-adjointness makes \(E\) reducing for every primitive step. The previous bounds, including the absolute complementary norm before squaring, prove
+
+\ResearchDisplay{}{%
+\|P_j^{\rm at}|_{E^\perp}\|<\beta_j^2,\qquad
+\left\|P_{j_1}^{\rm at}\cdots P_{j_a}^{\rm at}|_{E^\perp}\right\|
+                              <\prod_{\ell=1}^a\beta_{j_\ell}^{\,2}.
+}
+
+On \(E\) the products are the actual commuting diagonal products and their smallest eigenvalue is at least the displayed threshold. This even gives singular-value separation at the product threshold if one wants to inspect the mixed gap itself. It neither presumes nor proves commutation outside the common reached image. Duplication of atoms adds only zero directions. Fixed finite atom counts and positive holding preserve nearest-neighbor support after squaring and cube placement. The tail estimate on principal rows follows from their exact pointwise multiplications on the conditional supports and the guarded profile increment. The full complement has tail Gram at most \(b_p^2\) on both the input and shifted high tail. Removing a Fourier ball of radius \(N\) costs \(O(N^d)\) dimensions and leaves norm \(O_H(N^{-\sigma})\), proving the stated compact error estimate.
+
+\section{6. Additional checks on the exact-growth graph}
+
+For CV the quadratic and linear increment lattices split integrally, since \((\tau_v-I)P_j=2p^\top A_jv\). In any integral bases their central map \(H(b,v)\) is bilinear and the elementary commutator images generate the full central lattice. This gives the group growth exponent \(d+r+2s\). No condition on the sign of a coordinate of a general clock \(b\) is needed. The positive chain giving each raw state still controls its spectral amplitude.
+
+The packet equations and the signed reversals are the ones in \textit{EV, Section 2}, using a common partition and the common state lists over all initial Fourier rows. The packet at a subdivision can be split by summing its children, and the ordered pair \((C,D)\) retains the source packet \(D\) for the adjoint contribution. Summation over the initial Fourier rows gives \(H_g^*\mathbf1_D H_g\). Both uniform linear growth of the reflected diamond graph and the available height and template codes are independent of \(r,s\). This uses \(P^{d+1}=O(R^{1/2})\), \(M^4=o(L)\) and \(2ML=o(P)\).
+
+The first \(d\) central coordinates available because \(s\ge d\) distinguish the tiles and temporary and final codes. The terminal adjustment on all \(s\) coordinates stays within \(P/4\) of the tile. The leaf fixes the template up to boundedly many choices. Lowering one nonzero clock coordinate toward zero adds at most \(C_4L\) of central drift, exactly absorbed by the increase of the bound in (CV4). With \(B'>B+AC_4\) the last step fits the level-zero adjustment. The heights for nearby velocities change by \(O(1)\), and changing \(v\) at fixed \(b,t_*\) costs only that bounded change by (CV2). The paths at level zero are translates in \(v\) for all input frequencies just as in EV. For the first ascent interpolation use one schedule for each \(R,c^\circ\), independent of the residue and orientation, as in the \textit{EV review}.
+
+For the infinite reservoir the free clocks \(b_2,\ldots,b_r\) do not affect the center count. A temporary \(b_1\)-move for the replacement coordinate can induce large central drift. The metric distance of that move is its number of generator steps, and once the full horizontal coordinates agree the remaining central error is \(O((1+|p|)^2)\) by the group norm. Correcting the central coordinates one at a time therefore stays in ambient distance \(O(1+|p|)\) of the endpoint. This verifies the detour bound and its weight estimate. The nonlocal frequency pairs from a terminal leaf have both labels comparable in size to the same \(R\) and share the prescribed common path, so the extra first-power exponential in the weight bound is still absorbed. The Metropolis gap estimate with \(2\Delta\rho<1\) applies to the enlarged bounded-degree group product.
+
+Every location edge connects every pair of its conditional atoms for each primitive step, and each support edge projects to bounded location distance. Both bounds hold after squaring. The individual and union growth powers are therefore \(m+1\), with one comparison for the entire finite quadratic list. The nonabelian subgroup on the chosen line excludes dimension \(m+1\) for this particular construction, by the equal-growth obstruction of the \textit{prior review}. This last conclusion does not change the unconditional lower power of CS for arbitrary comparisons.
+
+\section{7. The extension CPV to arbitrary polynomial lists}
+
+I also checked the subsequent \hyperref[ch:circuits_polyvolume]{polynomial graph proof CPV}. It extends the exact uniform power \(m+1\) from quadratic lists to the entire class with (CS1). It does not promote the general lower power to \(m\) when \(q<d\).
+
+The difference vectors (CS10) give integral elements spanning a finite-index sublattice of each saturated weight quotient. Using a word and the inverse of its partner is permitted \textbf{for the auxiliary group metric}. Base-\(2^a\) digits realize coefficients of size \(O(R^a)\) at cost \(O(R)\) in the weight-\(a\) quotient, allowing either sign, with bounded coset representatives. Correcting the blocks in increasing order at zero shift adds only \(O(R^h)\) errors at later weights \(h\). Appending the velocity at the end leaves the polynomial unchanged. This proves the upper metric estimate in (CPV2). The reverse estimate is the inclusion in the weighted boxes. In particular a highest-weight basis vector \(E_*\) is linear and central. The coordinate of any weight-one generator is a homomorphism. These facts justify both uses of the two distinguished coordinates.
+
+In (CPV4) the ambient polynomial is \(iN E_*+\tau_cF\) and the velocity is \(c+v\). Once the residue and the bounded residual velocity recover the center, translating back by \((0,-c)\) leaves \(iN E_*+F\). The intervals of the \(E_*\) coordinate are disjoint because the residual weight-\(D\) block is \(O(L^D)\). The distance of the largest offset is \(O(LM^{1/D})=o(R)\) by the group metric. The count of orientations fits without extra height intervals. At fixed state the path between orientations is a central line at constant ambient velocity and leaf.
+
+The key identity (CPV6) depends on keeping the routing decisions and zero entries uniform across Fourier orientations. At the principal node the required target \(Q\Lambda_j[I,A_1,\ldots]\) changes the input, leaving the factor \(f_i(k)\) on the left, so the first edge coefficients can be chosen constant in \(i\). Its adjoint is the only incoming edge ever multiplied by a nonconstant source tuple. Subsequent use of the adjoint only conjugates coefficients in the span of the unit and the signed observed phases. Splitting parent packets and taking fixed signed-copy inverses are linear operations on that span. At a terminal record every integrand in (CPV6) therefore has orientation character \(k-k'-s\), with \(s\) zero or a signed observed frequency. The cyclic sum vanishes unless this vector is zero modulo the grid. Both raw slots must have nonzero guarded profiles, excluding any wrap. The group increments at the terminal and preceding states change the velocity by a bounded amount, so a sufficiently large fixed \(J_*\) excludes all surviving terms of a distant pair. This proof uses complex coefficients before realification.
+
+In the simplex correction the factor at frequency \(p\) cancels as
+
+\ResearchDisplay{}{%
+R_{p,z}^*\big(-(\mathcal H'_{a_i,p}R_{p,z}^{-1})^*
+                            \mathcal F_{a_i,q}\big)
+                     =-(\mathcal H'_{a_i,p})^*\mathcal F_{a_i,q}.
+}
+
+Thus differing location masses do not affect the zero-total identity. For each distant pair the two sides can be routed separately, since each family already has zero sum. The same-location simplex choice and provision of all polynomial coordinates at the leaf ensure both lists are available along every intervening central point. Near pairs still use the original global charge balance.
+
+For the terminal paths the last unbranched stem dominates the mesh by \(L/64^u\gg h_R\). Before interpolation only \(p=v'\) occurs, and on the stem the branch and the bounded list of leaf offsets suffice to recover the possible labels. For the connections \(I_p\), formula (3) of \textit{D1} at zero gives \(A=q+\min(s,q)\), \(B=q+\max(s-q,0)\) in the notation of that formula, hence \(A+B=2q+s=t\). In the first two stages the temporary height stores a changing coordinate. At the third stage the differences \(z_i\) together with the current maximum \(t\) after the change recover \(u_d\). In the fourth stage \(t\) is available from \(v'_d\) or the final sum \(v'_d+l\). These recoveries bound the number of labels at any partial stage up to the polynomial clipping multiplicity. The \(t\le1\) special endpoints cost a bounded segment after the common clipping path. For \(d=1\) there are no difference coordinates to recover.
+
+The relative element between two points with the same \(v'\) is the polynomial \(\tau_{-v'}(F_2-F_1)\) at zero velocity. Its weight bounds follow from their distance. Correcting it by right generators at fixed velocity keeps the partial relative elements inside those same bounds. The number of central steps may be large, but the detour estimate needs only their distances from the original shortest path. This verifies the additional issue in (CPV7) beyond CV. Erasing loops gives the usual absolute flow bound, since the number of starting charges per site is polynomial in the auxiliary cutoff and the frequency decay absorbs this and all first-power exponential losses. The positivity and mixed-cutoff checks of Section 5 apply unchanged.
+
+I ran \textit{the finite diagnostic}. It returned the weights \(13,41,59,85\), 146 polynomial checks, 3006 guarded cancellations and 18 nonzero wrap terms in the unguarded comparison. The script probes finite instances of the identities. The compactness, uniform volume and infinite Hermitian completion require the mathematical arguments above.

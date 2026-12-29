@@ -1,0 +1,279 @@
+\section{Rationality from a moving spectral cut}\label{cut:section}
+
+Work on the effective space of Theorem RQ. Let \(s\) be arclength, \(L_0\) the length, and \(j(s)\,ds\) the probability measure. For an interval, put its left end at zero and extend the observed real eigenfunction \(f\) evenly to the double. Use
+\[
+   \theta=\omega s,\qquad
+   \omega=\begin{cases}
+      \pi/L_0 & \text{on the doubled interval},\\
+      2\pi/L_0 & \text{on the circle}.
+   \end{cases}
+\]
+Write \(u(\theta)=f(s)\) on the resulting angular circle. We use the one-center assumption
+\(\liminf_{R\to\infty}|B_R(o)|/R<\infty\) and a single fixed heat step \(K=e^{-\tau L}\), \(\tau>0\).
+
+\result{Theorem LCX.}If \(Lf=\lambda f\) with \(\lambda>0\), then there is a rational function \(F\in\C(z)\), without poles on the unit circle, such that
+\begin{equation}
+                        f(s)=F(e^{\mathrm i\omega s}).
+                        \label{cut:rational}
+\end{equation}
+On the interval \(f\) is a real rational function of \(\cos(\omega s)\). In either geometry \(j'/j\), with the derivative taken in arclength, is rational in the same complex phase. The eigenvalue \(\lambda\) need not be the first positive one.
+
+\emph{Proof.}
+We first find finite-rank commutator bounds for projections defined by the support graph. In spectral coordinates we then move the origin to a transition between nearly full and nearly empty portions of these projections. Multiplication in the resulting coordinates is described by Fourier coefficients of \(u\). The transition will bound the ranks of certain rectangles of this Fourier matrix.
+
+\subsection{Two commutators at the same graph radii}
+
+Complexify the reached space \(\HH\) and the row spans \(E_R\). Write \(\Pi_R\) for the orthogonal projection onto \(E_R\), and \(d_R=\dim E_R\). Every ball is finite by the liminf assumption. The projections converge strongly to the identity by connectedness of the graph and totality of the rows. Along unbounded integers \(S\) we have \(d_S\le C_0 S\) for a fixed \(C_0\). Summing \(d_{R+1}-d_{R-1}\) for \(\lceil S/2\rceil\le R<S\) gives at most \(2d_S\). Thus we may restrict to a sequence \(R\to\infty\) on which this two-step increment is bounded.
+
+The row propagation identities give \(KE_R+M_f KE_R\subset E_{R+1}\). Hence, along the chosen sequence, for some fixed integer \(C\ge1\),
+\begin{equation}
+          \operatorname{rank}[\Pi_R,K]\le C,\qquad
+          \operatorname{rank}[\Pi_R,M_f]\le C .
+          \label{cut:rank}
+\end{equation}
+Indeed \((1-\Pi_R)K\Pi_R\) has rank at most \(d_{R+1}-d_R\). The map \((1-\Pi_R)M_f\) on \(E_R\) kills \(KE_{R-1}\), a subspace of dimension \(d_{R-1}\) by injectivity of \(K\). This bounds the second crossing rank by \(d_R-d_{R-1}\). The reverse corners are adjoints, so passing to the commutators costs at most a factor two.
+
+\subsection{High clusters and the limiting multiplier}
+
+Group the high energies of \(L\) on \(\HH\) into clusters indexed by consecutive positive integers \(n\), with orthogonal projections \(D_n\). A fixed finite initial part may be kept separately. Each high cluster has size \(b=1\) on the interval and \(b=2\) on the circle. Let \(D_{\le n}\) include the full initial part and all clusters through \(n\), and put \(D_{>n}=1-D_{\le n}\). We establish two properties of these clusters.
+
+First, writing \(K_-,K_+\) for the restrictions to the lower and upper parts of this cut, respectively, we have
+\begin{equation}
+                       \|K_-^{-1}\|\,\|K_+\|\longrightarrow0 .
+                       \label{cut:ratio}
+\end{equation}
+Second, choose orthonormal bases in the clusters. When index \(n\) is moved to zero and \(n\to\infty\), the matrix of \(M_f\) converges locally to an operator \(A\) on \(\ell^2(\Z;\C^b)\). Identifying the coordinate at \(k\) with \(e_k(\theta)=e^{\mathrm i k\theta}\) in \(L^2(\T,d\theta/(2\pi))\), the formula is multiplication by
+\begin{equation}
+      u(\theta)\quad(b=1),\qquad
+      \begin{pmatrix}u(\theta)&0\\0&u(-\theta)\end{pmatrix}
+                                                    \quad(b=2).
+      \label{cut:symbol}
+\end{equation}
+Here local convergence includes control of the tails. If \(v\) has finite support in the relative indices, let \(v^{(n)}\) denote its copy about index \(n\). Write \(Q_J\) for coordinate projection on any interval \(J\subset\Z\) in the bilateral space. Then
+\begin{equation}
+     \lim_{m\to\infty}\limsup_{n\to\infty}
+          \big\| M_f v^{(n)}-(Q_{[-m,m]}Av)^{(n)}\big\|=0 .
+          \label{cut:tail}
+\end{equation}
+
+On the circle, multiplication by \(\sqrt j\) carries the weighted Laplacian to the periodic operator
+\[
+                -\partial_s^2+(\sqrt j\,)''/\sqrt j
+\]
+in Lebesgue measure. The potential is bounded since \(j\) is smooth and positive. By the variational principle the two energies of the \(n\)-th high cluster are \(\omega^2 n^2+O(1)\). Project the normalized free waves \(L_0^{-1/2}e^{\pm\mathrm i n\theta}\) to the cluster. The norm error is \(O(1/n)\), since the residual at \(\omega^2 n^2\) is bounded and the remaining spectrum is at distance at least a positive multiple of \(n\). Orthonormalize the two columns by the positive inverse square root of their Gram matrix. This preserves the error estimate and the symmetry under complex conjugation interchanging the columns. These vectors need not diagonalize \(K\) inside the cluster. For multiplication by \(f\), the two same-sign blocks have the entry limits in \eqref{cut:symbol}. The cross terms vanish since the Fourier frequencies involved tend to infinity in modulus. The calculation holds also for \(f^2\).
+
+On the interval, let \(k_-,k_+\) be the positive integers such that the respective endpoint densities are the distance to the endpoint to the power \(k_\pm-1\) times a smooth positive even factor. Compare \(j\) with
+\[
+       j_0(s)=\sin(\omega s/2)^{k_- -1}
+                          \cos(\omega s/2)^{k_+ -1}.
+\]
+The function \(\chi=\sqrt{j/j_0}\) extends smoothly, positively and evenly at both ends. Multiplication by \(\chi\) carries \(L\) into the space with weight \(j_0\), with expression
+\[
+        -\partial_s^2-\frac{j_0'}{j_0}\partial_s
+                   +\frac{\chi''+(j_0'/j_0)\chi'}{\chi}.
+\]
+The last term is bounded, since \(\chi'\) vanishes at each end. For the first two terms the change \(x=\cos(\omega s)\) gives the Jacobi weight proportional to \((1-x)^\alpha(1+x)^\beta\), with
+\[
+             \alpha=k_-/2-1,\qquad \beta=k_+/2-1 .
+\]
+The operator in \(x\) is
+\[
+  -\omega^2\big((1-x^2)\partial_x^2+
+                  (\beta-\alpha-(\alpha+\beta+2)x)\partial_x\big).
+\]
+It is symmetric on polynomials by integration by parts, preserves degree, and has diagonal coefficients \(\omega^2 n(n+\alpha+\beta+1)\) by degree. The normalized Jacobi polynomials consequently form an eigenbasis. Their span is a core for the corresponding diagonal operator and remains a core after adding the bounded potential. This core lies in the true transformed domain because division by \(\chi\) gives smooth even functions at both ends, which lift smoothly through the quotient charts of Theorem RQ. The two self-adjoint operators therefore agree.
+
+As in the circle case, the perturbed energies differ from the reference energies by \(O(1)\), and the normalized eigenvectors with suitable signs differ from the corresponding Jacobi basis vectors by \(O(1/n)\) in norm. In both cases the gap between successive clusters tends to infinity, proving \eqref{cut:ratio} for the prescribed \(\tau\).
+
+In the normalized Jacobi basis multiplication by \(x\) is tridiagonal, with off-diagonal entries tending to \(1/2\) and diagonal entries tending to zero. Indeed the
+\href{https://dlmf.nist.gov/18.9}{Jacobi recurrence, DLMF (18.9.1)--(18.9.2)},
+has form \(P_{n+1}=(A_n x+B_n)P_n-C_nP_{n-1}\) with
+\(A_n\to2,\ B_n\to0,\ C_n\to1\).
+The squared orthonormal entry between \(n\) and \(n+1\) is \(C_{n+1}/(A_n A_{n+1})\) by symmetry, and the sign is positive for large \(n\). Thus the translated matrix limit is multiplication by \(\cos\theta\) in Fourier coordinates. Powers of the tridiagonal matrix use only finitely many neighboring entries at each fixed degree. Uniform polynomial approximation now gives the entry limits for any continuous function of \(x\), in particular for \(f\) and \(f^2\). The norm errors of the perturbed basis vectors leave these limits unchanged.
+
+In either geometry, entry convergence for \(M_{f^2}\) gives
+\(\|M_f v^{(n)}\|^2\to\|Av\|^2\) for each fixed finitely supported \(v\). Expanding the square in \eqref{cut:tail} and using entry convergence for \(M_f\) gives that formula. Self-adjointness supplies the same control for the rows.
+
+\subsection{Moving limits of the row projections}
+
+For any of the selected \(R\), the rectangular corner \(V=D_{\le n}\Pi_R D_{>n}\) satisfies
+\[
+       V=K_-^{-1}D_{\le n}[K,\Pi_R]D_{>n}+K_-^{-1}V K_+ .
+\]
+The first term has rank at most \(C\) by \eqref{cut:rank}. The second has norm bounded by \eqref{cut:ratio}, uniformly in \(R\). This only inverts the finite lower spectral block.
+
+Choose any centers \(n_R\to\infty\). Pass to a subsequence for which all entries of \(\Pi_R\) at fixed offsets from \(n_R\) converge. Testing the limits on finitely supported vectors gives a positive contraction \(S\) on \(\ell^2(\Z;\C^b)\). For \(H_l=Q_{(-\infty,l]}\) and a finite consecutive interval \(I\subset\Z\), write \(S_I\) for the compression to \(I\). We have
+\begin{align}
+       \operatorname{rank}\big(H_l S(1-H_l)\big)&\le C
+                                      &&(l\in\Z),\label{cut:corner}\\
+       \operatorname{rank}(S_I-S_I^2)&\le 2C
+                                      &&(I\text{ finite}),\label{cut:defect}\\
+       \operatorname{rank}[S,A]&\le C .\label{cut:commute}
+\end{align}
+For \eqref{cut:corner}, the moving-corner estimate above passes to every finite minor. For \eqref{cut:defect}, the defect of the corresponding compression of the original projection is \(BB^*\), where \(B\) is the corner from outside the interval to its inside. Its left and right parts each admit a rank-\(C\) approximation with norm error tending to zero at their respective moving cuts. Hence \(B\) admits a rank-\(2C\) approximation with bounded norm and vanishing error. The same holds for \(BB^*\), proving the claim by taking finite matrix limits. For \eqref{cut:commute}, the shifted commutator entries converge to those of \([S,A]\) by \eqref{cut:tail} and \(\|\Pi_R\|\le1\). Apply \eqref{cut:rank} to finite minors.
+
+Exhausting \(\Z\) by finite intervals, the compressions extended by zero converge strongly to \(S\), and their squares converge strongly to \(S^2\). Consequently \(\operatorname{rank}(S-S^2)\le2C\). Indeed any larger independent family of images would remain independent under sufficiently close approximation. This step avoids treating an entrywise limit of projections as automatically idempotent.
+
+In the two-channel case \(S\) has the additional symmetry inherited from reality of the row projections. In coefficient coordinates it commutes with
+\begin{equation}
+          (v_{k,+},v_{k,-})_{k\in\Z}
+                  \longmapsto
+          (\overline{v_{k,-}},\overline{v_{k,+}})_{k\in\Z}.
+          \label{cut:reality}
+\end{equation}
+All these properties persist in entrywise limits of further bilateral translates of \(S\), since the rank bounds are finite matrix tests and \(A\) is translation invariant in the cluster index.
+
+\subsection{A commuting limit is either zero or the identity}
+
+Suppose \(S\) as above commutes with \(A\). The range of \(S-S^2\) is then finite-dimensional and invariant under \(A\). If nonzero it contains an eigenvector. This is impossible because the levels of the nonconstant analytic \(u\) have measure zero. Thus \(S\) is a projection.
+
+We first note a consequence of the effective quotient. No nonidentity rotation preserves \(u\), and in the two-channel case no reflection preserves \(u\) either. Indeed on any arc where the density is positive and \(f'\ne0\), the eigen-equation gives
+\begin{equation}
+                     \frac{j'}{j}=-\frac{f''+\lambda f}{f'}
+                     \label{cut:drift}
+\end{equation}
+in arclength. Any angular isometry preserving \(u\) therefore carries the density to a constant multiple of itself on an arc regular for both. Analyticity of the squared density extends this proportionality around the circle, and equal mass makes the constant one. On the double this argument uses the square even if the reflected density itself has an absolute-value factor at an end. Theorem RQ has removed all the common symmetries except the doubling reflection in the interval case.
+
+Take a block \(T=S_{\sigma\sigma'}\) in the angular representation, with signs \(\sigma,\sigma'\in\{+1,-1\}\) and only \(+1\) allowed for \(b=1\). It satisfies
+\[
+                   M_{u(\sigma\theta)} T
+                            =T M_{u(\sigma'\theta)} .
+\]
+For the scalar Fourier cut at frequencies \(\le l\), also denoted \(H_l\), \eqref{cut:corner} and its adjoint give
+\begin{equation}
+                     \sup_{l\in\Z}\|[H_l,T]\|_{\mathrm{HS}}<\infty .
+                     \label{cut:hs}
+\end{equation}
+Indeed both corners have bounded rank and operator norm. The bound persists under multiplication on either side by smooth angular cutoffs \(\chi\), since
+\[
+          \|[H_l,M_\chi]\|_{\mathrm{HS}}^2
+                     =\sum_{k\in\Z}|k|\,|\widehat\chi(k)|^2
+\]
+by counting the entries of each diagonal crossing the cut.
+
+We must allow several inverse branches of \(u\). Its critical points are finite by analyticity. Split each of \(u(\sigma\theta)\) and \(u(\sigma'\theta)\) into open inverse arcs over the intervals between consecutive critical values. The exceptional levels are null. The intertwining identity holds also for spectral indicators, so arcs with disjoint value intervals do not couple. On a pair of arcs over the same interval, use the common value as variable, with the square roots of the change-of-variable densities making both transformations unitary to Lebesgue measure. The transformed block commutes with multiplication by that variable, hence with all its spectral indicators. Applying it to the constant and testing indicators shows that it is a bounded multiplication operator. Returning to angles and localizing on both sides by smooth cutoffs compactly inside the arcs therefore gives an operator of the form
+\begin{equation}
+               (Tv)(\theta)=h(\theta)v(\Psi(\theta)),\qquad
+               u(\sigma\theta)=u(\sigma'\Psi(\theta)),
+               \label{cut:arcs}
+\end{equation}
+where \(T\) now denotes the localized block. The function \(\Psi\) is the analytic inverse-branch change and \(h\in L^2\) has compact support inside the output arc. We extend the output by zero elsewhere. The cutoffs can be applied directly to the original \(T\), so \eqref{cut:hs} applies without a commutator estimate for a discontinuous arc indicator.
+
+We show that a nonzero localization requires \(\Psi'=1\) on the output arc. Write \(T_{kn}=\langle e_k,T e_n\rangle\). For any fixed \(0<\varepsilon<1\),
+\begin{equation}
+      \frac1N\sum_{n=N}^{2N}\sum_{|k-n|>\varepsilon N}
+                                |T_{kn}|^2\longrightarrow0 .
+                                \label{cut:diag}
+\end{equation}
+In fact partition the input indices into \(O(1/\varepsilon)\) integer intervals of length at most \(\varepsilon N\). For inputs from any one of them, the indicated outputs cross one of its two boundary cuts. The sum of squares for that interval is bounded by twice the squared bound in \eqref{cut:hs}.
+
+Let \((\mathcal R_t v)(\theta)=v(\theta+t)\). The Fourier factors of
+\(\mathcal R_{1/N}T-T\mathcal R_{1/N}\) differ by at most \(\varepsilon\) when \(|k-n|\le\varepsilon N\), and by at most two otherwise. By \eqref{cut:diag} and the column norm bound \(\|T\|\), taking \(N\to\infty\) and then \(\varepsilon\downarrow0\) gives
+\[
+         \frac1N\sum_{n=N}^{2N}
+           \|(\mathcal R_{1/N}T-T\mathcal R_{1/N})e_n\|_2^2
+                                                   \longrightarrow0 .
+\]
+On the other hand in \eqref{cut:arcs} replacing \(h(\theta+1/N)\) by \(h(\theta)\) costs \(o(1)\) in \(L^2\) uniformly in \(n\), by translation continuity. On a neighborhood of the support of \(h\), Taylor expansion gives
+\[
+ n\big(\Psi(\theta+1/N)-\Psi(\theta)\big)
+                        =(n/N)\Psi'(\theta)+O(1/N)
+                         \qquad(N\le n\le2N).
+\]
+The same limit, evaluated by Riemann sums and dominated convergence, is thus
+\[
+        \int_{\T}|h(\theta)|^2
+             \int_1^2\big|e^{\mathrm i v\Psi'(\theta)}
+                                -e^{\mathrm i v}\big|^2\,dv\,
+                                           \frac{d\theta}{2\pi}.
+\]
+The inner integral is zero only for \(\Psi'(\theta)=1\). If \(h\ne0\) in \(L^2\), analyticity forces \(\Psi(\theta)=\theta+\theta_0\) on the arc. The identity in \eqref{cut:arcs} then extends to the full circle. It gives a rotation for equal signs and a reflection for opposite signs. The symmetry conclusion after \eqref{cut:drift} permits only equal signs and the identity rotation.
+
+Exhausting the regular arcs by these localizations proves that the off-diagonal blocks vanish and the diagonal blocks are multiplication by scalar functions \(h\) on the circle. Since \(S\) is a projection, each such \(h\) is real and takes values zero and one almost everywhere.
+
+For later use, if the positive Fourier coefficients of any real \(h\in L^2(\T)\) satisfy a constant-coefficient linear recurrence on a tail, then \(h\) has a representative rational in the phase, without poles on the unit circle. Indeed summation of the recurrence gives a rational series \(G(z)=\sum_{n\ge1}\widehat h(n)z^n\), including the finite initial polynomial. Square summability gives convergence in the open disk and
+\[
+             |G(z)|\le\|h\|_2(1-|z|^2)^{-1/2}.
+\]
+This excludes every uncancelled pole on the circle by radial approach. The negative frequencies are supplied by \(\overline{G(1/\bar z)}\), a rational function of \(z\). Adding the constant gives the asserted representative by uniqueness of Fourier coefficients.
+
+For a diagonal block of \(S\), the corner from indices \(\le0\) to indices \(>0\) is the Hankel matrix
+\[
+                    \big(\widehat h(1+i+j)\big)_{i,j\ge0}
+\]
+after reversing the column order. By \eqref{cut:corner} its column span is finite-dimensional. Deleting the first entry of a column produces the next column, so Cayley--Hamilton on that span gives the recurrence just used. Hence \(h\) has a continuous representative, which is constant zero or one by connectedness. In the two-channel case \eqref{cut:reality} forces the two constants to agree. We have proved
+\begin{equation}
+                         [S,A]=0\quad\Longrightarrow\quad
+                                     S=0\ \text{or}\ S=1 .
+                         \label{cut:binary}
+\end{equation}
+
+\subsection{Choosing the transition between the two limits}
+
+For each selected graph radius \(R\) and each full high cluster set
+\[
+          a_R(n)=b^{-1}\operatorname{Tr}(D_n\Pi_R D_n).
+\]
+For fixed \(n\) this tends to one as \(R\to\infty\), by strong convergence of \(\Pi_R\). For fixed \(R\) it tends to zero as \(n\to\infty\), since \(\Pi_R\) has finite rank. Mark index \(n\) when the truth of \(a_R(n)>1/2\) changes between \(n\) and \(n+1\).
+
+The number of marks is uniformly bounded on our sequence. Otherwise at step \(j\) of a subsequence take at least \(j^2\) marked indices. By \eqref{cut:rank},
+\[
+               \|[\Pi_R,M_f]\|_{\mathrm{HS}}^2
+                                    \le 4C\|f\|_\infty^2 .
+\]
+Sum the squared norms of its columns in windows of radius \(j\) about the marked indices, using the full high clusters in each window. Each column is counted at most \(2j+1\) times. Some window has total squared column norm \(O(1/j)\). Its center tends to infinity, since any fixed initial set of indices eventually has no marks. The moving limit centered there commutes with \(A\), by \eqref{cut:tail} and the vanishing of the commutator columns at each fixed offset. By \eqref{cut:binary} it is zero or the identity. But one of the two adjacent limiting traces must be at least \(1/2\) and the other at most \(1/2\), taking a subsequence with fixed direction of change. Neither constant is possible.
+
+For all sufficiently large \(R\) the number of marks is odd. Pass to a subsequence on which it is fixed and each successive gap is either a fixed integer or tends to infinity. Group the marks separated by fixed gaps into consecutive groups. Center at the first mark of the first group of odd cardinality. That center tends to infinity. Earlier groups have even size, so the predicate is true immediately before this group and false immediately afterwards. Other groups recede beyond every fixed neighborhood. Passing to an entrywise limit as above now yields a positive contraction \(S\) satisfying \eqref{cut:corner}--\eqref{cut:commute}, with the symmetry \eqref{cut:reality} when applicable. Its normalized diagonal block traces \(a(n)=b^{-1}\operatorname{Tr}(S_{\{n\}})\) satisfy
+\[
+          a(n)\ge 1/2\quad(n\ \text{sufficiently negative}),
+             \qquad a(n)\le1/2\quad(n\ \text{sufficiently positive}).
+\]
+
+In fact
+\begin{equation}
+                       \lim_{n\to-\infty}a(n)=1,\qquad
+                       \lim_{n\to+\infty}a(n)=0 .
+                       \label{cut:ends}
+\end{equation}
+Consider any sequence of translates of \(S\) out either end and extract an entrywise convergent subsequence. The new limit retains the corner and compression bounds. It commutes with \(A\), since translating the finite-rank operator \([S,A]\) out either end gives entrywise zero in the limit. Indeed basis vectors going to infinity are weakly null, and \(A\) commutes with the bilateral shift. By \eqref{cut:binary} the new limit is zero or the identity, and the trace inequality at that end determines which. This proves \eqref{cut:ends} on the entire two tails. No projection property of \(S\) itself is needed here.
+
+\subsection{Distant Fourier rectangles and a recurrence}
+
+Fix a positive integer \(l\). Let \(I,J\) be intervals of \(l\) consecutive cluster indices, sufficiently far to the left and right respectively. By \eqref{cut:ends},
+\[
+               \operatorname{Tr}(1_I-S_I)<1,\qquad
+               \operatorname{Tr}(S_J)<1 ,
+\]
+where \(1_I\) is the identity on the coordinates of \(I\). The first inequality excludes a zero eigenvalue of \(S_I\). By \eqref{cut:defect} it has at most \(2C\) eigenvalues strictly between zero and one, counted with multiplicity. Vectors in its eigenspace at one, extended by zero, satisfy \(Sv=v\) globally, since \(1-S\) is positive and its quadratic form vanishes there. The analogous argument on \(J\) gives \(Sw=0\) on a subspace of codimension at most \(2C\) among those coordinates. On these two subspaces
+\[
+                 \langle w,A v\rangle=-\langle w,[S,A]v\rangle .
+\]
+Restoring the deleted columns and rows adds at most \(4C\) to the rank. By \eqref{cut:commute} we obtain
+\begin{equation}
+                     \operatorname{rank}(Q_J A Q_I)\le5C .
+                     \label{cut:rectangle}
+\end{equation}
+The distances needed here may depend on the fixed \(l\). The rank bound does not.
+
+Take \(l=5C+1\) and use the positive channel of \eqref{cut:symbol} alone. Keep \(I\) fixed far enough to the left and slide \(J\) one index at a time along the right tail. Write \(c_n=\widehat u(n)\), and put
+\[
+         \Delta_r(n)=\det(c_{n+i+j})_{0\le i,j<r},\qquad
+                       \Delta_0(n)=1 .
+\]
+The entries before reversing the columns are \(c_{\text{row}-\text{column}}\). Thus \eqref{cut:rectangle} gives \(\Delta_l(n)=0\) for every sufficiently large integer \(n\), starting with \(n=\min J-\max I\).
+
+Choose the largest \(r<l\) for which \(\Delta_r(n)\ne0\) infinitely often. If \(r=0\), the positive tail vanishes. Otherwise the adjacent-minor identity is
+\[
+       \Delta_{r+1}(n)\Delta_{r-1}(n+2)
+              =\Delta_r(n)\Delta_r(n+2)-\Delta_r(n+1)^2 .
+\]
+It follows by eliminating the common middle \((r-1)\)-square block when invertible and then by the polynomial identity for all matrices. Since \(\Delta_{r+1}\) is eventually zero, each nonzero middle term \(\Delta_r(n+1)\) forces both neighbors nonzero there. Thus \(\Delta_r(n)\) is eventually always nonzero.
+
+For every such \(n\), solve
+\[
+            c_{n+i+r}=\sum_{j=0}^{r-1}d_j(n)c_{n+i+j}
+                                \qquad(0\le i<r)
+\]
+by the nonsingular \(r\)-minor. Vanishing of \(\Delta_{r+1}(n)\) gives the same equation at \(i=r\). The last \(r\) equations are exactly the system starting at \(n+1\), whose solution is unique. Hence all \(d_j(n)\) are constant on the tail. The rationality argument preceding \eqref{cut:binary} now proves \eqref{cut:rational} everywhere by continuity of \(u\).
+
+On the doubled interval \(F(z)=F(1/z)\) by evenness and rational continuation. Multiplying numerator and denominator by the denominator evaluated at \(1/z\) expresses \(F\) as a quotient of symmetric Laurent polynomials, each a polynomial in \(z+z^{-1}\). This gives a rational function of \(\cos\theta\), with real coefficients available by its real values on the interval. Finally \eqref{cut:drift} expresses \(j'/j\) rationally in \(z\), since arclength differentiation acts as \(\mathrm i\omega z\,\partial_z\) and \(f\) is nonconstant. The identity holds first on regular arcs and extends meromorphically in the phase. \hfill\qedsymbol

@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={A scalar obstruction to Euclidean realization of heat correlations},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Research article \quad 27 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}A scalar obstruction to Euclidean realization}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1.}}
+\begin{document}
+
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
+A scalar obstruction to Euclidean\\realization of heat correlations\par}
+\vspace{.4em}
+{\large\itshape Generic smooth metrics, exact local ranks and finite tests\par}
+\vspace{.7em}
+
+\textbf{Abstract.} One scalar eigenfunction on a generic closed connected smooth manifold of dimension at least two precludes any separated, bounded-jump Euclidean realization in finite dimension by a reversible stationary chain with positive masses and a bounded real probe of unit second moment. The data are all correlations at distinct integer times. The proof proceeds through algebraic independence of finite tuples in the union of positive Poisson ranges that are linearly independent modulo constants and an exact rank formula for propagated words. We also give a finite, noise-tolerant obstruction at any prescribed dimension and jump bound. It requires at most six factors per observation and no uniform amplitude or spectral gap bound across normalized competitors. The time step and site spacing are fixed throughout.
+
+\section{The statement}
+
+Let \(M\) be a smooth closed connected manifold of dimension \(d\ge2\), \(H=-\operatorname{div}_g\nabla_g\) the positive Laplacian, \(\mu\) normalized volume, and \(K=e^{-\tau H}\) at any \(\tau>0\). Work over the reals. For a normalized nonconstant eigenfunction \(f\) write \(Kf=\eta f\), \(0<\eta<1\). Normalization means \(\|f\|_2=\|g\|_2=1\) for the source and the competing probe \(g\) in their respective probability spaces. The scalar record consists of
+\[
+    C_m(k_1,\ldots,k_{m-1})=
+     \langle f,K^{k_1}M_f K^{k_2}\cdots M_f K^{k_{m-1}}f\rangle ,
+             \qquad k_i\ge1,\quad m\ge2 ,
+\]
+and its mean. Here \(M_f\) denotes multiplication. The unit may be inserted at any time, with adjacent waits added when it is removed.
+
+\result{Theorem 1.}On a residual set of smooth metrics, simultaneously for every such \(f\) and \(\tau\), suppose a reversible countable stationary probability chain with positive masses and bounded normalized real probe has the same record. Then at each site and every \(k\ge1\) the number of distinct destinations after exactly \(k\) steps is at least \(2^{k-1}+1\). If the sites have separation \(a>0\) in \(\R^n\) and all jumps have length at most \(J<\infty\), no such chain exists for any finite \(n\).
+
+\result{Theorem 2.}On the same residual metric class, for each fixed \(n,a,J\) as above there is already a finite list of words with at most six factors each and a tolerance \(\epsilon>0\) for which no such chain has absolute error below \(\epsilon\) on every listed correlation. The individual competing probes must be bounded and normalized. No common bound on their values, no positive edge floor, no assumption of positive operator spectrum and no exact eigenrelation on the competitor are needed.
+
+The word list may depend on all these parameters and the source. An unlimited family of waits does not have to be implemented in Theorem 2. No bound on the largest required wait is obtained. Genericity is in the smooth topology of metrics on the given manifold. These conclusions are compatible with positive examples on specially symmetric metrics.
+
+\newpage
+\section{A generic chain rule for smoothed functions}
+
+Put \(\mathcal D_g=\bigcup_{s>0}\operatorname{ran}e^{-s\sqrt H}\). This real vector space contains constants, finite eigenfunction sums and positive heat ranges. It is stable under \(H\), by decreasing \(s\). We need a generic implication simultaneous over this entire possibly uncountable input.
+
+\result{Lemma 3.}On a residual set of metrics, for every finite tuple \(u\) in \(\mathcal D_g\) and every real polynomial \(P\),
+\[
+            P(u)=0\quad\Longrightarrow\quad
+                       \sum_i P_i(u)H u_i=0.                       \tag{1}
+\]
+Here subscripts denote polynomial partial derivatives.
+
+\textit{Proof.} By the chain rule the desired conclusion is equivalent to vanishing of \(G:S\), where \(G=g^{-1}\) and \(S=\sum_{ij}P_{ij}(u)du_i\odot du_j\). The symbol \(\odot\) denotes symmetric tensor product with factor \(1/2\).
+
+In dimensions \(d\ge3\) use a coordinate patch, volume density \(m=\sqrt{\det g}\) and contravariant density \(D=mG\). Choose a nonzero rational linear coordinate phase \(\varphi\), smooth cutoff \(\chi\) supported in the patch and symmetric constant rational matrix \(A\) with \(A\,d\varphi=0\). For a large integer \(p>d+10\), set
+\[
+  D_N=D+\varepsilon_N m\chi A\cos(N\varphi),\qquad
+  \varepsilon_N=N^{-p},\qquad m_N=(\det D_N)^{1/(d-2)} .
+\]
+For large \(N\) these are the densities of a smooth positive metric, unchanged outside the patch. In coordinates
+\[
+  H_N=-m_N^{-1}\partial_i(D_N^{ij}\partial_j),\qquad
+  G_N=G+\varepsilon_N\chi B_g\cos(N\varphi)+O(\varepsilon_N^2),
+  \quad B_g=A-\frac{\operatorname{tr}_g A}{d-2}G .
+\]
+The oscillating term of size \(N\varepsilon_N\) in the divergence vanishes by transversality. The first- and second-order coefficient differences have \(C^j\) norms \(O(\varepsilon_N N^j)\) for \(j\le p\). For \(d=2\) instead use \(g_N=(1+\varepsilon_N\chi\cos(N\varphi))^{-1}g\). Then \(H_N=(1+\varepsilon_N\chi\cos(N\varphi))H\) and the same bounds hold with \(B_g=G\).
+
+\subsection{Uniform control without differentiating witnesses}
+
+For common rational \(s>0\) bound the quadratic forms
+\[
+ \langle u,\cosh(2s\sqrt H)u\rangle=
+           \sum_{l\ge0}\frac{(2s)^{2l}}{(2l)!}\langle u,H^lu\rangle
+\]
+by an integer. Equivalence of \(\cosh(2s\sqrt\lambda)\) with \(e^{2s\sqrt\lambda}\) up to a factor of two shows that such bounds cover all finite tuples after choosing \(s\) small enough. On the varying metrics these bounds control the \(L^2\) norm of every fixed \(H_N^j u_N\) by spectral calculus.
+
+\newpage
+For each fixed \(j\ge0\), they also give a uniform \(H^{p+2}\) bound on \(v_N=H_N^j u_N\), in a fixed background Sobolev norm. Indeed for \(0\le r\le p\), use the ordinary estimate
+\[
+              \|v\|_{H^{r+2}}
+                    \le C_r(\|Hv\|_{H^r}+\|v\|_2).
+\]
+Replace \(Hv\) by \(H_Nv+(H-H_N)v\). The highest derivatives of \(v\) have a small coefficient in the difference and are absorbed. The other terms cost at most a uniform constant times \(\|v\|_{H^{r+1}}\), absorbed by interpolation with \(L^2\). Induct in \(r\) for all fixed powers at once, using \(H_N v_N=H_N^{j+1}u_N\). In particular the components of \(S_N\) and \(\sum_i P_i(u_N)H_Nu_{i,N}\) have uniform \(H^{p+1}\) bounds if polynomial degrees and coefficients are bounded. This uses the Sobolev algebra property. Their integrals against a smooth compactly supported amplitude times \(\cos(N\varphi)\) in coordinates are \(O(N^{-p-1})\), by integration by parts.
+
+\subsection{Why this works simultaneously}
+
+Consider metrics admitting witnesses with the stated common bounds, a fixed length, bounded polynomial degree and coefficients, \(P(u)=0\), and \(B_g:S\ge1/j\) throughout a smaller closed coordinate ball. Use countable choices of all integer bounds, rational \(s\), chart, phase, transverse matrix and smaller ball, and allow either sign of the tested contraction. These sets are closed. Along a smoothly converging sequence the fixed-power estimates and elliptic regularity give subsequential smooth convergence of the witnesses. The cosh bound passes by its nonnegative finite partial sums, and polynomial coefficients have a convergent subsequence.
+
+No such set contains an open set. Otherwise choose a metric in the interior and a nonnegative nonzero \(\chi\) supported in the test ball. Take \(p\) larger than the finitely many seminorm orders needed to stay in that neighborhood. At each large \(N\) take new witnesses. Pair
+\[
+                  G_N:S_N=\sum_i P_i(u_N)H_Nu_{i,N}
+\]
+with \(\chi\cos(N\varphi)\). The right side and the part with \(G\) fixed are \(o(\varepsilon_N)\). The remaining term divided by \(\varepsilon_N\) is
+\[
+                 \int \chi^2\cos^2(N\varphi)\,B_g:S_N+O(\varepsilon_N).
+\]
+It stays away from zero because \(B_{g_N}-B_g=O(\varepsilon_N)\), \(S_N\) are uniformly bounded and the witness inequality has fixed sign. This contradicts the equation.
+
+For \(d\ge3\) the map \(A\mapsto B_g\) is invertible on symmetric matrices. It fixes the trace-free subspace and multiplies the scalar cometric direction by \(-2/(d-2)\). Rational rank-one matrices span and each annihilates some nonzero rational covector. The tests therefore exclude any nonzero \(S\). On a surface they exclude the contraction \(G:S\), which is all that (1) requires. Baire category now proves the assertion.\hfill\(\square\)
+
+\newpage
+\section{Algebraic independence and square cyclicity}
+
+We use classical generic simplicity of the Laplace spectrum and the generic rational independence of the positive eigenvalues from \href{https://arxiv.org/pdf/2610.40859\#page=2}{F\"urst, Hekkelman and Leimbach, Main Theorem}. The companion volume also gives direct arguments in Chapters 36--38. The paper cited above proves independence for finite monomials of eigenfunctions. Here one needs independence for linear combinations with infinitely many frequencies.
+
+\result{Lemma 4.}On a residual set of smooth metrics, every finite list of elements of \(\mathcal D_g\) linearly independent modulo constants is algebraically independent.
+
+\textit{Proof.} Use (1). If \(P(u)=0\), apply (1) successively to the enlarged lists \(u,Hu,\ldots,H^j u\). This gives all formal derivatives at zero of \(P(e^{-tH}u)\) equal to zero. Analyticity in \(t\) at zero is not assumed. Write \(u=a+\sum_{j\ge1}v_j\phi_j\) in the simple real eigenbasis with positive eigenvalues \(\lambda_j\). Group the expansion of the polynomial by total energy \(\Lambda\), writing \(a_\Lambda\) for the corresponding coefficient function. For some \(\epsilon>0\),
+\[
+       \sum_\Lambda e^{\epsilon\sqrt\Lambda}\|a_\Lambda\|_\infty<\infty ,
+                \qquad \sum_\Lambda\Lambda^k a_\Lambda=0
+                          \quad(k=0,1,\ldots).
+\]
+Indeed the eigenfunction suprema and eigenvalue count have polynomial bounds by elliptic estimates and the Weyl law. The coefficients have an exponential square-root-energy weight and \(\sqrt{\sum\lambda_j}\le\sum\sqrt{\lambda_j}\). These justify absolute summation and each fixed differentiation.
+
+The series \(\sum_\Lambda a_\Lambda\cos(z\sqrt\Lambda)\) is analytic on a strip around the real line, with every Taylor coefficient zero. Averaging against a single cosine over increasingly long real intervals isolates its coefficient with factor \(1/2\), or 1 at frequency zero. Thus every \(a_\Lambda=0\). By rational independence each total energy specifies a unique multiset of positive indices. Its product of eigenfunctions is nonzero on a dense open set by unique continuation. Hence every formal coefficient of \(P(a+\sum_jv_j X_j)\) vanishes. The \(v_j\) span the finite coordinate space by independence modulo constants. Keep a basis among them and set all other indeterminates to zero. An invertible affine substitution makes the polynomial identically zero, proving the lemma.\hfill\(\square\)
+
+\result{Lemma 5.}Generically \(f^2\) is cyclic for \(K\) for every real nonconstant eigenfunction \(f\). In particular \(\{K^j f^2:j\ge1\}\) spans densely.
+
+\textit{Proof.} Fix two simple positive indices with eigenfunctions \(f,h\), eigenvalues \(\lambda,\mu_1\), possibly equal. Suppose \(\int f^2 h\,dV=0\) on a nonempty open region where the finite spectral prefix through both chosen indices is simple. Use ordinary volume here, with normalization chosen locally. Distinguish the three occurrences \(f_i=f,f,h\) of energies \(\alpha_i\) and write \(P=\prod_i f_i\), \(P_i=\prod_{j\ne i} f_j\). Solve
+\[
+                 (H-\alpha_i)u_i=P_i,\qquad u_i\perp f_i.
+\]
+The zero integral gives solvability. All reduced solutions are smooth.
+
+\newpage
+Vary the density by \(\dot D=\sqrt{\det g}\,A\) with relative volume change \(\omega\). Pairing the differentiated weak eigenfunction equation with \(u_i\) gives
+\[
+           \int P_i\dot f_i\,dV
+                   =\int(\omega\alpha_i f_i u_i-A(df_i,du_i))\,dV .
+\]
+The moving eigenvalue term vanishes by orthogonality. Smooth variation of a simple eigenpair follows from the isolated resolvent projection: on a fixed contour avoiding the spectrum the resolvent \((H-z)^{-1}:H^j\to H^{j+2}\) varies smoothly by the Neumann series. Differentiating the assumed identity therefore gives
+\[
+   \int(\omega F-A:S)\,dV=0,\qquad
+   F=P+\sum_i\alpha_i f_i u_i,\qquad S=\sum_i df_i\odot du_i.
+\]
+For a surface use arbitrary conformal changes, which have \(A=0\), giving \(F=0\). In higher dimensions \(A\) is arbitrary and \(\omega=\operatorname{tr}_g A/(d-2)\), giving \((d-2)S=Fg\).
+
+In this last identity take the oscillating metric of Lemma 3. The finite eigenfunctions have the same uniform \(H^{p+2}\) estimate. Reduced solutions do too, by a uniform \(L^2\) bound from the isolated gaps followed by the same elliptic estimates with right sides \(\alpha_i u_i+P_i\). Compactness, simplicity and uniqueness of the reduced solution imply \(C^1\) convergence with consistent local signs. In particular \(F_N\to F\) uniformly. If \(F\) is nonzero at a point, choose a transverse nonzero \(A\), and a component of \(C=-g B_g g\) nonzero there. Pair that component of \((d-2)S_N-F_N g\) against \(\chi\cos(N\varphi)\) with support where \(FC\) has a strict sign in that component. The estimates give \(o(\varepsilon_N)\), but \(g_N-g=\varepsilon_N\chi C\cos(N\varphi)+O(\varepsilon_N^2)\) gives a nonzero leading coefficient. Thus \(F=0\) throughout the open region in all dimensions.
+
+On these variables use the derivation \(X f_i=\alpha_i f_i,\ Xu_i=\alpha_i u_i+P_i\), acting trivially on numerical coefficients and eigenvalues. Every polynomial identity in these variables holding on the region implies the corresponding \(X\)-derivative identity there. Indeed its chain rule has the form of (1), and the same oscillating test applies with the uniform Sobolev bounds and \(C^1\) convergence just proved. This step does not require the reduced solutions to lie in the Poisson range.
+
+Now \(XP=sP\) for \(s=\sum_i\alpha_i\), and \(X(f_i u_i)=2\alpha_i f_i u_i+P\). Applying \(\prod_i(X-2\alpha_i)\) to \(F=0\) gives
+\[
+    \left[\prod_i(s-2\alpha_i)+
+                     \sum_i\alpha_i\prod_{j\ne i}(s-2\alpha_j)\right]P=0 .
+\]
+For \((\lambda,\lambda,\mu_1)\) the bracket is \(4\lambda^2\mu_1>0\), including the repeated-index case. Unique continuation makes \(P\) nonzero on a dense open set, a contradiction. The zero integral condition is closed relative to that open dense finite-prefix simplicity set. Its closure has empty interior. Take the countable intersection over pairs.
+
+Finally the constant coefficient of \(f^2\) is positive. Every positive spectral coefficient is nonzero by the preceding argument. Orthogonality to all positive translates would give a zero exponential series. Its largest nonzero multiplier could be isolated by dividing by its \(j\)-th power and letting \(j\) grow. The coefficients are absolutely summable by Cauchy--Schwarz. Thus no such orthogonal vector exists.\hfill\(\square\)
+
+\newpage
+\section{The rank of words from each site}
+
+Suppose the entire record agrees. Pair the propagated half words, formed from 1 by the letters \(K^l M_v\), \(v\in\{1,f\}\), \(l\ge1\). Their Gram matrix is measured, since the waits add at the junction. In particular \(K^j f^2\) occurs up to the nonzero factor \(\eta\) from the internal gap one, so Lemma 5 gives density. Reversibility on the competitor gives an isometry \(U:L^2(M)\to\ell^2(w)\) carrying the words to their counterparts. Let \(g\) be its normalized probe and \(P\) the step. The first two correlations with waits one and two give \(\|Pg-\eta g\|^2=0\). Prepending a letter gives
+\[
+               U1=1,\quad PU=UK,\quad PM_gU=UKM_f .
+\]
+For the normalized evaluation row \(h_x=U^*(\mathbf1_x/w_x)\), the constant coefficient is one. Taking adjoints shows that every length-\(k\) word in \(B_0=K,\ B_1=M_fK\) applied to \(h_x\) belongs to the span of rows at destinations after exactly \(k\) steps. If the reachable set is infinite the claimed size bound there is automatic. Otherwise each adjoint word is the image of a vector supported on that set, even if intermediate neighborhoods are infinite.
+
+\subsection{An exact dimension recurrence}
+
+We give the more general calculation for \(p-1\ge1\) nonconstant real functions \(f_i\) from distinct positive eigenlines, \(f_0=1\), \(V=\langle f_0,\ldots,f_{p-1}\rangle\), and \(B_i=M_{f_i}K\). If \(v_i,F\in\mathcal D_g\), Lemma 4 gives
+\[
+       \sum_{i=1}^{p-1} f_i v_i=F
+        \quad\Longrightarrow\quad
+       v_i=c_i+\sum_{j=1}^{p-1} a_{ij}f_j,\qquad a_{ij}=-a_{ji}.
+\]
+Indeed extend the list of \(f_i\) to a basis modulo constants of the span with the \(v_i,F\). The quadratic part of the resulting formal polynomial identity must vanish. All coefficients of the extra basis variables in the \(v_i\) vanish, as does the symmetric part of the remaining matrix.
+
+Let \(E\) be finite dimensional, \(E'=\sum_i B_i E\) and \(W=K E\cap V=K(E\cap V)\). If \(\sum_i B_i u_i\in V\), with \(u_i\in E\), the preceding implication applied after subtracting \(K u_0\) forces \(K u_i\in V\) for \(i>0\) and then also for \(i=0\). The only relations or returns to \(V\) therefore come from multiplication on \(V\otimes W\).
+
+By quadratic independence this is ordinary multiplication of formal linear forms in the symmetric square of \(V\), with the unit a distinguished basis vector. The kernel is \(\bigwedge^2 W\), as seen by extending a basis. The image is the kernel of projection to \(\operatorname{Sym}^2(V/W)\). Since a product of nonzero linear forms there is nonzero, we get
+\[
+  \dim E'=p\dim E-\binom{\dim W}{2},\qquad
+        E'\cap V=\begin{cases} V,&1\in W,\\ W,&1\notin W.\end{cases}
+\]
+
+\newpage
+Start from the line of any nonconstant \(h\). Its intersection with \(V\) has dimension zero or one and never acquires the constant by the recurrence and injectivity of \(K\). The word rank is \(p^k\). Starting at 1, the first rank is \(p\) and subsequent ranks satisfy \(D_{k+1}=pD_k-\binom p2\), hence \(D_k=(p^k+p)/2\). For a single scalar, \(p=2\), the universal lower bound is \(2^{k-1}+1\) at every row. Disjoint Euclidean balls of radius \(a/2\) give the contrary upper bound \((1+2kJ/a)^n\) for large \(k\). This proves Theorem 1.
+
+\section{A finite certificate}
+
+Fix the source and a finite spatial class \(n,J,a\). Put \(T_i=KM_{f_i}\), now with \(i=0,1\), and choose \(k\) such that \(r=2^{k-1}+1>(1+2(k+1)J/a)^n\). For a string \(v=i_1\cdots i_k\) use \(T_v=T_{i_1}\cdots T_{i_k}\). The preceding rank calculation applies to the columns \(T_v^*h\) whenever \(\langle 1,h\rangle=1\).
+
+Use an increasing sequence of finite spaces \(S\) with dense union, generated by propagated pairs
+\[
+        K^j(f_i K f_l),\qquad j\ge1,\quad i,l\in\{0,1\}.
+\]
+Include the unit first and orthonormalize a nested selection of independent pairs. Write \(\Pi\) for projection onto \(S\). For a fixed earlier subspace \(S_0\) of dimension \(s\), with projection \(\Pi_0\), form
+\[
+ \begin{split}
+        A_i&=\Pi T_i|_S,\quad
+        e_i^2=\|T_i|_S\|_{\rm HS}^2-\|A_i\|_{\rm HS}^2,\quad e=\max_i e_i,\\
+        M&=\max(1,\|A_0\|,\|A_1\|),\quad t=\|K|_S\|_{\rm HS}^2,\\
+        m&=\min_{\substack{h\in S,\ \|h\|\le B\\\langle1,h\rangle=1}}
+                 \sigma_r\big([\Pi_0 A_v^*h]_{|v|=k}\big),
+                 \qquad A_v=A_{i_1}\cdots A_{i_k}.
+ \end{split}                                                     \tag{2}
+\]
+Here \(B>1\), HS denotes the Hilbert--Schmidt norm and \(\sigma_r\) the \(r\)-th singular value in descending order with zeros appended as needed. Each datum in (2) comes from a finite list of correlations through order six. Pair Gram matrices use four factors, an added multiplication and step use five, and squared norms with this addition use six. Both free-end steps join into a positive gap. Unit factors can be removed by adding waits. Using an orthonormalized list requires only the selected pair Gram matrix.
+
+For a competitor, compute its own version of (2) on the same selected list, assuming that Gram matrix remains nonsingular. Write \(U\) for its isometric coordinate map into \(\ell^2(w)\). This finite \(U\) need not extend to a comparison. With \(g_0=1,\ g_1=g,\ \widehat T_i=P M_{g_i}\), one has \(A_i=U^*\widehat T_i U\), \(e_i=\|\widehat T_i U-U A_i\|_{\rm HS}\) and \(t=\|PU\|_{\rm HS}^2\).
+
+\newpage
+\subsection{Eliminating an amplitude bound}
+
+Normalization, two second-order correlations and a fourth-order correlation control the tail of the probe. Let
+\(\zeta=\|Pg-\eta g\|_2\), \(H_0=\|P(g Pg)\|_2\). The first uses waits one and two and normalization, the second a fourth word with gaps \((1,2,1)\). For \(R\ge1\), \(F=\{|g|>R\}\) has mass at most \(1/R^2\). By Jensen and stationarity,
+\[
+    \int_F(Pg)^2\le\int_F P(g^2)
+       \le\eta^{-1}\big(H_0/R+\zeta\big),\qquad
+    \|g\mathbf1_F\|_2\le d(R):=
+      \eta^{-1}\!\left(\zeta+\sqrt{\eta^{-1}(H_0/R+\zeta)}\right).
+\]
+The second inequality in the first chain follows by adding and subtracting \(P(gPg)\) after multiplying by \(\eta\), using Cauchy--Schwarz on \(g(\eta g-Pg)\).
+
+\result{Sufficient exclusion test.}For fixed heights \(R_1,\ldots,R_k\ge1\), no such spatial competitor can have
+\begin{equation}
+ m>0,\qquad
+ \frac t{B^2}+\frac{2^k s}{m}
+    \sum_{j=1}^k\left(\prod_{\nu<j}R_\nu\right)
+                         M^{k-j}(e+d(R_j))<1 .                 \tag{3}
+\end{equation}
+
+\textit{Proof.} For each site \(x\) let \(h_x\) now denote the row of \(PU\) in function coordinates on \(S\). Its inner product with 1 is one and \(\sum_x w_x\|h_x\|^2=t\). At the \(j\)-th position counted from the left, for the scalar use \(\widehat T_1^{(j)}=P M_{g\mathbf1_{\{|g|\le R_j\}}}\). Keep \(\widehat T_0^{(j)}=P\). For \(v\in S\),
+\[
+              \|\widehat T_i^{(j)}Uv-UA_i v\|_1
+                              \le(e+d(R_j))\|v\|_2
+\]
+by the untruncated residual and Cauchy--Schwarz. Telescope the products with truncated actual operators on the left of each difference and compressed matrices on the right. The former have \(L^1\) norm at most the corresponding heights, and the latter have Euclidean norm at most \(M\).
+
+For each word take the transpose of the site row of
+\(P\widehat T_{i_1}^{(1)}\cdots\widehat T_{i_k}^{(k)} U|_{S_0}\).
+All these columns lie in the span of rows of \(U|_{S_0}\) at destinations after exactly \(k+1\) steps, so their rank is below \(r\). Their mean Frobenius distance from \([\Pi_0 A_v^* h_x]_v\) is at most \(2^k s\) times the sum in (3), by summing absolute errors over all strings and basis vectors. At every site with \(\|h_x\|\le B\) that distance is at least \(m\), by the singular value bound. Markov's inequality on \(\|h_x\|^2\) and on the matrix distance contradicts (3).\hfill\(\square\)
+
+The extra step on the far left is what permits a uniform mean-square bound on the rows without imposing a positive lower bound on site probabilities.
+
+\newpage
+\subsection{Why a finite successful test exists}
+
+Evaluate (2) on the smooth source. Choose \(B\) with \(\operatorname{Tr} K^2/B^2<1/4\). This controls the first term of (3) for every \(S\). The set
+\[
+                    \{h:\langle1,h\rangle=1,\ \|h\|\le B\}
+\]
+in the full Hilbert space is weakly compact. Every \(T_v^*\) is compact. Thus the matrix of its columns depends continuously in norm on this weakly compact set. The \(r\)-th singular value is everywhere positive by the rank calculation, so it has a positive minimum. One finite initial space \(S_0\) suffices to preserve at least half this minimum after projection of the columns, by compactness of their joint range and strong convergence of the projections.
+
+Fix that subspace. Since every \(T_i\) is Hilbert--Schmidt,
+\[
+       \|(I-\Pi)T_i\Pi\|_{\rm HS}\longrightarrow0,\qquad
+                \|\Pi T_i\Pi-T_i\|\longrightarrow0
+\]
+as the larger pair space \(S\) increases. For the first assertion dominate by \(\|(I-\Pi)T_i\|_{\rm HS}\) and use summability in a fixed basis. For the second use compactness on both sides. Products of the fixed length converge in operator norm, so the minimum \(m\) restricted to \(S\) is bounded away from zero eventually. The norms \(M\) are bounded independently of \(S\) and \(e\to0\).
+
+On the source \(\zeta=0\) and \(d(R)\to0\). Choose \(R_1\) large, then \(R_2\) after that choice, continuing from left to right. Each preceding product of heights is already fixed, so the entire part involving \(d\) can be made smaller than \(1/4\) after the prefactors in (3). With these finite heights, enlarge \(S\) to make the part involving \(e\) less than \(1/4\) as well. Thus the source meets the strict exclusion test.
+
+All matrices of the chosen finite list are continuous functions of its measured correlations on the realizable data near the source. Use Gram--Schmidt with a positive diagonal starting with the unit. The minimization set defining \(m\) is fixed in these coordinates and compact, so its minimum varies continuously. Therefore the strict inequalities persist on a neighborhood, giving the positive tolerance in Theorem 2.\hfill\(\square\)
+
+\section{Scope}
+
+The proof keeps both observational time and microscopic spacing fixed. The increasing finite spaces establish existence of a finite test on a single source. Taking a different jump cap or dimension can require a different test. An unrestricted bounded-degree graph of exponential growth remains a separate problem. In particular four factors at arbitrary waits can be realized on a line, and five on a bounded-degree graph, as proved in Chapters 46--48 of the companion volume. No minimality of order six for Euclidean exclusion is asserted.
+
+For a different local approach to a single eigenfunction under perturbations of the metric see \href{https://arxiv.org/abs/2611.03568}{Agrachev, Da Ponte, Lerario and Testa}. The differential arguments here use the familiar Laplace unique-continuation theorem, for instance \href{https://sites.math.washington.edu/~blwilson/Nodal/Donnelly-Fefferman1988_Article_NodalSetsOfEigenfunctionsOnRei.pdf}{Donnelly and Fefferman}, and the generic input identified in Section 3. Chapters 36--41 and 49 of the companion volume contain fuller variants, with independent review in Chapters 97 and 99. This condensed version has not undergone external peer review. No priority claim is made.
+\end{document}

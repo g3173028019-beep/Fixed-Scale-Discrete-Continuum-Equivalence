@@ -1,0 +1,112 @@
+\chapter{H2A. Arbitrary stabilizers for products of tori and the first two special unitary groups}\label{ch:hom_a2}
+
+\section{1. Statement}
+
+Use a compact connected Lie group \(G\), any closed subgroup \(H\), the normal homogeneous Riemannian metric from an invariant positive inner product on the Lie algebra, and normalized volume on \(X=G/H\). The complete finite Laplace band through \(\Lambda\) contains the unit and nonconstants. Let \(J\supset H\) stabilize the evaluation at the identity coset in this band. Write \(Y=G/J\), \(e=\dim Y\). By \textit{NH} the given observations have the same law as a complete separating band on \(Y\). The exponent \(e\) is intrinsic to the Gram ranks of the propagated half words.
+
+\textbf{Theorem H2A.} Suppose the acting group of \(Y\), after removing ineffective ideals and passing to a finite cover, is
+
+\ResearchDisplay{}{%
+\mathbb T^q\times SU(2)^a\times SU(3)^b
+}
+
+with arbitrary nonnegative integers \(q,a,b\). There is \textbf{no restriction on the stabilizer}, including its finite component group, its shared torus directions and its diagonal simple subgroups. At all stationary observation orders, any prescribed single positive step, any finite positive list, or one common comparison for a whole compact interval of strictly positive times, the exact possible dimensions are
+
+\ResearchDisplay{H2A1}{%
+n\ge e+1.
+}
+
+The spacing may be any fixed \(a_0>0\). The comparison can use the full lattice in the minimum dimension, including nearest-neighbor jumps, with commuting positive semidefinite reversible stochastic steps. All mixed gaps are nonempty compositions, the band identification is common and all closed spectral cutoffs are complete. Alternatively, a support-ball upper bound \(C(1+R)^e L(1+R)\), with \(L\ge1\) finite nondecreasing, is possible in dimension \(e+1\) precisely when \(\sum_{j\ge0}1/L(2^j)<\infty\). The latter construction need not contain all nearest neighbors.
+
+The proof also applies when the full left coefficient space has a dimension-controlled orthogonal branching chain as in \textit{BR}, \textit{SB} or \textit{HF}, and a right chain of that form reaches a subgroup \(K\) containing the connected stabilizer, with \(K\) finitely covered by a product of the displayed type. In particular one may use arbitrary products of \(U(N)\) and terminal \(U(3)\)-blocks. A more extensive right-chain rule is proved in Section 5.
+
+The lower bound, including the growth obstruction, is NH at any one listed time. We give the orthogonal construction for the upper bound. Multiplicity spaces will be resolved without imposing any uniform bound on their dimensions.
+
+\section{2. Two elementary branching steps}
+
+For a connected compact branching step \(A\downarrow B\) with a choice of Borels, the criterion in \textit{SB1} is that
+
+\ResearchDisplay{H2A2}{%
+\operatorname{codim}_{\mathfrak a_\mathbb C}
+               \big(\mathfrak b_A^-+\operatorname{Ad}_x\mathfrak b_B^+\big)
+                                \le1
+}
+
+for some \(x\in A\). In this case each occurring triple of upper weight, lower weight and one further nonnegative order labels a single orthogonal copy. The order is the vanishing order of the highest coefficient at one suitably chosen flag, using orthogonal differences of its vanishing-order filtration. Cartan products make the sets of occurring triples additive. For tensor coupling by any fixed list of representations the changes of lower weights and of the order are bounded in every nonzero coupling, using the estimate on the intertwiner and its adjoint in \textit{HF2}. The orders themselves are \(O(1+|\lambda|)\) on a restriction from top weight \(\lambda\). These are exactly the needed properties. We use complex Lie algebras for the rank computations.
+
+\textbf{Step 1.} For \(A=SU(3)\times SU(3)\) use \(B=\operatorname{diag}SU(3)\). The quotient by a product of opposite Borels in the Lie algebra has dimension six, and \(\dim\mathfrak b_B=5\). The projection of a conjugate of \(\mathfrak b_B\) has rank five exactly when three complete flags in \(\mathbb C^3\) have zero common Lie stabilizer in \(\mathfrak{sl}_3\). To see this, the kernel consists of an element of the diagonal Borel belonging to two independently conjugated Borels of the two factors. Choose two opposite flags, whose stabilizer intersection is traceless diagonal. For the third flag take a line with all coordinates nonzero and any plane containing it. A diagonal matrix preserving the line is scalar, hence zero in \(\mathfrak{sl}_3\). The flags may be independently positioned by compact unitary conjugacy, for instance by orthonormal frames with their last phase adjusted to determinant one. Thus (H2A2) holds with equality.
+
+\textbf{Step 2.} For \(A=SU(3)\) and any connected subgroup of type \(A_1\), the upper flag dimension is three and the lower Borel dimension two. In the three-dimensional representation of the subgroup the possibilities are \(2+1\) and \(3=\operatorname{Sym}^2\mathbb C^2\), by the \(SU(2)\) representation formula. In the first case choose a line spanned by \(w+z\), with \(w\) outside the highest line in the doublet and \(z\ne0\) in the trivial factor. Preserving this line by a Borel element forces it to kill \(w\), since its action on the trivial factor vanishes. In the standard upper-triangular traceless Borel, annihilating a vector with nonzero second coordinate forces both entries to vanish. In the second case use a binary quadratic with two distinct roots in the affine line on which the Borel acts by affine transformations. Its projective stabilizer in that Borel has zero Lie algebra: a connected subgroup preserving the root set fixes both roots and every affine transformation fixing two distinct points is the identity. Extending each line to a full flag therefore gives rank two and again (H2A2). The calculation includes the principal \(SO(3)\) subgroup as well as the block \(SU(2)\).
+
+When an additional commuting torus is included in the subgroup of Step 2, its positive Borel contains the chosen \(A_1\) Borel. Its codimension can only drop. The steps with \(SU(2)\times SU(2)\downarrow\operatorname{diag}SU(2)\) and the standard unitary chain are multiplicity-free, using Clebsch--Gordan and interlacing respectively.
+
+\section{3. All connected stabilizers}
+
+First pass to the inverse image of \(J\) in the specified finite covering group and take its identity component \(J_0\). Write its compact Lie algebra as a direct sum of its abelian center and simple ideals. Projection of a simple ideal to any one simple factor is zero or injective. Inside \(\mathfrak{su}(2)\) a nonzero projection fills it. Inside \(\mathfrak{su}(3)\) the only possibilities are \(\mathfrak{su}(2)\) in one of the preceding two representations, or the whole \(\mathfrak{su}(3)\), by the compact simple Lie algebra dimensions through eight. These small-dimension inputs also follow from \textit{Four, Section 2}. A nonzero simple projection to a torus is impossible.
+
+Each ambient simple factor admits a projection from at most one simple ideal of \(J_0\). For the block \(SU(2)\) in \(SU(3)\) the centralizer Lie algebra is just the diagonal circle acting by scalars on the doublet and on its complement, with determinant one. For the irreducible \(SO(3)\) it is zero by Schur\textquotesingle s lemma. The remaining alternatives are full simple factors, also with zero centralizer. Thus two distinct simple ideals of \(J_0\), having commuting images, have disjoint supports. On unused factors the center lies, after conjugation, in chosen maximal tori. On used factors it lies in the centralizers just described.
+
+On each used \(SU(3)\) factor projecting onto a lower simple subgroup of type \(A_1\), first branch through Step 2 to that subgroup times its connected centralizer. A central torus can be retained even if the stabilizer uses only part of it. On each unused simple factor branch to a maximal torus through standard chains, keeping its full torus weights. In the unitary case the missing diagonal weight at each step is the difference of the sums of the two successive rows. Hence torus weights are integer linear forms in the labels, with the same bounded-change property. On all factors supporting a common simple ideal of \(J_0\), identify the copies of the abstract simply connected group with the chosen factors by their homomorphisms, allowing outer automorphisms. On the weight labels these only make fixed integral changes, such as dualization of \(SU(3)\). Finite central kernels do not affect the Lie algebra invariants.
+
+Couple those copies two at a time along any fixed rooted binary tree, using Step 1 for \(SU(3)\) and ordinary Clebsch--Gordan for \(SU(2)\), ending with the trivial type. At every stage use an orthogonal decomposition into the lower types and the order lines of the multiplicity spaces. The left and right maps are independent of the future coupling choices. The all-torus part imposes the vanishing of its characters on the projected center of \(J_0\), giving integral linear equations, since the image of a compact torus is a closed torus. These assignments exhaust the fixed vectors. Indeed the connected group is generated by its simple factors and connected center. Invariance for these factors is exactly the separate trivial-type and weight-zero conditions. Taking compatible finite central coverings throughout only imposes congruences on the weight arrays arising from genuine representations.
+
+\section{4. Dimension, couplings and unbounded multiplicities}
+
+In the Peter--Weyl space for the quotient by \(J_0\), resolve the left coefficient using a full classical chain and the right coefficient by Section 3. All resulting lines are orthogonal and the arrays add: this holds for each successive branching, the fixed central-character constraints and the final trivial types. For a nonzero multiplication component by a fixed representative function, write its coefficient as the sum of products of left and right intertwiner entries as in \textit{FO, (6)}. At least one term is nonzero in both coefficients. A nonzero component on later lines forces the associated earlier restricted intertwiner to be nonzero. On the right tree, process the couplings in order from the leaves to the root, with identities on untouched factors. Applying (H2A2) at each stage bounds every change of label. There are only finitely many types from the fixed letter in each stage. The same proof works for arbitrary fixed finite sets of representative functions on the quotient.
+
+If the lattice span of the occurring arrays has rank \(s\), take \(s\) linearly independent occurring arrays. Their nonnegative sums through total degree \(R\) are distinct and give at least \(\binom{R+s}{s}\) orthogonal vectors through energy \(O((1+R)^2)\) by the Casimir formula. Weyl counting gives \(s\le e\). Conversely each label is bounded by \(C(1+|\lambda|)\) from the top weight by successive restriction and the order estimate in HF2. The rank is therefore \(e\) by the reverse Weyl count. Express the arrays in an integer basis of their lattice span. Each entry still moves a bounded distance, and label size is comparable, up to constants and the addition of one, to the square root of one plus energy since the top weight is retained.
+
+The inverse-image quotient by \(J_0\) finitely covers \(Y\) by a Riemannian local isometry. Pullback is isometric in probability volume, preserves multiplication and intertwines heat. Realification of the complex array is an isometry on the real physical space. Each real letter has a self-adjoint multiplication extension, and the absolute-value fold of the array coordinates preserves bounded displacement with uniformly bounded multiplicity. This supplies precisely the sparse hypothesis of \textit{SF}, including energy control. The homogeneous band image is algebraic by Section 6 of SF. Apply the time-interval construction and its growth alternatives there. These arguments apply unchanged with classical or transverse upper chains before reaching the terminal \(K\) in the statement. This proves Theorem H2A. \(\square\)
+
+For instance on \(SU(3)^j/\operatorname{diag}SU(3)\), \(j\ge3\), under a separating complete cutoff,
+
+\ResearchDisplay{}{%
+e=8(j-1),\qquad n_{\min}=8(j-1)+1 .
+}
+
+The multiplicities here are unbounded. For \(j=3\) the fixed spaces of \(V_{k(\omega_1+\omega_2)}^{\otimes3}\) contain at least \(k+1\) independent vectors. Indeed at \(k=1\) the adjoint representation of \(\mathfrak{sl}_3\) admits independent invariant cubic tensors from the alternating commutator trace and the symmetric polarized cubic trace. Multiplying the corresponding highest coefficients in the Cartan-product algebra proves the assertion by the same two-generator argument as \textit{HF1}. For larger \(j\) use the trivial type on the remaining factors. A second family consists of arbitrary diagonal \(SU(2)\) couplings with a separate choice of principal or block restriction inside each \(SU(3)\), including arbitrary commuting torus constraints in the block cases.
+
+\section{\texorpdfstring{5. Lower-rank factors inside types \(A_3\) and \(B_2\)}{5. Lower-rank factors inside types A\_3 and B\_2}}
+
+Here is an extension of the terminal rule needed for the low-dimensional classification.
+
+\textbf{Theorem H2B.} In H2A one may additionally allow arbitrary factors \(SU(4)\) or \(\operatorname{Spin}(5)\), provided the following exceptions are avoided in the projection of the \textbf{connected} stabilizer to each factor.
+
+\begin{itemize}
+\tightlist
+\item
+  A full projection to \(SU(4)\) or \(\operatorname{Spin}(5)\) used diagonally with other factors is not treated by this extension.
+\item
+  An irreducible single \(SU(2)\) projection to either the defining complex four-space of \(SU(4)\) or the defining real five-space of \(SO(5)\) is allowed only when unshared. In the tensor-product \(SO(4)\) inside \(SU(4)\), at least one of the two simple ideals must be unshared.
+\end{itemize}
+
+In the first exception the term diagonal includes a common simple subgroup projecting onto this whole factor and also nontrivially to a different factor through any homomorphism, regardless of whether the latter projection is onto. A projection from a simple \(C_2\) factor of the stabilizer to an \(SU(4)\) subgroup of type \(C_2\) is allowed only if it is not shared. The proof covers every other connected projection, including nontrivial couplings across factors, subject to these conditions.
+
+\textbf{Proof for \(\operatorname{Spin}(5)\).} Use the orthogonal chain through \(\operatorname{Spin}(4)\) whenever the projected connected subgroup on \(\mathbb R^5\) fixes a vector. The lower group is a product of two copies of \(SU(2)\). In the reducible case with no fixed vector the real decomposition is \(2+3\). A nonzero simple ideal must then act by the three-space rotation group \(SO(3)\), and the other factor is a commuting circle. This projection is contained in \(SO(3)\times SO(2)\). Use its connected inverse image. Its missing positive roots in \(B_2\) are \(e_1,e_1\pm e_2\) under a suitable ordering, three in number and spanning two dimensions. Hence (H2A2) follows from the root test of \textit{SB, Section 2}. The remaining subgroup is finitely covered by a circle times \(SU(2)\).
+
+An odd-dimensional irreducible real orthogonal representation is absolutely irreducible on complexification, since complex or quaternionic type has even real dimension. Its center acts trivially in the Lie algebra since a scalar infinitesimal orthogonal operator is zero. As five is prime, the nonzero Lie action is by one simple ideal. The alternatives of dimension at most ten are \(A_1,A_2,C_2\). The \(A_2\) dimensions \((a+1)(b+1)(a+b+2)/2\) omit five, so proper irreducible action uses the binary quartic. For an unshared such ideal the \textit{order filtration on \(SO(5)/SO(3)\)} gives the right invariant lines. The same calculation works on the spin cover since it is a Lie-algebra tangent test, with the connected projected subgroup.
+
+\textbf{Proof for \(SU(4)\).} First suppose the projected connected subgroup acts reducibly on \(\mathbb C^4\). A fixed line as a subspace permits the usual \(U(3)\) branch, even when the action on that line is nontrivial. If no line is invariant then the decomposition is \(2+2\). Use \(S(U(2)\times U(2))\), finitely covered by products of \(SU(2)\) and a circle. The four missing roots \(e_i-e_j\), \(1\le i\le2<j\le4\), span all three dimensions, so again the root test gives (H2A2).
+
+For irreducible projection the center acts trivially by Schur and tracelessness. A tensor product of two nontrivial factors must have dimensions \(2\) and \(2\) and thus comes from \(SU(2)\times SU(2)\) on \(\mathbb C^2\otimes\mathbb C^2\). This preserves the symmetric product of the two alternating forms and has dimension six, hence after a unitary change it is \(SO(4)\subset SU(4)\). In this case use the intermediate chain
+
+\ResearchDisplay{}{%
+SU(4)\simeq\operatorname{Spin}(6)
+          \ \supset\ \operatorname{Spin}(5)\ \supset\ \operatorname{Spin}(4)
+}
+
+only if the corresponding subgroup actually fixes a vector in the vector six-space. For the tensor-product \(SO(4)\) it does \textbf{not}: its exterior square is \(3+3\). Instead an unshared \(SO(4)\) is terminal spherical by the symmetric pair \(SU(4)/SO(4)\). A shared simple \(SU(2)\) in this tensor product will require the extra rule just below.
+
+An irreducible single simple projection is \(A_1\), \(C_2\) or \(A_3\), by the compact simple dimensions, the \(A_2\) formula and the smallest nontrivial dimension seven of \(G_2\). The case \(C_2\) acts by the standard symplectic four-space, which corresponds to a vector stabilizer in the six-space and is allowed by ordinary \(\operatorname{Spin}(6)\downarrow\operatorname{Spin}(5)\). An irreducible \(A_1\) is the binary cubic. It too is symplectic, but the resulting subgroup in \(\operatorname{Spin}(5)\) acts irreducibly on the vector five-space. The two transverse order steps, first classical then terminal in dimension five, actually permit the \textbf{unshared} binary cubic. This proves the assertion in the unshared case.
+
+\subsection{An unshared simple summand in the tensor-product projection}
+
+Under the tensor-product \(SO(4)\), the vector space \(\mathbb R^6\) is the sum of inequivalent three-dimensional standard \(SO(3)\)-modules. On the flag variety of \(SO(6)\), restriction to the full \(SO(3)\times SO(3)\) has Borel codimension at least two from the dimension count. Thus applying (H2A2) without any further condition would be incorrect. If one of the two ideals is unshared, however, first retain only its invariant subspace. For example use the chain \(\operatorname{Spin}(6)\downarrow \operatorname{Spin}(5)\downarrow\operatorname{Spin}(4)\downarrow\operatorname{Spin}(3)\) for the unshared rotations of the last three coordinates. This chain alone does not diagonalize the other rotations. Instead consider the right multiplicities in the branching from \(SU(4)\) to \(SO(3)\times SO(3)\) with one lower type zero. In the coefficient space at this step only the smaller Borel on the shared side is needed, while the \textbf{whole} unshared \(SO(3)\) acts by zero. The resulting tangent count is \(6-(2+3)=1\). The following direct minor verifies that this count is attained.
+
+In the complex vector six-space write the orthogonal sum \(U\oplus V\) of the two complex three-spaces with standard bilinear form. Choose a linear anti-isometry \(i:U\to V\), for example multiplication by \(\sqrt{-1}\) in orthonormal frames. The graph \(W\) of \(i\) is maximal isotropic. Its stabilizer in the two rotation algebras is the graph of the corresponding identification, hence inside \(\mathfrak{so}(U)+\mathfrak b_V\) is precisely one copy of a Borel on \(U\). Choose an arbitrary line in \(W\simeq U\) corresponding to a binary quadratic with two distinct affine roots in the affine chart of this Borel. Its stabilizer in that Borel is zero as in Step 2. Extend this line to a full isotropic flag with maximal space \(W\). Hence the restricted Lie-algebra action has rank five as required. The \textit{HF2} proof works verbatim with the full unshared factor in the lower Lie algebra: the lower types on this factor are zero, leaving the scalar highest-coefficient transformation and all bounded-depth derivatives unchanged. Thus when \textbf{at least one} tensor summand is unshared, the right chain ends at a single \(SU(2)\) plus its order index. If both are unshared, use the same argument or the spherical terminal. This completes the proof under the further exception when both tensor summands are shared. \(\square\)
+
+\section{6. Retaining only the trivial type of one lower factor}
+
+The order argument in Section 5 has the following generalization. Suppose a branching step goes from \(A\) to a product \(B_0B_1\) of commuting connected groups with finite intersection. Require only the lower types trivial on \(B_0\). Then (H2A2) may use \(\mathfrak b_{B_1}^++\operatorname{Lie}(B_0)_\mathbb C\) as its second Lie subalgebra. In fact an infinitesimal right action of that whole algebra of \(B_0\) annihilates the lower highest coefficient, and derivatives in all its directions obey the same vanishing estimate used in HF2. The admissible types are stable under addition. Both the forward and adjoint tensor estimates remain valid because all fixed-factor inputs are also trivial on \(B_0\). Consequently the orthogonal order labels have bounded change, and the dimension count of Section 4 applies on either side subject to this restricted branching rule. This explains why the \(3+3\) argument works with one unshared rotation ideal.
+
+\textbf{Application.} Use \(SU(4)\) acting on the tensor product \(\mathbb C^2\otimes\mathbb C^2\), and couple the second \(SU(2)\) rotation subgroup diagonally with any list of the \(A_1\)-subgroups of Section 3, while retaining the first rotation subgroup entirely in the stabilizer. Then for any separating complete cutoff the minimum is the quotient dimension plus one. For instance, for the product \(SU(4)\times SU(3)\) and this subgroup with one additional principal \(SU(2)\) inside \(SU(3)\), the dimension is \(15+8-3-3=17\) and the minimum is eighteen. The separate metric scales of the two simple groups are unrestricted.

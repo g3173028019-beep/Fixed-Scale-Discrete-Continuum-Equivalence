@@ -1,0 +1,171 @@
+\chapter{Independent audit of one-time sparsity and mixed-time extension}\label{ch:review_sparse_times}
+
+\textbf{Verdict.} I found no blocking defect in \hyperref[ch:analytic_holding]{DH}, \hyperref[ch:compact_time_flat]{CTF}, \hyperref[ch:compact_time_shells]{CTS} or \hyperref[ch:compact_time_jacobi]{CTJ}. The existence statement in DH can change the site fibers, probabilities and band identification. DI keeps the sites and frame but can enlarge the allowed edge set. Section 2 below adds a frame-preserving extension under a two-step return bound, even for a loopless input.
+
+\section{1. What is preserved by each construction}
+
+For a common family with infinite time set and one bounded-degree union graph, the row equations on the unit slot give a fixed finite-dimensional span of the heat translates of each row. Distinct energies and distinct times have nonsingular exponential interpolation matrices by repeated Rolle. Hence the number of reached energies per row is bounded by the union neighborhood cardinality. At one step with this sparsity, positive powers one through the support size give the same projected equations on a graph power by Vandermonde. This part is linear closure only. The signed local matrices in \hyperref[ch:degree_times_interval]{DI1} and the positive construction in DH are needed to realize actual stochastic transitions.
+
+In DI1, both endpoint interpolation polynomials match values and first derivatives on both adjacent row supports. Thus the divided-difference polynomials agree also on the diagonal of the interpolation grid. Taking the monic remainder preserves the needed values on one row\textquotesingle s spectrum and makes the transpose correction vanish on the other\textquotesingle s. The coefficient bounds use only derivatives through \(2M\), not minimum spacing of the nodes. The resulting symmetric \(Z_f\) has the stated absolute entry bound by \(\sum_{j=0}^{3M}P^j\). No holding is used in this lemma. The rightmost \(P\) in \(P Z_f P\) removes the old multiplication error. Together with the intertwining this yields (DH2).
+
+In DH take the band basis to be a real orthonormal \textbf{eigenbasis}, as indicated by the multipliers \(b_i\). The smooth selectors use the whole eigenspace at repeated energies. For the unaveraged term \(F_0 M_{g_i} F_i M_{g_p} Q\), the first projection tests against \(f_i\) and gives the functional \(v\mapsto\langle f_if_p,v\rangle\) on the reached high space. Its adjoint on \(\alpha\) gives \(M_{g_p}Uf_i\). The latter is unchanged on swapping \(i,p\). These are the two distinct identities needed in (DH3). The cutoff for \(S_t\) uses the gap above the smooth high complement. Accumulation of hidden spectrum below the old endpoint does not affect it.
+
+The column-normalized coefficients \(d_{xy}\) make \(J^*J=I\). The upper bound by \(R_{xy}\) gives (DH5) by multiplying the three nonnegative power sums. The lower bound by \(R_{xy}/(2L+1)\) controls \(C_{pi}(x,y)/d_{xy}\) even on very small entries. The product law realizing (DH6) works because the centered two-point variable with \(AB=\delta\) has variance \(\delta\) and third moment \(\delta(A-B)\). The remaining independent sign vector supplies exactly the unused covariance and no third moments. The dimensions range over a finite set, so counts, amplitudes and positive probability floors are uniform. In the low-to-high direction contraction by \(J^*\) uses \(C_{pi}^*\alpha\). In the reverse direction the factor \(d_{xy}\) cancels before using \(C_{pi}Q\). The high-to-high direction uses \(D_pJ=JM_{g_p}\). This checks all input blocks of (DH9).
+
+The complete atomic cutoff gives \(P|_{\alpha^\perp}\le r_* I\) with \(r_*<1\), including the possibility of spectrum at \(-1\). The lazy power in (DH7) therefore has the required norm on this subspace. The other summand has norm at most one before weighting. The ratio of the high correction to the positive mean matrix is \(O(\gamma^A\beta^{-A-1})\), while the low correction is \(O(r_*^A)\). All constants preceding this choice are fixed. The uniform holding floor is a bound on the new diagonal probabilities, where the counting-coordinate transformation is the identity. The complementary norm is strictly below \(\beta^{A+1}\), so squaring is safe on every hidden component. Squaring the original operator would not in general be safe.
+
+The resulting DH interval is at \textbf{later times} \(2st\), with the same law and band identification throughout that new interval. It lies over the old graph power of index \(2N\). Scaling a separated placement by \(K_0+1\) and using up to \(K_0\) offsets of length \(a\) gives intercell distance at least \(2a\), and preserves dimension with the enlarged bound in DH. If the input is a full lattice one may alternatively split the finitely many conditional outcomes to one constant cardinality \(K_0\) per cell, and place them by replacing the first index \(x_1\) by \(K_0x_1+j\), \(0\le j<K_0\). The split carries the same labels and acts by conditional averaging on copies, with zero action on the added orthogonal directions. This keeps full lattice occupancy, and keeps nearest-neighbor support if the old graph had it. It does not assert a common displacement stencil.
+
+For the ray, powers of steps from a closed subinterval cover a sufficiently late ray by overlapping odd dilates. Only finitely many exponents are needed on each compact interval, with common law and common identification. The resulting jump, degree and holding bounds are local in the time interval. A single bounded-degree union support over the entire unbounded ray is excluded by \hyperref[ch:degree_times]{DT0}. With an initial holding floor, DI\textquotesingle s direct perturbation keeps the original sites, original stationary masses and original band labels. Its support is the support of a fixed power, which can include additional edges. Neither construction gives persistence at prescribed earlier times.
+
+\section{2. An additional frame-preserving criterion}
+
+\textbf{Proposition DR.} Under condition 2 of DH, suppose also
+
+\ResearchDisplay{DR1}{%
+\inf_x (P^2)_{xx}\ge h_2>0.
+}
+
+There is a common interval of later times on the \textbf{original sites, masses, probes and reached isometry}, with the support of a single odd power \(P^N\). The steps are reversible and stochastic, with the entire prescribed cutoff and all mixed positive-gap words. If every positive moving probability has a common positive lower bound, (DR1) is automatic by a return along any moving edge and its reverse, or by holding alone at an isolated point. In particular loopless reversible chains with such a floor are covered. The interval here need not have holding or positive semidefinite steps.
+
+\textbf{Proof.} Work in symmetric counting coordinates as in DH. Apply DI1 to \(P^2\) and \(T^2\) on the reached space. This application uses only the intertwining and finite spectral rows, so negative hidden spectrum of \(P\) causes no problem. Write \(M=D\Delta_2\) for the row energy bound times the closed two-step neighborhood bound. Fix an odd integer \(N\ge6M+9\) and for \(t\) near \(N\) put
+
+\ResearchDisplay{DR2}{%
+\begin{aligned}
+    f_t(z)&=z^{(t-3)/2}-z^{(N-3)/2}
+            =a_t+b_t(z-\beta^2)+(z-\beta^2)^2g_t(z),\\
+    L&=P^2-\beta^2 I,\qquad
+    Z_t=a_t I+b_t L+L Z_{g_t}^{(2)}L,\\
+    B_t&=P^N+\tfrac12 P(PZ_t+Z_tP)P .
+\end{aligned}
+}
+
+Here \(\beta=e^{-s\Lambda}\), the coefficients are Taylor data at \(\beta^2\), and \(Z^{(2)}\) is the DI1 matrix for the squared motion. Since \((N-3)/2>2M+2\), the \(C^{2M+2}\) norm of \(f_t\) tends to zero. Taylor\textquotesingle s integral formula gives \(\|g_t\|_{C^{2M}}=o(1)\). Therefore \(Z_t U=U f_t(T^2)\). On \(U\) the correction gives \(T^3 f_t(T^2)=T^t-T^N\), and the rightmost \(P\) gives the same calculation on \(M_{g_i}U\) with \(A_i\) appended. This proves the two propagated identities, including preservation of the constant.
+
+DI1 bounds the absolute entries of the correction by \(o(1)\sum_{j=0}^{3M+2}P^{3+2j}\). Every exponent is odd and at most \(N\). Appending \((N-3-2j)/2\) two-step returns at the destination gives
+
+\ResearchDisplay{}{%
+P^{3+2j}\le h_2^{-(N-3-2j)/2}P^N
+}
+
+entrywise. Hence \(|B_t-P^N|\le o(1)P^N\), giving a common support and entrywise positivity there. The matrix is symmetric and fixes the square root of the stationary masses, so it gives a reversible stochastic transition.
+
+On the original band complement, the scalar part of the cutoff difference is
+
+\ResearchDisplay{}{%
+\beta^t-r^N-r^3\big(a_t+b_t(r^2-\beta^2)\big),
+                         \qquad -1\le r\le\beta .
+}
+
+It vanishes at \(r=\beta\). At \(t=N\) it dominates \(c(\beta-r)\) for some \(c>0\) by oddness and \(\beta>0\). Uniform convergence of the derivative in \(r\) gives the same bound with \(c/2\) near \(N\). The remaining symmetric term in quadratic form has absolute value at most
+
+\ResearchDisplay{}{%
+\|Z^{(2)}_{g_t}\|\,\|LP^2 v\|\,\|LPv\|
+        \le o(1)\langle v,(\beta I-P)v\rangle .
+}
+
+Indeed \((r^2-\beta^2)^2\le4(1+\beta)(\beta-r)\) on that interval. The original complementary spectral projection at \(\beta\) is zero by completeness. The resulting lower bound by a positive multiple of this form excludes all extra spectrum above the cutoff and any extra eigenvector at its endpoint, without a uniform hidden gap. Since \(U\) is common, all mixed words match. The actual interval consists of \(st\) for \(t\) near \(N\). \(\square\)
+
+For example, if the old graph is bipartite and loopless, the odd-power support remains bipartite. The period-two mode can persist at \(-1\). This explains the distinction from DH, whose changed fibers and averaging channel supply strictly positive holding and permit the positive semidefinite conclusion. The proof of DR also allows odd powers of its interval steps on a later ray, retaining the frame with compact-interval jump bounds.
+
+\section{3. Flat quotient sparsity}
+
+For a one-letter move (CTF3) evaluates the characteristic product at the competing multipliers. It vanishes on those competitors with no requirement that they be distinct from one another. The chosen term survives exactly under the strict admissibility test. In composing the identities, the coefficients of the preceding step are evaluated at the predecessor frequency. This preserves nonnegative powers of \(U\), since a translate of \(U\) is a scalar times \(U\) times a Laurent monomial in \(X\).
+
+The chamber displacement is chosen before \(T_0\). Completed strings increase all the signed pairings, partial strings have a fixed possible loss, and the middle and terminal excursions have a common \(O(k)\) bound independent of the first repetitions. The energy comparisons concern a common suffix plus a bounded correction. They do not use the time slack reserved for variable exponents. This checks the nonvanishing of the moving filter and of its final endpoint factor simultaneously for the entire endpoint box.
+
+At output \(p'\) the factor from a shifted exponent is
+
+\ResearchDisplay{}{%
+e^{-2D(v,u)}z(\gamma^{-1}p'-v)^u
+                                =z(\gamma^{-1}p')^u .
+}
+
+The compensating sign is therefore correct. The polynomial annihilating the other orbit images uses a \textbf{fixed} finite family of diagonal transformations of outputs. Each takes an at most \(|B_{Ck}(x)|\)-dimensional space of sequences into a space of at most that dimension. No multiplier boundedness or extension to a Hilbert-space operator is used here. The input powers for (CTF4) have bounded degree, and the translated heat drift in (CTF11) is \(+(N+t)(a-\delta)\) as claimed.
+
+At the maximal prime of \textit{KM}, if every pattern product vanished, use one outside-prime clearing factor for each product acting on \(h_*\). The product of those clearing factors still lies outside the prime, so the resulting row is nonzero. The finite no-common-zero statement on the lattice passes componentwise to the ultraproduct and forbids this row. This selects a single pattern before the final row is chosen. The filtered coefficients have finite degrees at fixed \(k\), which is all the stabilizer independence argument requires. Different stabilizer shifts can therefore be separated after fixing those degrees, and transverse shifts can be separated at distinct translated primes. In particular the endpoint-dependent factors need not be equal. This yields the powers in (CTF2) on the supremum of ball sizes.
+
+For unbounded frequency cardinalities, a single \(X_i\) is independent to arbitrarily high degree by injectivity of the tuple and Vandermonde. This suffices below \(r+2\). To include \(r+2\), the cited \textit{KP} argument uses the uniform bound of \href{https://arxiv.org/pdf/math/0409604\#page=2}{Evertse, Schlickewei and Schmidt, Theorem 1.1} on nondegenerate solutions in finite-rank multiplicative groups. The relevant group is generated by exponentials of finitely many metric coefficients. Division of a minimal vanishing subsum produces precisely a nondegenerate equation, with the ratio tuples in a fixed finite power of that group. A line in the lifted log coordinates meets the strictly concave quadratic graph in at most two points. Thus the stated use of KP is valid. Section 6 gives an alternative for this particular last implication.
+
+The example with invisible small torus factors has visible rank one. The compact-error realization of the reached circle cannot have uniformly finite frequency support, and one circle energy has multiplicity at most two. Its measured record remains that of the circle after the enlargement of the smooth presentation. It is therefore important to keep the visible rank in the one-time assertion. Different frames on the same data remain possible.
+
+\section{4. Curved shells and the analytic geometry inputs}
+
+The scalar recurrence in \textit{CS, §§2--3} supplies \(Z_i=z_i+z_i^{-1}\) using the two divided-difference terms \(D_1,D_2\), which cannot both vanish since the two bases are distinct and the upward coefficient is nonzero. In the asymmetric case with \(\delta(c-1)\ne0\), the central recurrence weight recovers \(s^2\), with no degree having \(s=1\). In the other case the formula using \(Z-2\mu_1\) works also at \(s=c=1\), including the exceptional zeroth-degree convention. A common denominator to a fixed multiple of \(k\) and a common heat power therefore realize the whole scalar family of (CTS3) with no division at a microscopic site. Independent torus and curved tests concatenate, with the idle times counted on the whole product. Tensor-power positivity of \(\exp(2D(q,w))\) gives strict invertibility on any finite cube, since polynomial evaluations on distinct points are independent.
+
+\textbf{Cell decomposition.} I checked the cited statement in \href{https://www.numdam.org/item/10.5802/aif.1438.pdf\#page=9}{van den Dries and Miller, \emph{Extending Tamm\textquotesingle s theorem}, printed pp. 1373--1374}. The paragraph immediately after the growth dichotomy states the o-minimality and analytic cell decomposition property for the real field with restricted analytic functions and the unrestricted exponential. The polynomial boundedness assumption in the following paragraph is for subsequent results and is not needed here. The preceding description of analytic cells gives local analytic coordinates via coordinate projections. At fixed degree the simultaneous relation family has finitely many real parameters, with the zero coefficient vector excluded for each triple. A positive-dimensional cell in a fixed fiber supplies a nonconstant real analytic arc. Once all fibers are finite, a cylindrical decomposition with coefficient parameters first bounds their cardinalities by the number of cells. No uniformity in \(k\) is needed.
+
+\textbf{Differential transcendence.} The \href{https://arxiv.org/pdf/1204.0498\#page=1}{form (SD) in Kuhlmann, Matusinski and Shkop, pp. 1--2} is the proved differential theorem of Ax. The formal Laurent series field of one local analytic parameter has characteristic zero and constant field \(\mathbb C\). A nonconstant analytic arc gives some nonconstant \(s_i\). If the \(\tau_i s_i\) have rational rank one modulo constants, each \(s_i\) is real affine in the same nonconstant real germ. The coefficient of its square in \(-\sum_i\tau_i s_i^2/4\) is strictly negative, making this germ rationally independent modulo constants of the initial linear one. Otherwise two linear germs already work. In either case the derivatives are rationally independent. Their exponentials satisfy the required logarithmic derivative identities. The chosen functions and their exponentials belong to the algebraic extension obtained by adjoining roots of \(X^2-L_i\) and \(X^2-Z_iX+1\), using the fixed nonzero multiplier in \(U\) for complementary coordinates. Any nonconstant analytic parameterization may be restricted to a regular interior point. The field of the original generators would have transcendence degree at most two if every triple were algebraically dependent, whereas (SD) gives at least three in the algebraic extension. This excludes the arc. No conjecture on individual transcendental numbers is used.
+
+For one varying degree the Rolle proof applies to distinct linear-quadratic exponents after collecting terms, with highest \(Z\)-power isolating the leading linear rate at each \(U\)-power. For the mixed torus-degree rectangle, any common factor involving \(X\) of \(P(X,L)\) and \(Q(X,Z)\) would depend only on \(X\), by independence of \(L,Z\) as formal indeterminates. Removing those factors costs at most the sum of their \(X\)-degrees in discarded distinct values. Taking the resultant over \(X\) now gives a nonzero polynomial in \(L,Z\). The same zero bound for one degree applies after substitution. The uniformity in these statements concerns fixed degree and arbitrary coefficients, just what the selection of a sufficiently large slice needs.
+
+\textbf{Triangular selection.} Minimality of the varying coordinate set gives a uniform bound after any one further coordinate is fixed. With an active degree, each previously selected radius-\(2k\) neighborhood costs \(O(k)\) in evaluation rank. The \(c k^3\) total rank thus leaves \(c' k^2\) centers. The complement-coordinate factors kill all off-slice tuples in earlier windows. Selecting an extremal center in a proposed dependence then tests only its own block, as required. The individual rank estimate in \textit{CG} applies to the nonzero filtered input and uses only the original coordinate degree changes bounded by one.
+
+\textbf{Purely toric variation.} In each spherical lift the norm-square polynomial has rank at least three even in the smallest listed dimensions. It stays irreducible over the fraction field of the preceding factors. Monic division embeds the iterated quotient in the next fraction-field quotient, proving the domain property. Harmonic decomposition kills exactly the lower norm-square multiples for the top-degree test. For the projective factors the compact scalar group preserves the decomposition, so the invariant top components multiply in the same quotient. The orthogonal polynomial leading coefficient and the spanning property of the zonal kernel supply the top products at every degree. These arguments work equally for the quaternionic factor because the polynomial variables used here are ordinary real coordinates, subsequently complexified.
+
+In the torus slice the coefficient field is fixed across all degree choices. The heat scalar of each complementary tuple can be divided out for the algebraic row expansion, with no norm estimate required. The coordinatewise radical argument of KM, its finite polynomial elimination and independence transfer work over this extension field. The exponentials remain distinct constants. Multiplication of each torus column by a nonzero scalar depending on its word length preserves independence, as does the common nonzero diagonal isolation factor. At the highest total remaining degree only the same multi-index can contribute, since each coordinate must reach its maximum possible increase. The polynomial-class basis then separates the top products. This verifies the factor \(k^{p+2}k^{d-p}\) without any uniform bound on angular multiplicities.
+
+\section{5. Jacobi paths and the second shell proof}
+
+With schedule positions numbered from the left, the energy increments are calculated from the suffix to the right. For two equal moving signs the later energy increment minus the earlier one in application order is \(2A\), for either sign. For two opposite increments their sum is zero. At a genuine turn with initial sign \(\epsilon\), the difference is \(-2A-2\epsilon(2Am'+B)\). The upward-first turn cannot be killed by the comparison factor because \(B>-A\). The opposite turn is safe for the high degrees used in (CTJ4). A stationary Jacobi diagonal is killed by the first comparison, so it need not be zero in the original recurrence.
+
+In the curved case the coefficients of the nested pair expansion are the recurrence weights applied \textbf{once} per pair. This follows from multiplication of the scalar interior kernel by the zonal variable, including the dimensional normalization of CS. For the two excursions the comparison across their join selects the same common orientation. All surviving moving weights are positive on legal high paths. Each schedule variable changes by at most six, so starting at time at least six, leaving six unused positions after the last mark and separating marks by thirteen suffices. The common numerical schedule term is unchanged on negating every sign. A palindromic balanced template gives zero baseline exponent, and sorted shifts within each block produce all integers in the claimed quadratic range.
+
+For the low-degree selector only the legal upward-first path is necessary. The three successive schedule differences give \(F_{13}+F_{15}=Z_m F_{14}\) with \(F_{14}>0\). Even for \(B<0\), the difference of the squared absolute arguments at successive \(m\) is \(4A(2Am+A+B)>0\), so \(Z_m\) is strictly increasing. In the triangular selection one discards low active degrees only for the rank lower bound. Counting \textbf{all} occupied points of earlier neighborhoods still costs \(O(k)\) each. This prevents any issue from a low zero of the common high filter.
+
+The graph of \(E\) in CTJ §4 is a strictly positive definite quadratic up to a constant, since \(Am^2+Bm=((2Am+B)^2-B^2)/(4A)\) and the torus linear coordinate change is invertible. Substitution of \(Z_i=z_i+z_i^{-1}\) in a nonzero polynomial is injective in the Laurent ring by its highest powers. The minimal-subsum argument of KP for each pair therefore applies. In the interval extension the coordinate variable has no atoms, so a nonzero one-variable polynomial has null zero set. Repeated conditioning gives the product statement. On the analytic geometric factors, independent local coordinates and the null-set property of nonzero analytic functions give the same result. These facts are sufficient for the polynomial-shadow estimate without a differential operator on the abstract intervals. For the toric slice the extra leading-coefficient polynomial variables preserve the domain argument. The combined bound counts each interval once, independently of its possible smooth completions.
+
+\section{6. An alternative finite-set bound by logarithms of algebraic branches}
+
+The low-dimensional implication of KP needed in CTF and the paired relation test of CTJ have a direct proof using polynomial elimination, analytic continuation and Rolle\textquotesingle s theorem. This also gives a route to the conclusion of CTS through CTJ without the general transcendence or multiplicative-group theorems. It does not replace higher-dimensional plane classifications in KP.
+
+\textbf{Lemma LQ.} Fix \(m,K\ge1\). Let \(Q\) be any real polynomial of degree two in \(m\) variables with positive definite quadratic part. Let \(S\) consist of positive real tuples \((z_1,\ldots,z_m,u)\) satisfying
+
+\ResearchDisplay{LQ1}{%
+\log u+Q(\log z_1,\ldots,\log z_m)=0.
+}
+
+Suppose that for each distinct pair of coordinates there is a nonzero bivariate polynomial of total degree at most \(K\) vanishing on the corresponding projection of \(S\). Then \(|S|\le C(m,K)\), independently of all polynomial coefficients, \(Q\), and any arithmetic properties of the coordinates. Laurent relations of bounded exponents suffice after clearing negative powers. Negative definite quadratic parts work by the same proof.
+
+\textbf{Proof.} Take any one of the \(z_i\) as \(t\), relabeling it \(z_1\). It suffices to bound the number of possible \(t\)\textquotesingle s uniformly for every such choice, since \(u\) is determined by the \(z_i\). For each other coordinate \(y\), including \(u\), use its relation \(P_y(t,y)=0\). Real coefficients may be used by taking a nonzero real or imaginary part. Discard the bounded number of \(t\)\textquotesingle s killed by factors in \(t\) alone, remove factors \(y\) since \(y>0\), and replace repeated factors by one copy. If the remaining polynomial is constant, the bound already holds. Otherwise each \(P_y\) is square-free over \(\mathbb C(t)\) as a polynomial in \(y\), with nonzero leading and constant coefficient. Exclude the roots of these two coefficients and of its discriminant. This removes boundedly many further \(t\)\textquotesingle s, by their degree bounds.
+
+The remaining positive real line has a bounded number of intervals. On each, the positive simple roots are real analytic functions of \(t\), by the implicit function theorem and ordering of the roots. The count is constant on the interval, since zero, collisions, and loss of leading coefficient were excluded. There are at most \(K^m\) possible tuples of choices of branches on each interval. Write \(z_1(t)=t,z_2(t),\ldots,z_m(t),u(t)\) for one such tuple. We prove that the left side of (LQ1) has uniformly boundedly many zeros on this interval.
+
+\textbf{Algebraic coefficients.} A polynomial of bounded degree in \(t\) and the chosen branches either vanishes identically or has a bounded number of zeros, with bounds depending only on the degree and \(m,K\). Indeed use the finite algebra over \(\mathbb C(t)\)
+
+\ResearchDisplay{}{%
+\mathcal A=\mathbb C(t)[Y_y:y\ne z_1]\big/
+                             (P_y(t,Y_y):y\ne z_1),
+}
+
+where the indices run through the remaining \(m\) coordinates, including \(u\). The monomials of degree below the corresponding degree in each \(Y_y\) form a basis, by independent monic division in the separate variables. The dimension is at most \(K^m\). The multiplication matrix of the polynomial in this basis has rational entries of bounded numerator and denominator degrees, by the finite reductions with the leading coefficients of the \(P_y\). The same is true of its characteristic polynomial in an auxiliary variable \(X\). By Cayley--Hamilton and substitution in the analytic germ field the evaluated polynomial satisfies this characteristic equation.
+
+Remove the largest power of \(X\) dividing the characteristic polynomial. Unless the evaluated polynomial is identically zero, it satisfies the remaining equation as an identity of germs, hence throughout the interval after clearing denominators. The new constant coefficient is a nonzero polynomial in \(t\) of bounded degree after clearing. Every zero of the evaluated polynomial must be one of its roots. This also handles zeros on unrelated branches which could have made the original determinant identically zero. Rational expressions of bounded degrees therefore have uniformly bounded numbers of zeros and poles unless identically zero, provided denominators are nonzero as germs. Differentiation preserves a controlled degree bound by the quotient rule and
+
+\ResearchDisplay{}{%
+y'=-\partial_t P_y(t,y)/\partial_yP_y(t,y).
+}
+
+All bounds after a fixed finite number of these operations depend only on the initial degrees and the number of operations.
+
+\textbf{A uniform zero count.} For real rational expressions \(a_j\) of controlled degrees on the branches, a nonzero analytic function
+
+\ResearchDisplay{LQ2}{%
+a_0(t)+\sum_{j=1}^s a_j(t)\log z_{i_j}(t)
+}
+
+has a uniform zero count on any interval with no poles of its coefficients. Use induction on \(s\), with the preceding algebraic bound as the base. Choose a nonzero logarithmic coefficient, discarding identically zero ones. Divide the interval at its zeros, of bounded number. On each open piece divide (LQ2) by that coefficient and differentiate. The selected logarithm has coefficient one before differentiation and so contributes only \(z'_{i_j}/z_{i_j}\), an algebraic coefficient. The result has at most \(s-1\) logarithms, with controlled degrees. If it vanishes identically on a piece the normalized function was a constant, necessarily nonzero by analyticity of the original nonzero function. Otherwise the induction hypothesis and Rolle give the bound. The cut points add only a bounded number of zeros.
+
+\textbf{Excluding the identically constant case.} The derivative of the left side of (LQ1) along the chosen branches has exactly the form (LQ2), since differentiating a logarithm gives a rational expression in the branches. This derivative cannot vanish identically. Suppose the original expression were constant as an analytic germ. In the complex \(t\)-plane remove zero and the finitely many exceptional roots of the coefficient and discriminant polynomials used above. On this punctured domain every algebraic root germ continues along every path, with finitely many choices and no zeros or poles. One can see this directly by continuing the simple roots on successive neighborhoods of a compact path. Take a based loop winding once around zero and avoiding the other excluded points. After finitely many repetitions of this loop all the chosen algebraic branches return, because the root permutations have finite order.
+
+After that full circuit the vector of logarithms of \(z_1,\ldots,z_m\) has acquired \(2\pi\mathrm i N\) for some integer vector \(N\) whose first component is the positive winding number of the circuit, since \(z_1=t\). The logarithm of \(u\) acquires \(2\pi\mathrm i N_u\) for an integer \(N_u\). Repeating the full circuit \(j\) times multiplies both increments by \(j\). A constant identity would thus give a constant polynomial in \(j\) at the base point. Its quadratic coefficient is \(-4\pi^2 Q_2(N)\), where \(Q_2\) is the homogeneous quadratic part. Definiteness makes this nonzero, a contradiction.
+
+Apply the zero count to the derivative and Rolle once more to the original expression. There are boundedly many zeros on every branch tuple. Summing over the bounded choices and intervals proves the bound on the possible \(t\)\textquotesingle s. Repeat for all \(z_i\). This proves LQ. \(\square\)
+
+\textbf{Applications.} In CTF, if \(m\) in that theorem is at most one then every pair of the basic Laurent variables has a relation of bounded degree on each support, uniformly over the rows. The map \(p\mapsto(2D(p,e_i))_i\) is invertible in real coordinates and \(-\log U=Q(p)\) is a positive definite quadratic of those log coordinates. LQ gives a common finite bound on every support. Thus the \(r+2\) case in CTF follows directly from (CTF2) and LQ.
+
+In CTJ §4 substitute \(Z_i=z_i+z_i^{-1}\) in each hypothetical pair relation and clear the negative powers. The resulting formal polynomials are nonzero by highest powers. Use the basic \(z_i\) and the torus \(X'_j\) as the positive coordinates of LQ. Their log coordinates determine all active labels. The energy in those variables has a positive definite quadratic part and arbitrary additive constant from the fixed complementary coordinates. LQ contradicts unbounded slice size and yields the same rank lower bound. The uniformity in the complementary labels follows directly from the coefficient independence of LQ.
+
+\section{7. Finite diagnostics and limits of the audit}
+
+I reran \textit{the exact filter diagnostics}. They passed 68 initial-displacement identities, 1,296 orbit-elimination tests and 19,926 sign-template path tests, with the stated twelve retained paths. I independently formed the sixteen-site loopless example of DH §6. Its clock eigenvalue was \(-1\) to numerical precision, the unpropagated defect norm was \(0.8164965809277259\), and the largest checked column-normalization, coupling and rescaled propagation residual over the five listed times was \(2.23\cdot10^{-16}\) or less. These finite calculations check the indicated identities. The uniform bounds, the infinite graph changes and the statements about analytic families use the proofs above.

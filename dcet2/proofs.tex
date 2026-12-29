@@ -1,0 +1,179 @@
+\documentclass[11pt,oneside,a4paper]{book}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{adjustbox,booktabs,array,longtable,calc,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={DCET 2.0. Proofs and research notes},pdfauthor={Fixed-scale mathematics project},bookmarksdepth=1]{hyperref}
+\usepackage{bookmark}
+\usepackage{fix-cm}
+\newcounter{none}
+\usepackage{xurl}
+\newcommand{\partlabel}{Research notes}
+\newcommand{\bookpage}{\fancyhf{}\fancyhead[L]{\sffamily\small\color{accent}DCET 2.0}\fancyhead[R]{\sffamily\small\color{ink}Proofs and research notes}\fancyfoot[L]{\sffamily\footnotesize\color{ink}\partlabel}\fancyfoot[R]{\sffamily\small\color{accent}\thepage}}
+\pagestyle{fancy}\bookpage
+\fancypagestyle{plain}{\bookpage}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .1em minus .09em}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlist{nosep,leftmargin=1.9em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{3em}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\LARGE}{\sffamily\color{accent}\normalsize CHAPTER \thechapter}{.35em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{.6em}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{\raggedright}
+\titlespacing*{\section}{0pt}{.98em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.8em}{.16em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\ResearchDisplay}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{.1em}\noindent%
+\if\relax\detokenize{#1}\relax
+\makebox[\linewidth][c]{\adjustbox{max width=.994\linewidth}{\(\displaystyle #2\)}}%
+\else\makebox[.882\linewidth][c]{\adjustbox{max width=.875\linewidth}{\(\displaystyle #2\)}}\hfill\makebox[.116\linewidth][r]{\footnotesize(#1)}%
+\fi\par\endgroup}
+\makeatletter
+\renewcommand{\numberline}[1]{\hb@xt@3.15em{#1\hfil}}
+\makeatother
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{2em}
+{\large\sffamily\bfseries\color{accent}MATHEMATICS \hfill 28 DECEMBER 2026\par}
+\vspace{1.1em}\hrule
+\vspace{4em}
+{\sffamily\bfseries\fontsize{30}{36}\selectfont\color{ink}Exact equivalence\\at fixed spacing\par}
+\vspace{1.5em}
+{\LARGE\itshape Proofs and research notes\par}
+\vfill
+{\large\color{ink}When can a discrete structure with positive separation and bounded jumps reproduce all the observed operations of a smooth continuum? Which dimensions can these observations actually determine?\par}
+\vspace{1.6em}
+The chapters treat recognition from finite and infinite observations, recovery of smooth dimension, sharp geometric placement, and the dependence of discrete dimension on time and observation order.
+\vspace{1.8em}
+
+{\sffamily\small\color{accent}RESEARCH COMPANION \hfill ENGLISH EDITION\par}
+\end{titlepage}\hypersetup{pageanchor=true}
+{\small\linespread{.91}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\section{Reading paths}
+
+\textbf{Exact comparison.} Begin with Part 1 for a signed local criterion at any observation depth and for recognition at prescribed times. Part 2 addresses the continuum dimension and the additional structure needed for a dual description of a whole smooth space. Part 3 treats the number of Euclidean coordinates needed by a graph and its relation to observation records.
+
+\textbf{The role of the observations.} Parts 4 and 5 treat the short records, smooth products, and changes produced by raising a spectral cutoff. Parts 6 and 7 provide constructions for longer and infinite records. Several Fourier examples change the generator. Part 8 treats comparison modulo compact operators, a separate question from exact equality.
+
+\textbf{Verification.} Parts 9 through 11 record independent internal checks, refinements and additional proofs. The source names in the accompanying guide are stable identifiers. Tags and section numbers are local to the chapter cited. A later improvement retains its own hypotheses. The research report specifies which conclusions enter the synthesis.
+
+\textbf{Earlier results.} The source archive includes the earlier December volumes and their proof files. Plain italic cross-references can refer to these dependencies. Links in the Markdown sources point to the exact file. The report, source notes and reviews are research drafts. No priority claim is made.
+\mainmatter
+
+\input{book-src/lead_frame}
+\input{book-src/recognition}
+\input{book-src/recognition_cone}
+\input{book-src/recognition_hidden}
+\input{book-src/recognition_positive}
+\input{book-src/recognition_floor}
+\input{book-src/recognition_invisible}
+\input{book-src/recognition_holding}
+\input{book-src/lead_immersions}
+\input{book-src/review_immersions}
+\input{book-src/rigidity}
+\input{book-src/rigidity_signs}
+\input{book-src/duality}
+\input{book-src/duality_dimension}
+\input{book-src/duality_curvature}
+\input{book-src/placement}
+\input{book-src/placement_anchored}
+\input{book-src/lead_spectral}
+\input{book-src/lead_multiplicity}
+\input{book-src/lead_cost}
+\input{book-src/duality_record}
+\input{book-src/placement_lift}
+\input{book-src/placement_realizations}
+\input{book-src/placement_examples}
+\input{book-src/placement_transitive}
+\input{book-src/placement_degree}
+\input{book-src/placement_manifolds}
+\input{book-src/arrays}
+\input{book-src/lower}
+\input{book-src/dimension}
+\input{book-src/dimension_arrays}
+\input{book-src/dimension_regular}
+\input{book-src/recognition_placement}
+\input{book-src/recognition_adaptive}
+\input{book-src/upper}
+\input{book-src/upper_spacing}
+\input{book-src/upper_tensor}
+\input{book-src/upper_profiles}
+\input{book-src/upper_domains}
+\input{book-src/upper_windows}
+\input{book-src/upper_four}
+\input{book-src/upper_common}
+\input{book-src/product}
+\input{book-src/product_sorted}
+\input{book-src/product_sparse}
+\input{book-src/product_weights}
+\input{book-src/orders_replication}
+\input{book-src/orders_routing}
+\input{book-src/orders_dictionary}
+\input{book-src/orders}
+\input{book-src/orders_extension}
+\input{book-src/orders_network}
+\input{book-src/orders_growth}
+\input{book-src/orders_homogeneous}
+\input{book-src/orders_return}
+\input{book-src/orders_counterexample}
+\input{book-src/orders_rough}
+\input{book-src/orders_jumps}
+\input{book-src/orders_fractional}
+\input{book-src/circuits}
+\input{book-src/circuits_upper}
+\input{book-src/circuits_polyvolume}
+\input{book-src/circuits_volume}
+\input{book-src/circuits_examples}
+\input{book-src/torus}
+\input{book-src/torus_flags}
+\input{book-src/review_frame}
+\input{book-src/review_recognition}
+\input{book-src/review_invisible}
+\input{book-src/review_rigidity}
+\input{book-src/review_duality}
+\input{book-src/review_placement}
+\input{book-src/review_degree}
+\input{book-src/audit_placement}
+\input{book-src/audit_orbits}
+\input{book-src/audit_endpoint}
+\input{book-src/audit_anchored}
+\input{book-src/audit_spectral}
+\input{book-src/audit_multiplicity}
+\input{book-src/audit_hankel}
+\input{book-src/audit_geodesic}
+\input{book-src/audit_torus_geometry}
+\input{book-src/review_flat}
+\input{book-src/review_frequency}
+\input{book-src/audit_aspherical}
+\input{book-src/lead_aspherical}
+\input{book-src/review_product}
+\input{book-src/review_dimension}
+\input{book-src/review_parity}
+\input{book-src/review_tensor}
+\input{book-src/review_upper}
+\input{book-src/review_windows}
+\input{book-src/review_moves}
+\input{book-src/audit_common}
+\input{book-src/audit_domains}
+\input{book-src/audit_short}
+\input{book-src/review_orders}
+\input{book-src/review_network}
+\input{book-src/review_growth}
+\input{book-src/audit_homogeneous}
+\input{book-src/audit_jumps}
+\input{book-src/review_circuits}
+\input{book-src/review_critical}
+\input{book-src/review_torus}
+\end{document}

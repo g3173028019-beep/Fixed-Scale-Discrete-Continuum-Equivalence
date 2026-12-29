@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,mathtools,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Why a line cannot reproduce a heat record},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Research article \quad 28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Why a line cannot reproduce a heat record}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1.}}
+\usepackage{adjustbox}
+
+\newcommand{\N}{\mathbb N}
+\allowdisplaybreaks[2]
+\begin{document}
+
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+Why a line cannot reproduce\\the heat record of one eigenfunction\par}
+\vspace{.45em}
+{\large\itshape Superlinear growth at each site from a fixed positive step\par}
+\vspace{.8em}
+
+\result{Abstract.}Let \(f\) be any nonconstant real Laplace eigenfunction on a closed connected smooth Riemannian manifold. Consider its stationary product moments at strictly increasing integer times for a single prescribed positive heat step. We prove that a reversible countable probability chain reproducing these moments must have support balls growing faster than linearly at every site. No spectral cutoff, equality of instantaneous norms or prior correspondence of points is needed. The argument also permits unbounded discrete observations when the products are absolutely integrable. The proof passes from a finite algebraic rank to an analytic interval or circle, then to a rational observable in arclength phase. Complex continuation and positive-time spectral filters yield a contradiction to linear growth.
+
+\section{The statement and the algebraic input}
+
+Use probability volume on a closed connected smooth Riemannian manifold \(M\) of positive dimension. Write \(L=\Delta=-\operatorname{div}\nabla\), \(K=\exp(-\tau L)\) with \(\tau>0\), and \(Lf=\lambda f\), \(\lambda>0\), for a real eigenfunction \(f\ne0\). Let \(Y\) be the stationary chain with this heat step. Let \(X\) be a stationary Markov chain on a finite or countable set with strictly positive site masses \(\pi_x\) summing to one and a reversible stochastic step \(P\). Its support graph joins distinct sites if \(P_{xy}>0\). Write \(B_R(x)\) for the graph ball of integer radius \(R\), including its center.
+
+\result{Theorem LS.}Suppose a real observation \(g\) on the sites has absolutely integrable products in the following identities and satisfies
+\begin{equation}
+       \mathbb E_\pi\prod_{i=1}^l g(X_{t_i})=
+                   \mathbb E_{\rm vol}\prod_{i=1}^l f(Y_{t_i})
+           \qquad(l\ge1,\quad t_1<\cdots<t_l,\quad t_i\in\Z).
+                                                        \label{ls:obs}
+\end{equation}
+Then for every site \(o\),
+\begin{equation}
+                          \lim_{R\to\infty}\frac{|B_R(o)|}{R}
+                                      =+\infty .         \label{ls:main}
+\end{equation}
+In particular no bounded-jump chain on a positively separated subset of a line has these observations.
+
+The last conclusion follows from \(|B_R(o)|\le1+2RJ/a\) for a jump bound \(J\) and separation \(a>0\). The theorem is about all observation orders. The separate constructions CF and FP in the companion volumes give a line through four observations and a plane through five, with a band that can be larger than the one tested here. It is essential that the same discrete model give all the required words.
+
+\subsection{Removing disconnected components}
+
+For a given word starting at time zero, let \(v\) be its conditional expectation starting from a site, with one extra transition before the first observation. The conditional expectation \(v_{\rm abs}\) using absolute values bounds \(|v|\). Reversibility identifies \(\|v_{\rm abs}\|_2^2\) with the absolute product expectation of the reversed word, a gap of two, and the original word. This identity follows first by nonnegative summation and gives finiteness by hypothesis. The signed version and arbitrary further central gaps \(j\ge1\) therefore give \(\langle v,P^j v\rangle\) equal to the matching smooth expression. For the empty word use the unit.
+
+Average over \(j=1,\ldots,N\). The spectral theorem gives convergence to the componentwise constant projection, since
+\[
+                 \langle w,(I-P)w\rangle=
+                      \tfrac12\sum_{x,y}\pi_xP_{xy}|w(x)-w(y)|^2 .
+\]
+The smooth step has a simple stationary eigenvalue by connectedness. If the components have masses \(p_C\) and the conditional means of the word within them are \(m_C\), equality gives
+\[
+                             \sum_C p_C m_C^2=
+                                      \left(\sum_C p_C m_C\right)^2 .
+\]
+The extra step preserves each component law. Each \(p_C\) is positive, hence each component separately has exactly the prescribed word. Work on the component of \(o\) with its normalized masses. Suppose for contradiction that
+\begin{equation}
+                   |B_R(o)|\le C R
+               \quad\text{for arbitrarily large integers }R,\qquad C\ge1 .
+                                                          \label{ls:lin}
+\end{equation}
+All balls in this connected component are finite.
+
+\subsection{Gram isometry and finite row spans}
+
+Take all vectors obtained from 1 by products of \(K,KM_f\), and let \(\HH\) be their closed linear span. It reduces \(K\) by self-adjointness, hence reduces \(L\) by spectral calculus, and is invariant under \(M_f\) by injectivity of \(K\) on \(\HH^\perp\). Pairing two generating words joins their outward steps and gives a product at distinct times. An identity letter only changes a gap or disappears by stationarity. Thus \eqref{ls:obs} makes the corresponding formal replacement by \(P,PM_g\) an isometry \(U\) into \(L^2(\pi)\). Every individual column is in \(L^2\) by the two-copy absolute estimate. In particular \(Uf=e^{\tau\lambda}Pg\), which need not equal \(g\). No boundedness of \(M_g\) is required on the full discrete space.
+
+For each site let \(h_x=U^*(\mathbf1_x/\pi_x)\), so \(\langle h_x,u\rangle=(Uu)(x)\). The rows have total span and pair to one with the unit. For each generating vector \(u\) we have
+\[
+        (UKu)(x)=\sum_y P_{xy}(Uu)(y),\qquad
+        (UK M_fu)(x)=\sum_y P_{xy}g(y)(Uu)(y).
+\]
+At this fixed site both sums involve finitely many finite values and define bounded functionals of \(u\). The identities extend by density. Taking adjoints yields
+\begin{equation}
+         KE_R+M_f K E_R\subset E_{R+1},\qquad
+           E_R=\operatorname{span}\{h_x:x\in B_R(o)\}.
+                                                         \label{ls:row}
+\end{equation}
+They hold with any center. Write \(E=\bigcup_R E_R\), \(W=KE\), \(d_R=\dim E_R\). In particular \(W\subset E\), \(fW\subset E\), and \(W\) is dense because \(K\) is injective and self-adjoint.
+
+
+\section{Geometric reduction before assuming analyticity}
+
+\result{Theorem L.}Under \eqref{ls:lin}, \(W\) has finite rank over the rational function field \(\R(f)\), and \(M_f|_{\HH}\) has finite spectral multiplicity. On \(M\) the squared gradient satisfies \(df\wedge d|df|^2=0\). The quotient by connected components of levels of \(f\) is a compact interval or circle with its arclength metric. The reached space consists of functions constant along these components, possibly with additional identifications. On this quotient the arclength expression of the Laplacian on smooth functions lifted from the quotient is
+\[
+                        -\partial_s^2-(j'/j)\partial_s
+\]
+for a smooth positive density \(j\) in the interior. At each interval endpoint \(j(s)=s^{k-1}J(s^2)\) with distance \(s\) to the endpoint, positive integer \(k\), and smooth \(J\) positive at zero. Smooth functions even at the ends lift smoothly.
+
+\subsection{Rank over the observed function field}
+
+All levels of \(f\) have volume zero. Indeed infinite-order contact with zero is impossible by strong unique continuation for an eigenfunction \href{https://sites.math.washington.edu/~blwilson/Nodal/Aronszajn.pdf}{(Aronszajn, 1957, pp.~235--249)}. Infinite-order contact with a nonzero constant contradicts \(Lf=\lambda f\). The points of each finite order are covered by countably many regular hypersurface charts of derivatives one order lower. Thus localization of the space of functions at nonzero polynomials of \(f\) is injective.
+
+Let \(S\subset\HH\) be a finite-dimensional real subspace with field rank \(q_S\). Use \(q_S\) members as a basis over \(\R(f)\) for its field span. Clear one common denominator on a real basis. Now \(S\) is represented by a space of polynomial vectors and \(M_f\) by multiplication by the indeterminate. Row reduce the real basis to distinct leading monomials with component indices in an order preserved by this multiplication. Each component occurs among the leading monomials, since the image contains a nonzero polynomial times its coordinate vector. Increasing the largest exponent on each component by one gives \(q_S\) independent new vectors modulo \(S\). Consequently
+\[
+                    \dim(S+fS)\ge\dim S+q_S .
+\]
+Apply this to \(S=K E_R\). Then \(d_{R+1}-d_R\ge q_{K E_R}\) by \eqref{ls:row}. These ranks are nondecreasing, so \eqref{ls:lin} gives \(q=\operatorname{rank}_{\R(f)} W\le C\).
+
+Choose a field basis \(v_1,\ldots,v_q\) in \(W\). Every \(w\in W\) is almost everywhere a rational combination \(\sum_i r_i(f)v_i\). Cutting to the increasing sets where all coefficients have modulus at most \(N\) approximates \(w\) in \(L^2\) by bounded Borel translates of these \(q\) vectors. Since \(W\) is dense, this gives the asserted spectral multiplicity bound. On a product coordinate box \((t,y)\) with \(t=f\), it implies that the transverse restrictions of any prescribed countable list of reached vectors lie in the span of the \(q\) restricted vectors for almost every \(t\). Indeed on smaller boxes the density is bounded above and below. Extract a subsequence of the approximations converging in transverse \(L^2\) almost everywhere in \(t\). The finite-dimensional span is closed on each slice.
+
+On smooth reached functions one has
+\[
+                         [[L,M_f],M_f]=-2M_{|df|^2}.
+\]
+Every vector in this calculation stays in \(\HH\), since \(L\) preserves smooth reached functions and multiplication by \(f\) does also. Thus all powers of \(|df|^2\) belong to \(\HH\). If this function varied transversely, on a smaller box the powers from zero to \(q\) would be independent on every slice. This contradicts the slice bound. Hence \(df\wedge d|df|^2=0\) everywhere by continuity.
+
+\subsection{The critical submanifolds}
+
+At a critical zero the first nonzero homogeneous Taylor term \(P_k\) in normal coordinates has some degree \(k\ge2\). The eigen-equation makes it Euclidean harmonic. The lowest-degree part of the wedge identity, contracted with the radial field, gives
+\[
+          kP_k\,d|\nabla P_k|^2=(2k-2)|\nabla P_k|^2\,dP_k .
+\]
+On each positive component the ratio \(|\nabla P_k|^2/P_k^{2-2/k}\) is constant. A nonzero homogeneous harmonic polynomial of this degree changes sign by the mean value property. A ball in a positive component tangent to its boundary gives a nonzero derivative at the tangency by the boundary point lemma. Approaching the tangency contradicts constancy of the ratio. In dimension one no such harmonic homogeneous term exists. There is no critical zero.
+
+At any critical point \(p\), the Hessian endomorphism \(S\) has nonzero trace \(-\lambda f(p)\). The leading wedge identity makes \(Sv\) collinear with \(S^2v\) for every tangent vector \(v\). Hence all nonzero eigenvalues of \(S\) are equal to one number \(\xi\), of multiplicity \(k\). In a small neighborhood project the Hessian onto its spectral cluster near \(\xi\), writing \(\Pi\) for the projection. The section \(\Pi\nabla f\) of the rank-\(k\) image bundle has surjective derivative at \(p\) in a local frame, and still does after shrinking. At each regular point \(\nabla f\) is a Hessian eigenvector by the wedge identity. It is either preserved or killed by \(\Pi\). The second alternative would hold on an open set, impossible by surjectivity. The critical set thus coincides locally with the zero set of the section. It is a smooth submanifold of codimension \(k\) with definite transverse Hessian, and by compactness has finitely many connected components.
+
+
+Near a connected critical component \(C_0\) at value \(c\), Taylor expansion in a normal tube gives \(|f-c|\asymp s^2\), \(|df|\asymp s\) at distance \(s\). The inward normalized gradient is minus the radial unit field plus \(O(s)\) uniformly along the component. Its integral curves are unit geodesics by the wedge identity. They decrease distance at speed at least \(1/2\) in a small tube, hence reach \(C_0\) in finite time. The radial estimate and geodesic extension give normal incidence. By uniqueness within the tubular radius the geodesics are radial, after shrinking so that their lengths lie within that radius. Thus \(f\) is constant along each connected parallel hypersurface. In codimension one the two possible normal components may carry different functions of distance.
+
+\subsection{The quotient and its conditional measure}
+
+At a regular level component, flow for short signed distance along the unit gradient. It is geodesic, and \(|df|\) is constant on the level component. A compact regular component therefore gives a strip in which \(f=F(s)\) and the metric is \(ds^2+g_s\). Components at a critical value that consist only of regular points are also compact, since the definite tubes isolate all the critical components in that level. Each nearby parallel hypersurface is a full component as it is compact and open in the regular level. The same is true in the punctured normal tubes. At each value there are finitely many components by compactness and these local descriptions.
+
+Collapsing each connected component of each level thus gives a Hausdorff space. At equal values the disjoint saturated tubular or strip neighborhoods separate distinct components, and at different values the function separates them. Each strip supplies an open interval chart. A two-sided critical hypersurface gives a signed distance chart, and a connected unit normal bundle gives a half-interval chart. Transition maps preserve arclength since each coordinate has gradient of norm one. This compact connected one-manifold is an interval or a circle. Write \(Q\) for it.
+
+If \(J_1(s,y)\) is the local volume density in a strip, the eigen-equation gives
+\[
+             -F''(s)-(\partial_s\log J_1(s,y))F'(s)=\lambda F(s).
+\]
+Hence \(J_1(s,y)=j(s)J_0(y)\), where \(J_0\) integrates to one over each compact connected leaf. The same holds on each component of a punctured tube. At a tube end of codimension \(k\), normal coordinates give \(J_1=s^{k-1}(J_*+O(s))\), with \(J_*\) induced volume on the critical component times uniform angular measure, up to normalization. Consequently the conditional measure is its normalization for all small \(s\). For a connected unit normal bundle, changing the sign of the radius and the normal direction simultaneously shows that \(j(s)/s^{k-1}\) is even and smooth in signed radius. It has the asserted form \(J(s^2)\) by Taylor expansion with derivatives. With two sides of a hypersurface the signed density is smooth and positive through the middle.
+
+Let \(B\) be orthogonal projection onto the functions on \(Q\), obtained by integrating against the fixed conditional law in each chart. It preserves smoothness. At a connected normal end the average is an even smooth function of signed radius, thus smooth as a radial function through the critical component. For two sides of a hypersurface use the one signed normal chart to obtain both averages smoothly. On each regular strip \(BL=LB\) on smooth functions, since the tangential Laplacian integrates to zero on every compact leaf and normal derivatives commute with the fixed average. Continuity extends the equality across the critical components. The projection preserves every eigenspace, hence commutes with heat. Its range contains 1 and is invariant under \(M_f\), so it contains \(\HH\). This proves Theorem L. \(\square\)
+
+\input{line_regular}
+\input{line_cut}
+
+\section{Continuation and rank on the phase sphere}
+
+Use the effective interval or circle of Theorem RQ and the conclusion of Theorem LCX. Thus the one observed function is rational in \(z=e^{\mathrm i\omega s}\) with no pole on the unit circle. Write it as \(F(z)\), where \(\omega=\pi/L_0\) on an interval of length \(L_0\) and \(\omega=2\pi/L_0\) on a circle of that length. The real variable \(s\) is arclength. At an ordinary arc on which \(F'\ne0\), the equation at energy \(\nu\) becomes
+\begin{equation}
+    u''+p u'+\nu r u=0,\qquad
+    r=-\frac{1}{\omega^2 z^2},\qquad
+    p=\frac{\lambda F/(\omega^2z^2)-F''}{F'} .           \label{ls:ode}
+\end{equation}
+Primes now denote \(z\)-derivatives. Indeed \(r\) follows from the leading term \(-\partial_s^2\), and \(p\) follows by applying the equation to \(F\). The coefficients are meromorphic on the sphere. Delete all singularities and any exceptional coordinate points or poles of \(F\), a finite set denoted \(\Sigma\).
+
+\result{Theorem O.}For every finite list of ordinary continuation paths from one fixed regular arc to a common point of the punctured sphere, the matrix of continued values of any finite list of heat vectors on these paths has rank at most \(q\), the field rank of \(W\). This holds in particular for lists of eigenfunctions. At a regular singularity where \(p=p_{-1}/z+O(1)\), \(r=r_{-2}/z^2+O(1/z)\) in a local coordinate vanishing there, the pairs
+\[
+      \{\exp(2\pi\mathrm i\zeta):\ \zeta^2+(p_{-1}-1)\zeta+
+                                  \nu r_{-2}=0\}
+\]
+counted with multiplicity take at most \(q\) values over the entire reached spectrum. At points where both poles have order at most one, the coefficient functions of the maximal-rank construction below have uniformly bounded pole orders.
+
+
+\subsection{Transporting finite relations}
+
+Each normalized smooth eigenfunction has initial value and first derivative on the chosen arc bounded by a polynomial in \(1+\nu\), by elliptic estimates on \(M\). The system for \((u,u'/\sqrt{1+\nu})\) on each fixed ordinary path has coefficient norm at most \(C\sqrt{1+\nu}\). Its solution and first derivative are bounded on a neighborhood of that lifted path by
+\[
+                       C(1+\nu)^A e^{C\sqrt{1+\nu}} .
+\]
+Using finitely many charts gives the same estimate on compact subsets of the universal cover of the punctured sphere. The smooth spectral counting function is polynomially bounded by the Weyl estimate on \(M\). Thus a heat vector has a locally uniformly convergent continued eigenfunction expansion by Cauchy--Schwarz with the factor \(e^{-\tau\nu}\). Each path evaluation is continuous in the \(L^2\) norm of its heat preimage. On the real arc this agrees with the ordinary restriction by smooth convergence.
+
+Take \(q+1\) elements of \(W\). They have a linear relation with coefficients polynomial in \(F\), not all zero. It holds on the initial arc by continuity. The same coefficients hold after every continuation because \(F\) is single valued. Every minor of size \(q+1\) vanishes off the common zeros of the polynomial coefficients and therefore everywhere by analyticity. The preimages of \(W=KE\) are dense. Passing these finite minor identities to the limit proves the rank bound on every heat vector. This step passes identities of values, without asserting any finite algebraic rank of the completed Hilbert space.
+
+\subsection{Regular singularities and their coefficients}
+
+For a fixed eigenvalue use the vector \((u,zu')\) in the local coordinate. Its system is \(zY'=A_\nu(z)Y\), with
+\[
+                  A_\nu(z)=
+                       \begin{pmatrix}
+                         0&1\\ -\nu z^2r&1-zp
+                       \end{pmatrix}.
+\]
+At a regular singularity \(A_\nu\) is holomorphic across zero. On a circle of radius \(\epsilon\) the angular system has coefficient \(\mathrm i A_\nu(\epsilon e^{\mathrm i\theta})\). The matrix after one turn tends to \(\exp(2\pi\mathrm i A_\nu(0))\) as the radius decreases, by continuous dependence on this coefficient. Matrices at different radii are conjugate by radial continuation. This proves the asserted characteristic roots for one turn, including when the local solutions have logarithmic terms.
+
+All these monic quadratics have the same nonzero constant term, so two with different root pairs have no common root. If there were \(q+1\) different pairs, choose one eigenfunction from each of those energies. Continue to a common ordinary point near the puncture where none of these initial values is zero. The sequences of their values after \(k\) turns, \(k\ge0\), are annihilated under forward shift by their respective quadratics. They are independent. The product of all other quadratics applied to a dependence isolates the selected sequence and acts invertibly on its shift span by the polynomial Bézout identity. A finite truncation already violates the rank bound. This proves the second assertion.
+
+For clarity, choose a nonzero minor of maximal size over all lists of rows and eigenfunctions on an ordinary chart. Its columns are a basis for all the other columns with meromorphic coefficients given by Cramer's rule. The same coefficients work on every branch terminating there by maximality. Continuing these rows gives a non-identically-zero minor on each subsequent chart. The coefficients agree independently of the path by uniqueness, since each list can be enlarged by the other list. They are single valued on the punctured sphere. Possible poles on compact subsets have a common bound on their orders, at a finite set of locations, by the fixed minors. The same reasoning applies if the allowed rows have been enlarged by additional operations preserving the rank bound and ordinary continuation.
+
+At a point with both poles at most simple, the characteristic polynomial for a local turn is independent of \(\nu\). Transport the fixed rows to a cut disk and append to each its continuation once around the puncture. The resulting columns transform on one further turn by the same invertible matrix \(M_0\), a direct sum of companion matrices by Cayley--Hamilton. Choose a complex matrix \(D_0\) with \(\exp(2\pi\mathrm i D_0)=M_0\), using the ordinary logarithm on each nonzero Jordan block. Left multiplication by \(\exp(-D_0\log z)\) makes all columns single valued. It has at most polynomial growth on a fundamental sector.
+
+The order of growth of the eigenfunctions is likewise bounded independently of the energy, although the implied constants may depend on it. Indeed \(A_\nu(0)\) is fixed, so on a sufficiently small disk depending on \(\nu\), \(\|A_\nu(z)\|\le 1+\|A_\nu(0)\|\). Integrating the radial system gives a common power bound, with an outer-circle constant depending on \(\nu\). Thus the transformed columns extend meromorphically with a uniform bound on pole orders. The row transformation is invertible away from zero. A nonzero maximal minor of the fixed transformed columns and Cramer's rule now give a common pole bound for the coefficients. This proves Theorem O. \(\square\)
+
+If every puncture admits such a coefficient bound, all the coefficients lie in a fixed finite-dimensional space. Their principal parts at finitely many points and one ordinary value determine them uniquely by compactness. The resulting eigenfunctions on an ordinary arc would span a finite-dimensional space. Distinct eigenfunctions chosen at distinct energies give independent restrictions there, by applying polynomials in the local differential expression to isolate each energy. There are infinitely many reached energies since \(\HH\) contains every power of the nonconstant function. This is a contradiction. The next step supplies the missing estimates at irregular points.
+
+\input{line_units}
+\input{line_germs}
+\input{line_final}
+\end{document}

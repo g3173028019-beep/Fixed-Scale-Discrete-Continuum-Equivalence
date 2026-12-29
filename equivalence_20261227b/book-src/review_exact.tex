@@ -1,0 +1,89 @@
+\chapter{Independent review of restricted-face branching and exact reversibility}\label{ch:review_exact}
+
+\textbf{Verdict.} I found no blocking defect in \hyperref[ch:homogeneous_exact]{the restricted-face construction} or \hyperref[ch:homogeneous_exact_symplectic]{the symplectic extension}. The minimum dimensions \(17,25,27,17\) in the four examples follow from the root calculations, the effective stabilizers and the earlier reversible lower and upper results. With coupled symplectic factors the relevant dimension is that of the evaluation quotient for the given complete band. No uniform bound on invariant-space dimensions is needed.
+
+\section{1. Counting and the order filtration}
+
+Products of coefficients with highest first slots extract the Cartan component. Nonzero coefficients have nonzero product by analyticity on the connected group. Independent selected weights give distinct combinations with coefficients between \(K\) and \(2K\). Every positive coroot meeting their combined support contributes order \(K\) in Weyl\textquotesingle s dimension product, while other factors are one. The energies are \(O(K^2)\) by the normal metric. If one weight occurs twice, its two independent highest coefficients give \(k+1\) independent degree-\(k\) monomials by factorization of a binary homogeneous polynomial over \(\mathbb C\). This supplies the extra power of \(K\) in HF1. Equality excludes an additional independent occurring weight. In the first equality case a weight of higher multiplicity could replace one basis weight while preserving the span and hence the combined support, contradicting the second bound.
+
+In HF2 the left derivative acts on the highest slot by the adjoint. The negative Borel roots vanish there and the extra positive roots have zero coroot pairing, so their adjoint lowerings kill the highest vector as well. The right positive Borel acts by scalars on the lower highest vector. Differentiating these equations \(j-1\) times at a zero of order at least \(j\) makes the order-\(j\) Taylor form vanish when one slot is in the displayed tangent span. At complex codimension at most one, the remaining forms have dimension at most one at each degree. The filtration ends by analyticity, injectivity and finite dimension. Hilbert--Schmidt orthogonality of the selected lines gives orthogonal copies since the adjoint product of two intertwiners of one lower type is scalar by Schur\textquotesingle s lemma.
+
+Cartan projection on the large-group side and Cartan inclusion on the subgroup side give an intertwiner coefficient with leading order \(j_1+j_2\). This proves existence of the sum label, without requiring a product of orthogonal representatives to be itself an orthogonal representative. For displacement the auxiliary map \(i'=T(i_1\otimes i_2)S^*\) pairs with \(i_3\) by \(\operatorname{Tr}(SS^*)>0\). When \(V_{\lambda'}\) occurs in \(V_\nu\otimes V_\lambda\), both \(\nu+\lambda-\lambda'\) and \(\nu^*+\lambda'-\lambda\) are nonnegative root combinations with fixed sum. The possible changes belong to a bounded list, also for the lower subgroup. Central characters add exactly. Thus the variable slots in \(T^*v_{\lambda'}\) and \(S^*w_{\mu'}\) have bounded root depth. Derivatives of bounded order of the original coefficient realize the changed variable slots. The lower bound on the order of \(i'\) therefore bounds \(j_3\) from below by \(j_2-C_\nu\), by orthogonality in the order filtration. Contracting \(T^*\) with the dual fixed representation reverses this argument with a nonzero component from the contraction of \(S^*\).
+
+The size estimate for the order index also holds. Local product coordinates of periodic compact generators give trigonometric polynomials of degree \(O(1+\|\lambda\|)\) in each of finitely many variables. Clearing negative powers by a Laurent monomial preserves vanishing order. The total polynomial degree then bounds that order, since the exponential coordinate map has invertible complexified differential.
+
+\section{2. Exceptional roots}
+
+I checked the occurrence inputs in \href{https://sites.math.rutgers.edu/~goodman/pub/rest_root_abridged.pdf\#page=18}{Gindikin and Goodman, Case 5} and \href{https://sites.math.rutgers.edu/~goodman/pub/rest_root_abridged.pdf\#page=45}{Type E IV, Case 9}. They give \(\omega_4=e_1\) in precisely the displayed \(F_4\) convention and the two endpoints \(\omega_1,\omega_6\) for \(E_6/F_4\). The comparison with \href{https://arxiv.org/pdf/1711.09801\#page=20}{Avdeev and Petukhov, Table 3, Case 6.1} is consistent. That entry covers the larger face \(\{1,4\}\), hence the ray \(\{4\}\). The separate flag witness concerns \(\{3,4\}\).
+
+The last two columns in this table are the independent pivots at the identity and the additional rank from the first derivatives.
+
+{\def\LTcaptype{none} % do not increment counter
+\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Group and face
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Positive roots
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Inactive roots
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Active quotient
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Identity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Additional
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(F_4,\{4\}\) & 24 & 9 & 15 & 7 & 8 \\
+\(F_4,\{3,4\}\) & 24 & 3 & 21 & 13 & 7 \\
+\(E_6,\{1,6\}\) & 36 & 12 & 24 & 8 & 16 \\
+\(C_4,\{2,4\}\) & 16 & 2 & 14 & 9 & 5 \\
+\(C_n,\{1,2\}\) & \(n^2\) & \((n-2)^2\) & \(4n-4\) & \(2n-2\) & \(2n-2\) \\
+\end{longtable}
+}
+
+In each witness the differentiated columns vanish at the identity modulo the parabolic. A minor using \(j\) such columns has coefficient at order \(j\) equal, up to ordering, to the original pivot determinant times the projected derivative determinant. The compact-conjugate negative components cannot reach the missing positive rows because their distinguished first coordinate has the wrong sign. Thus an element of the compact group attains the asserted rank.
+
+\textbf{The \(F_4\) examples.} Exact Weyl products over the 24 positive roots give \(\rho=(11,5,3,1)/2\) and dimensions \(26,273\) for \(\omega_4,\omega_3\). The orbit of \(e_1\) accounts for 24 short-root weights and no further nonzero orbit fits the remaining dimension two. The long-root subgroup has the full Cartan and fixes exactly this two-dimensional zero space. In the exterior square, wedging with the node-four lowering yields the highest weight \(2\omega_4-\alpha_4=\omega_3\). A commuting quaternionic structure cannot act on the single \(\operatorname{Spin}(9)\)-invariant complex line. The adjoint summand thus comes from the orthogonal representation. The dimensions add to \(325=\binom{26}{2}\), and the adjoint has no \(D_4\)-fixed vector because the long roots span. The wedge of the two invariant vectors consequently gives an \(\omega_3\)-invariant.
+
+For the ray, the two Cartan pivots have rank two and the six additional supports are the distinct singleton rows \(+--,-+-,--+,++-,+-+,-++\). For the flag, the four proposed Cartan rows have rank four. The projected supports outside those rows are \(\{+-+\},\{-+-\},\{+--,++-\}\). They give three additional directions. The \(B_4\) Borel has dimension 20, making codimension one in the 21-dimensional quotient exact. The smooth counts \(1+15=16\) and \(2+21+1=24\) agree with \(52-36\) and \(52-28\).
+
+For the flag the two fundamental Casimir values in the displayed normalization are \(12,24\) for \(\omega_4,\omega_3\), with strict minimum at \(\omega_4\). Completeness includes its entire block. The three complementary \(D_4\)-modules have disjoint eight-element weight sets, each transitive under the long-root Weyl group. Any larger stabilizer algebra therefore contains one entire additional module. Its sum with \(D_4\) is conjugate to \(B_4\) by a full Weyl element preserving the long-root subsystem. This fixes only one line, whereas the evaluation stabilizer must fix both \(D_4\)-invariant vectors pointwise.
+
+\textbf{The \(E_6\) example.} I regenerated the roots by closing the simple roots under the reflections for edges \(13,24,34,45,56\). There are 36 positive roots. The sixteen with positive first coordinate coincide with the list in the article, all with first coefficient one. The complementary \(D_4\) has twelve positive roots. The Cartan minor of rows \(0,3,4,5,15\) on columns \(1,2,3,4,6\) has determinant \(+1\). Adding the eleven indicated columns to the chosen five roots gives exactly the displayed supports. After removal of prior pivots the successive new rows are
+
+\ResearchDisplay{}{%
+6,\ 1,\ 7,\ 8,\ 2,\ 9,\ 10,\ 11,\ 12,\ 13,\ 14 .
+}
+
+Thus no relative bracket constants are needed. The active rank is \(8+16=24\) and \(2+24=26=78-52\). The left branching Levi of type \(D_5\) with a circle is distinct from the right \(F_4\). Its finite central descent condition on weights is additive.
+
+\section{3. The symplectic cases}
+
+For \(Sp(4)\) the Weyl dimensions for \(\omega_2,\omega_4\) are \(27,42\). This gives \(1+27=\binom82\) and \(1+27+42=\binom84\). The two block bivectors in degree two and the three independent block products in degree four prove both occurrences, since the full degree-two fixed space has dimension two. For face \(\{2,4\}\) all \(e_1\pm e_j\) except \(e_1-e_2\) are missing active rows. The four proposed Cartan rows are independent. The additional column \(e_3-e_4\) produces \(e_1-e_4\) outside the existing pivots. Thus the active rank is 14. The smooth dimension \(36-2\cdot10=16\) agrees with \(2+14\). The subsequent \(Sp(3)\) step is covered by \textit{SB, Section 3}.
+
+For arbitrary \(n\ge2\), the defining module and the primitive alternating square give the count \(2+n^2-(n-2)^2+1=4n-1\) with the repeated fixed type on the defining representation. This forces the two-node face. The two-variable symmetric-algebra construction has a nonzero highest polynomial of bidegree \((a,b)\). Restricting and expanding the trivial coordinates puts every lower constituent in the polynomial algebra on two vectors of the smaller defining module. A nonzero polynomial evaluates nontrivially on some pair of nonzero symplectic pairing. The stabilizer in the complex symplectic group acts on the symplectic complement and is conjugate to \(Sp(2n-4,\mathbb C)\). Transport of the fixed evaluation functional within the complex representation, then restriction to its compact form, gives the lower fixed vector. This proves persistence of the two-row property, including the rank-one termination.
+
+For \(n\ge3\) the first three proposed Cartan rows are independent. The remaining \(1+2(n-3)\) rows are hit separately by \(2e_3,e_3\pm e_j\) for \(j\ge4\), added to \(e_1-e_3\). For \(n=2\) the first two pivots suffice. As a finite diagnostic I checked the missing and active counts, root additions and the Weyl products for \(\omega_1,\omega_2\) for \(2\le n\le20\). The proof for arbitrary rank uses the explicit pattern above.
+
+The off-diagonal modules of the stabilizer calculation are inequivalent irreducible \(H\)-modules. A nonzero projection onto one of them forces the entire module, since the stabilizer algebra contains \(\operatorname{Lie}H\) and its orthogonal complement there is invariant. The bracket supplies the first \(\mathfrak{sp}(1)\) block modulo \(\operatorname{Lie}H\). This proves the stated collapse of entire simple ideals. In the remaining residual product, a simple ideal projects nontrivially to a rank-one factor only by an isomorphism. Two commuting simple ideals cannot share such a projection. The center acts only on the remaining factors and tori. The successive diagonal Clebsch--Gordan restrictions and torus conditions therefore give the additive and bounded-change labels required in \textit{BR}. Intermediate weights resolve all multiplicities. For the diagonal \(Sp(1)\) example, the intersection with the pointwise stabilizers is trivial. The extra dimension removed is exactly three.
+
+\section{4. Exact reversible realization}
+
+The two-sided orthogonal restrictions yield an exhaustive orthonormal system of normalized coefficient lines. From \(s\) independent actual arrays, additivity gives \(\binom{K+s}{s}\) lines at energies \(O((1+K)^2)\). Conversely all weight and order coordinates are bounded by \(C(1+\|\lambda\|)\) and the top weight is retained. A lattice basis change distorts size by bounded factors. The count up to those energies is therefore at most \(O((1+K)^s)\), giving \(s=\dim X\) by Weyl counting on the space being labeled. Folding signs preserves bounded displacement and costs at most \(2^s\) in multiplicity.
+
+The real space embeds by real and imaginary parts of the complex orthonormal coordinates. Realification of the matrix of a real multiplication operator gives a bounded real symmetric matrix, increasing label multiplicity by at most two. The family commutes and has joint spectrum in the probe image. These are the two-sided size estimates, isometry and self-adjoint extension hypotheses of \textit{SF}. For \(G/J^\circ\to G/J\), normalized pullback is an isometry preserving products and intertwining heat. The lifted band is finite and its upstairs feature image equals the downstairs one. SF Section 7 therefore applies without requiring sparse projection onto the quotient-invariant subspace. SF supplies positive masses, exact reversible positive semidefinite stochastic dynamics, full cutoff and all indicated words. Its standard lattice version includes nearest neighbors. The separate growth-envelope construction may drop that requirement.
+
+The matching lower bound and the necessity of the reciprocal dyadic sum use \textit{NH}, which allows unbounded multiplicities on the effective quotient. For the three symmetric examples the irreducible tangent representation excludes a larger proper stabilizer algebra for a nonconstant complete band. The separate flag argument above checks this issue in the nonsymmetric case.
+
+Finally \hyperref[ch:homogeneous]{the existing one-sided law} expressly scales its high maps to norm at most \(e^{-k_\lambda}\) and its remaining tail synthesis is isometric. NH Section 2 shows that finite propagated half words eventually span each fixed block on the effective quotient. A bounded operator preserving the propagated columns would have to send vectors of norm at most \(e^{-k_\lambda}\) to unit vectors along an unbounded sequence of \(k_\lambda\), impossible. This particular obstruction to a fixed lifting operator is consistent with the new reversible realizations, which use orthogonal arrays from the outset.

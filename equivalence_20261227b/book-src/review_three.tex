@@ -1,0 +1,172 @@
+\chapter{Independent review of the jump to three dimensions at six observations}\label{ch:review_three}
+
+\textbf{Finding.} I found no blocking defect in \hyperref[ch:six_late_three]{SG6} or the completed \hyperref[ch:six_late_packets]{packet lemma SW}. The same smooth metric supports the three thresholds at every sufficiently long fixed heat step. For an arbitrary positive step the example may be metrically rescaled. The lower proof works at every positive step on the original metric. The asserted residual set is taken in the stated Banach ball of scalar coefficients, with no claim of residuality among all smooth metrics.
+
+For each \(d\ge2\), the least positive separated Euclidean dimension is one through five, three through six and seven, and infinite through eight or more. The six-observation lower proof excludes \(O(R^2)\) growth about even a single fixed root. The eight-observation argument gives exponential growth. The upper construction uses a separated three-dimensional quadrant with bounded jumps. It does not depend on the comparison being able to vary its step between words.
+
+\section{1. The scalar source, parity and its reached spaces}
+
+With \(a=1+\cos^2x\,b(x)\), the logarithmic derivative in (G1) gives
+
+\ResearchDisplay{}{%
+-m^{-1}(ma u')'=-a u''-\sin x\cos x\,b(x)u',
+\qquad L_b\sin x=\sin x.
+}
+
+The logarithmic derivative is odd and \(\pi\)-periodic, so a periodic positive density exists with the required reflection symmetries. The scalar operator is a regular Neumann problem. Its first nonconstant mode has the single interior zero of \(\sin x\). Simplicity and reflection give the parity decomposition and the alternating sequence of full indices. The warped torus metric has volume proportional to \(m\,dx\,d\theta\) since the horizontal factor in the density is \(a^{-1/2}\) and the vertical one is \(\delta^{d-1}m\sqrt a\). The involution is free. A nonzero fiber frequency costs at least
+
+\ResearchDisplay{}{%
+\delta^{-2}(\max m\sqrt a)^{-2/(d-1)} .
+}
+
+Thus the entire first band on the quotient is \(1,f\) when \(\delta\) is sufficiently small. The radial calculations do not need simplicity of any other eigenspaces of the ambient manifold.
+
+For the reference constant \(b=-c_0/(1+c_0)\), putting \(X=\sin x\) gives
+
+\ResearchDisplay{}{%
+L_b P(X)=X P'(X)
+               -\frac{(1-X^2)(1+c_0X^2)}{1+c_0}\,P''(X).
+}
+
+The coefficient of the new highest degree for degree \(k\ge2\) is multiplied by \(c_0 k(k-1)/(1+c_0)>0\). Starting with \(X^2\) and the unit gives all even polynomials by iterating the generator. They are in the closed span of the positive heat powers of \(X^2\), since its individual nonzero spectral components are recovered by polynomial approximation at the isolated multipliers, and the spectral truncations of all fixed generator powers converge. Orthogonal polynomial density identifies the entire even sector. This verifies a common reference for the nonvanishing claim. Analytic perturbation along each affine segment in the ball preserves simplicity, so the squared coefficient at each fixed index is analytic along that segment and nonzero at the reference. Its nonvanishing is open dense, allowing a countable intersection.
+
+On the resulting residual family the propagated pair space is precisely the even sector plus the odd line of \(f\). Its multiplier compression has rank at most two because \(f\) interchanges parity and \(f\cdot f=f^2\). Thus the finite-rank hypothesis of \hyperref[ch:five_line_positive]{LF} gives the asserted one-dimensional comparison through five. Infinite dimension of the propagated square span excludes finite sites already at order four by Gram rank. Multiplication by \(f\) takes the even space to a dense subspace of the odd space. Indeed an odd vector perpendicular to this image is annihilated by \(f\), which is nonzero almost everywhere. Positive heat preserves density of this image in the odd space. Hence propagated triples span the entire radial space, and all subsequent multiplications and heat preserve that space.
+
+\section{2. Packet lemma, including the sizes of the errors}
+
+The class \(\mathcal V_b\) in SW has uniform bounds on all fixed operator powers along any convergent sequence of \(b\)\textquotesingle s in the ball. The operators are uniformly elliptic on that sequence, with bounded coefficients in each fixed derivative order. Reflection gives the required smooth precompactness, and the inverse heat bound passes to limits by first testing finite spectral sums. The distance from constants is continuous under convergence of the functions and densities. This establishes openness of each strict finite-window test by the contrapositive subsequence argument, including when a family is empty.
+
+At the analytic reference, the normalized arclength \(t(x)\) has an analytic extension to a possibly base-dependent strip. The derivative bound on the real line is uniform on the small Banach ball. Shrinking the strip for this particular reference bounds the complex derivative by twice that real bound with a uniform constant \(C\). For \(n_j\le2N\), contour displacement in the appropriate direction gives Fourier decay \(e^{-c_b|k|}\) beyond \(4CN\), while the other coefficients are bounded by one. Thus the norm of each oscillating cosine is at most \(C_b(1+N)e^{2\sqrt{CN}}\). The \(O(N)\) terms and fixed \(A_0>2\sqrt C+2\) give \(b_N\to b\) in the prescribed Banach norm. The exponent \(A_0\) does not depend on which analytic point is used to prove density. The perturbation preserves both the even and \(\pi\)-periodic symmetries.
+
+For (P3), the fast function is not differentiated. This uses the exact cancellation encoded in the logarithmic derivative of (G1). In the fixed coordinate one has
+
+\ResearchDisplay{}{%
+L_N-L=\eta_N D_N
+                 (-\cos^2 x\,\partial_x^2-\sin x\cos x\,\partial_x).
+}
+
+The relative change in mass is \(O_b(\eta_N N)\) by integration of the logarithmic derivative and renormalization. Orthogonality of the cosine frequencies in the base arclength coordinate and bounded change of density give \(\|D_N\|_2=O_b(\sqrt N)\). Keeping this square root is necessary for the error estimate in (P4).
+
+The large-index tail of \(v_N\) or \(L_N v_N\) above moving index \(N/16\) is \(O(e^{-cN^2})\) in \(H^1\). For each of the other indices the inverse of \(L-\lambda_{n,N}\) on fixed frequencies above \(N/8\) has \(L^2\)-to-\(H^1\) norm \(O_b(1/N)\) by the quadratic growth and convergence of the arclength constants. The forcing in (P3) on one moving eigenfunction is bounded by \(C_b\eta_N\sqrt N(1+n)^C\) using uniform elliptic \(C^2\) estimates. The heat coefficients absorb the polynomial in \(n\). This proves (P4) and the \(O_b(\eta_N/\sqrt N)\) bound for \(H_N-H_N^0\).
+
+All fixed smooth norms of \(H_N^0\) are bounded uniformly. The fixed low projection is bounded in each graph norm of \(L\), and the input and its derivative have the reflected regularity required by the operator. In particular the product of the two odd endpoint derivatives extends evenly. The analytic base gives exponential Fourier localization of the fixed eigenfunctions and of their derivatives up to polynomial factors. The frequency separation from \(N/8\) to \(N/3\) yields an exponential tail for \(H_N^0\) in the fixed spectrum, which is \(o(\eta_N)\) for each chosen analytic reference. For low fixed \(\psi_i\), self-adjointness in the moving measure gives
+
+\ResearchDisplay{}{%
+(\lambda_{n,N}-\lambda_i)\langle\psi_{n,N},\psi_i\rangle_{b_N}
+       =\eta_N\langle\psi_{n,N},D_N Q\psi_i\rangle_{b_N}.
+}
+
+With \(i\le N/3,\ n\) in a window around \(N,\ldots,2N\), division costs \(O_b(N^{-2})\). The low fixed coefficients of \(H_N^0\) allow summing the resulting polynomial in \(i\), giving \(O_b(\eta_N/N)\). Together these estimates prove (P5) on the smaller scale \(o(\eta_N)\). A bound only by a fixed power of \(1/N\) would not suffice here.
+
+The factor \(G_N=U(\cos^3x\,v_N')\) cannot have norm tending to zero, by precompactness and the fixed distance from constants. Its Fourier mass through some fixed \(J\) is uniformly positive by the uniform smooth bounds. Since it is even under the Neumann reflection, the positive-frequency window around \(n_j\) of \(G_N D_N\) supplies the corresponding free Neumann components. The desired translate has half the low-frequency amplitude. The other positive translates contribute at most \(C_J\sum_{k\ne0}(1+|k|S-J)^{-2}\), small for fixed large even \(S\), and all negative translates cost \(O_J(1/N)\). The change to the fixed perturbed Neumann modes costs \(O_J(N^{-1/2})\) by the \(O(1/N)\) single-mode error times the \(O(\sqrt N)\) test norm. The moving metric gives \(O_b(\eta_N N^3)\) spectral shifts by min-max on the mass and energy forms. Its mode differences are \(O_b(\eta_N N^C)\) using the fixed complementary gap of order \(N\), consistent signs and renormalization. The windows have fixed size in this density construction, so all these last errors are \(o(1)\) before multiplication by \(\eta_N\).
+
+Finally \((L_N-1)(f_0v_N)=H_N-2\eta_N D_N\cos^2x\,f_0'v_N'\) uses the same \(f_0\) eigenfunction for both operators. The lower signal bound and (P5) establish a lower norm at least \(c_b\eta_N/N^2\), larger than \(e^{-(A_0+1)\sqrt N}\). The count of multiples of fixed \(S\) in \([N,2N]\) exceeds \(N/\log N\) eventually. The countable open unions allow \(J,S\) to vary after the Baire argument. Only separation of the selected index intervals and the common range \([N/2,3N]\) are needed to retain an energy separation of order \(N\) at the resulting metric. I used the revised count \(\lfloor N/\log N\rfloor\) in (G2), which is sufficient.
+
+For each individual nonconstant heat vector at time \(\tau\), choose a rational \(\sigma<\tau\), then \(C,\delta\) so that the vector belongs to the corresponding family. If its product with \(f_0\) were in the same heat range it would have \(O(e^{-c\tau N^2})\) norm on the high windows, impossible by (P1). Every unit sphere of a fixed finite set of positive even modes lies in one such family, using a common finite inverse-heat bound there. This proves assertions 2 and 3 with the required quantifiers. In particular the packet proof is needed on compact families of \textbf{moving inputs}, rather than on just a dense countable list of vectors.
+
+\section{3. Lower bounds at six and eight}
+
+The six-letter Gram matrix of propagated halves of lengths at most three gives \(U\) on the entire radial space. Shifting a wait gives \(PU=UK\). Prepending a multiplication and a step is known on the pair space, since its output is a triple. Testing the adjoint on the even input space gives \(f K O_R\subset E_{R+1}\), with the other two inclusions of (G4) coming from the heat intertwining. This does not require the same propagated multiplication identity on every odd input. In a relation between the \(K^a f K O_R\), cancellation of the smallest power of \(K\) puts \(fK v\) in the heat range for some nonzero odd \(v\). The vector \(K v\) is a nonconstant heat vector, contradicting assertion 2. Injectivity of multiplication by \(f\) and of \(K\) gives (G5).
+
+If \(|B_R(x)|\le C_0(1+R)^2\), then \(\dim O_R\le 4C_0(1+R)\). At a fixed even positive eigenline, the polynomial \(p_j\) has zero constant term, takes the value \(1/a_i\) at its multiplier, and suppresses all other occupied pair multipliers at a fixed exponential rate by isolation. Its coefficient sum is bounded by \(C_i 2^j\). The complete cutoff gives a spectral gap at the unit, hence an exponential mass tail outside the root ball by the lazy-step argument. Taking \(j\) a sufficiently small positive multiple of \(R\) therefore localizes \(U e_i\) exponentially. The discrete multiplier is bounded. Applying \(U^*M_g U e_i=f e_i\) and projecting to odd rows gives the stated exponentially accurate \(y_{i,R}\in O_R\).
+
+Choose \(l>3C\), with \(C\) the resulting linear coefficient bound for \(\dim O_R\). The \(l(R+1)\) shifted approximants exceed \(\dim O_{2R}\) and give (G6). The relation may depend on \(R\), with no coefficient-size assumptions. At \(R=\lceil C'\sqrt N\rceil\) the approximation errors are \(o(e^{-A\sqrt N})\) for large fixed \(C'\). The upper envelope of the monomial log norms has at most \(R\) breakpoints since the maximizing slope increases. The window gaps in the log multiplier have size at least \(c\tau N\). Thus a neighborhood of radius \((A+1)\sqrt N\) about each breakpoint costs at most one window. The revised count \(N/\log N\) dominates the number of breakpoints. On a surviving interval the relative contribution of all nonmaximizing monomials is bounded by \(2/(e^{(A+1)\sqrt N}-1)\). The direction of the maximal coefficient is then almost perpendicular to each coefficient vector of the approximants. Summation of squares over the interval, with no factor counting its spectral lines, contradicts (G2). This excludes a single root of quadratic upper growth.
+
+Through eight, the same Gram argument with four insertions per half gives the propagated identity on the whole triple space, hence the entire radial space. Then \(KD_R\cap f K D_R\) has dimension at most one by assertion 2, since any participating \(K v\) must be constant. Thus \(\dim D_{R+1}\ge2\dim D_R-1\). The row spans are total on the connected chain and the reached space is infinite-dimensional, so some finite radius has dimension at least two unless its ball is already infinite. This gives exponential growth and rules out every finite Euclidean placement from order eight onwards.
+
+\section{4. Three-dimensional construction}
+
+The weighted Fourier algebra supplies derivative bounds \(C^{j+1}(j!)^2\). Under the change to normalized arclength one uses \(\partial_t=\sqrt a\,\partial_x/\kappa\). In the induction for \(\partial_x^k\partial_t^j u\) the term with \(l\) derivatives on \(\sqrt a/\kappa\) has factorial quotient \(\binom{k}{l}/\binom{k+j+1}{l}^2\le1\). The remaining factor \(CB(C/B)^l/A\) is summable with sum below one by the stated order of choices. Integration by parts at order a small multiple of \(\sqrt{|n|}\) gives the asserted Gevrey Fourier rate in arclength. The conjugating factor is \(\sqrt{m\sqrt a/\kappa}\), and the potential is the one in §4.1. Endpoint symmetry makes the transformed boundary condition Neumann.
+
+The weights \(\exp(\eta\sqrt{||k|-n|})\) have ratio at most \(\exp(\eta\sqrt{|k-l|})\) at two Fourier indices \(k,l\). Thus the off-resonant inverse norm \(O(1/n)\) and bounded convolution on those weighted spaces yield localization. For the finite exceptional small \(n\), take a larger fixed central set of Fourier indices and invert only beyond it. Applying the same weighted convolution to multiplication by \(f\) and using the full indices \(2i,2j+1\) gives (G7).
+
+The four subpaths of the square traversal meet by unit steps. Transposing twice recovers the original first square. Each aligned group of length \(4^p\) is a visited dyadic square and two consecutive such squares share a side. If \(4^{p-1}<|i-j|\le4^p\), the two points lie in one or two consecutive squares. Their one-norm separation is at most \(3\cdot2^p\le6\sqrt{|i-j|}\). Hence one \(\rho\) sufficiently close to one makes both weighted sums in §4.2 finite, including the supremum in \(j\), by summing a fixed square-root exponential in \(|i-j|\).
+
+For the two horizontal flows, the outgoing minus incoming differences are \((w_1-p_1)p_2\) and \(w_1(w_2-p_2)\), adding to \(W_y-p_y I\). The denominator of \(w(v,u)\) is \((1+\rho-\rho^{u+1})/(1-\rho)\). The cumulative difference can be estimated by the opposite tail, giving \(C p(v)\rho^{-u}\) for its absolute value. Hence
+
+\ResearchDisplay{}{%
+\|W_y^{-1/2}T_{a,y}h\|^2
+         \le C p_y\sum_i |h_i|^2\rho^{-3\|y_i\|_1}.
+}
+
+The other displayed bounds follow by the same geometric estimates. Thus the initial four vectors are legitimate, even though \(W_y^{-1/2}\) is not a bounded operator on the whole input space. The first vector sees every even positive spectral line. The block tridiagonal ray is complete, of width at most four, and the commuting diagonal weights sum to the stated Gram fraction.
+
+Triplication puts the initial block at \(y\) and its two forward horizontal neighbors with factor \(1/\sqrt3\). The three square-label values have pullback \(a_y\). At cell \((y,0)\) the net adjoint coefficient, including incoming copies, is \(\xi(W_y-\operatorname{div}T_y)h=\xi p_y h\). For \(y=y_j\), the first copy gives \(\sqrt{\xi/3}\,W_y^{1/2}c_y'=A_j\). This verifies the factor \(\sqrt{3/\xi}\). All affected norms are \(O(\sqrt{p_y})\) for the square label and \(O(1)\) for the output test, using the bounded ratios between neighboring \(p_y\)\textquotesingle s.
+
+The common dyadic representation in three dimensions retains its width bound. In the first phase the second center coordinate is an odd multiple of \(q\), and in the second the first moving coordinate is an odd multiple of \(2q\). These determine at most one scale per phase at any location. Boundedly many original cube centers are within distance \(q\) there, and the moving coordinate determines the level once the center is chosen. Moving coordinate three in parallel with the first keeps the neighboring-level displacement bound and contributes only a fixed extra multiplicity. The common level-zero duplication adds
+
+\ResearchDisplay{}{%
+(\chi\mu_{y,k}-\xi p_y\rho^{k+1}
+                   +\mathbf1_{\{k>0\}}\xi p_y\rho^k)h.
+}
+
+Adding the ray term at \(k=0\) gives exactly \(\mu_{y,k}h\) for every cell. The duplicated low block has the correct pullback for the killed error. This proves (S3) and (S4) of \hyperref[ch:six_late_plane]{SL} with uniformly bounded slots.
+
+\section{5. The actual sixth and seventh words}
+
+The remaining probability argument of SL applies in these coordinates. The prescribed third moments are uniformly bounded and invariant under the parity changing signs on \(Y,Z\) only. Polarization and symmetric completion give uniformly bounded labels and finite outcome counts. Symmetrization can retain duplicate outcomes separately, so the sign involution acts on the probability space. The product of three biased coordinate chains has the same spectral estimate by orthogonal tensor splitting. A fixed power covers all slot displacements. Its \(b/4\) admixture gives a counting-entry lower bound \(c b\) on those displacements. The final mean norm off constants is below \(b/2\), and the low-label complement is below \(b^2/2\). The even and high odd channels are bounded by \(e^{-\tau\lambda_2}<b=e^{-\tau}\), with \(\lambda_2\) the second positive radial energy. The normalized transition correction is bounded by \(C b+C'e^{-\tau(\lambda_2-1)}\), so all allowed entries are positive at any sufficiently long fixed time. Placing an outcome of index \(j'\) in cell \((y_1,y_2,k)\) at \(a(My_1+j',y_2,k)\) gives the required separation and finite jumps.
+
+The local equalities give \(P Y^2=U K f^2\) and \(P M_Y Uv=U K M_fv\) on the whole pair space. In particular the \(Y\) coefficient of \(YUv\) for an even mean-zero input is \(\mu_x^{-1}\langle l_x,Q_xv\rangle=\langle h,v\rangle\) at every cell. At an active odd output the normalized coefficient is \(\langle b_j,Q_{y_j,0}v\rangle=\langle A_j,v\rangle\). Each unpropagated triple may have an error in \(\ker P\), but the central positive wait removes both errors by self-adjointness, even when it is one. This proves the six-factor comparison. A seven-factor word consisting of the nonconstant probe alone is zero by the common parity, and any unit factor reduces the order. This proves the seventh-order statement without claiming full propagation on the high odd inputs.
+
+The analogous example \hyperref[ch:six_late_plane]{SL} has a one-coordinate output ordering and a plane through six and seven. Its separate \hyperref[ch:six_late_poles]{pole argument} supplies the heat-range obstruction at sufficiently long times, as also checked in \hyperref[ch:review_late_poles]{its independent review}. In both examples the upgrade at eight uses the dense triple space. The separate arbitrary-delay examples are checked below.
+
+As an independent diagnostic I generated the square traversals through side 64 and checked consecutive unit displacements and distinct points. The bound with constant six passed on all 130,816 pairs among the first 512 indices. For the rational choice \(\rho=2/3\) I checked 6,144 exact two-coordinate flux identities, including the zero axes, and the vertical redistribution at \(k=0,\ldots,7\). These checks test the finite geometric and algebraic formulas. The spectral-window result and the infinite constructions were checked by the analytic arguments above.
+
+\section{\texorpdfstring{6. Higher-order examples in \hyperref[ch:six_late_delay]{LD}}{6. Higher-order examples in LD}}
+
+I checked the higher-order note after the three-dimensional construction. The four-dimensional example first fails a separated line at eight observations. The family of dimension \(2^{j-1}+4\) first fails one at \(2j+2\), with no upper bound on \(j\). Both examples have finite comparisons through \(2j-1\), require infinitely many sites through \(2j\), and admit full lines through \(2j+1\). The conclusion concerns any individual positive time, and leaves the precise dimension at \(2j+2\) unspecified. The proofs work under the bounded observed functions and full prescribed cutoff in LD.
+
+\subsection{Lifting the finite-rank line proof}
+
+The positive powers of \(K\) acting on any \(u\) have every occupied eigenspace projection of \(u\) in their closed span. To see this, approximate a continuous isolator of a fixed positive multiplier by polynomials vanishing at zero. The unpropagated \(u\) is then recovered by spectral truncation since \(\ker K=0\). Each finite stage before \(j\) is spanned algebraically by the actual positive-wait halves, because their linear span is dense in a finite dimensional space. The finite model through \(2j-1\) follows from \textit{Theorem B}, and the Gram matrix at \(2j\) has unbounded rank.
+
+Here the nonconstant letters are the centered ones in \(V\ominus\mathbb R1\). They negate under the involution. Terms with fewer than \(j\) such letters lie in \(\mathcal R_{j-1}\). All remaining terms in \(\mathcal R_j\) have parity \((-1)^j\), so the opposite parity subspace is finite dimensional. A centered letter exchanges the two parities and has finite-rank compression. In \hyperref[ch:five_line_positive]{LF} take the low space through every eigenvalue occurring in \(\mathcal R_{j-1}\). For any centered letter \(f\) and \(v\in\mathcal R_{j-1}\), the high projection of \(fv\) is in the starting block of the construction. The translates of these projections are total in the high space by the definition of \(\mathcal R_j\). Unused low eigenvectors are orthogonal to \(fv\), so the prescribed low third moments give zero components in those slots even locally. Equations (L3)--(L4) supply the full high projection for each such product. Thus the iteration identity after a positive wait holds successively all the way to length \(j\), with the compression determining the middle factor at \(2j+1\). All cutoffs used here are finite for a single chosen time, and LF still supplies a positive floor.
+
+At order \(2j+2\), the Gram isometry on \(\mathcal R_{j+1}\) gives (D1) first on actual propagated halves and then by bounded multiplication on all of \(\mathcal R_j\). Applying \(U^*\) and canceling the injective smooth \(K\) gives the unpropagated compression to \(fv\). The polynomial extraction of \hyperref[ch:five_line_analytic]{LA} applies to each chosen \(v_i\) because it comes from a fixed product of a band letter and a finite linear combination of actual propagated halves. It applies just as well to finite sums of such products, as occur on taking a real component of a complex product.
+
+One sentence concerning the polynomial argument needs a quantifier clarification. \textbf{For each surviving window there is a direction common to its frequencies.} Different windows may use different directions. If the text means the same direction for all surviving windows, that stronger assertion does not follow and is unnecessary. Indeed at \(R=\lceil(\log N)^3\rceil\) the polynomial matrix has degree \(O(R)\). With buffer \(D=N\) the log-multiplier gaps \(\tau N^{2-2\alpha}\) exceed \(2D\) eventually. At most \(O(R)\) windows meet an exceptional multiplier or buffered breakpoint. On any one other window the dominant wedge gives an orthogonal direction \(c\) at one point with projection at most \(C e^{-N}\) on each column space there. The resulting estimate is
+
+\ResearchDisplay{}{%
+\left\|\mathbf1_I(L)\sum_i c_i f v_i\right\|_2
+\le C_l e^{-c'R}
+          + C e^{-N}\left(\sum_i\|U^*\Pi_R M_{Uf}Uv_i\|_2^2\right)^{1/2}.
+}
+
+This is smaller than the bound in (D2). There are many surviving windows since \(\lfloor N^\alpha\rfloor\gg(\log N)^3\). The calculation counts the full norm, allowing arbitrary spectral multiplicities.
+
+\subsection{Single-variable perturbation}
+
+The finite-input hypothesis needed throughout the profile space is \(\dim\mathcal R_{j-1}<\infty\) with the prescribed band and parity. Infinitude at \(j\) follows at the selected residual profiles, and need not hold at the zero profile. Indeed for each \(l\), (D4) yields \(l\) bounded rational spectral intervals whose projections of \(u\) have independent \(B_1\) images on the perturbation region. If this were impossible, all single-energy images would lie in a space of dimension less than \(l\), a closed finite dimensional space also containing every \(B_1L_b^n u\) by smooth spectral approximation. The intervals persist locally by continuity of their endpoints\textquotesingle{} spectral gaps. The countable family of templates keeps the selected inputs fixed while \(N\) passes to infinity.
+
+The mixed fields kill \(t\), so there is no derivative of the oscillating profile in the order-one coefficients. The balancing coefficient at the spectator angle is independent of that angle, and the determinant gives a fixed reference volume. The cometric variation paired with \(df\odot dv\) is \((B_2 f)(B_1v)/2\). Linear independence, density of the nonzero set of \(B_2 f\), and compactness of the coefficient sphere give finitely many successful sign boxes. Regularity of \(t\) allows distinct \(t\)-values at their centers and disjoint projected intervals after shrinking. The number of shorter intervals per box fits because \(N^{\alpha-\gamma}\to0\). The perturbations converge in \(C^{m-1}\) since \(\epsilon_N N^{m-1}=N^{-1/2}\). Fixed spectral clusters are sufficient for the elliptic absorption argument of \hyperref[ch:five_lower_windows]{FW}, with uniform \(H^{m+1}\) bounds on each input and its Laplacian.
+
+The test packet must remain localized in all \(d\) variables, as LD specifies. Its \(L^2\) norm is bounded, and the signed term has scale \(\epsilon_N N^{-\gamma d/2}=N^{-m+11/24}\), larger than the background \(O(N^{-m})\). In the inner spectral window the change of operator has norm \(O(\epsilon_N N^2)\). Division by the gap \(h_N/2\) costs \(O(\epsilon_N N^\alpha)\) in leakage. Low frequencies of the Laplace image contribute \(O(N^{-m})\) by (FW3) and the first estimate of (FW6). The rest outside the window costs \(O(N^{-1/4}\epsilon_N N^\alpha)\) plus a superpolynomial error. This is negligible since \(\alpha+\gamma d/2<1/4\). After dividing by \(O(N^2)\) the required projection has polynomial lower bound, hence exceeds \(e^{-(\log N)^2}\) eventually. Strict tests are relatively open by retaining closed subwindows off spectral boundaries. A relatively nowhere dense failure set in an open template region is nowhere dense in the full profile space since the region\textquotesingle s boundary is nowhere dense. The stated Baire argument thus gives one metric satisfying all lists.
+
+\subsection{The four-dimensional source}
+
+The determinant correction and coordinate eigenvalues check directly. The mixed term kills each coordinate. Among \(3+3\epsilon,3+3\epsilon,3+6\epsilon,3+8\epsilon\) the first pair is the entire first band by the gap to round degree two, small form comparison, and the large spectator coefficient. The squares of the coordinate rotations preserve the span of the four squares and \(x_1x_2\), which the mixed term kills. Thus \(\mathcal R_2\) is finite. With the signs of LD I obtain
+
+\ResearchDisplay{}{%
+D u=-4\epsilon x_2x_3x_4,\qquad
+\Gamma=4t\big[(1+\epsilon)x_3^2+(1+2\epsilon)x_4^2\big].
+}
+
+The highest derivative coefficient after \(J_{34}\) on the stated section is
+
+\ResearchDisplay{}{%
+(-\Gamma)^n(-4\epsilon\sqrt t(1-t)).
+}
+
+In particular it is nonzero throughout the closed support interval interior to \((0,1)\). A finite nontrivial dependence would solve for the highest derivative with analytic coefficients extending across an endpoint. For order zero this is an analytic formula directly. In positive order the smooth solution with its endpoint jets agrees with the analytic initial-value solution by uniqueness. All jets of the supported function vanish at that endpoint, which forces it to be zero by analytic continuation. This proves (D4) for every nonzero admissible supported profile. The nonzero set of \(J_{12}x_1=-x_2\) is dense as required.
+
+\subsection{Arbitrary delay by occupied charges}
+
+The combinatorial proof survives legal deletion of an occupied \(a\) because in the old removal sequence the gap from \(a\) to its predecessor starts at one and increases by at most \(2^s\) at a deletion with \(s\) free slots. It is therefore bounded by \(2^s\) just before each deletion until the old deletion of \(a\). Omitting \(a\) increases the next gap by at most this much while exactly doubling its allowed bound. Reversing a removable ordering yields the total bound \(2^k-1\). The recursion attaining it leaves a single pivot at \(2^{k-1}\) before the second traversal. As a finite diagnostic I enumerated every reachable configuration for \(k=1,\ldots,6\) by bit flips with the predecessor rule. The counts were \(2,5,26,373,15193,1626196\) with maximal occupied positions \(1,3,7,15,31,63\), respectively.
+
+For (D5) the \(J_i\) are real Killing fields generated by skew-Hermitian matrices with imaginary symmetric off-diagonal entries. Each mixed pair commutes and kills its coefficient. At zero mixed strength the margin to the other sphere coordinates is \(\zeta>0\), with a separate frequency gap on \(t\). The designated first modes are annihilated by all mixed terms even at nonzero strength. Small relative form changes and the spectator bound preserve the full band. Simultaneous antipodal reversal of \(z\) and translation by \(\pi\) in \(\theta\) is an isometry.
+
+The round Laplacian can lower polynomial degree by trace terms, which preserve all phase charges. The \(J_i\) change no positive charge other than \(q_i\), and the prefactor requires \(q_{i-1}\ne0\) for \(i>1\). No positive charge can appear before the first nonzero \(\theta\)-frequency. Through \(j-1\) letters at most \(k-1\) units of sphere degree are available after using a \(\theta\) letter. Monomials reachable by this rule remain in finite degree and frequency boxes. Even a transfer leaving occupancy unchanged stays within the same reachable occupancy set. Consequently the \(b\)-term vanishes throughout this stage and the argument applies to its spectral closure.
+
+On \(z_0^k e^{i\theta}\) the degree-\(k\) holomorphic sector has only diagonal round action. A transfer from \(0\) to \(i\) or back has coefficient \(\epsilon\) times the exponent of its source, and for \(i>1\) also times the exponent at \(i-1\). All are positive on the legal schedule. A shortest path reaching \(m=2^{k-1}\) admits no earlier \(b\)-term and has a nonvanishing coefficient by addition of positive path weights. Holomorphic monomials of fixed degree remain independent on the sphere by homogeneity. Hence \(v=L_b^{a_*}u\) is fixed with \(H_m v\ne0\). Since the \(\theta\)-frequency is one, \(H_m(-H_mH_\theta)v\ne0\) as well. Taking one real component suffices. Only the fixed term \(-\Omega\partial_t^2\) can add two profile derivatives per step. Evaluation where this leading coefficient is nonzero would turn any dependence into an analytic ordinary differential equation, forcing analyticity of the profile. Nonanalytic profiles are dense by arbitrarily small smooth bumps added to analytic profiles. This completes the check of (D4) and of the delayed line obstruction.
+
+The product extension is valid for a closed connected auxiliary factor with lowest positive energy above the band. Connectedness keeps the zero eigenspace one dimensional. All reached products and spectral projections remain constant in that factor. No dimension optimality for the delayed family follows from this extension.

@@ -1,0 +1,885 @@
+volume	chapter	key	title	pdf_page
+dcet22_delta	1	sharp	An exact dimension test using jump bounds alone	3
+dcet22_delta	2	audit_j	JA. Uniform jumps, simultaneous vector tests and bounded-rank windows	5
+dcet22_delta	3	packet	A spectral filling condition for reconstruction from uniform jumps	7
+dcet22_delta	4	check_jt	Check of the filling criterion and cut decomposition	11
+dcet22_delta	5	frame	Normalized packet coordinates and a diagonal obstruction	13
+dcet22_delta	6	compact	DCO. What fails without the mark condition in finite-order compactness	15
+dcet22	1	depth_size	DZ. Optimal finite size and a stochastic construction with growing block ranks	7
+dcet22	2	depth_lower	DF. General finite-order lower bounds without homogeneity	9
+dcet22	3	depth_short	DS. A short step forces many reached energies in evaluation rows	12
+dcet22	4	depth_repair	DP. Removing hidden cutoff eigenvectors by a local correction of a powered step	14
+dcet22	5	depth_compact	DC. Finite orders with uniform resource bounds determine the all-order free minimum	17
+dcet22	6	uv_ore	QV. The division ring seen on high energy levels	20
+dcet22	7	uv_holonomic	VH. Sharp dimension from commuting differential operators	28
+dcet22	8	uv_shift	QS. Sharp dimension by the symplectic rank of spectral shifts	37
+dcet22	9	dual_audit_qv	DQV. Audit of the differential fraction ring and exceptional spectral levels	44
+dcet22	10	hom_review_qs	HQ. Independent review of the spectral shift algebra	54
+dcet22	11	uv_packet	QT. Local rank tests on arbitrary distant spectral patches	58
+dcet22	12	lead_scale	Frequency and the minimum number of projected letters	66
+dcet22	13	lead_sparse	Sparse factorizations without a diameter bound	69
+dcet22	14	lead_three	Three active indices suffice with unrestricted redundancy	74
+dcet22	15	hom_review_sg	HSG. Independent review of SG and the three-index criterion	77
+dcet22	16	placement_review_sg	Review of sparse factor routing and a dimension bound using unions of anchors	80
+dcet22	17	hom_relation	HR. Quantitative short relations in energy packets	85
+dcet22	18	lead_packets	A graph-free recognition theorem at bounded transition rank	96
+dcet22	19	hom_review_mp	Check of MP, the bounded-rank packet criterion	102
+dcet22	20	dual_review_mp	DMP. Audit and reduction of the dyadic packet test	104
+dcet22	21	depth_labels	DGJ. Finite-order displacement with growing multiplicities	109
+dcet22	22	depth_grading	DGV. An additive label from a multiplicity bound on any branching face	112
+dcet22	23	hom_a2	H2A. Arbitrary stabilizers for products of tori and the first two special unitary groups	115
+dcet22	24	hom_low	H9. Every compact normal homogeneous quotient of effective dimension at most nine	120
+dcet22	25	depth_review_hom	DAH. Independent review of the low-dimensional homogeneous classification	124
+dcet22	26	hom_ten	H10. The first missing case on compact normal homogeneous quotients	127
+dcet22	27	hom_symplectic	HSP. Symplectic flags with three-row highest weights	130
+dcet22	28	linear	LQ. Linear Jacobi growth at singular positions with finite formal fibers	132
+dcet22	29	linear_jordan	LJ. The maximal normal Jordan block is impossible	138
+dcet22	30	linear_weights	LW. A filtration of leading tensors at a singular trajectory	142
+dcet22	31	drift	Complex pole tests for splitting in the original metric	150
+dcet22	32	drift_closed	Cohomology classes that force linear drift in the original metric	154
+dcet22	33	geo_poles	No extra meridian sheets on a nonperiodic reflected sphere with a pole pair	158
+dcet22	34	drift_review_poles	Independent verification of the meridian field and the three conjugate lines	166
+dcet22	35	geo_bigons	The normal congruence of the exceptional bigon	170
+dcet22	36	drift_review_bigons	Independent audit of the equatorial bigon and its three-line test	178
+dcet22	37	geo_singular	Reflected orbit foliations from one regular point	182
+dcet22	38	geo_singular_bigons	A singular normal congruence and closure of the nonperiodic alternative	189
+dcet22	39	dual_review_singular	DNS. The singular coarea bound and an intrinsic test for alternate meridians	195
+dcet22	40	sphere_periodic	Periodic orbit surfaces force a periodic total metric up to a constant angular correction	205
+dcet22	41	sphere_inertia	Even divisorial orders and invariance of inertia	210
+dcet22	42	geo_inertia	Real continuation and the inertia of a continued Jacobi matrix	213
+dcet22	43	sphere_normal	The mixed sectional curvatures on each fixed sphere	220
+dcet22	44	placement	An exact reduction of the logarithmic endpoint to finite metric placement	227
+dcet22	45	placement_blocks	A sharp finite encoding and one universal critical carrier	230
+dcet22	46	placement_fibers	Optimal displacement on finite sectors and anchored fibers	233
+dcet22	47	placement_radial	Sharp radial order for general polynomial profiles and a DCET application	237
+dcet22	48	placement_shells	A density criterion relative to a radial graph map	240
+dcet22	49	placement_fourier	Sharp spatial depth of the Fourier circuit	243
+dcet22	50	nil_transport	N22. Exact propagation cost of removing signs from torus transports	245
+dcet22	51	nil_linear	NL. Linear transport without any reference mass ratios	248
+dcet22	52	regular_escape	EC. Escaping symmetries force congestion at a single label	252
+dcet22	53	regular_fast	EF. A translation with an infinite orbit is slow at almost every label	255
+dcet22	54	regular_circles	EV. Large finite orbit components must be uniformly cyclic	259
+dcet22	55	regular_porous	EH. A uniform power bound on short symmetry orbits and coherent sheets	263
+dcet22	56	nil_packets	NP. Compact eigenvectors forced by the critical torus record	266
+dcet22	57	five_windows	FW. Quantitative rank on every large selection of high-energy windows	268
+dcet22	58	five_sphere	FSph. Stochastic completion with no quantitative bound on the number of high slots	272
+dcet22	59	rank_sphere	RSph. Audit of spherical completion and a sharp exponential size estimate	276
+dcet22	60	five_pencil	FPn. Exact reduction of operator norms by a single extra coordinate	279
+dcet22	61	five_sublinear	FSL. A transition at asymptotically linear spectral growth	281
+dcet22	62	five_marks	FMk. Large conditional marks on the fixed 17-mode product	285
+dcet22	63	five_responses	FR. The arithmetic and growth of all local time responses in a possible cubic model	288
+dcet22	64	five_signed	FSn. From arbitrary signed local systems to stochastic systems at fixed times	292
+dcet22	65	five_local	FL. Local row spaces and the least possible norm of an exact extension	298
+dcet22	66	rank_fractional	RQ. A sharp four-dimensional obstruction after changing the generator	301
+dcet22	67	five_review_rq	FRQ. Review of the fractional perturbation and the radial dimension bound	307
+dcet22	68	rank_grushin	RGn. A local second-order rank-two obstruction on a four-torus	310
+dcet22	69	critical_rational	KR. A sharp placement obstruction for rational central coefficients	313
+dcet22	70	route_review_kr	AKR. Independent review of the rational central obstruction	319
+dcet22	71	critical_axis	KA. A one-axis rational obstruction at both critical dimensions	322
+dcet22	72	route_review_axis	AKA. Independent review of the one-axis rational obstruction	326
+dcet22	73	critical_mixed	KMZ. Mixed central denominators and arbitrary hidden angular fractions	328
+dcet22	74	critical_fiber	KF2. Conditional dispersion on a single angular fiber	331
+dcet22	75	critical_windows	KW. Macroscopic central windows and a square-root obstruction with no packet assumptions	333
+dcet22	76	route_mesh	RM. Faster compact multiplication error decay at the available lattice dimension	339
+dcet22	77	route_long	RL. Cubic circuit length and a Lorentz comparison in sixteen coordinates	345
+dcet22	78	critical_review_route	KRA. Review of the slot routing and long circuit	352
+dcet22	79	critical_pack	KP. Packing narrow Fourier windows in every spatial coordinate	355
+dcet22	80	critical_endpoint	KE. The cubic position endpoint of the window packing bound	358
+dcet22	81	route_review_pack	AKP. Independent review of the all-coordinate packing and its endpoint	361
+dcet22	82	route_frozen	RFQ. The sharp Lorentz comparison in fifteen coordinates	364
+dcet22	83	critical_review_frozen	KRF. Independent review of the frozen coordinate theorem	368
+dcet22	84	route_general	RGQ. Polynomial slot profiles for arbitrary cometrics	371
+dcet22	85	critical_clock	KC. A single angular axis with the entire time variable hidden	374
+dcet22	86	critical_logderivative	KLD. An obstruction with unbounded powers, arbitrary hidden fractions and no coefficient height bound	378
+dcet22	87	dual_balance	Balanced state capacities at all dimensions	382
+dcet22	88	dual_spheres	Exact scalar duals on three-spheres with arbitrary finite symmetry	388
+dcet22	89	dual_horns	Bottlenecks and the exact transverse width at fixed state capacity	393
+dcet22	90	dual_spikes	Finite intrinsic state cost with arbitrarily fast generator growth	396
+dcet22	91	dual_ends	Ends of full local operator duals and the geometry of the observed oval	402
+dcet22	92	linear_review_ends	LEA. Trace, separation and exact propagation cost on a meromorphic circle	410
+dcet22	93	depth_principal	DPE. A twelve-coordinate upper bound for the remaining ten-dimensional case	417
+dcet22	94	post_paths	Recognition from short paths even for unbounded transition ranks	421
+dcet22	95	review_px	Independent check of PX	425
+dcet22	96	post_transverse	The sharp visible dimension when part of the manifold is unobserved	427
+dcet22	97	review_tv	VT. Independent verification of the transverse shift theorem	432
+dcet22	98	post_visible	The packet criterion with invisible fibers	435
+dcet22	99	review_vp	Independent review of VP	438
+dcet21	1	lead_horizontal	A horizontal rigidity theorem without any rank assumption	9
+dcet21	2	lead_valence	A one-step test from measured spectral blocks	12
+dcet21	3	lead_transverse	Dimension tests in the presence of invisible fibers	16
+dcet21	4	lead_spanning	The geometric obstruction needs only spanning vectors	18
+dcet21	5	rf_review_sv	Spectral growth, spanning families and the transverse rigidity tests	22
+dcet21	6	localdual_audit_sjh	AJH. The sparse spanning test needs only the original letters	33
+dcet21	7	lead_analytic	Singular full-rank bands recover a finite isometric quotient	46
+dcet21	8	lead_lifts	Aspherical rigidity from a single point of full differential rank	49
+dcet21	9	hom_audit_v	HV. Audit of the valence theorem and a refinement for block selectors	52
+dcet21	10	hom_audit_h	HH. Horizontal determinant audit and finite coordinates through the singular set	56
+dcet21	11	unbounded_signed	US. An exact growth infimum without multiplicity or rank detection	61
+dcet21	12	audit_ub	UA. Audit of resolved growth and a closed hierarchy for the exact minimum	65
+dcet21	13	unbounded	UB. Resolving unbounded spectral multiplicity by measured products	72
+dcet21	14	unbounded_dual	UT. Signed resolutions suffice for a positive comparison	79
+dcet21	15	unbounded_symbol	UV. Higher derivatives sharpen the dimension exponent	83
+dcet21	16	unbounded_patterns	UP. A canonical finite-window test independent of multiplicity	87
+dcet21	17	unbounded_channel	UJ. A one-step overlap criterion from commuting measurement channels	92
+dcet21	18	unbounded_new	UX. A sharp counterexample to bounded-valence necessity in packet geometry	100
+dcet21	19	unbounded_new_gram	UG. A converse from local Gram factorizations without a local identity resolution	108
+dcet21	20	audit_ug	Two projected steps suffice in the bounded-rank converse	121
+dcet21	21	lead_pure	A local test with one energy per row, without any multiplicity bound	128
+dcet21	22	unbounded_review_pp	PU. Pure spectral equations with local cancellation, arbitrary gaps and the exact placement endpoint	133
+dcet21	23	audit_pure	APJ. Verification of pure spectral tests and removal of all derivative slots	146
+dcet21	24	audit_patch	Finite spectral patches and sharp finite-order jump bounds	156
+dcet21	25	audit_orders	AO. Finite observation depth and jump cost on normal homogeneous spaces	162
+dcet21	26	hom_blocks	Uniform time intervals with unbounded spectral multiplicities	166
+dcet21	27	hom_casimir	Common reversible all-order realizations on compact normal homogeneous spaces	174
+dcet21	28	audit_hb	HA. Audit of the block theorem and simultaneous positive lifts	177
+dcet21	29	hom_frame	HF. Directed spectral frames and sparse relations without iterative branching	186
+dcet21	30	lead_lift	When a bounded matrix extension can be made positive at every observation time	195
+dcet21	31	audit_lift	LA. Local lift norms and positive early-time realizations without a box hypothesis	199
+dcet21	32	geo_rank	Rank one at arbitrary ambient dimension	206
+dcet21	33	audit_rankone	A finite observation test at rank one	214
+dcet21	34	geo_surfaces	All closed surfaces with a gradient-algebra immersion	221
+dcet21	35	audit_surface	SA. Surface rigidity from one regular point and the classification of twisted products	226
+dcet21	36	geo_final	Exact classification on every closed locally homogeneous three- and four-manifold	233
+dcet21	37	localdual_audit_gh	AGH. The locally homogeneous classification and left-invariant central couplings	239
+dcet21	38	rf	From trigonometric geodesics to a torus factor and smooth calibrations	250
+dcet21	39	audit_rc	AC. Calibration, phase rank and polynomial first integrals	257
+dcet21	40	audit_singular	AS. Uniform drift, calibration and flatness from regular geodesic observations	267
+dcet21	41	hom_audit_as	HS. Singular drift, finite domination and loop growth	274
+dcet21	42	rf_topology	Phase rank bounds topology over all coefficient fields	282
+dcet21	43	rf_average	Averaging the cometric while retaining all geodesic frequencies	284
+dcet21	44	lead_calibration	Smooth calibrations, compact torus actions and splitting from one regular point	289
+dcet21	45	audit_gc	AGC. Smooth calibration across singular sets and one averaging for every class	295
+dcet21	46	geo_audit_gc	Smooth calibrations, the surviving torus and the holonomy of the averaged metric	303
+dcet21	47	geo_final_dynamics	Uniform subexponential Jacobi growth including singular geodesics	309
+dcet21	48	lead_uniform	A uniform polynomial bound for the full geodesic differential	318
+dcet21	49	audit_gu	Independent audit of the uniform polynomial differential bound	322
+dcet21	50	audit_gd	AG. Verification of the geodesic growth arguments and quantitative jet bounds	326
+dcet21	51	audit_ag5	AN. Review of the polynomial Gram formula and the symplectic reduction	343
+dcet21	52	geo_warps	Exact rigidity for rotational surfaces, spherical joins and projective warps	348
+dcet21	53	hom_audit_g	HG. Polar rigidity with arbitrary quaternionic angular matrices	355
+dcet21	54	rf_toric	A determinant criterion on torus quotients and a sharp classification for Bott towers	361
+dcet21	55	geo_audit_toric	An independent check of the determinant criterion and triangularization at every torus rank	367
+dcet21	56	rf_box	All invariant metrics with rectangular radial quotient	372
+dcet21	57	rf_orbit	The orbit cube of a torus-invariant realization is rectangular	377
+dcet21	58	audit_box	BA. Rectangular orbit metrics from a single full-rank point	382
+dcet21	59	rf_single	One heat step already forces the sharp lower bound on the torus quotients	389
+dcet21	60	audit_single	Every complete cutoff on the successful toric quotients	396
+dcet21	61	rf_round	The spherical orbit test for two-torus metrics on the four-sphere and projective plane	401
+dcet21	62	rf_divisor	Indicial tests on a two-dimensional polar quotient	407
+dcet21	63	rf_null	The singularity of order two and a polar classification in dimension four	411
+dcet21	64	rf_mixed	Which branch divisors can survive a nonflat angular connection?	417
+dcet21	65	geo_weight	A symmetry obstruction for curved angular connections	419
+dcet21	66	rf_final	Regular invariant tori and pole geodesics on the reflected sphere	427
+dcet21	67	geo_final_polar	Excluding nonconstant angular degrees in a polar orbit chart	433
+dcet21	68	audit_spherical	Spherical orbit surfaces and the rank-four hypothesis	436
+dcet21	69	power	Dropping the scale inflation in logarithmic placement	452
+dcet21	70	audit_power	A placement bound at every finite iterated logarithm	457
+dcet21	71	power_routing	A one-coordinate lifting theorem and the exact subdivision threshold	461
+dcet21	72	power_uniform	One-scale placement with no inflation and a summability theorem	465
+dcet21	73	power_barrier	Optimal scheduling for the additive one-scale placement estimate	472
+dcet21	74	power_local	A spatially local criterion at and below the logarithmic threshold	474
+dcet21	75	audit_pu	Uniform placement, its scheduling obstruction and a local dual test	479
+dcet21	76	regular	RG. Equal-dimensional rigidity without an asymptotic dimension bound	486
+dcet21	77	audit_rg	Regular maps, top cohomology and the cost of lowering dimension	491
+dcet21	78	regular_quantitative	RQ. Polynomial bounds for finite placements and quantitative delocalization	500
+dcet21	79	nil_incidence	NI. A geometric and signed transport criterion for the full flat torus record	505
+dcet21	80	nil_quotient	NQ. The support geometry of all flat visible bands depends only on the visible rank	512
+dcet21	81	nil_positive	NA. Positive realizations on nilpotent carriers	516
+dcet21	82	nil_cuts	NT. Finite cut tests for the geometry of a torus carrier	519
+dcet21	83	nil_ends	NE. Bottlenecks, ends and a rank-one support classification	523
+dcet21	84	nil_spectrum	NY. Identical volume and intrinsic dimension with every possible flat-band threshold	527
+dcet21	85	nil_placement	NY+. Growth, Euclidean placement and exact visible rank vary independently	531
+dcet21	86	nil_single	NB. Local boundary inequalities at a single positive time	537
+dcet21	87	regular_audit_ny	RY. Audit of the volume examples and a single-step end theorem	543
+dcet21	88	audit_nyplus	A dense-branching obstruction to countable fibers	550
+dcet21	89	audit_nb	Single-step boundary tests and a linear depth bound	556
+dcet21	90	nil_slab	NS. Quantitative escape from a horizontal coordinate	561
+dcet21	91	nil_collapse	NC. The obstruction from long components at a fixed label scale	565
+dcet21	92	regular_lifts	RL. A rigidity obstruction for branching positive lifts	569
+dcet21	93	regular_tubes	RU. Higher face fillings and central tubes in the signed transport problem	574
+dcet21	94	regular_stationary	RT. Stationary transport, horizontal drift and a strict volume loss	578
+dcet21	95	nil_cohomology	NO. Persistent obstructions from neighboring face maps	584
+dcet21	96	nil_final	NF. A finite integer certificate for the critical signed problem	587
+dcet21	97	power_final	Power obstructions for signed lifts in the critical Heisenberg class	590
+dcet21	98	audit_pf	APF. Independent check of the Heisenberg lift obstructions	601
+dcet21	99	ranktwo	RK. The exact input rank at every scale for two independent times	604
+dcet21	100	audit_rk	Rank-two interpolation in all energy exponents	608
+dcet21	101	ranktwo_leakage	RL. Projection leakage on the same four-manifold at every large radius	613
+dcet21	102	ranktwo_hidden	RH. Hidden spectra and nonanalytic zero sets	616
+dcet21	103	audit_rh	RA. Leakage, hidden spectra and simultaneous independent word vectors	620
+dcet21	104	ranktwo_moments	RM. Finite moments from annihilating whole spectral intervals	626
+dcet21	105	ranktwo_essential	RE. Exponential distance from fractional powers and essential polynomial tests	629
+dcet21	106	ranktwo_capacity	RCp. Sharp spectral cost of a non-superexponential spatial tail	632
+dcet21	107	ranktwo_power	RPw. Two separate spectral windows without commutation	635
+dcet21	108	ranktwo_final	RMx. Exponential spectral incidence on a positive fraction of every critical ball	638
+dcet21	109	cubic	CC. Linear boundary conditions for two simultaneous heat parameters	640
+dcet21	110	cubic_law	CL. Large observed values on rare outcomes and arbitrary bounded high compressions	644
+dcet21	111	audit_cl	CA. Audit of the two-clock pencil and the five-observation law	652
+dcet21	112	cubic_cone	CM. A sharp bound-or-escape criterion for all observed directions	660
+dcet21	113	cubic_dual	CE. Exact freedom of the scalar observed range at prescribed steps	666
+dcet21	114	audit_ce	AE. Arbitrary scalar marks on both sides, including resonance	672
+dcet21	115	localdual_audit_cm	ACM. Reversible moment trees, skew eigenprobes and sharp one-sided capacity	679
+dcet21	116	cubic_weights	CW. Pair weights alone for the two-list construction	689
+dcet21	117	cubic_early	CE5. An exact five-observation dimension formula at prescribed finite time lists	692
+dcet21	118	cubic_regular	CE6. Compact-time criteria without any large-mark assumption	697
+dcet21	119	audit_early	AC5. Prescribed-time five-observation comparisons with ill-conditioned pair maps	701
+dcet21	120	cubic_time	CT. Moving from a late five-observation witness to any prescribed time list	707
+dcet21	121	audit_ct	AT5. A local gap test and independent verification of the transport criterion	713
+dcet21	122	cubic_packet	CP. Five-observation time transfer across arbitrarily tight finite spectral clusters	719
+dcet21	123	audit_cp	AP5. Finite-cluster transport and an interaction-local test	725
+dcet21	124	cubic_line	C1. A gap-free transfer theorem on a line	731
+dcet21	125	audit_c1	AL1. Review of time transfer in one dimension	738
+dcet21	126	cubic_gap	CG. Failure of the unweighted edge count on a smooth positive-kernel record	743
+dcet21	127	critical_frames	CF. Quantitative obstruction to central recoding at the critical dimension	747
+dcet21	128	critical_affine	CA. A linewidth and jump alternative without a bound on the support	751
+dcet21	129	critical_determinant	CD. A multichannel obstruction to central recoding	755
+dcet21	130	critical_centers	CZ. Every central quotient requires a surviving line	759
+dcet21	131	critical_recurrence	CR. Missing central directions force recurrences on a generic coefficient profile	765
+dcet21	132	critical_width	CW. Simultaneous width of the entire horizontal hull	769
+dcet21	133	regular_staircase	RW. A one-sided central inequality permits dyadic singularities	772
+dcet21	134	route	RT. A reversible central recoding obstruction one dimension above critical	774
+dcet21	135	route_vertical	RV. Arbitrary time separations and simultaneous vertical sheets	778
+dcet21	136	route_affine	RA. A quantitative obstruction to affine recoding with rare large jumps	781
+dcet21	137	route_windows	RWG. Bounded-width horizontal windows with unrestricted internal support	787
+dcet21	138	audit_critical	Critical obstructions and the number of macroscopic jumps	789
+dcet21	139	route_symbol	RQ. A finite obstruction to hypergeometric central packets	795
+dcet21	140	route_grid	RG. Grid rigidity for the torus comparison in every dimension	799
+dcet21	141	route_sparse	RSQ. No rational grid box of unbounded radius, even at a sparse site	802
+dcet21	142	route_exponential	RE. Linear-exponential formulas cannot realize even a single phase	804
+dcet21	143	audit_exponential	XA. Grid identities with oscillatory coefficients and arbitrarily sparse rows	810
+dcet21	144	localdual	Local operator duality with a sharp bound on the generator	816
+dcet21	145	localdual_test	Scalar full duality from rooted moments and finite matrix tests	822
+dcet21	146	localdual_support	All larger scalar placement dimensions without extra states	827
+dcet21	147	localdual_radial	Sharp Laplace growth at every scalar lattice dimension	831
+dcet21	148	localdual_lift	A concentration criterion for regular maps and unitary torus duals	834
+dcet21	149	localdual_extreme	Sharp nearest-neighbor scalar rigidity and the first curved dimension	838
+dcet21	150	audit_extreme	AE. Sharpness of axial rigidity and exact completeness of the four-dimensional shear band	847
+dcet21	151	localdual_volume	The root word volume of angular systems with finitely supported multipliers	856
+dcet21	152	localdual_poles	Genuine angular poles cost at least half of the axial lattice	859
+dcet21	153	audit_poles	AP. A polar obstruction without a full-rank assumption	865
+dcet21	154	regular_audit_ni	RN. A one-step rank threshold and a floor-free jump constraint	870
+dcet21	155	localdual_audit_rq	ARQ. Quantitative regular maps, stationary transport and the role of averaging	877
+dcet21	156	regular_audit_grid	RGX. Audit of grid rigidity and a semialgebraic extension	886
+dcet21	157	route_audit_cz	ACK. Review of central quotient and determinant obstructions	890
+dcet2	1	lead_frame	A signed frame criterion at every observation order	7
+dcet2	2	recognition	Recognition by finite matrices and the obstruction at a closed cutoff	11
+dcet2	3	recognition_cone	When the visible spectrum controls the whole step	18
+dcet2	4	recognition_hidden	A forced invisible eigenvalue at a complete cutoff	22
+dcet2	5	recognition_positive	Positive spectrum and a forced invisible product	26
+dcet2	6	recognition_floor	An invisible cutoff obstruction with a common probability floor	30
+dcet2	7	recognition_invisible	Noncompactness entirely outside the reached representation	37
+dcet2	8	recognition_holding	Holding probabilities forced by a nonconstant smooth record	45
+dcet2	9	lead_immersions	Immersed observations recover a canonical smooth base	49
+dcet2	10	review_immersions	IC. Constant rank, drift and the canonical immersed quotient	53
+dcet2	11	rigidity	RQ. Smooth dimensions of a recovered finite isometric quotient	60
+dcet2	12	rigidity_signs	RS. Exact dimension pairs and the ambiguity of a band identification on sign quotients	66
+dcet2	13	duality	Recovering a closed Riemannian manifold from local commuting operators	71
+dcet2	14	duality_dimension	The exact growth cost of local multiplication and a local Laplacian	75
+dcet2	15	duality_curvature	Identical complete first bands with every finite growth cost and infinity	79
+dcet2	16	placement	Sharp integer bounds for separated placement	84
+dcet2	17	placement_anchored	Anchored placement with a variable height	88
+dcet2	18	lead_spectral	Sharp dimension bounds from the graph of the recovered operators	94
+dcet2	19	lead_multiplicity	Finite dimension with bounded spectral multiplicity	99
+dcet2	20	lead_cost	A dimension obstruction from differential operators on the observations	102
+dcet2	21	duality_record	Finite energy transitions force trigonometric geodesics and algebraic dimension d	104
+dcet2	22	placement_lift	The joint spectrum of uniform growth and placement	111
+dcet2	23	placement_realizations	Every larger intrinsic placement dimension can occur	115
+dcet2	24	placement_examples	Matched growth profiles with different placement dimensions	117
+dcet2	25	placement_transitive	Critical placement for transitive graphs and a nonabelian torus realization	120
+dcet2	26	placement_degree	Rigidity of regular maps at equal Hirsch length	123
+dcet2	27	placement_manifolds	Regular maps between graphs modeled on manifolds	128
+dcet2	28	arrays	How much of a four-observation comparison must one heat see?	132
+dcet2	29	lower	Compact measured vectors and exact long-range rank through five observations	137
+dcet2	30	dimension	Five observations below the time rank force a density bound and a geometric symmetry	141
+dcet2	31	dimension_arrays	A dimension criterion for late five-observation lists below the time rank	145
+dcet2	32	dimension_regular	A direct spectral test and the minimum dimension for sufficiently late observations	149
+dcet2	33	recognition_placement	Placement with a smaller logarithmic loss	152
+dcet2	34	recognition_adaptive	A local refinement of the smooth placement estimate	159
+dcet2	35	upper	One fixed source with a rank-plus-two law for all lists of rank at least three	161
+dcet2	36	upper_spacing	Separated sums in every large octave	168
+dcet2	37	upper_tensor	Tensor products of arbitrary surfaces at five observations	171
+dcet2	38	upper_profiles	The optimal smoothing exponent on products, and the price of one additional letter	176
+dcet2	39	upper_domains	All critical smoothing domains on the product examples	181
+dcet2	40	upper_windows	A conformal sphere with simultaneous visibility and high multiplication windows	186
+dcet2	41	upper_four	One four-manifold and an exact dimension change at the next observed line	191
+dcet2	42	upper_common	One metric for the 16-to-17 band jump and the six-observation chain	198
+dcet2	43	product	Exact dimension profiles of embedding bands	201
+dcet2	44	product_sorted	Many independent surfaces, two complete cutoffs, and sorted coordinates	206
+dcet2	45	product_sparse	Compact-time dimension adds the largest visible exponents before rounding	211
+dcet2	46	product_weights	Prescribing the spectral decay on one embedded sphere	215
+dcet2	47	orders_replication	O1. A Euclidean replacement for the history graph	218
+dcet2	48	orders_routing	O2. Symmetric routing in a product of two Euclidean grids	221
+dcet2	49	orders_dictionary	O3. Local equations for polynomially many seeds and commuting heats	224
+dcet2	50	orders	O4. Finiteness through seven observations on the fixed product	227
+dcet2	51	orders_extension	O5. An intrinsic finite-rank condition at any observation depth	233
+dcet2	52	orders_network	O6. Local evaluation of a polynomially growing operator algebra	235
+dcet2	53	orders_growth	O7. Polynomial growth of the propagated operators suffices for finite Euclidean dimension	238
+dcet2	54	orders_homogeneous	O10. Polynomial operator growth under polynomial spectral dispersion	245
+dcet2	55	orders_return	O9. A common subspace in local spans forces summable excess growth	248
+dcet2	56	orders_counterexample	O8. Exponential operator growth at the sharp finite minimum for a nonlocal torus	250
+dcet2	57	orders_rough	O11. Sharp Fourier dimensions with rough lower-order changes of dispersion	256
+dcet2	58	orders_jumps	O12. All symmetric torus jump perturbations with a nondegenerate Gaussian part	260
+dcet2	59	orders_fractional	O13. The exact dimension for product fractional heat	263
+dcet2	60	circuits	Polynomial spectra, compact errors and finite differences	266
+dcet2	61	circuits_upper	A common compact-error lattice for polynomial spectra	270
+dcet2	62	circuits_polyvolume	Local cancellation and the polynomial graph bound	275
+dcet2	63	circuits_volume	Exact graph growth for a finite family of quadratic spectra	280
+dcet2	64	circuits_examples	Arithmetic and spectral examples for the dimension theorem	283
+dcet2	65	torus	Critical torus placement forces arbitrarily many independent cancellations at the same leading labels	286
+dcet2	66	torus_flags	Orthogonal flag vectors in a critical torus placement	292
+dcet2	67	review_frame	Independent audit of the signed frame criterion	297
+dcet2	68	review_recognition	Review of finite recognition and two invisible eigenvalues	300
+dcet2	69	review_invisible	IR. The invisible endpoint, its multiplicity and the unmarked compact family	305
+dcet2	70	review_rigidity	Independent review of RQ and RS, with two smaller smooth tests	311
+dcet2	71	review_duality	UDR. Audit of the operator duality and a nonanalytic example with zero divisors	317
+dcet2	72	review_placement	Independent audit of the placement and lift theorems	322
+dcet2	73	review_degree	Independent audit of equal-Hirsch rigidity and transitive placement	326
+dcet2	74	audit_placement	Audit of local displacement and simultaneous rounding	333
+dcet2	75	audit_orbits	OQ. The two SU(9) orbits and finite comparisons without a logarithmic loss	339
+dcet2	76	audit_endpoint	Endpoint audit and the hidden parity compression	347
+dcet2	77	audit_anchored	Audit of anchored placement and its use for spectral cells	355
+dcet2	78	audit_spectral	Independent audit of S and S2, with a common half-line of times	359
+dcet2	79	audit_multiplicity	Linear radius for bounded multiplicity	364
+dcet2	80	audit_hankel	Audit of the energy-row Hankel obstruction	368
+dcet2	81	audit_geodesic	DG. Audit of the differential Hankel obstruction and the geometry of finite geodesic frequencies	375
+dcet2	82	audit_torus_geometry	DT. A torus with trigonometric geodesics in embedding coordinates is flat	381
+dcet2	83	review_flat	Independent review of the torus flatness theorem	385
+dcet2	84	review_frequency	Frequency continuation, virtual abelianness and the aspherical case	390
+dcet2	85	audit_aspherical	AR. Independent audit of the aspherical classification	397
+dcet2	86	lead_aspherical	From an immersion to the aspherical criterion	401
+dcet2	87	review_product	Independent audit of the embedding products and the prescribed weights	403
+dcet2	88	review_dimension	Review of D1–D3 and two endpoint theorems for the time set	408
+dcet2	89	review_parity	Independent review of O4 and the parity construction	415
+dcet2	90	review_tensor	Review of the tensor construction and the sharp regularity thresholds	421
+dcet2	91	review_upper	Review of the separated sums, the all-list laws and a stronger six-observation bound	426
+dcet2	92	review_windows	Audit of UW and U4, with a stronger six-observation obstruction	434
+dcet2	93	review_moves	The single-line cutoff and the eleven moves on one fixed metric	441
+dcet2	94	audit_common	One deterministic metric for the consecutive bands and the sharp word-span growth	448
+dcet2	95	audit_domains	Review of critical domains and extensions to bands with few occupied factors	455
+dcet2	96	audit_short	Independent audit of Q2–Q4 and a sharp cubature bound without a logarithm	466
+dcet2	97	review_orders	Review of the Euclidean replication, symmetric routing and commuting heat dictionary	473
+dcet2	98	review_network	Independent review of the recursive operator networks and their growth	477
+dcet2	99	review_growth	Polynomial operator growth suffices even for positive semidefinite comparisons	482
+dcet2	100	audit_homogeneous	Audit of O5, O7 and the homogeneous dimension claim	487
+dcet2	101	audit_jumps	Audit of return words, jump perturbations and fractional heat	489
+dcet2	102	review_circuits	Independent review of polynomial spectra and the common circuit	497
+dcet2	103	review_critical	Short-time support, two indistinguishable dimensions, and a review of A4 and L1–L3	504
+dcet2	104	review_torus	Audit of common torus pivots and orthogonal flags	514
+equivalence_20261227b	1	universal_struct_phase	One cyclic unitary, one-step moments and the exact Euclidean dimension	16
+equivalence_20261227b	2	universal_struct	Intrinsic conditional ranks and additive returns for a single positive step	22
+equivalence_20261227b	3	universal_struct_threshold	How fast local ranks must grow to permit a nonatomic gapped law	29
+equivalence_20261227b	4	universal_struct_words	An exact Euclidean criterion using only graded word moments	32
+equivalence_20261227b	5	lead_analytic	Subexponential growth forces analytic metric coefficients in observed coordinates	37
+equivalence_20261227b	6	five_max	Five insertions on a Euclidean lattice at every positive heat step	41
+equivalence_20261227b	7	five_max_plane	Five insertions on a plane for every smooth source	50
+equivalence_20261227b	8	five_lower	Five observations exclude a line for generic smooth metrics	58
+equivalence_20261227b	9	five_lower_windows	Many simultaneous product tests in disjoint energy intervals	64
+equivalence_20261227b	10	stencil_layout	Routing the five-insertion construction in paired coordinate groups	68
+equivalence_20261227b	11	five_line_criterion	A finite interval criterion for exact line comparison	73
+equivalence_20261227b	12	five_line_matrices	Exponential tails counted by required spectral interactions suffice on a line	77
+equivalence_20261227b	13	five_line_analytic	An analytic closed four-manifold where five insertions exclude every line	83
+equivalence_20261227b	14	five_line_positive	Five insertions on a full line from finite-rank or compact banded compressions	88
+equivalence_20261227b	15	five_mixed_lower	Rational rank of the step times and a strict five-insertion obstruction	92
+equivalence_20261227b	16	five_mixed_four	An exact spectral-tail test for four insertions below the time rank	97
+equivalence_20261227b	17	five_mixed_upper	Common mixed times by parallel orthogonal changes on products of paths	100
+equivalence_20261227b	18	five_mixed_active	Active pair energies and sharp mixed thresholds on point-separating four-manifolds	108
+equivalence_20261227b	19	five_joint	A smooth four-manifold requiring more than the time rank plus one at order five	111
+equivalence_20261227b	20	five_joint_filters	Stable directions from disjoint heat-time ranges	116
+equivalence_20261227b	21	five_joint_windows	Growing input spaces detected in high windows of a weighted circle	119
+equivalence_20261227b	22	mixed_device	Five observations in dimension four with several independent heat times	123
+equivalence_20261227b	23	mixed_device_radial	A common radial coordinate for a finite family of heat operators	129
+equivalence_20261227b	24	mixed_device_fold	A bounded-fibre folding of two indices into three with variable width	133
+equivalence_20261227b	25	mixed_volume	Many stable translates of the first square on a full open set of tori	135
+equivalence_20261227b	26	mixed_volume_transfer	Transfer of the exterior volume, simultaneous perturbations and actual clocks	140
+equivalence_20261227b	27	lead_mixed	Sharp mixed five-observation growth at three independent times in dimension four	144
+equivalence_20261227b	28	lead_lists	Every prescribed list of rational rank at least three in dimension four	149
+equivalence_20261227b	29	mixed_endpoint_rank	A hard linear ceiling for stable input rank at two clocks and dimension four	152
+equivalence_20261227b	30	mixed_endpoint_cubic	Cubic lower growth at the rank-two endpoint in dimension four	153
+equivalence_20261227b	31	mixed_two_escape	Two clocks in dimension four force large microscopic eigenfunction amplitudes	159
+equivalence_20261227b	32	mixed_two_radial	A support obstruction for every placement of the two squared radial motions	164
+equivalence_20261227b	33	mixed_endpoint_layout	Why a three-coordinate change of the existing radial layout cannot work	168
+equivalence_20261227b	34	mixed_endpoint_motion	A multiscale rank restriction on the two-clock radial device	170
+equivalence_20261227b	35	degree	All positive-gap words on one bounded-degree graph	173
+equivalence_20261227b	36	degree_sparse	Sparse symmetric propagation of a finite multiplier list	180
+equivalence_20261227b	37	degree_times	Infinite sets of heat times on a common bounded-degree graph	187
+equivalence_20261227b	38	degree_times_blocks	A constructive mixed-time theorem allowing growing eigenspaces	192
+equivalence_20261227b	39	degree_times_interval	From one spectrally sparse comparison to an interval of mixed times	197
+equivalence_20261227b	40	analytic_holding	Removing the holding hypothesis from the mixed-time criterion	201
+equivalence_20261227b	41	degree_growth_floor	A sharp spectral bound on rooted growth with a positive probability floor	206
+equivalence_20261227b	42	degree_growth_clock	Diluting additional edges in a graph of word histories	209
+equivalence_20261227b	43	compact_time_flat	One-time sparsity for arbitrary flat quotient bands	211
+equivalence_20261227b	44	compact_time_jacobi	Quadratic exponential filters for interval and curved shell records	217
+equivalence_20261227b	45	compact_time_shells	A one-step sparsity threshold for products of curved rank-one spaces and flat tori	222
+equivalence_20261227b	46	universal_max	Polynomial word ranks and exponential local growth on a compact homogeneous four-manifold	227
+equivalence_20261227b	47	universal_max_axes	Exact axial dichotomy on SU(2)\times S^1	235
+equivalence_20261227b	48	universal_growth	Global measured operator growth for left-invariant four-dimensional metrics	243
+equivalence_20261227b	49	universal_growth_principal	Triaxial tops with a mixed circle direction along a principal axis	247
+equivalence_20261227b	50	universal_growth_top	The uncoupled triaxial metric at all but countably many positive times	253
+equivalence_20261227b	51	analytic_torus	An asymmetric analytic four-torus with exponential word ranks	256
+equivalence_20261227b	52	analytic_tube	Exponential ranks in fixed real-analytic metric spaces	260
+equivalence_20261227b	53	five_lower_escape	A complete scalar band can defeat every finite five-insertion test on a line	267
+equivalence_20261227b	54	review_escape	Independent audit of escape at five insertions and an exact finite interpolation theorem	272
+equivalence_20261227b	55	lead_spectral	A spectral threshold for moment concentration in reversible chains	276
+equivalence_20261227b	56	review_spectral	Review of the sharp spectral bound and its extension to a negative spectral floor	280
+equivalence_20261227b	57	lead_endpoint	The shape of fifth moments at the exact spectral threshold	285
+equivalence_20261227b	58	five_tails	The visible square controls the critical moment of an unbounded eigenprobe	288
+equivalence_20261227b	59	five_tails_psd	A convexity inequality for positive semidefinite pair laws	293
+equivalence_20261227b	60	five_tails_sign	Fifth-order obstruction under absolute compression	296
+equivalence_20261227b	61	five_critical	Unbounded probes on a line can realize arbitrary bounded fifth matrices on the high subspace	298
+equivalence_20261227b	62	five_critical_blocks	Failure of line localization with arbitrary small square tails	303
+equivalence_20261227b	63	five_critical_finite	Exact finite interpolation below the free fifth-matrix threshold	307
+equivalence_20261227b	64	five_critical_smooth	Exact generic smooth fourth data coexist with nonlocalizable fifth forms	312
+equivalence_20261227b	65	five_genuine_entropy	Entropy obstruction for one genuine smooth fifth record	316
+equivalence_20261227b	66	five_genuine_fourier	A large fifth-order Jacobian in horizontal Fourier directions	321
+equivalence_20261227b	67	five_genuine_angular	Angular Fourier directions and simultaneous positive times on tori	325
+equivalence_20261227b	68	five_genuine_bundle	Transfer to manifolds with a torus base	330
+equivalence_20261227b	69	five_genuine_growth	A quantitative growth obstruction from one fifth array	332
+equivalence_20261227b	70	five_global_endpoint	The individual-record endpoint at the fifth-moment threshold	333
+equivalence_20261227b	71	five_global_transfer_draft	The genuine fifth array on every closed smooth four-manifold	338
+equivalence_20261227b	72	five_global_sector	Holomorphic reference on a four-dimensional slab	343
+equivalence_20261227b	73	five_global_interface	Passing determinant bounds from smooth metrics to a transmission metric	346
+equivalence_20261227b	74	five_global_three	An exterior scaling for every three-manifold	351
+equivalence_20261227b	75	five_global_higher	Higher dimensions in the slab argument	353
+equivalence_20261227b	76	five_global_unified	A simultaneous topological transfer and graph growth theorem in all dimensions above two	357
+equivalence_20261227b	77	surface_fifth_windows	A linear number of simultaneous spectral windows at frequency N	360
+equivalence_20261227b	78	surface_fifth	Exponential mass on both sign tails in any five-order line fit	363
+equivalence_20261227b	79	stencil_quotient	The sharp common-stencil threshold for flat quotient bands	367
+equivalence_20261227b	80	stencil_general	A common displacement set on a smooth target with finite energy rows	376
+equivalence_20261227b	81	stencil_general_homogeneous	One-time sparsity and the extra stencil dimension on all compact normal homogeneous spaces	381
+equivalence_20261227b	82	homogeneous	Exact homogeneous records in every dimension under a one-sided rank condition	387
+equivalence_20261227b	83	homogeneous_exact	Exact reversibility on restricted highest-weight faces	396
+equivalence_20261227b	84	homogeneous_exact_symplectic	Exact reversibility for arbitrary symplectic ranks with coupled stabilizers	402
+equivalence_20261227b	85	compact_frames	Fewer spatial coordinates for compact multiplication errors	405
+equivalence_20261227b	86	compact_tracks	Compact errors in 3d+5 spatial dimensions	409
+equivalence_20261227b	87	compact_immersion	One fewer coordinate by a rotating immersed curve	414
+equivalence_20261227b	88	compact_reservoirs	Direct placement by connected infinite reservoirs	418
+equivalence_20261227b	89	compact_equality	A necessary delocalization theorem at the critical exponent	424
+equivalence_20261227b	90	stencil_columns	A geometric obstruction for directed families of lattice subsets	433
+equivalence_20261227b	91	compact_sharp_loci	A central-line obstruction to fitting the compact comparison below 3d+3	441
+equivalence_20261227b	92	compact_sharp_cuts	Heat-rational rank on every separating boundary	448
+equivalence_20261227b	93	smooth_joining	Five insertions force a coupling of the geodesic flows	451
+equivalence_20261227b	94	smooth_rigidity	A volume law and covering rigidity for one-sided fifth-order data	454
+equivalence_20261227b	95	smooth_entropy	An entropy obstruction even for a singular visible measure	457
+equivalence_20261227b	96	smooth_fifth_only	A sole equal-gap fifth sequence at arbitrary volume	459
+equivalence_20261227b	97	singular_filter	Positive waits isolate spectral layers at one fixed step	461
+equivalence_20261227b	98	singular_simplex	A nonproduct simplex record with two independent dimension tests	464
+equivalence_20261227b	99	singular_smooth	Smooth dimensions of simplex records	469
+equivalence_20261227b	100	singular_triangle	A sphere-bundle criterion for the equal triangles	475
+equivalence_20261227b	101	singular_period	A dimension formula from the cohomology of opposite faces	479
+equivalence_20261227b	102	period_fields	A vector-field obstruction for the remaining equal triples	483
+equivalence_20261227b	103	period_K8	K-theory at the first unresolved endpoint	487
+equivalence_20261227b	104	period_K9	A signature congruence at the second endpoint	491
+equivalence_20261227b	105	singular_ends	Dimension 41 forces two ends	495
+equivalence_20261227b	106	singular_cyclic	A dimension-41 realization would require infinite homology on the universal cover	498
+equivalence_20261227b	107	singular_linking	A torsion restriction at the infinite cyclic endpoint	502
+equivalence_20261227b	108	lead_line	Linear growth forces finite multiplicity and a one-variable geometry	506
+equivalence_20261227b	109	review_lead_line	Independent review and a necessary analytic quotient for linear growth	509
+equivalence_20261227b	110	line_continuation_cut	A moving spectral cut forces rationality in the arclength phase	519
+equivalence_20261227b	111	line_analytic_ode	Complex continuation excludes regular-singular one-variable models at linear growth	525
+equivalence_20261227b	112	line_irregular_units	Fixed exponential factors at irregular points and the rank of continued heat vectors	530
+equivalence_20261227b	113	line_irregular_orders	An irregular pole at a zero or pole of an observed eigenfunction	535
+equivalence_20261227b	114	review_sheet	Review of the effective sheets and a first-band ellipse obstruction	539
+equivalence_20261227b	115	line_continuation_germs	A finite family detecting all high modes at one phase pole	547
+equivalence_20261227b	116	line_operator	No rooted linear growth for a complete nonconstant smooth heat band	551
+equivalence_20261227b	117	line_irregular_schedules	A short finite-support argument using equal-length schedules	556
+equivalence_20261227b	118	line_continuation_tilts	An alternative finite-support and rooted growth proof by radial norms	558
+equivalence_20261227b	119	line_irregular_review	One measured eigenfunction suffices for the rooted line obstruction	562
+equivalence_20261227b	120	lead_condition	Near-null directions at the critical spatial dimension	567
+equivalence_20261227b	121	general_operator_cut	Spectral observability from finite row spaces of an immersed band	569
+equivalence_20261227b	122	general_operator_stable	Stable local synthesis from every center of sufficient mass	571
+equivalence_20261227b	123	general_regular_simple	Removing every transverse common zero in the heat-product criterion	573
+equivalence_20261227b	124	general_operator_windows	A full extra growth power for analytic metrics with one fixed first-band embedding	576
+equivalence_20261227b	125	general_metric_scalar	Complex singularities of a single observed speed can exclude every finite microscopic dimension	580
+equivalence_20261227b	126	general_metric_period	Nonreal periods rule out every finite dimension for cubic and quartic speeds	584
+equivalence_20261227b	127	general_metric_sphere	Explicit asymmetric analytic spheres at all positive times	588
+equivalence_20261227b	128	general_metric_wave	Exponential growth from a complex pole without a scalar quotient	591
+equivalence_20261227b	129	general_metric_wave_rank	Exact two-letter ranks with speed varying along the observed levels	595
+equivalence_20261227b	130	general_operator_product	Strict dimension after adjoining independent homogeneous coordinates	598
+equivalence_20261227b	131	general_slices_product	Slicing off a normal homogeneous factor at a single heat time	602
+equivalence_20261227b	132	general_slices_interval	A boundary-jet dichotomy for an arbitrary smooth positive interval weight	608
+equivalence_20261227b	133	general_slices_period	A compact arclength surface and a genus-two scalar example	611
+equivalence_20261227b	134	singular_extension_disk	A disk with nonconstant curvature and a sharp rank-two comparison	614
+equivalence_20261227b	135	singular_extension_topology	The four-dimensional disk example determines a smooth sphere and its volume	621
+equivalence_20261227b	136	singular_extension_test	Four delayed scalars, two different quadratic energies and a sharp seven-site witness	624
+equivalence_20261227b	137	singular_extension_product	A product obstruction with just one controlled spectral decomposition	628
+equivalence_20261227b	138	general_dilation	A signed operator criterion for polynomial support growth	633
+equivalence_20261227b	139	general_fill_phase	Full lattice occupancy and nearest moves as tests on a single phase extension	636
+equivalence_20261227b	140	general_fill	When a separated comparison can be put on a full lattice	639
+equivalence_20261227b	141	general_fill_dilation	Exact full-lattice Markov dilations and an obstruction in smooth dimension four	645
+equivalence_20261227b	142	homogeneous_tilt	A two-flag rank argument for tilted triaxial metrics	651
+equivalence_20261227b	143	homogeneous_tilt_complete	A two-component observed multiplier resolves the triaxial resonances	657
+equivalence_20261227b	144	four_sharp	Four mixed observations with one extra spatial coordinate in smooth dimension four	663
+equivalence_20261227b	145	four_sharp_examples	A four-dimensional point-embedding band with exact minimum three for four observations	670
+equivalence_20261227b	146	four_sharp_inverse	Prescribing the first square and exact four-observation dimensions on four-tori	673
+equivalence_20261227b	147	mixed_two_sparse	A sufficient condition in three dimensions using only the active five-letter data	677
+equivalence_20261227b	148	six_late_plane	Six and seven observations on a plane with a noncyclic square	680
+equivalence_20261227b	149	six_late_poles	The analytic scalar obstruction at six and eight	685
+equivalence_20261227b	150	six_late_three	A sharp jump from one dimension to three at six observations	687
+equivalence_20261227b	151	six_late_packets	A square-root exponential spectral test for a radial family	692
+equivalence_20261227b	152	six_late_delay	Arbitrarily delayed spatial obstructions	696
+equivalence_20261227b	153	review_condition	Independent audit of the local conditioning obstruction	702
+equivalence_20261227b	154	review_observability	Independent review of the projection, synthesis and transverse-zero estimates	705
+equivalence_20261227b	155	review_metric	Independent audit of scalar complex branches, period traces and analytic spheres	710
+equivalence_20261227b	156	review_wave	Independent review of the wave continuation and analytic window families	715
+equivalence_20261227b	157	review_products	Independent review of the product obstructions	719
+equivalence_20261227b	158	review_slices	Independent audit and sharpenings of the scalar interval and period criteria	725
+equivalence_20261227b	159	review_disk	Independent audit of the disk, the seven-site test and the four-sphere	728
+equivalence_20261227b	160	review_fill	Independent audit of full-lattice filling and Markov dilations	733
+equivalence_20261227b	161	review_dilation	Independent audit of signed dilations, probability floors and copy paths	739
+equivalence_20261227b	162	review_tilt_complete	Independent audit of the two-flag argument and the triaxial resonances	744
+equivalence_20261227b	163	review_four_sharp	Independent review of the four-insertion moving frames and the sparse five-insertion upper bound	749
+equivalence_20261227b	164	review_inverse	Independent review of the analytic inverse and the four-observation examples	754
+equivalence_20261227b	165	review_late_plane	Independent review of the upper construction for six and seven observations	758
+equivalence_20261227b	166	review_late_poles	Independent review of the delayed obstruction at orders six and eight	762
+equivalence_20261227b	167	review_late_packets	Independent review of the Gevrey packets and the delayed three-dimensional threshold	766
+equivalence_20261227b	168	review_three	Independent review of the jump to three dimensions at six observations	770
+equivalence_20261227b	169	literature	Related work and the scope of the comparison	778
+equivalence_20261227b	170	review_struct	Independent audit of the conditional-rank and graded-word criteria	780
+equivalence_20261227b	171	review_phase	Independent review of phase extensions, nonatomic growth and mixed-time interpolation	784
+equivalence_20261227b	172	review_five_max	Independent review of the five-insertion construction	787
+equivalence_20261227b	173	review_layout	Independent review of the paired-coordinate layout	789
+equivalence_20261227b	174	review_plane	Independent review of the planar five-insertion construction	792
+equivalence_20261227b	175	review_plane_layout	Independent review of the planar five-insertion construction	797
+equivalence_20261227b	176	review_five_lower	Independent review of the five-insertion line obstruction	801
+equivalence_20261227b	177	review_line	Independent review of the line comparison, the analytic examples and the finite interval test	805
+equivalence_20261227b	178	review_mixed_lower	Review of the mixed-time lower bounds and the four-insertion tail criterion	812
+equivalence_20261227b	179	review_mixed_upper	Independent review of the common mixed-time upper bounds	816
+equivalence_20261227b	180	review_active	Independent review of active pair directions and the four-dimensional mixed example	821
+equivalence_20261227b	181	review_degree	Independent review of all-length bounded-degree realization	824
+equivalence_20261227b	182	review_degree_times	Audit of the time-set criterion, block construction and interval interpolation	827
+equivalence_20261227b	183	review_sparse_times	Independent audit of one-time sparsity and mixed-time extension	830
+equivalence_20261227b	184	review_logarithms	Independent audit of the odd-power extension and logarithmic quadratic bound	838
+equivalence_20261227b	185	review_universal	Independent review of the analytic homogeneous obstruction	842
+equivalence_20261227b	186	review_axes	Independent review of the all-parameter axial dichotomy	845
+equivalence_20261227b	187	review_analytic	Independent review of the analytic metric arguments	850
+equivalence_20261227b	188	review_endpoint	Independent review of EP and EP5	853
+equivalence_20261227b	189	review_tails	Independent review of spectral tails and the finite fifth-order threshold	857
+equivalence_20261227b	190	review_critical	Independent audit of the critical-moment line constructions	862
+equivalence_20261227b	191	review_stencil	Review of the common-stencil threshold for flat quotients	867
+equivalence_20261227b	192	review_homogeneous	Independent review of the one-sided homogeneous theorem	870
+equivalence_20261227b	193	review_compact	Independent review of the compact-error constructions and a placement obstruction	874
+equivalence_20261227b	194	review_equality	Independent review of the critical-dimension and circuit arguments	884
+equivalence_20261227b	195	review_reservoirs	Independent review of connected infinite reservoirs	889
+equivalence_20261227b	196	review_currents	Review of the reversible currents and their spatial consequences	893
+equivalence_20261227b	197	review_smooth	Independent review of the smooth comparison and two geometric refinements	896
+equivalence_20261227b	198	review_singular	Independent review of the simplex and spectral-layer results	899
+equivalence_20261227b	199	review_period	Independent review of the period formula and the triangle criterion	902
+equivalence_20261227b	200	review_k	Independent audit of the vector-field bounds and the dimension-40 exclusion	906
+equivalence_20261227b	201	review_joint_lower	Independent review of the mixed-time lower bound in dimension four	912
+equivalence_20261227b	202	review_joint_filters	Audit of the separated-time interpolation and joint five-insertion lower bound	917
+equivalence_20261227b	203	review_joint_windows	Independent review of the weighted-circle windows and the joint lower bound	921
+equivalence_20261227b	204	review_entropy	Independent audit of the entropy obstruction for a genuine smooth fifth array	925
+equivalence_20261227b	205	review_fourier	Independent review of the genuine fifth-order Fourier Jacobian	931
+equivalence_20261227b	206	review_angular	Independent review of angular Fourier directions and transfer across all positive times	935
+equivalence_20261227b	207	review_bundle	Independent audit of the graph-growth and torus-bundle arguments	939
+equivalence_20261227b	208	review_principal	Independent review of the principal-axis obstruction	943
+equivalence_20261227b	209	review_top	Independent review of global operator growth and the extremal spin expansion	947
+equivalence_20261227b	210	review_regular	Independent audit of the quotient analyticity argument	951
+equivalence_20261227b	211	review_cut	Independent review of the moving spectral cut	955
+equivalence_20261227b	212	review_ode	Audit of the continuation and repeated-first-level obstruction	958
+equivalence_20261227b	213	review_irregular_units	Independent audit of fixed exponential factors at irregular points	963
+equivalence_20261227b	214	review_orders	Independent review of the irregular-order obstruction	966
+equivalence_20261227b	215	review_germs	Independent review of the continuation germ theorem	970
+equivalence_20261227b	216	review_operator	Independent review of the rooted linear-growth obstruction	974
+equivalence_20261227b	217	review_heat_analytic	Independent audit of heat-range products and analytic coordinates	978
+equivalence_20261227b	218	review_exact	Independent review of restricted-face branching and exact reversibility	981
+equivalence_20261227b	219	review_general_stencil	Independent review of the general stencil bound and homogeneous filter	985
+equivalence_20261227b	220	review_device	Independent audit of the joint radial construction in dimension four	990
+equivalence_20261227b	221	review_radial	Independent audit of the radial heat construction	995
+equivalence_20261227b	222	review_fold	Independent audit of the variable-width fold and its application	998
+equivalence_20261227b	223	review_mixed_volume	Independent audit of the moving windows and growing row calculation	1001
+equivalence_20261227b	224	review_volume_input	Independent review of the multiscale first-square input	1005
+equivalence_20261227b	225	review_lists	Independent review of the arbitrary-list lower bound	1010
+equivalence_20261227b	226	review_endpoint_clocks	Independent audit of the slow clock scales and the cubic determinant transfer	1014
+equivalence_20261227b	227	review_two	Review of the rank-two amplitude obstruction and the squared radial support	1020
+equivalence_20261227b	228	review_surface_fifth	Independent review of the linear windows and the signed fifth-order mass test	1025
+equivalence_20261227b	229	review_interface	Independent audit of the four-dimensional interface transfer	1029
+equivalence_20261227b	230	review_sector	Independent audit of the four-manifold sector and determinant transfer	1034
+equivalence_20261227b	231	review_transfer	Independent review of the four-dimensional slab transfer	1040
+equivalence_20261227b	232	review_unified	Independent audit of the dimension-dependent transfer and graph exponent	1046
+equivalence_20261227b	233	review_phase_article	Independent review of the phase article	1052
+equivalence_20261227b	234	review_plane_article	Independent audit of the standalone planar article	1056
+equivalence_20261227b	235	review_lower_article	Independent review of the lower-bound article	1061
+equivalence_20261227b	236	review_graph_article	Independent review of the bounded-degree article	1065
+equivalence_20261227b	237	review_axes_article	Independent review of the two-axes article	1070
+equivalence_20261227b	238	review_line_article	Independent audit of the integrated line article	1073
+equivalence_20261227b	239	review_line_continued	Independent audit of the continuation and Laurent-tail sections of the line article	1079
+equivalence_20261227b	240	review_overview_a	Review of the overview, Sections 1–9	1085
+equivalence_20261227b	241	review_overview_b	Scope audit of the overview, Sections 10–15	1088
+equivalence_20261227b	242	review_lead	Integrated checks, order of dependence and limitations	1092
+equivalence_20261227b	243	lead_further	Further results after the first integrated edition	1095
+equivalence_20261227b	244	focus_rank_metric_example	A single four-torus where two positive times distinguish three from four	1097
+equivalence_20261227b	245	focus_rank_metric	Two independent times in dimension four with a spatial tail test	1102
+equivalence_20261227b	246	focus_rank_metric_packets	Moving spectral windows with a common input norm in dimension four	1106
+equivalence_20261227b	247	focus_rank_upper_split	A two-part spectral test for three-dimensional scalar realization	1111
+equivalence_20261227b	248	focus_rank_upper_fibres	Three coordinates with finite energy-offset fibres and a defect of bounded rank on each shell	1118
+equivalence_20261227b	249	focus_rank_dilation	Three coordinates from bounded ranks on energy shells	1125
+equivalence_20261227b	250	focus_rank_dilation_transfer	What a positive enlargement of the four-observation construction can change	1132
+equivalence_20261227b	251	focus_rank_lower_fourier	Sharp exponent for filtered three-factor columns at two times	1134
+equivalence_20261227b	252	focus_rank_lower	Long-range action of the pair projection in any cubic model	1138
+equivalence_20261227b	253	focus_rank_lower_exact	Exact exponential cost and arbitrary rank-two lists	1143
+equivalence_20261227b	254	focus_rank_smooth_amplitudes	Two-clock amplitude regularity is not forced by the smooth record	1146
+equivalence_20261227b	255	focus_rank_smooth_interpolation	Finite-moment upper bounds from the actual pair orbit at two clocks	1150
+equivalence_20261227b	256	focus_rank_smooth_defect	A necessary size of the hidden two-clock discrepancy in a cubic model	1153
+equivalence_20261227b	257	focus_torus_upper	A compact-error construction with uniform growth exponent 3d+2	1158
+equivalence_20261227b	258	focus_torus_upper_euclidean	A separated Euclidean placement with the same small support growth	1164
+equivalence_20261227b	259	focus_torus_upper_volume	A Euclidean counting exponent of fourteen on the four-torus	1168
+equivalence_20261227b	260	focus_collapse	Local spectral collapse forced by a compact-error torus realization	1171
+equivalence_20261227b	261	focus_torus_algebra_null	The Gaussian identity forces many locally visible null vectors	1176
+equivalence_20261227b	262	focus_pivots	A set-valued propagation rule for a critical placement	1180
+equivalence_20261227b	263	focus_torus_lower_coordinates	Uniform polynomial coordinates for critical row spans	1181
+equivalence_20261227b	264	focus_torus_algebra_denominator	A single faithful local Laurent presentation in all dimensions	1185
+equivalence_20261227b	265	focus_torus_algebra	Exact separator ranks in every direction of the twisted monomial algebra	1187
+equivalence_20261227b	266	focus_torus_geometry	Matrix currents count time layers even when all central coordinates are mixed	1192
+equivalence_20261227b	267	focus_torus_geometry_rank	Separation rank between heat time and the transverse algebra	1195
+equivalence_20261227b	268	focus_torus_lower_flow	Independent row transport after hiding time and central coordinates	1198
+equivalence_20261227b	269	focus_torus_lower_time	A multiscale lower bound on heat-time spread	1203
+equivalence_20261227b	270	focus_torus_lower_central	Macroscopic spread in every single central coordinate	1205
+equivalence_20261227b	271	focus_torus_lower_newton	Convex support including the commutator coordinates	1210
+equivalence_20261227b	272	focus_torus_currents	Vertical matrix currents and a one-coordinate obstruction in dimension fourteen	1212
+equivalence_20261227b	273	focus_torus_currents_hidden	Hiding the entire time variable in the dimension-fourteen obstruction	1219
+equivalence_20261227b	274	focus_torus_algebra_response	Polynomial frequency factors increase the compact-error threshold	1222
+equivalence_20261227b	275	focus_torus_algebra_irrational	Rank price of a second irrational heat time	1227
+equivalence_20261227b	276	focus_review_metric	Independent review of spatial tails, the Gevrey estimates and the three-versus-four transition	1230
+equivalence_20261227b	277	focus_review_upper	Independent review of the split and fibre constructions	1238
+equivalence_20261227b	278	focus_review_dilation	Review of RD, RD2 and the ambient counting bound TUV	1244
+equivalence_20261227b	279	focus_review_projection	Review of the triple columns and the projection estimates	1248
+equivalence_20261227b	280	focus_review_smooth	Review of FA, AI and HD, with a compactness consequence	1253
+equivalence_20261227b	281	focus_review_tu	Independent review of TU, TUE and the ambient-volume variant	1258
+equivalence_20261227b	282	focus_review_collapse	Review and strengthening of local spectral collapse	1262
+equivalence_20261227b	283	focus_review_cost	Independent audit of the spectral and arithmetic costs	1267
+equivalence_20261227b	284	focus_review_algebra	Independent audit of critical coordinates, separator pencils and local nulls	1272
+equivalence_20261227b	285	focus_review_spread	Independent audit of the four spread arguments	1278
+equivalence_20261227b	286	focus_review_currents	Review of the torus matrix currents and projected packets	1282
+equivalence_20261227b	287	end_metric	The smoothing profile in three dimensions for the RX metric	1287
+equivalence_20261227b	288	end_dilation	An exact three-coordinate comparison with unbounded shell ranks	1292
+equivalence_20261227b	289	end_rank_blocks	A positive-density obstruction to interlacing bounded spectral blocks	1298
+equivalence_20261227b	290	end_defect	Essential spectrum of the hidden two-clock discrepancy	1305
+equivalence_20261227b	291	end_projection	Hidden transition spectra forced near the joint origin	1309
+equivalence_20261227b	292	end_volume	Exact support growth r^{3d+2} with compact multiplier errors	1313
+equivalence_20261227b	293	end_pivots	What surface-rank control does not give for the pivot filtration	1323
+equivalence_20261227b	294	end_collapse	Local towers from an exact null vector through the collapsing spectrum	1327
+equivalence_20261227b	295	end_cost	A quantitative obstruction to moving finite alphabets	1333
+equivalence_20261227b	296	end_response	Audit and stronger propagation estimates for the heat response family	1338
+equivalence_20261227b	297	end_windows	Spectral dispersion on arbitrarily placed logarithmic windows	1343
+equivalence_20261227b	298	end_review_upper	Independent audit of the smoothing profile and the shell dilation	1346
+equivalence_20261227b	299	end_review_lower	Independent review of the hidden filters, discrepancy and spectral blocks	1350
+equivalence_20261227b	300	end_review_volume	Independent review of the critical support-growth construction	1355
+equivalence_20261227b	301	end_review_cost	Independent review of the moving costs, collapse towers and digit pivots	1359
+equivalence_20261227b	302	end_review_windows	Review of EW and a moving-alphabet obstruction	1363
+equivalence_20261227b	303	extended_profile	All smoothing thresholds on the explicit rank-two torus	1368
+equivalence_20261227b	304	extended_floor	All threshold profiles with a uniform positive transition bound	1373
+equivalence_20261227b	305	extended_review_profile	Independent audit of XP	1376
+equivalence_20261227b	306	extended_review_paths	Independent review of XP	1378
+equivalence_20261227b	307	extended_review_floor	Independent review of XPF	1381
+equivalence_20261227b	308	extended_review_delay	Review of the delayed rotations and a uniform family consequence	1384
+equivalence_20261227b	309	extended_dispersion	Absolute continuity at the quadratic logarithmic scale	1387
+equivalence_20261227b	310	extended_cost	Two independent logarithmic scales cannot support the critical comparison	1391
+equivalence_20261227b	311	extended_values	A fixed moving alphabet can have an absolutely continuous logarithmic component	1398
+equivalence_20261227b	312	extended_review_dispersion	Audit of ED and an elementary moving-parameter theorem	1403
+equivalence_20261227b	313	extended_review_cost	Independent review of the two-parameter algebraic cost obstruction	1407
+equivalence_20261227b	314	extended_review_values	Independent review of XV and its behavior on smaller balls	1410
+equivalence_20261227b	315	extended_boundary	Exactly which exponents attain their threshold times	1414
+equivalence_20261227b	316	extended_review_boundary	Independent review of Theorem XB	1417
+equivalence_20261227b	317	extended_attainment	Threshold attainment on arbitrary convex profiles	1420
+equivalence_20261227b	318	extended_review_attainment	Independent review of the complete smoothing domain	1424
+equivalence_20261227b	319	next_metric	A point-embedding band with positive Weyl density and exact cubic minimum	1428
+equivalence_20261227b	320	next_ranks	A single point-embedding four-manifold with minimum r plus one for every finite time rank	1437
+equivalence_20261227b	321	next_review_metric	Independent review of the smooth source and the lower bound in NM	1441
+equivalence_20261227b	322	next_review_product	Independent review of the shared path on the product of two surfaces	1445
+equivalence_20261227b	323	next_review_ranks	Review of NR and the four-observation question	1447
+equivalence_20261227b	324	next_review_gevery	Review of NR and a polynomial improvement on its lower bound	1454
+equivalence_20261227b	325	next_arrays	How many rows does an exact fifth compression require?	1459
+equivalence_20261227b	326	next_upper	Two long paths per visible direction obstruct a cubic comparison	1465
+equivalence_20261227b	327	next_lower	Sharp rank bounds for simultaneous affine central inputs	1473
+equivalence_20261227b	328	next_fifth	Positive probability floors, higher compressed moments and the cubic profiles	1479
+equivalence_20261227b	329	next_review_arrays	Independent review of the exact array obstruction	1487
+equivalence_20261227b	330	next_review_lower	Review of simultaneous affine lifts and higher compressed moments	1492
+equivalence_20261227b	331	next_algebra	An intrinsic obstruction to decomposing the exact null space into small pieces	1498
+equivalence_20261227b	332	next_currents	Cubic singular-value dispersion and common spatial subspaces for time coefficients	1502
+equivalence_20261227b	333	next_spectra	Joint spectral location, distortion of the reached lift, and an escape example	1508
+equivalence_20261227b	334	next_placement	A macroscopic obstruction to moving central windows in dimension fourteen	1513
+equivalence_20261227b	335	next_transport	Simultaneous transport in bounded left-ratio charts	1521
+equivalence_20261227b	336	next_review_nulls	Review of the null-partition and moving-window obstructions	1529
+equivalence_20261227b	337	next_review_spectra	Independent review of the current and lift estimates	1535
+equivalence_20261227b	338	next_review_transport	Independent audit of simultaneous transport and label collapse	1540
+equivalence_20261227b	339	next_octaves	A fixed product with a quantitative test in every large octave	1545
+equivalence_20261227b	340	next_review_octaves	Independent review of the all-octave theorem NO	1549
+equivalence_20261227b	341	next_review_sums	Independent review of the octave construction and time sums	1553
+equivalence_20261227b	342	last_spacing	Simultaneous separation by variation of spectral sums	1557
+equivalence_20261227b	343	last_coeff	A polynomial first derivative for the square coefficient of every isolated high even line	1559
+equivalence_20261227b	344	last_gap	Quantitative visibility of every even eigenline on the conformal sphere	1564
+equivalence_20261227b	345	last_density	From complete visibility on a surface to the lower volume exponents	1568
+equivalence_20261227b	346	last_review_density	Independent audit of even-level separation and volume growth	1571
+equivalence_20261227b	347	last_review_coeff	Independent review of the first derivative and square visibility	1574
+equivalence_20261227b	348	last_review_gap	Independent audit of LSQ and LG	1578
+equivalence_20261227b	349	last_analytic	Nowhere analytic conformal density and a one-letter heat-range obstruction	1582
+equivalence_20261227b	350	last_six	A jump at six and exponential support growth at eight on the same embedding product	1586
+equivalence_20261227b	351	last_review_analytic	Review of LAH and L6, with a third family of independent translates	1590
+equivalence_20261227b	352	last_review_chain	Independent audit of L6-T and the three successive rank gains	1596
+equivalence_20261227b	353	last_chain	Exponent addition at order six on the embedding product	1600
+equivalence_20261227b	354	last_review_growing	Independent audit of the growing-input chain	1604
+equivalence_20261227b	355	last_review_prefix	Independent review of the growing-prefix estimate CH3	1608
+equivalence_20261227b	356	last_review_six	Independent review of six and eight observations on the product	1612
+equivalence_20261227b	357	last_review_exponential	Independent audit of the fourfold and sixteenfold recurrences	1618
+dimensions_20261227	1	joint_feasibility	A two-sided criterion for every pair of dimensions	7
+dimensions_20261227	2	compactness	A finite feasibility criterion for the least Euclidean dimension	11
+dimensions_20261227	3	intrinsic_reverse	Reconstructing smooth geometry from spectral counting and the multiplier algebra	14
+dimensions_20261227	4	spectral_graph	An intrinsic test for some finite Euclidean dimension	20
+dimensions_20261227	5	duality_max_recognition	Recognizing the torus and both dimension thresholds from the observations	24
+dimensions_20261227	6	duality_max_summary	Euclidean and growth criteria, 27 December 2026	29
+dimensions_20261227	7	duality_max	Euclidean realization one dimension above the label dimension	33
+dimensions_20261227	8	duality_max_growth	The sharp summability threshold for uniform growth envelopes	46
+dimensions_20261227	9	duality_max_embedding	Realizing every admissible support-growth bound on the minimal Euclidean lattice	51
+dimensions_20261227	10	growth_max	A realization on the Euclidean lattice in one additional dimension	56
+dimensions_20261227	11	growth_max_envelopes	A sharp test for uniform growth envelopes above the torus exponent	66
+dimensions_20261227	12	growth_max_validation	Verification and a finite parameter witness for GM and GE	70
+dimensions_20261227	13	growth_max_cosines	The sharp growth obstruction from one real cosine per direction	73
+dimensions_20261227	14	growth_max_palindromes	A finite tensor test for the metric seen by independent cosines	79
+dimensions_20261227	15	curvature_growth	Algebraic independence forces spatial growth for positive waits	82
+dimensions_20261227	16	curvature_general	A spatial obstruction from shared subspaces, with no spectral width assumption	85
+dimensions_20261227	17	curvature_shells	Strict exclusion at the matching growth exponent on curved spaces	89
+dimensions_20261227	18	projective_labels	Dimension-sized labels on projective spaces	95
+dimensions_20261227	19	curvature_general_eigenmap	A degree-two test for the strict one-step dimension bound	98
+dimensions_20261227	20	curvature_general_holonomy	Twisted products with finite holonomy at one heat step	101
+dimensions_20261227	21	duality_max_quotients	Sharp visible-rank thresholds for all closed flat quotients	106
+dimensions_20261227	22	duality_max_groups	Compact Lie groups at one fixed heat step	115
+dimensions_20261227	23	duality_max_grassmann	Single-step equivalence thresholds for real and complex Grassmannians	122
+dimensions_20261227	24	duality_max_homogeneous	A general single-step theorem for multiplicity-free normal homogeneous spaces	127
+dimensions_20261227	25	duality_max_multiplicities	The strict one-step obstruction on every compact normal homogeneous space	135
+dimensions_20261227	26	duality_max_products	Products with a nonhomogeneous flat quotient	142
+dimensions_20261227	27	duality_max_indefinite	Beyond normal metrics, including indefinite quadratic energies on the weight span	144
+dimensions_20261227	28	duality_max_frame	A sparse frame criterion for exact polynomial-dimensional realizations	147
+dimensions_20261227	29	duality_max_fock	Finite-dimensional Euclidean upper bounds for all compact normal homogeneous spaces	153
+dimensions_20261227	30	duality_max_branching	Sharpness from a terminal subgroup and its invariant tensors	160
+dimensions_20261227	31	duality_max_transverse	One transverse complex direction suffices for orthogonal branching labels	164
+dimensions_20261227	32	duality_max_strong_branching	Branching chains with one transverse direction at each stage	167
+dimensions_20261227	33	duality_max_four	The sharp threshold in effective dimensions one through four	169
+dimensions_20261227	34	duality_max_six	The sharp normal homogeneous result through dimension six	172
+dimensions_20261227	35	duality_max_seven	The sharp normal homogeneous threshold through dimension seven	175
+dimensions_20261227	36	generic_growth	Infinite heat tails and exponential site growth for generic smooth metrics	178
+dimensions_20261227	37	curvature_surface	Surface metrics, algebraic independence and exponential spatial growth	183
+dimensions_20261227	38	generic_algebra	Polynomial independence and exact local ranks above dimension two	188
+dimensions_20261227	39	generic_cyclicity	Generic nonvanishing of all higher eigenfunction integrals	190
+dimensions_20261227	40	generic_transversality	Independent local prescription of finitely many spectral moments	193
+dimensions_20261227	41	generic_words	Exact generic ranks for every finite collection of waiting patterns	197
+dimensions_20261227	42	generic_cuts	Escape through variable cutsets at the exact exponential rate	200
+dimensions_20261227	43	curvature_cuts	Null vectors, cuts and odd cycles at one positive step	203
+dimensions_20261227	44	curvature_tails	A quantitative spatial alternative from the spectral edge at zero	205
+dimensions_20261227	45	curvature_cones	An exact test for finitely many repeating tree neighborhoods	209
+dimensions_20261227	46	curvature_four	Four insertions at arbitrary positive waits on a single one-dimensional lattice	212
+dimensions_20261227	47	curvature_five	A bounded-degree realization through five insertions on every smooth target	216
+dimensions_20261227	48	curvature_five_anytime	Five insertions on every smooth source at every fixed positive heat time	220
+dimensions_20261227	49	finite_witness	Six observations give finite, stable tests of local dimension	226
+dimensions_20261227	50	sparse_schedules	Sparse equal-gap tests against atomic competitors with a kernel	230
+dimensions_20261227	51	six_only	Sixth order alone with two central delays	233
+dimensions_20261227	52	fifth_leakage	A spectral price for the first missed scalar moment	238
+dimensions_20261227	53	intrinsic_scalar	A singular scalar quotient with an exact four-dimensional test	240
+dimensions_20261227	54	intrinsic_bundles	All dimensions for the scalar interval, and a divisibility obstruction	247
+dimensions_20261227	55	intrinsic_finite	Two delayed fourth moments and an optimal three-site witness	252
+dimensions_20261227	56	intrinsic_common	The same weighted sites, same spectrum and different minimum dimensions	256
+dimensions_20261227	57	intrinsic_jacobi	The sharp Euclidean obstruction for Jacobi coordinates	260
+dimensions_20261227	58	intrinsic_plane	A fixed planar support with unbounded possible minimum smooth dimension	265
+dimensions_20261227	59	intrinsic_six	Sixth-order rigidity for variable interval profiles	272
+dimensions_20261227	60	intrinsic_ambiguity	Any finite protocol can miss every endpoint dimension	278
+dimensions_20261227	61	intrinsic_sensitivity	A fixed four-dimensional record invisible to every finite stopping rule	283
+dimensions_20261227	62	finite_positive_lower	Sharp finite-length obstructions with one factor per instant	286
+dimensions_20261227	63	finite_positive_upper	Attaining the positive-gap finite-horizon growth bounds	291
+dimensions_20261227	64	finite_positive_size	Simultaneously optimal finite site count, degree and Euclidean jump range	297
+dimensions_20261227	65	finite_positive_mass	Stationary concentration and the amplitudes reached at finite order	300
+dimensions_20261227	66	finite_positive_hybrid	How many instantaneous phase constraints change the positive-gap cost?	304
+dimensions_20261227	67	finite_threshold	A sharp change of dimension at four insertions	308
+dimensions_20261227	68	finite_cost	The joint cost of resolution and finite observation order	313
+dimensions_20261227	69	finite_cost_grid	An order-optimal periodic stencil for every positive resolution and order	317
+dimensions_20261227	70	finite_equal	Equal edge probabilities on periodic lattices	321
+dimensions_20261227	71	finite_growth	Sharp growth and covering bounds from finite observations	327
+dimensions_20261227	72	finite_lifts	Every real growth exponent above the visible dimension	331
+dimensions_20261227	73	finite_periodic	Exact periodic microscopic grids with optimally separated visible samples	336
+dimensions_20261227	74	growth_max_uniform_summary	Uniform local laws and the boundary of a fixed stencil	340
+dimensions_20261227	75	growth_max_uniform	Uniformly positive finite-range laws on the full lattice	342
+dimensions_20261227	76	growth_max_uniform_obstructions	Restrictions on smoothness, diffusion and finite lists of local parameters	349
+dimensions_20261227	77	growth_max_uniform_scale	Sharp order of the jump radius under a spatial smoothness bound	355
+dimensions_20261227	78	growth_max_uniform_stencil	Fixed displacement sets, local probability floors and visible values	364
+dimensions_20261227	79	growth_max_uniform_rows	A common extreme jump forces uniform line sparsity	368
+dimensions_20261227	80	growth_max_stencil_summary	A common finite stencil costs exactly one more lattice dimension	373
+dimensions_20261227	81	growth_max_stencil_all	Common exposed moves for every positive flat quadratic form	375
+dimensions_20261227	82	growth_max_stencil_kernel	The sharp growth law when no finitely supported null vector is allowed	378
+dimensions_20261227	83	growth_max_stencil_box	Every sufficiently large common box in two extra lattice dimensions	383
+dimensions_20261227	84	growth_max_stencil_cayley	Translation stencils, Cayley symmetry and finite internal labels	388
+dimensions_20261227	85	growth_max_stencil_commutation	A fixed stencil bounds the dimension of every uniformly local commutant	390
+dimensions_20261227	86	growth_max_stencil_cosines	Ordered cosine words achieve the quadratic interpolation scale	393
+dimensions_20261227	87	growth_max_stencil_cosine_kernel	The compact-null and common-stencil thresholds from real cosine directions	396
+dimensions_20261227	88	kernel_guide	Reading guide for the multiplier error results	400
+dimensions_20261227	89	kernel_lower	The heat-power direction costs a further spatial dimension	401
+dimensions_20261227	90	kernel_freedom	Independence of shifted heat rows and a 3d+1 lower bound	403
+dimensions_20261227	91	kernel_mixed	Row support dimension, partial compactness and the first admissible lattice dimension	410
+dimensions_20261227	92	kernel_planes	A geometric classification of permissible Fourier-row supports	416
+dimensions_20261227	93	kernel_sparse	Bounded degree and the sharp multiplier ideal can coexist	419
+dimensions_20261227	94	kernel_lattice	Compact multiplication errors on a finite-dimensional Euclidean lattice	430
+dimensions_20261227	95	kernel_anytime	A compact-defect lattice at an arbitrary specified heat time	440
+dimensions_20261227	96	literature	Literature comparison and limits on priority	449
+dimensions_20261227	97	review_joint	Independent proof review of the joint criteria and sparse tests	451
+dimensions_20261227	98	review_reverse	Independent review of recognition and the common planar support	455
+dimensions_20261227	99	review_generic	Independent audit of generic smooth results	458
+dimensions_20261227	100	review_growth	Independent review of the effective four-dimensional threshold	462
+dimensions_20261227	101	review_duality	Independent proof audit of the common-displacement threshold	464
+dimensions_20261227	102	review_finite	Independent review of the finite-horizon costs and the smooth four- and five-factor constructions	469
+dimensions_20261227	103	review_fock	Independent audit of the sparse extension and occupation-space upper bound	473
+dimensions_20261227	104	review_seven	Independent review of the normal homogeneous threshold through seven	475
+dimensions_20261227	105	review_kernel	Independent audit of the compact-error exponent 3d+1	479
+dimensions_20261227	106	review_compact	Independent audit of the compact-error lattice upper bounds	484
+dimensions_20261227	107	review_lead	Integrated proof status and corrections	488
+dimensions_20261227	108	duality_max_label_draft	Draft at review transition. Intrinsic count of bounded-change label dimension	491
+dimensions_20261227	109	growth_max_quotient_draft	Common-stencil threshold for arbitrary flat quotients — incomplete draft	492
+reconstruction_20261226	1	time_moments	Repeated observations at one fixed positive time step	5
+reconstruction_20261226	2	finite_certificate	A finite comparison with an arbitrary reversible competitor	10
+reconstruction_20261226	3	atomic_criteria	Positive reversible realization from the observed tensors	15
+reconstruction_20261226	4	finite_ambiguity	Identical finite data on large families of nonisometric metrics	23
+reconstruction_20261226	5	observable_rigidity	Recovery without exact closure of the first products	27
+reconstruction_20261226	6	reverse	A reverse theorem from an observed transition to a smooth manifold	29
+reconstruction_20261226	7	graph_criterion	An intrinsic criterion on a prescribed finite or countably infinite graph	35
+reconstruction_20261226	8	generator	Can an actual positive jump generator match the observations?	38
+reconstruction_20261226	9	local_realization	A local positive realization theorem for arbitrary closed manifolds	41
+reconstruction_20261226	10	bounded_degree	Bounded-degree realization for an arbitrary fixed smooth band	45
+reconstruction_20261226	11	atomic_audit	Independent audit of the local and bounded-degree constructions	50
+reconstruction_20261226	12	atomic_audit_protocols	Exact local realization of finite repeated-observation protocols	54
+reconstruction_20261226	13	atomic_audit_clouds	Prescribed sites, nearly Voronoi weights, and support independent of oversampling	59
+reconstruction_20261226	14	atomic_audit_obstruction	Four insertions can force a macroscopic jump on a smooth four-torus	63
+reconstruction_20261226	15	cardinality	When the large-scale data force the number of sites	68
+reconstruction_20261226	16	atomic_rank	Site lower bounds without identifying the continuum image	71
+reconstruction_20261226	17	atomic_rank_horizon	Four insertions at fixed time: sharp horizon growth and countable realizations	77
+reconstruction_20261226	18	atomic_rank_warped	The warped four-torus has one-dimensional cost at fixed waiting horizons	84
+reconstruction_20261226	19	curved_local	A local finite family that forces a curved four-dimensional metric	89
+reconstruction_20261226	20	curved_gap	Recovering a curved continuum from a spectral gap and a restricted moment tensor	99
+reconstruction_20261226	21	atomic_spheres	Exact site counts and spacing on a round sphere, up to dimension-dependent constants	111
+reconstruction_20261226	22	atomic_local	Bounded-degree local realization of the round-sphere protocols	116
+reconstruction_20261226	23	atomic_projective	Local realizations on complex projective spaces	122
+reconstruction_20261226	24	dimension	Spatial reconstruction from a complete low band	126
+reconstruction_20261226	25	dimension_time	Exact locality at one heat step	133
+reconstruction_20261226	26	dimension_jump	Why the optimal single-row jump can be impossible globally	139
+reconstruction_20261226	27	dimension_more	The strict global jump obstruction at every order	144
+reconstruction_20261226	28	dimension_more_local	A sharp finite locality test and a constructive bracket at several times	147
+reconstruction_20261226	29	dimension_more_curved	A curved four-dimensional locality classification	156
+reconstruction_20261226	30	generic_probe	One low eigenfunction, five insertions and an infinite sequence of waiting times	160
+reconstruction_20261226	31	curved_review	Generic squares of eigenfunctions and the boundary of scalar observation	165
+reconstruction_20261226	32	curved_scalar	Equal spacing, unseen spectrum and a sharp volume criterion	176
+reconstruction_20261226	33	countable_boundary	Countably many sites and the information erased in one step	188
+reconstruction_20261226	34	audit	Independent checks on fixed-step identifiability	192
+reconstruction_20261226	35	audit_compact	Countable positive-gap realizations with compact multiplier errors	204
+reconstruction_20261226	36	audit_compact_endpoint	The Lorentz endpoint for independent observed coordinates	209
+reconstruction_20261226	37	atomic_endpoint_review	Independent review of exact multiplication compression and the Lorentz endpoint	220
+reconstruction_20261226	38	audit_variable	Independent verification of the variable-rank sharpening	229
+reconstruction_20261226	39	dimension_count	Positive waits force spatial growth on a countable chain	239
+reconstruction_20261226	40	dimension_count_flat	A flat torus rules out even the matching uniform growth exponent	245
+reconstruction_20261226	41	dimension_count_chain	A locally finite countable realization of every positive-gap word	248
+reconstruction_20261226	42	dimension_count_tree	Bounded degree, finite propagation and every positive-gap word	252
+reconstruction_20261226	43	dimension_count_full	A point-separating four-dimensional band on a bounded-degree countable graph	257
+reconstruction_20261226	44	torus_growth	Long records on a fixed torus force spatial growth	260
+reconstruction_20261226	45	dimension_bands	Arbitrary finite harmonic cutoffs on one bounded-degree countable graph	264
+reconstruction_20261226	46	dimension_bands_anytime	Bounded-degree realization at every specified positive heat time	269
+reconstruction_20261226	47	dimension_bands_stability	Nearly coincident observations and their cost in row size	276
+reconstruction_20261226	48	dimension_bands_flat	Every closed flat manifold at a prescribed positive step	279
+reconstruction_20261226	49	dimension_bands_sphere	A sufficient condition by eigenfunction products, including every round sphere	283
+reconstruction_20261226	50	dimension_bands_audit	TG audit and higher-harmonic continuation	287
+reconstruction_20261226	51	canonical_rank	Reading off the rank from words, without a search over discrete models	289
+reconstruction_20261226	52	root_bound	A quantitative test for fractional transition steps	291

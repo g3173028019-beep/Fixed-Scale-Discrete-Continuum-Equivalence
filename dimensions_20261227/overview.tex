@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={How many discrete dimensions does a continuum require?},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Main results \quad 27 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Discrete structures and four-dimensional continua}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont How many discrete dimensions\\does a continuum require?\par}
+\vspace{.35em}
+{\large\itshape Exact equivalence of spectral observations at positive spacing\par}
+\vspace{.6em}
+
+\result{Answer.}The dimension of a smooth manifold alone does not determine the least spatial dimension of a discrete realization. For the comparison studied here, the full first band of a square four-torus requires exactly five Euclidean dimensions. A different record requires only two, even though its smallest smooth realization has dimension four. For a residual set of smooth metrics on any fixed closed connected four-manifold, a single nonconstant eigenfunction already excludes every finite Euclidean dimension.
+
+\section{What must agree}
+
+Take a closed connected Riemannian manifold with probability volume, nonnegative Laplacian \(H\) and a fixed heat step \(K=e^{-\tau H}\), \(\tau>0\). The microscopic structure has positive stationary masses of sum one, a reversible stochastic matrix \(P\), and sites separated by at least \(a>0\) in \(\R^n\). A single finite length bounds every jump. We allow any finite value of that bound unless stated otherwise. The smooth dimension is \(d\).
+
+On each side keep the whole spectral space with multipliers in \([\beta,1]\), for the same \(0<\beta<1\). The continuum cutoff is \(\Lambda=-\log(\beta)/\tau\). Retain the unit, inner product, restricted step and stationary multilinear tensors
+\[
+ \left\langle f_1,K^{k_1}M_{f_2}K^{k_2}\cdots
+                   M_{f_{m-1}}K^{k_{m-1}}f_m\right\rangle ,
+              \qquad m\ge2,\quad k_i=1,2,\ldots .
+\]
+Here \(M_f\) means pointwise multiplication. Replace \(K\) by \(P\) for discrete data. The same unital orthogonal identification must work on every argument of every tensor. The question asks whether one exists. No pairing of points is supplied. The length \(a\), time \(\tau\) and the cutoff are fixed. Discrete band functions are bounded.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{.51\linewidth}p{.20\linewidth}p{.20\linewidth}@{}}
+\toprule
+Record or additional condition & Least \(n\) & Smooth \(d\)\\
+\midrule
+Flat torus, visible frequency rank \(r>0\) & \(r+1\) & any \(d\ge r\)\\
+Full-rank four-torus, same finite displacement set at every lattice site & \(6\) & \(4\) possible\\
+Symmetric interval record of index four & \(2\) & any \(d\ge4\)\\
+Generic metric, one nonconstant eigenprobe & no finite \(n\) & source \(d\ge2\)\\
+At most four observations, all positive waits & \(1\) & any given source\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The final row changes the protocol. A common displacement set in row two specifies where jumps are positive, allowing probabilities to depend on the site. The main existence results provide positive semidefinite transitions. Many obstructions allow negative spectrum as well. The companion volume contains the proofs and their review status.
+
+\newpage
+\section{One test for independently specified structures}
+
+For either system start with 1 and apply successive maps \(K^j M_f\), \(j\ge1\), or their counterparts with \(P\). Call the resulting vectors propagated half words. The inner product of two such vectors is observed by reversing the first half and adding their two end waits. The Gram matrix, modulo its nullspace and completed, gives the \emph{reached space} \(\HH\). An extra wait determines its step \(T\), and one factor at the junction gives the compressed multiplication operators \(A_f\). Conversely these operators regenerate the tensors.
+
+A smooth source has injective heat. Its reached space reduces \(K\), and \(KM_f\HH\subset\HH\) implies \(M_f\HH\subset\HH\) by injectivity on the orthogonal complement. Thus the reached smooth multiplication is exact even when some eigenfunctions are invisible. On the discrete side the following test holds for a fixed identification \(f\mapsto g_f\):
+\[
+ \boxed{\quad U1=1,\qquad PU=UT,\qquad
+       M_{g_f}U-UA_f=L_f,\quad P L_f=0.\quad}
+\]
+One must have an isometry \(U:\HH\to\ell^2(w)\) satisfying these identities and mapping the band as specified. This is necessary and sufficient. Pairing half words forces the isometry and the first two identities. Extending a half word by one multiplication and one step forces the last. Conversely a positive wait kills each residual \(L_f\), so induction yields every tensor. The map is unique on the reached space once the band identification is fixed. The cutoff on each entire competitor must also be checked.
+
+\subsection{A boundary that survives restriction to a band}
+
+If \(P\) is injective, all \(L_f\) vanish. For a single nonconstant smooth real probe this would give \(Uf^j=g_f^j\) for every \(j\). Equality of all moments on bounded ranges identifies the two scalar laws. One law is countably atomic and the other has a nonatomic component on any regular coordinate patch. Hence even this restricted record excludes an injective step. In particular a reversible heat semigroup on the entire discrete space cannot provide such a step.
+
+Allowing every coincident-time tensor leads to the same contradiction even with a kernel. A finite static tensor is different. For a phase with \(|f|=1\), a required bound \(|g_f|\le1\) would force \(L_f=0\) by comparing the two squared norms on each vector. Thus a full phase comparison must allow values outside the unit disk. The sharp lattice constructions do so.
+
+The observable equivalence is a unitary equivalence between the two reached representations, with a precise defect when one asks for more. A full isomorphism of the two probability algebras is impossible. These statements separate the operational conclusion from any claim about all functions on the microscopic sites.
+
+\textit{Proofs.} Chapters 1--5 and the December 26 chapters on the reverse theorem, prescribed graphs and the countable boundary. Prior sources are included in the archive.
+
+\newpage
+\section{General necessary and sufficient conditions for \((n,d)\)}
+
+Fix an abstract record with the unit and cutoff data included. Let \(\mathcal N\) consist of the dimensions passing the discrete test below and \(\mathcal D\) of the dimensions passing the smooth test on the next page. The exact answer is
+\[
+                    (n,d)\in\mathcal N\times\mathcal D.
+\]
+Each nonempty factor is an integer upper ray. Include a site set in a higher-dimensional coordinate plane on one side. On the other take a product with one fixed circle whose first positive energy exceeds the cutoff. The observed functions pull back and every extra mode is invisible. Consequently \(d=4\) is possible precisely when the smooth minimum is at most four. An exact value for the ambient dimension requires an additional minimality or separation condition.
+
+\subsection{The microscopic test}
+
+With an unspecified finite radius it suffices to use sites in \(\Z^n\). Rounding a separated configuration to sufficiently small cubes is injective and preserves bounded displacement. For a specified numerical jump cap, keep each real position in its own cube and impose both metric inequalities directly.
+
+Choose common bounds on jumps \(J\) in lattice units and probe amplitudes \(B\). On finite boxes introduce masses, transition entries and observed basis values. Use a collar large enough for the requested paths. Impose reversibility, row sums on the interior, the band eigenrelations and the observations, allowing for the omitted starting mass only. If the spectral gap at 1 is at least \(\delta\), every clipped coordinate has variance at most \(J^2/(2\delta)\) by the Dirichlet form. After a common translation this gives a second moment bound \(C=n(2+J^2/\delta)\) and a tail bound \(C/(R+1)^2\) outside a radius \(R\) box in the sup norm. The gap follows from the finite observed spectrum and the cutoff.
+
+Require \(P\le\beta I\) off the band by finite matrix tests. To exclude an extra atom at \(\beta\) even when hidden levels accumulate there, bound the complementary diagonal spectral integrals of
+\[
+                          \left(\frac{1+z}{1+\beta}\right)^{2m_j}
+\]
+by \(1/j\) on the first \(j\)-box for some common sequence of integers \(m_j\). On \([-1,\beta]\) these polynomials detect exactly the endpoint atom as the exponent increases. Feasibility at every finite stage, with the same bounds and sequence, yields a single infinite array by compactness. Tightness passes all observations and total mass to it. Zero-mass sites are removed. Conversely restriction of a genuine model gives all these finite tests.
+
+\subsection{What this decides}
+
+The criterion distinguishes existence at a prescribed jump cap from existence for some finite cap. A finite failure at fixed bounds refutes that choice. Quantifying over all possible bounds, endpoint witnesses and smooth completions remains an infinite problem. A general finite algorithm is not implied. \chap{1--2.}
+
+\newpage
+\section{How to recognize a smooth completion}
+
+Start with the reached spectrum of \(H=-\tau^{-1}\log T\). Allow an unknown orthogonal collection of extra eigenvectors strictly above the cutoff. On the resulting Hilbert space seek a nonnegative diagonal operator \(L\) with simple zero and compact resolvent, and a finite commuting tuple of bounded self-adjoint matrices \(P_i\) with cyclic vector 1. The vectors \(P_i1\) must form a basis of the nonconstant part of an initial spectral band, including the observed coordinates. The observed matrices must preserve the reached space and restrict to \(A_f\).
+
+In the joint spectral representation write \(x_i=P_i1\), \(Z\) for the support, and \(\mu\) for the unit vector law. On all coordinate polynomials require
+\[
+       Lp=\sum_i h_i\,\partial_i p-\sum_{ij}B_{ij}\,\partial_{ij}p.
+\]
+Here \(h_i=Lx_i\), and the symmetric matrix \(B\) is fixed by quadratic products. Require smooth extensions near \(Z\), rank at least \(d\) everywhere and a bound \(N_L(E)=O((1+E)^{d/2})\) on spectral count with multiplicities.
+
+\result{Recognition.}These conditions force \(Z\) to be a smooth closed connected embedded \(d\)-manifold. The matrix \(B\) gives its cometric and \(\mu\) has a positive smooth density relative to its volume. Require zero additional drift, equivalently \(h_i=\Delta_g x_i\), to get ordinary normalized Riemannian volume. This yields an exact smooth existence test. Conversely a sufficiently large finite spectral embedding of a smooth realization supplies the matrices and coefficients.
+
+Here is the point at which dimension is forced. Symmetry of the polynomial rule gives the Dirichlet form with coefficients \(B\). Localized high-frequency functions prove positivity. The fields \(\sum_j B_{ij}\partial_j\) have bounded smooth divergence with respect to the unit law. Their short flows preserve its support. In a chart given by \(d\) independent fields, that support has the form of a \(d\)-box times a closed transverse set. If there were arbitrarily many different transverse points, choose \(s\) disjoint transverse bumps. Packing small bumps in the box gives
+\[
+                    N_L(E)\ \ge\ c\,s E^{d/2}
+\]
+for all sufficiently large \(E\) depending on \(s\), with \(c>0\) independent of \(s\). The counting bound excludes this. The local transverse points are isolated. The same flow identities give the smooth positive density.
+
+When the observed functions and their iterated gradient products separate almost everywhere, the reached multiplication algebra itself recovers the weighted base. Every smooth competitor then maps onto it by a Riemannian submersion. A base of dimension \(r\) requires minimum unweighted dimension \(r\) for constant density and \(r+1\) otherwise. Singular quotients can behave differently.
+
+Chapters 1 and 3 turn the smooth tests into finite polynomial systems with common integer choices. They use polynomial approximants for coefficient fields, energy bounds to control matrix tails and cyclic approximation of each basis vector. A version works directly from partial raw transcripts.
+
+\newpage
+\section{Why four torus directions require five lattice dimensions}
+
+Let \(r\) be the rank of the subgroup generated by the frequencies in a full flat torus band. Equivalently, write \(h(k)\) for the Gram rank of half words with \(k\) unit steps and arbitrary band factors. In a Fourier basis each such word is a nonzero scalar times a character whose frequency is a sum of \(k\) observed frequencies. Conversely every such sum occurs. The unit permits padding. Comparing with integer boxes in a basis of the generated subgroup gives
+\[
+                 h(k)\asymp (1+k)^r,\qquad
+                 r=\lim_{k\to\infty}\frac{\log h(k)}{\log k}.
+\]
+This extracts \(r\) from ranks even without marked frequencies. Chapter 5 gives the full recognition test. In the complexified reached space, find the projective lines of normalized unitary observed multipliers. A finite Fourier sum of constant modulus has only one term, as is seen by taking a unique maximal and minimal frequency in a generic direction. These lines must generate orthogonal character lines from 1. Their logarithmic heat multipliers must give a positive definite quadratic form and the observed lines must give the entire indicated cutoff. Under those tests the exact conditions for a flat \(d\)-torus and a local \(n\)-dimensional discrete realization are
+\[
+                         d\ge r,\qquad n\ge r+1\quad (r>0).
+\]
+
+\subsection{Why saturation is automatic through rank four}
+
+Write \(R\) for the cutoff radius in the frequency norm. Choose \(r\) independent observed vectors \(v_i\). For any ambient lattice vector \(x=\sum_i t_i v_i\) in their real span, round each \(t_i\) independently to an adjacent integer \(m_i\), with mean \(t_i\). Then
+\[
+       \mathbb E\left\|x-\sum_i m_i v_i\right\|^2
+         =\sum_i \operatorname{Var}(m_i)\|v_i\|^2
+         \le rR^2/4 .
+\]
+For \(r\le4\) some residual lies in the closed cutoff and hence in the generated subgroup. So does \(x\). At \(r=d=4\) the band therefore separates points, and the torus is determined up to isometry at known time. At rank five the extra coset of \(\Z^5\) shifted by \((1/2,\ldots,1/2)\) is invisible at radius one. The two frequency lattices have different covolumes.
+
+\subsection{The strict lower bound}
+
+A site gives the vector \(h_x=U^*(\mathbf1_x/w_x)\) with mean one. Applying any \(k\) letters \(M_f K\) to this vector uses only rows within \(k\) graph steps by the adjoint identity. Ordered phase words produce both frequency translations of size \(O(k)\) and independent exponential factors whose integer indices have size \(O(k^2)\). Under a uniform \(O(k^r)\) ball bound, interpolation first forces a uniform bound on how many frequencies any row can carry. The constant projection is then recoverable in a uniformly bounded neighborhood of every site. The contradiction comes from counting how often this same subspace must be represented. \chap{8, 16, 62.}
+
+\newpage
+\section{The cost of sharing the same observable subspace}
+
+For a finite set of sites \(S\), write \(E_S=\operatorname{span}\{h_x:x\in S\}\) and \(D(S)=|S|-\dim E_S\). When \(s\) disjoint sets all represent a common \(m\)-dimensional space in their row spans, quotienting by that space gives
+\[
+          D\!\left(\bigcup_{i=1}^s S_i\right)
+                 \ \ge\ \sum_{i=1}^s D(S_i)+(s-1)m .
+\]
+Once every small neighborhood can represent 1, propagation gives each larger neighborhood a common space with dimension at least a constant times its radius to power \(r\). A nested partition at geometric scales adds the losses above. Since \(D(S)\le |S|\), an extra logarithmic cost appears at the critical power. The exact uniform graph-growth criterion for the torus is
+\[
+ \sup_x |B_R(x)|\le C(1+R)^r L(1+R)
+       \text{ is attainable}\quad\Longleftrightarrow\quad
+                       \sum_{j\ge0}\frac{1}{L(2^j)}<\infty
+\]
+for finite nondecreasing \(L\ge1\). Here \(R\) counts support edges. A single logarithm fails and every power of the logarithm greater than one works. The sharper envelopes can be placed in the minimal lattice, but may omit lattice-neighbor bonds.
+
+\subsection{How the upper bound reaches \(r+1\)}
+
+Suppose an orthonormal eigenbasis has nonnegative integer labels in \(r\) coordinates, uniformly bounded multiplicity per label and bounded label change under multiplication by each observed function. Characters have this property. Two independent constructions give positive masses and exact transitions on the full \(a\Z^{r+1}\). A direct construction assigns to each label a profile over auxiliary types. At large radius a dyadic partition combines the base cells. Two coordinates record the scale and radial movement of a cell, and \(r-1\) differences distinguish types on that shell. Each physical location carries only a bounded number of clusters.
+
+A local redistribution of the lowest nonzero type balances the total mass at every location. For interacting labels \(i,j\), the overlap of their unit profiles \(w_i,w_j\) is close to one. In each active cell the conditional third moment is chosen to be
+\[
+                   \frac{\int \phi_p\phi_i\phi_j}
+                        {\langle w_i,w_j\rangle}
+\]
+when the numerator is nonzero and \(p\) is observed. Positivity of a finite covariance correction implements the small change. Averaging at the next step multiplies by the same overlap, restoring the desired coefficient exactly. Positivity of the heat kernel controls the low modes, and the summable heat tail controls the remaining matrices. A separate mass motion keeps all additional modes below the cutoff. Chapters 7--12 give the estimates, and Chapter 75 gives a version with a positive floor on the allowed rates.
+
+\newpage
+\section{What stronger locality or more measurements cost}
+
+\subsection{A common displacement set}
+
+On the full lattice require a single nontrivial finite set \(S\subset\Z^n\) such that \(P(x,x+az)>0\) exactly for \(z\in S\), at every \(x\). The probabilities may vary. For the full-rank four-torus this raises the minimum from five to six. In the upper construction every sufficiently large integer box of displacements is achievable. This leaves the smallest admissible radii open.
+
+For the lower bound the decisive distinction is between a nonzero vector of finite support in the kernel and a general square-summable null vector. At the critical dimension five, a Fourier support argument together with two-layer truncation forces finite-support null vectors. A common finite displacement set cannot have one. Choose an integer linear functional with unique maximum at \(z_*\in S\). If \(y\) is a minimum-height site of a proposed finite null vector's support, the row at \(y-az_*\) sees exactly one nonzero entry of that vector. The row cannot annihilate it. The argument needs the entire lattice. The square case has an elementary proof independent of the number-theoretic input used for arbitrary skew shapes. \chap{79--83.}
+
+\subsection{Only finitely many observations per word}
+
+For a flat \(d\)-torus with an observed lattice basis of phases, put \(q=\lfloor m/2\rfloor\). Match words through \(m\ge2\) observations and all positive integer waits. The minimum possible jump cap in units of the spacing has order
+\[
+ \frac{J_{\min}}a\ \asymp\
+ \begin{cases}
+      q^{d/n-1},& n<d,\\
+      (1+\log q)^{1/d},& n=d,\\
+      1,& n>d .
+ \end{cases}
+\]
+Constants may depend on the geometry, step and band. Gaps 1 and 2 already give the lower orders. A finite construction attains the orders with \(\Theta(q^d)\) sites and uniformly bounded degree. The laws may change with \(m\). A four-dimensional lattice can therefore accommodate any specified finite order on the four-torus by enlarging the jump cap. No single cap works at every order. \chap{62--66.}
+
+\subsection{Compact errors are an additional requirement}
+
+If the residuals \(L_f\) for all first phases must be compact, the working bounds for a four-torus with those phases are \(13\le n_{\min}\le35\). The lower proof uses independence of translated and exponentially weighted heat rows. The upper one uses sparse extensions with frequency-dependent windows. The two bounds received separate proof reviews. Their gap remains open. They do not enter the five- or six-dimensional conclusions. \chap{88--95.}
+
+\newpage
+\section{Curvature, symmetry and the dimensions hidden by a band}
+
+\subsection{Compact normal homogeneous spaces}
+
+For a compact connected group \(G\) acting transitively with metric induced by a bi-invariant metric, let \(J\) stabilize evaluation of the whole band at a base point. The observed orbit is \(G/J\). Its dimension \(r\) is the exponent of unit-step half-word Gram rank growth. An upper estimate follows from the growth of products inside a bounded weight region. The lower estimate follows from the \(r\) independent differentials of the separating orbit coordinates and a polynomial dimension inequality.
+
+The lower proof must cope with multiplicities. A nonzero product between two spectral blocks need not transport every vector. Summing over a complete observed basis and returning along a reversed path gives a positive definite operator on the initial multiplicity space. This permits interpolation of the required blocks. The same repeated-subspace argument then gives \(n\ge r+1\).
+
+For \(1\le r\le7\) the matching upper bound is supported by the independent reviews in this volume. In particular a separating band on \(S^4,\ \mathbb{RP}^4,\ \mathbb{CP}^2\) or \(S^2\times S^2\) requires exactly five dimensions. The argument for closed flat manifolds is separate. It uses the rank of the union of the lifted Fourier supports, even for nontrivial holonomy. Chapters 33--35 give the successive low-dimensional classifications. The general finite-dimensional construction in Chapter 29 uses symmetric tensor representations and has a larger upper bound. A sharp arbitrary-dimensional classification is open.
+
+\subsection{A two-dimensional lattice with smooth minimum four}
+
+In one reached coordinate \(x\), consider the operator on polynomials
+\[
+      Hp=\lambda x p'-\frac{\lambda}{z}(z+1-x^2)p'',
+       \qquad |x|\le\sqrt{z+1},\qquad z\ge3 .
+\]
+The stationary law is the symmetric affine beta law with parameters \(z/2,z/2\). The probe is centered with variance one. Its orthogonal polynomial degrees \(j\) have energies \(\lambda(j+j(j-1)/z)\). Multiplication by \(x\) is tridiagonal, so one integer spectral label suffices and the lattice construction uses two dimensions. The one-dimensional obstruction follows from the return operators of the Jacobi recurrence.
+
+At an extremum of a smooth realization the identity \(|\nabla x|^2=(\lambda/z)(z+1-x^2)\) forces each nonzero Hessian eigenvalue at the maximum to equal \(-\lambda\sqrt{z+1}/z\). The eigenfunction equation then forces exactly \(z\) such directions. Thus \(z\) must be integral and \(d\ge z\). The smooth cap construction attains \(z\), keeping the nonradial spectrum above the observed cutoff. At \(z=4\) the minimum pair is \((2,4)\). Noninteger \(z\) gives no smooth realization.
+
+The same unweighted planar support can serve every integer \(z\ge3\). Within each finite parameter range the masses, probe and band action can even be fixed. Some delayed fourth moments change with \(z\). This is a family of different records. \chap{53--58.}
+
+\newpage
+\section{Why a generic continuum has no finite Euclidean realization}
+
+A property here is generic if it holds on a countable intersection of open dense sets in the smooth metric topology on a fixed closed connected manifold. This supplies no probability distribution and no assertion about a specified symmetric metric.
+
+Put \(\mathcal D_g=\bigcup_{s>0}\operatorname{ran}e^{-s\sqrt H}\). For generic metrics in every dimension at least two, the chapter proofs give algebraic independence for any finite list in \(\mathcal D_g\) linearly independent modulo constants. The step from finite spectral combinations to arbitrary functions in these ranges is essential. A site row can have infinitely many spectral coefficients.
+
+\subsection{The local mechanism}
+
+In dimensions \(d\ge3\) vary the contravariant density in a coordinate patch by
+\[
+  D_N=\sqrt{\det g}\,\big(g^{-1}+N^{-m}\chi A\cos(N\varphi)\big),
+                  \qquad A\,d\varphi=0 .
+\]
+The transverse condition removes the leading differentiated oscillation in the divergence form of the Laplacian. Uniform inverse Poisson bounds on a list of witnesses imply uniform Sobolev estimates through order \(m+2\) for them. In a polynomial identity \(F(u)=0\), the chain rule and testing at the oscillation frequency force
+\[
+                    \sum_{ij}F_{ij}(u)\,du_i\odot du_j=0 .
+\]
+The countable closed-obstruction argument allows the witnesses to change with the metric. No differentiable choice of those witnesses is assumed. A conformal perturbation and the Bochner formula give the surface counterpart. Iterating the chain rule separates total energies. An analytic cosine series in square-root energy handles the infinite tails. Rational independence then separates the monomials.
+
+\subsection{The local rank}
+
+For \(b\) distinct nonconstant eigenprobes put \(p=b+1\) and use the letters \(B_i=M_{f_i}K\), including \(B_0=K\). For a finite-dimensional subspace \(E\), let \(u=\dim(E\cap V)\). Polynomial independence gives
+\[
+                \dim\sum_i B_i E=p\,\dim E-\binom{u}{2}.
+\]
+The only kernel is the alternating square in the observed part. Starting with a nonconstant row the ranks are \(p^k\). From the unit they are \((p^k+p)/2\) at \(k\ge1\). The number of destinations after \(k\) steps is at least this rank. In contrast Euclidean packing bounds it by \((1+2kJ/a)^n\) for fixed jump length \(J\). A sufficiently large finite \(k\) contradicts this for every finite \(n\).
+
+The first-hit calculation also requires every finite vertex separator \(F\) from a root \(o\) to infinity to obey \(\sum_{y\in F}p^{-\operatorname{dist}(o,y)}\ge(1-p^{-1})/2\). Mere exponential volume about one center is insufficient. \chap{36--45.}
+
+\newpage
+\section{How many observations are needed?}
+
+\result{Four.}For every smooth compact source and every prescribed step there is a single realization through four factors at all positive waits on the full line \(a\Z\). The products of two band functions generate a sequence of nested heat-translate spaces. In their orthogonal increments the step is block tridiagonal with bounded block size. A finite low spectral part and a positive mean motion put this compression inside a stochastic matrix. At a finite maximum delay \(D\), the generic minimum number of sites without spatial restrictions is \(b(b+1)D/4+O(1)\) for \(b\) nonconstant simple modes in the complete band. At unbounded waits even one generic square requires infinitely many sites.
+
+\result{Five.}At every fixed positive time a bounded-degree graph suffices for any smooth source. This removes the long-time condition in the first construction. The high multipliers are compressed by orthogonal changes along paths and overlapping spectral windows. The graph used to control stationary mass can grow exponentially. A bounded-jump Euclidean placement in the generic five-factor case remains open.
+
+\result{Six.}Suppose the translates of \(f^2\) span the smooth space densely, as occurs generically. A normalized eigenprobe of the same positive multiplier on a reversible positive semidefinite competitor with simple stationary line is sufficient for the following test. Compare only sixth-order words with gaps
+\[
+                (1,i,b,j,1),\qquad b\in\{2,3\},\quad i,j\in A,
+\]
+where \(A\) is any unbounded subset of positive integers. They determine all positive-gap scalar words up to a common sign. If a spectral gap is present, even the single schedule
+\[
+                         (1,j,2+(j\bmod 2),j^2,1)
+                            \quad(j=1,2,\ldots)
+\]
+works. No distinct-sum assumption or hidden spectral discreteness is needed.
+
+The reason is that sending the long outer delay to infinity exposes the positive spectral measure of the square away from multiplier zero. Its successive largest atoms determine an isometry \(U\) on square translates. The middle delay two gives another isometry \(W\) on propagated triples, while delay three gives \(W^*PW=K\). The two isometries coincide up to sign on \(K f^2\). Equality of projection norms propagates their coincidence under \(K\). Cyclicity then gives coincidence everywhere. A possible kernel of the microscopic step survives, exactly as required by the criterion in Section 2.
+
+\result{Finite refutation.}At given \(n,J,a\), a finite list of observations with up to six factors each already excludes the generic case with positive error tolerance under normalization. The proof uses projected multiplication matrices, measured squared residuals and an average over stationary mass. Sequential truncations remove a common amplitude bound. With the eigenaction and a common gap, a finite sublist of the two-central-delay sixth words alone suffices. The argument gives no practical estimate on the largest delay. \chap{41, 46--52.}
+
+\newpage
+\section{A three-site record that forces at least four smooth dimensions}
+
+This finite example illustrates the distinction between determining a dimension and reproducing the whole continuum record. Start with three sites at \(0,a,2a\) and a single step of duration one in chosen units. The stationary probability, reversible matrix and probe are
+\[
+ w=\frac1{30}(7,16,7),\qquad
+ P=\frac1{960}\begin{pmatrix}352&496&112\\217&526&217\\112&496&352\end{pmatrix},
+       \qquad x=\sqrt{\frac{15}{7}}\,(-1,0,1)^{\mathsf T}.
+\]
+Direct multiplication gives eigenvalues \(1,1/4,1/32\). The probe is centered with variance one and the band through multiplier \(1/4\) is exactly \(\langle 1,x\rangle\). Write \(\eta=1/4\), \(\lambda=-\log\eta\). The fourth word \(C_4(j)\) has all three waits equal to \(j\). The matrix gives
+\[
+      C_4(1)=\frac{29}{448},\qquad
+      C_4(2)=\frac{897}{229376}.
+\]
+
+\subsection{Recovering the dimension from the two numbers}
+
+Set \(W_j=\eta^{-2j}C_4(j)-1\), \(E=-\log(W_2/W_1)\), \(m=W_1^2/W_2\). The values are \(W_1=1/28,\ W_2=1/896,\ E=5\lambda/2,\ m=8/7\). Every smooth candidate with this eigenprobe and normalization must satisfy
+\[
+                    (E-4\lambda/3)m\le4\lambda/3 .
+\]
+To see the equality mechanism, let \(\nu\) be the energy spectral measure of \(v=f^2-1\) for a candidate. Then \(W_j=\int e^{-js}\,d\nu(s)\). Integration by parts gives
+\(\int(s-4\lambda/3)\,d\nu=4\lambda/3\). With \(u=e^{E-s}\) both \(\int u\,d\nu\) and \(\int u^2\,d\nu\) equal \(m\). The inequality \(-\log u\ge1-u\) gives, when \(E\ge4\lambda/3\),
+\[
+ \tfrac43\lambda-(E-\tfrac43\lambda)m
+        \ \ge\ (E-\tfrac43\lambda+1)\int(1-u)^2\,d\nu .
+\]
+For smaller \(E\) the original inequality is strict. Here equality holds, so \(\Delta(f^2-1)=E(f^2-1)\). The product rule forces
+\[
+                   |\nabla f|^2=\frac{\lambda}{4}(5-f^2).
+\]
+The Hessian argument of Section 8 gives exactly four nonzero normal directions at a maximum. A smooth four-dimensional realization exists by Chapter 54. No smaller one exists.
+
+\subsection{The sixth observation distinguishes the systems}
+
+The three-site law matches all words through five factors. The first additional polynomial-degree path is \(0,1,2,3,2,1,0\). At six factors with all waits one it gives the strictly positive excess \(25/154140672\) on the smooth side. The three-site chain therefore certifies a minimum smooth dimension for restricted data and fails the full equivalence test. Chapter 58 gives a countable planar law for all orders. See Chapter 55 and the exact script \texttt{four\_example\_checks.py}.
+
+\newpage
+\section{What survives independent review}
+
+\subsection{What is already known}
+
+Ranking a matrix of concatenated words is classical realization theory. The difference between a finite linear representation and a positive stochastic law is explicit in \href{https://skoge.folk.ntnu.no/prost/proceedings/cdc-ecc05/pdffiles/papers/0862.pdf}{Vidyasagar's account}. \href{https://arxiv.org/abs/1707.06849}{Filipovi\'c, Larsson and Pulido} treat Markov cubature for polynomial processes. \href{https://arxiv.org/abs/1104.1012}{Arendt and ter Elst} recover compact manifolds using an order isomorphism of the heat semigroups. \href{https://arxiv.org/abs/2406.12868}{Schaefer} uses the full indexed triple products of eigenfunctions.
+
+\href{https://arxiv.org/abs/2610.40859}{F\"urst, Hekkelman and Leimbach} establish generic rational spectral independence and independence of finite eigenfunction monomials. \href{https://arxiv.org/abs/2611.03619}{Greilhuber and Speciel} connect the structure of eigenfunction products to flatness and analyticity. These results matter directly. An infinite spectral combination at a microscopic site requires additional estimates. The existence question likewise requires the transition to be positive, local and complete at the stated cutoff. The literature chapter distinguishes these conditions. No priority claim is made.
+
+\subsection{Coverage and open questions}
+
+Six internal reviews examined the general joint tests, the four-dimensional flat and normal homogeneous threshold, the common displacement threshold, the planar example, the generic growth and finite tests, and the principal four- and five-observation constructions. Chapters 97--106 report the individual audits, and Chapter 107 records the corrections. These are research proofs, with finite calculations checking selected mechanisms. They have not undergone external peer review or formal proof verification.
+
+\begin{enumerate}
+\item \textbf{Five factors in Euclidean space.} Four work on a line and six generically exclude all finite Euclidean dimensions. The five-factor construction is on an abstract bounded-degree graph. Decide whether its geometry can be replaced by polynomial growth or whether a new obstruction already operates at order five.
+\item \textbf{One step on less symmetric sources.} Decide when the minimum is the reached algebraic rank plus one. The criterion with a simple reached spectrum in Chapter 4 uses mixed positive times. It leaves the general single-step classification open.
+\item \textbf{More exact multiplication.} Reduce the gap between the lower and upper estimates for compact errors. Determine the sharp lattice threshold above effective dimension seven for general compact normal homogeneous spaces.
+\end{enumerate}
+
+The two incomplete arguments at the end of the proof volume are research directions. In particular the common-displacement threshold for arbitrary flat quotient bands without individually visible phase directions is excluded from the principal claims.
+
+\subsection{Which result to use}
+
+For a given pair of laws use Section 2. For possible dimensions of an abstract record use Sections 3--4. For a full-rank flat four-torus, Sections 5--7 give concrete thresholds. For a generic metric, Sections 9--10 give a finite obstruction for each specified spatial class. The accompanying checkpoint records the exact source files, tests and remaining gaps.
+\end{document}

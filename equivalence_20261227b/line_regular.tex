@@ -1,0 +1,169 @@
+\section{Analyticity in arclength}\label{reg:section}
+
+Write \(Q\) for the space of connected level components in Theorem L, \(s\) for its arclength, \(j(s)\,ds\) for its probability measure and \(f=F(s)\) for the observed eigenfunction of energy \(\lambda>0\). The initial metric is smooth. We will prove analyticity of the one-dimensional data, including at the critical components. The argument uses the small algebraic defect of the row space under one heat step.
+
+\subsection{A pair of heat vectors with prescribed vanishing}
+
+Use the notation \(E_R\) for the span of rows in the radius-\(R\) ball about \(o\), \(d_R=\dim E_R\), \(E=\bigcup_R E_R\) and \(W=KE\). We may complexify. The row relations give \(W\subset E\) and \(fW\subset E\). Put
+\[
+                     p_R=\dim\big(E_R/(E_R\cap W)\big).
+\]
+Since \(E_R+KE_R\subset E_{R+1}\) and \(KE_R\) has dimension \(d_R\), one has \(d_{R+1}-d_R\ge p_R\). These lower bounds are nondecreasing. Summing from any fixed radius and using the assumed finite liminf gives
+\begin{equation}
+        \dim(E/W)=\sup_R p_R
+             \le \left\lfloor\liminf_{R\to\infty}
+                          \frac{|B_R(o)|}{R}\right\rfloor<\infty .
+                                                            \label{reg:codim}
+\end{equation}
+Consequently \(W_*=\{u\in W:fu\in W\}\) has finite codimension in \(W\), since it is the kernel of \(u\mapsto fu\bmod W\) from \(W\) to \(E/W\).
+
+The space \(W\) approximates every smooth reached function in every smooth seminorm. Indeed finite spectral truncations converge in these norms by elliptic regularity. Each such truncation is \(K\) applied to a vector in \(\mathcal H\). Approximate that vector in \(L^2\) by elements of the dense row span \(E\) and use heat smoothing. In particular the finite jet image of \(W\) along any one of the normal geodesics used in Theorem L contains the jets of all polynomials in \(f\). The jet image is a linear subspace of a finite-dimensional space and hence closed.
+
+Fix any point of \(Q\) and write \(f_*\) for the value there. In arclength \(F-f_*\) vanishes to order one or two. The powers of \(F-f_*\) therefore give jet images of unbounded dimension as the jet order increases. Take a jet order for which the image of \(W\) has dimension greater than \(\dim(E/W)+2\). Imposing membership in \(W_*\) and vanishing of the value and first derivative still leaves a nonzero jet. We have proved that at every chosen point there is \(u\in W\), of some exact finite order \(r\ge2\), with \(fu\in W\). This choice allows common zeros of the vectors in \(W_*\).
+
+\subsection{The differential system at a critical or regular point}
+
+\result{Theorem RL.}The function \(F\) is real analytic in arclength. Every vector of \(e^{-\sigma\Delta}\mathcal H\), for any fixed \(\sigma>0\), is analytic in the same coordinate. At interval ends these functions extend evenly. The density \(j\) is positive and real analytic in the interior. At an interval end of normal rank \(k\), in distance \(s\) from the end, one has
+\begin{equation}
+                j(s)=s^{k-1}J(s^2),\qquad J(0)>0,
+                                                       \label{reg:density}
+\end{equation}
+with \(J\) real analytic near zero.
+
+\result{Proof.}At the chosen point take a smooth coordinate \(x\) centered at zero, signed at an interior point and one-sided at an interval end, such that
+\[
+             f=f_*+\varepsilon x^h,\qquad
+                h\in\{1,2\},\quad \varepsilon\in\{-1,1\}.
+\]
+At a regular point use \(h=1\). At a critical point factor the exact second-order zero in signed arclength and take a square root of the remaining positive factor after choosing the sign. At a reflecting end the smooth even extension permits \(x\) to be chosen odd. Set \(a=(dx/ds)^2>0\). In this proof primes temporarily denote \(x\)-derivatives. The positive basic Laplacian has principal part \(-a\,\partial_x^2\), and \(Lf=\lambda f\) determines its drift on the punctured coordinate interval:
+\begin{equation}
+              Lw=-a w''+
+                    \left(\frac{(h-1)a}{x}
+                      +\frac{\varepsilon\lambda f}{h x^{h-1}}\right)w'.
+                                                       \label{reg:operator}
+\end{equation}
+Choose \(u\) as above and set \(v=x^h u=\varepsilon(f-f_*)u\). Both are heat vectors in \(W\). For \(w=u,v\) write \(w_\ell=L^\ell w\), \(\ell\ge0\), using the actual smooth basic representatives of the Laplacian powers. The product rule gives
+\begin{equation}
+         x^h u_1+\varepsilon\lambda f u_0-v_1
+                      =2h a x^{h-1} u_0'.                    \label{reg:product}
+\end{equation}
+Its right side has exact order \(r+h-2\). Dividing out this zero will give the unknown coefficient \(1/a\) as an analytic expression in normalized variables.
+
+Put \(r_u=r,\ r_v=r+h\), and define
+\begin{equation}
+ \begin{aligned}
+       n_\ell^w&=\max(r_w-2\ell,0),&
+       e_\ell^w&=\max(n_\ell^w-1,0),\\
+       X_\ell^w&=x^{-n_\ell^w}w_\ell,&
+       Y_\ell^w&=x^{-e_\ell^w}w_\ell'.
+ \end{aligned}                                             \label{reg:jets}
+\end{equation}
+These variables are smooth through zero. Indeed \eqref{reg:operator} lowers a vanishing order of at least two by at most two, and all iterates are smooth along the chosen geodesic. Now let
+\begin{equation}
+ \begin{aligned}
+    D&=X_1^u+\varepsilon\lambda f x^{2-h}X_0^u-X_1^v,\\
+    Z&=D^{-1},\qquad H=1/a=2hY_0^u Z .
+ \end{aligned}                                            \label{reg:inverse}
+\end{equation}
+Here \(D\) is the left side of \eqref{reg:product} divided by \(x^{r+h-2}\). In particular \(D(0)\ne0\), and we use a smaller closed coordinate interval on which \(Z\) is smooth.
+
+Suppress the superscript \(w\) within a single sequence. Substitution of \eqref{reg:jets} in \eqref{reg:operator} gives
+\begin{equation}
+ \begin{aligned}
+  xX_\ell'&=-n_\ell X_\ell+x^{1+e_\ell-n_\ell}Y_\ell,\\
+  xY_\ell'&=\left(h-1-e_\ell+
+                  \frac{\varepsilon\lambda}{h}f H x^{2-h}\right)Y_\ell
+                       -x^{1+n_{\ell+1}-e_\ell}H X_{\ell+1}.
+ \end{aligned}                                             \label{reg:system}
+\end{equation}
+The exponents of \(x\) are nonnegative integers. Include \(x\) itself as a variable satisfying \(x\,\partial_x x=x\), and use \(xZ'=-Z^2(xD')\) with \eqref{reg:system} substituted into the derivative of \eqref{reg:inverse}. Since \(f=f_*+\varepsilon x^h\), all the resulting right sides are polynomials, with uniformly bounded degrees, coefficients and numbers of terms. The only reciprocal introduced is that of a function nonzero at the point under consideration.
+
+\subsection{Derivative estimates through the singular point}
+
+Choose an integer \(J_0>r+h+2\). Give \(Y_\ell\) weight \(\max(\ell-J_0,0)\), \(X_\ell\) weight \(\max(\ell-J_0-1,0)\), and \(x,Z\) weight zero. For \(\ell>J_0\) use the ordinary equation \(X_\ell'=Y_\ell\) in place of the first equation in \eqref{reg:system}. Every other equation has the form \(xU'=P_U\). If \(U\) has weight \(b\), each monomial of \(P_U\) has at most one positive-weight factor and that factor has weight at most \(b\). In particular \(X_{\ell+1}\) has exactly the weight of \(Y_\ell\). The ordinary equations increase the weight by one on the right.
+
+For any fixed \(k\), the \(C^k\) norms of \(w_\ell,w_\ell'\) on this interval are at most \(C_k B_0^\ell\ell!\) with \(B_0\) independent of \(k\). Indeed reserve half the heat time for smoothing into \(C^{k+1}\) on the original manifold and use
+\[
+             \sup_{\nu\ge0}\nu^\ell e^{-\tau\nu/2}
+                                      \le \ell!(2/\tau)^\ell
+\]
+on the other half. Restricting along the fixed geodesic and changing smooth coordinates costs a constant for each \(k\). Only finitely many initial variables have nontrivial rescalings in \eqref{reg:jets}. Choose \(B>\max(1,B_0)\). The bounded difference between \(\ell\) and the weight in these sequences introduces at most polynomial losses in \(\ell\), absorbed by this choice of \(B\).
+
+We claim that for every variable \(U\) of weight \(b\),
+\begin{equation}
+          \|U^{(k)}\|_\infty
+                 \le C A^k B^b\frac{(k+b)!}{(k+1)^2}
+                                      \qquad(k\ge0) .          \label{reg:majorant}
+\end{equation}
+Fix \(C\ge1\) for \(k=0\). For any \(A\ge1\) and each fixed \(k\), the supremum \(M_k\) of the ratios of left to right over all variables is finite by the preceding fixed-order estimates. Suppose \eqref{reg:majorant} holds through order \(k-1\). By Leibniz's rule and
+\[
+ \binom{k}{i}i!\,(k-i+b)!\le(k+b)!,
+ \qquad
+ \sum_{i=0}^k\frac{1}{(i+1)^2(k-i+1)^2}\le\frac{16}{(k+1)^2},
+\]
+the norm of \(P_U^{(k)}\) is at most \(C_*\max(1,M_k)\) times the right side of \eqref{reg:majorant}, with \(C_*\) independent of \(k,\ell,A\). The sum bound follows by splitting at \(k/2\). In a product, retain the possible positive-weight term as the weighted factor in each application of the convolution bound. Only one factor can receive all \(k\ge1\) derivatives, which accounts for the linear dependence on \(M_k\).
+
+Differentiating \(xU'=P_U\) gives \(x(U^{(k)})'+kU^{(k)}=P_U^{(k)}\). Integration along \(tx\), \(0\le t\le1\), yields
+\[
+                    U^{(k)}(x)=\int_0^1 t^{k-1}P_U^{(k)}(tx)\,dt .
+\]
+This gains \(1/k\) even at zero. In the ordinary equations \(X_\ell'=Y_\ell\) the estimate at order \(k-1\) gives a ratio at most \(4B/A\) by the weight shift. Therefore
+\[
+              M_k\le\max\left\{\frac{4B}{A},
+                               \frac{C_*}{k}\max(1,M_k)\right\}.
+\]
+Choose \(A\ge4B\) large enough for \eqref{reg:majorant} at the finitely many orders \(k\le2C_*+1\). Finiteness of the fixed-order suprema permits this choice. The displayed inequality then gives \(M_k\le1\) successively at all higher orders. This proves \eqref{reg:majorant}.
+
+The weight-zero variables are analytic by Taylor's formula, with one-sided analytic extension at an endpoint. In particular \(H=1/a\) is analytic by \eqref{reg:inverse}. Since \(ds/dx\) is one of the two analytic signs of \(\sqrt H\), the coordinate \(x\) and the function \(F\) are analytic in arclength. To treat any additional vector \(w\in e^{-\sigma\Delta}\mathcal H\), include its iterates in \eqref{reg:system} with \(n_\ell=e_\ell=0\) throughout. Its smooth basic representatives exist by spectral reduction, and the same argument applies with \(B_0\) enlarged to account for \(2/\sigma\). Evenness at the ends follows from smoothness on the normal geodesic and the identification of opposite directions there.
+
+Return to arclength derivatives. Away from critical points,
+\begin{equation}
+                      \frac{j'}{j}=-\frac{F''+\lambda F}{F'} .
+                                                            \label{reg:drift}
+\end{equation}
+At a critical component of rank \(k\), the residue at the simple zero of \(F'\) is \(k-1\), since \(F''=-\lambda f_*/k\) there. At an interior two-sided critical component \(k=1\), so the pole is removable. Continuity of the positive density gives the same analytic solution on both sides. At an endpoint, after subtracting \((k-1)/s\) the remaining analytic part of \eqref{reg:drift} is odd by evenness of \(F\). Integration gives \eqref{reg:density}. \(\square\)
+
+\section{The effective quotient of the scalar observation}\label{reg:effective}
+
+The component space \(Q\) need not yet describe the reached space exactly. Distinct components with the same scalar value can give identical observations. The preceding analyticity determines precisely which identifications persist.
+
+If \(Q\) is an interval of length \(L_0\), double it to a circle \(S\) of length \(2L_0\), extending \(F\) by even reflection across the endpoints. Extend the density by the same reflection with a factor \(1/2\) for probability normalization. If \(Q\) is a circle, take \(S=Q\) with its original density. Denote the resulting density by \(\rho\). On \(S\), \(F\) and \(\rho^2\) are analytic by Theorem RL. The square is used because \(\rho\) itself can involve an absolute-value power at a doubled end. In the interval case the basic space identifies isometrically with the subspace of \(L^2(S,\rho\,ds)\) fixed by the doubling reflection.
+
+Let \(\Gamma\) be the group of arclength isometries of \(S\) preserving \(F\) and \(\rho\). It is finite, since the image of one fixed point must lie in a finite level of the nonconstant analytic \(F\), and that image and the orientation choice determine the isometry. In the doubled case \(\Gamma\) contains the doubling reflection.
+
+\result{Theorem RQ.}For the single observed eigenfunction and the unit,
+\begin{equation}
+                    \mathcal H=L^2(S,\rho\,ds)^\Gamma .
+                                                        \label{reg:invariants}
+\end{equation}
+The effective base \(S/\Gamma\) is a circle of positive analytic density or a closed interval with positive analytic interior density and endpoint behavior \eqref{reg:density}. Its heat operator is that of the corresponding weighted arclength Laplacian with smooth even representatives at the interval ends. Every reached eigenvalue in the interval case is simple. On the effective circle, \(F\) has no nonidentity arclength symmetry. On the double of the effective interval it has no nonidentity rotational symmetry.
+
+\result{Proof.}First, every isometry preserving \(F\) automatically preserves \(\rho\). On an arc avoiding the finitely many critical points and zeros of both densities, the equation \eqref{reg:drift} implies that the transformed density is proportional to \(\rho\). Indeed the pullback along a translation or reflection satisfies the same eigen-equation for \(F\). Analytic continuation of the squared densities then gives proportionality on the whole circle, and probability normalization fixes the factor.
+
+The invariant space contains the unit and is preserved by multiplication by \(F\). To check heat invariance, average a smooth basic eigenfunction over \(\Gamma\), using its even extension in the doubled case. On the open arcs avoiding the endpoints and their finitely many images, each transform satisfies the same eigen-equation since both the metric and the density are preserved. The average is smooth on \(S\) and, when applicable, even at each doubled end. It therefore lifts to a smooth function on the original manifold by the radial charts of Theorem L. Its equation extends by continuity. Thus group averaging, the orthogonal projection onto the invariants in the basic space, preserves every basic eigenspace and commutes with heat. This proves inclusion of the reached space in the right side of \eqref{reg:invariants}. The argument uses the original basic operator and needs no additional choice of a domain across a zero of the doubled density.
+
+For the other inclusion consider the two multipliers given by
+\[
+                            (F,(F')^2).
+\]
+The second is the actual gradient-square multiplier of Theorem L. The reached space reduces both, so it contains all bounded Borel functions of this pair applied to the unit. We show that the pair separates the \(\Gamma\)-orbits on a conull subset of \(S\).
+
+Remove the finitely many critical values of \(F\). Over each remaining open interval in the range there are finitely many analytic inverse branches. If two branches give equal squared gradients on a set of values of positive measure, equality holds throughout the interval by analyticity. Their inverse derivatives then agree up to a fixed sign, as each is continuous and nonzero. In arclength lifts the branches differ by one translation or reflection. The corresponding isometry of \(S\) preserves \(F\) on an arc and hence everywhere, so belongs to \(\Gamma\) by the first part of the proof. For every other pair of branches the coincidences form a discrete set in the value interval. Taking all such pairs, and restoring the finitely many critical levels as exceptions, loses only a null set. Its \(\Gamma\)-saturation is still null.
+
+On the quotient by this finite group, compact subsets of the injectivity set exhaust its measure by regularity of the pushed-forward measure. The inverse from the pair image of each such compact set is continuous, so the pair generates the entire quotient measurable algebra modulo null sets. Bounded functions there are dense in the invariant \(L^2\) space. This proves \eqref{reg:invariants}.
+
+\subsection{Arclength, symmetry and the endpoint domain}
+
+Divide \(S\) first by the subgroup of rotations of \(\Gamma\). The resulting arclength circle has no nonidentity rotation preserving \(F\), since each such rotation lifts to one on \(S\) and all such lifts were already included. The image of \(\Gamma\) on this circle is either trivial or generated by one reflection. In the former case we obtain the effective circle and no reflection preserving \(F\) can remain, by the same lifting argument. In the latter case the quotient is an interval, and the circle just obtained is its double. The effective probability density is the sum over the sheets in these local arclength coordinates. All zeros of the original \(\rho\) are fixed by a reflection in \(\Gamma\), so they can only project to interval ends. At each such end the density retains \eqref{reg:density} up to a positive constant. A regular reflection fixed point contributes \(k=1\), since the positive density there is even. In particular a circle quotient has strictly positive analytic density.
+
+Smooth invariant functions descend to smooth arclength functions, even at interval endpoints. Conversely every smooth function on the effective base with this evenness condition lifts to a smooth basic function on the original manifold by reflection and the normal charts. On these functions the differential expression in the interior is
+\[
+                    Lv=-v''-(j_{\mathrm{eff}}'/j_{\mathrm{eff}})v',
+\]
+where \(j_{\mathrm{eff}}\) denotes the effective density. These functions form an operator core because they contain the full reached eigenbasis, by heat smoothing and the projection argument. The identification thus gives the reached self-adjoint operator, including its domain.
+
+At an interval end an eigenfunction of energy \(\nu\) is smooth and even, with \(j_{\mathrm{eff}}v'\to0\). Integrating \((j_{\mathrm{eff}}v')'=-\nu j_{\mathrm{eff}}v\) and using \eqref{reg:density} yields, for small \(s\ge0\),
+\[
+          |v'(s)|\le C\nu s\,\sup_{0\le t\le s}|v(t)|.
+\]
+If \(v(0)=0\), one more integration forces \(v\) to vanish on a small interval. Ordinary uniqueness in the interior gives \(v=0\) everywhere. Thus the value at one endpoint determines the eigenfunction, proving simplicity. \(\square\)

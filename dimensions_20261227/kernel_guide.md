@@ -1,0 +1,16 @@
+# Reading guide for the multiplier error results
+
+For the final existence statement read [KT and KTQ](kernel_anytime.md). The complete proof is organized in three notes in the following dependency order.
+
+1. [K](kernel_sparse.md) defines the coefficient problem, proves the weighted Gram and Hermitian completion formulas, and establishes bounded-degree existence. K-local in Section 9 is the first, weaker lower bound and can be read by itself.
+2. [KL](kernel_lattice.md) replaces the exponentially branching part by equal-state recombination and integer coordinates of bounded displacement. It uses the moving cells and exact conditional head balance from [D1 and D2](duality_max.md). KL-log supplies two-dimensional routing per frequency coordinate for the wider windows.
+3. [KT](kernel_anytime.md) changes the low coefficients and boundary overlaps, and proves the lattice result for arbitrary specified positive heat times. Its Section 6 transfers the result to finite flat quotients without any action on the lattice sites.
+
+All upper bounds require only one motion at the specified time. They give a positive probability on the entire lattice, every nearest-neighbor edge and every loop, bounded jump length, a complete matching cutoff, and all strictly positive integer gaps. The constants may depend on the dimension, metric, cutoff and time. Coincident times are outside the equality.
+
+For a flat d-torus with a basis of phases the unrestricted Euclidean minimum is d+1 by C6 and GM or D. Compactness of all first-phase multiplier errors forces at least 3d+1, by KF. KT gives compactness and the weak Schatten class of index d for n at least 8d+3. It gives all Lorentz classes of first index d and secondary index strictly greater than one, simultaneously, for n at least 9d+4. For d equal to four the two upper bounds are 35 and 40, with necessity at least 13 in either case. The threshold for compactness is not known exactly.
+
+The finite numerical checks are [the reservoir solver](kernel_checks.py), [the local circuit and recombination](kernel_lattice_checks.py), and [the angular law](kernel_anytime_checks.py). They test finite algebraic pieces of the arguments. Infinite-dimensional existence relies on the proofs.
+
+For lower bounds use [K-plus](kernel_lower.md) for the elementary 2d+1 exponent and [KF](kernel_freedom.md) for the full 3d+1 exponent by shifted heat rows. [KM](kernel_mixed.md) then gives d+2r+1 for partial compactness and a positive density of erased directions below that exponent. In particular in the first admissible Euclidean dimension d+1 every comparison has uniformly Fourier-sparse site rows. [The exact checks](kernel_freedom_checks.py) cover finite exponents and degree calculations, not the infinite algebra.
+The stronger [affine support theorem KP](kernel_planes.md) classifies lifted frequency supports using fixed rational directions. Dimensions d+1 and d+2 force uniformly bounded row-support sizes. Below 3d+1 the same conclusion holds for every cometric with rationally independent upper-triangular entries. This refinement invokes [Evertse, Schlickewei and Schmidt, Theorem 1.1](https://arxiv.org/pdf/math/0409604#page=2) for general cometrics. The square-torus argument is elementary. Neither KF nor KM uses that external theorem.

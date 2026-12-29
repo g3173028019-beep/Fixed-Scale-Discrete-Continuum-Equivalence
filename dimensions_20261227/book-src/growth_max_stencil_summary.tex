@@ -1,0 +1,52 @@
+\chapter{A common finite stencil costs exactly one more lattice dimension}\label{ch:growth_max_stencil_summary}
+
+27 December 2026. Continuation of GU and the earlier growth results. Assume a fixed nonzero lattice spacing and a fixed positive heat step. Compare the unit, inner product, restricted transition and every stationary word with strictly positive integer gaps. The identification must work simultaneously on the full band and at all lengths. The following integer thresholds apply to a flat torus with independent visible character directions spanning dimension \(d\), including skew metric shapes. The same conclusions hold for the specified complete flat quotient examples admitting \(d\) independent real cosines. For a general full torus cutoff use its generated frequency rank \(r>0\) in place of the ambient dimension.
+
+{\def\LTcaptype{none} % do not increment counter
+\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.79}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2099}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Required microscopic structure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Least integer \(n\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Uniformly separated, bounded-jump Euclidean set, or the full lattice with every nearest-neighbor bond and possibly variable longer moves & \(d+1\) \\
+Full lattice with one common nontrivial finite set of allowed displacements at every site & \(d+2\) \\
+Abstract support graph with uniform \(O(R^n)\) balls and no nonzero finitely supported null vector & \(d+2\) \\
+Vertex-transitive support, including an abelian Cayley graph with a finite internal factor, measured by uniform \(O(R^n)\) growth & \(d+1\) \\
+\end{longtable}
+}
+
+Thus the full-rank four-torus needs \textbf{five} lattice dimensions with variable longer moves and \textbf{six} with a common stencil. At six dimensions every sufficiently large prescribed integer box occurs as the exact displacement set, including either parity of each radius. This is a support requirement; the entries and stationary weights must still be spatially inhomogeneous. The construction has all nonzero probabilities bounded below at the chosen box and analytic rate extensions with arbitrarily small prescribed finite-order variation. It gives the full low spectral cutoff and one isometry for mixed-time words. Full instantaneous multiplication remains excluded.
+
+\section{Proof map}
+
+For the primary four-torus claim, the shortest route is GA §§2--3 for the line cover, GK §§2--3.1 and 4 for compact null vectors, then GB for the common box. GK §3.1 is an alternate direct proof of the line step for every \(d\ge2\); it uses only a transverse coordinate and the ordinary one-variable polynomial root bound. For the square torus even the line cover can use GU10\textquotesingle s elementary rational-shape proof. In dimension one use the two-slope argument in GU8.
+
+\begin{itemize}
+\tightlist
+\item
+  \hyperref[ch:growth_max_stencil_all]{GA} removes the rationality hypothesis in GU9. At a rational lattice slice with \(D\)-normal lattice of rank \(d-h\), use only this normal lattice for shifts and for a positive-definite interpolation matrix. The \(R^{d-h}\) tested shifts and \(R^{2h}\) monomials force a dependence when \(h\ge2\) at critical growth. \href{https://arxiv.org/pdf/math/0409604\#page=2}{Evertse--Schlickewei--Schmidt, Theorem 1.1} bounds nondegenerate tuples after splitting vanishing subsums, independently of the row\textquotesingle s coefficients. This confines support to uniformly many directions of rank at most one. It works with arbitrary real heat forms. Rational shape also has the purely elementary argument in GU9.
+\item
+  \hyperref[ch:growth_max_stencil_kernel]{GK} proves a stronger lower bound than the common-stencil test. With a bound \(O(R^{d+1}L(R))\) for nondecreasing finite \(L\ge1\), realizability \textbf{without} a finitely supported null vector is equivalent to \(\sum_{k\ge0}1/L(2^k)<\infty\). Failure forces compact null vectors in every ball of one fixed radius and a positive lower density of independent local null directions. Its §7 gives positive density of changes in each generic extremal jump of a critical-dimensional realization. The upper direction uses GE with one added integer line carrying a unique extreme vertical jump. The lower proof uses GA3 and either transverse arrays or the determinant argument \hyperref[ch:growth_max_uniform_rows]{GU8}.
+\item
+  \hyperref[ch:growth_max_stencil_box]{GB} proves the matching upper bound with an actual common box. Begin with \hyperref[ch:growth_max_uniform]{GU} at half the specified time before its final placement. Each finite internal label becomes a residue in one additional integer coordinate. The copy variable has a two-sided geometric probability. Directed cycle flows give the exact available interval for each ordered residue pair while preserving the copy marginal and a small complementary norm. The final \(W^*W\) is positive semidefinite, with the exact requested box of displacements. No support approximation or limiting lattice is used.
+\item
+  \hyperref[ch:growth_max_stencil_commutation]{GJ} proves that hidden-sector commutation, available in GU, is impossible on a full-rank common stencil for an entire time interval with uniform range. A commuting finite-range operator vanishing on a sufficiently large patch vanishes on expanding tubes in each exposed direction, so the local commutant has finite dimension. A pairwise commuting family of finite-range transitions has rational rank of its times at most \(n\), even with separate propagation bounds. GB\textquotesingle s mixed positive-gap words are unaffected by this distinction.
+\item
+  \hyperref[ch:growth_max_stencil_cosines]{GX} improves the ordered real-cosine diagonal filter cost to the optimal order \(\sqrt l\). It attains arbitrary spatial shifts of size \(O(R)\) and weighted sums \(O(R^2)\) in the invariant Weyl sums at length \(O(R)\). \hyperref[ch:growth_max_stencil_cosine_kernel]{GXC} transfers GK to independent visible real cosines. In dimension at least two its transverse zero-pair argument bounds occupied points on each of the remaining rational lines without needing GU8\textquotesingle s two-slope determinant. Dimension one still uses that argument.
+\item
+  \hyperref[ch:growth_max_stencil_cayley]{Cayley symmetry} shows why vertex-transitivity is weaker than a common Euclidean displacement set. It gives the orderable-group obstruction, a matching example with a finite internal factor, and a necessary singularity condition on the extreme intercell blocks.
+\end{itemize}
+
+\section{Scope of verification}
+
+The \textit{script} and \textit{output} use exact rational and symbolic arithmetic. Checks include an irrational metric with \(h=2>\dim V=1\), a two-slope determinant including a nonzero line offset, 936 infinite geometric line rows and reversals using all relevant directed cycles, and two finite ranges of the unrolling law with both odd and even radii. For the latter the code computes 36 complete rows of \(W^*W\) for each of two boxes, checks all displacements, detailed balance on the sampled starting pairs and exact action on copied inputs. Those checks use a small nonreversible internal law to isolate the lift identity, not a finite truncation of the continuum protocol. The final tests check exposed paths, a skew sublattice residue bound, 850,174 ordered cosine index cases, the accelerated diagonal schedule through index 10,000 and a transverse-array reconstruction.
+
+These tests support individual finite identities. The infinite conclusions use the written proofs, including the explicit external finite-rank theorem in the irrational case. No proof-assistant verification, priority or minimal feasible box radius is claimed. An arbitrary quotient band lacking the specified real directions does not inherit the lower bound merely from its ambient dimension.

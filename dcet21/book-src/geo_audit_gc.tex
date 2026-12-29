@@ -1,0 +1,130 @@
+\chapter{Smooth calibrations, the surviving torus and the holonomy of the averaged metric}\label{ch:geo_audit_gc}
+
+\textbf{Verdict.} \hyperref[ch:lead_calibration]{GC} passes the checks on hypotheses for AS and HS1, the compact action, the smooth product and the iterated cometric average. In particular no new finite-spectrum assumption on the averaged metric is needed. The original observed functions may become unrelated to its Laplace eigenfunctions. The geometric frequency hypothesis is rebuilt in the appropriate form. I supply the details of the transitions below, and in Sections 5--7 prove an additional conclusion about the same action on the final product cover. In codimension two the new fiber metric has a sharply restricted form whenever the parallel-translation holonomy is infinite.
+
+\section{1. Which hypotheses of AS survive}
+
+Let \(u=(u_1,\ldots,u_d)\) be the smooth tuple on the original compact manifold of GC. Fix a common finite bound \(K\) for the number of distinct \textbf{vector} terms of \(u(\gamma(t))\). If the initial bounds were stated separately for the scalar components, use their sum. The argument also preserves each scalar bound by applying it separately to the corresponding component.
+
+For the first application of \hyperref[ch:audit_singular]{AS} the required inputs are a real analytic atlas, analytic metric and tuple and finite geodesic expansions of
+
+\ResearchDisplay{}{%
+(u,a),\qquad a=\det(\Gamma_g(u_i,u_j)).
+}
+
+The Poisson-bracket lemma GC1 gives the last assertion since each \(\Gamma_g(u_i,u_j)\) is admissible, and the determinant only involves finitely many sums and products. The rank condition gives \(a>0\) somewhere, and a nonempty open zero set would contradict continuation of \(a\) on a geodesic meeting both sets. The radial analytic representation from AQ uses smoothness at the initial point, polynomial initial jets and the convergent entire scalar expansions. Normal coordinates at any point thus give analytic expressions for \(u\) and the entries of its gradient Gram matrix. On the dense regular part, inversion of the coordinate differential gives every metric coefficient as a quotient of analytic functions with nonzero denominator germ. Smoothness of that quotient is known independently, so local analytic division gives an analytic metric at singular points as well. The transitions are analytic local isometries. In particular the assumptions of AS hold. This use of AQ invokes only its normal-coordinate argument. Neither the finite quotient conclusion of AQ nor spectral support for the new metric is part of AS.
+
+All these hypotheses pull back to a connected finite Riemannian cover. Every lifted geodesic projects to an original geodesic with unchanged affine time. The Gram determinant pulls back and the full-rank locus is nonempty on the cover. The set of geometric inputs therefore suffices directly for AS on the cover with group \(\mathbb Z^b\). In \hyperref[ch:hom_audit_as]{HS1} the required dynamical conclusions are the bounded deck-displacement error and recurrence of trajectories with regular initial point. AS proves both for these finite covers. HS1 supplies a continuous Lipschitz calibration field at all points by approximating the calibrated velocities over the dense regular set. It does not require that every velocity of maximal drift at a singular point be recurrent or itself calibrating. In GC the drift equation is solved uniquely only over regular points before taking closure of the graph. This is the correct quantifier.
+
+The definability step requires a finite list for the possible integral drift matrices in the generic phase descriptions. The uniform length bound of AS §3 gives this on the fixed compact cover, since each length-bounded loop has bounded integral coordinates under a fixed smooth classifying map. The number of admissible phase bases and the clearing powers for the finite covers is uniformly bounded on the finitely many regular components. One can treat the exceptional numerical relations by approximation. On the regular open locus ordered simple frequencies are definable from analytic jets and real-root selection. Membership of the continuous displacement in the finite list of linear expressions persists there by taking limits, and graph closure recovers the other states. A continuous selection from a finite list of definable functions is definable in this case by a finite cell partition fixing all equalities among candidates. This makes no use of a definable condition expressing rational independence of frequencies.
+
+\section{2. The action and the drift period matrix}
+
+Use the smoothness and uniform derivative conclusion of GC §§4--6. Let \(\phi_t\) be one normalized calibration flow. The smooth metric
+
+\ResearchDisplay{}{%
+g_{\rm aux}=\lim_{j\to\infty}\frac1{T_j}
+                         \int_0^{T_j}\phi_t^*g\,dt
+}
+
+exists along a sequence \(T_j\to\infty\), by a diagonal compactness argument for tensor derivatives on the compact manifold. Uniform bounds for both signs of time bound the smallest eigenvalue of every integrand away from zero. The limit is positive and invariant under each fixed \(\phi_s\), since the endpoint pieces after translating the integration interval have uniformly bounded norms of every order and total length at most \(2|s|\). The closure \(T\) of the one-parameter subgroup in \(\operatorname{Isom}(M,g_{\rm aux})\) is thus a compact connected abelian Lie group. It is a torus acting effectively and smoothly. Every element preserves the original calibration form \(\alpha\) by continuity from \(\mathcal L_V\alpha=0\), and preserves its generating field \(V\) by commutativity.
+
+The comparison with the phase torus also works without immersion everywhere. For the fixed finite-frequency list of \(u\) in (GC4) discard the identically zero vector amplitudes. For each remaining \(\lambda\), the coefficient function \(C_\lambda\) is a nonzero eigenfunction of \(\phi_t^*\) with factor \(e^{it\lambda}\). This follows by shifting the argument of the signal and uniqueness of its finite decomposition. The factor extends continuously to \(T\) by evaluating some nonzero coefficient at one point of the domain where the coefficient is nonzero. The joint homomorphism from \(T\) onto the closure of the phases has kernel preserving \(u\). A regular value in the image exists by Sard and the open image of a regular chart. Its compact fiber is discrete, hence finite. The kernel acts faithfully on that fiber, since an element fixing one point there fixes a neighborhood by local injectivity and hence the entire connected manifold as an isometry of \(g_{\rm aux}\). Thus the kernel is finite. This argument uses a regular \textbf{value}, not just an arbitrarily prescribed regular point.
+
+Choose a unit stable boundary vector \(z\) with rationally independent coordinates in the \(\mathbb Z^b\) marking and one normalized supporting class. The strict convexity conclusion and the calibration property of HS1 make the calibrated drift \(z\) everywhere. Indeed for each regular point a calibrated velocity has drift \(z\) and uniqueness identifies it with \(V\). The same follows everywhere by continuity. For \(b=0\) no such choice is necessary. Write \(T=\mathbb R^q/\mathbb Z^q\), and let \(B:\mathbb Z^q\to\mathbb Z^b\) be the homomorphism on fundamental groups of an orbit map \(t\mapsto t\cdot x\). Its matrix is independent of the base point, by a path between base points and abelianness of the target. If \(v\) generates the calibration flow in these torus coordinates, the lift of its orbit under a classifying map to \(\mathbb T^b\) has displacement \(tBv+O(1)\). This follows from the bounded periodic remainder of a lift of a map between tori. Therefore \(Bv=z\), so \(B\) has rank \(b\). Otherwise an integral nonzero row would annihilate \(z\).
+
+\section{3. The finite product cover, including its action}
+
+Select a coordinate \(b\)-subtorus \(T_0\subset T\) with \(B_0=B|_{T_0}\) invertible over \(\mathbb R\). Average a smooth integral period basis over \(T\). It stays closed and retains the periods, because every element of this connected group acts trivially on degree-one cohomology. Integrate the basis to \(A:M\to\mathbb T^b\). Evaluation of each invariant closed form on each fundamental field of \(T\) is constant by Cartan\textquotesingle s identity, and equals its period along the corresponding unit circle. Thus
+
+\ResearchDisplay{}{%
+A(t\cdot x)=A(x)+B t ,
+}
+
+with the natural interpretation of the integer matrix on tori. This gives submersion since \(B_0\) is onto on tangent spaces. Moreover \(A_*\) is an isomorphism on fundamental groups by construction of the period basis. The pullback of \(A\) along the finite covering \(B_0:T_0\to\mathbb T^b\) is connected because the induced homomorphism is onto (equivalently, because the image acts transitively on the covering fiber). Its degree over \(M\) is \(|\det B_0|\). The explicit product identification and inverse are
+
+\ResearchDisplay{GCA1}{%
+\begin{aligned}
+       T_0\times A^{-1}(0)&\longrightarrow
+           \{(x,t)\in M\times T_0:A(x)=B_0 t\},\\
+           (t,y)&\longmapsto(t\cdot y,t),\qquad
+           (x,t)\longmapsto(t,(-t)\cdot x).
+\end{aligned}
+}
+
+Hence \(A^{-1}(0)\) is connected. Its fundamental group is trivial by the product description and the injectivity of \(A_*\), since inclusion of the fiber downstairs lifts to the inclusion of that factor in this finite cover. The subtorus acts by translation in its coordinate on the product. The action on the original manifold may have finite stabilizers, which do not introduce a singularity in (GCA1).
+
+The covariance average producing \(g_{\rm aux}\) is used only for compactness of the flow. The cometric average in the next step has a different purpose. Identifying those two averages would not justify preservation of either the calibration pairing or the geodesic term count.
+
+\section{4. The averaged metric and repeating the argument}
+
+Take \(g_1^{-1}=\int_T t^*g^{-1}\,dt\). Positivity and smoothness hold by compactness. Since the action preserves \(V\) and \(\alpha\), every integrand takes \(\alpha\) to \(V\). Thus \(V\) is a Killing field and its dual form is closed for \(g_1\), making it parallel. For clarity the cotangent lift of \(\phi_t\) transports \(p\) by \(D\phi_t^{-\top}\). Evaluating \(H\) after this lift therefore corresponds exactly to pullback of the \textbf{contravariant} metric. The translated original Hamiltonian \(H(x,p+c\alpha_x)=H(x,p)+c p(V)+c^2/2\) explains the sign of the moving frame \(\phi_{-ct}\). The moving Hamiltonian averages to the kinetic energy of \(g_1\). The fixed-interval averaging proof of \hyperref[ch:rf_average]{RA §3} only uses the smooth compact action, the constant dual norm and fixed-frequency expansions along \(\phi_t\), all supplied before this step by GC. It does not use the global embedding or an inverse to \(du\). The weak demodulation counts each original vector frequency against at most one fast carrier in a common subsequence over the finite carrier list. Thus the same vector bound \(K\) survives. These limits vary an auxiliary cotangent parameter in a proof about a second metric. They do not vary any discrete separation.
+
+The rank of \(du\) is independent of the smooth metric. Consequently, for the next step, a \(g_1\)-geodesic has the required finite expansion of the same \(u\), and \(u\) has rank \(d\) somewhere. The Poisson-bracket argument GC1 gives the \emph{new} determinant \(a_1=\det(\Gamma_{g_1}(u_i,u_j))\) with finite expansions and gives the other new gradient expressions. It is unnecessary and generally unjustified to identify the new determinant with the old one. Normal-coordinate analytic recovery then applies anew to \(g_1\). Its atlas need not have been fixed before averaging. This is exactly what is needed for AS and HS1 in the next calibration step. No persistence of smooth spectral support is used.
+
+Suppose a current metric \(g_j\) has old parallel fields \(Y\), and one chooses a new normalized closed extremal \(\beta\), dual \(V'\). Any isometry in \(\operatorname{Isom}_0(M,g_j)\) fixes the class of \(\beta\) by isotopy, hence \(\beta\) itself by uniqueness. It therefore commutes with the flow of \(V'\), and with its compact closure. In particular \(Y\) commutes with \(V'\), and \(d(\beta(Y))=0\). Its old parallel dual \(\eta\) satisfies \(\eta(V')=\beta(Y)\), so its Lie derivative along \(V'\) vanishes too. This proves that the next average retains the old pair \(Y,\eta\) and that \(Y\) is still Killing. Retaining a closed dual makes it parallel again. Old parallel forms have independent classes whenever they are linearly independent as tensors, because a parallel exact form vanishes at an extremum of a global primitive. Selecting a new class outside their span therefore increases the parallel rank and the iteration terminates in at most \(b\) averaging steps. This proves the required transitions in GC.
+
+\section{5. Simultaneous actions on the product and the remaining holonomy}
+
+Choose the first period class as in Section 2 with rationally independent stable boundary drift, assuming \(b>0\). Let \(T_1,\ldots,T_l\) be the successive compact calibration tori used for averaging. Each torus becomes isometric at its own step. The argument at the end of Section 4 shows inductively that it stays isometric at all subsequent steps and commutes with every subsequent torus. Thus the product image \(T_{\rm all}\) of the tori is a compact connected torus of isometries of the final metric \(g_*\). In particular the first torus \(T_1\), the first period matrix \(B\) and the first generating field \(V\) are all still available. The matrix \(B\) remains unchanged since it was the induced map on fundamental groups of the smooth action, independent of metric.
+
+Let \(\eta_i\) be the \(g_*\)-parallel representatives of the integral period basis. They are \(T_{\rm all}\)-invariant, since their translates are parallel with the same cohomology classes. Their integral map \(A_*:M\to\mathbb T^b\) is equivariant for the same \(B\) on \(T_1\). Choose the additive constant of \(A_*\) to place an initial regular point of \(u\) in \(N=A_*^{-1}(0)\). Apply (GCA1) using \(A_*\) and the original \(T_0\subset T_1\). Thus the final fiber gives a finite smooth product cover \textbf{with this same first action}. It is independent of any assumption that the initial averaging fibration and the final one have identical fibers as subsets of \(M\). The earlier submersion built from the \(T_1\)-averaged original period basis can even be deformed to \(A_*\) through submersions by linearly interpolating the two lists of closed forms, since both evaluate on the \(T_0\)-directions by \(B_0\).
+
+Let \(Y_i\) be the parallel fields metric-orthogonal to the fibers with \(\eta_j(Y_i)=\delta_{ij}\). They exist by the constant invertible Gram matrix of the forms, are independent everywhere, and commute. Denote their collective flow by \(\Psi_y\) for \(y\in\mathbb R^b\). It covers translation by \(y\) modulo the integral lattice. The map \((y,q)\mapsto\Psi_y q\) identifies the pullback by \(\mathbb R^b\to\mathbb T^b\) with \(\mathbb R^b\times N\) isometrically with a constant horizontal metric and the induced metric on \(N\). The pullback is connected and simply connected since the period map induces an isomorphism of fundamental groups. Thus the universal deck transformations are
+
+\ResearchDisplay{GCA2}{%
+(y,q)\longmapsto
+              (y+k,\chi(k)q),\qquad \chi(k)=\Psi_{-k}|_N,
+                  \quad k\in\mathbb Z^b .
+}
+
+The opposite sign in the second component ensures invariance of \(\Psi_y q\). Since all \(Y_i\) are parallel, \(N\) is totally geodesic. Restricting the full-rank tuple to \(TN\) at the chosen point has rank \(\dim N\). If a square tuple is desired, choose a subset of those restricted components with independent differentials. Restricting a vector expansion to those components cannot increase its number of terms.
+
+\textbf{Additional conclusion GCA.} Up to finite index the deck homomorphism \(\chi\) extends to a smooth homomorphism \(\mathbb R^b\to\operatorname{Isom}_0(N)\). All elements of \(T_{\rm all}\) act, on the finite product cover and after a common finite covering of the acting torus, by products of translations and isometries of \(N\).
+
+Indeed for \(s\in\mathbb R^b\) let \(U_s\) denote the original \(T_0\)-action with parameter \(s\bmod\mathbb Z^b\). Then
+
+\ResearchDisplay{}{%
+R_s=\Psi_{-B_0s}U_s|_N
+}
+
+is an isometry of \(N\), and \(s\mapsto R_s\) a smooth homomorphism, since all \(U_s\) preserve the parallel translation fields. At integral \(s\) it equals \(\chi(B_0s)\), giving the assertion after the linear reparametrization by \(B_0^{-1}\). For the product action, write \(T_{\rm all}=\mathbb R^q/\mathbb Z^q\) and let \(\widetilde B\) be the induced matrix of this larger torus on the base. For \(h\in\mathbb R^q\), put \(s=B_0^{-1}\widetilde B h\). The action in (GCA1) for \(A_*\) is then
+
+\ResearchDisplay{}{%
+(t,y)\longmapsto
+                 \big(t+s,\ U_{-s}(h\cdot y)\big).
+}
+
+The second entry lies in \(N\), the actions commute, and every member preserves the final metric. Replacing \(h\) by \(h+k\) with \(\widetilde Bk\in B_0\mathbb Z^b,\ k\in\mathbb Z^q\), leaves this map unchanged. The indicated subgroup has finite index, so this is the promised finite cover of the acting torus. This last product action is by translations and isometries in the smooth product trivialization. The pulled-back metric in that trivialization may have mixed terms.
+
+A finite cover becomes a plain Riemannian product by the displayed translation splitting if and only if the deck image \(\chi(\mathbb Z^b)\) is finite. In one direction take the kernel. Conversely a plain translation product acts trivially on the simply connected factor after passing to that subgroup. The isometric universal splitting itself always holds by the parallel-field argument.
+
+\section{6. The finite-frequency functions on the fiber}
+
+At the final metric the original \(u\) has bounded geodesic term count and its gradient algebra for that metric again consists of finite-frequency functions by GC1. In fact the \(T_{\rm all}\)-span of each component of \(u\) is finite dimensional. To see this, for a single averaging step take the geometric class of smooth functions having a uniform finite trigonometric term bound on the old metric. The proof of GC §§3--6 applied to the tuple enlarged by any fixed member \(f\) gives a finite frequency list independent of the starting point for \(f(\phi_t x)\). This enlargement only needs the original full-rank minor and the Poisson closure for the larger list. It follows that the translates of \(f\) by that torus span a finite-dimensional space. The same demodulation used for \(u\) shows that \(f\) also has bounded term count for the new metric.
+
+Inductively the span of the translates of \(u\) by earlier tori is finite dimensional. Every member of this span has bounded geodesic term count for the current metric since the earlier tori act by isometries. Apply the preceding argument to a finite basis. Commutativity of the tori now makes the joint span finite dimensional at the next step. This proves the claim at the last step.
+
+Independently, in the universal isometric product the geodesics parallel to the Euclidean factor imply that for each fixed \(q\in N\) the lift of \(u\) along \(y\mapsto(y,q)\) is a finite exponential sum in the \(b\) variables \(y\). One can see this directly by the compact closure of the \(\Psi\)-action. It is a torus of isometries of \(g_*\). Choose a vector in \(\mathbb R^b\) whose linear one-parameter subgroup is dense in that torus, avoiding the countably many nontrivial character kernels in the Lie algebra. Fourier means on the torus, or uniform trigonometric approximation there, show that the finite terms along this one geodesic detect every nonzero coefficient on the torus orbit of \(q\). Thus the lifted expression is a sum of at most the original \(K\) characters restricted to \(\mathbb R^b\). Formula (GCA2) relates these horizontal characters to the action of the holonomy on \(N\).
+
+\section{7. A rigidity consequence in codimension two}
+
+\textbf{Corollary GCA3.} Assume \(d-b=2\). If the holonomy image \(\chi(\mathbb Z^b)\) of the final metric is infinite, then \(N\) is a rotational two-sphere. In meridian arclength \(s\in[0,L]\) and circle parameter \(\psi\) of period \(2\pi\), the metric is
+
+\ResearchDisplay{GCA3}{%
+ds^2+D(s)^{-1}d\psi^2,\qquad
+       D(s)=(\pi/L)^2\csc^2(\pi s/L)+\kappa,\quad
+                         \kappa>-(\pi/L)^2,
+}
+
+under the rank assumption of GC. It is not necessary that the given functions distinguish the meridian interval after circle averaging.
+
+The fiber \(N\) is a closed simply connected surface, hence a two-sphere. The infinite holonomy closure is a positive-dimensional compact abelian Lie group of isometries. A circle subgroup acts effectively and gives two fixed poles and a global rotational form by the elementary orbit argument in \hyperref[ch:geo_warps]{G1 §5}. Smoothness prescribes inverse-square coefficients of one at both ends. For each component of the restricted \(u\), the meridian geodesics are \(2L\)-periodic. Its finite Fourier expansion in \(s\) has a uniform degree across azimuths. In local analytic normal coordinates from GC the polar maps and Killing fields are analytic. The Fourier coefficients are analytic in azimuth, so Baire and the analytic identity theorem give the degree bound. Its dependence on azimuth is also trigonometric polynomial, by recovery of the finitely many meridian coefficients from initial velocity jets at the pole. The same statements apply to products and gradient expressions by GC1. Inversion of the Gram determinant for two functions of independent differentials somewhere makes \(D(s)\) rational in \(e^{i\pi s/L}\) by looking along any regular meridian, as in \hyperref[ch:rf_null]{RN §6}.
+
+There is at least one nonconstant averaged meridian function \(f(s)\) with finite-frequency restrictions along all geodesics. For example choose one component of \(u|_N\) differing somewhere from its value at the first pole, subtract that value and square, then average over rotations. The average is zero at the pole and positive somewhere. Rotation averaging here is a finite linear combination of translates because azimuthal degree is finite. Each translate has finite geodesic expansions since the rotations act isometrically. Thus \(f\) has a common bound on its geodesic term count. It is even in \(s\) and \(2L\)-periodic.
+
+For (GCA3) follow the meromorphic argument of \hyperref[ch:rf_null]{RN §6} with just this one \(f\). The equation at angular momentum one is \(\dot s^2=E-D(s)\). Finite Hankel identities for the derivatives along such curves hold for complex initial values wherever the coefficients are regular, by rational continuation. Hence every local analytic germ of \(f(s(t))\) there extends to an entire exponential polynomial. At a finite pole of \(D\) of order \(m>0\), integrating near \(s_*\) gives a local time variable \((s-s_*)^{(m+2)/2}\) times an analytic unit. Monodromy around the associated time gives a local analytic symmetry of \(f\) with linear part \(e^{4\pi i/(m+2)}\ne1\). There are only finitely many such germs fixing \(s_*\), by taking the local root at the first nonconstant order of \(f-f(s_*)\). The chosen germ is therefore independent of \(E\) near an ordinary value of \(E\). Substituting in the energy equation and varying \(E\) shows that its derivative squared is one, so it is reflection about \(s_*\), \(m=2\), and \(D\) is also even about that pole. Composing reflections with the one at the real pole zero gives \(2s_*\) as a period of \(f\), which must be real since \(f\) is a nonconstant real trigonometric polynomial. Thus \textbf{all finite poles are real}. Unlike in a singular quotient with extra divisors, \(D\) is smooth and finite for \(0<s<L\). Its even continuation across both poles is \(2L\)-periodic. Hence the only possible poles are the prescribed endpoints and their translates. This conclusion uses no separation by the averaged functions.
+
+Finally a positive degree \(m\) at \(e^{i\pi s/L}=\infty\) is impossible. With \(\beta=\pi/L\) and leading coefficient \(a\ne0\) use \(s=-i\log(1/\epsilon)/\beta+v\) and angular momentum \(\epsilon^{m/2}\). The local limiting equation for \(v\) is \(v''=-(im\beta/2)a e^{im\beta v}\). For \(\lambda^2=m^2\beta^2 a/4\) the germ \(v=2i\log(1+\lambda t)/(m\beta)\) solves it. If \(f\) has positive highest degree \(n\), the limiting test \(\epsilon^n f\) is a nonzero multiple of \((1+\lambda t)^{-2n/m}\). It cannot be entire, contradicting finite Hankel rank inherited by the limit of all initial jets. Evenness in \(s\) excludes the other end of the exponential cylinder. Subtract the known endpoint inverse squares in (GCA3). The rational remainder has no poles on the exponential sphere and is constant. Positivity at the equator gives the stated strict bound on \(\kappa\).
+
+This classification of the \textbf{averaged} metric is geometric. One cannot reuse the Laplace-word pole argument of G2 without a separate finite spectral support input for that metric. The surviving geometric hypotheses alone genuinely allow \(\kappa\ne0\). The geodesic Hamiltonian is a round Hamiltonian plus a multiple of the square of the conserved axial momentum. Its geodesics are round ones with a constant additional azimuthal angular velocity, making the ordinary Cartesian coordinate restrictions finite trigonometric sums.

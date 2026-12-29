@@ -1,0 +1,78 @@
+\clearpage\phantomsection\addcontentsline{toc}{part}{2  /  Sharp lattice thresholds}
+\renewcommand{\partlabel}{2 / Sharp lattice thresholds}
+\chapter{Euclidean and growth criteria, 27 December 2026}\label{ch:duality_max_summary}
+
+The four proof notes are designed to be read in the following order.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \hyperref[ch:duality_max]{D, direct Euclidean construction}. A bounded-change eigenfunction labeling with \(r\) integer coordinates and bounded multiplicity suffices on the full \(a\mathbb Z^n\) for every \(n\ge r+1\). The proof uses merging dyadic cells, exact balancing by local transport and weighted projections on faces of the type grid. The support contains all nearest-neighbor pairs. This applies with \(r=d\) to closed flat manifolds, spheres and the torus quotients in Section 7.4, including \(\mathbb{CP}^2\). Proposition D3 proves minimality of the label dimension for separating bands in these classes. Section 8 includes the earlier C6 obstruction for observed torus phases.
+\item
+  \hyperref[ch:duality_max_growth]{E, growth envelopes}. For flat tori of observed rank \(r\ge1\), uniform graph ball bound \(C(1+R)^rL(1+R)\) for nondecreasing \(L\ge1\) holds in some realization exactly when \(\sum_k1/L(2^k)<\infty\). Necessity handles sparse upward jumps of \(L\) by a subsequence, without assuming \(L(u)=o(u)\). The construction uses finitely supported binary strings and disjoint prefix cylinders.
+\item
+  \hyperref[ch:duality_max_embedding]{F, simultaneous Euclidean placement and graph growth}. The same envelope criterion holds on the full minimal lattice \(a\mathbb Z^{r+1}\), with bounded Euclidean jumps. The support need not contain every lattice nearest-neighbor pair. A column-dependent ordering of the binary fibers implements the placement. Every exact two-sided polynomial support order in \((r,r+1]\) is possible there, as are the order \(R^r\log^{1+\epsilon}(2+R)\) examples.
+\item
+  \hyperref[ch:duality_max_recognition]{R, intrinsic recognition}. Positive-gap data recognize the torus through their reached representation, the projective unitary classes of the observed multipliers and a quadratic logarithm test. The rank \(r\) is the growth exponent of measured half-word Gram ranks. Torus dimension \(d\ge r\) and discrete dimension \(n\ge r+1\) are necessary and sufficient once the data pass. Separation requires \(d=r\). At \(d=r\le4\) it follows automatically by independent rounding with the closed spectral cutoff. At rank five the half-integral extension gives a counterexample. All possible torus extensions are classified in Proposition R2.
+\end{enumerate}
+
+In all cases of existence a single exact countable law is constructed at fixed positive spacing, with no imposed matching of points. The comparison uses one band factor at each instant and strictly positive waits. The construction has a strict instantaneous fourth-moment discrepancy. The labels are sufficient for the upper construction. The next group of results extends the lower bound beyond torus observations. All claims are mathematical research drafts without a priority claim or external peer review.
+
+\section{Extensions at one fixed heat step}
+
+The sharp statements below use the same pair of criteria. At effective rank \(r\), Euclidean separation and bounded jumps require \(n\ge r+1\). A simultaneous support-ball bound \(C(1+R)^r L(1+R)\), for nondecreasing \(L\ge1\), additionally requires \(\sum_j1/L(2^j)<\infty\). The existence statements retain the complete cutoff and all strictly positive-gap words on their band. The effective rank is the growth exponent of measured unit-step half-word Gram ranks.
+
+\begin{itemize}
+\tightlist
+\item
+  \hyperref[ch:duality_max_quotients]{Q, all closed flat quotients} proves both directions with arbitrary holonomy and incomplete directions. The effective rank is the rank of the union of the lifted Fourier supports. Even a single trigonometric polynomial gives the lower obstruction of its entire frequency rank. Q3 is the central ordered-word identity. Local differences of insertion times force one isometry on a long template and allow quadratic-range interpolation in linear time. Q2 moves any occupied frequency off the exceptional hyperplanes. The four-dimensional free cyclic quotient in Section 8 has thresholds four and five for two different metrics, although the instantaneous differential ranks are only one and two.
+\item
+  \hyperref[ch:duality_max_groups]{L, bi-invariant compact groups} develops the nested contraction of two observed multipliers acting on an invariant operator. The character kernel calculation reduces to the torus filter on Weyl numerators. It also gives the two-sided Gelfand--Tsetlin labels used in the general upper results.
+\item
+  \hyperref[ch:duality_max_grassmann]{GQ, real and complex Grassmannians} gives both directions at rank equal to the real manifold dimension. This illustrates multiple radial degrees with variable coefficients. It is optional for the general proof. The critical radial recurrence is verified from the stated multiplicity-free and zonal-polynomial inputs, and the upper label count is direct.
+\item
+  \hyperref[ch:duality_max_homogeneous]{MH, multiplicity-free normal homogeneous spaces} replaces the explicit character or radial product formulas by finite blocks of observed operations and a local linear-relation test. The obstruction holds for every compact connected acting group. Sufficiency holds for products of tori and types \(A,B,D\) up to finite covering. Section 7 counts usable label dimensions by additivity and Weyl counting.
+\item
+  \hyperref[ch:duality_max_multiplicities]{NH, all compact normal homogeneous spaces} removes the multiplicity restriction from the obstruction. Its decisive argument is NH1 and the reversed template of NH2. The composition of a positive path and its adjoint produces a positive definite matrix on the entire initial multiplicity space. The final contradiction uses the shared-subspace count \hyperref[ch:curvature_general]{CA}. NH3 supplies sharp upper results for right-invariant branching lines, including real and complex Stiefel manifolds with trace-induced normal metric and full complex flags.
+\item
+  \hyperref[ch:duality_max_indefinite]{IH, other invariant metrics} derives a quadratic-plus-linear energy law on multiplicity-free weight monoids. For nonsingular quadratic part the lower proof extends even to mixed signature, using a diagonally dominant interpolation matrix in IH1. Vertically stretched Berger spheres are examples.
+\item
+  \hyperref[ch:duality_max_products]{QN, products} combines the lifted frequency rank of a flat quotient and the effective dimension of a normal homogeneous factor. A second fixed-length diagonal filter removes leakage into uncontrolled frequency components from unequal word lengths.
+\end{itemize}
+
+The general lower proof can be read in the order Q3, L Section 2, MH Sections 2--5, NH Sections 2--5 and CA Section 2. L\textquotesingle s branching section and MH Section 7 are the first upper supplements. The new sparse extension results below establish existence in some finite Euclidean dimension for every compact normal homogeneous space. The remaining gap is sharpness for arbitrary such spaces in higher dimensions.
+
+\section{General finite upper bounds and sharpness through effective dimension seven}
+
+The broadest results now available in this class are \textbf{NH + FO + Seven}. At a single prescribed positive step, on every compact normal homogeneous manifold and every complete nonconstant finite cutoff, the measured rank exponent \(d\) implies \(n\ge d+1\). A finite-dimensional Euclidean realization always exists. For \(d\le7\), including every effective dimension-four case, the exact minimum is \(d+1\) and the sharp envelope condition is the summability criterion above. The high-dimensional upper bound can exceed the lower bound. No unrestricted sharpness claim is made.
+
+\begin{itemize}
+\tightlist
+\item
+  \hyperref[ch:duality_max_frame]{SF, sparse frame criterion} is an intrinsic sufficient test. The observed multiplication operators have to admit a reducing extension by bounded self-adjoint matrices of bounded label displacement on a redundant spectral frame. The hidden parts may fail to commute. A polynomial correction uses the real algebraic feature image, automatic under a transitive compact action. A continuous hidden covariance and finite conditional cubature then implement exact cubic coefficients. Only the finite low-energy extras are removed before imposing the complete cutoff. The same proof applies when the proposed tuple already commutes with joint spectrum in the observed image.
+\item
+  \hyperref[ch:duality_max_fock]{FO, occupation-space construction} supplies this criterion for \textbf{every compact normal homogeneous space}. On a finite group cover with central dimension \(q\), semisimple rank \(r\) and fundamental representation dimensions \(m_i\), the bound \(n\le q+r+2\sum_i(m_i-1)+1\) on the minimum is always available. FO1 realizes the tensor couplings from finitely many initial splittings. FO2 gives a uniform gap by ordering the fundamental factors in increasing occupation. FO3 uses a polynomial in the difference of prefix Casimirs on output and input to kill the leaks at both ends. The derivative calculation in (5) of FO3 is necessary for boundedness. Section 7 of FO saves coordinates by torus restrictions, ordinary branching bases or intermediate subgroups.
+\item
+  \hyperref[ch:duality_max_branching]{BR, terminal subgroup criterion} permits unbounded multiplicities resolved by controlled tensor labels on a smaller subgroup. It covers all products of rank-one groups and tori with arbitrary closed stabilizer, including arbitrarily large diagonal couplings. Section 2 gives the linear size bound via the Cartan-product algebra.
+\item
+  \hyperref[ch:duality_max_transverse]{TR, one transverse complex direction} constructs the extra orthogonal label by analytic vanishing order of highest coefficients at a single coset. All intertwiners have bounded changes of this order by the fixed-depth weight argument and its adjoint. The principal \(SO(3)\) in \(SO(5)\) illustrates this case with growing multiplicity.
+\item
+  \hyperref[ch:duality_max_strong_branching]{SB, intermediate branching multiplicities} applies TR to the diagonal subgroup of a branching pair, including the steps \(G_2\downarrow SU(3)\) and \(Sp(3)\downarrow Sp(2)\times Sp(1)\). This extends the sharp branching results beyond the original types \(A,B,D\).
+\item
+  \hyperref[ch:duality_max_four]{Four} gives a direct short proof for \(d\le4\). \hyperref[ch:duality_max_six]{Six} uses the codimension of the intersection with each simple ideal and the small connected subgroup lists. \hyperref[ch:duality_max_seven]{Seven} uses Six, BR and TR to include every case through \(d=7\). All three use SF to avoid making assumptions on disconnected isotropy. These are results for normal homogeneous metrics. An arbitrary metric homogeneous for some transitive action need not belong to this class.
+\end{itemize}
+
+The general upper proof uses D, then SF and FO. For the four-dimensional result, the short reading path uses NH for necessity, SF with a commuting ambient tuple for finite covers, L for the torus and \(SU(2)\) chains, and Four. The long occupation-space estimates are needed only for the general upper bound, not the small-dimensional classification.
+
+\section{Verification}
+
+\textit{The first script} and \textit{its output} cover 8,200 forward and inverse tests per hierarchy, bit changes through dyadic transitions, exact local mass routing on two finite periodic arrays, 17,040 exact transfer coefficients, a floating-point conditional covariance and triple test, the first Hopf-quotient degree counts, four-torus half-word ranks, and 625 exact oblique rounding checks. The triple residual was below \(10^{-15}\), while the intentional correction was near \(9.49\cdot10^{-6}\).
+
+\textit{The placement script} and \textit{its output} cover 5,637 mask lists and their lower subblocks, all 8,190 binary words of lengths one through twelve, twelve bounded-permutation routing instances, and a complete two-step refinement interval of 4,097 columns with 128 heights. All these tests use integers. Run both scripts with Python 3.11 and NumPy. The scripts check finite identities and selected cases, not the infinite theorems. In particular a finite periodic mass calculation checks the routing algebra only. The analytic proofs supply the infinite systems and all observation orders.
+
+\textit{The quotient and homogeneous script} and \textit{its output} use Python 3.11 and SymPy. The local norm and pairing tests kept exactly 48 and 2 of 720 permutations for the square and a skew rank-three metric. Further exact checks cover 605 wrong-letter substitutions, nonshell escape paths, first quotient half-word ranks, a rank-six span from 1,681 flag arrays, and the local relation tests with extra possible moves. A finite block-matrix example has six individually interfering words but exact equality after summing over them, and a nonscalar positive definite return matrix. An indefinite Berger interpolation check used 289 integer offsets. No finite numerical example is used as a substitute for an infinite-volume theorem.
+
+\textit{The sparse frame script} and \textit{its output} use NumPy and SciPy. A finite noncommuting redundant extension had commutator norm two and required a nonzero hidden correction of \(4^{-8}\). Its physical residual was about \(10^{-16}\) and its resulting triple residual below \(10^{-15}\). There were 61,582 exact arithmetic checks of normalized \(SU(3)\) losses. In seven symmetric-power blocks the corrected operator was tested for forward and reverse trace leakage, its top coefficient and the direct occupation commutator formula. The largest tested matrix has shape \(39900\times36100\). The checks are numerical there, not a proof for all types.
+
+\textit{The branching script} and \textit{output} verify the principal \(SO(3)\) quartic and its projective tangent rank with exact arithmetic. They count invariant multiplicities by restricted Weyl characters, reaching 17 at top weight \((192,96)\), and check rank nine for 5,601 sampled arrays on \(SU(2)^4/\operatorname{diag}SU(2)\). The finite classifications use the written proofs and external subgroup lists, not automated classification.

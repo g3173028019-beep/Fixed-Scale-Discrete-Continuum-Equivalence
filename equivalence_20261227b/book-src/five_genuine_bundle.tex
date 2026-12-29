@@ -1,0 +1,38 @@
+\chapter{Transfer to manifolds with a torus base}\label{ch:five_genuine_bundle}
+
+\textbf{Theorem GEB.} Let a closed connected smooth \(d\)-manifold \(M\) admit a smooth fiber bundle over a torus \(\mathbb T^q\), \(q\ge3\), with closed connected fiber. For every prescribed \(\tau>0\), \hyperref[ch:five_genuine_entropy]{GE and GE1} hold on a residual set of \textbf{all} smooth metrics on \(M\). The excluded comparison is the reduced smooth fifth array against the bounded-geometry line closures with any common \(L^{5+\epsilon}\) control and upper gap. The positive semidefinite individual-record infimum is \(\max\{b_2,S_{5/2}(b)\}\) at that prescribed step. If \(d+2<2q\), the residual set may be chosen simultaneously for every \(\tau>0\).
+
+The hypothesis includes dimension four with a circle bundle over the three-torus, even with nontrivial bundle topology. No hypothesis of a fibered metric is imposed on the final residual set. Only the reference calculation will use such a metric.
+
+\section{1. Lifting the reference family}
+
+The torus case follows from \hyperref[ch:five_genuine_angular]{GEA}, so assume positive fiber dimension. Choose a smooth metric on the vertical tangent bundle. Rescale it by a positive function of the base to give each fiber total volume one. Write \(h\) for this metric and \(\omega\) for its vertical probability density. Choose horizontal lifts \(H_i\) of the global coordinate vector fields of the base. We can make the lifts preserve \(\omega\). Indeed the derivative of \(\omega\) under the fiber transport of \(H_i\) equals \(\sigma_i\omega\) for a smooth function of fiberwise mean zero, by differentiating the constant total volume. Add a vertical vector field of fiber divergence \(-\sigma_i\). Such a field is the vertical gradient of a solution of the positive Laplace equation \(\Delta_h v_i=\sigma_i\) on each fiber. This solution with zero fiber mean depends smoothly on the base. In a local bundle chart add the mean projection to the Laplacian to make it invertible. Its bounded inverses between Sobolev spaces depend smoothly on parameters by the ordinary inverse operator formula in each fixed order, and elliptic regularity gives the assertion in smooth functions. Uniqueness makes the correction global.
+
+With the corrected lifts, any base cometric \(G\) determines the cometric
+
+\ResearchDisplay{}{%
+\mathcal L(G)=\sum_{i,j}G^{ij} H_i\otimes H_j
+                                   +\delta^{-2} h^{-1},
+}
+
+where the coefficients are pulled back and \(\delta>0\) will be fixed once. The normalized volume is base probability volume times the conditional density \(\omega\), by the horizontal and vertical block decomposition. For a base function \(f\), its lifted gradient is horizontal. Integrating the energy against any smooth test \(u\) gives the base energy against the fiber average of \(u\), since differentiation of the fiber integral along coordinate \(i\) equals integration of \(H_i u\). Thus the lifted Laplacian on basic functions is exactly the base Laplacian. The fiberwise mean-zero perpendicular reduces the operator as well.
+
+On that perpendicular the Rayleigh quotient is at least \(\delta^{-2}\) times the infimum of the first positive fiber energies, by the vertical energy alone. The infimum is strictly positive by connectedness, continuity of the fiberwise Rayleigh comparison in local charts and compactness of the base. Take \(\delta\) fixed so small that the bottom of this perpendicular is above 4. Near the split reference of GE, where the base first mode is simple and has energy close to 1, the full first mode is therefore its lift.
+
+\section{2. Transfer of the determinant}
+
+Use the Fourier proof \hyperref[ch:five_genuine_angular]{GEA, Sections 1--3} on the \(q\)-dimensional base. Every analytic direction field in (X2) extends to a linear field on all total-space cometrics. Indeed, extract the horizontal matrix by pairing the input cometric with the global pullbacks of the base coordinate one-forms. Apply the given linear field on that matrix pointwise and insert the result as horizontal components using the \(H_i\)\textquotesingle s. This is a smooth field even when the extracted coefficients depend on the fiber. It has polynomial size in the Fourier parameter in every fixed smooth norm. On the lifted family it differentiates precisely the corresponding family of base metrics. The filtered array and Jacobian at the lifted split metrics thus agree with their base versions for all sufficiently small real perturbations within the family.
+
+Suppose the full-metric line class has preimage with interior as in GE. Use the rank and volume comparison of GE there on the total space. For a fixed time \(\tau\), take the filters of (X2) at that time in place of time 1, with \(K\) large and \(d\) in the size exponents of (X4) replaced by \(q\). The multiplier gap estimate, high shifted error and all coefficient bounds hold with constants depending on \(\tau\). Here \(n_0\asymp K^{2q}\), and the direct line cover and the local analytic derivative bounds do not involve any count of ambient eigenvalues. This gives (E6) with the base exponents.
+
+Now connect the interior center to the lifted split metric using the simple-branch argument of GE on the total space. Add the \textbf{horizontal} perturbations of the split endpoint and the two Fourier base parameters along this path as in GE, Section 6. The propagated smallness of the squared determinant at the endpoint holds uniformly for a small real interval of split parameters and inverse-polynomial real parameter squares. There the full determinant equals the base determinant by Section 1. Continue in the split parameter using the even subspace on the \textbf{base} alone. No lift of either coordinate reflection to a bundle isometry is necessary. The same complex parameter bound and the Cauchy estimate now contradict (X7). This proves the fixed-time assertion and its infimum consequence exactly as in GE1.
+
+For simultaneous times one also needs the varying-time interpolation in \hyperref[ch:five_genuine_angular]{GEA, Section 4} in the interior region of general total-space metrics. Its node count through \(E_*\) is \(O(E_*^{d/2})\), using the total dimension. If \(d+2<2q\), choose small \(\sigma,\epsilon>0\) with
+
+\ResearchDisplay{}{%
+d\epsilon/2<\sigma,\qquad d+\sigma+2+\epsilon<2q .
+}
+
+Use \(L_0=\lceil K^{d+\sigma}\rceil,\ E_*=K^{2+\epsilon}\), \(R=\lfloor L_0 E_*\rfloor,\ H_*=L_0K^2\). Then \(K^q=o(L_0)\), \(E_*^{d/2}=o(L_0)\), \(H_*=o(R)\), and \(R=o(n_0)\). The reference horizontal frequency spacing in (X2) can be increased to \(K^{d+5}\) to keep the high-energy errors negligible. The argument above applies with the varying-time cover and the fixed time-one reference chart. Countable intersection over compact time intervals proves the last assertion. \(\square\)
+
+The construction uses one fixed positive \(\delta\) on the reference family. It is not a dimension-reduction limit. On topologies without the specified torus base this transfer argument alone gives no conclusion.

@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Two inverse problems for one spectral record},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Research article \quad 27 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Two inverse problems for one spectral record}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1.}}
+\usepackage{adjustbox}
+\begin{document}
+
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
+Two inverse problems for one spectral record\par}
+\vspace{.45em}
+{\large\itshape Exact discrete and smooth realization at fixed scale\par}
+\vspace{.8em}
+
+\textbf{Abstract.} Given a finite-dimensional observed space with a self-adjoint step and any specified family of stationary correlations, we characterize all pairs of dimensions \((n,d)\) admitting both a separated reversible chain with bounded jumps in \(\R^n\) and a closed connected Riemannian \(d\)-manifold with the prescribed heat step. In each case the observed space must be the entire spectral cutoff. The criterion consists of finite polynomial feasibility problems with common countable choices of integer bounds. Its smooth part recognizes charts from a polynomial differential rule and a bound on spectral counting. Its discrete part uses a spectral gap to control the mass outside finite boxes and a separate test at the cutoff. No correspondence of points, prior common probability space or continuum limit enters the criterion.
+
+\section{Input, equivalence and the main result}
+
+Fix a real Hilbert space \(V\) of finite dimension \(b\) with unit vector \(e\), a self-adjoint step \(T_0\) fixing \(e\) with simple eigenline there, and multipliers in \([\beta,1)\) on \(e^\perp\), where \(0<\beta=e^{-\tau\Lambda}<1\) and \(\tau>0\). Each input observation gives the value of one expression
+\[
+   \langle1,M_{f_1}P^{k_1}M_{f_2}\cdots P^{k_{m-1}}M_{f_m}1\rangle ,
+                        \qquad f_i\in V,\quad k_i\in\mathbb N_0 .
+\]
+The letters stand for their representatives under one linear isometry preserving the unit and intertwining the restricted step. \(M\) denotes multiplication. Only the listed observations must agree. The full positive-gap problem takes every length, every strictly positive integer gap and every basis tuple, giving the rest by multilinearity.
+
+A discrete realization has finitely or countably many sites in \(\R^n\) separated by \(a>0\), positive masses of sum one, bounded observed functions and a reversible stochastic transition \(P\) with finite jump cap. We can require positive semidefiniteness in addition to entrywise positivity on the support. A smooth realization has normalized Riemannian volume on a smooth closed connected \(d\)-manifold and \(P=e^{-\tau\Delta_g}\) for the nonnegative Laplacian. Both require the whole spectral projection on \([\beta,1]\) to have image equal to the represented \(V\).
+
+\result{Theorem 1.}For \(n,d\ge1\), the exact set of possible pairs is \(\mathcal N\times\mathcal D\), where \(\mathcal N\) and \(\mathcal D\) are given by Sections 2 and 4 below. Both are empty or integer upper rays. The tests use only the input and the quantifiers
+\[
+    \exists\text{ common integer choices and sequences}\quad
+    \forall N\ge1\quad
+    \exists\text{ real solutions to the first }N\text{ finite tests}.
+\]
+Each prefix must admit one simultaneous solution. The integer choices are fixed across all stages. The real solutions need not be nested. There is no assertion of a terminating algorithm.
+
+If the supplied observations are uncountable, group them by length and gap tuple. At each shape their values must respect every finite linear relation among the supplied tensors \(f_1\otimes\cdots\otimes f_m\). Failure has a finite witness and makes the problem infeasible. Otherwise retain a basis of their span chosen from those tensors. Multilinearity enforces all the remaining values. There are only countably many shapes.
+
+\newpage
+\section{Discrete realization}
+
+Choose an orthonormal eigenbasis of \(T_0\) starting at \(e\). For an unspecified finite jump cap use a subset of \(\Z^n\) and some common integer sup-norm displacement bound \(J\). A separated configuration can be indexed injectively by cubes of side \(a/(2\sqrt n)\), with bounded change along edges. Conversely multiply integer coordinates by \(a\). Section 2.3 retains a prescribed numerical Euclidean cap.
+
+\subsection{Finite tests}
+
+Choose \(J,B\ge1\) integers, with \(B\) a bound for the basis values. Let \(\delta=1-\max(\beta,\max\operatorname{spec}(T_0|_{e^\perp}))\), omitting the empty spectrum. Set \(C=n(2+J^2/\delta)\). Use \(Q_l=[-l,l]^n\cap\Z^n\). Introduce at each index \(w_x\in[0,1]\), \(F(x)\in[-B,B]^b\) with first coordinate 1, and \(P_{xy}\in[0,1]\) for \(\|x-y\|_\infty\le J\), setting all other entries to zero. Zero mass means an unused site. Require the following families of constraints.
+
+\begin{enumerate}
+\item On every \(Q_l\), require
+\[
+     1-C/(l+1)^2\le\sum_{x\in Q_l} w_x\le1,\qquad
+                   \sum_{x\in Q_l}|x|^2w_x\le C .
+\]
+\item At each index impose row sums one, \(w_xP_{xy}=w_yP_{yx}\), and
+\(w_x(\sum_yP_{xy}F(y)-T_0F(x))=0\).
+\item For \(v\) supported in any \(Q_l\), put \(c(v)=\sum_x w_x v_x F(x)\). Impose the finite matrix inequality
+\[
+   \sum_{xy}w_x P_{xy}v_xv_y
+     \le \beta\sum_xw_xv_x^2+c(v)^{\mathsf T}(T_0-\beta I)c(v).    \tag{D1}
+\]
+Require the left side nonnegative if operator positivity is desired. These conditions use principal minors of finite symmetric matrices.
+\item Include the basis Gram entries, even for a partial transcript. For every measurement of length \(m\), compute its value by summing paths from \(Q_l\), using the full finite collar of width \(J\sum_j k_j\). Impose an absolute error at most
+\[
+          \frac{C}{(l+1)^2}\prod_{i=1}^m \big(B\|f_i\|_1\big)
+\]
+for each \(l\), with the coordinate one-norm. Gram entries use two factors and gap zero. These bounds account only for the omitted starting mass.
+\item Choose positive integers \(m_j\), one per \(j\ge1\). With \(p_m(z)=((1+z)/(1+\beta))^{2m}\), impose for every \(x\in Q_j\)
+\[
+      w_x p_{m_j}(P)_{xx}-w_x^2 F(x)^{\mathsf T}
+                  p_{m_j}(T_0) F(x)\le1/j .                     \tag{D2}
+\]
+The diagonal polynomial uses only a finite collar of width \(2Jm_j\).
+\end{enumerate}
+
+\newpage
+\subsection{Equivalence to a single probability chain}
+
+In an actual realization the upper spectral gap at 1 gives the Poincar\'e inequality
+\[
+       \delta\operatorname{Var}_w u\le
+                 \tfrac12\sum_{xy} w_xP_{xy}(u_x-u_y)^2 .
+\]
+Apply it to a coordinate clipped at \(\pm L\). Its variance is at most \(J^2/(2\delta)\). For two independent starts the expected squared difference is twice that variance. Fatou preserves this bound on passing to the full coordinate difference. Conditioning on a positive-mass atom gives finite second moment of that coordinate. Translate by the nearest integer to its mean on each axis. The resulting second moment per axis is at most \(J^2/(2\delta)+1/4\). Thus the total bound and the required tail bounds hold. Extend unused sites by holding. All finite equations in items 2--4 follow by restriction.
+
+By the spectral theorem (D1) is precisely the upper bound \(\beta I\) on the orthogonal complement when the Gram and action are exact. It does not exclude an extra eigenvector at \(\beta\). In (D2) subtract the known projection of \(\mathbf1_x\) onto the band, whose coefficients are \(w_xF(x)\). The difference on the left is the integral of \(p_{m_j}\) in the spectral measure of its remaining component. On \([-1,\beta]\) these polynomials decrease to the indicator of \(\{\beta\}\). Absence of an extra atom permits the required choice of \(m_j\) simultaneously on each finite box.
+
+Conversely every finite constraint concerns finitely many coordinates in compact intervals and is closed. If all prefixes are feasible for the same integer choices, compactness yields a simultaneous solution by the finite intersection property. The mass bounds give total mass one. Detailed balance prohibits passage from a positive-mass site to an unused site. Discarding unused sites gives a reversible stochastic chain, a self-adjoint contraction by Jensen's inequality. The path errors tend to zero by the common tail estimate, giving exact entries, including the Gram and action.
+
+By density (D1) holds on the whole Hilbert space. For a fixed site \(x\) the hidden spectral mass at \(\beta\) of its indicator is bounded by \(1/j\) for every sufficiently large \(j\) by (D2). Hence that mass is zero. Indicators span densely, so no extra eigenvectors occur. This proves the discrete criterion even when hidden spectral values approach the threshold from below.
+
+\subsection{An exact length cap}
+
+For a given numerical cap \(L_*\), use \(J=\lceil 2\sqrt n L_*/a\rceil+1\). Add a real position \(z_x\) in the closed cube indexed by \(x\) of side \(a/(2\sqrt n)\) and require
+\[
+    w_x w_y (|z_x-z_y|^2-a^2)\ge0\quad(x\ne y),\qquad
+                   w_xP_{xy}(L_*^2-|z_x-z_y|^2)\ge0 .
+\]
+These are closed finite-coordinate constraints. Each individual position is bounded in its indexed cube. Translating by an integer number of cubes preserves every physical inequality. The same proof therefore applies. The discretization of the indexing is never used as a substitute for actual distances.
+
+\newcommand{\ResearchDisplay}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{.1em}\noindent%
+\if\relax\detokenize{#1}\relax
+\makebox[\linewidth][c]{\adjustbox{max width=.994\linewidth}{\(\displaystyle #2\)}}%
+\else\makebox[.882\linewidth][c]{\adjustbox{max width=.875\linewidth}{\(\displaystyle #2\)}}\hfill\makebox[.116\linewidth][r]{\footnotesize(#1)}%
+\fi\par\endgroup}
+
+\newpage
+\section{Spectral recognition without a preassigned manifold}
+
+For this section alone let \(b\) denote the number of candidate embedding coordinates. It can exceed the number of observed functions. Let \(\mathcal K\) be a real separable Hilbert space with unit vector \(1\), and \(L\ge0\) self-adjoint with compact resolvent and simple kernel \(\mathbb R1\). Write \(N_L(E)\) for the dimension of its spectral subspace through energy \(E\). Fix an integer \(r\ge1\).
+
+Take commuting bounded self-adjoint operators \(P_1,\dots,P_b\) with cyclic vector \(1\). Put \(Z\subset\mathbb R^b\) equal to their joint spectrum, \(\mu\) their unit vector law. Then \(\mathcal K=L^2(Z,\mu)\), \(P_i\) are the coordinate multipliers and \(\mu\) has full support. We use \(p(P)1\) and \(p\) interchangeably in this representation. Require the following two conditions.
+
+\noindent\textbf{1.}\enspace For every polynomial \(p\), \(p(P)1\in\operatorname{Dom} L\), and
+
+\ResearchDisplay{1}{%
+Lp=\sum_i h_i\partial_i p-\sum_{ij}B_{ij}\partial_{ij}p
+                           \quad\text{in }L^2(Z,\mu).
+}
+
+Write \(p_i(z)=z_i\) for the coordinate functions. Here \(h_i\) and \(B_{ij}=B_{ji}\) are restrictions of smooth functions on a neighborhood of the compact joint spectrum. Their values are fixed by the linear and quadratic polynomials in (1). Existence of extensions is a test on ordinary Euclidean functions.
+
+\noindent\textbf{2.}\enspace At every \(z\in Z\) the matrix \(B(z)\) has rank at least \(r\), and
+
+\ResearchDisplay{2}{%
+\liminf_{E\to\infty} E^{-r/2}N_L(E)<\infty.
+}
+
+\textbf{Theorem R (recognition).} Conditions 1--2 imply that \(Z\) is a compact connected smooth embedded manifold without boundary of dimension exactly \(r\). The matrix \(B\) is positive semidefinite of constant rank \(r\), with image \(T Z\), and defines the inverse metric by contraction on covectors. Write \(g\) for this recovered metric. The measure \(\mu\) has a positive smooth density \(\rho\) relative to its volume, and
+
+\ResearchDisplay{3}{%
+L=-\rho^{-1}\operatorname{div}_g(\rho\nabla_g)
+}
+
+with its full self-adjoint domain. The unweighted condition is exactly \(h_i=\Delta_g p_i\) on the coordinate functions, equivalently \(\rho\) is constant.
+
+Conversely, for every smooth closed connected \(r\)-manifold with a smooth positive probability density and (3), the multipliers of \textbf{all eigenfunctions up to some finite energy} satisfy 1--2. One may use any real orthonormal basis of that spectral subspace, deleting the constant. The cutoff can be enlarged to include any given finite observed band. Thus the coordinates themselves can be sought among spectral vectors.
+
+\subsection{Proof of the recognition theorem}
+
+\textbf{Energy and invariant flows.} Smooth functions defined near \(Z\) belong to the operator domain after restriction and satisfy (1). Indeed one can extend by a cutoff to a large box and approximate in \(C^2\) by real polynomials, then apply closedness. For example approximate periodically by Fourier polynomials, then approximate each of finitely many exponentials together with its first two derivatives by ordinary Taylor polynomials. Symmetry and \(L1=0\) give
+
+\ResearchDisplay{4}{%
+\langle u,Lv\rangle=\int_Z\sum_{ij} B_{ij}\partial_i u\,\partial_j v\,d\mu
+}
+
+by applying (1) to \(uv\). The form forces \(B\ge0\) pointwise. Insert \(u=v=\phi\cos(m\xi\cdot z)\) and then \(u=v=\phi\sin(m\xi\cdot z)\), add, divide by \(m^2\), and let \(m\) grow. One obtains \(\int\phi^2\,\xi^t B\xi\,d\mu\ge0\) for every smooth \(\phi\) and real \(\xi\). Use full support.
+
+Extend \(X_i=\sum_jB_{ij}\partial_j\) smoothly with compact support in the ambient Euclidean space. Equation (4) gives
+
+\ResearchDisplay{}{%
+\int X_i\phi\,d\mu=\int h_i\phi\,d\mu.
+}
+
+For any smooth compactly supported combination \(Y=\sum_i a_i X_i\) the corresponding right-hand side is \(\int b_Y\phi\,d\mu\), with \(b_Y=\sum_i(a_i h_i-X_i a_i)\) bounded. For its flow \(\Phi_t\), apply this identity to \(\phi\circ\Phi_t\). Differentiation under the integral and Grönwall give, for nonnegative \(\phi\),
+
+\ResearchDisplay{5}{%
+e^{-C|t|}\int\phi\,d\mu\ \le\ \int\phi\circ\Phi_t\,d\mu\
+                         \le e^{C|t|}\int\phi\,d\mu,\qquad C=\|b_Y\|_\infty .
+}
+
+Thus each flow preserves the support in both directions. Bounded-time compositions of any fixed finite string obey uniform two-sided comparability.
+
+\textbf{A local product before regularity is known.} Fix \(z_0\in Z\). Choose an invertible \(r\)-row principal minor of \(B\) there. By permuting and shifting ambient coordinates let the selected coordinates be \(u=(u_1,\ldots,u_r)\), centered at zero. Multiply the corresponding \(X_i\) by the inverse minor on a neighborhood and cut off farther away. The resulting \(Y_i\) satisfy \(Y_i u_j=\delta_{ij}\) on that neighborhood. Write \(F_t\) for the ordered composition of their \(r\) flows for times \(t_i\). The map \(\Psi(u,v)=F_u(0,v)\) for complementary coordinates \(v\) is a smooth coordinate chart after shrinking, by the inverse function theorem. It retains \(u\) as its first \(r\) coordinates. By (5) and the inverse composition, in this chart
+
+\ResearchDisplay{6}{%
+Z\cap\operatorname{image}\Psi=\Psi(U\times K)
+}
+
+for an open \(r\)-box \(U\) and a relatively closed subset \(K\) of the transverse box. No commutation or involutivity of the fields has been used.
+
+\textbf{A spectral penalty for infinitely many transverse points.} Suppose a smaller transverse box about the chosen point still contains infinitely many points of \(K\). Take a closed central \(u\)-cube \(Q\) of positive side length in the chart. If needed shrink \(Q\) and the transverse box first, keeping room around both. For a real smooth transverse bump \(\psi\) supported inside that box, and any \(\phi\) supported in the interior of \(Q\), we have
+
+\ResearchDisplay{7}{%
+\int_Z \phi(u)^2\psi(v)^2\,d\mu
+             \asymp \int_Q \phi(u)^2 W_\psi(u)\,du,
+}
+
+where the comparison constants are independent of both test functions. The weight is continuous and strictly positive on \(Q\) if \(\psi\) is nonzero at a point of \(K\).
+
+To see this, choose a nonnegative smooth probability density \(\chi(t)\) supported on small times and positive near zero. Average the middle expression in (5) for the compositions \(F_t\) applied to \(\phi^2\psi^2\). Insert a smooth cutoff \(\zeta(x)\) equal to one on all inverse images of the smaller closed boxes under those compositions, supported where the flows stay in the chart and \(u(F_t x)=u(x)+t\). This is possible for sufficiently small time support by the available margins. Changing variables from \(t\) to \(u=u(x)+t\) in the time integral gives (7) with
+
+\ResearchDisplay{}{%
+W_\psi(u)=\int_Z\zeta(x)\chi(u-u(x))
+                   \psi\!\left(v(F_{u-u(x)}x)\right)^2d\mu(x).
+}
+
+Only the region of definition of the chart is used in this formula, with zero integrand outside the cutoff supports. Continuity follows by dominated convergence. Positivity follows from full support by taking \(x=\Psi(u,v_0)\), where \(\psi(v_0)\ne0,\ v_0\in K\), and using \(\chi(0)>0\).
+
+Pick any \(J\) disjoint transverse bumps \(\psi_1,\dots,\psi_J\), each nonzero on \(K\) and with disjoint closed supports. Inside \(Q\) pack at least \(c\delta^{-r}\) disjoint copies of a fixed smooth nonzero bump rescaled to side \(\delta\), with disjoint closed supports. Each product of such a bump \(\phi\) with one \(\psi_j\) is an ambient smooth function by extension by zero. Its Rayleigh quotient by (4) and (7) satisfies
+
+\ResearchDisplay{8}{%
+\frac{\langle \phi\psi_j,L(\phi\psi_j)\rangle}
+          {\|\phi\psi_j\|^2}
+            \le C_1\delta^{-2}+C_J .
+}
+
+Here \(C_1\) is independent of \(J\) and of the chosen transverse bumps. Indeed, boundedness of the chart derivatives and \(B\) bounds the energy by a constant times the integrals of \(|D\phi|^2\psi_j^2+\phi^2 |D\psi_j|^2\). For the first term, (7) uses the same positive continuous \(W_{\psi_j}\) as the denominator. For all sufficiently small \(\delta\), depending on the chosen finite list, each such weight varies by a factor at most two on each bump. For the second term the derivative weights have finite maxima and \(W_{\psi_j}\) has positive minimum on \(Q\). Their ratios can depend on the list, giving the additive \(C_J\).
+
+\medskip\noindent The product functions have mutually disjoint closed supports, so their energies and squared norms add diagonally. For fixed \(J\) and all sufficiently large \(E\), take \(\delta=(2C_1/E)^{1/2}\) and use the min--max principle. It gives \(N_L(E)\ge c'J E^{r/2}\), with \(c'>0\) independent of \(J\). This contradicts (2) by first fixing arbitrarily large \(J\). Consequently the transverse point through \(z_0\) is isolated locally. Equation (6) proves the smooth embedded manifold assertion at every point.
+
+\textbf{Metric, density and operator.} The flows in (5) are tangent to the resulting manifold. Thus \(\operatorname{im}B\subset T Z\), so equality and rank exactly \(r\) follow from the lower rank bound. This gives the smooth metric \(g\). To see smoothness of \(\mu\), use the local fields \(Y_i\) above on the single plaque. There \(\partial_{u_i}\mu=-b_{Y_i}\mu\) in distributions. Iterating after multiplication by a compactly supported smooth chart cutoff shows that every distributional derivative of the localized measure is a finite measure, hence its Fourier transform decays faster than every power. Fourier inversion gives a smooth density. Its differential equations and full support make it strictly positive. Taking the ratio to Riemannian volume gives \(\rho\). All smooth functions on \(Z\) extend to a neighborhood, by smooth local charts and partition of unity. Equation (4) and integration by parts now give (3) on the full smooth core. Elliptic self-adjointness on the compact boundaryless manifold gives equality of the closed operators. A disconnected \(Z\) would contradict the simple zero. The drift in (3) is \(-\nabla\log\rho\) acting on functions, detected by the coordinate differentials.
+
+\textbf{Converse.} On a smooth compact manifold a finite collection of smooth functions embeds it, for example from finitely many supported coordinate charts and their bump functions. Spectral truncations for (3) approximate every smooth function in \(C^1\) by elliptic regularity and Sobolev embedding. Embeddings of a compact manifold persist under sufficiently small \(C^1\) changes, by local invertibility in coordinate minors and compactness of pairs off a neighborhood of the diagonal. Therefore all eigenfunctions up to some common finite energy give an embedding. Their polynomials are dense by Stone--Weierstrass, and the coordinate drift and cometric extend smoothly from the embedded image. The weighted elliptic Weyl law gives (2), or the ordinary Weyl upper bound and comparison of Rayleigh quotients by the maximum and minimum of the density suffice. This proves Theorem R.
+
+\newpage
+\section{Smooth realization from finite polynomial systems}
+
+We now restore \(b=\dim V\), prescribe \(d\ge1\), and specialize the recognition theorem to \(r=d\). Take the Hilbert space \(\ell^2(\mathbb N_0)\) with its standard real basis \(e_j\) starting with \(e_0=1\). The energy operator \(L\) is diagonal. No manifold, chart or point is a variable of the tests.
+
+\subsection{The full spectral list}
+
+Choose integers \(A,A_j\ge1\) and require
+\[
+ \lambda_0=0,\qquad 0\le\lambda_j\le\lambda_{j+1},\qquad
+           \lambda_j\le A_j,\qquad (j+1)^2\le A(1+\lambda_j)^d.
+\]
+The last bound gives compact resolvent and the counting condition of Theorem R. Every smooth candidate meets it by the Weyl upper bound. Require the first \(b\) multipliers \(e^{-\tau\lambda_j}\) to be those of \(T_0\), in nonincreasing order, and \(\lambda_b\ge\Lambda+1/q\) for an integer \(q>0\). This gives exactly the cutoff and a simple unit line. To keep the constraints polynomial use variables \(t_j\in[0,1]\) for these exponentials at every index. Require for all integers \(s\ge0\)
+\[
+        \left|t_j-\sum_{l=0}^s\frac{(-\tau\lambda_j)^l}{l!}\right|
+                   \le\frac{(\tau A_j)^{s+1}}{(s+1)!}.
+\]
+The Lagrange remainder and convergence make these equivalent to the stated exponentials.
+
+Choose \(m\ge\max(d,b-1)\) and a further inverse-integer gap \(\lambda_{m+1}-\lambda_m\ge1/q'\). Use the first \(m\) nonconstant eigenvectors for the prospective embedding. Seek real symmetric infinite matrices \(P_i,\ 1\le i\le m\), satisfying \(-M I\le P_i\le M I\) on all finite principal subspaces for some integer \(M\ge1\). Their entries lie in \([-M,M]\). These bounds give bounded self-adjoint extensions by density.
+
+\subsection{Products and cyclicity}
+
+Introduce vectors \(u_\alpha\) for \(\alpha\in\mathbb N_0^m\) and positive integer bounds \(B_\alpha\). With \(\epsilon_i\) the coordinate multi-indices impose
+\[
+  u_0=e_0,\quad u_{\epsilon_i}=e_i,\qquad
+  P_i u_\alpha=u_{\alpha+\epsilon_i},\qquad
+             \sum_j(1+\lambda_j)^2 |u_{\alpha,j}|^2\le B_\alpha^2 .
+\]
+The last inequalities apply to all finite partial sums and bound each coordinate separately. The tail from \(j\ge N\) in a row pairing of \(P_i u_\alpha\) has absolute value at most
+\[
+  M B_\alpha A^{1/d}(N+1)^{-2/d}
+                      \le M B_\alpha A/\lfloor(N+1)^{1/d}\rfloor .
+\]
+Use all truncated row equations with the final rational tolerance. This enforces the exact infinite product equations on any simultaneous solution.
+
+\newpage
+Choose for every \(j\ge0\) and \(s\ge1\) a rational polynomial \(p_{js}\) in \(m\) variables. Write \(p(u)=\sum_\alpha p_\alpha u_\alpha\) for a finite coefficient list. Require \(\|p_{js}(u)-e_j\|\le1/s\) by all finite partial sums of squares. This is cyclicity. The monomial equations force commutation on the monomial vectors, hence on the full space by density. The joint spectral representation now gives a compact set \(Z\subset[-M,M]^m\) with full-support law \(\mu\), and \(u_\alpha\) are its monomials. Each polynomial expectation is just \(p(u)_0\).
+
+\subsection{Smooth coefficients, the rank bound and zero drift}
+
+For each symmetric entry of a matrix \(B\) choose rational polynomials \(b_{ij,l}\) on the box \([-M-1,M+1]^m\) with
+\[
+                  \|b_{ij,l+1}-b_{ij,l}\|_{C^l}\le2^{-l}
+                                 \qquad(l\ge1).
+\]
+Use the maximum of all derivative suprema through order \(l\). These are finite tests on a box, equivalently semialgebraic by real quantifier elimination. The limit is smooth in the interior and has \(C^1\) error at most \(2^{1-l}\) at level \(l\). Conversely a smooth extension on a neighborhood of the compact \(Z\) can be cut off smoothly and approximated through order \(l\) with error \(2^{-l-3}\) by rational polynomials.
+
+For every monomial \(p=x^\alpha\) and index \(j\) require
+\[
+       \lambda_j u_{\alpha,j}
+           =\left(\sum_i \lambda_i x_i \partial_i p
+                     -\sum_{it} B_{it}\partial_{it}p\right)(u)_j .
+\]
+Use the polynomial approximants at each \(l\) with tolerance \(2^{1-l}\sum_{it}\|\partial_{it} p\|_\infty\) on the smaller box. A bound by sums of absolute coefficients times powers of \(M\) suffices. Indeed the error of each coordinate of a function is bounded by its \(L^2\) norm and hence its supremum. This gives exactly the polynomial differential rule of Theorem R.
+
+Let \(D(B)\) be the sum of squares of all \(d\)-rowed minors. Require a positive integer \(H_0\) and
+\[
+                   \int p^2(D(B)-1/H_0)\,d\mu\ge0
+                                  \quad\text{for all rational }p .
+\]
+By polynomial approximation and full support this is precisely a uniform rank lower bound. Conversely pointwise rank at least \(d\) on the compact set gives a positive minimum of \(D(B)\). Theorem R now gives an embedded \(d\)-manifold, a cometric \(B\) of constant rank \(d\) and a smooth positive density. To impose ordinary normalized volume, put \(X_i=\sum_jB_{ij}\partial_j\) and require
+\begin{equation}
+       \lambda_i x_i=-\tfrac12\sum_{jk}(B^+)_{jk}
+           \left(X_j B_{ik}+X_k B_{ij}-X_i B_{jk}\right)
+                      \quad\text{on }Z .                        \tag{9}
+\end{equation}
+The next step expresses this identity using only polynomial tests.
+
+\newpage
+Here \(B^+\) denotes the Moore--Penrose inverse. The parentheses in (9) give twice the Hessian of \(x_i\) on the pair \(\nabla x_j,\nabla x_k\), by the product rule for gradients. Taking the trace on a spanning family uses the pseudoinverse of its Gram matrix. Indeed if \(A\) has those gradients as columns in an orthonormal tangent frame, \(A(A^{\mathsf T}A)^+A^{\mathsf T}=I\) by full row rank. The minus sign is the convention for the positive Laplacian. Thus (9) is exactly the zero-drift test in Theorem R.
+
+For positive semidefinite \(B\) of rank \(d\), diagonalization gives
+\[
+       B^+=\frac{[z^{m-d}]\operatorname{adj}(B^2+zI)B}
+                    {[z^{m-d}]\det(B^2+zI)} .
+\]
+The denominator is the product of the squares of the nonzero eigenvalues. Clear it in (9) and impose zero integral of the square of each residual. Tangency makes the derivatives independent of the chosen extensions. These tests and the minor inequalities use the polynomial approximations of \(B\) and its first derivatives. Explicitly, bound each entry and derivative by the coefficient bound of the first approximant plus two. On that compact range bound the sum of the first partial derivatives of each residual expression in the approximated variables by the monomial triangle inequality. Multiply the resulting bound by \(2^{1-l}\) for the tolerance at level \(l\). Thus every test uses a finite list of real polynomial equalities or inequalities and gives precisely the indicated limiting identity by full support.
+
+\subsection{The listed observations}
+
+Begin each measured word at \(e_0\) on the right. For each intermediate multiplication by an observed coordinate \(P_i\), or wait \(\operatorname{diag}(t_j^k)\), introduce a vector with its own weighted norm bound as for \(u_\alpha\). The unit acts by identity and a linear combination acts by the same combination of matrices. Wait equations are polynomial in each coordinate. Use the same finite row-sum estimates for multiplications, adding the absolute coefficient bounds when needed. Require the zeroth coordinate of the final vector to be the observed scalar. These bounds on intermediate vectors are necessary since finite products and heat translates are smooth, including at zero waits.
+
+All real coordinates now lie in compact boxes. Every individual condition is closed and depends on finitely many coordinates after the integer choices and rational lists have been fixed. Feasibility of all finite prefixes gives one simultaneous solution by compactness. The recognition theorem and (9) give the desired ordinary geometry. The multiplication matrices and the heat action on it reproduce each required word. Conversely an actual smooth realization supplies a finite spectral embedding by Theorem R, the full eigenvalue list, coordinate matrices, monomials, intermediate vectors, approximants and bounds. It passes every test. This completes the smooth criterion.
+
+\newpage
+\section{The product of dimension sets and what is intrinsic}
+
+For a given abstract record a successful pair of witnesses for the two independent tests reproduces the same listed observations. Necessity on each side is already proved. Thus the set of pairs is precisely the product stated in Theorem 1. Including a site set into a higher-dimensional coordinate plane preserves every distance. A smooth product with one fixed circle whose first nonconstant energy is greater than \(\Lambda\) preserves the entire band and all its words by pullback. Hence both sets are upper rays when nonempty. There is no shrinking sequence of circles or refinement of the site spacing. In particular the existence test for a smooth four-dimensional counterpart is whether the smooth minimum exists and is at most four.\hfill\(\square\)
+
+For partial data in an arbitrary fixed basis the linear combinations of the eigenbasis letters must be used at each measured slot. Unlisted entries can differ across completions. If the identification of two given complete records is unspecified, one common orthogonal matrix fixing the unit and respecting the step must match every listed tensor. Compactness of that group gives an identification if every finite sublist admits one. For finite systems, entries of the orthogonal matrix can themselves be included as bounded real variables.
+
+\subsection{All positive-gap observations determine an operator representation}
+
+Form formal half words starting with 1 and applying \(P^j M_f\) successively with \(j\ge1\). Pair two by reversing the first half and adding adjacent end waits. This is an observed quantity by reversibility. Quotient by the Gram nullspace and complete. Adding one step at the junction determines its restriction \(T\) to the reached space \(\HH\), and inserting one letter there gives the compression \(A_f\) of the multiplier. In any smooth realization the heat is injective. The reached space reduces the heat and is invariant under heat after multiplication. By injectivity on its orthogonal complement, it is invariant under multiplication itself.
+
+For a given discrete model and a chosen band identification \(f\mapsto g_f\), equality of all the words is equivalent to the existence of a unital isometry \(U\) from the smooth reached space to the discrete Hilbert space with \(Uf=g_f\) and
+\[
+                         PU=UT,\qquad P M_{g_f}U=UT A_f .
+\]
+Necessity follows from the Gram identification and prepending letters. Sufficiency follows by iteration. The isometry is forced on a dense family. Only the multiplier difference \(M_{g_f}U-UA_f\) may remain, and the next wait kills it. When a nonconstant smooth probe is present, removing that difference would identify two bounded scalar laws by their moments. This is impossible for atomic masses since the smooth law has a nonatomic part on a regular patch.
+
+If the reached representation is known, one may use it to shorten the smooth search. Embed its orthonormal eigenbasis at the corresponding energies in the full spectral list, with additional levels only above the observed cutoff. Fix the action of every observed \(P_i\) on \emph{every} reached column to the known \(A_{f_i}\), with zero entries in complementary rows. The same recursion then enforces all positive-gap words, provided the original reached representation is consistent and regenerates the record.
+
+\newpage
+\section{Consequences and limitations}
+
+\subsection{Dimension when a base is already separated}
+
+Throughout this subsection use the full positive-gap record of the proposed weighted base with its entire specified cutoff. A partial transcript need not determine this base. In a smooth realization the operator identity on the smooth core
+\[
+                -\tfrac12[[L,M_u],M_v]=M_{\langle du,dv\rangle}
+\]
+recovers gradient inner products. Repeating these operations together with sums and products produces an observable family of smooth functions. For any finite tuple in that family the maximum differential rank is the largest \(k\) for which the sum of the integrals of all principal \(k\)-minors of the gradient Gram matrix is positive. Indeed each minor is nonnegative and any strict positivity persists on an open set of positive measure.
+
+When the family separates points on a conull Borel subset of a smooth weighted base, its multiplication algebra generates the full measurable algebra there. One way to see this is to take a countable generating family, exhaust the conull set up to null sets by compact subsets and invert its value map on each compact set. Every bounded measurable function on the base then acts by a multiplier in the generated von Neumann algebra. The reached space is the full \(L^2\) of this base, since it contains 1 and is invariant under these multipliers.
+
+In any other smooth realization the reached isometry intertwines the derived multipliers, by the double commutators and spectral calculus, and hence their bounded measurable functions. The finite spectral embedding coordinates of the base then pull back to smooth functions, being transported eigenvectors. Their joint law is preserved, so compactness and full support give a smooth surjection onto the embedded base. The gradient product identity on the spanning coordinates makes it a Riemannian submersion. In equal dimension this is a finite local isometric covering. Normalized volume on a finite local isometric covering pushes to the ordinary normalized base volume.
+
+Consequently a conull-separated base of dimension \(r\) and probability density \(\rho\) relative to its metric volume has minimum smooth unweighted dimension \(r\) for constant density and \(r+1\) otherwise. To attain \(r+1\) in the latter case, use the warped product metric \(g+\epsilon^2\rho^2 d\theta^2\) on the base times a circle. The basic Laplacian is the weighted one in (3). The energy quotient off the fiber constants is at least \(1/(\epsilon^2\max\rho^2)\) by the circle Poincar\'e inequality. Choose a single \(\epsilon>0\) making this strictly greater than \(\Lambda\). This argument applies when there is such a separated base. A singular interval image with vanishing rank at its ends need not satisfy these hypotheses.
+
+\subsection{The value and cost of a general criterion}
+
+The criterion does not choose a common ambient system. It only requires each of two independently specified classes to realize the given measurement list. Compactness does not produce a practical finite search over all integer bounds. For \emph{fixed} choices, failure already occurs in a finite subsystem and persists under small errors in its measured entries, since the set of passing entries is closed by projection along compact auxiliary boxes. No common margin follows when the choices vary. This is why checking a succession of unrelated finite models cannot establish the full comparison.
+
+\newpage
+\section{Examples and relation to existing results}
+
+For the complete first phase band on a square four-torus, the least possible separated Euclidean dimension is five. The matching lower bound uses ordered phase words and a frequency incidence count. The upper construction uses a dyadic partition of an auxiliary lattice and a small correction of conditional third moments. The accompanying article \emph{The minimum lattice dimension of a flat torus at fixed spacing} proves both statements. In this example the four-torus is recoverable among four-dimensional flat tori even when the frequency labels were not supplied.
+
+At the other extreme, on a generic smooth four-manifold the record of a single nonconstant eigenfunction already precludes a separated local model in every finite Euclidean dimension. This follows from an exponential lower bound on the rank of words obtained by starting at a single site. The accompanying article \emph{A scalar obstruction to Euclidean realization of heat correlations} gives the proof and a finite exclusion at fixed dimension and jump bound.
+
+A third possibility occurs for the normalized Jacobi coordinate with energies \(\lambda(j+j(j-1)/4)\). The continuum scalar gradient law is \(|\nabla x|^2=(\lambda/4)(5-x^2)\). At a maximum the nonzero Hessian eigenvalues all equal \(-\lambda\sqrt5/4\) by twice differentiating this identity. Their sum is \(-\lambda\sqrt5\) by the eigenfunction equation. At least four smooth dimensions are necessary, although the scalar has rank one on its regular set. The companion volume, Chapters 53--58, supplies the smooth construction and the exact two-dimensional lattice threshold. The scalar does not satisfy the everywhere-positive rank assumption of Theorem R on its raw image. The full space in that theorem may require extra coordinates and eigenvectors.
+
+\subsection{Related results}
+
+The use of a Gram or Hankel representation of word data has a long history. For the distinction between rank and positive realization see \href{https://skoge.folk.ntnu.no/prost/proceedings/cdc-ecc05/pdffiles/papers/0862.pdf}{Vidyasagar}. The smooth characterization of \href{https://ems.press/journals/jncg/articles/1649}{Connes} concerns a commutative spectral triple with a Dirac-type operator and a smooth oriented manifold. Here the unknown is a function-space Laplacian with no orientability assumption. For the recovery of a compact manifold from heat through an order isomorphism see \href{https://arxiv.org/abs/1104.1012}{Arendt and ter Elst}. The role of the differential calculus of a strongly local diffusion is treated by \href{https://arxiv.org/abs/2601.17166}{Sangha}. The identification of smooth geometry from fully indexed eigenfunction triple products is studied by \href{https://arxiv.org/abs/2406.12868}{Schaefer}.
+
+The requirements here include a possibly incomplete observed algebra, a full prescribed cutoff on both realizations and spatial constraints at a nonzero discrete spacing. The smooth recognition proof uses only standard spectral theory, ordinary differential equations, compactness, the elliptic Weyl law and approximation on compact sets. The operator completion conditions do not assert uniqueness of the missing eigenvectors or of a microscopic transition.
+
+This article integrates Chapters 1--3 of the companion proof volume. The hypotheses of the finite tests and the role of the spectral endpoint were checked separately in Chapters 97 and 98. The results are research drafts without external peer review or a claim of priority.
+\end{document}

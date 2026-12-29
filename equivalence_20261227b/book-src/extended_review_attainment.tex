@@ -1,0 +1,94 @@
+\chapter{Independent review of the complete smoothing domain}\label{ch:extended_review_attainment}
+
+\hyperref[ch:extended_attainment]{Theorem XA} passes review. I found no obstruction at an affine face reaching an endpoint jump, at a shared endpoint of two affine faces, or when the finite domain consists only of zero. The three families of added groups coexist with one fixed cutoff, a uniform probability floor and the original commuting generators. The result concerns the \hyperref[ch:focus_rank_metric_example]{RX record} under the stated complete-band comparison. It classifies boundedness at each individual pair \((x,s)\), without imposing one simultaneous norm bound on all successful pairs.
+
+\section{1. Domain conditions and the right endpoint}
+
+For a fixed finite spectral unit vector and finite set of sites, its restricted target norm is continuous in \((x,s)\), including \(x=1\). At that endpoint the finite maximum is squeezed between itself times the smallest retained mass to the power \(1/p(x)\) and itself. Exhaustion of the sites, followed by density of finite spectral vectors, identifies the full operator norm with the supremum of those continuous functions. The extension agrees with the original \(L^2\) output because \(L^p(\pi)\) embeds contractively into \(L^2(\pi)\) for \(p\ge2\). Thus the finite-norm domain is a countable union of closed sublevels.
+
+For interpolation use the complexifications, which preserve whether a real map is bounded. At boundary \(j=0,1\) of the auxiliary complex strip, the real part of the exponent of \(|g|\) in XA §1 is \((1+x_j)/(1+x_\theta)\). Multiplying by the boundary dual exponent \(2/(1+x_j)\) gives \(2/(1+x_\theta)\), so the finite test has exactly unit dual norm there. Imaginary heat times act unitarily on the finite spectral input. Three lines therefore give convexity of the entire boundedness domain, also when one target is \(L^\infty\). The infimum is taken only over nonnegative times. Upward closure by input heat contraction and the isometry at \(x=0\) determine the entire zero section. The lower slope in \hyperref[ch:end_metric]{EM §1} has constants fixed before varying \(x>0\), as required.
+
+For a convex upward domain the infimum function \(S\) is extended convex by approximating finite infima from above. Its finite set \(D\) is \(\{0\}\), \([0,r)\) or \([0,r]\). On \([0,r)\) the graph is continuous, including zero by the upper bound \(xS(y)/y\). For \(r>0\), use the compact intervals \([0,r(1-1/(k+1))]\) and add the singleton \(r\) separately when needed. This proves the \(F_\sigma\) assertion on pulling back the boundedness domain under the graph, without assuming continuity at \(r\). Conversely an upward time section is precisely empty, closed at its finite infimum or open there. The pair \((S,E)\) determines the upward domain. Convexity forces the interval condition on each affine portion, since the line segment between two attained boundary points on it stays on the graph.
+
+For the constructing sets \(F_k\), begin with increasing closed approximants to \(E\), cut at the same compact intervals, include zero, and add \(r\) whenever \(r\in E\). These are increasing compact subsets of \(E\) exhausting it. The added point \(r\) is isolated in each \(F_k\). Even if \(S(r)>\lim_{x\uparrow r}S(x)\), every support gap \(G\) is continuous when restricted to \(F_k\). This restricted continuity is the one used throughout the argument.
+
+\section{2. The three families and one common operator}
+
+Fix the slope \(c\), generator minimum \(\tau_*\), mean law \(\pi_z=\pi_0 e^{-2\gamma\|z\|_\infty}\), low noise, stability slack and main-cell grouping as in \hyperref[ch:extended_floor]{XPF} and \hyperref[ch:extended_profile]{XP §4}. Once a large cutoff \(R\) is chosen the bound \(q=O(R)\) counts the prescribed cross vectors, with inactive low modes contributing zero. A single diagonal weight \(\Delta\) on the high inputs suffices for all three families. On a group it is its prescribed scalar \(\delta\), and elsewhere it is zero. The groups use mutually disjoint spectral input vectors above the primary taper. The combined secondary map is
+
+\ResearchDisplay{}{%
+Qh=(Q_1 C_1h,\,Q_{\rm add}\Delta h),\qquad
+                       C_1=(I-\Delta^2)^{1/2}.
+}
+
+The direct sum \(Q_{\rm add}\) of the added pieces is isometric on their selected inputs, with zero secondary multiplier tuple. Since \(\|\Delta\|\le\epsilon<1\), \(C_1^{-1} B^p C_1^{-1}\) differs from \(B^p\) by \(O(\epsilon^2)\) uniformly. The main isometry \(Q_1\) uses this adjusted tuple and the inputs \(C_1z\). Consequently \(Q^*Q=I\) and the total multiplier compression is exactly \(B^p\). The weights commute with both smooth heat operators, and each finite added array uses one common conjugation of both path motions. Hence the two high motions still commute. The scale selection does not depend on the ultimate \(Q_1\) frame, since its estimates are uniform for all diagonal weights in this range.
+
+For fixed \(x>0\) and \(s\ge S(x)\) finite, interpolation of (XP6) with the \(L^2\) bound gives a main-column estimate \(C_{\rm mod}\exp[-(s-cx/2)\lambda]\). Its square is summable by the linear active count. At zero the whole map is an isometry before smoothing. Thus the main map creates no additional boundary exclusions.
+
+The baseline groups use (XP2) with the zero line replaced by \(cx\) and the weights (XF1). The scalar lines at the right endpoint can be above \(S\) at some earlier \(x\) for a finite number of stages. They are eventually below \(S(x)\) at every fixed finite \(x\). On each such eventual stage the added bound at threshold gains the negative exponent \(-3L^{9/10}/4\) from (XF1) and (XF6). Where \(s<S(x)\), a subsequence gains a fixed positive multiple of \(L\) in the lower exponent, prevailing over the costs \(L^{9/10}\), \(sL^{2/3}\) and \(\frac12\log N\). This includes all finite \(s\) at an infinite threshold. Interleaving other stages only changes the prior strip depth \(D_0\) and the minimum next energy. Conditions (XF6) remain available by raising the newly chosen \(L\). If \(D=\{0\}\) this family alone gives the exact assertion.
+
+The packet and tilted single groups use their own corrected delay. At a fixed stage all its parameters, with the bound on its number of groups, are chosen before increasing the lower energy. The actual number \(N\) of columns, which may grow between stages, is not a simultaneous channel count at a fixed cell.
+
+\section{3. Uniform delayed arrays and the logarithmic bounds}
+
+For either new group type fix an upper slope \(B_*\) for that stage. Choose \(K\tau_*/4>B_*+2\),
+
+\ResearchDisplay{}{%
+N=1+qK(K+1)/2,\qquad M=N(N-1)/2 .
+}
+
+Take the path exponent \(\alpha>0\) with \(2\alpha(2+B_*/\gamma)<\tau_*/12\), and take the fixed profile prefactor small enough that the sum of its positive-depth squared values is at most one. The two normalized terminal factors multiply to at least \(1/2\). Since \(l/L\le 2+B_*/\gamma\), the triangular recurrence costs at most \(C\epsilon_{\rm path}^{-2}l e^{-5\tau_*L/12}\), below \(e^{-\tau_*L/3}\) for large \(L\). The product expansion beyond total degree \(K-1\) is bounded by \(4(K+1)e^{-K\tau_*L/3}\le e^{-K\tau_*L/4}\) eventually. The initial \(N-1\) prescribed monomial vectors include the terminal normalization factors. The last row of the frozen frame annihilates all these vectors because the weight is scalar on the group. This proves (XF3) on the full remote segment even when \(N\), slope and delay vary without bound across stages.
+
+The movement checks of \hyperref[ch:extended_floor]{XPF §3} do not depend on \(H\) except for integrality and nonnegativity. The corrected \(H\) is positive since the slope used to place the terminal is at least \(c/2\) and \(Nn+D_0=o(L)\) at a fixed stage. There are enough layers after \(H\) for the \(M\) rotations, whose two moving rows coincide at the two middle heights of their assigned block. The diagonal corrections at the final depth act on isolated coordinates. Changes in the two ordered depths transmit at most unit sup displacement. A translation of all transverse coordinates in a group preserves this property.
+
+The sharper multiplicity argument of \hyperref[ch:extended_review_delay]{the delay review} applies uniformly. At fixed third coordinate, after subtracting offsets, there are at most \(w(1+\max(M,\lfloor H/n\rfloor))\) candidate integers \(u\). The periods on the second coordinate can be chosen with this at most \(n_2\). In the packet scales this follows from
+
+\ResearchDisplay{}{%
+w(1+\max(M,\lfloor H/n\rfloor))
+          \le (1+M)T^{1/3}+(B_*/\gamma)T^{2/3},
+}
+
+and in the single scales the corresponding bound is \((1+M)L^{1/2}+(B_*/(2\gamma))L^{3/4}\). Thus at most two \(u\)\textquotesingle s remain after testing \(\sigma_{n_2}(u)\). At each \(u\), \(Y\) is fixed. The half-open \(n\)-strips of the frozen wave give at most one row-depth pair, including the last remote row. A rotation block gives at most two possible rows and two heights per row, with shared endpoints assigned to the next block. Counting both orientations gives at most \(2(1+4)2=20\) slots at any cell. Different packet groups occupy disjoint transverse squares and different stages have disjoint first-coordinate strips.
+
+The estimates for the two new types may be expressed with actual slope \(\beta\) and weight \(\delta\). The remote terminal has first-coordinate depth \(\lfloor\beta L/\gamma\rfloor\). All other first-coordinate depths are either smaller along that row, or bounded by \(D_0+(N+1)n\). At sufficiently large lower energies every cell has \(\gamma\|z\|_\infty\le\beta L\), and the terminal last row has \(\gamma\|z\|_\infty\ge\beta L-\gamma\). The added isometry scaled by \(\delta\) has \(L^2\) operator norm \(\delta\). Its \(L^\infty\) norm is at most \(C_{\rm mod}\delta e^{\beta L}\) by the cell label norm and the fact that restriction of an isometry to the slots of one cell is contractive. This argument costs no factor depending on \(N\). For \(\lambda\in[L,L+\Delta L]\) the log operator upper estimate after time \(s\) is
+
+\ResearchDisplay{}{%
+C+\log\delta+x\beta L-sL .
+}
+
+At the terminal last row there is some column of modulus at least \(1/\sqrt N\) before its terminal normalization. Conditional orthogonality gives local \(L^2\) norm at least \(\delta/(2\sqrt N)\) for that column of the full unsmoothed map. Hölder in this cell costs the factor \(\pi_z^{-x/2}\) in the lower bound. After smoothing the log lower estimate is therefore
+
+\ResearchDisplay{}{%
+-C+\log\delta+x\beta L-sL
+                                 -\tfrac12\log N-s\Delta L .
+}
+
+The constants are independent of the stage. The main component and any other labels cannot cancel this coefficient. Conversely, for the upper estimates on the added map one takes the supremum of the group norms. Their inputs are orthogonal and their outputs supported on disjoint cells, so the \(\ell^p\) norm of the group input lengths is bounded by their \(\ell^2\) norm. This also works at \(p=\infty\). No sum over the heights of repeated tests is needed.
+
+On near slots the estimates below give \(\delta e^{\gamma\|z\|_\infty}\le\epsilon\) for the new groups. On remote slots combine (XF3) with \(\beta\le B_*\). This proves (FE14) with one constant for the combined family. All new motion norms are at most \(5e^{-\tau_*L/2}\), bounded by \(5e^{-\tau_*R/2}\) by taking \(L\ge R\). The ordinary fixed exponential cell law has a positive counting-coordinate floor. The fixed cell channel bound and the polynomial conditional label bounds in \(R\) therefore allow the same final positive probability margin as XPF. In particular taking successively larger \(K,N\) does not require changing the original cutoff.
+
+\section{4. Unique-contact packets}
+
+For each nonempty stage (XA5), \(k,B,m\) are fixed. The slopes lie in \([c,B]\), \(a\ge1/m\), and the supports have \(G\ge1/m\) on \(F_k\). All geometric and decay lower bounds on \(T\) can thus be chosen \textbf{before} selecting representatives in the bins of \(y+b\). Two pairs in a bin have both coordinate differences at most \(T^{-1/2}\) by monotonicity of the subdifferential. The supporting inequalities give the gap at most \(1/T\), including the case of different slopes at the same contact. The number of representatives is \(O_B(\sqrt T)\).
+
+From \hyperref[ch:end_metric]{EM4}, \([T,2T]\) contains at least \(d_0 T/2\) eligible vectors for sufficiently large \(T\). With \(C_N>8N/d_0\) and \(\lceil T/C_N\rceil\) equal bins with disjoint endpoint conventions, the disjoint \(N\)-tuples number at least \(3d_0T/(8N)-1\). Each bin starting at \(z\) fits in \([L,L+C_N]\subset[T,2T]\) using \(L=\min(z,2T-C_N)\). Thus the selected vectors can be disjoint even if their containing intervals overlap. The count exceeds the packet demand for large \(T\).
+
+Each group occupies a transverse square of side \(O_B(T^{2/3})\), so a square grid of side \(O_B(T^{1/4})\) in units of these squares costs \(O_B(T^{11/12})\). This is \(o(T)\), as are the near first coordinates at the fixed stage. Hence the near cost is at most \(aL-k\) for all representatives by increasing \(T\). This verifies the uniform estimate used above, with \(\beta=b,\ \delta=\epsilon e^{k-aL}\) and \(\Delta L=C_{N_B}\). The two log bounds are precisely (XA1)--(XA2).
+
+If \(x\in E\), all \(k\) beyond some \(k_x\) satisfy \(x\in F_k\), so \(k-LG(x)\le0\) by \(T\ge 2mk\). For the finitely many smaller \textbf{height values}, even though each can occur in infinitely many stages, the bound \(C+k_x\) suffices. At \(s>S(x)\), the requirement \(T\ge j(1+k)\) for overall index \(j\) makes \(k/L\to0\). If \(x\in(0,r)\setminus E\) belongs to no nondegenerate affine interval, fix one finite supporting slope at \(x\). Its line has no other contact and in particular \(a>0\) since \(0\in D\). The gap on \(F_k\) has positive minimum for each \(k\), so some \(m\) qualifies at that height. Keep the integer \(B\) fixed for this \(x\). Then \(N_B\) and \(C_{N_B}\) also stay fixed. The finite spectral width and the at most two units of bin loss leave a lower bound tending to infinity with \(k\). This verifies the quantifier order at arbitrary non-Lipschitz points.
+
+\section{5. Affine contact intervals, jumps and endpoint tests}
+
+A line agreeing with a convex function on a nondegenerate interval is a global supporting line, by the order of secant slopes. Its full contact set \(I\) is an interval relative to the finite domain. Different lines have disjoint contact interiors and so there are at most countably many. Their endpoints may be shared. When \(S\) jumps at \(r\), a line agreeing up to \(r\) from the left need not include that endpoint in \(I\). The proof never requires that it does.
+
+For each \(I\), \(E\cap I\) is an interval. The complementary part inside \((0,r)\) consists of at most two intervals. Each is a countable union of compact intervals, including a singleton at an exposed missing endpoint if necessary. For any such target \(A\), the set \(F_j\cap I\) is compact because \(G|_{F_j}\) is continuous and \(I=\{G=0\}\) in \(D\). It lies wholly to one side of \(A\) if nonempty. The two compact sets have positive distance, even if \(A\) touches a missing endpoint of \(E\cap I\). A tilt \(x-d_*\) or \(d_*-x\) strictly separates them with \(|\theta_j|\le1\) on the entire unit interval. If \(F_j\cap I\) is empty the choice \(1\) works. In particular when \(a=0\) the supporting line touches at zero, so \(0\in F_j\cap I\), the target is on its right, and the separating tilt has strictly negative intercept. The constant tilt cannot be selected in that case.
+
+At the tilted stage fix \(\theta=d+ex\), set \(P=L^{9/10}\), \(\beta=b+eP/L\), \(\delta=\epsilon e^{-aL+dP}\), and use \(\Delta L=L^{2/3}\). For large \(L\), \(c/2\le\beta\le b+1\), and the near cost \(O_{b,N}(L^{3/4})+\gamma D_0\) is absorbed by \(aL-dP\). For \(a=0\) this works with any fixed negative \(d\), however close to zero. The selected spectral count in the short interval is \(d_0L^{2/3}+O_R(1+\sqrt L)\), enough for the fixed \(N\). The upper and lower formulas in §3 now give (XA4). In particular the change of slope contributes \(exP\) with a positive sign.
+
+On \(F_j\cap\{\theta_j\ge0\}\), if nonempty, the gap has a strictly positive minimum. Elsewhere on \(F_j\) the tilted exponent at threshold is nonpositive. Since \(P/L\to0\), one may impose the upper inequality in (XA6). Because \(\min_A\theta_j>0\) and \(S\) is affine and bounded on \(A\), \(P/L^{2/3}\to\infty\) permits the second inequality simultaneously. No uniform separation over the repeated occurrences of \(A\) is assumed. The slope and tilt are fixed separately at each occurrence before enlarging \(L\). Every \(x\in E\) belongs to \(F_j\) eventually, so the tilted stage bounds on its threshold have only finitely many exceptions. Every omitted interior contact is in a recurring target. At a shared endpoint, either incident face can furnish the divergent sequence if the point is omitted. If it is attained, both families enforce the upper bound at it eventually.
+
+If \(r\in D\setminus E\), the extra sequence \(\ell_b(x)=S(r)+b(x-r)\), \(b\to\infty\), has \(br-S(r)>0\) eventually since \(r>0\). At every fixed \(x<r\) the expression \(\ell_b(x)+P/L\) is eventually negative. At \(r\), choose \(L\) after fixing the slope and hence the potentially large \(N\) so that \(P-\tfrac12\log N-S(r)L^{2/3}\ge j\). This violates boundedness exactly at the endpoint threshold while leaving all larger times bounded by \(P/L\to0\). When \(r\in E\) this sequence is omitted and \(r\) is protected by every \(F_j\). When \(r\notin D\), the baseline alone forces divergence at every finite time there. This covers a jump, an infinite left derivative, the end \(r=1\), and a finite proper right endpoint.
+
+For example \(S(x)=cx\) on \([0,r)\) with finite \(S(r)>cr\) and \(S=+\infty\) beyond \(r\) permits any initial attainment interval on \([0,r)\) containing zero and an independent yes or no at \(r\). If \(S(r)=cr\) instead, attainment at \(r\) forces the whole segment to be attained. The difference is exactly whether the endpoint belongs to the same affine contact interval. This stress test is consistent with both interpolation and the tilt construction.
+
+All these checks are analytic. In particular the lower bounds use an individual terminal entry and conditional orthogonality, and the upper bounds use the norm of a disjoint sum. The argument does not infer a uniform bound across varying exponents from pointwise attainment.

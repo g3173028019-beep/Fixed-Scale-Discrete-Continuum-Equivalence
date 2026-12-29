@@ -1,0 +1,72 @@
+\chapter{DGV. An additive label from a multiplicity bound on any branching face}\label{ch:depth_grading}
+
+\section{1. The one-step theorem}
+
+Let \(G\) be compact connected, let \(H\subset G\) be any closed subgroup and take the invariant-vector spaces \(M_\lambda=V_\lambda^H\) of the irreducible representations. Fix \textbf{any additive subset} \(\mathcal S\) of the occurring highest weights. No full-dimensionality, saturation or rational polyhedral hypothesis is required. Allow the following equivalent branching interpretation. For a compact connected inclusion \(K\subset A\) take \(G=A\times K,\ H=\operatorname{diag} K\) and \(\lambda=(\sigma,\mu^*)\), so the multiplicity space is \(\operatorname{Hom}_K(W_\mu,V_\sigma)\). The allowed set may restrict both upper and lower labels. The lower weight is \(O(1+|\sigma|)\) by the weight bound on restriction.
+
+\textbf{Theorem DGV.} Suppose \(\dim M_\lambda\le C(1+|\lambda|)^c\) on \(\mathcal S\). If all multiplicities are one, no further label is needed. Otherwise \(c\ge1\), and there is an orthogonal splitting into nonzero pieces \(M_{\lambda,j}\), \(j\) a nonnegative integer, with
+
+\ResearchDisplay{DGV1}{%
+j\le C'(1+|\lambda|),\qquad
+           \dim M_{\lambda,j}\le C'(1+|\lambda|)^{c-1}.
+}
+
+The occurring pairs \((\lambda,j)\) add. For a fixed finite list of tensor factors, any nonzero component between such pieces of an intertwiner \(T:V_\nu\otimes V_\lambda\to V_{\lambda'}\), evaluated at \(p\otimes u\) with \(p\in M_\nu\) and \(u\in M_{\lambda,j}\), satisfies
+
+\ResearchDisplay{DGV2}{%
+|j'-j|\le C_\nu .
+}
+
+Only the varying input and output labels must belong to the chosen subset. For branching, the corresponding statement holds for every product coupling between resolved copies as in \textit{SB1}. At \(c=1\) the pieces are actually \textbf{lines}, with no residual constant multiplicity.
+
+This is a growth version of the codimension-one test \textit{HF2}. It can be applied directly on a restricted set without computing a Borel stabilizer or identifying a global quotient.
+
+\section{2. Divisorial order}
+
+Use the analytic coefficient \(F_u(g)=\langle v_\lambda,\pi_\lambda(g)u\rangle\), with a fixed unit highest vector and inner product linear in the second slot. It depends injectively on \(u\). Products of coefficients lie in the space of the sum weight by the Cartan component. This algebra has no zero divisors, by analyticity and connectedness.
+
+Choose two independent coefficients \(f,g\) at some common allowed \(\lambda_0\). Their quotient has nonzero differential at a point \(x\) with \(g(x)\ne0\), since otherwise it is locally constant and the coefficients are dependent. Use local complex coordinates on the complexification of the group near \(x\), with first coordinate \(z=f/g-f(x)/g(x)\). Such coordinates can be obtained just by holomorphically extending products of matrix exponentials in a chart and changing the coordinates by the inverse function theorem. Let \(p=f-(f(x)/g(x))g\). The orders of \(p,g\) along the smooth local divisor \(z=0\) are one and zero.
+
+For each allowed \(\lambda\) filter \(M_\lambda\) by \(E^j_\lambda=\{u:F_u\in(z^j)\}\) as holomorphic germs. Use \(M_{\lambda,j}=E^j_\lambda\ominus E^{j+1}_\lambda\). A nonzero coefficient has finite order there. Its order is at most its ordinary order at the point \(x\), hence at most \(C'(1+|\lambda|)\). Indeed take a basis of period-\(2\pi\) compact Lie algebra generators, available by taking circle generators over maximal tori. In their local product-exponential chart the coefficient is a trigonometric polynomial of degree \(O(1+|\lambda|)\) in each variable by the weight bound. Clearing Laurent powers gives an ordinary polynomial of that total order up to a fixed factor, and the exponential changes are locally invertible. Divisorial orders add under multiplication because the ring on the smooth divisor is a domain. Thus every sum of occurring labels occurs.
+
+Let \(D=\dim M_{\lambda,j}\) and \(h_1,\ldots,h_D\) be the coefficients of a basis there. Every nonzero linear combination has order exactly \(j\). For every integer \(m\ge1\) the \(D(m+1)\) coefficients
+
+\ResearchDisplay{}{%
+h_i\, p^l g^{m-l},\qquad
+                           1\le i\le D,\quad 0\le l\le m,
+}
+
+are independent at the allowed weight \(\lambda+m\lambda_0\). A relation has a least participating \(l\), whose nonzero part has order \(j+l\) and cannot cancel with the others. Taking \(m=\lceil1+|\lambda|\rceil\) gives (DGV1). Already the powers \(p^l g^{m-l}\) force \(c\ge1\). For \(c=1\), if two independent coefficients \(h,h'\) occur in one piece then their leading coefficients on \(z=0\) are independent as complex-valued germs. Every degree-\(m\) monomial \(h^i(h')^{m-i}\) has order \(mj\), and their leading terms are independent. Indeed any homogeneous binary relation factors into linear forms, impossible in the divisor domain. Multiplying these \(m+1\) monomials by the \(m+1\) factors \(p^l g^{m-l}\) now gives \((m+1)^2\) independent coefficients at \(m(\lambda+\lambda_0)\), contradicting the linear bound. This proves the line assertion.
+
+\section{3. Bounded changes and branching}
+
+The coefficient for \(T(p\otimes u)\) is obtained by moving \(T^*\) to the highest-vector slot. In \(T^*v_{\lambda'}\) the second factors have weights \(\lambda'-\omega\), where \(\omega\) is a weight of \(V_\nu\). The difference \(\lambda'-\lambda\) is bounded uniformly by tensoring in both directions with the fixed factor and its dual. Indeed the inequalities in the positive root cone and the opposite inequalities from the dual leave bounded simple root coefficients, and the center shifts by the fixed character. Hence these second factors are linear combinations of boundedly many successive simple lowerings of the highest vector. Replacing that slot accordingly is achieved by left derivatives of the original coefficient of bounded total order, times fixed analytic coefficients from the first factor. Every derivative lowers divisorial order by at most one. It follows that the entire output has order at least \(j-C_\nu\). Its nonzero projection onto \(M_{\lambda',j'}\) requires \(j'\ge j-C_\nu\). Contracting the adjoint with the dual of \(p\) gives the opposite bound. This proof uses orders only on the two varying weights.
+
+In the branching interpretation choose isometric copies \(i_1,i_2,i_3\) inside the fixed, input and output pieces. Nonzero scalar coupling means \(S=i_3^* T(i_1\otimes i_2)\ne0\) for the smaller group. On the diagonal product use the intertwiner \((X,Y)\mapsto T(X\otimes Y)S^*\). The Hilbert--Schmidt pairing at \(i_1,i_2\) with \(i_3\) is \(\operatorname{tr}(SS^*)>0\), so the preceding argument applies to these pieces. This is precisely the reduction of SB1. Orthogonality in the multiplicity space gives orthogonal copies by Schur\textquotesingle s lemma. For higher-dimensional pieces the same calculation applies to individual normalized vectors, so a nonzero block suffices. \(\square\)
+
+\section{4. Quantitative consequences for arbitrary compact normal homogeneous quotients}
+
+Let \(Y=G/H\) be the effective quotient of a nonconstant complete band as in \textit{AO}, with \(e=\dim Y\). Remove ineffective ideals. Write \(a\) for the rank of the lattice generated by the occurring highest weights, \(b\) for the number of positive roots pairing nontrivially with at least one of these weights, \(s\) for the semisimple rank of the effective group and \(c=e-a-b\). Use the usual convention of positive roots with nonnegative pairing with the dominant cone. Then
+
+\ResearchDisplay{DGV3}{%
+c\ge0,\qquad
+        \dim V_\lambda^H\le C(1+|\lambda|)^c.
+}
+
+Indeed choose \(a\) independent occurring weights. Their combined support includes all active simple roots by linear spanning. For \(T=\lceil1+|\lambda|\rceil\), translate the given weight by every sum of these weights with integer coefficients between \(T\) and \(2T\). Each translated multiplicity is at least the original one by multiplying coefficients by a fixed nonzero product in the domain. Each representation dimension is \(\gtrsim T^b\) by the Weyl dimension product. All energies are \(O(T^2)\). Counting the \(\gtrsim T^a\) distinct weights against the smooth Weyl bound proves (DGV3). Conversely if \(c>0\) at least one multiplicity is greater than one, since otherwise the \(O(T^a)\) possible blocks, each of dimension \(O(T^b)\), contradict the lower Weyl bound. This extends the counting in \textit{HF1}.
+
+For a first uniform internal grading use the left maximal-torus weights on \(V_\lambda\), recording only the \(s\) semisimple coordinates. Each internal weight multiplicity is \(O((1+|\lambda|)^{b-s})\). Indeed the active positive roots span the semisimple weight space. For each simple ideal at least one simple root is active by effectiveness. The active span contains the active simple roots and is stable under reflections of inactive simple roots, since those preserve the set of positive active roots. Equivalently, from an active root one reaches each neighboring inactive node by reflection and subtraction, and then continues along the connected diagram. More explicitly reflection in an inactive simple root preserves the span, so applying it to an already obtained adjacent simple root adds a nonzero multiple of the desired one. In a PBW spanning set of ordered negative root monomials place all inactive roots next to the highest vector, which they annihilate. The sum of the remaining exponents is \(O(1+|\lambda|)\) by root height and the bound on the weights of the representation. Fixing a target weight determines the exponents on \(s\) independent roots from the other \(b-s\). This proves the bound.
+
+Add the DGV order on the right when \(c>0\). Then there are
+
+\ResearchDisplay{}{%
+h=a+s+\mathbf1_{\{c>0\}}
+}
+
+bounded-change integer coordinates, every label of height \(t\) having \(O((1+t)^{e-h})\) indices. The first \(a\) coordinates are lattice coordinates of the highest weight. Use componentwise absolute values to fold signed arrays, at a bounded multiplicity loss. The additive order bound and highest-weight control keep heights comparable to \(1+|\lambda|\) after adding one. Nonzero couplings respect the changes by DGV and the torus weight rule. Complex coefficient systems are explicitly allowed by \hyperref[ch:depth_labels]{DGJ}.
+
+If the full left representations admit a multiplicity-free orthogonal branching array with additivity, bounded changes and linear coordinate bounds, replace \(s\) by \(b\) in this conclusion. This includes groups covered by tori and types \(A,B,D\) with their ordinary unitary and orthogonal chains, as in \textit{L §7}, and the line-resolving extensions of SB1 and HF2. To verify the coordinate count, consider the combined top and left arrays over occurring top weights, ignoring the right multiplicities. These arrays add. Each fixed top of norm at most \(T\) has \(O((1+T)^b)\) possible internal lines and there are \(O((1+T)^a)\) tops. Choosing independent arrays and summing multiples forces their lattice rank at most \(a+b\). Conversely the translates used in the proof of (DGV3) give at least \(c' T^{a+b}\) such arrays of size \(O(T)\), forcing equality. Use a lattice basis of this rank and add the right order when needed.
+
+\textbf{Corollary DGV4.} In each of these cases \hyperref[ch:depth_labels]{DGJ} with \(d=e\) and \textit{AO} give the sharp jump law in every dimension \(n\le h\), and optimal size and diameter in all dimensions. For line-resolving left chains and \(c\le1\), \(h=e\), giving the full sharp finite-order law and exact all-order minimum \(e+1\). The latter assertion uses the realification argument of \textit{HF2} and \textit{SF} for the upper bound, AO for necessity. It is also valid if the left and right branching chains both resolve into lines by successive applications of DGV with multiplicity at most linear on the relevant additive sets. In that case the full arrays add and their rank equals \(e\) by the same count, now with Weyl\textquotesingle s law for all lines.
+
+For the rank assertion in this last version the successive allowed sets must contain the occurring restrictions at every stage and permit addition of two full compatible arrays. These conditions hold on faces and on the projections of the compatible array semigroup when all multiplicities there satisfy the stated bounds. There is no requirement that the restriction be multiplicity-free outside the allowed set.

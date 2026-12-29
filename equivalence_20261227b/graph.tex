@@ -1,0 +1,602 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Heat correlations on a bounded-degree graph},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Research article \quad 28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Heat correlations on a bounded-degree graph}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1.}}
+\usepackage{adjustbox}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\K}{\mathcal K}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\head}{\mathrm{head}}
+\newcommand{\sm}{\mathrm{sm}}
+\newcommand{\low}{\mathrm{low}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}[1]{\left\|#1\right\|}
+\begin{document}
+
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
+Heat correlations on a bounded-degree graph\par}
+\vspace{.45em}
+{\large\itshape Exact realization at fixed spacing and all positive integer waits\par}
+\vspace{.8em}
+
+\textbf{Abstract.}
+Every finite spectral band of a closed connected Riemannian manifold admits a reversible countable model reproducing its heat correlations at every order, with at most one observation at each instant. A single graph of bounded degree suffices at any prescribed positive time, or jointly at finitely many times. Every positive transition probability has a common positive lower bound in the constructed model. The proof builds sparse symmetric matrices for the simultaneous propagation of all observed multipliers and embeds them in a stochastic step. It allows products of eigenfunctions with infinite spectral support. The graph has exponential growth, so its geometry differs from a separated Euclidean placement with bounded jumps.
+
+\section{The comparison}
+
+Let \(M\) be a closed connected smooth Riemannian manifold of dimension \(d\ge1\), with normalized volume \(\mu\), nonnegative Laplacian \(\Delta\) and heat \(K_t=e^{-t\Delta}\). Fix \(\Lambda>0\) so that \(V=\one_{[0,\Lambda]}(\Delta)L^2(\mu)\) contains a nonconstant function. Work over the reals. Choose a finite list \(\tau_1,\ldots,\tau_r>0\). A stationary word is
+\[
+     \langle 1,M_{f_1}K_{t_1}M_{f_2}\cdots K_{t_{l-1}}M_{f_l}1\rangle,
+     \qquad f_i\in V ,
+\]
+where \(M_f\) denotes multiplication and each gap is a nonempty sum of listed times. On a chain the gap uses the corresponding ordered product of steps, with no constraint on the length of the word or the number of steps in a gap.
+
+\result{Theorem D.}For each \(a>0\) there is a connected countably infinite graph of bounded degree with edges of length \(a\), a strictly positive probability \(\pi\) on its vertices, reversible positive semidefinite stochastic steps \(P_j\), and a unital isometry
+\(U:L^2(\mu)\to L^2(\pi)\). The functions \(Uf\) are bounded for \(f\in V\). The steps have the same support, consisting of the loops and graph edges, and a common positive lower bound on all nonzero entries. For every \(j\) and \(f\in V\),
+\begin{align}
+    P_j U&=U K_{\tau_j},&
+    P_j M_{Uf}U&=U K_{\tau_j}M_f, \label{main}\\
+    \one_{[e^{-\tau_j\Lambda},1]}(P_j)L^2(\pi)&=UV. \nonumber
+\end{align}
+Hence all the stationary words agree with one band identification. All choices are made at the specified positive times and nonzero spacing. No point correspondence is given.
+
+For a single time this includes every positive integer wait. The degree and the probability floor may depend on the target, band and time list. The conclusion for finitely many times concerns all their mixed words. It imposes no semigroup law on the unobserved space.
+
+\subsection{How the proof works}
+
+The construction first separates a finite collection of low eigenfunctions from the remaining inputs. The low modes carry most of the heat density and ensure positivity. Products crossing the division between these two spaces require exact third moments. On the high space an adapted sequence of finite-dimensional layers makes the heat small enough to solve all the remaining equations by sparse symmetric matrices. The argument for the degree bound occupies Sections~3--7.
+
+\newpage
+\section{The high-frequency problem}
+
+In \eqref{main} the discrepancy \(M_{Uf}U-UM_f\) may be nonzero. Any positive wait kills it. This is why the construction needs a matrix equation on the whole input space, including every high input. A compression identity \(U^*M_{Uf}U=M_f\) alone would leave the next propagation undetermined.
+
+Put \(s_j=\tau_j/2\), \(s=\min_j s_j\) and \(\beta=\min_j e^{-s_j\Lambda}\). We construct reversible stochastic half steps, self-adjoint in the stationary space, and square them. Use a real orthonormal eigenbasis \(1,\phi_1,\phi_2,\ldots\), with positive energies \(\lambda_i\) in increasing order with multiplicity. The nonconstant observed modes are \(f_p=\phi_p\), \(1\le p\le m\). Write
+\[
+        M_i=\|\phi_i\|_\infty,\qquad b_{ji}=e^{-s_j\lambda_i},\qquad
+        \CC=\conv\{(f_1(y),\ldots,f_m(y)):y\in M\}.
+\]
+Write \(f(y)=(f_1(y),\ldots,f_m(y))\). The origin is interior to \(\CC\). Otherwise a nonzero linear combination of the \(f_p\) would have one sign everywhere and mean zero, contradicting orthonormality.
+
+\subsection{Heat bounds}
+
+The heat densities at the finitely many half times are bounded below by some \(c_*>0\), and
+\[
+                    \sum_{i\ge1} e^{-s\lambda_i} M_i^2<\infty .
+\]
+Indeed the elliptic Weyl bound gives \(O((1+E)^{d/2})\) modes through energy \(E\). The estimate
+\(\|v\|_{H^{k+2}}\le C_k(\|\Delta v\|_{H^k}+\|v\|_2)\) and Sobolev embedding give a polynomial bound on \(M_i\). These imply absolute uniform convergence of the heat kernel series at positive time, with smoothness by the same estimates for derivatives. Positivity preservation by the heat equation gives a nonnegative kernel. Its integral is one. The parabolic strong maximum principle on the connected manifold therefore gives strict positivity, and compactness supplies the lower bound.
+
+\subsection{A filtration adapted to the operators}
+
+Choose a large parameter \(R>\max(2,\Lambda)\), to be fixed at the end. Use the low indices \(I=\{i\ge1:\lambda_i<R\}\) and the high space \(H\) orthogonal to 1 and those modes. Define
+\[
+\begin{split}
+        T_j&=K_{s_j}|_H,\qquad A_p=\Pi_H M_{f_p}|_H,\qquad A_0=I_H,\\
+        h_{pi}&=\Pi_H(f_p\phi_i),\qquad c^p_{il}=\int_M f_p\phi_i\phi_l\,d\mu
+                                     \qquad(i,l\in I).
+\end{split}
+\]
+Let \(F_0\) be spanned by the \(h_{pi}\) and high modes of energy \(<2R\). Form \(F_{k+1}\) by adjoining to \(F_k\) all \(T_jF_k,A_pF_k\) and all high modes of energy \(<2^{k+2}R\). Set \(H_k=F_k\ominus F_{k-1}\), with \(F_{-1}=0\). The layers have dense sum and consist of smooth functions. Each operator changes the layer index by at most one, by self-adjointness. With \(L_k=1+\lceil\log R\rceil+k\),
+\begin{equation}
+    \dim H_k\le e^{C L_k},\qquad
+    \|T_j|_{H_k}\|\le e^{-sR2^k}.                                  \label{layers}
+\end{equation}
+The first bound follows from \(\dim F_{k+1}\le(1+m+r)\dim F_k+C(2^{k+2}R)^{d/2}\). The second holds because \(H_k\) is orthogonal to all modes of energy \(<2^kR\). Throughout, \(C\) in an estimate may change but is independent of large \(R\) and of \(k\).
+
+\newpage
+\section{A sparse symmetric realization}
+
+Let \(E:H_0\to H\) denote the inclusion. On a finite sum \(W\) of layers there are vectors \(v_z\in W\) and tuples \(y_z\in\CC\) with
+\begin{equation}
+       \sum_z v_z v_z^*=I_W,\qquad
+       \sum_z y_{z,p}v_zv_z^*=\Pi_W A_p|_W,\qquad
+       \#\{z\}\le C(1+\dim W)^2 .                                  \label{cub}
+\end{equation}
+To see this, integrate products of two basis functions, with and without a factor \(f_p\). The integral of this finite vector of functions lies in the convex hull of its compact image. In dimension \(n\) one can keep at most \(n+1\) points by eliminating affine dependences. Use the evaluation vectors times the square roots of their weights, and \(y_z=f(z)\). We will also use this finite cubature argument for other finite lists of continuous functions.
+
+\result{Sparse propagation lemma.}Suppose the real operators \(T_j,A_p\) are self-adjoint, change the layer by at most one, and satisfy \eqref{layers} and \eqref{cub}, with \(\|A_p\|\) uniformly bounded. Fix \(0<\delta<1/8\), \(0<\vartheta<\pi/2\) and \(\eta>0\). For large \(R\) there are
+\begin{itemize}
+\item an isometry \(Q:H\to\K\) into a counting space, and a map \(J:H_0\to\K\),
+\item symmetric \(D_p\) on \(\K\), diagonal except on one finite block called the head, with all ordinary diagonal tuples in \((1+2\delta)\CC\),
+\item symmetric \(S_j\) with \(\|S_j\|\le e^{-sR/2}\) and at most \(R^C\) entries in each row of the union support.
+\end{itemize}
+With \(D_0=I_\K\), their identities are
+\begin{equation}
+ \begin{split}
+   Q^*Q&=I_H,\qquad Q^*J=E,\qquad Q^*D_p Q=A_p,\\
+   S_jD_pQ&=QT_jA_p\quad(0\le p\le m),\qquad S_jJ=QT_jE .
+ \end{split}                                                        \label{sparse}
+\end{equation}
+For a fixed integer \(W_0\) independent of \(R\), put \(H_*=\bigoplus_{k<W_0}H_k\), let \(E_*:H_0\to H_*\) be inclusion and define
+\[
+        \theta_k=\vartheta+(\pi/2-\vartheta)\min(k/W_0,1),
+        \qquad u_k=\cos\theta_k,\qquad v_k=\sin\theta_k .
+\]
+Write \(U_*\) for restriction to \(H_*\) with layer weights \(u_k\). The head is \(H_*\oplus H_0\), of dimension at most \(R^C\). There the specified matrices are
+\begin{equation}
+  Q_{\head}=\binom{U_*}{0},\qquad
+  J_{\head}=\binom{E_*/\cos\vartheta}{\eta I},\qquad
+  D_{p,\head}=(\Pi_{H_*}A_p|_{H_*})\oplus0\quad(p>0).              \label{head}
+\end{equation}
+The map \(J\) vanishes elsewhere.
+
+\subsection{Plan of the proof}
+
+The first line of \eqref{sparse} asks for ordinary and weighted Gram matrices. We reserve some of the ordinary Gram for rows that express dense matrix actions as short linear combinations. The second line asks for sparse, symmetric operators. A directed assignment first solves the equation at the cost of a transpose error. Making copies concentrates that error at a finite number of rows per layer. Decomposing both ends of each residual then reduces symmetry to finite row and column sums. We prove the lemma in Sections~4--7.
+
+\newpage
+\section{Frame rows and finite lists of vectors}
+
+Start with \eqref{head}. For the ordinary rows write \(Q_{\rm ord}=\widetilde Q V_\theta\), where \(V_\theta\) multiplies layer \(k\) by \(v_k\ge\sin\vartheta\). We need \(\widetilde Q^*\widetilde Q=I_H\) and, with each \(D_p\) restricted to ordinary rows,
+\begin{equation}
+   (\widetilde Q^*D_p\widetilde Q)_{kl}
+       = B^p_{kl}:=\frac{1-u_ku_l}{v_kv_l}(A_p)_{kl}.             \label{overlap}
+\end{equation}
+Indeed \(u_ku_l(A_p)_{kl}\) is the head contribution. Also \(Q^*J=E\) by \eqref{head}. The factor in \eqref{overlap} equals one on each layer. On consecutive layers it differs from one by at most \(\pi^2/(8W_0^2\sin^2\vartheta)\), using \(1-\cos(\theta_k-\theta_l)\). More distant blocks vanish.
+
+\subsection{The initial rows}
+
+For a fixed integer \(N\) use unit vectors on the nonnegative integers. For \(k=jN+i\), \(0\le i<N\), put
+\[
+           w(k)=\cos(\pi i/(2N))e_j+\sin(\pi i/(2N))e_{j+1}.
+\]
+Each coordinate \(a\) occurs on at most \(2N\) consecutive layers. Apply \eqref{cub} on their sum and multiply the component of row \(v_z^*\) in layer \(k\) by \(\sqrt{1-\delta}\,w_a(k)\). Assign it the tuple \(y_z/(1-\delta)\) in \((1+2\delta)\CC\). Summing over \(a\) gives ordinary Gram \((1-\delta)I_H\) and weighted blocks \(\langle w(k),w(l)\rangle(A_p)_{kl}\).
+
+For each probe and consecutive pair of layers take the discrepancy from \eqref{overlap} on this pair and its transpose, with zero diagonal blocks. Its norm is at most
+\[
+            \|A_p\|\left(\frac{\pi^2}{8W_0^2\sin^2\vartheta}
+                                      +1-\cos(\pi/(2N))\right).
+\]
+Choose \(c>0\) with \(\pm c e_p\in\CC\) for every \(p\), and \(W_0,N\) large enough to make the bound at most \(c\delta/(8m)\). Use an entire orthonormal eigenbasis of the discrepancy, scaled by \(\sqrt{\delta/(8m)}\). Its tuple is the eigenvalue times \(8m e_p/\delta\). This supplies exactly the missing entries. At each layer the cost in ordinary Gram is scalar and at most \(\delta/4\), since there are at most two adjacent pairs per probe. We still have a scalar remainder of at least \(3\delta/4\) on every layer.
+
+The initial rows just constructed have bounded norms and support in a fixed number of consecutive layers. At most \(e^{C L_k}\) start at index \(k\), by \eqref{layers} and the cubature count. We will give additional rows small amplitudes so their total cost fits the remainder. We work from here on with actual vectors of \(Q\), after the multiplication by \(V_\theta\), except when explicitly counting the Gram of \(\widetilde Q\).
+
+\subsection{A finite list in each layer}
+
+Fix an orthonormal basis in each \(H_k\), called the coordinate basis. At layer \(k\) start a list with the coordinate vectors, the normalized directions \(e_i\pm e_j\) from distinct coordinates of that layer, and all nonzero components of initial rows there, normalized to unit length. We call these the seeds.
+
+\newpage
+\subsection{A bounded number of terms for each dense action}
+
+Enlarge each list to a finite family \(\mathcal L_k\) of vectors of norm at most one. The required properties are
+\begin{enumerate}
+\item The cardinality is at most \(e^{C L_k}\).
+\item For \(0\le p\le m\), \(1\le j\le r\), and \(|l-k|\le2\), applying \(\Pi_l A_p T_j\) to any listed vector in \(H_k\) gives a combination of a fixed bounded number of listed vectors in \(H_l\), with coefficients of absolute value at most \(C e^{-sR2^k}\).
+\item Every listed vector in \(H_k\) has a decomposition tree of depth at most \(C L_k\). Each node is a linear combination with bounded coefficients of a bounded number of children in the same list. Leaves are coordinate vectors.
+\end{enumerate}
+
+Here \(\Pi_l\) projects to \(H_l\). Divide each map in item 2 by \(C_0 e^{-sR2^k}\), taking \(C_0\) large enough that all the resulting maps are contractions. Use them as letters from \(k\) to \(l\), with the identity as an additional letter at every layer. The number of choices at any stage is uniformly bounded, including the possible displacements.
+
+A block starting in \(H_k\) has length \(a_k=\lfloor L_k/16\rfloor\), taking \(R\) large enough that \(L_0\ge32\). Then \(L_k/32\le a_k\le L_k/16\). Choose a fixed integer \(B\) so \(B^{a_k}\ge\dim H_k\) for every \(k\). At each layer take a tree of partitions of its coordinate indices, with at most \(B\) children per node and singleton or empty pieces at depth \(a_k\).
+
+At the beginning of a block in \(H_k\), allow a seed there or a product of one \emph{full preceding block} of letters applied to a coordinate vector in its starting layer and ending in \(H_k\). For any such \(v\), include the vectors
+\begin{equation}
+                   L'_i\cdots L'_1\Pi_I v,\qquad 0\le i<a_k,       \label{list}
+\end{equation}
+where \(I\) is any depth-\(i\) piece of the partition of the starting layer, \(\Pi_I\) is coordinate restriction, and \(L'_1,\ldots,L'_i\) are compatible letters. Put this vector on the list of the ending layer. At \(i=0\) take the whole initial set and the identity. Omit zero vectors when unnecessary.
+
+Inside one block \(L\) changes by at most \(2a_k\le L_k/8\). The starting values of \(L\) for both blocks for a vector ending at layer \(l\) are therefore at most \((8/7)^2 L_l\). The numbers of starting layers, seeds, coordinate indices, words through two blocks and partition pieces are each at most exponential in \(L_l\). The same holds for their product. All letters are contractions, proving item 1 with the norm bound.
+
+Append a new letter to \eqref{list} and split \(I\) into its children. If this completes the block, a singleton \(\{j\}\) contributes its coefficient \(v_j\) times the full product applied to \(e_j\), an allowed starting vector of the next block. Since \(|v_j|\le1\), restoring the scalar of the last letter proves item 2. To decompose a listed vector, append identities alone. Finish its current block and then a full block of identities. Its descendants stay in the same ending layer and the final leaves are coordinate vectors. This proves item 3. Only one preceding block must be remembered, even after arbitrarily many applications.
+
+\newpage
+\section{From the frame to local matrix equations}
+
+\subsection{Completing the two Gram identities}
+
+For each \(v\in\mathcal L_k\) add the row \(\epsilon_k v^*\) of \(Q\) once for each tuple
+\[
+                  0,\quad +c e_p,\quad -c e_p\quad(1\le p\le m),
+             \qquad \epsilon_k=e^{-C_1 L_k}.
+\]
+The opposite tuples cancel in each weighted Gram. The cost to the ordinary Gram of \(\widetilde Q\) from each row is \((\epsilon_k/v_k)^2 vv^*\). The list bound and \(v_k\ge\sin\vartheta\) allow \(C_1\) fixed so that the sum has norm at most \(\delta/(8(1+\dim H_k))\). Include separate designated coordinate copies with these amplitudes if needed, increasing \(C_1\) accordingly.
+
+The remaining Gram on each layer is a scalar multiple of the identity, of size at least \(3\delta/4\), minus a matrix with absolute row sums at most \(\delta/8\). For each off-diagonal entry \(z_{ij}\ne0\), \(i<j\), add the row
+\[
+        \sqrt{|z_{ij}|}\,(e_i+\operatorname{sgn}(z_{ij})e_j)^*
+\]
+to \(\widetilde Q\). Its diagonal cost is \(|z_{ij}|\) at each endpoint. The remaining diagonal is positive and is filled by individual coordinate rows. Assign tuple zero to all these rows and multiply by \(V_\theta\) to obtain their actual \(Q\) rows. Their directions were included among the seeds. This proves the first line of \eqref{sparse}.
+
+\subsection{Directed expressions and coordinate decompositions}
+
+Temporarily fix one \(T_j\), denoted by \(T\). As maps on the column space \(\mathcal D=H^{m+1}\oplus H_0\), put
+\[
+       F=[Q,D_1Q,\ldots,D_mQ,J],\qquad
+       L=[I_H,A_1,\ldots,A_m,E],\qquad G=QTL .
+\]
+Our equation is \(SF=G\). The Gram identities imply the necessary compatibility
+\begin{equation}
+                   F^*G=L^*TL=(F^*G)^* .                         \label{sym}
+\end{equation}
+Call an ordinary row before replication a type \(i\), and let \(k(i)\) be the first layer in its support interval. Each such \(F_i\) consists of the row \(Q_i\) repeated with coefficients \((1,d)\), where \(d\) is its tuple, followed by a zero last slot. For a fixed vector, the choices \(d=0,c e_1,\ldots,c e_m\) form a basis for its \(m+1\) copies with a fixed bounded inverse. For coordinate vectors take the designated rows. Ignoring their factors \(\epsilon_k\), and taking the last-slot unit vectors from the second head summand after removing the factor \(\eta\), we get a basis \((r_\alpha)\) of \(\mathcal D\) with bounded change of coordinates and bounded inverse.
+
+Split \(Q_i\) into its bounded number of layer components. The transposed ordinary slots of \(G_i\) are \(A_p T Q_i^*\). Item 2 in Section 4 and the tuple basis give
+\begin{equation}
+               G_i=\sum_{j'} t_{ij'} F_{j'}+\text{last-slot terms},
+       \qquad |t_{ij'}|\le e^{C L_k}e^{-sR2^k},\quad k=k(i).        \label{direct}
+\end{equation}
+Here at most a fixed number of ordinary terms occur and \(|k(j')-k|\le K_0\) for a fixed \(K_0\). Division by a list-row amplitude costs at most \(e^{C L_k}\). The last-slot terms come from \(E^*TQ_i^*\), zero for \(k>1\). Resolve them directly into the designated last-slot rows. Resolve head targets directly in the basis \((r_\alpha)\) using the designated rows. These exceptional terms involve only a fixed number of initial layers. Their count is polynomial in \(R\) and their coefficients at most \(R^C e^{-sR}\).
+
+\newpage
+Each \(F_i\) also admits a tree decomposition into the \(r_\alpha\) directions through actual list rows. Separate the layers, use the tuple basis and then item 3 in Section 4. The depth is \(O(L_k)\). The branching is fixed and all divisions are by designated factors of inverse at most \(e^{C L_k}\). Treat only designated coordinate and last-slot rows as terminal, even if another row is parallel to one. For a head row use a single split into polynomially many basis terms.
+
+\section{Making the transpose error sparse}
+
+The ordinary terms in \eqref{direct} give a directed graph of types, counted with multiplicity. Take the union over all prescribed \(T_j\). The outdegree is bounded by a constant \(D\), and at most \(e^{C L_k}\) types have index \(k\). The indegree may grow. For any constant \(A>0\) we can choose integers \(M_i\) with
+\begin{equation}
+   e^{A L_{k(i)}}\le M_i\le e^{C_A L_{k(i)}},\qquad
+                    \sum_{i\to j'}M_i\le C_A M_{j'}.              \label{copies}
+\end{equation}
+Indeed let \(\mathcal A\) sum over incoming edges and take \(b_i'=e^{A L_{k(i)}}\). At a type of index \(k\),
+\[
+       (\mathcal A^l b')_i\le
+               D^l\sum_{|h-k|\le K_0 l,\ h\ge0} e^{(C+A)L_h}.
+\]
+For a sufficiently large constant \(C'\) the series \(z=\sum_{l\ge0}(C')^{-l}\mathcal A^l b'\) converges componentwise and satisfies the exponential upper bound. Since \(\mathcal A z=C'(z-b')\), taking \(M_i=\lceil z_i\rceil\le2z_i\) proves \eqref{copies}. Section 7 specifies how large to take \(A\).
+
+Replace each ordinary row by \(M_i\) copies divided by \(\sqrt{M_i}\), leaving its tuple unchanged. This divides both \(F_i,G_i\) by the same factor at each copy and preserves \eqref{sym} and the Gram identities. The head is not repeated. Return to one fixed \(T\). A term \(t_{ij'}\) now calls for coefficient
+\[
+                    c_{ij'}=t_{ij'}\sqrt{M_{j'}/M_i}
+\]
+times one target copy row at every source copy. Write \(a_1,\ldots,a_M\) for the \(M=M_i\) sources and choose \(M\) target occurrences \(b_1,\ldots,b_M\) of type \(j'\). Allocate all occurrences at a type by cycling through its copies. Thus each copy is used at most \(C_A+1\) times by \eqref{copies}. Repeated target occurrences are permitted.
+
+\subsection{Concentrating one transpose contribution per directed term}
+
+For this term use the increments in \eqref{path} in an initially zero directed matrix \(X\). Contributions to the same entry are added.
+\begin{equation}
+   \begin{array}{c|c|c}
+     \text{entry}&\text{increment}&\text{index range}\\ \hline
+     (a_l,b_l)& l\,c_{ij'} & 1\le l\le M\\
+     (a_{l+1},b_l)& -l\,c_{ij'} & 1\le l<M .
+   \end{array}                                                     \label{path}
+\end{equation}
+The sum in each source row for this term is \(c_{ij'}\). Since target copies have identical \(F\) rows, \(XF\) supplies the required output. For the transpose, the two entries at each \(b_l\) with \(l<M\) cancel because the source copies have identical \(F\) rows too. Thus \(X+X^*\) pays the directed demand with just one extra contribution
+\[
+                        M c_{ij'} F_{a_1}\quad\text{at } b_M .
+\]
+This remains true with repeated targets and coinciding source and target indices. A diagonal assignment contributes through both \(X\) and \(X^*\).
+
+\newpage
+For a last-slot term use its designated head row for every target occurrence, with multiplicity factor one on the target side. For a head source use one directed entry per basis term, allowing for the target scaling. All these exceptional contributions involve polynomially many rows and entries in \(R\). For \(S_1=X+X^*\), every row has at most \(R^C\) entries and the size of the entries coming from index \(k\) is at most
+\[
+                        e^{C_A L_k}e^{-sR2^k}.
+\]
+For the exceptional entries take \(k=0\). The new residual \(G-S_1 F\) has only one demand per original directed term, independently of the multiplicities \(M_i\).
+
+\section{Completing the symmetric equations}
+
+\subsection{Reducing a demand to two coordinate rows}
+
+A demand \(tF_b\) at copy \(a\) is now treated on its own. Use the first split \(F_b=\sum_l d_l F_{b_l}\) of its decomposition tree, taking fresh copies of the indicated rows. If \(b\) is already terminal we may repeat an identical terminal copy with coefficient one. Add symmetric entries of weights \(t d_l\) from \(a\) to \(b_l\). They pay the demand at \(a\) and leave demands \(-t d_l F_a\) at the \(b_l\). Thus the next step splits \(F_a\). Continue alternating between the two trees. Stop each branch when both its current row and its requested vector are terminal. The sole copy of a last-slot head row may be reused, involving only the initial layers. As in \eqref{path}, even coincident symmetric assignments are counted in both directions.
+
+Each branch advances the two trees alternately and has length at most twice their maximum depth plus two. For an ordinary term at index \(k\), at most \(e^{C L_k}\) occurrences are needed and their indices stay within a fixed distance of \(k\). The exceptional terms allow a polynomial number of choices at a head split and still cost only \(R^C\) occurrences in total.
+
+\subsection{Copy counts and coefficient size}
+
+There are at most \(e^{C L_k}\) original demands of index \(k\). Hence at index \(h\) the total number of requested occurrences, over all types there, is at most \(e^{C_2 L_h}\) for \(C_2\) independent of \(A\). This is a bound on the number of edges and supplies no restriction on their numerical weights. Take \(A\) in \eqref{copies} large enough to permit fresh ordinary copies for every routing occurrence and as many again for the final padding below. The prior use of each copy by \eqref{path} already has bounded degree. Endpoints of the outstanding errors can be reserved separately. Each additional occurrence calls for one incoming edge and a bounded number of new ones, apart from the exceptional polynomial counts.
+
+The factors introduced at a split now cost at most \(e^{C_A L_k}\) including the new copy normalizations. The only amplitudes divided out are known list-row factors and the last-slot head factor \(\eta\). Thus after at most \(C L_k\) stages, coefficients and new entries from index \(k\) are bounded by
+\begin{equation}
+                         \exp(C_A L_k^2-sR2^k).                   \label{decay}
+\end{equation}
+A sum over up to \(e^{C L_k}\) terms is absorbed by an increased constant. In particular the symmetric matrix \(S_2\) assigned thus far is bounded by the row counts and these estimates.
+
+\newpage
+\subsection{Balancing terminal rows}
+
+Write \(Z=G-S_2 F\). Only terminal rows have a nonzero residual. For a terminal copy \(a\) of basis direction \(\alpha\) write
+\[
+                 F_a=\gamma_a r_\alpha,\qquad
+                 Z_a=\sum_\beta z_{a\beta} r_\beta ,
+\]
+with \(\gamma_a>0\) and \(\gamma_a^{-1}\le e^{C_A L_k}\) at its layer \(k\). The identity \eqref{sym} gives symmetry of \(F^*Z\). Passing by congruence to the basis \(r_\alpha\), which need not be orthogonal, gives for each pair \(\alpha,\beta\)
+\begin{equation}
+             \sum_{a\in\alpha}\gamma_a z_{a\beta}
+                    =\sum_{b\in\beta}\gamma_b z_{b\alpha}.          \label{totals}
+\end{equation}
+
+For distinct directions take the finite lists of copies with the respective requests. Pad the shorter list by fresh zero-request copies so they alternate along one path. On this path assign edge numbers \(Y_{ab}\) with the two prescribed systems of vertex totals \(\gamma_a z_{a\beta}\) and \(\gamma_b z_{b\alpha}\). Give the first leaf's outstanding total to its only edge, subtract at the neighbor and continue. The final total is correct by \eqref{totals}. Each assigned number has absolute value bounded by the sum of the initial absolute totals. When one direction is a sole last-slot head row, use a star centered there, with the same verification. This costs at most polynomial degree in the initial layers.
+
+Add the symmetric entries \(Y_{ab}/(\gamma_a\gamma_b)\). They supply exactly the required off-direction coefficients of \(Z\). For a same-direction request add \(z_{a\alpha}/\gamma_a\) once on the diagonal. This gives \(SF=G\). In each terminal list the nonzero occurrences are those counted earlier, and the total padding over all pairs is at most the number of nonzero occurrences.
+
+All contributions to a final pair come from indices within fixed distance \(K_1\) of its index \(k\), by the bounded layer spans and the layer-preserving tree decompositions. The bound \eqref{decay}, including the inverse copy factors and the final absolute sums, gives the entry bound
+\[
+            \exp\big(C_A L_k^2-sR\,2^{\max(0,k-K_1)}\big)
+                                  \le e^{-3sR/4}
+\]
+for large \(R\), uniformly in \(k\). Indeed the supremum of
+\(L_k^2/(R2^{\max(0,k-K_1)})\) tends to zero. The row and column counts are bounded by \(R^C\), so the operator norm is at most \(e^{-sR/2}\). Apply the construction separately to each \(T_j\) with the common frame and multiplicities already chosen. The union of the supports has at most \(rR^C\) entries per row, absorbed by increasing \(C\). This proves the sparse propagation lemma. \(\square\)
+
+\section{Finite probability spaces for the rows}
+
+Combine the head coordinates into one block \(o\), leaving each ordinary coordinate a singleton block. Write \(X\) for this countable block index set and \(D_p(x)\) for the corresponding block of \(D_p\). At an ordinary block this is a scalar. At a head we use the whole matrix in \eqref{head}. We next specify finite probability laws whose label products realize the required coefficients.
+
+\subsection{The conditional moments}
+
+In each law we seek centered orthonormal labels \(Y_i\), \(i\in I\), together with a column \(Z\) of further centered orthonormal labels orthogonal to them. The size of \(Z\) is the size of the block. Put \(E h^0_{pi}=h_{pi}\), possible by the definition of \(H_0\). For every observed \(p\) require
+\begin{equation}
+\begin{split}
+     \E Y_p Y_i Y_l&=c^p_{il}\qquad (i,l\in I),\\
+     \E Y_p ZZ^*&=D_p(x),\\
+     \E Y_p Y_i Z
+        &=\begin{cases}
+            d'^{-1/2} J_{\head}h^0_{pi},& x=o,\\
+            0,&x\ne o .
+          \end{cases}
+\end{split}                                                       \label{third}
+\end{equation}
+\newpage
+A head is used with \(d'=1\) or \(d'=d_0\), where \(0<d_0<1\) is fixed close to one. The meaning of this factor is given by the averaging operation in Section~10.
+
+For some small fixed \(\varepsilon>0\) the low labels at each outcome must be close to one common evaluation, in the sense that for its cubature point \(y\),
+\begin{equation}
+         |Y_i-\phi_i(y)|\le4\varepsilon M_i,\qquad
+         |Y_i|\le2M_i,\qquad \|Z\|\le R^C.                        \label{labelbounds}
+\end{equation}
+The point \(y\) is used to estimate the sign of a transition. It does not identify a site with a point of \(M\). The number of outcomes and a positive floor on their probabilities need only be uniform over the laws at the one chosen \(R\).
+
+\subsection{Room for the third moments}
+
+Choose \(0<\varepsilon\le1/8\) so small that \(12\varepsilon\sum_{i\ge1} e^{-s\lambda_i}M_i^2<c_*/4\). Take a symmetric sign \(\zeta\) and set
+\[
+  c_0=\frac{(1+\varepsilon^2)^{3/2}-1}{3\varepsilon^2},
+  \quad \alpha=\frac{1+\varepsilon\sqrt{c_0}\,\zeta}{\sqrt{1+\varepsilon^2}},
+  \quad \sigma^2=\frac{\varepsilon^2(1-c_0)}{1+\varepsilon^2},
+  \quad t=1-\sigma^2,\quad r_*=\alpha|_{\zeta=1}.
+\]
+Here \(1/2\le c_0<1\), \(\E\alpha^2=t\) and \(\E\alpha^3=1\). Also \(r_*>1/t\) since \(t\ge1/(1+\varepsilon^2)\) and \(1+\varepsilon/\sqrt2>(1+\varepsilon^2)^{3/2}\). For sufficiently small \(0<\delta<1/8\) choose finitely many nonnegative continuous functions \(u_l\) of positive integral such that
+\begin{equation}
+ a_l=r_*\frac{\int_M u_l f\,d\mu}{\int_M u_l\,d\mu},\qquad
+ \mathcal B=\conv\{a_l\}\supset (1+2\delta)\CC\ \cup\ t^{-1}\CC .     \label{convex}
+\end{equation}
+Indeed a finite set of evaluations approximates the support function of \(\CC\) uniformly on the unit sphere. Replace each by an average on a small neighborhood. Since \(\CC\) contains a ball around zero, a sufficiently small additive error preserves both strict radial margins after scaling by \(r_*\).
+
+Choose \(\vartheta,\eta>0\) small and \(d_0\) close enough to one that
+\begin{equation}
+    \frac{((\sqrt{d_0}\cos\vartheta)^{-1}-1)^2+\eta^2/d_0}
+                   {\sigma^6}\sum_{p=1}^m M_p^2<1/8 .           \label{anglechoice}
+\end{equation}
+These choices precede the sparse lemma, including its choice of \(W_0\). They are independent of \(R\). From now on we may enlarge \(R\) with all these parameters fixed.
+
+\subsection{The low labels and an adjustable covariance}
+
+Write \(\psi\) for the column of functions in the chosen layer basis of \(H_*\), followed by zeros for the second head summand \(H_0\). Take one finite positive cubature for all products through degree three of the low functions and entries of \(\psi\), and for \(u_l,u_l f_p\). Write \(y\) for its random point. Independently of \(y,\zeta\), take independent variables \(V_i\). For \(i\le m\) use \(0,\sqrt2,-\sqrt2\) with probabilities \(1/2,1/4,1/4\). Otherwise use symmetric signs. Define
+\[
+       Y_i=\alpha\phi_i(y)+\sigma V_i,\qquad
+       B_{pi}=V_p V_i-\delta_{pi} .
+\]
+Use one \(B_{pi}\) per unordered pair with an observed member. These variables are centered, orthonormal and orthogonal to every \(V_i\). The diagonal assertion uses \(\E V_p^4=2\). All satisfy \(|B_{pi}|\le2\). The \(Y_i\) have zero means, identity covariance and the required third moments by centering, independence, the joint sign symmetry of \(V\) and \(\E\alpha^3=1\). Since \(M_i\ge1\) they satisfy the two low bounds of \eqref{labelbounds}.
+
+\newpage
+Let \(\mathcal A=\{\zeta=1,\ V_1=\cdots=V_m=0\}\), of probability independent of \(R\), and define \(W_l=\one_{\mathcal A} u_l(y)/(\mathbb P(\mathcal A)\int u_l\,d\mu)\). Then \(\E W_l=1\), \(\E Y_p W_l=a_{l,p}\). All these weights are uniformly bounded.
+
+For any positive semidefinite matrices \(N_l\) of the size of \(Z\), let \(\omega_l\) be independent columns of independent symmetric signs, independent of all variables above. The random column
+\begin{equation}
+                   Z_1=\sum_l\sqrt{W_l}\,N_l^{1/2}\omega_l          \label{noise}
+\end{equation}
+is conditionally centered given the previous variables. Its covariance is \(\sum_l N_l\) and its covariance weighted by \(Y_p\) is \(\sum_l a_{l,p}N_l\). At an ordinary block choose the \(N_l\) to be nonnegative scalars summing to one, with barycenter its tuple of diagonal values. This is possible by \eqref{convex}. Taking \(Z=Z_1\) gives all required properties there.
+
+\section{The head law}
+
+The layer basis functions can arise by normalizing small residuals. Their suprema need not obey a common polynomial bound. We will clip their large values and restore both the ordinary and the weighted covariances exactly. Let \(\mathcal P=I_{H_*}\oplus0\) be the covariance of \(\psi\), and \(P_*\) its vector length, meaning the number of coordinates. The cubature gives
+\[
+ \E f_p \psi\psi^*=D_p(o),\qquad
+ \E f_p\phi_i\psi=\binom{E_* h^0_{pi}}0,\qquad
+              J_{\head}h^0_{pi}=\binom{E_* h^0_{pi}/\cos\vartheta}{\eta h^0_{pi}}.
+\]
+Here and in this section evaluations at \(y\) are implicit. The matrix with columns \(h^0_{pi}\), for each fixed \(p\) and \(i\in I\), has norm at most \(M_p\) by projection of the bounded multiplier.
+
+\subsection{Controlling low projections}
+
+Take \(L=R^{K_c}\) with \(K_c\) large and fixed. Let \(\Pi_{\low}\) project onto the span of \(1,\phi_i\), \(i\in I\), in the cubature space. Put \(\psi'=\psi\one_{\{\|\psi\|\le L\}}\) and \(\widetilde\psi=\psi'-\Pi_{\low}\psi'\) componentwise. Write
+\[
+\begin{split}
+     B&=\E[\psi\psi^*\one_{\{\|\psi\|>L\}}],\qquad
+     B_p=\E[f_p\psi\psi^*\one_{\{\|\psi\|>L\}}],\\
+     G_0&=\E[(\Pi_{\low}\psi')(\Pi_{\low}\psi')^*].
+\end{split}
+\]
+With an exponent \(C\) independent of the clipping exponent, for sufficiently large \(K_c\) we have
+\begin{equation}
+\begin{split}
+   \E\widetilde\psi\widetilde\psi^*&=\mathcal P-B-G_0,\\
+   \E f_p\widetilde\psi\widetilde\psi^*&=D_p(o)-B_p+O(R^C/L),\\
+   (\E f_p\phi_i\widetilde\psi)_{i\in I}
+       &=\left(\binom{E_*h^0_{pi}}{0}\right)_{i\in I}+O(R^C/L).
+\end{split}                                                      \label{clip}
+\end{equation}
+Indeed \(\E[\|\psi\|\one_{\{\|\psi\|>L\}}]\le P_*/L\). The original \(\psi\) is orthogonal to the low functions, so every coefficient column of its subtracted projection has norm at most \((1+\max_{i\in I} M_i) P_*/L\). The dimensions and low suprema are polynomially bounded. Thus the projection has vector supremum \(O(R^C/L)\). Orthogonality gives the first identity exactly and expansion gives the two errors in operator norm, using \(\E\|\psi'\|\le\sqrt{P_*}\). Fix \(K_c\) so the errors tend to zero. The discarded covariance \(B\) may still be large.
+
+\newpage
+\subsection{Exact cross terms}
+
+For either value of \(d'\), take a matrix with one column per unordered pair,
+\[
+          C_{pi}=\sigma^{-3}
+            \big(d'^{-1/2} J_{\head}h^0_{pi}
+                       -\E f_p\phi_i\widetilde\psi\big),\qquad
+          F=\sum_{p,i} C_{pi} B_{pi},\qquad G=\E FF^* .
+\]
+The two specifications agree when both indices are observed. The matrix \(G\) is the sum of the column outer products. Ignoring the vanishing errors in \eqref{clip}, its norm is at most the left side of \eqref{anglechoice} by the bound \(M_p\) on each input block. Removing duplicates only decreases the sum. There are \(m\) blocks of errors, so \(0\le G\le I/2\) for large \(R\). Multiplication by the coefficient matrix shows \(\|F\|\) has a polynomial bound in \(R\), since the column count is polynomial and \(|B_{pi}|\le2\).
+
+Set \(Z_0=\alpha\widetilde\psi+\sigma F\). It has mean zero and is orthogonal to the \(Y_i\). Direct expansion gives
+\begin{equation}
+\begin{split}
+       \E Y_pY_i Z_0&=d'^{-1/2}J_{\head}h^0_{pi},\\
+       \E Z_0 Z_0^*&=t(\mathcal P-B-G_0)+\sigma^2 G,\\
+       \E Y_p Z_0 Z_0^*&=\E f_p\widetilde\psi\widetilde\psi^*.
+\end{split}                                                       \label{partial}
+\end{equation}
+In the first identity the only contributions are the projected triple and \(\sigma^3\E V_p V_i F=\sigma^3 C_{pi}\). In the third, terms linear in \(F\) vanish by centering or orthogonality to \(V_p\). The \(FF^*\) term has zero weighted mean by centering of \(f_p\) and parity under simultaneous sign reversal of the \(V_i\).
+
+\subsection{Restoring the lost covariance}
+
+The missing covariance and the missing \(Y_p\)-weighted covariances in \eqref{partial} are respectively \(tB+D\) and \(B_p+D'_p\), where
+\[
+       D=t(I-\mathcal P)+\sigma^2(I-G)+tG_0\ge(\sigma^2/2)I,
+       \qquad \|D'_p\|=O(R^C/L).
+\]
+For each discarded atom \(y\), split its positive matrix \(t\psi(y)\psi(y)^*\) times its mass among the \(N_l\) in \eqref{noise}, using a convex representation of \(f(y)/t\) in \(\mathcal B\). This supplies \(tB\) and all \(B_p\) exactly. For the remaining errors choose \(c'>0\) with \(0,\pm c'e_p\in\mathcal B\). Place the positive and negative spectral parts of \(D'_p\), each divided by \(c'\), at \(+c'e_p\) and \(-c'e_p\), respectively. Their total ordinary covariance is bounded by \(\sum_p\|D'_p\| I/c'\), below \((\sigma^2/2)I\) for large \(R\). Assign the positive remainder from \(D\) at zero. Resolve each assigned point into the finite list \(a_l\) by convex combination.
+
+This constructs \(N_l\ge0\) with \(\sum N_l\le I\). Set \(Z=Z_0+Z_1\). Conditional centering of \(Z_1\) preserves the cross terms while adding precisely the required covariances. Thus \eqref{third} holds. The clipping bound, the bound on \(F\), the fixed number of \(W_l\) and the polynomial dimension of the head prove \eqref{labelbounds}. All laws can use the same finite outcome set with the same probabilities by retaining unused signs. The convex coefficients affect only the label values.
+
+\section{The graph and its averaging operation}
+
+On \(X\) join distinct blocks carrying a nonzero entry of any \(S_j\) and add a path through an enumeration for connectivity. This countable graph has degree bounded by \(R^C\), including at \(o\) because the entire head has polynomial size.
+
+\newpage
+\subsection{Two cells over each nonempty word}
+
+Let \(\mathcal W\) be the finite words on \(X\setminus\{o\}\), including the empty word \(\varnothing\). For each \(h\in\mathcal W\) place a copy of the graph on \(X\) by identifying its head with \(h\) and its ordinary vertex \(x\) with the concatenation \(hx\). The union is a connected graph on \(\mathcal W\). Each nonempty word participates once in its own copy and once in its parent's copy. Its degree is therefore bounded by \(D\le R^C\), taking \(D\ge2\).
+
+Keep the cells \(z=(h,x)\) distinct even when they represent the same word. More explicitly, use the map \(q(h,o)=h,\ q(h,x)=hx\) for \(x\ne o\). The head \((h,o)\) has conditional mass \(d_h=1\) at the empty word, \(d_h=d_0\) otherwise, within its fiber of \(q\). Give the other cell in a two-point fiber mass \(1-d_0\). Write \(\ell_z\) for these conditional masses. In particular \(d_0\) can be chosen close to one independently of the spectral gap of the motion we construct next.
+
+\subsection{Motion on the words}
+
+Choose \(0<\xi<1/20\) with \(9\xi<\beta\) and set \(\rho=\xi^2/D\). Give the words masses \(\nu_h\) proportional to \(\rho^{\dist(h,\varnothing)}\), using graph distance. The sum is finite since \(D\rho<1\). Choose a shortest-path parent of every nonroot word. Define \(B'\) by moving to the parent with probability \(1-6\xi\), moving to each child with probability \((1-6\xi)\rho\), moving along each remaining edge \(h h'\) with probability
+\[
+                         (\xi/D)\min(1,\nu_{h'}/\nu_h)
+\]
+and holding with the remainder. This is reversible. The total child probability is at most \(\xi^2\) and the off-tree total at most \(\xi\). Thus holding is at least \(4\xi\) and off the root at most \(6\xi\). Adjacent mass ratios lie between \(\rho\) and \(1/\rho\). Every positive entry of \(B'\) and its counting matrix \(\widehat B'_{hh'}=\sqrt{\nu_h/\nu_{h'}}B'_{hh'}\) is at least \(R^{-C}\).
+
+The tree off-diagonal norm is at most \(2\xi\), since copying a parent's value to its children has squared norm at most the largest sum of child mass ratios. The off-tree norm is at most \(\xi\) by the reversible row sums. Thus \(B'\) is positive semidefinite and its form on vectors vanishing at the root is at most \(9\xi\) times squared norm. A larger Rayleigh quotient on a vector perpendicular to constants would contradict this by taking a linear combination with the constant that vanishes at the root. Hence \(\|B'|_{1^\perp}\|\le9\xi\).
+
+Give the cells masses \(\pi_z=\nu_{q(z)}\ell_z\) and put
+\[
+                 B_{zz'}=B'_{q(z),q(z')}\ell_{z'},\qquad
+            \widehat B_{zz'}=\sqrt{\ell_z\ell_{z'}}\,\widehat B'_{q(z),q(z')}.
+\]
+This is averaging on fibers followed by the lifted motion. It is reversible with norm at most \(9\xi\) off constants. Every allowed counting entry is at least \(R^{-C}\).
+
+\section{Positivity and the exact propagation equations}
+
+Replace each cell by the finite conditional law of Sections~8--9. At head \((h,o)\) take \(d'=d_h\). At ordinary \((h,x)\) use the diagonal tuple of \(x\). Write \(w(\omega)\) for the conditional outcome probabilities. The site masses are \(\pi(z,\omega)=\pi_z w(\omega)\). For a function \(G\) its conditional mean and low coefficients use probability coordinates on the cells. Its high coefficients use counting coordinates,
+\[
+                    \sqrt{\pi_z}\,\E_z(ZG).
+\]
+In the corresponding orthogonal decomposition define the half step \(\mathcal P_j\) by \(B\) on means, \(b_{ji} B\) on each low coefficient, one copy of \(S_j\) on the high coefficients in each history \(h\), and zero on all unused directions. These operators are self-adjoint and fix the unit.
+
+\newpage
+\subsection{Entrywise positivity and the cutoff}
+
+Every high coupling joins cells of a common history with either identical or adjacent word locations, so its counting entry \(\widehat B_{zz'}\) is positive. On every allowed pair divide the site entry by \(B_{zz'}w(\omega')\). Suppressing outcome arguments, the quotient is
+\begin{equation}
+                 1+\sum_{i\in I} b_{ji}Y_i(z)Y_i(z')
+                    +\frac{Z(z)^* S_j(z,z') Z(z')}{\widehat B_{zz'}}.
+                                                                  \label{entry}
+\end{equation}
+Indeed the high coefficient at the destination has a factor \(\sqrt{\pi_{z'}}\) and evaluation at the source divides by \(\sqrt{\pi_z}\). After division by the mean transition this gives \(1/\widehat B_{zz'}\). Here \(S_j(z,z')=0\) between different histories. The first two terms together differ from the true heat density at the two cubature points by at most
+\[
+          12\varepsilon\sum_{i\in I}b_{ji} M_i^2
+                  +\sum_{i\notin I,\ i\ge1} b_{ji} M_i^2<c_*/2
+\]
+for large \(R\), by \eqref{labelbounds} and the initial choice of \(\varepsilon\). The last term in \eqref{entry} is bounded in magnitude by \(R^C e^{-sR/2}<c_*/4\) for large \(R\). All entries outside the allowed pairs vanish. We now fix one finite \(R\) satisfying all previous bounds. Every half step is stochastic with the same connected support, holding and a common positive probability floor. Its row count is bounded by twice the closed neighborhood size on the words times the finite conditional cardinality.
+
+The global \(Y_i\) are eigenfunctions with multipliers \(b_{ji}\). Outside their span and the unit, the norm is at most \(\max(9\xi,e^{-sR/2})<\beta\). The low modes above the observed energy cutoff also have multipliers strictly below \(e^{-s_j\Lambda}\) for the corresponding step. In particular the absolute spectral bound needed for squaring holds on the whole unobserved space.
+
+\subsection{One isometry for all the steps}
+
+Define \(U1=1\), \(U\phi_i=Y_i\) for \(i\in I\). For \(v\in H\) set
+\begin{equation}
+      (Uv)(z,\omega)=
+        \frac{\sqrt{\nu_h}}{\sqrt{\pi_z}}\,
+                       Z(z,\omega)^*(Qv)_x,\qquad z=(h,x).
+                                                                 \label{isometry}
+\end{equation}
+The high counting coordinates in history \(h\) are \(\sqrt{\nu_h}Qv\). Their squared norms sum to \(\|v\|^2\). Orthogonality to all low labels proves that \(U\) is an isometry, and \eqref{sparse} gives \(\mathcal P_j U=U K_{s_j}\).
+
+\subsection{Products with a low input}
+
+For each observed \(f_p\) we verify the identity
+\begin{equation}
+                     \mathcal P_j M_{Y_p}U=U K_{s_j}M_{f_p}.        \label{product}
+\end{equation}
+It holds on the unit. On a low input \(\phi_i\), the mean and low coefficients of \(Y_pY_i\) are constant across cells and are exactly the smooth product coefficients by \eqref{third}. The high coefficients occur only at heads. There they are
+\[
+                  \sqrt{\pi_{(h,o)}}\,d_h^{-1/2} J_{\head}h^0_{pi}
+                                   =\sqrt{\nu_h}\,J_{\head}h^0_{pi}.
+\]
+The action of \(S_j\) sends this full high vector to \(\sqrt{\nu_h} Q T_j h_{pi}\) in each history by \eqref{sparse}.
+
+\newpage
+\subsection{Products with a high input}
+
+For a high input \(v\), the conditional mean of \(Y_p Uv\) is zero. Its high coefficients are \(\sqrt{\nu_h}D_pQv\), which propagate to \(\sqrt{\nu_h}QT_jA_pv\). Its low coefficient at \(Y_i\) vanishes away from heads. At \((h,o)\) the coefficient in probability coordinates is
+\[
+             d_h^{-1}\langle J h^0_{pi},Qv\rangle
+                         =d_h^{-1}\langle h_{pi},v\rangle .
+\]
+Averaging on the fiber sends this to the constant \(\langle h_{pi},v\rangle\), as required before the multiplier \(b_{ji}\). All unused directions are killed. This proves \eqref{product} on the entire input space.
+
+Take \(P_j=\mathcal P_j^2\). These steps are positive semidefinite, stochastic and reversible. Their support is the square of the common half-step support, still connected with bounded degree, and their nonzero probabilities are bounded below by the square of the half-step floor. The spectral bounds give exactly the prescribed cutoffs. Applying the intertwining once more in \eqref{product} gives \eqref{main}. In a stationary word, start on the right with the unit and use \eqref{main} after each insertion followed by the first step of its gap. Any remaining steps use just the intertwining. At the leftmost insertion take the inner product against its transported observation. This proves every mixed word. Give each nonloop edge of the actual common support length \(a\). Theorem D follows. \(\square\)
+
+\section{Geometry and limits of the comparison}
+
+\subsection{The graph produced here has exponential growth}
+
+Choose two distinct ordinary vertices \(x_1,x_2\) in \(X\), at distances at most \(L\) from \(o\). Every word \(h\) can reach \(hx_1\) and \(hx_2\) in at most \(L\) steps of the word graph by following its own copy of \(X\). Positivity on all the corresponding cell and outcome pairs permits the same paths on the sites. Holding ensures that every half-step edge is still an edge after squaring. Thus the radius-\(kL\) support ball about a site over the empty word contains at least \(2^k\) sites.
+
+For an \(a'\)-separated subset of \(\R^n\) with jumps of length at most \(J\), the same ball has at most \((1+2kLJ/a')^n\) sites by packing disjoint balls of radius \(a'/2\). Hence the particular graph just constructed has no such placement in any finite \(n\). This places no lower bound on the best Euclidean dimension of another realization of the same data.
+
+\subsection{Why the positive gap matters}
+
+If one also required \(M_{Uf}U=UM_f\) for a nonconstant observed \(f\), all moments of \(Uf\) would agree with those of \(f\) by iteration and preservation of the unit. Both laws have bounded support, so polynomial approximation would give equality of the laws. The smooth law has a nonzero absolutely continuous part. Indeed \(df\ne0\) on some open patch, and there one can take \(f\) as the first coordinate and integrate the smooth volume density in the others. The discrete law is countably atomic, a contradiction. The same obstruction applies directly if one requires all coincident moments. The next positive propagation in \eqref{main} is essential.
+
+\newpage
+\subsection{A distinction between finite and infinite time sets}
+
+A single step reproduces every positive integer wait by using its powers. The union of the supports of those powers need not be locally finite. Requiring one common locally finite support for many separately prescribed steps is a stronger condition.
+
+ Let \(\mathcal H\) be the closed span of the unit and all vectors obtained from the unit by successively multiplying by an observed function and propagating through a nonempty gap. It reduces each heat step since the steps are self-adjoint and the unit letter is allowed. It is also invariant under the observed multiplications. Indeed heat after multiplication preserves \(\mathcal H\), and the heat is injective on its orthogonal complement. Reducing one step gives all the energy projections by spectral calculus, so this space is independent of the chosen nonempty list.
+
+\result{Proposition.}Suppose for some eigenfunction \(\phi\in\mathcal H\) and \(f\in V\), the product \(f\phi\) has nonzero components at infinitely many energies. In any countable reversible comparison with bounded observations, matching all mixed words for \(u\) distinct positive times, the supremum of the closed one-step union neighborhood sizes is at least \(u\). No infinite set of distinct positive times admits a common locally finite union support.
+
+\textit{Proof.}
+Equality of the records gives an isometry from \(\mathcal H\) to the discrete Hilbert space. Indeed pairing two propagated words amounts to reversing one and concatenating the gaps at the junction, using reversibility. Thus every linear relation between those vectors is preserved, and the isometry extends by completion. The unit is included. Write \(g_f\) for the measured representative of \(f\). Prepending a step, with or without multiplication on the input, gives \(P_t U=U K_t\) and \(P_t M_{g_f}U=U K_t M_f\) on \(\mathcal H\). Here boundedness of the discrete observations allows passage to the closure.
+
+For each site \(x\) let \(h_x\in\mathcal H\) represent evaluation of this isometry. Taking adjoints gives \(K_t h_x,M_f K_t h_x\) in the span of the rows of the closed one-step union neighborhood of \(x\) for every prescribed time \(t\). If the maximal neighborhood size is \(D<u\), then every row has at most \(D\) distinct energies. Indeed on any \(D+1\) nonzero energy components the matrix of exponentials at \(D+1\) distinct times is invertible. A nonzero combination of \(l\) distinct real exponentials has at most \(l-1\) distinct real zeros by division by one exponential and induction using Rolle's theorem.
+
+Interpolation on the actual energy support now puts \(M_f\Pi_\lambda h_x\) in the same neighbor span. It therefore has finite spectral support. For infinitely many times this reasoning works with the individual finite neighborhood size at each \(x\). The projections of all evaluation rows span each reached eigenspace since they are total and the eigenspace is finite dimensional. This contradicts the hypothesis on \(\phi\). \(\square\)
+
+For example, if the square of an observed eigenfunction has infinitely many spectral components, take that eigenfunction for both \(\phi\) and \(f\). Every finite list then admits a model by Theorem D, while the necessary degree grows with the list size. This obstruction has no dependence on a chosen Euclidean dimension.
+
+All layers, copies, conditional laws and probability masses in the construction belong to one model after the choice of \(R\). The nonzero edge length \(a\) remains fixed throughout.
+
+\end{document}

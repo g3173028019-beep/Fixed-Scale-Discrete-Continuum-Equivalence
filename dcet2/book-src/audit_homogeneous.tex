@@ -1,0 +1,47 @@
+\chapter{Audit of O5, O7 and the homogeneous dimension claim}\label{ch:audit_homogeneous}
+
+\textbf{Verdict.} \hyperref[ch:orders_extension]{O5} and \hyperref[ch:orders_homogeneous]{O10} give the stated finite-dimensional conclusions for each \textbf{fixed finite nonempty} positive time list, with one comparison for all permitted mixed gaps on that list. For a nonconstant complete band on a compact normal homogeneous \(G/H\), let \(J\supseteq H\) stabilize band evaluation at the identity coset. The all-order conclusion in full generality is
+
+\ResearchDisplay{}{%
+\dim(G/J)+1\le n_{\min}<\infty .
+}
+
+Equality needs a matching upper construction. Neither O7 nor O10 proves it in general. The dimension on the left is \(\dim(G/H)\) plus one only when the stabilizers have equal dimension, in particular for a separating band.
+
+\section{1. A direct proof of O5 from O7}
+
+Let \(W=\mathcal R_j\), \(C_p=\Pi_W M_{f_p}|_W\) for the centered real letters and \(F=\sum_p\operatorname{ran}C_p\) of dimension \(a<\infty\). Self-adjointness gives \(C_p=\Pi_F C_p\Pi_F\) on \(W\). Let \(N_k\) count the distinct sums of at most \(k\) listed times, including zero. At rational rank \(r\), clearing denominators in rational coordinates gives \(N_k=O((1+k)^r)\).
+
+A word in (O7.1) is either a pure heat or, by taking its first and last centered multipliers, of the form
+
+\ResearchDisplay{}{%
+K_s\Pi_F B\Pi_F K_t|_W,\qquad B\in\operatorname{End}(F).
+}
+
+This includes one centered multiplier and permits an empty outside heat. Hence \(d(k)\le N_k+a^2N_k^2\), with no control of intervening coefficients needed. This argument also works for the half-times. By \hyperref[ch:orders_growth]{O7} the propagated multiplication identity holds on \(W\), and compression holds on the full smooth Hilbert space. A pair of propagated halves through \(j\) determines \(W\) and its heat action, and one middle letter determines the \(C_p\). Thus the rank test is intrinsic through \(2j+1\). At \(2j+2\) even a single central step kills the two multiplication defects, by self-adjointness. At \(2j+3\) the two propagated halves through \(j+1\) pair across the measured compression.
+
+In fact \(\dim\mathcal R_{j-1}\le\operatorname{rank}C_p\) for any nonzero centered eigenletter. Multiplication on that smaller space lands in \(\mathcal R_j\). On its algebraic spectral span, vanishing of the product implies vanishing on an open set, hence vanishing of every component by applying local Laplacian polynomials and eigenfunction unique continuation. The spectral span is dense. In the \textit{delayed examples}, the opposite parity in \(\mathcal R_j\) lies in the finite \(\mathcal R_{j-1}\), so O5 applies. At orders \(2j+2,2j+3\) the line exclusion and O5 yield finite minima at least two for every finite list. The earlier line upper bound through \(2j+1\) is a one-step statement, extending by powers to finite commensurable lists. Restriction to one time transfers a lower bound, not that line upper bound, to arbitrary lists.
+
+\section{2. Which proof of O7 supplies each property}
+
+The hypothesis is polynomial growth of the \textbf{operator span} on a real reducing \(W\), or its complexification. The maximal-evaluation argument and Baire give the equivalent test on every vector, with a complete smooth Fréchet space also sufficient. Growth at the unit or at each element of a dense algebraic list alone does not imply this test. The \hyperref[ch:review_network]{network review} checks the forward and adjoint inclusions, the interstage erasure, uniform ball estimates at every center and the strict exponent margin for placement. Use the whole first high level for the head. The \hyperref[ch:review_orders]{routing review} and \hyperref[ch:review_parity]{parity review} check the symmetric correction, the head and the probability lift. These yield the direct reversible construction with no required sign on hidden spectrum.
+
+For positive semidefiniteness under O7 at the original times alone, use \hyperref[ch:review_growth]{OG}. Each half-heat has its own auxiliary tag. A central excursion must return under that same half-heat, producing a listed full heat or projected multiplier times that heat. This preserves the original growth bound up to fixed end factors. The signed high matrices are squared \textbf{before} the auxiliary head is discarded. Ordinary half-time squaring also suffices for O5 and O10, since their hypotheses already give the growth estimate at those times. No global commutation of hidden dynamics or common model over an interval follows from O7.
+
+\section{3. Checking O10 and separating the minima}
+
+With label dimension \(s\) and polynomial degree \(b\), the \(O(k^{2s})\) shifted energy differences lie in a polynomial space of dimension \(\binom{s+b-1}{s}\). The vanishing sublist is determined by a basis of its span chosen from that list, giving polynomially many collision patterns. On each pattern the same original input label is used in every interpolation. Clearing a common Vandermonde to power \(k\) only costs polynomial degree. The exponential factors are determined by bounded-power integer shift moments through degree \(b\) for the finitely many times. Ordering the remaining vector fields costs polynomial dimension by finite Lie closure, and moving the multipliers left preserves their finite generating space under differentiation. Individual summands need only be defined on the dense algebraic block sum. This proves the operator count without uniform block multiplicity or gap control.
+
+For normal homogeneous metrics the Casimir acts scalarly on full isotypic blocks. The two tensor dominance inequalities and addition of central weights give finite displacement. The complex decomposition bounds the real operator span by complexification. For a nested Casimir chain the operator identity with the actual metric Laplacian is essential. The invariant measure is stationary for the Casimirs, hence its smooth density ratio against metric volume is harmonic and constant. The nested isotypic projections then commute, and displacement can be checked one subgroup at a time. This verifies finiteness for that extension. The lower theorem \textit{NH} uses normality and cannot simply be carried over to all chains.
+
+Three different sharp statements should be kept separate.
+
+\begin{itemize}
+\tightlist
+\item
+  At any \textbf{fixed finite order} under O10, all reached spaces through that order are finite-dimensional by finite label displacement, starting with the simple constant. A finite spectral cutoff containing these spaces can be enlarged until its truncated heat kernels are positive uniformly on the fixed list, even on a prescribed compact interval of positive times. Finite positive cubature for products of two cutoff modes makes their samples orthonormal. The truncated kernel times the cubature masses gives the reversible step, the full observed cutoff, and exact iterated words since the required products remain in the cutoff. A finite set on a line therefore suffices. The site set and jump cap may grow with the order.
+\item
+  For \textbf{all orders together}, \textit{NH} gives the effective quotient lower bound at any single listed time, including unbounded representation multiplicities. Matching reversible upper results such as \textit{MH} and the \textit{restricted-face constructions} have additional group and branching hypotheses and their own time quantifiers. The \textit{one-sided construction} relaxes detailed balance.
+\item
+  The exact \(d+1\) example with exponential global operator growth in \hyperref[ch:orders_counterexample]{O8} uses a nonlocal torus generator. It shows why the operator criterion is sufficient in a broader setting without supplying a converse or a counterexample to necessity for Laplace--Beltrami heat.
+\end{itemize}

@@ -1,0 +1,266 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={One additional unitary and discrete dimension},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Research article \quad 28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}One additional unitary and discrete dimension}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1.}}
+\usepackage{adjustbox}
+
+\newcommand{\Oh}{\Omega}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\rankZ}{\operatorname{rank}_{\mathbb Z}}
+\begin{document}
+
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont
+One additional unitary determines\\the required discrete dimension\par}
+\vspace{.45em}
+{\large\itshape An inverse problem for stationary observations at fixed spacing\par}
+\vspace{.85em}
+
+\result{Abstract.}A finite band of functions is observed at distinct instants. The data include all stationary correlations of the chosen orders. We ask whether some positive stationary law on separated sites in \(\R^n\) and a reversible transition of bounded jump length give these data. The sites, masses and correspondence of bands are unknown. We prove that a single additional unitary in a positive extension suffices to determine the minimum \(n\). A scalar Toeplitz matrix detects a finite set of transition ratios. The free rank of the group they generate gives the dimension after minimization over admissible extensions. A second criterion derives simplicity of the auxiliary spectrum and positivity of the transition from relations on closed words. It admits finite polynomial consistency tests for each prescribed family of bounds. We explain the role of locality, the stationary gap and of the distinction between the original correlation data and an extension.
+
+\section{The comparison}
+
+Fix \(0<\beta<1\) and \(m\ge1\). Let \(V\) be a real \((m+1)\)-dimensional inner product space with unit vector \(f_0\). Let a symmetric contraction on \(V\) have an orthonormal eigenbasis \(f_0,\ldots,f_m\), with eigenvalues
+\[
+                 1=b_0,\qquad 0<\beta\le b_i<1\quad(1\le i\le m).
+\]
+A record assigns real multilinear forms to lists of arguments with strictly positive integer gaps. The same orthonormal coordinates are used in all slots. Typical data have the form
+\begin{equation}
+  C(i_0,k_1,i_1,\ldots,k_s,i_s)
+  =\langle 1,M_{f_{i_0}}K^{k_1}M_{f_{i_1}}\cdots
+                K^{k_s}M_{f_{i_s}}1\rangle ,\qquad k_j\ge1 .       \label{eq:obs}
+\end{equation}
+For a smooth example take normalized volume on a closed connected Riemannian manifold, nonnegative Laplacian \(\Delta\), and \(K=e^{-\tau\Delta}\) with fixed \(\tau>0\). Use the entire band through energy \(-\tau^{-1}\log\beta\). The comparison below can also be made from abstract data, including prescribed subsets of the entries in \eqref{eq:obs}. We allow real inputs and use complex Hilbert spaces in the proof. Inner products conjugate the first slot.
+
+Fix \(a>0\). A realization in dimension \(n\ge1\) consists of a finite or countable set \(X\subset\R^n\) with pairwise distances at least \(a\), masses \(\pi_x>0\) summing to one, and a stochastic matrix \(P\) satisfying
+\[
+       \pi_x P_{xy}=\pi_y P_{yx},\qquad
+       P_{xy}>0\ \Longrightarrow\ \|x-y\|\le L
+\]
+for some finite \(L\). Its spectral projection on \([\beta,1]\) in real \(L^2(\pi)\) must have range isometric to \(V\) by one unital map preserving the restricted transition. The images \(g_i\) of \(f_i\) are bounded real functions, \(g_0=1\), and all given forms are reproduced with \(P,g_i\) in place of \(K,f_i\). When a nonnegative spectrum is desired impose \(P\ge0\) as a quadratic form throughout. Entrywise nonnegativity is always required.
+
+The least positive \(n\) is denoted \(n_*\), with value \(+\infty\) if there is no such dimension. Scaling all coordinates shows that the choice of \(a\) does not affect \(n_*\) when \(L\) may be any finite number. Every realization itself has fixed positive spacing. No map of points between the smooth and discrete spaces is part of the input.
+
+\section{A scalar equation for dimension}
+
+\result{Definition 1.}An admissible extension consists of a complex Hilbert space \(\K\) with unit vector \(\Oh\), a self-adjoint contraction \(P\), bounded self-adjoint \(G_i\), \(G_0=I\), and a unitary \(Z\). Require the following conditions.
+\begin{enumerate}
+\item \(P\Oh=\Oh\). The vectors \(G_i\Oh\) are orthonormal eigenvectors at \(b_i\), spanning the spectral subspace on \([\beta,1]\). Replace the unit by \(\Oh\) and the factors by \(G_i,P\) in \eqref{eq:obs} and require every supplied equality.
+\item Each \(G_i\) commutes with \(Z\), and \(\Span\{Z^j\Oh:j\in\Z\}\) is dense in \(\K\).
+\item For all complex Laurent polynomials \(p,q\),
+\begin{equation}
+         \langle |p(Z)|^2\Oh,P|q(Z)|^2\Oh\rangle\ \ge\ 0,
+                \qquad |p(Z)|^2=p(Z)^*p(Z).                     \label{eq:cone}
+\end{equation}
+\end{enumerate}
+An inequality in \eqref{eq:cone} requires a real value. The extension variables are all unknown. In particular the \(Z\)-moments are not extra data to be supplied by a measurement.
+
+Define
+\[
+         c_j=\langle Z^j\Oh,P Z^j\Oh\rangle,\quad
+         T_k=(c_{j-i})_{0\le i,j\le k},\quad
+         D=\sup_{k\ge0}\rk T_k .
+\]
+For \(D<\infty\), let \(F\) be the roots of the monic polynomial with coefficient vector in \(\ker T_D\). This polynomial will be well defined and have \(D\) distinct unit roots. Write \(r(F)\) for the free abelian rank of the multiplicative subgroup of the circle generated by \(F\), so a finite group has rank zero.
+
+\result{Theorem 2.}For the stated class of observations and the chosen spectral requirement,
+\begin{equation}
+                \boxed{\displaystyle n_*=
+          \min_{\text{admissible extensions with }D<\infty}
+                              \max\{1,r(F)\}.}                 \label{eq:n}
+\end{equation}
+The minimum of the empty set is infinity. Equivalently \(D\) is the dimension of the linear span of \(Z^{-j}PZ^j\), \(j\in\Z\). In finite dimension \(F\) is the spectrum of conjugation by \(Z\) on that span.
+
+The ratio count \(D\) alone does not measure dimension. Many different finite jump lengths along a single line can be represented by distinct powers of one phase. Even the free rank of a particular extension gives only an upper bound until the minimization in \eqref{eq:n} is addressed.
+
+\subsection{Recovering a Markov law}
+
+The cyclic spectral theorem gives \(\K=L^2(\T,\mu)\) for a probability \(\mu\) on the unit circle, with \(\Oh=1\) and \(Z\) multiplication by the coordinate. Each \(G_i\) commutes with all spectral projections of \(Z\). Its action on indicators thus shows that it is multiplication by the real function \(G_i1\) of essential supremum at most \(\|G_i\|\).
+
+Every continuous nonnegative function on the circle is a uniform limit of \(|p|^2\), by approximating its square root. These functions are dense in the nonnegative cone of \(L^2(\mu)\). Condition \eqref{eq:cone} consequently implies that \(P\) preserves that cone. Since \(P1=1\), order comparison gives sup norm contractivity on bounded real functions. To construct a kernel, choose representatives of images under \(P\) on a countable rational dense real algebra of trigonometric polynomials. On a common conull set the pointwise functionals respect rational linear relations, preserve the unit and are bounded by the sup norm. Their continuous extensions to \(C(\T,\R)\) are positive. By Riesz representation they give probabilities \(P_x(dy)\), measurable by approximation of continuous tests and a monotone class argument. Stationarity first holds on continuous functions by self-adjointness and then on Borel sets. Jensen's inequality extends the kernel action to \(L^2\), where it equals \(P\) by density. The probability
+\[
+                         \nu(dx,dy)=\mu(dx)P_x(dy)
+\]
+is symmetric. No atomicity has been used.
+
+\subsection{Transition ratios}
+
+Let \(\sigma\) be the pushforward of \(\nu\) by \((x,y)\mapsto y/x\). Then \(c_j=\int t^j\,d\sigma(t)\). The matrix \(T_k\) is the Gram matrix of \(1,t,\ldots,t^k\). On infinite support every nonzero polynomial has positive squared norm. On \(D\) support points the first \(D\) powers form a basis by interpolation and the monic degree-\(D\) null polynomial is exactly \(\prod_{\zeta\in\supp\sigma}(t-\zeta)\). Thus \(D\) is the support size and \(F=\supp\sigma\) in the finite case.
+
+For any Laurent polynomial \(q(t)=\sum_j q_j t^j\) we have
+\[
+   \left\langle v,\left(\sum_j q_j Z^{-j}PZ^j\right)w\right\rangle
+     =\int \overline{v(x)}\,w(y)\,q(y/x)\,d\nu(x,y).
+\]
+The operator vanishes precisely when \(q\) vanishes on \(\supp\sigma\), since products of continuous functions separate finite measures on the product circle. Hence the span is the vector space of Laurent polynomials modulo that vanishing ideal. Conjugation acts there as multiplication by \(t\). This proves the operator formulation.
+
+
+
+\subsection{Why a finite set of ratios produces actual sites}
+
+Assume \(D<\infty\). Almost every row is supported on \(xF\). By stationarity a conull set can be chosen on which this holds at all points reached with positive probability in every finite number of steps. Put \(r=r(F)\). The group generated by \(F\) is isomorphic to \(\Z^r\times H\), with \(H\) finite. In \(k\) steps the free coordinates change by at most \(Ck\) for a constant depending on the generators. Thus the support size of a row of \(Q^k\), \(Q=(I+P)/2\), is at most \(C_F(1+k)^r\).
+
+We give the argument that turns polynomial support growth into an atom. Put \(b_*=\max(\{\beta\}\cup\{b_i:i>0\})<1\). Off constants \(Q\) has norm at most \(\delta=(1+b_*)/2<1\), even if \(P\) has eigenvalue \(-1\). For each finite Borel partition \(\mathcal B\), Cauchy--Schwarz on the row probabilities and the spectral bound give
+\begin{equation}
+   \frac1{C_F(1+k)^r}
+      \ \le\sum_{B\in\mathcal B}\|Q^k\mathbf1_B\|^2
+      \ \le\sum_{B\in\mathcal B}\mu(B)^2+\delta^{2k}.        \label{eq:atom}
+\end{equation}
+The middle term is a sum of squared conditional probabilities. For the upper estimate split each indicator into its mean and a mean-zero vector. Refining the partitions to separate points makes the sum of squared masses decrease to the product measure of the diagonal, the sum of squared atom masses. Choose one finite \(k\) for which the first term exceeds \(\delta^{2k}\). There must be an atom.
+
+Stationarity sends each positive-mass atom only to atoms, since its row has finite support. The set of atoms is invariant up to null sets and the stationary eigenvalue is simple. Thus the law is purely atomic, with connected support graph. For a chosen atom \(x_0\), every atom \(x\) has \(x/x_0\in\langle F\rangle\). This assignment is injective. In the splitting \(\Z^r\times H\) enlarge the free coordinates by a fixed integer and encode the finite factor in distinct residues of the first coordinate. All edges still have bounded displacement. For \(r=0\) a finite set fits on a line. Multiplying by \(a\) gives separation at least \(a\) while keeping every operator and mass unchanged.
+
+\subsection{From a placement to an extension}
+
+Conversely, take a realization in \(\R^n\). Rounding each site down in cubes of side \(a/(2\sqrt n)\) gives an injection \(\iota:X\to\Z^n\), with all edge displacements in a fixed finite set. Choose an injective character \(\chi:\Z^n\to\T\), for example by exponentiating \(2\pi\mathrm i\) times a linear functional whose coefficients and 1 are rationally independent. Use the multiplication operator with values \(\chi(\iota(x))\) as \(Z\), the original band multipliers as the \(G_i\), and the constant as \(\Oh\). Distinct phases and density of trigonometric polynomials make \(\Oh\) cyclic for \(Z\). Stochasticity gives \eqref{eq:cone}. The ratios are in the image of the finite displacement set and generate a group of rank at most \(n\). This proves Theorem 2. \(\square\)
+
+\section{A single finite spatial test for given bounds}
+
+It is possible to avoid testing rational independence of fitted phases. Put \(a_1=2\), \(a_j=2\prod_{l<j}(1+a_l^2)\) for \(j>1\), and
+\[
+        \xi_j=\frac{a_j+\mathrm i}{a_j-\mathrm i},\qquad
+        \chi(m)=\prod_{j=1}^n\xi_j^{m_j}.
+\]
+The odd integers \(1+a_j^2\) are pairwise coprime. The numerator and denominator in each quotient are coprime in the Gaussian integers, since a common factor divides \(2\mathrm i\) and has odd norm. Unique factorization shows that no nontrivial product of powers of the \(\xi_j\) is one. For an integer \(J\ge1\) form
+\[
+                p_{n,J}(t)=
+                    \prod_{\|m\|_\infty\le J}(t-\chi(m))
+                     =\sum_{j=0}^{(2J+1)^n} a'_j t^j .
+\]
+The coefficients are rational because they belong to \(\mathbb Q(\mathrm i)\) and are fixed by conjugation. By Theorem 2 a realization in dimension \(n\) exists precisely when some \(J\) and an admissible extension satisfy
+\begin{equation}
+                        \sum_{i,j}a'_i a'_j c_{j-i}=0 .           \label{eq:palette}
+\end{equation}
+Indeed this is the integral of \(|p_{n,J}|^2\) against \(\sigma\). The converse construction uses the explicit character above. Equation \eqref{eq:palette} gives a finite spatial test once the extension and displacement bound have been specified. Finding an extension is a separate infinite problem.
+
+\section{An operator test with automatic cyclicity}
+
+We give another criterion which removes the need to approximate vectors by Laurent polynomials in an unknown representation. The key point is that the gap makes the rank-one stationary projection a norm limit of polynomials in \(P\).
+
+Keep the spectral and observation conditions in Definition 1 and require that \(Z\) commute with each \(G_i\). Now assume only that \(\Oh\) is cyclic for the full unital star algebra of \(P,Z,G_i\). This is automatic in the scalar construction below. Drop \eqref{eq:cone} for the moment. Require that the span of the conjugation orbit of \(P\) be finite dimensional. On it \(\alpha(B)=Z^{-1}BZ\) is an invertible isometry, so all eigenvalues lie on the unit circle and every Jordan block has size one. By interpolation in \(\alpha\) there is a unique decomposition
+\[
+           P=\sum_{\zeta\in F}P_\zeta,\qquad
+           \alpha(P_\zeta)=\zeta P_\zeta,\qquad
+           P_\zeta^*=P_{\bar\zeta},
+\]
+where \(F\) is the spectrum of \(\alpha\) on that span. Give a product of the \(P_\zeta,Z,Z^*,G_i\) the degree obtained by multiplying all its \(\zeta\)'s. Call a product of degree one neutral. Impose the two tests
+\begin{enumerate}
+\item any two neutral products commute,
+\item every neutral product consisting only of the \(P_\zeta\) is positive semidefinite.
+\end{enumerate}
+
+\result{Theorem 3.}These requirements imply that \(Z\) has simple pure point spectrum, \(\Oh\) is cyclic for \(Z\), and \eqref{eq:cone} holds. They give the same minimum in \eqref{eq:n}. For a fixed \(n\) the orbit and rank tests can be replaced by \(p_{n,J}(\alpha)P=0\) for some integer \(J\), using its full root list and permitting zero summands.
+
+\result{Proof.}In a placed realization with distinct phases the matrix \(P_\zeta\) retains precisely entries from \(x\) to \(\zeta x\) in circle coordinates. Neutral products are diagonal, and pure transition products of degree one have nonnegative diagonal entries. This proves necessity.
+
+For sufficiency let \(\A\) be the unital norm-closed star algebra generated by \(P,Z,G_i\). The spectral gap gives
+\[
+   \left\|\left(\frac{I+P}{2}\right)^k
+             -|\Oh\rangle\langle\Oh|\right\|\le\delta^k .
+\]
+The stationary projection \(\Pi=|\Oh\rangle\langle\Oh|\) belongs to \(\A\). The operators \(B\Pi C^*\), for \(B,C\in\A\), approximate every rank-one operator by cyclicity. In particular the algebra has no proper nonzero reducing subspace.
+
+The orbit of \(P\) under \(\alpha\) is relatively compact in norm because it is bounded in a finite-dimensional space. The same holds for every polynomial in \(P\) and hence for \(\Pi\), by uniform norm approximation. Thus the vectors \(Z^j\Oh,\ j\in\Z\), have relatively compact orbit. To see the last step take a norm-convergent subsequence of their projections, choose phases so the unit vectors converge, and pass to a subsequence on which those phases converge.
+
+Write \(\mu\) for the spectral distribution of \(Z\) at \(\Oh\). If it had no atoms, then for each fixed \(l\)
+\[
+     \frac1N\sum_{j=1}^N|\langle Z^l\Oh,Z^j\Oh\rangle|^2
+       =\int_{\T^2}\frac1N\sum_{j=1}^N(y/x)^{j-l}\,d\mu(x)d\mu(y)
+           \longrightarrow0
+\]
+by bounded convergence off the null diagonal. A finite \(1/2\)-net of orbit vectors contradicts this conclusion, since every vector has inner product of modulus at least \(1/2\) with some net member. There is an atom \(x_0\).
+
+For the eigenspace \(\K_x\) of \(Z\) at \(x\), one has \(P_\zeta\K_x\subset\K_{x/\zeta}\). The orthogonal sum of the eigenspaces over \(x_0\langle F\rangle\) is a nonzero reducing subspace and therefore the whole space. Compress to one nonzero \(\K_x\). Products of nonneutral degree have zero compression, and the neutral ones preserve \(\K_x\) and commute there. By norm approximation all compressions of members of \(\A\) commute. They include all rank-one operators supported on \(\K_x\). This forces \(\dim\K_x=1\).
+
+Choose normalized eigenvectors as a basis. There is at most one entry in row \(x\) of \(P_\zeta\), in column \(\zeta x\). The support of \(P\) is connected, since the other generators are diagonal. Along every closed path of nonzero entries the product of the entries is the diagonal entry of a neutral product of transition terms, hence is positive. Adjust phases of basis vectors along paths starting from \(x_0\) so that every nonzero entry becomes positive real. This is consistent because reverse phases are conjugates and every closed path has phase one.
+
+Now \(\langle|\Oh|,P|\Oh|\rangle\ge\langle\Oh,P\Oh\rangle=1\). Contractivity and simplicity imply that \(\Oh\) is a constant phase times the nonnegative eigenvector \(|\Oh|\), which is strictly positive in every coordinate by connectedness. Passing to probability weights \(|\Oh_x|^2\) gives a reversible stochastic kernel and \eqref{eq:cone}. The distinct phases and strictly positive weights make \(\Oh\) cyclic for \(Z\). Finally, the displayed polynomial operator identity suffices because \(p_{n,J}\) has simple nonzero roots and its recurrence reduces all positive and negative powers of conjugation. This proves the theorem. \(\square\)
+
+
+
+\section{Exact quantifiers in scalar form}
+
+The extension in Theorem 3 can be stated with only numbers as unknowns. Fix \(n,J\) and an integer \(M\ge1\) bounding the probe norms. On the complex unital star algebra with \(G_0=1,P=P^*,G_i=G_i^*,Z^*Z=ZZ^*=1\) and \(ZG_i=G_iZ\), seek a normalized Hermitian functional \(\varphi\) on words. Require
+\[
+    \|u\|_\varphi^2:=\varphi(u^*u)\ge0,\qquad
+    \|Pu\|_\varphi^2\le\|u\|_\varphi^2,\qquad
+    \|G_i u\|_\varphi^2\le M^2\|u\|_\varphi^2
+\]
+for all polynomials \(u\). Impose \(\|PG_i-b_iG_i\|_\varphi=0\) including \(i=0\), \(\varphi(G_iG_j)=\delta_{ij}\), and the given equations \eqref{eq:obs} in this functional. Every operator equality \(D=0\) in Theorem 3 is imposed by \(\|Du\|_\varphi=0\) for every \(u\), and positivity by \(\varphi(u^*Du)\ge0\). These include \(p_{n,J}(\alpha)P=0\) and the two neutral product conditions. The conjugation components are given by Lagrange interpolation in the known rational complex roots. If desired impose positivity of \(P\) by the same rule.
+
+The complete spectral cutoff requires some care. First impose
+\begin{equation}
+   \varphi(u^*Pu)\le\beta\|u\|_\varphi^2+
+              \sum_{i=0}^m(b_i-\beta)|\varphi(G_i u)|^2 .        \label{eq:bound}
+\end{equation}
+This bounds the complementary spectrum by \(\beta\), still permitting an unwanted eigenvector at the endpoint. For each word \(W\), require in addition
+\begin{equation}
+ \inf_{k\ge1}\left[\|q_k(P)W\|_\varphi^2-
+        \sum_{i=0}^m q_k(b_i)^2|\varphi(G_iW)|^2\right]=0,\qquad
+                  q_k(t)=\left(\frac{1+t}{1+\beta}\right)^k. \label{eq:end}
+\end{equation}
+After quotienting the polynomial space by the null vectors and completing, left multiplication gives bounded operators by the inequalities above. The empty word is cyclic for the full algebra. The bracket in \eqref{eq:end} is the squared norm remaining after removal of the known band. By \eqref{eq:bound} its limit is the squared norm of the projection onto the complementary endpoint eigenspace. The words are total, so \eqref{eq:end} is exact even when the spectrum accumulates at the cutoff. If a prescribed complementary cap \(\gamma<\beta\) is part of the problem, use \(\gamma\) instead of \(\beta\) in \eqref{eq:bound} and omit \eqref{eq:end}.
+
+\result{Corollary 4.}For each \(n\ge1\), existence is equivalent to the following quantified test. There exist common integers \(J,M\) and indices \(k(W,l)\) for every word \(W\) and positive integer \(l\), such that every finite subset of the scalar constraints is feasible. Use the chosen \(k(W,l)\) in \eqref{eq:end} and require the bracket to be at most \(1/l\). For the prescribed smaller cap no schedule of indices is needed.
+
+Indeed it suffices to test polynomials with rational real and imaginary coefficients by continuity. Each word moment lies in the closed disk of radius \(M^{|W|}\) by the norm bounds and Cauchy--Schwarz. Impose these bounds explicitly. In the countable product of these disks all the selected constraints are closed, each involving finitely many real coordinates. The finite intersection property gives one common solution. Conversely an actual solution supplies the schedule and every finite restriction. The constraints are real polynomial tests with the supplied data as coefficients. This does not give termination of the search over integer choices or a finite algorithm for the original data.
+
+\subsection{Several specified steps}
+
+The operator proof applies to a finite or countable list of reversible steps sharing one space and one band. Use one \(Z\), one common finite palette of ratios and the neutral product conditions jointly for all steps. Only one step needs the isolated simple stationary eigenvalue for the rank-one projection argument. Mixed closed paths are essential for consistency of the phases, including when two steps use the same edge. A common jump bound gives a finite palette after rounding. For an infinite family, a finite common palette does not imply finite-dimensional linear span of all the step operators together.
+
+\section{What is intrinsic to the observations}
+
+Suppose now the smooth source and the full positive-gap record are given. Begin with the unit and repeatedly apply \(K M_f\) for observed \(f\). Let \(\HH\) be the closed span. Products of two such vectors in a Gram matrix join their two terminal propagations, so the scalar products are prescribed by the record. Equality in a reversible model induces a unique isometry \(U:\HH\to L^2(\pi)\) on these generators, with
+\begin{equation}
+          U1=1,\qquad PU=UK,\qquad P M_{g_f}U=UK M_f.       \label{eq:equiv}
+\end{equation}
+Here \(g_f=Uf\), obtained from the identified band since its restricted step is invertible. The subspace \(\HH\) reduces \(K\) by the unit letter and self-adjointness. It is invariant under each \(M_f\), because \(KM_f\HH\subset\HH\) and \(K\) is injective on \(\HH^\perp\). Conversely \eqref{eq:equiv} gives every prescribed word by iteration. Thus the recovered positive-gap operations are exactly intertwined.
+
+The map \(U\) need not be onto the microscopic space. Its multiplication errors satisfy
+\[
+                    (M_{g_f}U-UM_f)\HH\subset\ker P.
+\]
+If \(P\) were injective, iterating multiplication starting at the unit would give the same ordinary moments at a single instant. A nonconstant smooth function on a connected manifold has nonzero differential somewhere. On a small box in submersion coordinates the positive volume density pushes forward to a nonzero absolutely continuous measure. A countably supported law cannot dominate such a measure. Bounded laws are determined by polynomial moments, giving a contradiction. In particular identifying the full site algebra or requiring all simultaneous moments changes the problem.
+
+The extension sought in Theorem 2 represents the entire discrete space including this kernel. The measured Gram space, even with its dimension at every word length, contains less information about locality than an admissible extension. For example the companion article on \(SU(2)\times S^1\) gives metrics with the same first-band distribution and the same half-word ranks at all lengths, whose minima are respectively five and infinity. A fourth tensor distinguishes the metrics within that family.
+
+\medskip
+\result{Dependencies and scope.}The proof of the criterion uses the cyclic spectral theorem, Riesz representation, the spectral theorem for bounded self-adjoint operators and elementary polynomial interpolation. The obstruction to an injective microscopic step uses only a regular coordinate patch. A separate smooth recognition theorem is needed to decide which abstract records have a closed Riemannian source of a specified dimension. The companion volume of 27 December gives that independent completion test. The present criterion decides the discrete side of the same record and does not presume that a smooth source exists.
+
+\end{document}

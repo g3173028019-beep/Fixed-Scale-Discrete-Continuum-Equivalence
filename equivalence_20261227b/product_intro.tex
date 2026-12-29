@@ -1,0 +1,77 @@
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+{\large\sffamily\bfseries\color{accent}FIXED-SCALE GEOMETRY\hfill 28 DECEMBER 2026\par}
+\vspace{1.1em}\hrule
+\vspace{3.5em}
+{\sffamily\bfseries\color{ink}\raggedright\fontsize{26}{31}\selectfont
+Three coordinates through five\\observations, at least seven\\through six\par}
+\vspace{1.4em}
+{\Large\itshape A fixed four-dimensional product and two independent heat times\par}
+\vspace{3em}
+\textbf{The result.} One smooth metric on $S^2\times S^2$ admits a complete spectral band that embeds the manifold. At two rationally independent positive times, the least Euclidean dimension for matching all positive-gap words through five observations is exactly three. Any comparison through six needs at least seven coordinates. Through eight the support graph has exponential growth. These statements use the same band, the same metric and a fixed positive minimum spacing.
+
+\vspace{1em}
+\textbf{More generally.} If the finite time list has rational rank $r$, the three conclusions are $r+1$, at least $3r+1$, and no finite Euclidean placement. The time list is chosen after the smooth example. A comparison is common to all gaps for that list. Its sites and band map are unknowns.
+
+\vspace{2.2em}
+{\large\sffamily\bfseries\color{accent}Rank two on the same source\par}
+\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{@{}p{.29\linewidth}p{.31\linewidth}p{.31\linewidth}@{}}
+\toprule
+Observations & Minimum dimension & Growth lower bound\\
+\midrule
+Through five & Exactly 3 & $cD^{5/2}$\\
+Through six or seven & At least 7 & $c'D^{13/2}$\\
+Through eight & No finite placement & $c''16^D$\\
+\bottomrule
+\end{tabular}
+
+\vfill
+\textbf{Status.} This is a focused collection of proofs and internal reviews with a new reading guide. It preserves the full volume's chapter numbers and local theorem labels. The bounds at six and seven leave existence in finite dimension open. There is no claim of external review or priority.
+
+\vspace{1.6em}
+{\small\sffamily\color{accent}SELECTED PROOFS \hfill ENGLISH EDITION\par}
+\end{titlepage}\hypersetup{pageanchor=true}
+
+\section{A guide to the proof}
+
+Let $\Delta$ be the nonnegative Laplacian of the smooth source with normalized volume. For a complete low band $V$ through energy $\Lambda$, measure
+\[
+   \langle 1,M_{b_1}K_{s_1}M_{b_2}\cdots K_{s_{j-1}}M_{b_j}1\rangle,
+       \qquad K_s=e^{-s\Delta},\quad b_i\in V .
+\]
+Every gap is a nonempty composition of the steps of a finite positive list. Its rank $r$ is the dimension of their rational span. The discrete model consists of reversible steps on sites separated by at least $a>0$ in $\mathbb R^n$, bounded jumps, strictly positive stationary probabilities and bounded observed representatives. A common unknown unital isometry identifies the full discrete cutoffs $[e^{-t_i\Lambda},1]$ and their action with the band. We ask for the least $n$ supporting every word of the indicated maximum length.
+
+\subsection{The dimension through five}
+The band has dimension sixteen including the unit. In each factor the low odd triple embeds its sphere. Pairs span the even modes and the first odd triple after heat propagation and spectral closure. The product of these two spaces has asymptotic Weyl density one quarter. The three-coordinate construction at rank two uses one row index per factor and one shared path with a common terminal normalization. It generalizes to $r-1$ path indices with the same two rows. Read Chapters 319 and 320 for the geometric construction and Chapters 321 and 322 for the checks.
+
+Chapters 324 and 339 construct many separated tests on the two factors. Chapters 342 and 343 make the test available on every even eigenline in the relevant frequency interval. Chapter 345 then proves $|B_D|\gtrsim D^{r+1/2}$ at every sufficiently large radius. This exceeds the packing exponent in $\mathbb R^r$. At rank at least two the power improves to $r+2/3$ along an unbounded sequence.
+
+\subsection{The same metric throughout}
+For the combined theorem use the probability law of Chapter 339. Choose the initial ball small enough for the open spectral and immersion conditions. Intersect the probability-one events of Chapters 342, 343, 349, 351, 353 and 356. In particular the nonresonance event is for each sphere, not the product. Fix a density from this intersection and a relative scale outside the countable resonances of Chapter 319. The Gevrey version in the first chapter is a separate, weaker-rank choice. The joint result only needs a smooth metric.
+
+\clearpage
+\section{Where the observation order enters}
+
+The positive heat powers separate the distinct energies, because scalar heat is injective in the energy. Four observations determine the Gram matrix of propagated pairs, by reversing a half-word and joining it to another. All outside heat factors attached to low eigenfunctions are nonzero known scalars. Equality of Gram matrices determines an isometry $U$ in each candidate discrete model, on the closed span of the paired inputs. Five observations determine the compression $U^*M_{g_b}U$ of each band multiplication. This leaves components outside the pair image free.
+
+\subsection{Two additional maps of spaces of site rows}
+Through six the Gram argument applies to propagated triples. These span the entire product function space. The new identity is $P_tM_{g_b}Uv=U K_t(bv)$ for all paired inputs. Taking adjoints on two different even sectors gives exact maps between the projections of the site rows. Multiplication of a nonzero odd heat vector by the first odd letter cannot land in any positive heat range. Chapter 349 proves this for the chosen nowhere analytic density. It makes translates of each new image by the distinct sums of times linearly independent.
+
+Read Chapter 350 for the first bound, Chapter 351 for the third family of translates and Chapter 353 for the growing input space. The resulting powers are $3r+1/2$ at every large radius and $3r+2/3$ along a sequence at rank at least two. The ambient Euclidean dimension is an integer, so the lower bound becomes $3r+1$.
+
+\subsection{At eight observations}
+Through eight the propagated multiplication identity holds on the entire triple space. Repeated adjoints can then act without the projections needed through six. Chapters 356 and 357 give at every positive integer radius the bound
+\[
+                      |B_D|\ge(2\cdot4^{D-1}+2)^2 .
+\]
+The starting input may be an arbitrary nonzero row. Exponential growth excludes all finite-dimensional separated placements with bounded jumps. The proof does not apply the full adjoint identity at seven.
+
+\subsection{Using this selection}
+The last part contains the earlier finite-law construction, plane placement, common-path construction, exponential interpolation and two technical inputs used in the new proofs. A bracketed superscript after a reference identifies a chapter in the complete volume outside this selection. References to earlier dated notes are resolved in the source archive. Later estimates improve some earlier conclusions. The proofs use finite diagnostics as checks only.
+\clearpage
+{\footnotesize\linespread{.89}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
+\mainmatter

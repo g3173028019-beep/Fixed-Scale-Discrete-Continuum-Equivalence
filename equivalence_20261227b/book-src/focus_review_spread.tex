@@ -1,0 +1,90 @@
+\chapter{Independent audit of the four spread arguments}\label{ch:focus_review_spread}
+
+\textbf{Verdict.} I find the stated estimates of \hyperref[ch:focus_torus_lower_time]{FT}, \hyperref[ch:focus_torus_lower_central]{FS}, \hyperref[ch:focus_torus_lower_newton]{FN} and \hyperref[ch:focus_torus_lower_flow]{FL} valid, with the local rank-one qualification in §3 below. FT and FS need the exact reversible current equations. FL needs only forward propagation, but works with simultaneous finite Laurent representatives and projects \textbf{supports}, retaining the full formal coefficient vector for rank. None of these conclusions alone excludes arbitrary comparisons in dimension \(3d+1\) or \(3d+2\).
+
+I would make three clarifications in an integrated statement.
+
+\begin{itemize}
+\tightlist
+\item
+  In the last paragraph of FN, require a \textbf{one-anchor local chart with bounded-degree coefficients}, or directly assume (FN2). Rank one of the ambient division-ring span alone is insufficient.
+\item
+  For the terminal-only and unrestricted-sequence variants of FS, use the translated initial-rank argument in §2 below when the optimized selection probability exceeds one. It supplies the constant lower bound without counting untested initial positions.
+\item
+  State whether entries are coefficients of a finite Laurent polynomial, time slices in a skew series, or finite algebraic tests of physical Fourier rows. The independence needed for each version is specified below. There is no common support attached intrinsically to all these descriptions.
+\end{itemize}
+
+\section{1. FT and the distinction between positions and tests}
+
+For the twisted product with labels
+
+\ResearchDisplay{}{%
+(b,v,w)(c,u,t)=(b+c,v+u,w+t+cv),
+}
+
+the lexicographic order on \(b,v,w\) is invariant under translation on either side. Among two labels the extra term in the last coordinate is identical whenever the first two coordinates tie. Thus a nonzero polynomial with greatest label \(g_0\) has a nonzero greatest coefficient at \(g g_0\) after left multiplication by \(A_g\). The signs, phases and magnitudes of twisting factors cannot change this triangular rank test. Distinct \textbf{group elements} must be chosen from \hyperref[ch:compact_equality]{CE5}, using one word for each. Counting distinct words or distinct eigenvalues would not work.
+
+In (FT3) the support tested in the input row is exactly \(s_0^k g g_0\). The factor \(U^{-k}\) comes after the input and before \(A_g^{-1}\). This order gives both the claimed recursion and the time displacement \(+k\) in the sampled label. The two edge times are therefore \(b(g)-k\) and \(b(g')+k+1\) relative to the seed, in \([-R,2R]\). There is no need for \(g=g'\) on a nonzero matrix edge. In the offset version the bins need to cover all initial values of the chosen real functional. They can be placed on an unbounded common real grid because there are finitely many tested labels. The offset must be common across sites, with the identity \(\theta(s_0 g)=1+\theta(g)\).
+
+For the layered cut, the maximum of the layer and the graph distance to \(B_R\) changes by at most one per edge. The \(R\) cuts are disjoint as sets of layered edges and their interiors require equations only through distance \(2R-1\). The positive sum of source matrices over a larger ball has rank at least its rank on \(B_R\) even over the ordered real part of the complex ultrapower. Each crossing matrix has rank at most one. Once covering intervals at the endpoints have been specified, their centers determine the possible bin center and layer to within \(l\). At most \(3\cdot 3l\) pairs of a bin and an integer layer result. These arguments give (FT2), with no assumption that different row supports have disjoint coordinate ranges.
+
+The skew-series version uses a normalized root \(1\). At time zero the test of \(A_g^{-1}A_{g'}\) is zero if the two times differ. At equal times it is a nonzero multiple of a transverse monomial, which is the identity exactly for \(g=g'\). The transverse division ring contains these monomials as a linearly independent set over the ground field. The coefficient selector on their span therefore extends algebraically, and its test matrix is the identity. The resulting lower bound concerns the time support of this series. It supplies no unrestricted transverse offset test on an arbitrary fraction without further coordinates.
+
+\section{2. FS and the averaging argument}
+
+With \(\nu_0=\nu_N=0\) and zero total angular displacement, the two products are
+
+\ResearchDisplay{}{%
+s_{\nu_N}\cdots s_{\nu_1}=(N,0,W)
+                =s_{-\nu_0}\cdots s_{-\nu_{N-1}},\qquad
+   W=\sum_{i=1}^N i\nu_i=-\sum_{i=0}^{N-1}(N-i)\nu_i .
+}
+
+The operator multipliers may differ by nonzero scalars. The recursion uses the actual ordered operators, not equality of their scalars. In the incoming sum the factor conjugated at the receiving site is compatible with the next charge by \(D_{-\nu}=\overline{D_\nu}\). Real reversibility supplies the transposed edge weight. This verifies the conservation law, including the sign on the second terminal position \(h^{-1}g'g_0\).
+
+For every integer physical radius \(a=R,\ldots,2R-1\), the rank of the enclosed source sum is at least \(|E|\). Its difference from the enclosed terminal sum is a signed sum over crossing edges. Summing the resulting rank inequalities over the radii costs at most \(O(N R^m)\) crossing matrices, since each \textbf{oriented edge at a fixed layer} crosses at most one radius. The terminal count can be charged \(R\) times. This gives precisely (FS4). Equations are needed only at sites strictly inside \(B_{2R}\). The exterior endpoints of the cut edges merely supply prescribed polynomial rows. No numerical bound on edge coefficients or lower bound on stationary weights enters.
+
+The random experiment selects \textbf{one} bin mask used by the whole current, independently of the terminal word. For each choice of covering intervals, their shifted preimages meet disjoint bin lists unless their centers differ after translation by \(O(l)\). Uniform choice of the integer central shift gives this exceptional event probability \(O_d(l/N^2)\) because some projected basis coefficient has modulus at least \(1/\sqrt d\). Conditional independence is used only between disjoint bin lists. In the exceptional event one uses \(O(p)\), not \(O(p^2)\). The sitewise union bound over ordered pairs of intervals gives (FS5). All covers or masks used for the bound can be fixed before the random choice. The computation does not assume that the two terminal witnesses come from the same initial label.
+
+For \(N=\lceil(lR)^{1/3}\rceil\), \(p=D_0N/R\le1\), absorbing the cut loss leaves \(R^{-m}\sum N_y(l)^2\gtrsim R/N\). When \(p>1\), the desired right side is bounded. For the all-label statement initial rank suffices. For the terminal-only statement, fix any available \(h\) at this length with \(N\le R\). All vectors
+
+\ResearchDisplay{}{%
+A_h A_g u_o,\qquad g\in\mathcal F_R,
+}
+
+belong to the span of the rows in \(B_{2R}\), by at most \(R+N\) forward steps. Their coefficient tests at \(h g'g_0\) have triangular rank \(|\mathcal F_R|\). For the sequence version the tests \(\lambda_{g'}A_h^{-1}\) give the identity. Thus \(\gtrsim R^m\) sites have at least one tested terminal position, even if the unshifted initial positions are omitted. This fills the constant-bound branch of the strengthened versions without changing their statement.
+
+In §5 of FS, existence of the root dual family requires independence of the finite list \(A_g u_o\), as given by \textit{KF} at the radius under consideration. A single functional of the form \(\lambda_g=\lambda A_g^{-1}\) requires separation of the identity from the other monomial differences, for which KF can be used with the larger finite list. The family of functionals and the sets \(S_y\) can depend on the radius. A single physical row valid for all radii is not claimed. In §6, the mask test only needs triangular rank on the retained indices, which holds for every sublist by the stipulated ordering and annihilation of all earlier root vectors. Substituting \(N\asymp(A l^2 R)^{1/5}\) and \(p=\sqrt{N/(AR)}\) gives the common order \(A^{3/5}(l/R^2)^{1/5}\) in all three terms. The nontrivial case \(A^3l<R^2\), \(A\ge1\), permits \(N\le R\) and \(p\le1\).
+
+In the heat-coset version of §7 write \(u=\ell(v)\), \(z=\ell(w)-bu\). Left multiplication by \((a,c,d')\) in the projected group sends \((u,z)\) to \((u+c,z+d'-a(u+c))\). The terminal translation is therefore exactly (FS8). A quotient cover fixed before sampling can use representatives in the tested region. Its angular and central widths are \(O(\epsilon R)\) and \(O(\epsilon R(R+|u_0|))\), respectively. For \(|u_0|\le 4CR\) the central-shift count bounds the collision probability in (FS9) by \(O(\epsilon/\delta^2)+o(1)\). Otherwise both angular representatives have the sign of \(u_0\) and \(|u_1+u_2|\gtrsim |u_0|\). Bounding the entire possible range of \(\ell(W)\) before counting the allowed integers \(N\) gives \(O(\epsilon/\delta+\delta)+o(1)\), uniformly even for unbounded seed displacement. No averaging over the distribution of \(u_0\) is used. The order of choices \(p,\delta,\epsilon\), then large \(R\), is essential here.
+
+\section{3. FN and the rank-one qualification}
+
+For logarithmic coordinates \(x=(b,v,w-bv/2)\), multiplication is separately affine and its central bracket is \(b_yv_x-b_xv_y\). If distinct support pairs give \(g_1 h_1=g_2 h_2=k\), then \(g_1 h_2=u k\), \(g_2 h_1=u^{-1}k\) with \(u=g_1g_2^{-1}\ne1\). The logarithms of the latter two are distinct and have midpoint \(\log k\). This rules out multiple representations at a vertex of the precollection hull, proving (FN1). The exposed-face conclusion is an equality of convex hulls of the surviving points on a face. Individual nonvertices can cancel. For example with the untwisted time powers, \((1+U+T_{e_1})(1-U)\) loses the term \(U\) in the proper face maximizing \(-v_1\).
+
+In (FN2), comparison of \(x*y\) to \(y\) costs \(O(h)\) uniformly for \(x\in P\) on the fixed compact region of \(K,L\). Convexification preserves this estimate in both directions. Uniqueness of the exposed point of the limiting body ensures that all maximizing \(y\)\textquotesingle s tend there, also for the \(Q,L\) side since (FN3) gives the same limit. The error in replacing \(\lambda([x,y])/2\) by the bracket at \(y_0\) is \(o(h)\), and the central part of \(x\) is \(O(h^2)\). Subtracting the two expansions of the common product gives the sign and order in (FN4).
+
+The application at the end of FN uses \(k=1\) in the \textbf{small-scale chart (FC2)} of \hyperref[ch:focus_torus_lower_coordinates]{FC}, with coefficient supports of radius \(O(r)\), and preservation of the resulting \(O(r)\)-radius relation in the larger chart. In that case the common-left-multiple argument is valid, with the constant absorbed into \(r\) and \(r/R\to0\) as required. Global rank one over the division ring is weaker. In the single division-ring line take the scalar span of \(1,A_g\) for \(|g|\gg r\). Its growth satisfies (FC1) with a uniform constant by adding the dimensions of two translates. Yet \(p=q A_g\) with nonzero \(p,q\) of support radius \(Cr\) would force \(|g|\le2Cr\) by the group triangle inequality. This example tests the rank inference, not the full physical letter system. The conditional formulation (FN2) avoids any such inference.
+
+\section{4. FL, projection and the large-scale limit}
+
+\textbf{Formal labels.} The cut and transport take place on the full twisted Laurent basis. No freeness in the quotient \(G_q/H\) is needed. A cell projection retains all terms of each full monomial whose projected label falls in the cell. It does not add up coefficients of monomials that project to the same point. At a radius cut in a vacant annulus, every shift of length at most \(\lfloor\theta r R_i\rfloor\) keeps every inside label inside and every outside label outside, since a projected letter has displacement at most \(B/R_i\). The selected cut portion is a finite nonzero Laurent polynomial. Its full-label translates are independent by the bi-order. For several conflict-free pairs the different test windows isolate these independent families. This justifies both the bounded local covering number and the lower rank estimates. The seed for FL may be any occupied label because it is the nonzero cut portion that is translated. This step would need an additional hypothesis for unrestricted infinite arrays with infinite fibers over a quotient ball.
+
+\textbf{Limits and packing.} Translating by \(p_L(g_0)^{-1}\) on the right and dilating gives the stabilizer \(\{(t,0,tLv(g_0)/R_i)\}\). The two subgroup limits in FL include the unbounded-displacement case. The quotient distances converge uniformly on bounded representative sets by compactness of minimizers and approximation in both directions. Every bounded quotient ball has bounded representatives by attainment in (FL1). For the lower Hausdorff estimate in (FL4), putting mass \(R_i^{-m}\) on one selected pair per distinct site avoids any assumption about counting the other projected positions at that site. The selected mass is \(\gtrsim r^m\) inside a ball of radius \(r/2\) about the approximating point and has bounded total mass. Every subsequential weak limit has physical projection bounded by a constant times Lebesgue measure by packing. Its mass on product balls is therefore bounded above by \(C r^m\), which yields the lower Hausdorff estimate by covering. The upper Hausdorff estimate uses small physical balls and the first covering assertion, without needing an upper bound on all discrete pairs in \(E_i\).
+
+\textbf{Transport.} The independent initial cell list exists since the cut rows span a space of dimension \(\gtrsim R_i^m\) and each is the sum of its cell restrictions. At each step the identity
+
+\ResearchDisplay{}{%
+\mathbf1_{h_{i,k+1}D} A_s u_y
+             = A_s \mathbf1_{h_{i,k}D} u_y
+}
+
+holds because left multiplication is a bijection on the full labels and induces the coset action. Expanding the nonzero exterior product of the left translates supplies a simultaneous choice of neighbors preserving independence. Independent entries at the same site must have different cells. Pulling back the \(K\) small covering balls of that site by the inverse motion increases their radii to at most \(C(\eta_i+\sqrt{\eta_i})=o(\gamma_i)\). Quotient doubling then bounds the number of possible cells per site uniformly at \textbf{every} step. Neither bounded fibers of the projection nor independent choices of paths are assumed.
+
+\textbf{Averaging and the density argument.} The same initial list is used for all letters. There is a common positive initial limiting measure and a uniform upper bound on the total path masses by the preceding per-site count. At each time the physical projection of a limit marginal is dominated by Lebesgue measure times a common constant, by the per-step packing estimate and interpolation error at most \(J/R_i\). The 1-Lipschitz physical projection bounds this marginal by \(C\mathcal H^m|_E\), giving (FL6). One may check compact subsets first and use inner regularity. For a fixed letter and tolerance, the union of the closed sets specified in (FL7) is Borel. Almost everywhere differentiability of each physical path and integration over the finite path law make its complement null for almost every positive time marginal. Weak convergence at zero alone would be insufficient. Uniform domination by a finite measure upgrades convergence to convergence on each Borel set by continuous approximation in \(L^1\). This proves the needed assertion at the common initial marginal.
+
+For a compact positive-measure choice set \(A\), the fivefold-cover argument uses only the upper bound in (FL4) and the vanishing complement mass in shrinking neighborhoods of \(A\). The lower bound for centers in \(E^-\) then gives the uniform \(o(r)\) return to \(A\) for points within \(O(r)\) of the density point. These returns do not require the same path to work for all letters. The change of quotient error under each motion is \(O(t+\sqrt{rt})=o(r)\) for \(t=o(r)\), so all three segments can be concatenated.
+
+Finally \(k_\lambda=(2r,rL\nu,(3/2-\lambda)r^2L\nu)\) in group coordinates. For an element \((t,0,w)\) of the conjugated stabilizer, direct multiplication gives the central term \((\lambda'-\lambda)r^2L\nu+w+tr L\nu\). The choice of unit functional perpendicular to the central stabilizer direction uses \(q\ge2\). It yields the separation constant uniform in that direction, as stated. The one-axis statement in FS instead uses reversibility and its additional averaging, and does not follow from this commutator argument.
+
+\textbf{Scope.} All the large-scale limits here concern hypothetical sequences of finite algebraic tests at fixed physical spacing. There is no need for convergence of row coefficients or for a limiting physical heat operator. The verification is a direct proof audit against the arguments cited here. It gives no converse from label spread to an actual comparison.

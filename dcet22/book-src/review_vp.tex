@@ -1,0 +1,27 @@
+\chapter{Independent review of VP}\label{ch:review_vp}
+
+\textbf{Verdict.} \hyperref[ch:post_visible]{VP §§2--4} passes under (TV1) and the stated overlap and sparse frame hypotheses. The uniform radius and the use of the entire regular preimage are justified. The review concerns the extension of \hyperref[ch:lead_scale]{SC}, \hyperref[ch:lead_packets]{MP} and \hyperref[ch:post_paths]{PX} to transverse rank. It takes the previously established horizontal theorem and packet construction as inputs.
+
+\section{1. Before the regular chart}
+
+Projection of a packet Parseval family to any constituent level is Parseval there, with no increase in active feature indices. Changing bases within each initial space costs at most its uniformly bounded rank in support size. A first letter therefore gives a sum in boundedly many opposite spaces. Induction uses only overlaps of each such space, also for (PX1). Powers of the generator preserve these lists of pure-energy spaces. The double commutator formula now gives precisely \textit{H} for any fixed gradient expression. In particular every finite differential word on the unit has finite spectral support. Conversely, a projected path is a differential word combination by finite interpolation at every step. On projecting a dense span to one reached eigenspace, finite dimensionality gives algebraic spanning. This justifies applying the common branch argument to every reached eigenvector. No scalar addresses or prior frequency comparison are needed for this step.
+
+\section{2. The regular preimage and uniform extension}
+
+Choose a minimal polynomial for each listed germ over the transverse rational function field and clear denominators. Its derivative at the germ is nonzero as a germ by separability. Each resulting identity is a finite spectral sum, so applying powers of \(L\) on an open zero set isolates the eigencomponents and gives global vanishing by unique continuation. A common regular point avoiding the finitely many zero factors exists already by density of their open nonzero sets.
+
+For each \(h\) the implicit function theorem gives a product neighborhood in \((u,h)\) in which all solutions lie on a single graph \(h=H_h(u)\). Intersect these conditions in the target of \(F\), retaining \(a>0\) and \(b\ne0\). Pullback gives these graph identities simultaneously on every component of the open preimage. Applying the chain rule with (TV1) to any one common formula for a word gives a common formula for the next word on exactly this open set. There is no successive shrinkage depending on word length. For the Taylor estimate shrink the target once more so its \(u\)-projection lies inside the transverse box of the chosen chart and the smaller convergence polydisk. This also gives a strict weight gap on the complement, by taking a small target ball.
+
+On a relatively compact product box the smooth positive volume density gives a fixed lower bound after integration along the fiber box. Thus the local transverse \(L^2\) norm is bounded by a constant times the ambient norm. The lifted equation has principal form \(\tau^2+A(\xi,\xi)\) up to overall sign, with analytic coefficients and no spectral parameter. Its distributional kernel in \(L^2\) is closed. Each normalized Taylor functional \(T_\alpha=\partial^\alpha/\alpha!\) at the center is continuous by interior estimates. \href{https://sites.math.northwestern.edu/~zelditch/Eigenfunction.pdf\#page=355}{Morrey--Nirenberg, Theorem 14.3 in Zelditch} gives the countable covering by coefficient bounds used in VP. If one bound \(m^{1+|\alpha|}\) holds on a ball of radius \(\delta\), subtract its center and scale to get
+
+\ResearchDisplay{}{%
+|T_\alpha v|\le (4/\delta)m^{1+|\alpha|}\|v\|_2.
+}
+
+Summing on a polydisk of radius at most \(1/(2m)\) gives a uniform sup bound, reducing the radius also to stay inside the real box. The real analytic identity theorem identifies the series there. The lifted norm costs at most \(Ce^R\). For the other inequality, \href{https://arxiv.org/pdf/1912.07402\#page=3}{Burq--Moyano (1.6)} uses frequency as cutoff. Apply it to a normalized eigenfunction on the ambient manifold and use Cauchy--Schwarz on the fixed open set to obtain squared mass at least \(e^{-C_U R}\).
+
+\section{3. Return to the packet criterion}
+
+The weight and polynomial in SC have linear letter cost, and the two estimates above apply with the same order of choices as SC §2. For the reverse inclusion, expand a projected path into pieces following individual arrows. Each bounded-length representation of a single arrow acts on its input feature space with only boundedly many possible intermediate energies per prefix, by overlap. Interpolation can be done on the whole input space for that prefix and the represented arrow regains a single opposite space. This controls differential cost linearly even when the number of summands grows. The fixed algebraic field estimate and \hyperref[ch:uv_ore]{QV §6} now work in \(e\) coordinates. For path operators the additional normal derivative count is \(O((1+k)^{e-1})\) by \textit{TR}. Thus the geometric preparation of the paired bases is available before imposing the congruences. Only ambient Weyl upper bounds enter the remaining packet counts.
+
+This verifies the bridge to free high-rank existence, the two cutoff comparisons and the exponent \(e\). The lower bound \(n\ge e+1\) follows already from the coordinate monomials and DF. No conclusion on sharp attainability at unbounded multiplicity follows here.

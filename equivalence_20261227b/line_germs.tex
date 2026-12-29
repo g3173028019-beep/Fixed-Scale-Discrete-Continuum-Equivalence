@@ -1,0 +1,171 @@
+\section{A finite family of germs detecting the high spectrum}\label{germ:section}
+
+Suppose a single real nonconstant observed eigenfunction has energy \(\lambda>0\) and the comparison has finite lower linear growth ratio at one center. We use the effective arclength quotient and the finite continuation rank \(q\) obtained above. The whole quotient space is reached. The observed eigenfunction need not be first, and no other member of its eigenspace is assumed observed.
+
+Write \(s\) for arclength, \(L_0\) for the length of the quotient and \(L\) for the nonnegative Laplacian on the reached space \(\HH\). Use \(z=e^{i\omega s}\), where \(\omega=2\pi/L_0\) for a circle and \(\omega=\pi/L_0\) for the even double of an interval. By LCX the eigenfunction is rational in this coordinate. We write it as \(F(z)\). The phase ends \(0,\infty\) are points of the complex sphere, distinct from the endpoints of the real arclength interval.
+
+\result{Theorem LCG.}The effective quotient is an interval. Its rational function satisfies \(F(z)=F(1/z)\) and has the same nonzero signed order \(a\) at both phase ends. If \(k_-,k_+\) are the endpoint codimensions, with density of order \(k_\pm-1\) there, put
+\[
+ c=\frac{k_-+k_+-2}{4},\qquad
+ h=\frac12\left(a-\frac{\lambda}{a\omega^2}\right),\qquad
+ \beta=h-c,\qquad \gamma=h+c .
+\]
+Let \(\phi_n\), \(n=0,1,\ldots\), be normalized real eigenfunctions on the effective interval in increasing energy order, starting with the constant. The spectrum is simple and for all sufficiently large \(n\)
+\begin{equation}
+                    \nu_n=\omega^2\big((n+c)^2-h^2\big).
+                    \tag{G1}\label{germ:G1}
+\end{equation}
+
+There are finitely many fixed continuation operations \(R_i\) ending in sectorial germs at zero. They consist of ordinary continuation and the slow or fast solution projections of IU at finite nonzero irregular points. A germ ending at infinity is read at zero by inversion. On fixed lifts of the argument, for all sufficiently large \(n\) and every \(\epsilon>0\),
+\begin{equation}
+    \alpha_{in}=\lim_{z\to0}z^{n-\beta} R_i\phi_n(z),\qquad
+         0<\max_i|\alpha_{in}|\le C_\epsilon e^{\epsilon\nu_n}.
+                      \tag{G2}\label{germ:G2}
+\end{equation}
+For every \(w=\sum_n w_n\phi_n\) in a positive heat range \(e^{-tL}\HH\), \(t>0\), the ordinary coefficients at sufficiently negative integer powers of the normalized germ satisfy
+\begin{equation}
+  [z^{-l}]\big(z^{-\beta}R_i w\big)
+       =\sum_{n\ge l}w_n\alpha_{in}d_{n,n-l},\qquad
+       d_{n,0}=1,\quad |d_{n,j}|\le C^j\quad(0\le j\le n).
+                         \tag{G3}\label{germ:G3}
+\end{equation}
+These coefficients refer to the part without a logarithm. The \(d_{n,j}\) are independent of the row \(i\), and the lower threshold for \(l\) is independent of \(w\). Each \(R_i\) preserves linear identities among heat vectors with polynomial coefficients in \(F\). In particular \(R_i(Fw)=F R_iw\) whenever both inputs are heat vectors.
+
+\subsection{The two phase ends}
+
+\textit{Proof.}
+On an ordinary arc the squared gradient is \(-\omega^2 z^2 F'(z)^2\). Changing from arclength to \(z\) in the eigen-equation at energy \(\nu\) gives
+\begin{equation}
+  u''+p u'+\nu r u=0,\qquad
+  r=-\frac1{\omega^2z^2},\qquad
+  p=\frac{\lambda F/(\omega^2 z^2)-F''}{F'} .
+                              \tag{G4}\label{germ:G4}
+\end{equation}
+Indeed \(d/ds=i\omega z\,d/dz\), and the equation for \(F\) itself determines the first-derivative coefficient. Both coefficients extend meromorphically. At any finite nonzero point \(r\) is holomorphic. A pole of \(p\) there either is simple or satisfies the higher-pole condition of IU, with \(r/p\) holomorphic.
+
+Reality gives the rational identity \(F(z)=\overline{F(1/\bar z)}\), so the orders at zero and infinity agree. In the inverse phase coordinate the formula \eqref{germ:G4} holds with \(F(1/z)\) in place of \(F(z)\), since inversion preserves the quadratic differential \(r\,dz^2\). If the common order were zero, then locally \(F=c_0+c_m z^m+\cdots\) with \(m\ge1\) and \(c_0 c_m\ne0\) in the coordinate of either end. The term \(\lambda F/(\omega^2 z^2 F')\) has a pole of order \(m+1\), while \(F''/F'\) has at worst a simple pole. Thus \(r/p=O(z^{m-1})\) is holomorphic there. The global exclusion of IU would apply. Hence \(a\ne0\).
+
+At zero, the leading power \(z^a\) gives
+\[
+         p_{-1}=1-a+\frac{\lambda}{a\omega^2}=1-2h,\qquad
+       \rho^2-2h\rho-\frac{\nu}{\omega^2}=0 .
+\]
+Here the same formula for \(h\) is used provisionally on a circle. The indicial roots are \(h\pm\sqrt{h^2+\nu/\omega^2}\). The regular-singular monodromy assertion of O makes the unordered pairs of their exponentials under \(\rho\mapsto e^{2\pi i\rho}\) a finite list, regardless of the other punctures. Consequently \(\sqrt{h^2+\nu/\omega^2}\) has only finitely many fractional parts over the entire reached spectrum.
+
+\subsection{The periodic correction and exclusion of the circle}
+
+Suppose the effective space is a circle, with positive periodic density \(j(s)\). Conjugation by \(\psi=\sqrt j\) gives the periodic operator \(-\partial_s^2+V\) with \(V=\psi''/\psi\). We need the constant correction to the two eigenvalues in each high cluster. Both have the same correction, given by
+\begin{equation}
+ \nu_{n,\pm}=\omega^2 n^2+\overline V+o(1),\qquad
+ \overline V=\frac1{L_0}\int_0^{L_0}V\,ds
+          =\frac1{L_0}\int_0^{L_0}(\psi'/\psi)^2\,ds\ge0.
+                         \tag{G5}\label{germ:periodic}
+\end{equation}
+The last equality follows by integrating \((\psi'/\psi)'\). To see the spectral assertion, let \(P_n\) project onto the free waves of frequencies \(\pm n\). The min--max bound places either perturbed eigenvalue \(\nu\) within \(\|V\|_\infty\) of \(\omega^2 n^2\). On the complement of \(P_n\) the free operator shifted by \(\nu\) has inverse norm \(O(1/n)\). Projecting the equation of a normalized eigenvector \(u\) there gives \(\|(1-P_n)u\|=O(1/n)\). On the two free waves we obtain
+\[
+      (\nu-\omega^2 n^2)P_nu=P_n V P_nu+O_{L^2}(1/n).
+\]
+The diagonal entries of \(P_n V P_n\) equal \(\overline V\), and the off-diagonal entries tend to zero as Fourier coefficients at \(\pm2n\). Since \(\|P_nu\|\to1\), this proves \eqref{germ:periodic}.
+
+For either cluster member the square root above equals \(n+O(1/n)\). Its difference from \(n\) belongs to a locally finite set and tends to zero, so is eventually zero. Comparison with \eqref{germ:periodic} gives \(\overline V=-\omega^2 h^2\). Thus \(\psi\) is constant. The single real probe on that circle is now \(A\cos(l\omega s+\theta_0)\) for some \(A\ne0\) and positive integer \(l\). Reflection about one of its maxima preserves both this probe and the uniform density. This contradicts the absence of such a reflection on the effective circle. No companion sine, lower harmonic or complete cutoff was used.
+
+On the remaining effective interval, even reflection gives \(F(z)=F(1/z)\), so the two end equations in their respective local coordinates are identical. The interval spectrum is simple, and the Jacobi comparison of LCX gives
+\[
+       \nu_n=\omega^2 n(n+2c)+O(1),\qquad
+       \sqrt{h^2+\nu_n/\omega^2}=n+c+O(1/n).
+\]
+The finite set of fractional parts forces the difference from \(n\) to be eventually \(c\). This proves \eqref{germ:G1}. At the two phase ends the high indicial roots are exactly
+\[
+                   \rho_-=\beta-n,\qquad \rho_+=\gamma+n .
+\]
+
+
+\subsection{Uniform local solutions, including resonances}
+
+Write \(p=(1-2h)/z+P(z)\) at zero with \(P\) holomorphic there. For high \(n\) let \(d_n=\rho_+-\rho_-=2(n+c)>0\). A solution at the larger root is \(D_n=z^{\rho_+}H_n(z)\) with \(H_n(0)=1\). Substitution of \(H_n(z)=\sum_{j\ge0}H_{n,j}z^j\) in \eqref{germ:G4} gives, with \(P(z)=\sum_{i\ge0}P_i z^i\),
+\begin{equation}
+      j(j+d_n)H_{n,j}
+        =-\sum_{l=0}^{j-1}P_{j-1-l}(\rho_++l)H_{n,l},
+                         \qquad j\ge1.                         \tag{G6}\label{germ:rec}
+\end{equation}
+The ratio \(|\rho_++l|/(j(j+d_n))\) in this sum is bounded by a constant \(A\) independent of high \(n\), \(j\) and \(l\). If \(|P_i|\le C_0 C_1^i\), choose \(C_2>\max(2C_1,2AC_0,1)\). Inductively \(|H_{n,j}|\le C_2^j\), since the right side after division is bounded by \(AC_0 C_2^{j-1}\sum_{i\ge0}(C_1/C_2)^i\). On one fixed small disk the \(H_n\) are therefore uniformly bounded and bounded away from zero, with bounded derivatives on a smaller disk.
+
+Define
+\[
+      B_n(z)=\frac{\exp(-\int_0^z P(w)\,dw)}{H_n(z)^2}
+                    =\sum_{l\ge0}B_{n,l}z^l .
+\]
+These coefficients have a common geometric bound and \(B_{n,0}=1\). Reduction of order with the indicated choice of integration constant gives a solution at the smaller root,
+\begin{equation}
+ \begin{split}
+ S_n&=-d_n D_n\int z^{-1-d_n}B_n(z)\,dz\\
+    &=z^{\rho_-}H_n(z)
+       \sum_{\substack{l\ge0\\ l\ne d_n}}
+               \frac{d_n}{d_n-l}B_{n,l}z^l
+          -d_n B_{n,d_n}D_n(z)\log z .
+ \end{split}                                                   \tag{G7}\label{germ:second}
+\end{equation}
+The last term is understood to be absent when \(d_n\) is not an integer. The integrand follows from
+\(D_n^{-2}\exp(-\int p)=z^{-1-d_n}B_n(z)\) with the same primitive convention. The Wronskian in the order \(D_n,S_n\) is
+\[
+      D_n S_n'-D_n' S_n
+            =-d_n z^{2h-1}\exp\left(-\int_0^z P(w)\,dw\right).
+\]
+Thus the two solutions form a basis. In particular a solution with zero coefficient at the smaller root is a multiple of \(D_n\), even at resonance.
+
+Let \(d_{n,j}\) be the coefficients of the convergent power series multiplying \(z^{\rho_-}\) in the ordinary part of \eqref{germ:second}. Since \(2c=(k_-+k_+-2)/2\), one has \(|d_n-l|\ge1/2\) for every integer \(l\ne d_n\), and
+\[
+                      \left|\frac{d_n}{d_n-l}\right|\le1+2l .
+\]
+The geometric coefficient bounds on \(B_n,H_n\), after absorbing this linear factor and the convolution into a larger base, give \(d_{n,0}=1\) and \(|d_{n,j}|\le C^j\) for all \(j\ge0\). The logarithmic coefficient in \eqref{germ:second} grows at most exponentially in \(n\). The construction depends only on the common equation at the two ends, on a fixed lift of argument. It is independent of the way a solution was transported there.
+
+\subsection{A maximal family of continuation rows}
+
+A row here is a finite list of ordinary continuations and, at finite nonzero irregular points, the projections to a slow or a fast solution supplied by IU. We keep the full fast factor when projecting. End a list on an ordinary chart and retain its analytic germ. The local arguments of IU apply at every projection, because \(r\) is holomorphic at those punctures and \(r/p\) is holomorphic at every higher pole of \(p\) there. The two phase ends are never used for a projection.
+
+We record three consequences of O and IU that are needed together. A fixed list, applied to a normalized eigenfunction of energy \(\nu\), gives a solution of \eqref{germ:G4} at that energy. Its value and derivative on a fixed compact terminal chart are bounded by \(C_\epsilon e^{\epsilon\nu}\) for every \(\epsilon>0\). Hence summation defines the row on every positive heat range, continuously in the norm of its heat preimage. Secondly, polynomial identities in \(F\) between heat vectors persist when the same row operations are applied to the vectors. Thirdly, matrices of finitely many rows evaluated at a common ordinary point on any finite list of reached eigenfunctions have rank at most \(q\).
+
+For the rank assertion, the field rank bound gives a linear dependence over polynomials in \(F\) for any \(q+1\) vectors in the heat-smoothed algebraic span of the atomic rows. Every continuation row there gives the same polynomial coefficients at a common chart, since \(F\) is single valued. If all those coefficients vanish at the evaluation point, vary that point in the chart. The minors vanish away from the common zeros and hence throughout by analyticity. The continuity on heat preimages and density of the atomic rows pass the finite minor identities to the heat range, which contains each eigenfunction. This passage uses no assertion of finite field rank after closure.
+
+Let \(b\le q\) be the maximum attained rank, positive since the unit is present. Fix \(b\) eigenfunctions \(u_1,\ldots,u_b\) and \(b\) rows giving a nonzero determinant somewhere. For any further reached eigenfunction \(u\), Cramer's rule on these rows gives coefficients \(c_j\) satisfying
+\[
+                           Ru=\sum_{j=1}^b c_j Ru_j
+\]
+for \emph{every} row \(R\) ending on that chart, by maximality. Transporting the chosen rows together to another ordinary chart leaves their determinant nonzero as a germ. Either choice of transport gives coefficients solving the equations of the other. Uniqueness off the isolated determinant zeros makes the \(c_j\) single-valued meromorphic functions on the punctured sphere. This argument uses maximality for the projected rows themselves. It never requires a projection to commute with unknown Cramer coefficients.
+
+On compact subsets of the ordinary locus, a finite cover by smaller charts bounds all possible poles and their orders by fixed denominators. At a finite nonzero puncture with at most a simple pole of \(p\), the simple-pole gauge of O applies since \(r\) is holomorphic. At a higher pole the local Cramer estimate of IU applies. Indeed, decompose the chosen rows on one overlap sector. Multilinearity selects a non-identically-zero minor with one projection per row. Dividing the fast rows by their common fast factor leaves bounded numerators for each fixed \(u\) and a denominator bounded below by a fixed power of the distance on smaller closed sectors. Finitely many such sectors cover one turn. Thus at all finite nonzero punctures the pole orders of the \(c_j\) are bounded independently of \(u\).
+
+\subsection{Detection at the two phase ends}
+
+Transport the same \(b\) selected rows to one cut disk at each of the two ends by fixed paths. Invert the coordinate at infinity. The resulting \(2b\) rows are our \(R_i\). We show that for all sufficiently high \(n\) at least one \(R_i\phi_n\) has a nonzero smaller-root coefficient. This step requires a common pole bound at each end when all the selected smaller-root coefficients vanish.
+
+Treat each end separately. The local monodromy characteristic quadratics range over a finite list by O. Their product, of degree \(D\) with nonzero constant term, gives a common recurrence under successive local turns by Cayley--Hamilton. It applies to each of the transported or projected solutions. Adjoin to each of the \(b\) rows its next \(D-1\) local turns. On the enlarged columns one turn acts by a fixed invertible matrix \(M\) of companion blocks. Take a complex matrix \(A\) with \(\exp(2\pi i A)=M\), using logarithms of the nonzero Jordan blocks. Left multiplication of each enlarged column by
+\[
+                            \exp(-A\log z)
+\]
+therefore makes it single valued. The gauge and its inverse cost at most a fixed power of \(1/|z|\) on a fundamental sector. The coefficients \(c_j\) still solve the gauged equations, since they already solve every continued row.
+
+For the fixed \(u_j\), the regular-singular system for \((u,zu')\) has at most polynomial growth on one turn at its fixed energy, by radial integration of the bounded coefficient matrix for \(z\partial_z\). Thus the gauged fixed columns are meromorphic at the end. Some \(b\)-row minor is not identically zero, since the gauge is invertible on the cut disk and the original \(b\)-row determinant did not vanish identically. Choose such a minor once.
+
+Suppose a high \(\phi_n\) has zero smaller-root coefficient on all \(2b\) rows. Its solutions there are multiples of \(D_n\) by \eqref{germ:second}. They remain bounded at the end after every added local turn, since the exponent \(\gamma+n\) is positive for high \(n\). Thus the pole orders of the gauged column at the end are bounded by the fixed gauge alone. Constants may depend on \(n\). Using the chosen meromorphic minor, Cramer's rule now gives a pole-order bound on the \(c_j\) independent of this \(n\), even when the fixed denominator has a zero at the end.
+
+If infinitely many indices failed detection, their coefficient functions would consequently have a common bounded pole divisor on the sphere. Such functions form a finite-dimensional space, since their principal parts and one ordinary value determine them. On a regular real arc, taking the identity row would place all the corresponding eigenfunctions in a finite-dimensional space of germs. Distinct interval eigenfunctions are independent on any such arc. For a finite vanishing combination apply powers of \(L\) locally to isolate the distinct energies, then use uniqueness of solutions. This contradiction proves detection by the fixed family.
+
+
+\subsection{Summation and extraction of the coefficients}
+
+On the chosen coordinate lifts write
+\[
+                      R_i\phi_n=\alpha_{in} S_n+\delta_{in}D_n .
+\]
+By \eqref{germ:second} the first coefficient equals the limit in \eqref{germ:G2}. To bound both coefficients, evaluate the fundamental matrix of the two solutions and their derivatives at one fixed small nonzero point in each terminal sector. The geometric estimates above give norm at most \(C e^{Cn}\), including the possible logarithm. The Wronskian gives the same type of bound on the inverse. The row values and derivatives there are bounded by \(C_\epsilon e^{\epsilon\nu_n}\) for arbitrarily small \(\epsilon>0\), by O and IU. Since \(\nu_n\) grows quadratically by \eqref{germ:G1}, one can absorb the additional \(e^{Cn}\) by first using a smaller \(\epsilon\). This proves the upper bound in \eqref{germ:G2} and the same bound for \(\delta_{in}\). The preceding detection argument supplies strict positivity of the maximum without a uniform lower size estimate.
+
+For \(w=e^{-tL}v\), \(t>0\), use a loss \(\epsilon<t\). On compact annuli in a sufficiently small punctured disk and on any fixed finite range of arguments, the remaining Gaussian decay in \(n\) dominates all exponential growth in \(n\) of the power and logarithm terms. The series in the local power index converge absolutely there by the common geometric bounds. Thus the spectral and power-series sums may be rearranged. In \(z^{-\beta}R_iw\), the ordinary smaller-root terms have powers \(-n+j\). All the other high terms have powers \(2c+n+j\), with a possible logarithm, and hence have only positive powers for large \(n\).
+
+The finitely many exceptional low levels contribute only powers and logarithmic terms with exponents bounded below. Indeed the same large-root construction and reduction of order apply at each fixed energy. For a repeated root the integrand is \(z^{-1}\) times a holomorphic unit. Split all powers into their finitely many classes modulo integers. The germ is a sum of terms of the form
+\[
+                       z^\xi\big(A_\xi(z)+B_\xi(z)\log z\big),
+\]
+with single-valued Laurent series on the punctured disk. This splitting is unique. A turn acts on each class by the scalar \(e^{2\pi i\xi}\) plus a nilpotent of square zero. Distinct classes have distinct generalized eigenvalues. Within one class subtracting the scalar action extracts the logarithmic coefficient up to the nonzero factor \(2\pi i e^{2\pi i\xi}\). Ordinary Laurent uniqueness applies to the remaining coefficients.
+
+For all sufficiently large \(l\), only the ordinary smaller-root terms can therefore contribute at \(-l\). Their indices satisfy \(n\ge l\) and \(j=n-l\), giving \eqref{germ:G3}. This is coefficient extraction on a punctured disk, without interchanging a phase-end limit with the full heat sum. Inversion preserves \(F\), and the rational function \(F\) preserves the exponent classes and logarithm degrees under multiplication. The polynomial identities from IU consequently apply to these normalized germs on every selected row. \hfill\(\square\)

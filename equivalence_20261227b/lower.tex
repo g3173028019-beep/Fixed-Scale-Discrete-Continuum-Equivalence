@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Five observations rule out a line},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Research article \quad 28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Five observations rule out a line}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1.}}
+\usepackage{adjustbox}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\EndProof}{\hfill\(\square\)}
+\begin{document}
+
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
+Five observations rule out a line\par}
+\vspace{.45em}
+{\large\itshape A fixed-step obstruction for generic heat correlations\par}
+\vspace{.8em}
+
+\textbf{Abstract.} For a generic smooth metric on any closed connected manifold of dimension at least two, one nonconstant eigenfunction already excludes a reversible comparison on a separated line with bounded jumps and a spectral gap. Each observation uses at most five factors at distinct integer times. The two outer pairs determine an isometric copy of the heat space. The middle factor then tests multiplication on that copy. We prove that many disjoint energy intervals simultaneously detect every direction in a prescribed finite family of products. A line has only finitely many sites through which an interval can communicate with its exterior. This limits the possible directions in those spectral intervals and gives a contradiction. The proof also applies to unbounded probes with a moment of order strictly greater than six.
+
+\section{The record and the dimension threshold}
+
+Let \(Y\) be closed, connected and smooth of dimension \(d\ge2\), with probability volume \(\mu_g\), positive Laplacian \(L=-\operatorname{div}_g\nabla_g\) and \(K=e^{-\tau L}\), \(\tau>0\). Choose a real eigenfunction \(Lf=\lambda f\), \(\lambda>0\), of unit second moment. Write \(b=e^{-\tau\lambda}\). For an integer \(m\ge2\) we observe
+\[
+    \pair{1}{M_f K^{k_1}M_f\cdots K^{k_{m-1}}M_f1},
+                 \qquad k_i\in\{1,2,\ldots\},
+\]
+where \(M_f\) denotes multiplication. The order counts the factors of \(f\). We include the first moment and the unit. There is no upper bound on a gap.
+
+A competing chain has positive masses \(\pi_x\) of sum one, a reversible stochastic step \(P\), and a real probe \(F\) of unit second moment with \(PF=bF\). Its observations are stationary expectations of the analogous products. A line comparison places its sites in \(\R\) at separation at least \(a>0\), with jumps of length at most \(J<\infty\). We require \(\sup\sigma(P|_{1^\perp})<1\). Negative spectrum and a kernel are allowed.
+
+\result{Theorem 1 (F5).}On a residual set of smooth metrics, simultaneously for every such \(f\) and every \(\tau>0\), no line comparison with \(F\in L^{6+\eps}(\pi)\) for some \(\eps>0\) agrees through order five. The residual assertion also holds within each fixed smooth conformal class on a surface.
+
+The spacing, jump bound and step are fixed in each comparison. No correspondence of points is given. For a complete finite spectral band with closed cutoff \([e^{-\tau\Lambda},1]\), a unital isometry preserving the step automatically gives the required gap if its image is the entire discrete cutoff. Restricting that isometry to any one positive eigenline with the stated moment bound suffices to invoke Theorem~1. Section~\ref{sec:orders} combines this result with the companion constructions and the six-factor obstruction.
+
+\section{What the middle observation determines}\label{sec:pair}
+
+We first assume the spectrum is simple and \(f^2\) has nonzero projection on every eigenline. Section~\ref{sec:cyclic} proves these properties generically. Under this assumption
+\[
+                    \mathcal D=\spn\{K^j f^2:j\ge1\}
+                             \quad\text{is dense in }L^2(Y).
+\]
+Indeed a vector perpendicular to this span gives a finite signed spectral measure against \(f^2\) annihilating all positive powers. Polynomial approximation on \([0,1]\) shows that the measure is supported at zero. The heat operator has no zero eigenvector, so it is the zero measure. Simplicity and nonvanishing give the assertion.
+
+\newpage
+\subsection{Four factors identify the propagated pairs}
+
+Use the gaps \((1,u+v,1)\) with \(u,v\ge1\). By reversibility and the two eigenfunction equations, equality after division by \(b^2\) reads
+\[
+                 \pair{K^u f^2}{K^v f^2}
+                       =\pair{P^u F^2}{P^v F^2}.
+\]
+Thus the assignment \(UK^u f^2=P^u F^2\) determines an isometry from \(L^2(Y)\) into \(L^2(\pi)\). Adding one step on either space gives \(PU=UK\), hence also \(U^*P=KU^*\). In particular \(KU^*F^2=U^*PF^2=K f^2\) implies
+\[
+                     U^*F^2=f^2,\qquad P(F^2-Uf^2)=0.           \tag{1}
+\]
+No instantaneous fourth moment was observed. To see how the isometry transports the unit and probe, note that \(\pair{1}{P^uF^2}=1\) and \(\pair{F}{P^uF^2}=b^u\mathbb E F^3\) give \(U^*1=1\), \(U^*F=f\) on testing against the dense span. The cubic is known from the waits \((1,1)\). Equality of norms gives \(U1=1\) and \(Uf=F\).
+
+\subsection{Five factors test a compression}
+
+Now take gaps \((1,u,v,1)\). The same division and testing against \(\mathcal D\) give
+\[
+                        U^*(F\,P^u F^2)=fK^u f^2
+                                         \qquad(u\ge1).          \tag{2}
+\]
+For bounded \(F\) this gives \(U^* M_F U=M_f\) on the whole smooth space. Equation (2) alone suffices. Indeed for \(p=6+\eps\) the triple \(a_u=F\,P^u F^2\) belongs to \(L^{p/3}(\pi)\), with norm at most \(\|F\|_p^3\) by H\"older and Markov contraction. This justifies all pairings even for the unbounded extension of the theorem.
+
+Write \(\Pi_B\) for restriction by zeroing the coordinates outside \(B\). If finite sets \(B_R\) satisfy \(\pi(B_R^c)\le C e^{-cR}\), then
+\[
+ \|U^*a_u-U^*\Pi_{B_R}a_u\|_2
+       \le \|F\|_p^3\,\pi(B_R^c)^{1/2-3/p}
+       \le C' e^{-c'R}.                                        \tag{3}
+\]
+This is the only point at which the strict inequality \(p>6\) enters. For the four-factor identity (1) the same estimate holds with \(F^2\) as the input and exponent \(1/2-2/p\).
+
+\section{How the boundary of a finite set restricts its spectrum}\label{sec:cut}
+
+Let \(e_x=\one_{\{x\}}/\sqrt{\pi_x}\) and \(E_t=\one_{\{t\}}(P)\), the projection onto the eigenspace at \(t\), with value zero if there is no such eigenvalue. Fix \(0<t_0\le1\) and an integer \(r\ge0\). For a finite \(B\) let \(q_r(B)\) be the least integer \(q\ge1\) such that, apart from at most \(q\) values of \(t\in(0,t_0)\),
+\[
+          E_t e_x=\sum_{a=1}^r p_{xa}(t)\,z_{a,t}
+                                      \qquad(x\in B),            \tag{4}
+\]
+where \(p_{xa}\) are real polynomials of degree at most \(q\), and \(z_{a,t}\in\ran E_t\). Set \(q_r(B)=\infty\) if impossible. The vectors may vary freely with \(t\) and \(B\), with no norm bound. The test only concerns point projections. For \(r=0\) it counts the occupied positive eigenvalues in this interval, up to the minimum value 1.
+
+\result{Theorem 2 (F5a).}On the residual set of Theorem~1, any exact countable comparison through five with the stated moment assumption and finite sets \(B_R\) of exponentially small complementary mass satisfies
+\[
+               \limsup_{R\to\infty}
+                   \frac{\log\log(e+q_r(B_R))}{\log R}\ge1       \tag{5}
+\]
+for every fixed \(r,t_0\). For \(r=0\), four factors suffice. For any \emph{preassigned} \(Q(R)\ge1\) with \(\log(1+Q(R))=o(R)\), a residual set can instead be chosen to exclude \(q_r(B_R)\le Q(R)\) eventually. This last set can depend on \(Q\).
+
+\newpage
+\subsection{The cut and the stationary tail}
+
+Put \(A=\Pi_B P\Pi_B|_B\) and \(C_B=\Pi_B P\Pi_{B^c}\) from exterior to interior. If \(\rank C_B\le r\), then \(q_r(B)\le\max(1,|B|)\). For the coordinate inclusion \(\iota_B\), one has
+\[
+            E_t\iota_B(tI-A)=E_t\iota_{B^c} C_B^* .
+\]
+Factor \(C_B^*\) through \(\R^r\), multiply on the right by the adjugate of \(tI-A\) and absorb the reciprocal determinant into the vectors in (4). Its at most \(|B|\) roots are precisely the values one may need to discard. No multiplicity restriction on \(P\) enters.
+
+The lazy step \(D=(I+P)/2\) has norm \(\rho<1\) on \(1^\perp\) by the gap. For any \(B_R\) containing the support of \(D^R\one_{\{x_0\}}\),
+\[
+        \pi(B_R^c)\le
+        \|D^R(\one_{\{x_0\}}/\pi_{x_0})-1\|_2^2
+                               \le \rho^{2R}/\pi_{x_0}.         \tag{6}
+\]
+On a line let \(B_R\) be the sites within distance \(RJ\) of \(x_0\). It contains at most \(1+2RJ/a\) sites. Only the two end strips of width \(J\) can send a transition outside, so \(\rank C_{B_R}\le2(1+\lfloor J/a\rfloor)\). Equation (5) contradicts the resulting linear bound on \(q_r(B_R)\). This proves Theorem~1 once Theorem~2 is established. The latter needs only the mass bound, which (6) supplies here.
+
+\section{Many simultaneous tests of multiplication}\label{sec:window}
+
+Here is the smooth statement needed in the discrete proof. Use real orthonormal eigenfunctions \(\phi_i\) ordered by energy with \(\phi_0=1\). For each integer \(N\ge2\) define
+\[
+\begin{split}
+ \gamma&=\frac1{12d},\qquad \alpha=\frac{\gamma}{2},\qquad
+        M_N=\lfloor N^\alpha\rfloor,\qquad h_N=N^{2-\alpha}/10,\\
+ E_{j,N}&=N^2+4j h_N,\qquad
+ I_{j,N}=(E_{j,N}-h_N,E_{j,N}+h_N),
+                         \qquad 1\le j\le M_N .
+\end{split}                                                     \tag{7}
+\]
+The intervals lie in \([N^2,2N^2]\) with gaps at least \(2h_N\). Fix any positive sequence \(\omega_N\to\infty\).
+
+\result{Theorem 3 (FW).}On a residual set of smooth metrics the spectrum is simple. For each normalized positive-energy eigenfunction \(f\) and each of the two families \(\mathcal V\) below there are arbitrarily large \(N\) with
+\[
+         \inf_{v\in\mathcal V}
+          \|\one_{I_{j,N}}(L)(fv)\|_2>N^{-\omega_N}
+                              \qquad(1\le j\le M_N).           \tag{8}
+\]
+The families are
+\begin{enumerate}
+\item the unit sphere of any span of finitely many distinct positive eigenlines, possibly including \(f\),
+\item all functions \(\sum_{k=1}^l c_k e^{-ksL}f^2\) with \(\sum_k c_k^2=1\), for fixed \(l\ge1\) and \(s\) varying over a compact interval \([s_0,s_1]\subset(0,\infty)\).
+\end{enumerate}
+The same conclusions hold residually in any fixed smooth surface conformal class. The residual set may depend on \(\omega\), and the subsequence may depend on the metric and the chosen family.
+
+For example \(\omega_N=\log N\) rules out stretched exponential decay of the decreasing rearrangement of the absolute spectral coefficients of \(fv\) for every such \(v\). Deleting \(M_N-1\) coefficients leaves one of the intervals untouched. A bound \(C\exp(-c k^\delta)\) on the rearranged coefficients, \(\delta>0\), would give a remaining norm \(O(\exp(-c' M_N^\delta))\), contradicting (8). For the line proof, the essential point is that each interval detects \emph{every} unit combination.
+
+\subsection{An algebraic estimate with no conditioning assumption}
+
+Let \(H(t)\) be a real \(l\times r\) polynomial matrix of degree at most \(q\), \(r<l\). For intervals in \(x=\log t\) separated by gaps greater than \(2N\), all but at most \(lq\) intervals admit a single unit vector \(u\) such that throughout that interval
+\[
+             |\pair{u}{z}|\le C e^{-N}\|z\|
+                           \qquad (z\in\ran H(t)).               \tag{9}
+\]
+The constants are independent of the sizes of the polynomial coefficients. This uniformity is needed because the cut formula permits arbitrarily small spectral denominators.
+
+
+
+\newpage
+\subsection{One nearly perpendicular direction on the whole interval}
+
+If the generic rank is zero, (9) is automatic. Otherwise take \(s\) columns of maximal generic rank \(s\) whose exterior product \(W(t)=\sum_{k=0}^{sq} w_k t^k\) is nonzero as a polynomial. The upper envelope
+\[
+                         \max_{w_k\ne0}\big(\log\|w_k\|+kx\big)
+\]
+has at most \(sq\) breakpoints, since the maximizing degree increases at every switch. Discard any interval coming within distance \(N\) of a breakpoint. Each breakpoint costs at most one interval. On each remaining interval the same degree \(k_*\) dominates. Comparing the affine functions also at \(x+N\) or \(x-N\) gives
+\[
+             \frac{\|w_k\|t^k}{\|w_{k_*}\|t^{k_*}}
+                                 \le e^{-N|k-k_*|}.
+\]
+Thus the whole relative error in keeping the dominant term is at most \(2/(e^N-1)\). The wedge is nonzero and its normalization stays within \(O(e^{-N})\) of a fixed unit vector. The chosen columns span the range since all larger minors vanish identically. Choose \(u\) perpendicular to their plane at one point of the interval. Contraction by \(u\) has norm at most one on exterior powers, and its norm on a unit simple \(s\)-vector equals the length of the projection of \(u\) to its plane, by expansion in an orthonormal basis. Comparing normalized wedges at the two points proves (9).
+
+\subsection{Proof of Theorem 2 assuming Theorem 3}
+
+If (5) fails, then \(q_r(B_R)\le\exp(R^\theta)\) eventually for some \(0<\theta<1\). Take \(\omega_N=\log\log(N+e^e)\) in (8). For the prescribed envelope assertion choose instead any slower divergent \(\omega_N\) satisfying
+\[
+     0<\omega_N\le\log\log(N+e^e),\qquad
+        \omega_N^2\sup_{k\ge\log N}\frac{\log(1+Q(k))}{k}\longrightarrow0 .
+\]
+In both cases \(R=\lceil\omega_N^2\log N\rceil\) gives \(q=q_r(B_R)=N^{o(1)}\) and \(e^{-c'R}=o(N^{-\omega_N})\) for every fixed \(c'>0\).
+
+For \(r>0\) put \(l=r+1\), \(a_i=F P^i F^2\), \(y_i=U^*a_i=fK^i f^2\), \(1\le i\le l\). For \(r=0\) use \(l=1,\ a_1=F^2,\ y_1=f^2\). Define \(y_{i,R}=U^*\Pi_{B_R}a_i\). If \(K\phi=t\phi\), \(0<t<t_0\), then \(PU\phi=tU\phi\). Outside the exceptional values in (4), the column \((\pair{\phi}{y_{i,R}})_i\) lies in the range of
+\[
+                   H_{ia}(t)=\sum_{x\in B_R}\pair{e_x}{a_i}p_{xa}(t),
+\]
+with coefficients \(\pair{U\phi}{z_{a,t}}\). This is one polynomial matrix for all such eigenfunctions.
+
+Use an arbitrarily large successful \(N\) from (8), with the second family at \(s=\tau\) when \(r>0\), and the first family for \(v=f\) when \(r=0\). Under \(x=-\tau\lambda\) the intervals in (7) lie below \(\log t_0\) and are separated by at least \(2\tau h_N>2N\) for large \(N\). At most \(q\) intervals meet exceptions in (4), and at most \(lq\) more are lost in (9). Since \(M_N=\lfloor N^\alpha\rfloor\), some interval \(I\) remains.
+
+Use its one vector \(u\) for every eigenline in \(I\). Summing squared coefficients gives
+\[
+    \left\|\one_I(L)\sum_i u_i y_{i,R}\right\|_2
+          \le C e^{-N}\Big(\sum_i\|a_i\|_2^2\Big)^{1/2}.
+\]
+Replacing \(y_{i,R}\) by \(y_i\) costs at most \(\sqrt l C'e^{-c'R}\) by (3). The total is \(o(N^{-\omega_N})\), contradicting (8). This proves Theorem~2, subject to cyclicity and Theorem~3.\EndProof
+
+\newpage
+\section{A perturbation with one transverse direction}\label{sec:osc}
+
+For the rest of the proof work in the smooth topology on metrics on the fixed manifold, or the smooth conformal class under consideration in dimension two. Both spaces are Baire spaces. A residual assertion means that the property holds on a countable intersection of open dense sets. We include the required generic arguments to identify the hypotheses used in the spectral tests. We use the classical unique continuation property for Laplace eigenfunctions throughout. In particular the regular set of a positive-energy eigenfunction is dense, since constancy on an open set would force vanishing there.
+
+Write \(G=g^{-1}\) and \(A=\sqrt{\det g}\,G\) in a coordinate chart. For \(d\ge3\),
+\[
+          G=\mathcal J(A)=(\det A)^{-1/(d-2)}A .
+\]
+This is an invertible smooth change of variables on the positive definite matrices. Choose an ordinary symmetric coordinate basis matrix \(B\) and a zero column \(p\) of \(B\), available since at most two indices occur in that matrix. For a small scalar perturbation \(\eta\) supported in the chart use
+\[
+   g_\eta^{-1}=\mathcal J(A+\eta B)\quad(d\ge3),
+          \qquad  g_\eta=(1+\eta)^{-1}g\quad(d=2).               \tag{10}
+\]
+On a surface any coordinate \(p\) is allowed.
+
+Take a fixed compactly supported smooth cutoff \(\chi\), a sufficiently large integer \(m>d/2+6\), and \(\eta=N^{-m+1/2}\chi\cos(Nx^p)\). Write \(L_N\) for the perturbed Laplacian. Its coefficients converge in \(C^{m-1}\) to those of \(L\). On surfaces \(L_N=(1+\eta)L\). In higher dimension the fast derivative in \(\partial_i(\eta B^{ij})\) vanishes by \(B^{pj}=0\). This is the reason for retaining a transverse direction. Taking \(m\) above all orders specifying a basic neighborhood keeps the perturbation inside that neighborhood for large \(N\).
+
+\subsection{Uniform estimates}
+
+Use fixed auxiliary Sobolev norms. Absorbing the small coefficient difference in the elliptic estimate for \(L\) gives, for all integers \(0\le j\le m-1\),
+\[
+             \|v\|_{H^{j+2}}\le C_j(\|L_N v\|_{H^j}+\|v\|_2).   \tag{11}
+\]
+In particular uniform bounds on all fixed powers of \(L_N\) in \(L^2\) give uniform \(H^{m+1}\) bounds on the functions and their images under \(L_N\). The corresponding \(L^2\) norms for the different metrics are uniformly equivalent. Simplicity through a fixed finite prefix persists under these perturbations by comparison of the energy and mass forms. The individual normalized eigenfunctions then converge in \(C^1\) with consistent local signs, by (11), compactness and simplicity. For isolated clusters, resolvent contours give convergence of the finite projections. One can first identify the volume spaces by the square root of their density ratio.
+
+If a coefficient tensor \(S_N\) is uniformly bounded in \(H^m\), then testing any of its components against \(\chi\cos(Nx^p)\,dx\) gives \(O(N^{-m})\) by integration by parts. This is smaller than the perturbation amplitude \(N^{-m+1/2}\). We will use this observation with quantities that depend on the moving metric.
+
+\section{Simple eigenvalues and cyclic squares}\label{sec:cyclic}
+
+\result{Lemma 4.}On a residual set, every positive eigenvalue is simple and every normalized positive-energy eigenfunction \(f\) has \(\int f^2 h\,d\mu_g\ne0\) for every nonzero real eigenfunction \(h\). In particular the density assertion of Section~\ref{sec:pair} holds for every positive step.
+
+\newpage
+\subsection{Simplicity}
+
+On a surface the conformal path \(g_t=(1+t\psi)^{-1}g\) has splitting form \(\lambda\int\psi uv\,dV\) on a positive eigenspace, with ordinary volume \(dV\). Some off-diagonal entry for an orthonormal pair is nonzero for a suitable \(\psi\) by unique continuation. In higher dimensions vary the density \(A\) by \(\sqrt{\det g}\,D\) with \(D\) an arbitrary symmetric contravariant tensor supported in a chart. The relative volume change is \(\omega=\tr_g D/(d-2)\), and the splitting form is
+\[
+                \int\big(D(du,dv)-\omega\lambda uv\big)\,dV.
+\]
+If every perturbation were scalar, the off-diagonal entry would vanish for every \(D\), giving \(du\odot dv=\lambda uv\,g/(d-2)\), where \(\odot\) denotes symmetrization with factor \(1/2\). The left side has rank at most two, impossible wherever \(uv\ne0\). The splitting forms follow by differentiating energy minus \(\lambda\) times mass on a moving isolated cluster. Derivatives of the moving orthonormal frame cancel in this difference. Iterating a splitting inside each multiple cluster of a finite prefix, keeping earlier gaps open and including the whole last cluster, gives open dense simplicity for that prefix. Countable intersection gives simplicity.
+
+\subsection{A triple integral with two equal factors}
+
+For fixed positive indices suppose \(\int f^2 h\,dV=0\) on a nonempty open set of metrics with the required finite prefix simple. Use ordinary volume here. Distinguish the occurrences \(f_i=f,f,h\) even when indices repeat. Write \((\lambda_1,\lambda_2,\lambda_3)=(\lambda,\lambda,\nu)\) for their energies, \(P_0=\prod_i f_i\), and \(P_i=\prod_{j\ne i}f_j\). The vanishing integral gives solutions
+\[
+             (L-\lambda_i)u_i=P_i,\qquad u_i\perp f_i.
+\]
+With this fixed choice of \(u_i\) as test, differentiation of the weak eigenvalue equation gives
+\[
+             \int P_i\dot f_i\,dV
+              =\int(\omega\lambda_i f_i u_i-D(df_i,du_i))\,dV .
+\]
+The derivative of the eigenvalue drops out by orthogonality. Differentiability on smooth paths follows from the isolated resolvent projections, for instance by the Neumann series on a fixed contour. Differentiating the integral and collecting terms yields
+\[
+         \int(\omega F_0-D:S)\,dV=0,\qquad
+         F_0=P_0+\sum_i\lambda_i f_i u_i,\qquad
+         S=\sum_i df_i\odot du_i .                              \tag{12}
+\]
+For a surface \(D=0\) and \(\omega\) is arbitrary under conformal changes, so \(F_0=0\). In higher dimensions (12) gives \((d-2)S=F_0 g\).
+
+In that identity apply (10) at any metric of the open set. The reduced solutions have a uniform \(L^2\) bound from the isolated gaps, then \(H^{m+1}\) bounds by (11) with right sides \(\lambda_i u_i+P_i\). They converge in \(C^1\) with the eigenfunctions by uniqueness. If \(F_0\ne0\) somewhere, choose \(B\ne0\) and a component of the covariant variation \(C=-g\,D\mathcal J_A(B)\,g\) nonzero there. Support \(\chi\) where this component times \(F_0\) has strict sign. Pair that component of \((d-2)S_N-F_{0,N}g\) with \(\chi\cos(Nx^p)\). The uniform \(H^m\) bound gives \(O(N^{-m})\), whereas \(g_N-g=\eta C+O(\eta^2)\) gives a nonzero leading term of order \(N^{-m+1/2}\), by averaging the cosine square. Hence \(F_0=0\) on the open set in all dimensions.
+
+\newpage
+\subsection{Eliminating the auxiliary equations}
+
+On polynomial expressions in the displayed functions and energies define a derivation by
+\[
+            Xf_i=\lambda_i f_i,\qquad Xu_i=\lambda_i u_i+P_i,
+                                      \qquad X\lambda_i=0 .
+\]
+Each pointwise identity \(Q=0\) holding on this open set implies \(XQ=0\) there. Indeed with the tuple \(z=(f_i,u_i)_i\), the Laplace chain rule gives
+\[
+             XQ=G:\sum_{a,b}Q_{ab}(z)\,dz_a\odot dz_b .
+\]
+The eigenvalues are spatially constant parameters in this formula. At the oscillating metric, both the left side and the tensor on the right have uniform \(H^m\) bounds by (11).
+
+Subtract the contraction against the fixed \(G\) and test as in (12). The contraction with each first cometric variation must vanish at the original metric, since a strict sign in a smaller box gives the same contradiction. In dimensions at least three these variations span by invertibility of \(D\mathcal J_A\). On a surface the one tested variation is \(G\) itself. This proves the implication without differentiating any choice of reduced solution along the oscillating sequence.
+
+Let \(s=\sum_i\lambda_i\). Then \(XP_0=sP_0\) and \(X(f_i u_i)=2\lambda_i f_i u_i+P_0\). Apply \(\prod_i(X-2\lambda_i)\) to \(F_0=0\). The resulting identity is
+\[
+       \left[\prod_i(s-2\lambda_i)+
+                  \sum_i\lambda_i\prod_{j\ne i}(s-2\lambda_j)\right]P_0=0.
+\]
+The bracket equals \(4\lambda^2\nu>0\), including repeated indices. Unique continuation excludes a zero product. The vanishing integral defines a relatively closed set on the open dense prefix simplicity set, so its closure has empty interior. Intersect the complements over all pairs of positive indices. The constant coefficient of \(f^2\) is already nonzero. This proves Lemma~4.\EndProof
+
+\section{Finding enough local gradient tests}\label{sec:tests}
+
+For \(d\ge3\) the required test of a nonconstant \(v\) against \(f\) is the scalar
+\[
+                 T_g(f,v)=D\mathcal J_A(B):(df\odot dv)
+\]
+at a point in a chart. If all such scalars vanish for all the basis choices of \(B\), invertibility gives \(df\odot dv=0\). Thus \(dv=0\) on the dense regular set of \(f\), a contradiction. In dimension two the available test is \(T_g(f,v)=\pair{df}{dv}_g\). We show that a residual choice of base metric detects every nonconstant \(v\) required by Theorem~3.
+
+\subsection{The surface implication}
+
+Consider real smooth functions \(u,v\) with
+\[
+         \|L^j u\|_2+\|L^j v\|_2\le C^{j+1}(2j)!
+                                \qquad(j\ge0) .                 \tag{13}
+\]
+Finite spectral sums and the heat translates used here obey this bound for some integer \(C\) by spectral calculus. We claim that residually, for every such pair,
+\[
+          \pair{du}{dv}_g=0\quad\Longrightarrow\quad
+                           (Lu)dv+(Lv)du=0.                    \tag{14}
+\]
+\newpage
+\subsection{The conformal perturbation}
+
+For a fixed \(C\), a chart, a point in a countable dense family, a coordinate component against \(dx^p\), and a positive rational lower bound for its absolute value at that point, consider metrics admitting a pair with (13), the premise of (14), and that lower bound on the asserted zero one-form. This set is closed. Along smoothly convergent metrics the power bounds give precompactness of the witnesses in every smooth norm by elliptic estimates, and every fixed bound persists in the limit.
+
+Suppose one such closed set has interior. At a base metric there take the surface perturbation of (10) with \(\chi=1\) near the chosen point. Write \(L_N=a_N L\) with \(a_N=1+\eta\). For witnesses \(u,v\) at the new metric, the contraction also vanishes at the fixed metric on these same functions. Apply \(L\) to it. The polarized Bochner identity for the positive Laplacian gives
+\[
+  0=\pair{d(Lu)}{dv}_g+\pair{du}{d(Lv)}_g
+      -2\pair{\nabla^2u}{\nabla^2v}_g-2\operatorname{Ric}_g(\nabla u,\nabla v).
+\]
+Substitute \(L=a_N^{-1}L_N\) into the first two terms. All terms except
+\[
+               \pair{d(a_N^{-1})}{W_N}_g,\qquad
+                         W_N=(L_Nu)dv+(L_Nv)du
+\]
+are uniformly bounded in \(H^{m-1}\), by (11), (13) and the \(C^{m-1}\) bound on \(a_N^{-1}\). Hence the displayed contraction has that bound too. Differentiate it \(m-1\) times in \(x^p\) on the inner box. Every term is bounded in \(L^2\) except possibly
+\[
+                 -a_N^{-2}(\partial_p^m a_N)\pair{dx^p}{W_N}_g.
+\]
+The witness lower bound and uniform \(C^1\) bounds on \(W_N\) give a common smaller box on which the final contraction stays bounded away from zero, since \(g_N\to g\) uniformly. There \(\partial_p^m a_N=N^{1/2}\cos(Nx^p+m\pi/2)\). Its product with this nonvanishing coefficient has unbounded \(L^2\) norm by averaging. This contradiction proves (14) by countable intersection.
+
+If \(u=f\) is a positive-energy eigenfunction and \(\pair{df}{dv}_g=0\), pairing the resulting one-form with \(df\) gives \(Lv=0\) wherever \(df\ne0\). Thus \(v\) is constant. This proves the detection claim on surfaces.
+
+\subsection{A finite family of boxes}
+
+Work now in any basic open neighborhood of metrics. Choose a base metric satisfying Lemma~4 and, on surfaces, (14). Fix one of the families in Theorem~3. Its members are nonconstant. For the second family, constancy would require the polynomial \(\sum_i c_i t^i\) to vanish at infinitely many distinct positive multipliers occurring in \(f^2\), contrary to the unit coefficient norm.
+
+The parameter set of either family is compact and the functions vary continuously in \(C^1\). There are finitely many point tests with a uniform positive lower bound on the largest absolute value, by the detection just proved. Perturb the test points slightly to be distinct, then choose pairwise disjoint coordinate boxes around them. For each parameter some test has a constant sign and absolute value at least \(2c\) throughout its box, with \(c>0\) uniform. Each box has its own \(B,p\) in higher dimensions, or any one coordinate \(p\) on a surface.
+
+\section{Forcing all the energy intervals at once}\label{sec:force}
+
+Choose \(m\) as in Section~\ref{sec:osc}, above the orders controlling the neighborhood. In every test box take \(M_N\) disjoint balls of radius \(N^{-\gamma}\) with closures in a fixed smaller box, one for each interval of (7). They fit even along a short segment since \(\alpha<\gamma\). On the \(j\)-th ball, centered at \(x_j\), take a fixed nonnegative nonzero smooth cutoff \(\chi\) supported in the unit ball and put
+\[
+ \begin{split}
+     \eps_N&=N^{-m+1/2},\qquad \chi_j(x)=\chi(N^\gamma(x-x_j)),\\
+     k_j&=\sqrt{E_{j,N}/g^{pp}(x_j)},\qquad
+                       \eta_j=\eps_N \chi_j\cos(k_j x^p).
+ \end{split}                                                     \tag{15}
+\]
+Here and below the box index is suppressed. All \(k_j\) are comparable with \(N\). Define \(g_N\) by (10) using \(\eta_j\) on each ball and the original \(g\) outside.
+
+\newpage
+\subsection{Uniformity for the moving inputs}
+
+In the divergence term the derivative of the cosine cancels as before, and differentiation of a cutoff costs \(O(N^\gamma)\). In dimensions at least three the first-order coefficient difference of \(L_N-L\) has \(C^{m-1}\) norm \(O(\eps_N N^{m-1+\gamma})=o(1)\). On surfaces use \(L_N=(1+\eta_j)L\) on the balls. Disjoint supports make all bounds uniform. In particular (11) still holds and the changes of second-order coefficients, first-order coefficients and relative volume in supremum norm are respectively
+\[
+                       O(\eps_N),\qquad O(\eps_N N^\gamma),
+                                          \qquad O(\eps_N).
+\]
+The metrics are in the neighborhood for all sufficiently large \(N\).
+
+Let \(f_N,v_N\) denote the moving functions for the same indices and parameters. They and \(L_N f_N,L_N v_N\) are uniformly bounded in \(H^{m+1}\). For the heat family use (11) and the bound on all fixed powers of \(L_N\) after time at least \(s_0\). Along any convergent sequence of parameters these inputs converge in \(C^1\) with consistent eigenfunction signs. Indeed, for the heat states first truncate at any fixed energy off the limiting spectrum. The finite projections converge and the omitted \(L^2\) norm is uniformly exponentially small as this truncation increases. Compactness upgrades convergence to \(C^1\).
+
+For each parameter choice there is consequently a test box in which the test evaluated at the \emph{base} metric on \(f_N,v_N\) has one sign and magnitude at least \(c\). This follows uniformly by compactness of the parameters. In the chosen box each interval has its own oscillatory packet, with the same lower bound on the test. This arrangement permits the minimizing combination in (8) to depend on the interval.
+
+\subsection{A lower bound for the oscillatory integral}
+
+In the chosen box write \(H=f_N v_N\) and take the ball of any given \(j\). Put \(w=N^{\gamma d/2}\chi_j\cos(k_j x^p)\), so its \(L^2\) norm is uniformly bounded. For every fixed \(s\ge0\),
+\[
+                    \left|\int w u\,dx\right|
+                           \le C_s N^{-s}\|u\|_{H^s}.            \tag{16}
+\]
+In fact the Fourier transform of \(w\) is a sum of translates of scaled Schwartz functions of width \(N^\gamma\) to \(\pm k_j e_p\), with unimodular phases from translation of the cutoff. Its \(L^2\) norm below a sufficiently small fixed multiple of \(N\) is \(O_A(N^{-A})\) for every \(A\). The remaining frequencies give (16) by the uniform \(L^2\) bound. A fixed chart cutoff on \(u\) suffices.
+
+Pair the following identity against \(w\,dx\) in coordinate volume.
+\[
+       L_N H=(L_N f_N)v_N+f_N(L_N v_N)
+                             -2g_N^{-1}:(df_N\odot dv_N).
+\]
+With \(g^{-1}\) instead of \(g_N^{-1}\) in the contraction, the right side has pairing \(O(N^{-m})\) by the preceding bounds, Sobolev multiplication and (16). The leading contribution of the cometric change is
+\[
+         -2\eps_N N^{\gamma d/2}\int
+                      \chi_j^2 \cos^2(k_j x^p)T_g(f_N,v_N)\,dx .
+\]
+Its magnitude is at least \(c_1\eps_N N^{-\gamma d/2}\) by the sign on this ball and the uniform growth \(k_jN^{-\gamma}\to\infty\). The Taylor remainder is \(O(\eps_N^2 N^{-\gamma d/2})\). Since \(\gamma d/2=1/24\), both errors are negligible. We have proved
+\[
+                     \left|\int wL_N H\,dx\right|
+                              \ge c_2\eps_N N^{-\gamma d/2}.     \tag{17}
+\]
+
+\newpage
+\subsection{Localization for the fixed metric}
+
+Write \(E=E_{j,N}\), \(h=h_N\), \(I=I_{j,N}\) and \(I'=[E-h/2,E+h/2]\). Convert \(w\,dx\) to test functions \(W=w/(d\mu_g/dx)\) and \(W_N=w/(d\mu_{g_N}/dx)\), extended by zero. They differ in \(L^2\) by \(O(\eps_N)\). For each fixed integer \(q\ge1\),
+\[
+                         \|(L-E)^q W\|_2
+                                \le C_q N^{(2-\gamma)q}.        \tag{18}
+\]
+Indeed conjugate by each exponential in the cosine separately and use \(y=N^\gamma(x-x_j)\). The leading zeroth-order coefficient is \(k_j^2(g^{pp}(x)-g^{pp}(x_j))\), bounded along with each fixed number of \(y\)-derivatives by \(C N^{2-\gamma}\). All other coefficients cost at most \(O(N^{1+\gamma}+N^{2\gamma}+N)\), within that bound. Iterate on the fixed rescaled support, with the prefactor in \(w\) canceled by the change of variables in the \(L^2\) norm.
+
+\section{Passing to the spectrum of the perturbed metric}\label{sec:transfer}
+
+By (18) the norm of \(W\) outside \(I'\) for \(L\) is at most \(C_q N^{-q(\gamma-\alpha)}\). Thus it is \(O_A(N^{-A})\) for every \(A>0\). To pass to \(L_N\) we claim
+\[
+          \|(\id-\one_I(L_N))W_N\|_{2,g_N}
+                         \le C\eps_N N^\alpha+O_A(N^{-A}),     \tag{19}
+\]
+where \(\id\) denotes the identity operator. This step makes no assumption on the individual eigenvalue spacings.
+
+Identify functions in the two uniformly equivalent \(L^2\) norms by the identity map. On \(E'=\ran\one_{I'}(L)\) the \(H^1,H^2\) norms cost \(O(N),O(N^2)\) times the \(L^2\) norm. Hence the norm of \(L_N-L\) from \(E'\) to \(L^2(g_N)\) is \(O(\eps_N N^2)\), including the first-order contribution \(O(\eps_N N^{1+\gamma})\). For \(F_+=\one_{[E+h,\infty)}(L_N)\) let \(X=F_+|_{E'}\), let \(A_+\) be \(L_N\) on the range of \(F_+\), and let \(B=L|_{E'}\). Then
+\[
+          A_+X-XB=F_+(L_N-L)|_{E'}=D,\qquad
+                    X=\int_0^\infty e^{-tA_+}D e^{tB}\,dt .
+\]
+For the second equality differentiate the same product with \(X\) in place of \(D\). Its range is in the required domain since \(E'\) is a finite smooth spectral space. The product norm decays at least as \(e^{-th/2}\) times the norm of the middle factor. This gives \(\|X\|\le2\|D\|/h\). For the lower exterior projection reverse the signs. Together with (18) and the bound on \(W_N-W\), these estimates give (19).
+
+\subsection{Removing leakage from the lowest energies}
+
+Direct use of (19) on all of \(L_N H\) would give an error larger than the lower bound (17). Instead take
+\[
+     D_N=N^{1/(m+3)},\qquad H_{\rm lo}=\one_{[0,D_N]}(L_N)H .
+\]
+We use the two bounds
+\[
+ \begin{split}
+    \|L_N H_{\rm lo}\|_{H^{m+1}}&\le C(1+D_N)^{m+3},\\
+    \|\one_{(D_N,\infty)}(L_N)L_N H\|_2
+          &\le C D_N^{-(m-1)/2}\le C N^{-1/4}.
+ \end{split}                                                   \tag{20}
+\]
+\newpage
+\subsection{The two estimates in (20)}
+
+For the first, iterate (11) on \(L_N H_{\rm lo}\), bounding the final \(H^1\) norm by \(H^2\) at the bottom of the iteration if necessary. Each power costs at most the corresponding power of \(D_N\), and \(H\) is bounded in \(L^2\). The exponent \(m+3\) exceeds the number of powers required.
+
+For the second estimate in (20), \(H\) is uniformly bounded in \(H^{m+1}\), and
+\(\|L_N^{(m+1)/2}H\|_2\) is bounded as well. When \(m+1=2k\), composing \(k\) differential operators uses coefficients through order \(2k-2=m-1\). When \(m+1=2k+1\), take the energy form on \(L_N^k H\). The final gradient uses coefficients through order \(2k-1=m-1\). These are exactly the available uniform estimates. Spectral division proves the bound, since \((m-1)/(2(m+3))\ge1/4\).
+
+Pair the first line of (20) using (16). Its contribution to (17) is at most
+\[
+                  C(1+D_N)^{m+3}N^{-m-1}=O(N^{-m}).
+\]
+The energies above \(D_N\) and outside \(I\) contribute at most
+\[
+       C N^{-1/4}\big(\eps_N N^\alpha+O_A(N^{-A})\big)
+                               =o(\eps_N N^{-\gamma d/2})
+\]
+by (19) and (20), choosing \(A\) sufficiently large and using \(\alpha+\gamma d/2<1/4\). Thus the interval itself contributes at least a fixed positive multiple of the right side of (17). Since \(\|W_N\|_{2,g_N}\) is bounded and the upper energy is at most \(2N^2\), Cauchy--Schwarz gives
+\[
+             \|\one_I(L_N)(f_N v_N)\|_{2,g_N}
+                         \ge c_3\eps_N N^{-2-\gamma d/2}.       \tag{21}
+\]
+This holds uniformly over every parameter of the chosen family and every interval of (7). The metric \(g_N\) is the same in all these estimates. The ball used to prove each estimate can vary with the parameters and interval.
+
+\subsection{Completion of the residual argument}
+
+For fixed indices, fixed compact time range in the second family and fixed \(N\), require the necessary finite eigenvalue prefix simple and all inequalities (8) strict. This is an open property. In each open interval retain a closed subinterval with endpoints off the spectrum and containing the finitely many eigenvalues then present. Its projection varies continuously by the resolvent formula. Thus using only this inner subinterval preserves the strict inequalities for nearby metrics, by compactness of the parameters and the continuity of the heat families established in Section~\ref{sec:force}.
+
+For any integer \(N_0\), the union of these open sets over \(N\ge N_0\) is dense. In any prescribed basic neighborhood the exponent \(m\) of Section~\ref{sec:force} was fixed before \(N\) increased. Thus the polynomial lower bound (21) exceeds \(N^{-\omega_N}\) eventually. Taking the countable intersection over \(N_0\), all index choices and time intervals \([1/k,k]\), and imposing Lemma~4, proves Theorem~3. This completes the proof of Theorems~1 and~2.\EndProof
+
+The large values of \(N\) test spectral coefficients on one metric after the Baire argument. Neither the measurement step nor the microscopic spacing varies in any of the comparisons.
+
+The two uses of genericity have different roles. Nonvanishing of the coefficients of \(f^2\) makes its propagated copies total, so that five measured factors determine the functions in (2). Mere nonvanishing would allow those functions to have arbitrarily small components in nearly all high intervals. The quantitative content of (21) is what prevents such a distribution of mass from defeating the boundary-rank argument.
+
+\newpage
+\section{Four, five and six factors}\label{sec:orders}
+
+For this section take the whole finite smooth band through an energy cutoff containing a nonconstant mode. Require one unital step-preserving isometry to the entire discrete cutoff, bounded probes, positive stationary masses, reversibility and a separated Euclidean placement with bounded jumps. A positive semidefinite discrete step may be required as well. Let \(n_{\min}\) be the least positive ambient dimension allowing all words through the indicated order at all strictly positive integer waits. Combining Theorem~1 with the companion results gives the following table on a common residual set, for every \(d\ge2\) and every positive step.
+\[
+\begin{array}{ccl}
+\toprule
+ \text{Maximum order}& n_{\min} & \text{Reason}\\
+\midrule
+  4&1&\text{Theorem CF on the full line}\\
+  5&2&\text{Theorem 1 and the planar Theorem FP}\\
+  6\text{ or more}&\infty&\text{Six-factor upgrade and exponential rank}\\
+\bottomrule
+\end{array}
+\]
+The two upper bounds hold for every smooth metric and any prescribed spacing. CF uses block tridiagonal heat on the spans generated by the observed pair products. FP realizes the full five-factor compression on the entire two-dimensional lattice. Both constructions give a single positive semidefinite transition for all the required waits. Their parameters can depend on the given step.
+
+\subsection{How the two upper bounds enter}
+
+The construction in CF starts each high residual of a band product in the first block of a tridiagonal representation of heat. Conditional third moments insert those vectors at the starting cell. The product error lies in the kernel of the discrete transition, so a single positive wait removes it. Reversibility then pairs two such states to give agreement through four factors. The construction can place the residuals in one cell even when their spectral supports are infinite.
+
+In FP the isometry also reproduces the compressed action of each observed multiplier between arbitrary transported pairs. With this extra identity, one can place a fifth letter between the two propagated states. The planar theorem permits a component of the multiplication error outside the transported space on general inputs. The lower bound in this article uses only the compressed identity (2), so it applies in the presence of this freedom.
+
+\subsection{Why a sixth insertion changes the conclusion}
+
+For a scalar with cyclic square, (2) gives \(U^*M_F U=M_f\) for bounded probes. For \(v=K^j f^2\), the projection of \(P M_F Uv\) onto \(\ran U\) is \(UK M_f v\). A six-factor word with gaps \((1,j,2,j,1)\), divided by \(b^2\), gives equality of the squared norms of these two vectors. The orthogonal error vanishes, and density gives \(PM_F U=UK M_f\) everywhere. Iterating with \(PU=UK\) gives every scalar word. The same norm argument works for the entire band by using each middle probe in turn.
+
+The companion scalar rank theorem then requires at least \(2^{k-1}+1\) distinct destinations after exactly \(k\) steps from every site. Euclidean packing allows only \((1+2kJ/a)^n\) for finite \(n\). Here infinity in the table means that no finite Euclidean dimension suffices. In particular for \(d=4\) the fifth-order minimum is two, while the all-length answer under this protocol is already forced by six. Theorem~1 by itself gives no uniform obstruction on a finite list of waits when amplitude bounds vary across models.
+
+\newpage
+\section{A finite test when the bounds are fixed}\label{sec:finite}
+
+\result{Corollary 5.}Fix the smooth scalar record of Theorem~1. Fix also a separation \(a>0\), jump bound \(J\), gap at least \(\kappa>0\) below the stationary eigenvalue, and a common supremum bound \(M\) on the probes. Some finite list of observations through five and some positive tolerance exclude every such line model. It suffices to require unit second moment to within that tolerance. No exact eigenprobe condition is needed for this finite test.
+
+\textit{Proof.} If the assertion fails, a sequence of line models converges on successive finite prefixes of an enumeration of the scalar words, with normalizations tending to one. Translate the median of the position to zero. The position clipped to \([-T,T]\) has Dirichlet form at most \(J^2/2\) by the jump bound. Its variance is therefore at most \(J^2/(2\kappa)\). The squared mean is at most twice the variance since half the mass lies on the opposite side of zero from that mean. Remove the clipping to obtain a uniform second moment bound \(3J^2/(2\kappa)\), hence tightness.
+
+Partition the line into half-open bins of width \(a/2\). There is at most one site per bin and a common finite range in the bin indices. Fill missing bins with zero mass, zero probe and a holding row. Extract a diagonal subsequence of the masses, positions in the closed bins, probe values and transition entries. Tightness gives total limiting mass one. Detailed balance excludes transitions from positive mass to zero mass. Discard the zero-mass bins. Row sums persist by finite range, the geometry is preserved, and the gap inequality passes on finitely supported vectors and then by density.
+
+Each fixed word passes to the limit by tightness of the start, finite propagation at its fixed waits and the amplitude bound. The same holds for the normalization. The two-factor words at waits 1 and 2 imply \(\|(P-b)F\|_2^2=0\) in the limit by reversibility. This contradicts Theorem~1.\EndProof
+
+\subsection{Why the bounds are common}
+
+The finite conclusion does depend on controlling the probe family. In the complete first band for a simple first eigenvalue with an infinitely supported square, Theorem F5e of the 28 December volume, Chapter~32, constructs line models matching each prescribed finite list exactly. They have a common spacing, jump bound and gap but no common amplitude bound is imposed. The models may vary with the list. This is consistent with Theorem~1, which excludes one fixed model for the entire record.
+
+\subsection{Sources and scope of the companion results}
+
+The comparison of orders in Section~\ref{sec:orders} uses Theorem CF and the six-factor argument of the 27 December 2026 proof volume, Chapter~46, and Theorem FP of the 28 December volume, Chapter~6. For the exponential destination bound see Theorem~1 of \emph{A scalar obstruction to Euclidean realization of heat correlations} (27 December 2026), or Chapters~36--38 of that day's proof volume. The scalar rank theorem requires bounded probes for the six-factor consequence used here. The extension to \(L^{6+\eps}\) in Theorem~1 concerns the five-factor obstruction.
+
+The proof of Lemma~4 uses the square case of Theorem EC in Chapter~39 of the 27 December volume, with the argument given here. The surface calculation is the two-function case of implication (5) in Chapter~37. Chapter~44 there gives a single-tail estimate. The simultaneous lower bound here is the step needed to test several directions in each interval. The present article develops Chapters~7--8 of the 28 December volume. Standard analytic inputs are elliptic regularity, spectral projections for isolated clusters, the Bochner formula and unique continuation for smooth Laplace eigenfunctions. These are research drafts without external peer review.
+\end{document}

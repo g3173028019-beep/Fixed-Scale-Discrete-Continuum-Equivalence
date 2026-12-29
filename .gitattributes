@@ -1,0 +1,4 @@
+* -text
+*.pdf binary
+*.md text eol=lf
+*.tsv text eol=lf

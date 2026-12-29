@@ -1,0 +1,10 @@
+*.aux
+*.out
+*.log
+*.fls
+*.synctex.gz
+*.toc
+__pycache__/
+*.fdb_latexmk
+*.pyc
+.DS_Store

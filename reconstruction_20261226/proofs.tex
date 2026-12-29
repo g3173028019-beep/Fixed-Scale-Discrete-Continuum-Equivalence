@@ -1,0 +1,125 @@
+\documentclass[11pt,oneside,a4paper]{book}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{adjustbox,booktabs,array,longtable,calc,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Exact equivalence at a fixed scale. Proof volume},pdfauthor={Fixed-scale mathematics project},bookmarksdepth=1]{hyperref}
+\usepackage{bookmark}
+\usepackage{fix-cm}
+\newcounter{none}
+\usepackage{xurl}
+\newcommand{\partlabel}{Research notes}
+\newcommand{\bookpage}{\fancyhf{}\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}\fancyhead[R]{\sffamily\small\color{ink}Proofs and counterexamples}\fancyfoot[L]{\sffamily\footnotesize\color{ink}\partlabel}\fancyfoot[R]{\sffamily\small\color{accent}\thepage}}
+\pagestyle{fancy}\bookpage
+\fancypagestyle{plain}{\bookpage}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .1em minus .09em}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlist{nosep,leftmargin=1.9em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{3em}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\LARGE}{\sffamily\color{accent}\normalsize CHAPTER \thechapter}{.35em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{.6em}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{\raggedright}
+\titlespacing*{\section}{0pt}{.98em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.8em}{.16em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\ResearchDisplay}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{.1em}\noindent%
+\if\relax\detokenize{#1}\relax
+\makebox[\linewidth][c]{\adjustbox{max width=.994\linewidth}{\(\displaystyle #2\)}}%
+\else\makebox[.882\linewidth][c]{\adjustbox{max width=.875\linewidth}{\(\displaystyle #2\)}}\hfill\makebox[.116\linewidth][r]{\footnotesize(#1)}%
+\fi\par\endgroup}
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{2em}
+{\large\sffamily\bfseries\color{accent}MATHEMATICS \hfill 26 DECEMBER 2026\par}
+\vspace{1.1em}\hrule
+\vspace{4em}
+{\sffamily\bfseries\fontsize{30}{36}\selectfont\color{ink}Exact equivalence\\at a fixed scale\par}
+\vspace{1.5em}
+{\LARGE\itshape Proofs and counterexamples\par}
+\vfill
+{\large\color{ink}How much of a smooth four-dimensional geometry can a discrete structure determine when only a fixed band of functions is observable?\par}
+\vspace{1.6em}
+The chapters use different, explicitly stated observation classes. A finite list of measurements, arbitrary waits with a bounded number of factors and an unrestricted number of distinct observation times give different results. The explanations and proofs retain those distinctions.
+\vspace{1.8em}
+
+{\sffamily\small\color{accent}RESEARCH COMPANION \hfill ENGLISH EDITION\par}
+\end{titlepage}\hypersetup{pageanchor=true}
+{\small\linespread{.91}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\section{How to use this volume}
+\textbf{The central criteria are in Chapters 6 and 7.} Start with those chapters for reconstruction of smooth geometry and the inverse problem on a prescribed graph. Chapter 1 gives the notation for a measurement record. Chapter 8 describes an obstruction that appears if the discrete transition must arise from a continuous-time reversible Markov semigroup.
+
+\textbf{For fully worked examples,} Chapter 19 starts with a finite sparse transition on a product of cycles. Chapter 20 treats the round sphere and complex projective plane. Chapters 44 and 46 give countable bounded-degree examples with unbounded observation order. Chapters 48 and 49 extend the construction to all closed flat manifolds and to a family selected by eigenfunction products, including every round sphere.
+
+\textbf{For optimality and failure,} Chapters 2 and 17 compare waiting horizons. Chapters 14 and 16 show how long jumps or many sites can become mandatory. Chapter 24 distinguishes spatial growth from the dimension of the continuum. Chapters 39 and 40 prove stronger growth restrictions when every positive-gap word must agree.
+
+\textbf{For the analytic boundary,} Chapters 30--32 study a single measured eigenfunction. Chapters 33--38 quantify information erased by one step and the dimension detected through multiplier errors. For the variable-rank conclusion read Chapter 38 together with the earlier almost-everywhere rank case.
+
+\textbf{Provenance.} Chapters retain their own theorem labels and local equation numbers. Internal chapter links are clickable. Chapters 51 and 52 give the intrinsic rank and fractional-step tests. The source package includes the relevant December 16 notes, the mathematical source files and the finite computational certificates. Review chapters record qualifications and subsequent extensions. A later result may settle an issue left open in an earlier proof. These research notes have not undergone external peer review.
+\mainmatter
+
+\input{book-src/time_moments}
+\input{book-src/finite_certificate}
+\input{book-src/atomic_criteria}
+\input{book-src/finite_ambiguity}
+\input{book-src/observable_rigidity}
+\input{book-src/reverse}
+\input{book-src/graph_criterion}
+\input{book-src/generator}
+\input{book-src/local_realization}
+\input{book-src/bounded_degree}
+\input{book-src/atomic_audit}
+\input{book-src/atomic_audit_protocols}
+\input{book-src/atomic_audit_clouds}
+\input{book-src/atomic_audit_obstruction}
+\input{book-src/cardinality}
+\input{book-src/atomic_rank}
+\input{book-src/atomic_rank_horizon}
+\input{book-src/atomic_rank_warped}
+\input{book-src/curved_local}
+\input{book-src/curved_gap}
+\input{book-src/atomic_spheres}
+\input{book-src/atomic_local}
+\input{book-src/atomic_projective}
+\input{book-src/dimension}
+\input{book-src/dimension_time}
+\input{book-src/dimension_jump}
+\input{book-src/dimension_more}
+\input{book-src/dimension_more_local}
+\input{book-src/dimension_more_curved}
+\input{book-src/generic_probe}
+\input{book-src/curved_review}
+\input{book-src/curved_scalar}
+\input{book-src/countable_boundary}
+\input{book-src/audit}
+\input{book-src/audit_compact}
+\input{book-src/audit_compact_endpoint}
+\input{book-src/atomic_endpoint_review}
+\input{book-src/audit_variable}
+\input{book-src/dimension_count}
+\input{book-src/dimension_count_flat}
+\input{book-src/dimension_count_chain}
+\input{book-src/dimension_count_tree}
+\input{book-src/dimension_count_full}
+\input{book-src/torus_growth}
+\input{book-src/dimension_bands}
+\input{book-src/dimension_bands_anytime}
+\input{book-src/dimension_bands_stability}
+\input{book-src/dimension_bands_flat}
+\input{book-src/dimension_bands_sphere}
+\input{book-src/dimension_bands_audit}
+\input{book-src/canonical_rank}
+\input{book-src/root_bound}
+\end{document}

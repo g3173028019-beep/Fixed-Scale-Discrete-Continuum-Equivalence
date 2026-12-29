@@ -1,0 +1,73 @@
+\chapter{Identical finite data on large families of nonisometric metrics}\label{ch:finite_ambiguity}
+
+\section{1. The statement and the quantifiers}
+
+Let \(Y\) be any closed connected smooth manifold of dimension \(d\ge2\). Fix a positive cutoff \(\Lambda\) and let \(\mathcal U_\Lambda\) be the open set of smooth Riemannian metrics with \(\Lambda\) outside the Laplace spectrum. Retain the \textbf{entire} spectral space \(V_g\) through \(\Lambda\). All measures below are normalized Riemannian volumes unless explicitly stated otherwise.
+
+A finite protocol records the restricted Laplacian, the constant, the inner product and any fixed finite list of the following tensors on \(V_g\):
+
+\begin{itemize}
+\tightlist
+\item
+  arbitrary joint moments up to any specified finite degrees,
+\item
+  stationary products with heat propagations at finitely many prescribed times, including zero, as defined in \hyperref[ch:time_moments]{the repeated-observation note},
+\item
+  any further finite collection of numerical invariants and multilinear tensors whose entries in a local smooth band frame are continuously differentiable functions of the metric with continuous directional derivatives.
+\end{itemize}
+
+The last class includes unnormalized volume and finitely many integrals of curvature polynomials. A tensor is known in full, on \textbf{all} choices of its band arguments. The outcome is compared up to unital orthogonal isomorphism of the band. The theorem even produces identical entries in a common local choice of frames. Data giving an entire function of a continuous parameter or infinitely many waits are excluded.
+
+\textbf{Theorem F1.} In every nonempty open subset of \(\mathcal U_\Lambda\) and for every integer \(k\ge1\), there is a smooth \(k\)-parameter family of pairwise nonisometric metrics with exactly the same finite protocol. With merely \(C^1\) additional data the family can be taken \(C^1\). In fact, for each fixed \(k\), an open dense set of metrics admits such a local family through the given metric. Consequently a residual set admits them through the metric for every finite \(k\). These assertions apply in particular in dimension four.
+
+The conclusion persists inside any open condition, for instance strict curvature inequalities or embedding of \(Y\) by its retained eigenfunctions. All the metrics in each family live on the same fixed manifold, with the same full band dimension. If the observed information is a bounded list of integer-time tensors, Theorem A of \hyperref[ch:time_moments]{the repeated-observation note} gives \textbf{one finite positive transition} compatible with the common moments and band dynamics of the entire family. An additional geometric invariant, if recorded, need not itself have a graph interpretation.
+
+The theorem neither asserts that every individual outcome is ambiguous nor that the family passes through each metric in the original open set. Rigid exceptional values are compatible with this statement. In particular a cutoff placed precisely at a first omitted eigenvalue can specify a sharp spectral floor. That is a boundary condition on the outcome. See the sphere and complex projective examples in \hyperref[ch:curved_gap]{the companion note}.
+
+\section{2. A finite-dimensional supply of genuinely different metrics}
+
+Write \(R\) for scalar curvature, \(dV\) for ordinary unnormalized volume and \(H=-\operatorname{div}\nabla\). Consider the isometry invariants \(I_j(g)=\int_Y R^j\,dV\) for \(2\le j\le D+1\), with \(D\) arbitrarily prescribed.
+
+\textbf{Lemma F2.} The differentials of these \(D\) invariants are linearly independent on conformal variations at an open dense set of metrics in the smooth topology.
+
+\textbf{Proof.} For \(g_s=e^{2s h}g\), \(\dot R=-2hR+2(d-1)Hh\). To check the sign, the connection variation is \(\dot\Gamma^k_{ij}=\delta^k_i h_j+\delta^k_j h_i-g_{ij}h^k\). Taking the trace of the derivative of Ricci gives \(-2(d-1)\operatorname{div}\nabla h\); differentiating the inverse metric adds \(-2hR\). Together with \(\dot{dV}=(d\cdot h)\,dV\) with dimension \(d\), integration by parts yields
+
+\ResearchDisplay{}{%
+\dot I_j(h)=\int_Y h\,G_j\,dV,\quad
+ G_j=(d-2j)R^j+2(d-1)j\left[(j-1)R^{j-2}HR
+                -(j-1)(j-2)R^{j-3}|\nabla R|^2\right].
+}
+
+The last term is omitted when \(j=2\).
+
+Choose \(D\) distinct points \(x_i\) with disjoint coordinate neighborhoods. By arbitrarily small conformal changes there we can make the \(D\) scalar curvatures pairwise distinct. Indeed use a bump with value and first derivatives zero but with prescribed Hessian trace at its center. Next vary the \(D\) values \(HR(x_i)\) independently while keeping \(R(x_i)\), \(\nabla R(x_i)\) and the metric at these points fixed. In normal coordinates use bumps whose derivatives through order three vanish with nonzero twice-traced fourth derivative. The scalar curvature variation has leading term \(2(d-1)Hh\), so the derivative of \(HR\) is \(2(d-1)H^2 h\) at the point. Local variation is possible by the inverse function theorem. Lower jets remain fixed exactly by their dependence on at most the first three jets of the metric.
+
+The determinant of \([G_j(x_i)]\) as a polynomial in those new values of \(HR(x_i)\) has a nonzero coefficient of their product. It is the Vandermonde determinant in the distinct curvatures times \(\prod_{j=2}^{D+1}2(d-1)j(j-1)\). A nonzero polynomial cannot vanish throughout any open box. Therefore this determinant can be made nonzero with an arbitrarily small further perturbation. These bump functions are fixed in space before their coefficients are chosen, so arbitrarily small perturbations are available in every prescribed smooth neighborhood. Linear independence of the \(G_j\) implies independence of their integral functionals, for example by taking \(h\) in their own span. Openness follows from the determinant at the chosen points or by evaluating on a fixed list of test functions. \(\square\)
+
+Thus through any regular metric of this lemma there is a \(D\)-parameter conformal slice on which the \(I_j\) are local coordinates. Two different points of this slice cannot be related by an isometry, whether or not that isometry is close to the identity. This avoids any choice of gauge for the full diffeomorphism group.
+
+\section{3. Smooth dependence without following individual eigenvectors}
+
+Here are details for the displayed protocols. Fix a reference metric and identify Sobolev spaces using it on a sufficiently small neighborhood of metrics. For an integer \(s>d/2+2\), the positive Laplacian is a smooth family as a bounded map \(H^{s+2}\to H^s\). Its coordinate coefficients are smooth expressions in the inverse metric and first derivatives. The norms of the corresponding maps and of their coefficient derivatives are controlled by finitely many uniform metric derivatives. On a contour avoiding the spectrum the inverse \((z-\Delta_g)^{-1}:H^s\to H^{s+2}\) varies smoothly by bounded inverse differentiation and elliptic regularity. The contour can enclose the full cluster through \(\Lambda\), avoiding any need to separate an internal multiplicity. Integration gives the spectral projection \(P_g\). Compare \href{https://arxiv.org/pdf/2312.16939\#page=7}{Greilhuber and Kepplinger, discussion before Section 2 and Appendix C} for the resolvent and Riesz projection argument.
+
+Project a fixed basis of smooth functions spanning the reference band, beginning with 1, and orthonormalize using normalized volume. This gives local frames with smooth dependence in \(H^s\). The same argument works at any finite regularity index needed. Pointwise products and integration are smooth since \(H^s\) is a multiplication algebra. The restriction of the Laplacian in this frame varies smoothly.
+
+For the positive times one need not assume a fixed graph of individual high eigenfunctions. Take a contour made of two rays \(z=-1+r e^{\pm i\theta}\), \(0<\theta<\pi/2,\ r\ge0\), oriented to enclose the positive spectrum in the sector. The fixed reference resolvent is \(O((1+r)^{-1})\) on \(H^s\) and \(O(1)\) from \(H^s\) to \(H^{s+2}\). This follows by using the equivalent spectral Sobolev norm of \(1+\Delta_{\rm ref}\) and the distance from the rays to the positive axis. Factoring the perturbed operator through this inverse and a convergent Neumann series gives the bounds uniformly in a neighborhood. Every differentiated resolvent is a finite sum of alternating factors of these resolvents and operator variations, hence uniformly bounded on the rays for each fixed list of directions, continuously in the metric. For \(t>0\) the contour integral of \(e^{-tz}(z-\Delta_g)^{-1}/(2\pi i)\) equals \(e^{-t\Delta_g}\), first on the smooth eigenvectors by scalar residues and then by density. The exponential decay along the rays permits differentiation. This proves the regularity of each required entry, including when products propagate outside the band. At time zero the propagator is the identity. No spectral cutoff approximation has entered this proof.
+
+\section{4. Proof of Theorem F1}
+
+On any small neighborhood \(\mathcal O\) with such a frame, list every observed tensor entry, matrix coefficient and additional invariant as a single map \(\Phi:\mathcal O\to\mathbb R^m\). Redundant entries are harmless. The rank of its differential on smooth metric variations is a lower semicontinuous integer bounded by \(m\): each nonzero minor on a fixed finite set of variations persists locally. The set of points having locally constant rank is open dense, since any nonempty open subset contains a maximum rank point and an open neighborhood of that same rank within the subset. This uses only the finite codomain. No infinite-dimensional constant-rank theorem is needed.
+
+For a prescribed \(k\) choose \(D=m+k\), and work at a metric where the rank \(s\) is locally constant and Lemma F2 holds for \(D\). The conformal variations map onto \(\mathbb R^D\) under the derivative of \(I=(I_2,\ldots,I_{D+1})\). Imposing the \(s\) linear constraints \(d\Phi=0\) leaves at least \(D-s\ge k\) independent directions under \(dI\). Choose \(k\) such vectors \(u_1,\ldots,u_k\) in \(\ker d\Phi\) and complete them by \(s\) smooth symmetric tensor variations \(v_1,\ldots,v_s\) on which \(d\Phi\) has rank \(s\). These additional directions need not be conformal.
+
+On the ordinary \((s+k)\)-dimensional slice \(g+\sum t_i u_i+\sum z_j v_j\), the rank is \(s\) near zero by the persistent minor and the ambient upper bound. The finite-dimensional constant-rank theorem yields a local \(k\)-dimensional level set through zero with tangent the span of the \(u_i\). On this level set \(k\) of the \(I_j\) have independent differentials, so after shrinking they give injective coordinates. The resulting family has identical data and pairwise distinct isometry classes. All choices occur on an open dense subset of each frame neighborhood. The union of those good subsets is open dense in \(\mathcal U_\Lambda\); taking the countable intersection over \(k\) gives the residual assertion. \(\square\)
+
+A simpler existence proof is possible without local differentiability of the additional statistics. For any finite collection of continuous scalar observations in these frames, take the slice of Lemma F2 of dimension \(m+1\) with local curvature-invariant coordinates. On a small \(m\)-sphere in this slice two opposite points have identical observations by \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/matousek1x.pdf\#page=34}{Borsuk--Ulam, Theorem 2.1.1}. The curvature-invariant coordinates distinguish them. This version gives a pair, without the preceding smooth family conclusion.
+
+\section{5. Consequences for large-scale equivalence}
+
+\textbf{Point separation does not resolve this ambiguity.} Take a square four-torus with a cutoff containing its eight coordinate sine and cosine functions and lying strictly in a spectral gap. Those functions give a smooth embedding. The full band remains an embedding for all nearby metrics. In fact the projected coordinate functions remain close in \(C^1\) by Section 3. An embedding of a compact manifold stays an embedding under sufficiently small \(C^1\) perturbations: use finitely many charts on which a projection onto independent coordinates is locally bi-Lipschitz and a positive separation bound on pairs outside these chart neighborhoods. Hence the theorem supplies arbitrarily large nonisometric families even with point separation and immersion. They need not have the special product table of the square metric itself.
+
+\textbf{Almost every metric in the topological sense evades all finite lists from a countable library.} Allow rational cutoffs, any finite moment order, and finitely many nonnegative rational times in any arrangement. The no-eigenvalue condition at any prescribed positive cutoff is open dense by arbitrarily small constant rescalings. Apply the theorem and intersect the countably many residual sets. For a metric in this intersection, each chosen finite protocol has arbitrarily many smooth deformations preserving that protocol. The deformations can depend on the protocol. This does not provide one deformation preserving the entire infinite library.
+
+\textbf{Fixed scale.} In the finite realization supplied by Theorem A all functions and waits are matched exactly by one finite matrix. To make the common discrete interpretation explicit, choose one member of the isodata family and an evaluation cubature for that member. All the other band comparisons follow by identifying the recorded frames, which preserve every required tensor. The finite input does not encode an independent metric of the sites beyond its probability and transition structure. No interval of arbitrary smooth metrics is uniquely classified by such a finite list. Special outcomes can still force a metric when a nonnegative quadratic form or a gap inequality attains equality.

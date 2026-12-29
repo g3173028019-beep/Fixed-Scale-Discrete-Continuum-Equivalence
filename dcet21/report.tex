@@ -1,0 +1,1055 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={DCET 2.1. Dimension and rigidity at fixed spacing},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}DCET 2.1}
+\fancyhead[R]{\sffamily\small\color{ink}Research synthesis \quad 29 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Dimension and rigidity at fixed spacing}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\linespread{1.155}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{.68em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rd}[1]{\par\smallskip{\color{accent}\sffamily\small\textbf{Proofs}\enspace #1\par}}
+\newcommand{\lead}[1]{{\color{ink}\bfseries #1}}
+
+\newcommand{\chref}[1]{\textit{#1}}
+\newcommand{\secpage}[1]{\newpage\section{#1}\label{sect:\thesection}}
+\newcommand{\op}{\operatorname}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\lo}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathcal A}
+\newcommand{\K}{\mathcal K}
+\newcommand{\V}{\mathcal V}
+\newcommand{\X}{\mathcal X}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+
+{\sffamily\bfseries\color{ink}\fontsize{24}{29}\selectfont
+Dimension and rigidity at fixed spacing\par}
+\vspace{.32em}
+{\large\itshape Exact observation records, smooth geometry and local operator duality\par}
+\vspace{.55em}
+
+\lead{An exact comparison can determine a dimension, a set of admissible dimensions, or an obstruction to every finite dimension.} The answer depends on what is preserved. Here the microscopic spacing is strictly positive throughout. The sites, their positions and the identification of the observed functions are all unknown.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}p{.35\linewidth}p{.595\linewidth}@{}}
+\toprule
+\textbf{Setting} & \textbf{Main conclusion}\\
+\midrule
+All orders, times freely chosen above the rank threshold &
+A \hyperref[sect:4]{test at each integer} uses local spectral equations, bounded lists of energies and one graph cut inequality. It allows arbitrarily large multiplicities and arbitrarily small gaps.\\
+A full-rank point on an aspherical \(d\)-manifold &
+For an infinite common time set in a compact positive interval, the minimum is \(d+1\) for flat metrics and infinity otherwise.\\
+Any closed surface and any complete nonconstant cutoff &
+The minimum in that regime is two, three or infinity. The measured gradient rank selects which test applies.\\
+An individual graph of uniform growth \(R^Q\) &
+Its intrinsic placement dimension can be \(Q\) or \(Q+1\). Independently, its largest admissible flat visible rank can be any integer from zero to \(Q-1\), for integer \(Q\ge2\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Dimension four.} In the \hyperref[sect:17]{locally homogeneous class} the classification uses the universal Riemannian cover. At a full-rank point the finite cases have minimum five in the common-time regime. Curved examples occur. The first square four-torus band has realizations on graphs with fifth-power volume growth whose own least placement dimensions are five and six.
+
+\lead{Finite observation depth.} On that four-torus the least jump in spacing units through order \(N\) in four discrete coordinates grows as \((1+\log N)^{1/4}\). In five it stays bounded. \hyperref[sect:36]{Section 36} gives the sharp law for every dimension.
+
+\lead{What remains unresolved.} At \hyperref[sect:25]{two independent prescribed times} the unrestricted five-observation maximum in dimension four is still three or four. Asking for \hyperref[sect:29]{compact multiplication errors} on the first square four-torus band at one time still gives the range thirteen to fifteen. Those are different problems from the all-order classification above.
+
+\lead{Reading paths.} \hyperref[sect:1]{Definitions and time rank}\quad
+\hyperref[sect:7]{Gradient rank}\quad
+\hyperref[sect:14]{Surfaces}\quad
+\hyperref[sect:20]{Placement}\par
+\hyperref[sect:27]{Prescribed times}\quad
+\hyperref[sect:30]{Local operators}\quad
+\hyperref[sect:33]{Four-torus comparison}\quad
+\hyperref[sect:34]{Smooth splitting}
+
+{\small\itshape Research manuscript. The companion volume contains proofs, independent internal reviews, and more specialized results. No external refereeing or claim of priority is implied.}
+
+\secpage{What the comparison preserves}
+
+On a closed connected Riemannian manifold \(M^d\) with probability volume and nonnegative Laplacian \(L\), fix a nonconstant complete spectral band
+\[
+        V=\mathbf1_{[0,\Lambda]}(L)L^2(M)=
+           \Span\{1,f_1,\ldots,f_b\},\qquad K_t=e^{-tL}.
+\]
+The chosen real eigenbasis is orthonormal. The continuum restriction is the band \(V\). It need not distinguish points. A record through order \(N\) consists of its inner product, unit, restricted heat actions, and the stationary scalars
+\[
+       \langle1,M_{u_1}G_1 M_{u_2}\cdots G_{l-1}M_{u_l}1\rangle,
+               \qquad u_i\in V,\quad 1\le l\le N.
+\]
+Here \(M_u\) denotes multiplication, and each \(G_j\) is any nonempty ordered composition of the listed positive steps. The case \(N=\infty\) retains every finite length.
+
+\subsection{Discrete side}
+
+Choose finitely or countably many sites with positive stationary probability \(\pi\), bounded observed functions, and a reversible stochastic step \(P_t\) for each listed time. One unknown unital linear isometry must identify the whole band with
+\(\mathbf1_{[e^{-t\Lambda},1]}(P_t)\ell^2(\pi)\) for each step, preserve its action and reproduce every specified scalar. The lower endpoint is closed. Hidden modes there are forbidden. There is no semigroup or commutation condition off the reached subspace unless explicitly imposed.
+
+Assign distinct sites positions at distance at least \(a>0\) in \(\R^n\), with a common finite jump bound for all nonzero transition entries. The spacing \(a\) is prescribed. A free jump bound can change with the realization. The least positive integer \(n\) is the placement minimum, infinity if none exists. A particular support has its own intrinsic minimum under these same placement rules.
+
+\subsection{Scope}
+
+Heat is a mathematical operation selected to distinguish the observed product structure at different separations. We make no assumption about the physical provenance of either space. Sections below also examine the stronger requirement of recovering all multiplication operators and their generator by a unitary. A site-diagonal algebra with atoms cannot be the diffuse volume algebra of a positive-dimensional manifold, since their minimal projections differ. Local commuting matrices on sites provide a different possible representation of the full algebra.
+\rd{For the earlier definitions and the Gram argument, see DCET 2.0, Chapters 1 and 13.}
+
+\secpage{Which time set, and which dimension?}
+
+The answers have three distinct quantifiers. Write \(r=\dim_{\mathbb Q}\Span_{\mathbb Q}\mathcal T\) for the rational rank of a finite positive time list. Two distinct times can have rank one.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}p{.24\linewidth}p{.705\linewidth}@{}}
+\toprule
+\textbf{Minimum} & \textbf{Definition}\\
+\midrule
+\(n_N(\mathcal T)\) & Fix all numerical times in advance. If the list is infinite, one comparison and one finite jump bound must work throughout it.\\
+\(s_N\) & Minimize over integers \(n\) for which \emph{some} finite list with \(r>n\) admits a comparison in \(n\) coordinates. The times may be chosen freely.\\
+\(n_*(I)\) & At all orders, prescribe an infinite subset \(I\) of a compact interval \([t_0,t_1]\) with \(t_0>0\). Require a single comparison throughout \(I\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+We call a comparison high-rank when the time list has \(r>n\) or there are infinitely many distinct times with a common jump cap. Here a classification in \emph{both regimes} means for \(s_\infty\) and separately for every \(n_*(I)\). Statements about \(s_N\) alone can use sufficiently late times.
+
+For \(N\ge4\) or infinity, the earlier signed criterion F gives
+\[
+ \begin{aligned}
+  &n_N(\mathcal T)\ge\min(r,s_N),\\
+  &\min(r,n_N(c\mathcal T))=\min(r,s_N)
+                      \qquad\text{for all sufficiently large }c .
+ \end{aligned}
+\]
+A witness gives a single realization on an entire late ray with a jump bound uniform on every compact subinterval. For this reason all impossibility results below based solely on high rank exclude only \(n<r\) on a prescribed finite rank-\(r\) list. In particular \(s_\infty=\infty\) does not by itself exclude a single prescribed step in any dimension.
+
+\subsection{Where to start}
+
+For the free-time recognition test read \hyperref[sect:3]{Sections 3--6}. For geometric obstructions start at Section 7. For dimension four, see the \hyperref[sect:17]{local homogeneity theorem}, the \hyperref[sect:19]{torus actions} and the \hyperref[sect:33]{comparison table}. The last sections discuss short records, compact defects, local unitary duality and the \hyperref[sect:35]{full orbit dynamics}.
+\rd{UAC, Section 7, and DCET 2.0, Theorem F.}
+
+
+\secpage{What can be reconstructed without site labels}
+
+Join two propagated strings by reversing the first string and using reversibility. This determines a Gram form on the strings from the given scalar observations. Quotienting null vectors and completing gives the recovered Hilbert space. For a smooth model, at any one listed time \(s>0\) it has the following description:
+\[
+ W_0=\R1,\qquad W_l=\overline{\Span}\{K_s^j M_u v:
+                u\in V,\ v\in W_{l-1},\ j\ge1\}.
+\]
+The spaces increase and reduce \(K_s\), hence all energy projections. The heat has no kernel on the smooth side. Its preimages of a reducing subspace lie in that subspace. This recovers the products before propagation and shows that the spaces are independent of \(s\).
+
+At order \(2j\) or \(2j+1\) put \(W=W_j\) and \(W_-=W_{j-1}\). At all orders both are \(\HH=\overline{\bigcup_l W_l}\). Put \(A_p=\Pi_W M_{f_p}|_W\). Given a comparison the generating vectors force its isometry \(U\) on \(W\), with \(g_p=Uf_p\), and
+\[
+ \begin{aligned}
+   P_t U &= UK_t,\\
+   P_t M_{g_p}U v &=UK_t A_pv &&(v\in W_-),\\
+   U^*M_{g_p}U&=A_p &&(\text{odd order or infinity}).
+ \end{aligned}
+\]
+Conversely these identities, with the complete band and placement conditions, reproduce the specified record. A hidden part of \(M_{g_p}Uv\) can disappear at the next step. This is why an additional hypothesis is needed to infer the instantaneous product law.
+
+\subsection{The finite energy count at each site}
+
+Express site coefficients in counting coordinates by multiplying by \(\sqrt{\pi_x}\). Let \(v_x\) denote the row of the resulting isometry. Every translate \(K_u v_x\) at a sum of at most \(l\) listed times is in the span of rows on the radius-\(l\) ball. At \(r>n\) there are at least \(\binom{l+r}{r}\) distinct sums including zero, eventually exceeding the Euclidean packing bound \(C(1+l)^n\). Distinct exponentials are independent on a matching number of different energies by the Rolle zero count. This proves a uniform finite bound on occupied energies per row. Infinitely many times give it already at \(l=1\).
+\rd{F in DCET 2.0. In this volume see H, V and the proof of PP.}
+
+\secpage{An exact local test at each proposed integer}
+
+\result{Main recognition theorem.} The following test passes exactly when some time list of rational rank greater than \(n\) admits an all-order realization in \(n\) coordinates. The recovered inputs are the unit, the energy spaces \(H_\lambda\) of \(\HH\) and the multiplications \(A_p\). There is no unknown transition matrix. The graph, masses and vectors are variables.
+
+\begin{enumerate}
+\item Seek a connected graph \(X\) admitting the proposed placement and a root \(o\). Take \(\alpha_x>0\) with \(\sum\alpha_x^2=1\), decaying exponentially in \(d_X(x,o)\). Put \(\pi_x=\alpha_x^2\) and require one \(\epsilon>0\) such that for every finite set \(D\)
+\[
+      \sum_{x\in D,\ y\notin D,\ x\sim y}\min(\pi_x,\pi_y)
+                         \ge\epsilon\,\pi(D)(1-\pi(D)).
+\]
+\item At each \(x\) use at most \(K\) vectors \(v_{x,\lambda}\in H_\lambda\) at distinct energies, with \(v_{x,0}=\alpha_x1\). Put \(v_x=\sum_\lambda v_{x,\lambda}\), \(g_p(x)=\langle v_x,f_p\rangle/\alpha_x\). Require bounded \(g_p\). Write
+\[
+       F_x=(v_x,(g_p(x)v_x)_p),\qquad
+       L_{x,\lambda}=(v_{x,\lambda},(A_pv_{x,\lambda})_p).
+\]
+\item Use all pairs at a fixed bounded graph distance, including loops. At each unordered pair \(a=\{x,y\}\) choose a list of at most \(K'\) reached energies containing both endpoint lists. Take real scalars \(c_{a,\lambda}\) zero off that list. Require
+\[
+                          \sum_y c_{\{x,y\},\lambda}F_y=L_{x,\lambda}.
+\]
+Split the list at gaps larger than one in a fixed energy unit. Within each group \(G\) put \(\lambda_G=\min G\) and require, for \(0\le j<|G|\),
+\[
+      \left|\sum_{\lambda\in G}c_{a,\lambda}(\lambda-\lambda_G)^j\right|
+          \le C e^{c\lambda_G}\min(\alpha_x/\alpha_y,\alpha_y/\alpha_x).
+\]
+\end{enumerate}
+The constants are global. The system allows arbitrary multiplicities and arbitrarily close energies. It forces all the nonconstant column normalizations. Each edge test has uniformly bounded size. The number of equations for the entire graph can be infinite. The finite-stage formulation AJ1 searches over patches as well as assignments. It requires one common parameter tuple for every depth.
+\rd{PP, PJ, PU4--PU5 and the review APJ. See especially the standalone test in PU, Section 14.}
+
+
+\secpage{Why the local equations are sufficient}
+
+The strongest part of the local test is the cancellation within each energy group. Bounding individual coefficients instead would lose control when energy gaps are arbitrarily small. Here is the proof mechanism.
+
+\subsection{A bounded lift of a smooth function of energy}
+
+For a smooth scalar function \(h\) put \(S_h(x,y)=\sum_\lambda c_{\{x,y\},\lambda}h(\lambda)\). Replace \(h\) on each edge group by its interpolating polynomial of degree below its size. The diameter is bounded by \(K'\), and the Newton divided differences are controlled by the first \(K'\) derivatives even near collisions. The moment bounds therefore give
+\[
+     |S_h(x,y)|\le C'\min(\alpha_x/\alpha_y,\alpha_y/\alpha_x)
+                       \max_{j\le K'}\sup_{u\ge0} e^{cu}|h^{(j)}(u)|.
+\]
+The operator is symmetric and local. For the analysis map \(J\) with rows \(v_x\), its equations give \(S_h J=Jh(L)\) and \(S_h M_{g_p}J=Jh(L)A_p\). Initially read them on individual finite spectral vectors.
+
+\subsection{The normalization is forced}
+
+Take a smooth selector of each isolated level. Starting with \(J1=\alpha\), the equations give square summability on the projected-word orbit of the unit, which spans each reached energy. Distinct levels are orthogonal by symmetry of their selectors. The Gram operator in each level, denoted \(G_\lambda\), intertwines every multiplication block with its counterpart in another level. This follows by moving the symmetric selector and the diagonal letter to the opposite side of the inner product. Since \(G_0=I\), cyclicity of the unit forces every \(G_\lambda=I\). No lower bound on a singular value has been used.
+
+\subsection{Stochastic positivity}
+
+The cut inequality supplies a reversible reference motion with a gap, by taking small conductances proportional to \(\min(\pi_x,\pi_y)\). For large \(t\), lift the heat restricted to the nonconstant spectrum by the smooth estimate. Its norm is small. Insert a large power of the reference motion between two lifts of the constant selector. This retains the unit and reduces the norm on its complement. The signed frame theorem F now supplies positive transitions by a finite conditional moment construction, keeping the placement dimension.
+
+Necessity uses local symmetric interpolation on the finite spectral supports of the original rows. A first-derivative formula can be replaced by value stencils at boundedly many nearby energies, with cancellation tested after regrouping. The proof volume gives both versions.
+\rd{PJ, PU, APJ and Theorem F of DCET 2.0.}
+
+\secpage{The minimum as a growth infimum}
+
+For the same all-order problem the search can be made independent of Euclidean coordinates. Use a connected graph of uniform polynomial growth,
+\[
+          V_X(R)=\sup_x |B_X(x,R)|,\qquad
+          \rho(X)=\limsup_{R\to\infty}\frac{\log V_X(R)}{\log R}.
+\]
+Take a Parseval family \(v_x\) on the reached space, with uniformly bounded numbers of occupied energies and exponentially decreasing unit coefficients in the graph distance to a root. Zero coefficients are allowed. Give each vertex a vector of marks from one alphabet \(\{0,\pm M e_p\}\), independent of the frame values. Put \(F_x=(v_x,(d_p(x)v_x)_p)\), \(G_x=(T v_x,(A_p T v_x)_p)\), \(T=e^{-sL}\), for one \(s>0\).
+
+\result{The scalar test US.} For every finitely supported list of vector probes \(\xi_x\) in the same direct sum require
+\[
+ \left|\sum_x\langle\xi_x,G_x\rangle\right|
+ \le C\left(\sum_x|\langle\xi_x,F_x\rangle|
+     +\sum_{\{x,y\}\in E(X)}|\langle\xi_x,F_y\rangle+\langle\xi_y,F_x\rangle|\right).
+\]
+Write \(\zeta=\inf\rho(X)\) over solutions, with \(\inf\varnothing=\infty\). If \(e\) is the largest differential rank of the gradient algebra defined in Section 7, then
+\[
+ s_\infty<\infty\ \Longleftrightarrow\ \zeta<\infty,\qquad
+ \boxed{\ \max\{e+1,\lceil\zeta\rceil\}
+                   \le s_\infty\le\lfloor\zeta\rfloor+1\ } .
+\]
+Thus every noninteger exponent decides the answer. An unattained integer infimum also forces the upper integer. At an attained integer strictly above \(e\), Section 4 decides the remaining alternative.
+
+\subsection{Two complementary forms of the test}
+
+Duality of \(\ell^1\) and \(\ell^\infty\) converts the inequality into a bounded signed symmetric matrix acting on the indicated columns. Replicating rows over dyadic cells and using anchored placement creates a positive reference vector and a gap in every integer dimension above the exponent. An alternative test uses one original time and all integer waits through the specified order. It is a countable union of intersections of closed finite polynomial tests, including for \(N<\infty,\ N\ge4\). No finite stopping rule follows. For the original numerical times the earlier endpoint tree R2 remains available.
+\rd{US, UAC, PP, PJ, PU and APJ.}
+
+\secpage{How much smooth geometry is observable?}
+
+Form the unital algebra \(\A_F\) generated by the original letters under sums, products and
+\[
+       \Gamma(u,v)=\langle du,dv\rangle_g,\qquad
+       M_{\Gamma(u,v)}=-\tfrac12[[L,M_u],M_v].
+\]
+The commutator formula holds on smooth vectors of the recovered space. It needs no sitewise gradient. Write
+\[
+ E_x=\Span\{\nabla f(x):f\in\A_F\},\qquad e=\max_x\dim E_x .
+\]
+The integer \(e\) is recovered by testing positive gradient Gram determinants in the smooth record. In general \(e\) can exceed the rank of the original letter tuple.
+
+\result{Horizontal frequency theorem H.} In any high-rank comparison, for each \(f\in\A_F\) there is a finite \(K_f\) such that every initially horizontal geodesic satisfies
+\[
+           f(\exp_x(tv))=\sum_{\nu=1}^{k} a_\nu e^{i\omega_\nu t},
+              \quad v\in E_x,\qquad k\le K_f,\quad\omega_\nu\in\R .
+\]
+The initial point may be singular. The algebraic independence rank of \(\A_F\) is exactly \(e\). Assign cost one to each original letter, zero to the unit, add costs under multiplication and gradient pairing, and take the maximum under sums. The span of expressions through cost \(k\) has dimension comparable to \((1+k)^e\).
+
+\subsection{Where the extra discrete coordinate comes from}
+
+Each row uses finitely many energies uniformly. Positive powers of one listed heat therefore interpolate arbitrary spectral projections and \(L\) on that row. By the adjoint Gram identities, multiplication by any given observed letter is also available within a fixed radius on row spans. In particular \emph{every} such neighborhood contains the same unit vector in its span.
+
+In a ball of radius \(C(k+1)\) about each site, the row span therefore contains the same \(D_0(k)\)-dimensional space of projected products starting at the unit. Nested partitions count a dimension loss every time two children containing the same space are merged. The resulting necessary bound is
+\[
+                    \sum_{j\ge0}2^{-jn} D_0(2^j)<\infty .
+\]
+Monomials in \(e\) independent gradient expressions give \(D_0(C'k)\ge\binom{k+e}{e}\). This excludes \(n=e\) as well as every smaller integer.
+\rd{H, V, C and S4. For initially horizontal directions at singular points see SJH and AJH.}
+
+
+\secpage{A determinant estimate that survives a thin reached space}
+
+For a function \(f\) as above, multiplication sends each projected site row to at most \(K\) levels. These projected rows give a Parseval frame in each reached eigenspace. Set \(D_j=\operatorname{ad}_L^j M_f\), \(N=K+1\), and use the determinant of \((D_{i+j})_{0\le i,j<N}\) with entries multiplied in fixed row order.
+
+\subsection{Amplifying the order saving}
+
+On a frame vector \(v\) of energy \(\lambda\), \(D_j v=(L-\lambda)^j fv\). With \(h=(1+\lambda)^{-1/2}\), a unit coefficient polynomial vanishing on the occupied numbers \(h(\mu-\lambda)\) gives a linear combination of the columns of \((h^{i+j}D_{i+j})\) killing \(v\) in every row. Rotate to put that combination into the last column. This is a scalar orthogonal transformation. Alternation of the determinant in its columns holds even with the fixed multiplication order.
+
+Take the \(l\)-th power of the determinant, \(l>d/2\). In each summand there are now at least \(l\) designated factors annihilating \(v\). Starting from the rightmost one, replace its product with the entire suffix by the commutator with that suffix. The error is exactly zero on \(v\). Each replacement saves a differential order, because principal symbols commute. For the unscaled power \(P\), of nominal order \(p=lK(K+1)\), Parseval and Weyl counting give
+\[
+      \|P\mathbf1_{[0,R^2]}(L)\Pi_\HH\|_{\rm HS}
+                    \le C R^{p+d/2-l}=o(R^p).
+\]
+
+\subsection{Why a single wave suffices}
+
+The function \(e^{iRu}\), \(u\in\A_F\) real, is reached. On it, testing the leading symbol at \(du\) would give size comparable to \(R^p\) if nonzero anywhere. The tail above \(AR^2\) costs at most \(C R^p/A\) by elliptic estimates. Apply the same argument to the fixed-time Schrödinger translates of the wave. They have the same spectral norms. The fixed-time Egorov formula propagates the vanishing along the entire geodesic.
+
+The symbol is a power of a Hankel determinant of the derivatives of the geodesic signal. A maximal nonsingular leading minor gives a constant-coefficient recurrence on an interval. Its Wronskian cannot vanish at a finite endpoint. Boundedness on the complete line leaves finitely many real frequencies. The frequency parameter in this proof does not change any site or observation time.
+\rd{H, Sections 2--5. Alternative methods appear in SV, SJH and AJH.}
+
+\secpage{A single regular point and the smooth quotient}
+
+Suppose \(e=d\) at one point. Choose \(u_1,\dots,u_d\in\A_F\) with independent gradients there and set \(A_{ij}=\Gamma(u_i,u_j)\), \(a=\det A\). Under high-rank comparison every differential word on the unit is a finite spectral sum. The same holds for \(a\). Such a sum, if nonzero, cannot vanish on a set of positive volume. At a density point all its Taylor coefficients would vanish, and polynomial spectral isolation and strong unique continuation would kill each eigencomponent.
+
+\subsection{Transverse coordinates and positivity}
+
+Thus \(a>0\) almost everywhere. In these coordinates,
+\[
+ \partial_i u=\sum_j (A^{-1})_{ij}\Gamma(u_j,u),\qquad
+ L=-A_{ij}\partial_i\partial_j+
+      \left(-\partial_i A_{ij}+\frac{A_{ij}}{2a}\partial_i a\right)\partial_j .
+\]
+All functions recovered by differential words are fractions of gradient expressions off that null set. It follows that \(\HH=L^2(\sigma(\A_F))\). Its projection is conditional expectation and the reached heat kernel has strictly positive minimum on each compact positive time interval.
+
+\result{Theorem AQ.} There is a finite Riemannian cover \(\widehat M\) of \(M\) and a finite isometric group \(G\) on it such that the lifted reached space is exactly \(L^2(\widehat M)^G\). Singular orbits are allowed. A finite collection of actual propagated words at one step separates these orbits, with a Hölder inverse on the quotient.
+
+\subsection{Why the quotient is global}
+
+Finite trigonometric expansions in normal directions imply real analyticity in normal charts, first for gradient expressions, then for the metric by division of analytic functions with a smooth quotient. If regular points have identical gradient data, their metric and letter jets agree. The resulting local isometry extends on the complete simply connected cover. The group preserving the letters contains the deck group with finite index, since evaluation at a regular point has trivial stabilizer and only finitely many possible images modulo deck transformations. Passing to the normal core gives the finite cover and group.
+
+When \(e<d\) the same scalar description holds under a drift condition. For transverse coordinates \(u_i\), require \(Lu_i\) to be fractions of gradient expressions with a nonzero common denominator. It is automatic if the original letters already achieve rank \(e\). Otherwise first-order information can be missing.
+\rd{V, TR, AQ and the finite-word refinement HH.}
+
+\secpage{A one-step test when spectral multiplicities are bounded}
+
+For a reached energy \(\lambda\) consider every possible one-letter transition to a reached energy \(\mu\). Let
+\[
+ B=\sup_\lambda\#\{\mu:\mu=\lambda\ \text{or}\
+            \Pi_\mu A_p\Pi_\lambda\ne0\text{ for some }p\}.
+\]
+This is an invariant of the measured spectral blocks. It can be finite even when there are infinitely many reached energies.
+
+\result{Theorem V and TR.} Assume that \(e=d\) somewhere, or use the transverse drift condition of Section 9. If reached multiplicities are uniformly bounded, then in both regimes
+\[
+                n_{\min}<\infty \quad\Longleftrightarrow\quad B<\infty .
+\]
+For a positive answer let \(D(k)\) be the largest dimension of the span of outputs of all projected products of length at most \(k\) from the whole of one starting energy. Intermediate energies and letters are free. Put \(\delta=\limsup\log D(k)/\log k\). Then
+\[
+       e\le\delta\le 2e-1,\qquad
+       \boxed{\quad \max(e+1,\lceil\delta\rceil)\le n_{\min}
+                               \le\lfloor\delta\rfloor+1\le2e .\quad}
+\]
+This sharpens the previous test of growth at all radii to a uniform test at a single transition. If \(B\) is finite it remains sufficient for some finite dimension without any multiplicity bound. Its necessity can fail there.
+
+\subsection{Why the growth exponent is at most \texorpdfstring{\(2e-1\)}{2e-1}}
+
+From a specified source level one can select the desired output by a polynomial in \(L\) of degree below \(B\). A length-\(k\) path therefore costs only \(O(k)\) in differential words. On a regular patch all relevant coefficients belong to a finite algebraic extension of the rational function field in \(e\) transverse coordinates. A common denominator filtration gives \(O(k^e)\) independent coefficients. On solutions of \(Lv=\lambda v\), solve for the second derivative in the last coordinate. Reducing higher derivatives leaves \(O(k^{e-1})\) normal derivative indices. The resulting operator count is uniform in the starting energy. The unit alone needs no positive derivatives and attains growth \(k^e\).
+
+With bounded multiplicities the short-loop basis lemma AM converts this operator bound into scalar graph growth at linear cost in radius. The anchored construction S gives the upper integer. Noninteger exponents and \(\delta=e\) are settled exactly.
+\rd{V, TR, HV, and the earlier AM and S.}
+
+
+\secpage{Unbounded multiplicity and a two-step criterion}
+
+The flat square torus illustrates the problem with counting whole energies. In two Fourier coordinates take the Gaussian integers
+\((2+i)^j(2-i)^{N-j}\) for \(0\le j\le N/2\). All have squared length \(5^N\). Their real parts are distinct by unique factorization up to conjugacy. A single coordinate shift therefore produces unboundedly many different energies out of this one level. Yet its all-order comparison needs just one dimension above the visible rank.
+
+\subsection{When two projected multiplications suffice}
+
+Assume a full gradient-rank point and a uniform rank bound \(s\) on each individual nonzero transition
+\(B_i=\Pi_\mu A_p|_{H_\lambda}\).
+Require also \(1\) to be a finite linear combination of positive-degree monomials in the centered letters. A constant positive sum of squares suffices. This is a hypothesis on the original functions, with no imposed identities on the microscopic labels.
+
+\result{UG-I and AU.} In both regimes finite dimension is equivalent to the following test. At each reached energy choose a spanning family, with a common constant \(C\) across levels, such that for every vector in the family
+\[
+ \#\{\nu:\ \Pi_\nu A_q\Pi_\mu A_p v\ne0
+                       \text{ for some }p,q,\mu\}\le C .
+\]
+The family need not be orthogonal or uniformly conditioned. The number of terminal energies is counted over all paths of exactly two projected operations.
+
+To see why, write \(F_i=\operatorname{ran} B_i^*\). Fix an arrow from \(\lambda\) to \(\mu\) and select at most \(s\) tested vectors at \(\mu\) whose images under \(B_i^*\) span \(F_i\). If \(F_j\) at \(\lambda\) is not orthogonal to \(F_i\), some \(B_j B_i^*v\) is nonzero. There are at most \(sbC\) such arrows \(j\). The converse uses bases of these incoming ranges. The polynomial identity expands the identity into bounded-rank projected loops, giving a local signed resolution. An exact positive normalization and the placement theorem complete the construction.
+
+There are further sufficient conditions using small Gram matrix factorizations, and exact criteria for commuting channels. The general converse from small projected vector orbits without any rank or algebra hypothesis is still unresolved.
+\rd{UG, Sections 6 and 11, the two-step improvement AU, and UT, UB, UP and UJ.}
+
+\secpage{Sharper bounds and positive realizations}
+
+\subsection{A finite jet certificate of the minimum}
+
+Under the bounded-valence resolution hypotheses in UB, take a bound \(K_u\) on the number of output energies of multiplication by \(u\in\A_F\) on an entire individual resolution range. For a vector \(v\) in a range of energy \(\lambda\), annihilating those output differences gives
+\[
+       P(\operatorname{ad}_L)M_u v=0,\qquad
+                      P(z)=\prod_{\mu}(z-\mu+\lambda).
+\]
+Its leading form is a multiple of the corresponding geodesic jet in the covector direction. Together with the quadratic form of \(L\), these jets can be used for polynomial elimination.
+
+If at one regular point every nonzero complex null direction has arbitrarily high nonzero jets for some \(u\), then finitely many of the forms have only the zero common complex root. Only boundedly many normal derivative indices survive. Strong unique continuation bounds the ranks of the individual resolution spaces and the operator exponent drops to at most \(d\). The least discrete dimension in both regimes is then exactly \(d+1\). More generally a common complex zero cone of dimension \(a\) gives the exponent bound \(d+a\). For bounded-rank resolutions in dimension four, \(a=2,1,0\) give upper bounds seven, six and five, respectively.
+
+\subsection{A general construction without bounded multiplicity}
+
+An orthogonal splitting into finite blocks of single energies can allow arbitrarily large blocks. If each has a bounded number of neighboring blocks and the span of projected path operators from each starting block has uniform polynomial growth, HB gives a finite-dimensional common realization, assuming positivity of the reached kernel at the lower time. The improvement HA removes the half-time condition for positive semidefinite steps.
+
+The construction weights the subspaces actually attained by short words, so it does not count every formal path as a nonzero interaction. A recursive selection of bases controls the size of every local neighborhood in a network computing the products. A symmetric completion gives reversible steps. On a compact interval one may choose the steps completely monotone in quadratic-form order. A smooth family on a whole positive ray is also available with the jump bound growing at most linearly.
+
+In particular every compact normal homogeneous space admits one finite-dimensional model for every compact interval of times bounded away from zero, even at unbounded representation multiplicity. The exact minimum in full generality is open.
+\rd{UV, HB, HC, HA, HV. The positivity construction uses the earlier replication and routing lemmas O1 and O2.}
+
+\secpage{A bounded local extension at prescribed early times}
+
+Suppose the recovered system has an isometry \(Q\) to the counting space of a graph of upper growth exponent \(\rho\). Each row is in one energy and there are polynomially many rows through a given energy. Suppose bounded symmetric local matrices \(D_p\) satisfy
+\[
+                         D_p Q=Q A_p .
+\]
+Local here means a uniform bound on graph distance for nonzero entries. The matrices may fail to commute on the hidden complement and the projection \(QQ^*\) may have long range.
+
+\result{Theorem L.} Assume the reached kernel has positive minimum at \(t_0>0\). Put \(C=\operatorname{conv} F(M)\). If the common real zero set of the polynomial relations of \(F\), within a box strictly containing the norm ranges of the \(D_p\), is contained in \(C\), every integer \(n>\rho\) admits a realization on the full lattice, simultaneously throughout \([t_0,t_1]\). Its steps are commuting and positive semidefinite. Every mixed observation word is reproduced exactly. The construction also applies to the late ray with linearly growing jumps.
+
+\subsection{The role of the polynomial relations}
+
+Quotient the norm-closed algebra of the \(D_p\)'s by the ideal generated by their commutators and the polynomial relations. This ideal kills the represented subspace. The quotient is commutative and its joint spectrum lies in \(C\). Approximate barycentric weights on it using finitely many positive squares, reserving a small scalar fraction of the identity. Normalize by a polynomial evaluated on the sum of the squares. The errors in the quotient have arbitrarily small norm. Subtract finite-propagation elements of the ideal to leave a small error on the entire space, with the same exact restriction on the represented system. Paired positive effects with opposite coordinate marks remove that error exactly.
+
+The resulting conditional moments are compatible with local probability laws. Orthogonal signs account for arbitrary hidden vectors. The low part retains the smooth heat density up to a small perturbation, and the exponentially small high contribution fits the remaining margin.
+
+\subsection{How far the test can be relaxed}
+
+The box condition is sufficient. In LA1 it is replaced by equality of the best local lifting norm and the smooth norm for every affine combination of the letters. Local frames with subexponential conditioning suffice. A positive early-time kernel test also permits some values outside \(C\). At sufficiently late times no extra box or conditioning condition is needed.
+\rd{L and LA1--LA3. The directed extension HF needs extra hypotheses on the linear relations.}
+
+
+\secpage{The complete answer for closed surfaces}
+
+Let \(M\) be any closed connected Riemannian surface. No hypothesis on its isometries, orientability or the size of its energy multiplicities is needed. Take any complete nonconstant cutoff. Its maximum gradient-algebra rank \(e\) is either one or two. In both regimes the classification is
+\[
+ n_{\min}=
+ \begin{cases}
+   2,&e=1\text{ and the rank-one tests below pass},\\
+   3,&e=2\text{ and Gaussian curvature is constant and nonnegative},\\
+   \infty,&\text{otherwise}.
+ \end{cases}
+\]
+The positive full-rank cases are the Euclidean and round universal covers. In that row the minimum is three already at an individual prescribed positive step. On a fixed finite list, the negative conclusions above are restricted to \(n<r\).
+
+\subsection{The rank-one tests in any ambient dimension}
+
+Choose a nonconstant eigenletter \(f_1\). On a dense union of regular patches use a unit transverse arclength \(t\) with gradient parallel to \(df_1\). Test first for one tuple of real trigonometric polynomials \(F_i(t)=f_i\) on all these patches, with frequencies in \(\omega\Z\) for one \(\omega>0\). Origins and signs of \(t\) may vary by patch. Then form the rational functions of \(z=e^{i\omega t}\)
+\[
+           B=-\frac{\lambda_1 F_1+F_1''}{F_1'},\qquad
+            V_B=\tfrac12 B'+\tfrac14 B^2 .
+\]
+Every pole of \(B\) in \(\mathbb C^\times\) must be simple. At each pole use the local variable \(y=t-t_*\). Require either of the following.
+\begin{itemize}
+\item All the functions \(F_i\) are even in \(y\).
+\item The residue of \(B\) is \(2s\) for some nonzero integer \(s\). Put \(l=\max(-s,s-1)\). The coefficients of \(y^{-1},y^1,\ldots,y^{2l-1}\) of odd exponent in \(V_B\) vanish, as do the positive odd coefficients through \(2l-1\) of each \(F_i\).
+\end{itemize}
+For \(l=0\) only the residue of \(V_B\) is tested in the second alternative. Once the profiles are known this is a finite computation. At a degree cap \(b\) an intrinsic test uses at most \(16b\) observations and integer waits through \(40b^2+2\). A cap may be recovered from the four-observation spectrum using arbitrary integer waits.
+\rd{GR, AR--ARP, GS and SA. The spectral step to bound the degree is distinct from testing a given cap.}
+
+\secpage{Why the surface test is sharp}
+
+\subsection{Rank one}
+
+The transverse operator is \(-\partial_t^2-B\partial_t\). The pole test describes exactly when repeated application to the observed words can be confined to rational functions with bounded pole orders away from zero and infinity. In the passing case filter these functions by their growth at the two ends. Every layer adds at most two dimensions outside a fixed finite initial space. The Laplacian preserves the filtration. Each observed multiplier shifts it by at most its Laurent degree. Orthogonalizing the layers gives an energy basis with uniformly linear growth of the graph of nonzero multiplication entries. The upper construction therefore fits in two dimensions, matching the common-unit lower obstruction.
+
+A trigonometric letter alone does not suffice. On the quotient of a two-torus by \((t,\theta)\mapsto(-t,\theta+\pi)\) take
+\[
+ \begin{aligned}
+     g&=dt^2+\epsilon^2 w(t)^2d\theta^2,\qquad x=\cos t,\\
+     F&=x+b x^3,\qquad
+     w(t)=(1+3b x^2)^{-(3b+4)/(3(b+1))},\quad b>0.
+ \end{aligned}
+\]
+For small \(\epsilon\), the unit and \(F\) span the first complete band. At the complex roots of \(1+3b x^2\) the drift residue is strictly between \(-4/3\) and \(-1\) and the letter is not even in the local arclength. The minimum is infinite in the specified regimes.
+
+\subsection{Rank two}
+
+Along a regular geodesic let \(y_1,y_2\) be the normal Jacobi solutions with standard initial data and put \(q=y_2/y_1\). Variation of the finite frequency formulas makes \(q\) a quotient of exponential polynomials. The Gaussian curvature on the geodesic satisfies
+\[
+                     2K=\{q,t\}=\frac{q'''}{q'}-
+                                     \frac32\left(\frac{q''}{q'}\right)^2 .
+\]
+A branch point would give a zero of the inverse transverse metric after changing the projective coordinate. Odd orders contradict finite spectral support by repeated application of the Laplacian. At order two the eigenfunction and constant-projection identities contradict the indicial equations. Higher even orders contradict the finite Hankel rank on a complex null curve. The pole-free Schwarzian is bounded by translating and normalizing numerator and denominator in finite-dimensional spaces and applying the maximum modulus principle. It is constant by Liouville's theorem. The full proof handles the choice of regular initial directions and rank drops.
+\rd{GR, Section 9, GS, Sections 3--6, and SA. The weighted variant has exceptions.}
+
+\secpage{The aspherical criterion and what survives singularities}
+
+A closed manifold is aspherical if its universal cover is contractible. This includes every torus. In the following classification it is enough to have a single point where the observed gradient algebra has differential rank \(d\). This is weaker than the immersion and embedding hypotheses of DCET 2.0.
+
+\result{Theorem AT.} In both regimes on a closed connected aspherical source,
+\[
+                     n_{\min}=
+                   \begin{cases}d+1&\text{if the metric is flat},\\
+                                 \infty&\text{otherwise}.
+                   \end{cases}
+\]
+Any closed full-rank source with a high-rank realization has a finite-index free abelian subgroup of its fundamental group, of rank \(b\le d\). Equality \(b=d\) forces flatness.
+
+\subsection{Why a singular fiber does not invalidate the argument}
+
+On the cover of Section 9 choose a finite tuple consisting of regular coordinates, their cometric, the observed letters, and a determinant multiplied by squared derivatives of the defining algebraic relations. Positivity of this last function identifies an open dense set where equal tuples differ only by the finite group.
+
+Fix a regular origin. The observed trajectory along a generic unit geodesic has finitely many frequencies. Closing its phases gives a torus. Every translated phase trajectory still visits a regular patch, because the regularity indicator is a nonzero trigonometric sum and phase shifts cannot cancel all its distinct frequencies. Position and velocity at that visit lift uniquely up to a finite free orbit. After a finite torus cover the lifts therefore give an actual geodesic motion. Its orbit closure is isotropic and has dimension at most \(d\).
+
+A based loop can be represented by a geodesic between deck translates. Perturb to a generic velocity, then close by a short arc. The phase maps show that all classes belong to a finite union of cosets of abelian subgroups. At least one has finite index. In the aspherical case the corresponding abelian cover is homotopy equivalent to a torus, so its top homology forces \(b=d\).
+
+At maximal rank a phase torus with full projection rank becomes an invariant exact Lagrangian after translation by a closed form. The \href{https://arxiv.org/pdf/1603.06966\#page=4}{invariant graph theorem} gives a torus cover. Calibration by closed forms makes every lifted geodesic minimizing. The \href{https://doi.org/10.1007/BF01896241}{Burago--Ivanov theorem} gives flatness. The converse is constructive, by Fourier expansion on a flat finite cover.
+\rd{AQ, AT, AS and HS. The negative conclusion for a prescribed finite list requires \(n<r\).}
+
+
+\secpage{A classification for locally homogeneous metrics}
+
+Assume a closed connected locally homogeneous manifold in dimension three or four. As in Section 16, require a single point of full gradient rank. The following table is exhaustive for the two time regimes. The entries describe the \emph{universal Riemannian cover}. The compact source can have twisting, nontrivial deck groups or singular observations.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}cp{.68\linewidth}c@{}}
+\toprule
+\(d\)&\textbf{Universal cover in the finite cases} & \(\boldsymbol{n_{\min}}\)\\
+\midrule
+3 & \(\R^3\), round \(S^2\times\R\), or a Berger three-sphere including the round metric &4\\
+4 & \(\R^4\), round \(S^2\times\R^2\), round \(S^2\times S^2\), round \(S^4\), Fubini--Study \(\mathbb{CP}^2\), or a Berger three-sphere times \(\R\)&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+All omitted cases have infinite minimum in those regimes. Round factors can have different radii. A Berger metric here has independent positive constant scalings on the horizontal and vertical directions of the Hopf fibration of \(S^3\).
+
+\subsection{A direct matrix test}
+
+On a left-invariant \(SU(2)\times\R\) cover write the cometric in body coordinates with the usual cross-product bracket normalization as
+\[
+      \begin{pmatrix}A&v\\v^\top&c\end{pmatrix},
+       \qquad c>0,\quad A-vv^\top/c>0 .
+\]
+The finite cases occur exactly if \(A\) is scalar, or \(A=aI+\delta uu^\top\) with \(|u|=1\), \(\delta\ne0\) and \(v\in\R u\). Completing the square and changing coordinates by a one-parameter rotation removes all compatible mixed terms.
+
+For an excluded matrix the body-momentum equation has a trajectory approaching a saddle. It produces two distinct geodesics becoming arbitrarily close at equal times. Their difference in every measured gradient expression is a finite trigonometric sum tending to zero and hence identically zero. By homogeneity one may translate both geodesics into a patch where the observed gradients distinguish points. This forces them to coincide. The argument combines with the aspherical theorem and the \href{https://arxiv.org/pdf/math/0502170\#page=3}{classification of compact homogeneous geometries} to give the list. Bounded shifts of the joint harmonic labels supply the positive models.
+\rd{GH and its audit AGH, with the factor theorem SA.}
+
+\secpage{Four-dimensional restrictions without homogeneity}
+
+Let the gradient algebra have rank four somewhere and assume a high-rank all-order comparison exists. The geometry is strongly constrained even when no continuous symmetry is known.
+
+\subsection{Fundamental group and topology}
+
+Let \(b\) denote the rank of a free abelian finite-index subgroup of the fundamental group. The following are necessary possibilities.
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}cp{.77\linewidth}@{}}
+\toprule
+\(b\) & \textbf{Restriction on a finite cover}\\
+\midrule
+4 & A flat four-torus.\\
+3 & Impossible.\\
+2 & Diffeomorphic to \(T^2\times S^2\).\\
+1 & Diffeomorphic to \(S^1\times S^3\).\\
+0 & A simply connected, rationally elliptic four-manifold with second Betti number at most two.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The product conclusions in the middle rows concern the differentiable manifold. They do not identify the original metric as a product. If the universal Riemannian cover already splits into factors of dimensions at most two, there is an exact result in any dimension. The finite case occurs precisely for a product of Euclidean space and round two-spheres. Its minimum is \(d+1\), including irrational twisting by the deck action.
+
+\subsection{The degree of orbit closure constrains the topology}
+
+Already under the one-point rank assumption a finite cover is diffeomorphic to \(T^b\times N\) with \(N\) closed simply connected, by the calibration argument of \hyperref[sect:34]{Section 34}. Let \(s\) be the dimension of a generic phase torus and \(c\) the maximal dimension of its unit-speed frequency image. The growth exponent \(\gamma\) of cumulative based loop homology satisfies
+\[
+                      b+\gamma(\Omega N)\le 1+c\le s\le d.
+\]
+The estimate controls the volume of a transported unit cotangent fiber. In dimension four it bounds the odd rational homotopy generators, giving the second Betti number restriction above. On the regular set the algebra of polynomial first integrals and its Poisson center have growth through degree \(L\) of orders \(L^{2d-s}\) and \(L^s\), respectively. These are restrictions on possible sources. None of these numerical bounds alone constructs transitions.
+\rd{RC, AC1, AS4, HS1--HS3 and RT. GC extends the smooth product result to singular observations.}
+
+\secpage{A nonhomogeneous class with a sharp minimum}
+
+Let \(M=(S^3)^k/H\), where a connected subtorus \(H\) of the \(2k\) coordinate circles acts freely. Put \(p=\dim H\), \(m=2k-p\), \(d=k+m\). Choose any smooth metric invariant under the residual \(m\)-torus. Suppose the complete cutoff has a point of full gradient rank.
+
+\result{Toric criterion.} In both regimes the answer is \(d+1\) or infinity. The finite case occurs exactly when, up to an equivariant change of coordinates and torus basis, the cometric on the interior of the orbit cube has the following form:
+\[
+ \begin{aligned}
+  g^{-1}&=\operatorname{diag}(4c_i x_i(1-x_i))_{i=1}^k\oplus C(x),\\
+  C(x)&=A+\sum_i c_i\left(\frac{a_i a_i^\top}{x_i}
+                    +\frac{b_i b_i^\top}{1-x_i}\right),\\
+  \det C(x)&\prod_i x_i(1-x_i)=\text{constant}.
+ \end{aligned}
+\]
+The \(c_i>0\) are inverse squared radii, \(x_i\) are squared moduli of the first complex coordinate on each unit three-sphere, \(a_i,b_i\) are the two residual circle generators, and \(A\) is constant symmetric. The total metric must extend smoothly and positively.
+
+The proof reflects the orbit metric across its faces. Geodesic phase lifts and bounded deck drift force the resulting torus to be flat. The reflections straighten the orbit cube. An angular gauge removes the mixed terms. The requirement of finite spectral support then forces the displayed determinant, while a joint harmonic basis proves sufficiency. Some successful metrics have negative sectional curvature in some planes.
+
+\subsection{What this decides in dimension four}
+
+For \(k=p=2\) the normalized generator matrix must be triangular after permutation. Under an effective isometric two-torus action this gives five coordinates on exactly the classified connection metrics of \(S^2\times S^2\) and \(\mathbb{CP}^2\#\overline{\mathbb{CP}}{}^2\). It excludes every such metric on \(\mathbb{CP}^2\#\mathbb{CP}^2\) under the one-point rank assumption. The positive cases have minimum five already at a single step.
+
+On the successful family, even an arbitrary nonconstant lower cutoff has one-step minimum \(s+1\), where \(s\) counts the active sphere factors plus the rank of the observed angular weights. The same \(s\) is the exponent of the measured half-word Gram ranks.
+There is a further partial result for \(S^4\) and \(\mathbb{CP}^2\) with effective isometric two-torus action. A flat orthogonal connection on the principal orbits, or infinite isometry group of the reflected orbit sphere, suffices to force the round or Fubini--Study case respectively under a full-rank comparison. The mixed case without such a condition remains open.
+\rd{TB, GT, BX, BO, BA, BS, ASR and the effective-cutoff theorem in the single-step audit.}
+
+
+\secpage{Placement at the critical growth exponent}
+
+For an infinite connected graph \(Y\) of bounded degree let \(E(Y)\) be its least positive placement dimension. This symbol is distinct from the differential rank \(e\). If the upper uniform volume exponent \(\rho(Y)\) is finite, the earlier theorem P gives
+\[
+                   \lceil\rho(Y)\rceil\le E(Y)
+                                  \le\lfloor\rho(Y)\rfloor+1.
+\]
+At a noninteger exponent the integer is forced. At an integer \(n\), two graphs with the same supremal ball counts can require different dimensions. This is an issue even in an all-order comparison with a fixed smooth source.
+
+\subsection{A summability test}
+
+Let \(V_Y(r)\le C\Psi(r)\) with nondecreasing \(\Psi\). A new sufficient condition for placement in \(n\) dimensions is
+\[
+         \sum_{h\ge0}\left(2^{hn}
+                  \sum_{2^h\le i<2^{h+1}}\frac{\Psi(2^i)}{2^{in}}
+                          \right)^{1/(n+1)}<\infty.
+\]
+It works also for the version of placement that keeps a vertex within an assigned distance of its original address. That is the form needed when replicating the spectral data. At each scale one controls the change of local density by an additive error. The displacement between two neighboring vertices is charged to local log-volume growth. These charges telescope within each block of scales.
+
+For the envelope \(R^n/(\log R)^b\), \(b>n+1\) suffices. At \(b=n+1\) a further denominator \((\log\log R)^c\) with \(c>n+1\) suffices, with extensions at each finite level of iterated logarithms. A different local test can succeed at smaller \(b\) where different spatial regions give the largest ball at different scales.
+
+\subsection{What the known examples decide}
+
+In the family built from uniformly subdivided bounded-degree expanders, the transition occurs at \(b=n\), with placement in \(n\) possible at equality. The proof routes the edge paths after arranging the old vertices in \(n-1\) coordinates. This settles that family. The general range \(n\le b\le n+1\) is open. A barrier for a particular choice of estimates and scales is not a lower bound on all placements.
+\rd{PW, PWA, PU, PRL, PB, PLV and their audits in the placement part of the companion.}
+
+\secpage{Rigidity of regular maps}
+
+A map between bounded-degree graphs is regular when edge jumps are bounded and each target vertex has at most a uniformly bounded number of preimages. A separated placement in \(\R^n\) is equivalent to a regular map to \(\Z^n\), by rounding and assigning distinct residues in finite blocks. No lower bound on images of long distances is part of this definition.
+
+\result{Equal-dimensional theorem RG.} For fundamental groups of closed connected aspherical smooth manifolds of equal dimension, a regular map exists if and only if the groups are quasi-isometric. A map from larger to smaller manifold dimension is impossible. The same obstruction applies to maps of arbitrarily large balls with common controls. The result removes the asymptotic dimension hypothesis of the earlier theorem PM and includes nonorientable examples.
+
+\subsection{What the conclusion asserts}
+
+The proof extracts large recentered patches on which both metric inequalities of a quasi-isometry hold, and on which the images cover comparably large target balls up to bounded distance. It makes an existence statement. A particular regular map can fold the source, as \(j\mapsto |j|\) does on \(\Z\).
+
+The proof works with bounded-geometry uniformly acyclic normal pseudomanifolds. Label target simplices by connected components of the nearby preimage. These components have controlled diameter because of bounded multiplicity. A chain map back to the source from those labels makes the composite agree with the source fundamental cycle. A nonzero top cycle must therefore survive. Propagation across adjacent facets gives local lifts of large target balls and the two-sided metric control. The argument over \(\mathbb F_2\) needs no orientation.
+
+\subsection{A quantitative consequence}
+
+For a nonabelian torsion-free finitely generated nilpotent target of Hirsch length \(d\), every map of a \(d\)-dimensional lattice box of side \(N\) into that target, with maximal jump \(J\) and maximal multiplicity \(M\), satisfies
+\[
+                               N\le C(1+J+M)^A .
+\]
+The constants may depend on the target. Thus a family of larger boxes cannot evade the obstruction at fixed jumps and multiplicities. This concerns actual single-valued maps. Projecting an observation isometry to spectral components can instead give many locations for one frequency. A separate argument is needed to extract such maps in that situation.
+\rd{RG, RG1--RG3, AG and RQ1--RQ2. The earlier nilpotent special case is PD.}
+
+\secpage{A graph does not have a unique visible rank}
+
+On a flat torus the visible rank of a complete finite band is the rank of the lattice subgroup generated by its observed frequencies. For a finite flat quotient use the lifted frequencies. This number can be smaller than the dimension of the smooth ambient space.
+
+For an infinite connected bounded-degree graph \(Y\), call a comparison admissible over \(Y\) if its union support admits a regular map into \(Y\). This permits a comparison using only part of the graph. The examples below attain the positive cases even on a graph quasi-isometric to \(Y\). Let \(k(Y)\) be the largest positive flat visible rank it can support, or zero if it supports none. Use all positive-gap words.
+
+\result{Theorems NY and NY+.} At every integer \(Q\ge2\), among graphs with
+\[
+                 cR^Q\le |B_Y(y,R)|\le C R^Q
+                 \qquad(y\in Y,\ R\ge1),
+\]
+the exact possible pairs are
+\[
+       \boxed{\quad(E(Y),k(Y))\in\{Q,Q+1\}\times\{0,1,\ldots,Q-1\}.\quad}
+\]
+Every pair occurs on a one-ended graph. The examples attain the same thresholds at one prescribed positive step and at all times in any compact positive interval. The positive constructions can use commuting positive semidefinite reversible steps with a common positive floor on nonzero entries.
+
+\subsection{A four-dimensional consequence}
+
+At \(Q=5\), either placement minimum five or six can coexist with any maximum rank between zero and four. In particular the \emph{same} first square four-torus band at every order admits two supports, both having uniform fifth-power ball counts, whose intrinsic placement dimensions differ. Its least dimension over all admissible comparisons is five. Thus the measurement need not identify the intrinsic placement dimension of the unknown support even when its uniform growth order is also known.
+
+\subsection{How to separate the two quantities}
+
+Large blocks joined through narrow faces restrict the passage of independent frequency directions. Changing the width of each connecting face sets the admissible rank. Replacing one block coordinate by finite approximations of a branching tree changes placement while retaining the volume bounds. At the critical dimension a limiting placement would give a Lipschitz map from a product of a densely branching real tree with a Euclidean disk into \(\R^Q\) with uniformly bounded point fibers. The transverse degree argument in NY+ rules this out.
+\rd{NY, NY+, NB4, RY and the NY+ and single-step audits.}
+
+
+\secpage{A test for supporting a flat observation law}
+
+Take a flat torus or a finite quotient by affine isometries. Its visible rank \(s\) is obtained from the union of the Fourier supports of the lifted band. Let \(Y\) be a specified connected bounded-degree graph. We ask whether the union support can map regularly into \(Y\), allowing fixed finite multiplicity and bounded displacement.
+
+\result{NI, NQ and NT.} In the common infinite-time regime, existence depends only on \(s\). One successful comparison implies one for every flat quotient band of visible rank at most \(s\), on each prescribed compact interval of positive times. The same transfer holds for a single step when \(V_Y(R)=o(R^{s+2})\) along an unbounded sequence. The latter includes the critical growth degree \(s+1\).
+
+\subsection{The scalar cut test}
+
+Use a fixed number of slots over each vertex of \(Y\), with adjacency allowing a fixed graph jump \(J\). On the slots seek nonnegative amplitudes \(s_u(x)\) indexed by \(u\in\mathbb N_0^s\), each of squared sum one. Put \(a=s_0\), \(m_u(D)=\sum_{x\in D}s_u(x)^2\). Each slot carries at most a fixed number of labels. Require the root cut bound of Section 4 on \(a\), a root mass lower bound and the quantitative tails of NT1. For neighboring labels \(u,v\) test
+\[
+ \left|m_u(D)-m_v(F)\right|
+ \le M^{(1+|u|_1)^2}
+   \sum_{\substack{x\sim y\\\mathbf1_D(x)\ne\mathbf1_F(y)}}
+          s_u(x)s_v(y) \min\{a(x)/a(y),a(y)/a(x)\}
+\]
+for every finite pair of sets. A summand with a zero base amplitude is zero. The same constant \(M\) works everywhere. These inequalities express the existence of local signed transfers with the indicated marginals. They make sense even when no coupling by nonnegative entries has been specified.
+
+The precise finite hierarchy in NT truncates the labels and uses one outer layer of graph slots at each level. For some tuple of four fixed positive integer parameters every level must pass. The normalized tails let the finite solutions converge to a single system. The proof constructs actual positive steps from signed transfers by combining several neighboring labels with slowly varying weights.
+\rd{NI, NQ, NT, NB and the support audits RN and RY. The distinction between regular-map and quasi-isometry requirements is explicit in NT.}
+
+\secpage{Where the graph obstruction is sharp}
+
+For a finite region \(U\) of an actual support let \(\partial U\) be its set of crossing edges and \(E_U\) the span of the recovered evaluation rows there. For a flat visible rank \(s\ge2\), already at one time
+\[
+             |\partial U|\ge c\,(\dim E_U)^{1-1/s}.
+\]
+In particular a set containing an \(R\)-ball requires at least \(c'(1+R)^{s-1}\) crossing edges. This applies to flat quotients whose observed functions are orbit sums. Individual coordinate characters need not be measured.
+
+\subsection{Ends and transitivity}
+
+The signed transfers for \(s\ge2\) also define a probability on the ends of the carrier. A set with finite edge boundary has the same limiting mass for every frequency except at most \(C(1+|\partial U|)^{s/(s-1)}\) labels. A uniformly thin exhaustion is impossible, in particular on bounded-degree trees. At rank one the criterion becomes a family of bounded-jump paths starting at every point, with a uniform bound on the number of distinct times represented at any one location.
+
+For infinite vertex-transitive graphs of polynomial growth degree \(Q\), existence for \(s=1\) or \(s=2\) is equivalent to \(Q>s\). This includes a single positive step and the whole compact interval. For a general visible rank \(s\) the inequality \(Q>s\) is still necessary. There are further sufficient subgroup tests, including a copy of \(\Z^{s+1}\) or, when \(s\ge2\), a copy of the three-dimensional integral Heisenberg group times \(\Z^{s-2}\).
+
+\subsection{The critical question for rank four}
+
+The first nonabelian case at growth degree five has a model geometry given by the integral Heisenberg group times a line. Its Hirsch length is four. The regular-map theorem rules out a single bounded-multiplicity choice of locations for all four frequency coordinates. The signed transfer equations instead allow many locations per label. Long components above small cubes of labels, cancellations in signed transfers and possible changes of local sheets prevent the direct reduction.
+
+Every finite balanced lift of a rank-four label cube of half-side \(l\) with common jump and location bounds needs at least \(c\,l^{1/255}\) states over some label. The incidence graph cannot be quasi-isometric to any vertex-transitive graph. The physical support question remains open. The one-ended examples of Section 22 do not impose transitivity.
+\rd{NA, NE, NB, NC, RL2, RU, RQ, PF and the transport reviews.}
+
+\secpage{Two independent times and five observations}
+
+On the fixed product of two perturbed two-spheres from DCET 2.0, one band has 16 functions including the unit. The next complete band adds a single even eigenfunction. Both embed the four-manifold. At a rank-two time list the old and current status is
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Order} & \textbf{16 functions} & \textbf{17 functions}\\
+\midrule
+Through four & 2 or 3 & 2 or 3\\
+Through five & 3 & 3 or 4\\
+Through six or seven & at least 7 and finite & infinite\\
+Through eight or more & infinite & infinite\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{An arithmetic bound at every large radius}
+
+Choose an independent pair \(\tau,\tau\alpha\) on the list. For \(h=1,2\), let \(q,q'\) be consecutive continued-fraction denominators of \(\alpha\) with \(q\le D^{h/(h+2)}<q'\). Put
+\[
+     K_h(D)=\min\{D^{2h/(h+2)},
+                   [Dq(1+D/\log q')]^{h/(h+1)}\}.
+\]
+Here \(h\) is a spectral count exponent in energy units. At every fixed origin the following estimates hold for all sufficiently large \(D\) in every comparison.
+\[
+ \begin{array}{ll}
+      16\text{ functions, order five} & cD^2K_1(D),\\
+      17\text{ functions, order five} & cD^2K_2(D),\\
+      16\text{ functions, order six or seven} & cD^6K_1(D).
+ \end{array}
+\]
+The maximal power for the input rank at all scales occurs exactly under \(\log q'=O(q^{1+2/h})\) on successive denominators. This last equivalence concerns the input rank. It does not bound all other mechanisms generating support growth.
+
+\subsection{The remaining gap}
+
+The second bound can force cubic growth and no higher power. A method using only that particular input rank cannot exclude every three-coordinate comparison. In smooth dimension six the corresponding argument on three factors does force at least four coordinates through five for every rank-two list. The dimension of the source in that example is essential.
+\rd{RK, RK2 and the extension in the rank-two interpolation review. For the original metric see U4+, UC and O4 in DCET 2.0.}
+
+
+\secpage{What a three-dimensional comparison would have to hide}
+
+Consider the 17-function record of Section 25. Assume only an upper bound \(C(1+r)^3\) on support ball size about one point. Let \(U\) be the propagated pair isometry, \(\Pi=UU^*\), and \(\chi_r\) restriction to that ball. Put \(K_1(D)=\sqrt R\), so \(R^{3/4}\le D=o(R)\).
+
+\result{Theorem RL2.} For every sufficiently large \(R\) and every ordered product \(P_\omega\) of \(p\) steps, the decreasing singular numbers satisfy
+\[
+ e^{-C(D+p\sqrt R)}\le
+ s_{\lfloor cR\rfloor}\big((I-\chi_{aR})\Pi P_\omega\chi_{C_0D}\big)
+ \le e^{-c'p\sqrt R}.
+\]
+The constants are positive and uniform in the word. For \(p\ge D/\sqrt R\) the negative logarithm has exact order \(p\sqrt R\). If the product itself cannot reach the exterior, the same bounds hold with \(I-\Pi\). The two contributions then cancel there exactly.
+
+\subsection{Restrictions on the hidden space}
+
+Write \(H=\ker\Pi\). The essential spectrum of every \(P_i|_H\) must have positive logarithmic capacity. In particular it cannot be countable. For each independent pair of times one has
+\[
+   \inf_{\xi>0}\|(P_2^2-(P_1^2)^\xi)|_H\|_{\rm ess}>0 .
+\]
+The norm is distance to compact operators. Even the best exponent fails. The proof uses the measured exterior mass of an eigenprobe to bound arbitrary polynomials of the hidden operators from below. Small spectral windows also exclude ordered analytic identities with nonzero Taylor series, without commutation.
+
+\subsection{Which power of the generator would smooth the comparison?}
+
+If \(\log q'=O(q^2)\), let \(L_e\) be the generator restricted to the even-even sector. For every \(2<p<\infty\),
+\[
+ c(1-2/p)\le \inf\{s\ge0:U e^{-s L_e^2}\colon L^2\to L^p(\pi)
+                      \text{ bounded}\}\le C(p-2).
+\]
+The power two is sharp. Most even-even lines through energy \(X\) must retain at least \(\exp(-C\log^2 X)\) of their norm in an annulus of radius comparable to \(X^2\). These necessary conditions are compatible with the dimension lower bound. Existence remains open.
+
+\subsection{How many energies must a row see?}
+
+RMx gives a further restriction for every list of rank two. At unbounded radii \(R\), at least \(cR^3\) rows in a fixed-proportion annulus must each have nonzero entries at \(\exp(c\sqrt R)\) or more distinct energies in a common energy interval \([B^2/2,6B^2]\), with \(\log B\asymp\sqrt R\). The count survives any orthogonal change of row coordinates within that annulus. Under the denominator bound above this holds at every sufficiently large radius.
+\rd{RL2, RE, RCp, RM, RH, RPw and the final incidence argument RMx.}
+
+\secpage{Prescribed times through five observations}
+
+The fourth and fifth tensors determine the reached high pair space \(H\), the high parts \(z_{pi}\) of the products \(f_pf_i\), and the compressed multiplications \(A_p\). Write \(s_5\) for the least positive \(n\) passing the following signed test, with infinity permitted.
+
+\begin{itemize}
+\item Place a real isometry \(Q\) from \(H\) into a fixed number of slots per cell of \(\Z^n\). Each row meets at most a uniform finite number of energies.
+\item Require bounded symmetric matrices \(\Delta_p\) acting within cells with \(Q^*\Delta_pQ=A_p\).
+\item For one \(s>0\) find a bounded symmetric finite-propagation \(S\) and exponentially decreasing columns \(d_{pi}=d_{ip}\) with
+\[
+      SQ=Q e^{-sL}|_H,\qquad Sd_{pi}=Qe^{-sL}z_{pi}.
+\]
+\end{itemize}
+
+\result{Theorems CT and CP.} Partition the ordered active high energies into consecutive groups of uniformly bounded size and diameter at most one. Require adjacent groups to have gap \(\ge c e^{-C\lambda}\), with \(\lambda\) the first energy of the lower group. Internal gaps are arbitrary. At a prescribed finite list of rational rank \(r\), under the conditional law below,
+\[
+                 \min(r,n_5)=\min(r,s_5).
+\]
+Every passing integer gives a realization at that list. Below rank, the converse is forced. Equality of truncated minima generally says less when both reach \(r\).
+
+\subsection{The local probability input}
+
+CL constructs an exact finite probability law at the half-times with rare large observed values in each signed coordinate direction, prescribed low third moments and reversible steps annihilating the residual observed products. A sufficient condition is that no nontrivial real combination of the unordered centered-letter products lies in any positive heat range. Other cases are covered by CE and CA. With one centered first mode the dimension formula needs only the group hypothesis.
+
+\result{Theorem C1.} On a line even that hypothesis disappears. For the simple first cutoff and any \(r\ge2\), \(n_5=1\) exactly when \(s_5=1\). For several letters the conclusion holds with the half-time law. Intervals let one transport local cancellations without dividing by the least spectral gap.
+\rd{DCET 2.0, D2. Current volume, CL, CT, CP, C1, CI and the corresponding audits.}
+
+\secpage{Scalar values and a dimension test using weights}
+
+\result{Theorem AE.} Let \(f\) span the first positive eigenspace, with energy \(\lambda\), zero mean and unit norm. Fix the complete first band and any finite nonempty list of times. The following two alternatives exhaust the possibilities.
+
+\begin{enumerate}
+\item If \(f^2\) has finite spectral support with all energies other than \(0,\lambda\) strictly above \(2\lambda\), the absolute observed value is uniformly bounded across all comparisons through four.
+\item Otherwise every prescribed finite set of real values occurs in a single comparison through five at that list. The dimension can be chosen independently of the requested values.
+\end{enumerate}
+
+Equality at \(2\lambda\) belongs to the second case. The third moment may have either sign. For the bound, expand \(P^jg^2\) at a point near the supremum of the mark \(g\). A finite Vandermonde inverse bounds all coefficients by \(C(1+\|g\|_\infty^2)\). Jensen gives \(P^jg^2\ge e^{-2j t\lambda}g^2\). If the suprema diverge, divide by their squares, pass to a subsequence and let \(j\) grow. All surviving terms decay too fast. The converse needs positive simultaneous realization, including the resonant case.
+
+\subsection{A common comparison over a compact time interval}
+
+For the general pair record let \(w_\lambda^2=\sum_{p,i}\|P_\lambda z_{pi}\|^2\) and \(B_{\lambda\mu}^2=\sum_p\|P_\lambda A_pP_\mu\|_{\rm HS}^2\). Write \(D_n(v)\) for \(\#\{j:v_j>e^{-s}\}=O((1+s)^n)\) at \(s\ge0\).
+
+\result{Theorem CE6, a special case.} Suppose the off-diagonal support of \(B\) lies on a bounded-degree graph of uniform subexponential growth. For any fixed infinite subset of a compact positive interval,
+\[
+                  n_5=\min\{n\ge1:D_n(w)\}.
+\]
+The sufficiency construction works on the entire interval with common positive semidefinite commuting steps. For a prescribed finite list the same equality holds after truncation at its rank. The general version uses bounded \(B\), counts of \(w_\lambda B_{\lambda\mu}\) and a norm approximation by bounded local families of unit vectors.
+
+The distinction between weighted and unweighted incidences matters. CG gives a counterexample for a smooth positive kernel with a different generator. The Laplace case remains separate.
+\rd{AE, CE4, CE5, CE6, CG and the predecessor D3.}
+
+\secpage{Compact multiplication errors on a flat torus}
+
+Use the full record with a common complete band containing the real and imaginary parts of all basis characters. The reached space is the whole smooth \(L^2\). For its isometry \(U\) impose in addition that
+\[
+                         M_{g_p}U-UM_{f_p}
+\]
+is compact into the entire microscopic Hilbert space for each letter. For a positive definite quadratic form and a finite list of rank \(r\), DCET 2.0 gives
+\[
+                 d+(2d+1)r\le n_*\le d+(2d+1)r+2 .
+\]
+At \(d=4,r=1\) this is \(13\le n_*\le15\). Graph growth of degree fourteen by itself does not supply a placement in fourteen coordinates.
+
+\subsection{A necessary alternative in the critical dimension}
+
+At one time set \(m=3d+1\). In a local Laurent presentation the exponent of a term has time, frequency and central coordinates \((b,v,w)\). Choose \(\xi=ab+\ell(v)\) with \(|a|\le1\) and \(\max_i|\ell(e_i)|=1\). Write \(W_y\) for the width of a row under \(\xi\). Project its leading exponent onto \((b,\ell(v),\ell(w))\) in a common time-first order. Measure relative jumps \(D\) of these projected leaders in the right-invariant Carnot distance.
+
+For each eligible large test ball of radius \(R\) in dimension \(m\), at least one of the inequalities holds with a uniform \(c>0\),
+\[
+      \#\{y:W_y>cR\}\ge cR^m,\qquad
+      \#\{y\to z:D(y,z)>cR\}\ge cR^{m-1}.
+\]
+Under a bounded left-ratio assumption, nearly all horizontal convex hulls must have inradius exceeding any given \(o(R)\). In dimension \(m+1\), with boundedly many projected positions and nonzero slope, the summed squared jumps of the packet incidences, truncated at \(R^2\), are at least \(cR^{m+1}\log R\).
+
+\subsection{A restriction on grid formulas}
+
+On positive-density boxes the joint equations for the transition and the phase-weighted transition preclude quotients of fixed-length exponential sums with polynomial coefficients of degree \(o(R)\) and vanishing error density. Both arrays matter. There is no such restriction here on transition probabilities alone.
+\rd{CS in DCET 2.0. CF, CA, AC, CZ, CW, RA, RG, the exponential obstruction and XA.}
+
+\secpage{Unitary equivalence of all multiplication operators}
+
+Fix a smooth embedding \(x=(x_i)\) of \(M\). Require the root to represent \(1\), the bounded commuting matrices to represent multiplication by the \(x_i\), and the positive self-adjoint matrix to represent \(L\) with its domain. Each of these operators has finite propagation, with finite site dimensions and all finitely supported vectors in the generator domain. Matrix entries may have either sign. General functions act by the joint spectral calculus. No pointwise identification of the sites is required.
+
+\subsection{Two costs of representing the same continuum}
+
+Let \(q\) be the algebraic independence rank of the unital real algebra generated by \(x\) and closed under \(\Gamma\). With \(O((1+R)^\beta)\) states per site at normalized radius \(R\) in \(n\) coordinates, the previous theorem gives
+\[
+       \min(n+\beta)=q.
+\]
+For finite \(q\) a half-line of blocks attains it. This alone does not give a scalar presentation in dimension \(q\).
+
+Let \(E(R)=\|P_RLP_R\|\), with \(P_R\) the projection onto all states in the physical root ball of radius \(aR\). The new theorem gives
+\[
+         E(R)\ge c R^{2q/d}
+\]
+for finite \(q\), and growth faster than every power for infinite \(q\). Indeed words supply independent vectors in a controlled ball and the Weyl count bounds their Rayleigh quotients from below in the maximal direction. A presentation with \(E(R)=O(R^2)\) exists precisely when \(q=d\), with variable site sizes allowed. Even the weaker condition \(o(R^{2+2/d})\) forces that equality. At higher ranks the pair \((d,q)\) does not in general determine optimal energy growth.
+
+\subsection{A scalar answer for every full lattice on a flat torus}
+
+Take the basis phases and any further finite list of trigonometric polynomials. With exactly one state at every point of \(a\Z^n\), the possible dimensions and optimal energy growth are
+\[
+                 n\ge d,\qquad E(R)\asymp R^{2n/d}.
+\]
+The construction distributes Fourier states with both radial bounds and then uses local rotations. For a general system with finite scalar minimum \(m\), the intrinsic dimensions of its scalar support graphs include every integer at least \(m\), even without adding states.
+\rd{UD1 and UD2 in DCET 2.0. LD, LT, LS and LA in this volume.}
+
+\secpage{A sharp threshold for the nearest-neighbor dual}
+
+Assume the real embedding span with constants includes the components of \(s\) unit-modulus Laplace eigenfunctions \(U_j\). Suppose no nonzero Laurent polynomial in these phases vanishes identically. Let \(W_R\) be the complex span of words through length \(R\) in the embedding multipliers and \(L\) applied to \(1\), and write
+\[
+          h_s(R)=\#\{p\in\Z^s:|p|_1\le R\}.
+\]
+
+\result{Theorem LP4.} The following three conditions are equivalent.
+\begin{enumerate}
+\item \(\liminf_{R\to\infty}\dim W_R/h_s(R)<3/2\).
+\item \(d=s\), the phase map is a diffeomorphism onto the angular torus, the volume is Haar, and the cometric entries and all embedding functions have frequencies only in \(\{0,\pm e_1,\ldots,\pm e_s\}\).
+\item A full complex scalar dual exists on \(a\Z^s\) with joint support precisely the nearest-neighbor edges.
+\end{enumerate}
+
+Then \(\dim W_R=h_s(R)\) for every integer \(R\). Otherwise it is at least \(\tfrac32 h_s(R)-O(R^{s-1})\). Four-dimensional data attain the factor \(3/2\). The proof counts new functions from independent products, Fourier widths and pole orders. A leading-coefficient argument controls poles lying on just one algebraic sheet. It requires no initial rank assumption on the phases.
+
+\subsection{The first curved case}
+
+Up to dimension three the axial cometric is constant. In dimension four elliptical shears are possible. For the circular case let
+\[
+     g^{-1}=I+\rho(e_1v^T+ve_1^T),\qquad
+       v=e_2\cos\theta_4+e_3\sin\theta_4,\quad |\rho|<1 .
+\]
+The unit and eight angular components are exactly the complete band through energy one if and only if \(|\rho|<r_*\), where
+\[
+                     0.9526580<r_*<0.9526581 .
+\]
+At equality eight additional real dimensions enter. Thus a curved four-torus admits a full scalar local dual in four coordinates. For a nonzero shear in this band range the aspherical theorem excludes every finite-dimensional all-order stochastic realization in the high-rank regime. These outcomes concern different preserved operations.
+\rd{LE, LV, LP4 and the pole audit. The explicit threshold is AE3 in the extremal audit.}
+
+\secpage{A dynamical test at singular geodesics}
+
+Let the gradient algebra have full differential rank somewhere. The all-order record at high rank constrains the complete geodesic flow \(G^t\) on the unit bundle, including geodesics along which the measurements never have full rank.
+
+\result{Theorem GU.} For one pair of constants \(B,C\), independent of the initial state and of time,
+\[
+     \sup_{w\in SM}\|d_wG^t\|\le C(1+|t|)^B\qquad (t\in\R).
+\]
+Every fixed derivative order admits its own uniform polynomial bound. Thus the topological entropy vanishes, and every periodic geodesic has all its multipliers on the unit circle. Distinct initial states cannot approach one another at equal times faster than every inverse power, even along a subsequence.
+
+\subsection{Why the bound remains uniform}
+
+On the analytic finite cover, the measured gradient expressions along trajectories solve constant-coefficient equations whose coefficients depend analytically on the initial state. The roots are imaginary. Triangularization bounds any fixed jet by a polynomial uniformly through collisions. A general measured eigenfunction can require division by a power \(A\) of a gradient Gram determinant, which may vanish all along the trajectory.
+
+Stratify states first by the least initial derivative order at which \(A\) is not identically zero as a signal, then by the maximal rank of invariant first and second jets along the orbit. These conditions give a finite chain of closed analytic sets. Off the preceding closed set, signal estimates and the \href{https://encyclopediaofmath.org/wiki/Lojasiewicz_inequality}{analytic distance inequality} bound the inverse jet determinants at two nearby times by a polynomial in the time and reciprocal distance to that set. A frozen invariant function with zero derivative and Hessian equal to the metric then controls the position differential. Two positions recover velocity.
+
+Near a preceding set the proof changes. Along its orbits the full variational matrices have polynomial bounds by induction. Liouville volume gives the same for the inverse matrices. Variation of constants for successive unit-time maps transfers the bound to a neighborhood of inverse-polynomial radius. These two regions exhaust the next set, giving the uniform result in finitely many steps.
+
+\subsection{Scope}
+
+At a fixed finite list of rank \(r\), an unstable orbit rules out \(n<r\). At infinitely many times with one jump bound, it excludes every finite dimension. The converse is open. The proof gives no optimal exponent.
+\rd{GD and GD3, GU, AQ and the analytic recurrence review AC.}
+
+\secpage{Which dimension is determined in dimension four?}
+
+For the square four-torus use its complete first band, of dimension nine including the unit. The same input has the following answers when different operations must be represented.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{.685\linewidth}p{.25\linewidth}@{}}
+\toprule
+\textbf{Requirements} &\textbf{Least \(n\)}\\
+\midrule
+Five observations at a prescribed finite list & \(1\)\\
+Every finite length at a common infinite subset of a compact positive interval & \(5\)\\
+Every length at one time, with compact multiplication errors & \(13\), \(14\) or \(15\)\\
+All coordinate multiplications and the raw Laplacian by a scalar local unitary dual & \(4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first entry follows from finite spectral support of the pair space and cubature at fixed finite order. The second uses the full-rank aspherical classification. The third comes from the separate compact-error problem. The last uses Fourier multiplication and the dimension lower bound. Each comparison keeps positive spacing. Enlarging the ambient dimension by unused coordinates is always possible for the separated-subset convention.
+
+\subsection{The most consequential open steps}
+
+\lead{General geometry.} Does existence at full rank always force a realization in \(d+1\) coordinates? The one-step and two-step tests resolve large classes. A remaining issue is to convert convex decompositions of projected multiplication directions into simultaneous symmetric local lifts when multiplicities grow and the frame has large excess.
+
+\lead{Short records.} A three-coordinate construction for every rank-two five-observation record in dimension four, or a single example excluding all such constructions, would settle the remaining maximum. The estimates in Section 26 test both proposed constructions and stronger impossibility arguments.
+
+\lead{Critical placement.} The gap between polynomial volume and exact placement matters at the endpoint. A single-valued selection of locations for frequencies can fail even when a signed transfer survives. The next test should allow several sheets and control their cancellations.
+
+\rd{The reading guide and checkpoint identify the proof files, hypotheses, reviewed results and exact restart questions.}
+
+
+
+\secpage{Smooth splitting from one regular point}
+
+Assume a smooth tuple of \(d\) functions has full rank somewhere and uniformly bounded numbers of real frequencies on every geodesic. By H this follows from the all-order high-rank comparison with a single full-rank point of the gradient algebra. A geometric argument now works without any further reference to the stochastic steps.
+
+\result{Theorem GC.} Pass to a connected finite cover with fundamental group \(\Z^b\). Every nonzero real class of degree one has a unique smooth closed representative of least supremum norm. It has constant pointwise norm and its metric dual generates a smooth compact torus action. A further connected finite cover is diffeomorphic to
+\[
+                          \T^b\times N,
+\]
+where \(N\) is closed and simply connected. For a possibly different metric the universal cover is isometric to \(\R^b\times N\), and the original tuple retains its bound on the number of frequencies along geodesics.
+
+\subsection{Recovering the action at singular points}
+
+Write \(V\) for the unit calibrated field, \(\phi_t\) for its flow and \(a\) for the determinant of the coordinate gradient Gram matrix. A volume argument and the Jacobi equation make the frequencies along \(\phi_t\) independent of the starting point on each of finitely many regular pieces. Symplectic invariance closes finite-frequency functions under Poisson brackets, so this conclusion holds also for each fixed gradient expression.
+
+For every fixed \(k\) one can clear powers of \(a\) so both
+\[
+       a(\phi_t x)^m,\qquad
+       a(\phi_t x)^m\|\nabla^k\phi_t(x)\|^2
+\]
+belong to fixed finite-dimensional trigonometric spaces. Normalize the first by its supremum before estimating the ratio at two nearby times. A fixed interpolation matrix bounds the second in the same normalization. Recovering velocity from the two positions bounds derivatives on the regular pieces. Linear lower growth of vertical Jacobi fields then forces derivatives of \(V\) to extend continuously across the singular set at every order.
+
+\subsection{What averaging preserves}
+
+Averaging the cometric over the action makes \(V\) parallel. Each original signal retains its term bound by decomposing it into the frequencies of the fast action and counting the surviving terms. AGC strengthens the construction to a single average for almost every period class. The original Laplace eigenfunction equations need not survive this operation.
+\rd{GC, the two independent calibration reviews, AGC, GCA3, AS, HS1 and RA.}
+
+\secpage{The whole orbit and its linearization}
+
+The regularity obstruction in Section 32 has an orbitwise refinement. Continue with the high-rank comparison and assume one point of full gradient rank. The geodesic under examination can stay entirely inside the singular set.
+
+\result{Theorem AG3.} The closure of every unit geodesic state orbit is an embedded isotropic analytic torus. The flow there is a dense translation. For two distinct starting states the infimum of their synchronous distances over all real times is positive. This bound can depend on the pair.
+
+\subsection{Recovering phases on a singular trajectory}
+
+For an invariant finite spectral sum \(h\) on the cover choose a gradient expression \(A\) clearing its denominators so \(Ah\) is also a gradient expression. Let \(j\) be the least order of an initial-state derivative of \(A\circ\pi G^t\) not identically zero in time. On the full cotangent bundle contract that order-\(j\) tensor against the corresponding tensor for the \(j\)-th geodesic derivative of \(A\), using \(j\) Poisson tensors.
+
+Symplectic invariance evaluates the contraction at the target as \(j!\|\nabla^j A\|^2\). Replacing the first input by \(Ah\) multiplies the result by \(h\) at that target. Both are bounded exponential polynomials, hence trigonometric sums. The ratio extends across zeros on the whole phase torus by analytic continuation in a short time variable. The resulting quotient trajectories lift through a finite isometric group. Minimality makes the stabilizer constant on each closure.
+
+\subsection{A sharper restriction on Jacobi data}
+
+On a fixed lifted orbit the linearization admits a real nilpotent symplectic Lie algebra generator \(N_w\) with
+\[
+           \|d_wG^t v\|\asymp_w\|\exp(tN_w)v\| .
+\]
+Consequently a nonzero Jacobi datum has the same integer growth power \(0\le j\le 2d-1\) in both time directions. The norm includes the field and its covariant derivative together. The constants can depend on the orbit. Splitting off the two radial directions lowers the upper bound to \(\max(1,2d-3)\). For an orbit closure of dimension \(s\) one also has \(j\le 2(d-s)+1\). In dimension four this gives five in general and three if \(s=3\).
+
+On calibrated graphs and on orbits visiting a regular point the growth is at most linear. The general linear bound on wholly singular trajectories remains open. An analytic phase representation of the derivative may use a larger torus than the orbit itself.
+\rd{AG3--AG6 in the geodesic review, AN1--AN2, GD and GU.}
+
+\secpage{A sharp jump bound at every observation depth}
+
+Fix a complete nonconstant heat band on a flat torus. Let \(s\) be the rank of the lattice subgroup generated by its frequencies. This section uses \(N\) for observation depth and \(n\) for the number of discrete coordinates. Fix one numerical positive step or an entire compact interval of positive steps. Allow every nonempty mixed composition as a gap, with the exact closed cutoffs.
+
+\result{Theorem AP.} Let \(J_{N,n}\) be the infimum, over comparisons through \(N\) observations, of the largest jump divided by the fixed positive spacing. Then
+\[
+ \boxed{J_{N,n}\asymp
+  \begin{cases}
+      N^{s/n-1} & n<s,\\
+      (1+\log N)^{1/s} & n=s,\\
+      1 & n>s .
+  \end{cases}}
+\]
+One construction attains the optimal orders simultaneously for jump, number of sites \(\asymp N^s\), and diameter in spacing units \(\asymp N^{s/n}\). The finite models have commuting positive semidefinite steps. The constants in the upper estimates may depend on the prescribed interval.
+
+\subsection{Why the logarithm is necessary}
+
+Work in the inner part of the finite Fourier space reached through half the observation depth. Products of \(O(\sqrt N)\) letters and steps returning to zero frequency displacement distinguish the relevant initial frequencies. Interpolation recovers the same unit vector from every sufficiently large local ball. Further words then give a common space of dimension at least \(cR^s\) in every ball of radius \(R\) over a range of scales.
+
+Each merger of smaller cells into one larger cell loses rank because the child spans contain that same space. In dimension \(s\) every geometric scale contributes a comparable deficit. There are order \(\log N\) usable scales. Packing therefore requires \(J_{N,s}^s\gtrsim\log N\). A finite construction with nested cells and cyclic addresses attains this cost.
+
+\subsection{Scope beyond tori}
+
+AO proves the lower bound for all compact connected normal homogeneous effective quotients, with \(s\) their dimension. It is uniform over the choice of a single positive step. The matching upper bound extends when the indicated eigenfunction labels have bounded multiplicity and uniformly bounded changes under observed products. Such labels are an additional hypothesis in general.
+\rd{AP in the finite-patch review and AO in the finite-depth review.}
+
+\end{document}

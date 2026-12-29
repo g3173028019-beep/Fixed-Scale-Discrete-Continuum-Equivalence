@@ -1,0 +1,110 @@
+\chapter{DMP. Audit and reduction of the dyadic packet test}\label{ch:dual_review_mp}
+
+\textbf{Verdict.} The frequency comparison \hyperref[ch:lead_scale]{SC} and the equivalence \hyperref[ch:lead_packets]{MP} pass in their stated regimes. In MP one may omit both (MP2) and (MP3). Section 2 below constructs them from the sparse packet frame and (MP1). This reduces the unknown data to the packet frames and the two types of short relations. The proof still needs common arity and exponential cost bounds on the null certificates. No assertion of a finite decision procedure or a prescribed early-time construction follows.
+
+\section{1. The two spectral scales}
+
+The assumptions of SC give the analytic finite cover and regular-sheet description of \textit{AQ} by the spanning theorem \textit{SV}. On that cover the construction in \textit{AT §2} selects a finite tuple of gradient expressions \(F\) having a regular value in the following sense. The fiber of one \(F(o)\) consists of a single orbit under the finite group, and the \(d\) chosen entries \(u_i\) are coordinates around each of its points. The extra nonvanishing derivative product included in that tuple is important: every other point in this fiber is automatically on the same regular locus. Polynomial identities over the \(u_i\) and the simple-root derivative condition identify the same local cometric and letter germs. Thus one has a common analytic chart, with the same \(u\)-values, on all the finitely many translated copies. It suffices to use this one orbit, with no global separation condition.
+
+The exponential lower bound on the \(L^2\) norm on a fixed neighborhood can also be deduced using the analytic continuation estimates of \hyperref[ch:uv_ore]{QV §2}. For a normalized real eigenfunction of frequency \(\le R\), the sup norm on a fixed small complex coordinate disk is at most \(e^{C R}\), uniformly over the entire eigensphere. On the real manifold the derivatives through order one have a polynomial bound in \(R\) by elliptic regularity. The real doubling estimate on a chain of finitely many overlapping small balls from a global maximum forces a supremum \(\ge e^{-C' R}\) in the chosen interior ball. The derivative estimate gives the lower integral estimate in a slightly larger fixed neighborhood. The number of balls, the derivative constants and all radii are chosen independently of the eigenfunction. These steps are exactly the compact analytic estimates stated in SC.
+
+The Taylor polynomial of degree \(m\) in the \(u_i\) has uniform errors bounded by \(e^{A R-\gamma m}\) on small chart copies around the orbit and sup norm at most \(e^{A R+B m}\) globally. The polynomial factor from counting monomials is absorbed by shrinking the radius ratio and increasing \(B\). Pick the separating weight \(b=1-c|F-F(o)|^2\) first. For a fixed choice of these copies \(D\), \(b\le e^{-\sigma}\) off \(D\) by compactness. Choose \(L_0\sigma>B+\gamma\), then a fixed smaller neighborhood \(U\) on which \(b^{L_0}\ge e^{-\gamma/2}\), then the lower mass exponent \(C_U\) and finally \(m=\lceil C_0 R\rceil\), \(C_0\gamma/2>A+C_U\) with room for \(R\ge1\). In the integral of \(f b^{L_0m}p_m\) the approximation error on \(D\) and the entire outside term have total magnitude at most \(2e^{A R-\gamma m}\), whereas the main term is at least \(e^{-C_U R-\gamma m/2}\). There is no sign cancellation for this main term. Every fixed generator used in this polynomial belongs to a fixed differential word span by the double commutator. On the finite spectral vectors one can apply arbitrary powers of \(L\) without increasing projected letter count, by the definition of the half spaces. Thus the polynomial test uses \(O(R)\) letters. The half spaces split by energy, so excluding any nonzero real orthogonal eigenfunction in each whole eigensphere proves the inclusion (SC1). A partial-rank projection onto each energy would not have sufficed, which is why uniformity over normalized eigenfunctions was checked above.
+
+For the reverse inclusion under bounded overlap, \(F_B=\operatorname{ran}B^*\) span the input energy. Indeed a vector orthogonal to all of them is killed by every centered multiplier, impossible by unique continuation of a nonconstant eigenletter and continuity of the vector. Each vector in a single \(F_B\) reaches only the bounded list of nonorthogonal blocks. After projection its image belongs to one of the opposite spaces \(F_{B'^*}\). Thus each fixed differential word has bounded energy output on a spanning family, even for arbitrary rank of \(B\). Projecting one step along any prescribed path requires interpolation only on the bounded list at that step, so its action from the unit is a linear combination of differential words of length \(O(1+k)\). The local algebraic coefficient degrees and common denominators in \textit{V §4} apply uniformly. The possibly very large interpolation coefficients do not change those degrees. There are finitely many paths to a fixed depth by the same branching argument. Each \(W_k\) is finite dimensional and split by energy. The valency and Cauchy argument giving (QV5), checked also in \hyperref[ch:dual_audit_qv]{DQV §3}, now bounds every frequency there by \(C(1+k)\). This proves (SC2), without an assumption on lower spectral gaps. Applying one letter to \(H_\lambda\subset W_{\lceil C(1+\sqrt\lambda)\rceil}\) and projecting, then applying (SC2), gives one side of (SC3). Adjunction supplies the reverse comparison. The counting assertion follows by the two inclusions and the finite-cover Weyl estimate in AQ.
+
+\section{2. The positive covariance conditions are automatic}
+
+\textbf{Theorem DMP.} In \hyperref[ch:lead_packets]{MP}, for full rank somewhere and uniformly bounded individual block rank, the following suffice and are necessary for existence of a finite-dimensional free high-rank comparison.
+
+\begin{itemize}
+\tightlist
+\item
+  Test 1 of \hyperref[ch:lead_sparse]{SG} holds.
+\item
+  For the chosen dyadic packets there are real packet Parseval families with uniformly bounded feature supports and polynomial cardinalities satisfying
+\end{itemize}
+
+\ResearchDisplay{}{%
+DG-GD\equiv0,\qquad R A_p\equiv Y_p
+                               \quad\text{for every }p .
+}
+
+The relation costs and arities are exactly those of MP. No unknown marked matrix, scalar mark, or factorization of its ordinary and marked covariances has to be tested.
+
+\textbf{Proof of the reduction.} Write \(U\) for the blockwise synthesis of the packet families, with columns \(v_a\), and \(B\) for the formal matrix with columns \(b_a\) of MP. These are bounded operators on their counting Hilbert spaces since \(U U^*=I\) and the formal \(b_a\)\textquotesingle s have disjoint supports of uniformly bounded cardinality. In particular
+
+\ResearchDisplay{}{%
+VB=U,\qquad G=BB^*,\qquad R=BU^* .
+}
+
+The formula \(VB=U\) is understood on individual finite packets, regardless of the norm of an unweighted full formal synthesis. Choose
+
+\ResearchDisplay{}{%
+K_p=U^*A_p U,\qquad B_p=B K_p B^*=R A_p R^* .
+}
+
+These real symmetric blocks vanish between nonincident packets and meet (MP3), since the second relation of (MP1) may be multiplied by \(R^*\) on the unrestricted leg. This costs at most a polynomial factor per packet, by the formal dimension bound and bounded entries. It remains to realize (MP2) with bounded marks.
+
+For a real matrix write absolute values entrywise. Define \(H_{ai}=|\langle v_a,r_i\rangle|\) and let \(k\) be the common feature-support bound. Every row has at most \(k\) entries and every column has squared sum one by Parseval and the normalization of each singular feature. For finitely supported \(u\),
+
+\ResearchDisplay{}{%
+\|Hu\|_2^2\le k\sum_{a,i}H_{ai}^2|u_i|^2=k\|u\|_2^2 .
+}
+
+Let \(S_p\) denote the symmetric weighted reversal matrix of the singular expansion for \(A_p\), one nonzero entry of modulus \(|\sigma_i|\) in each participating row and column. Its absolute matrix has norm bounded by \(\|A_p\|\). Consequently
+
+\ResearchDisplay{}{%
+|K_p|\le H |S_p| H^*,\qquad
+               \|\,|K_p|\,\|\le k\|A_p\|.
+}
+
+This is a norm bound on the entrywise absolute matrix, not inferred from the norm of \(K_p\) alone. It is uniform over all packet heights with no use of any inverse singular value.
+
+Put \(H_0=\sum_p|K_p|\) and choose a constant \(C>\|H_0\|\), for instance \(1+k\sum_p\|A_p\|\). There exists a strictly positive sequence \(w\in\ell^2\) with \(H_0w\le Cw\). Use \(w=\sum_{j\ge0}(H_0/C)^j w_0\) for any strictly positive square-summable \(w_0\). No estimate on \(w_a^{-1}\) is required.
+
+For every nonzero off-diagonal entry \(x=(K_p)_{ab}\), \(a<b\), use the two formal columns
+
+\ResearchDisplay{}{%
+c^\pm=\sqrt{\frac{|x|}{2C}}\left(
+                    \sqrt{w_b/w_a}\ b_a
+                       \ \pm\sqrt{w_a/w_b}\ b_b\right)
+}
+
+with opposite mark vectors \(\pm C\operatorname{sgn}(x)e_p\). Their ordinary covariance has diagonal costs \(|x|w_b/(Cw_a)\) and \(|x|w_a/(Cw_b)\) on \(b_a b_a^*, b_b b_b^*\), with no cross term. Their marked covariance for \(p\) is exactly \(x(b_a b_b^*+b_b b_a^*)\). For a diagonal \(x=(K_p)_{aa}\ne0\), use the column \(\sqrt{|x|/C}\ b_a\) with mark \(C\operatorname{sgn}(x)e_p\). The total diagonal cost at index \(a\) is precisely \((H_0 w)_a/(Cw_a)\le1\). Fill the remaining budget by a single unmarked multiple of \(b_a\). Thus every individual coefficient has absolute value at most one. Only incident packet pairs occur, and polynomially many columns touch a packet by the boundedly many incident packets of comparable height and the polynomial frame sizes. This proves (MP2) with exactly the prescribed covariance \(G\). The construction is derived after choosing the frames and is not an extra condition on their finite tests. The remainder of MP therefore proves the equivalence as stated. \(\square\)
+
+In particular the left and right tensor congruences can be studied through \(DG-GD\) and the one-leg column tests for \(RA_p-Y_p\) alone. There is no requirement that the matrices \(A_p\) commute with the heat in these steps.
+
+\section{3. Necessity of the remaining relations}
+
+A genuine comparison supplies the frame with rows \(w_x\) in symmetric counting coordinates. Under its high-rank assumption positive-time interpolation bounds the number of occupied energies per row. Applying a centered letter to each spectrally projected row costs bounded radius on row spans by the adjoint positive-gap identities. Thus the number of blocks where this projected row is nonzero is bounded, and each such block contributes at most its bounded rank many features. Test 1 follows by repeating for two observed letters, taking a spanning family of projected rows at each energy. Componentwise singular bases in \hyperref[ch:hom_relation]{HR} preserve the address property: the singular decomposition of each initial rank-\(\le s\) block uses only connected components of its bipartite matrix support in the old AM bases. Each component has diameter at most \(2s\) in that graph. Therefore all new nonzero Gram and reversal edges are in a bounded power of the old graph. The same reasoning applies to diagonal blocks by symmetric diagonalization.
+
+Project the rows to a packet and group by their bounded supports. In one group let \(Q=\sum_x w_{xP} w_{xP}^*\). Its range has bounded dimension because the feature pairing map is injective and the common support has bounded size. For each positive eigenvalue \(\tau_i\) and unit eigenvector \(e_i\) of \(Q\), choose \(v_i=\sqrt{\tau_i}\,e_i\) and \(\rho_{xi}=\langle w_{xP},e_i\rangle/\sqrt{\tau_i}\). Within the group,
+
+\ResearchDisplay{}{%
+\sum_x\rho_{xi}\rho_{xj}=\delta_{ij}.
+}
+
+There are polynomially many possible support lists in each packet. Thus one gets the required Parseval family and a bounded number of coefficients for each row, with sum of squared norms over \(x\) equal to the packet family size. This calculation is independent of the smallest eigenvalue of \(Q\).
+
+The dyadic packet bump selectors of MP come from the polynomial gaps around their endpoints and the bounded-radius identities in \textit{F4}. The coefficients after reparametrization by \(z=e^{-s\lambda}\), including division by \(z^2\) and the extra energy factor, incur at most \(C e^{C h_P}\) for every fixed number of derivatives because both sides of the packet are on comparable scales. The initial packet and collisions interior to a packet do not affect this estimate. In the adjoint of \(S_Q D_p^{\rm obs}J=J\Pi_Q A_p\), the selector acts on the initial packet of the smooth product. Projecting to \(P\) gives exactly the second formula of (MP4). The first formula and its energy-weighted version give \(DG-GD\) by symmetry after taking the two tensor orientations. For \(B^0_{p,PQ}\), moving the selector of \(Q\) from the second leg to the first gives \(Y_p R_Q^*\) on the indicated blocks, modulo the allowed null terms. Contracting the second leg with synthesis and a physical input gives \(Y_p u\), since \(V R=I\). Moving instead the selector \(S_P\) before the physical contraction gives \(R_P A_p u\). All remaining terms are short nulls, with the sum of absolute costs bounded by multiplying the square-sum bounds of (MP4) and (HR5) through Cauchy--Schwarz. Fixed arity and finite packet dimensions give a closed cone of certificates with bounded costs by the finite convex reduction of HR. These are the two unmarked relations required by Section 2. The matching-color proof of (MP2) in MP is valid as well.
+
+\section{4. Sufficiency, including the null lifts and infinite copy layers}
+
+The completion in (MP5) preserves \(G'V^*=R\) exactly since \(VW=0\), where \(W=I-RV\) in that formula. The block congruence by \([B,I]\) gives \(G/2+\tau_P^2 WW^*\) with off-diagonal signs as written. After rescaling the lower block, taking \(\tau_P\) inverse polynomial with a sufficiently small fixed prefactor leaves each diagonal controlling its absolute off-diagonal row sum even after reserving half the lower identity. Splitting each off-diagonal pair with equal diagonal charges gives bounded column supports and coefficients. The reserved singleton columns have inverse-polynomial sizes and may be split symmetrically among the marks without changing the marked covariance.
+
+The divided difference for the heat is bounded by \(t e^{-t\min(\lambda,\nu)}\) for unequal energies. Projecting the two legs to energy components before applying these scalars preserves the separate nulls and incurs only polynomial overhead. Thus \(D_tG-GD_t\equiv0\) with (MP7). Contracting the right leg with \(V^*\) gives \(D_t R-RT\) with nulls only on the left. Hence \(C_t=D_tW-WD_t\) has the same one-sided property, and \(C_tW^*-W C_t^*\) yields the required relation for \(WW^*\). In the four types of (MP6) a particularly simple check uses the canonical choice from Section 2:
+
+\ResearchDisplay{}{%
+B_p=R A_p R^*,\quad V B_p=A_pR^*,\quad
+                         B_p V^*=R A_p .
+}
+
+The lower-right block becomes \(Y_p T A_q R^*\equiv R A_p T A_q R^*\), whose transpose is the interchanged block. The upper-right and lower-left likewise reduce to \(R T A_q R^*\) and \(R A_p T R^*\). No illegal operator needs to act on a formal null leg. Each cost carries one actual heat factor and only boundedly many steps between incident packets, hence is exponentially decreasing on the high blocks after taking \(t\) large. Low blocks carry only finite constants at a fixed \(t\).
+
+The right inverse \(I_0\) built from the marked and unmarked singleton columns satisfies \(F I_0=I\) on the formal tensor factors. The matrix \(T_0=Z^*I_0^*\) therefore satisfies \(T_0 F^*=Z^*\). With \(P=I_0 F\), \(P T_0 P^*=I_0 F Z^* I_0^*\) and \(P T_0^*P^*=I_0 Z F^*I_0^*\). The skew difference from this sandwich is a sum of terms using a column of \(I-P\) in one leg. Such columns have uniformly bounded support, are exact nulls of \(F\), and have polynomial sizes. The sandwich itself is a sum of short physical nulls by (MP6), as each lift of a formal coordinate uses only boundedly many singleton columns. Transposing the left-null terms with the sign of the skew part gives \(T_0-T_0^*=A-A^*\) where the rows of \(A\) are sums of short physical nulls. For clarity a factor \(1/2\) is used when skew-symmetrizing a decomposition of a matrix already skew-symmetric. This procedure needs no sparsity of the total number of terms in a row of \(A\) beyond a polynomial count in the comparable packet heights.
+
+For every nonzero \(T_0(z,y)\), the singleton target \(y\) uses only a matched subset of the anchors of \(z\). Its target on an unmarked component is a formal coordinate already present. For a marked component the target is a single reversed feature. It lies within bounded displacement of a feature active on an input formal coordinate, or of a Gram neighbor followed by reversal in the case of an input feature. Thus no target requires simultaneous matching of two different neighbors to the same input anchor. A bounded number of orientations and distinct private identifiers give uniform occupancy even when unrelated anchors are far apart. An assigned short null uses disjoint anchor slots at one common position, with all other product coordinates zero. In particular any term assigned to a specific pair of original rows is supported at a coincident pair and does not require an edge between their individual anchor lists in the old graph.
+
+For the distributed marginals use the subordinate matching in every orientation. The grids of free coordinates have exponential product probabilities. Decreasing their integer \(\ell^1\) norm by one at each parent step gives at most \(C(1+j)^C\) descendants at depth \(j\), each with squared probability amplitude smaller by \(e^{-j}\). Thus the subtree sum controlling an individual distributed assignment is at most a fixed constant times the local squared amplitude. Division by the two amplitudes compares the remaining free-coordinate factors exactly, except for the unmatched input anchors and a one-unit change, costing \(O(e^{C\sqrt h})\) uniformly even at unbounded locations. The residual finite orientation transfers and colocated null transfers have length \(O(1+\sqrt h)\) and stay within this radius by the anchor bound. The orientation switch can be performed by setting a spare coordinate to the new anchor, holding the opposite side fixed, then moving the old coordinate after releasing it. Bounded dimension above the simultaneous list lengths is necessary here and provided in MP. Every fixed pair has matching total signed marginals since \(T_0-A\) is symmetric. Alternating paths realize their residual differences, and transpose choices or diagonal-pair averaging preserve the marginals. The sum of all polynomial losses, including the number of terms from each height range and the finite-orientation contributions, is absorbed by the exponential bound of (MP7). Because every physical row has finitely many incident rows by uniform occupancy and displacement, the resulting row and column sums are well defined without any assumption of a global bound on the original countable formal matrix.
+
+Finally the copied Parseval identity holds by \(\sum_z h_z h_z^*=G'\), \(VG'V^*=I\), and the squared copy amplitudes summing to one. The row target of \(S M_p J=J T A_p\) is \(A_p T\) on a synthesized row, precisely \(VY_p T\), by adjunction. The assigned nulls cancel simultaneously in every leg. Unit coefficients have exponential decay in grid distance since only finitely many original rows meet the constant packet, each with fixed finite anchor positions. Thus \textit{US} applies after the stated bounded mark splitting and grid padding. The distinction between uniform jumps on compact positive subintervals of a late ray and jumps on the entire ray is unchanged. Finite patches for the reduced certificate of Section 2 use only bounded coordinates, Parseval identities, and conic relations with the same global integer bounds on all patches. The compactness argument of MP therefore applies to this reduced test too.

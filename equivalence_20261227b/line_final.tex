@@ -1,0 +1,197 @@
+\section{Word growth on an infinite Laurent tail}\label{lo:tails}
+
+We return to the component and root \(o\) in the proof of Theorem LS. Fix \(C\ge1\) such that \(|B_R(o)|\le CR\) for arbitrarily large integers \(R\). The balls are finite, and the component is infinite since the reached space contains all polynomials in the nonconstant eigenfunction \(f\). Work over \(\C\) and put \(A=M_f|_{\HH}\). For a finite set \(S\) of sites let \(E(S)\) be the span of its rows \(h_x\). In particular \(E_R=E(B_R(o))\). We use the algebraic spaces \(E=\bigcup_R E_R\) and \(W=KE\). The row identities give
+\begin{equation}
+   K E_R+A K E_R\subset E_{R+1},\qquad
+   W\subset E,\qquad p=\dim_{\C}(E/W)<\infty .
+   \tag{LO2}\label{lo:propagation}
+\end{equation}
+The propagation inclusion holds about every center. To recall the last bound, \(K\) is injective and \(E_R+K E_R\subset E_{R+1}\). Thus
+\[
+       \dim E_{R+1}-\dim E_R\ \ge\ \dim(E_R/(E_R\cap W)).
+\]
+The right side is nondecreasing and cannot exceed \(C\) by summation along the chosen radii. This finite codimension will allow us to use the continuation formulas for heat vectors even though an individual product with \(f\) need not be a heat vector.
+
+\subsection{A triangular change of coefficients}
+
+By Theorem LCG the effective space is an interval with simple spectrum. Write the observed eigenfunction in the doubled arclength phase as
+\begin{equation}
+       F(z)=z^{-m}\sum_{i\ge0} f_i z^i,\qquad
+       m=-\operatorname{ord}_0 F\in\Z\setminus\{0\},\qquad f_0\ne0 .
+       \tag{LO3}\label{lo:letter}
+\end{equation}
+We allow either sign of \(m\) for now. By (G1) of Theorem LCG the high heat multipliers have the exact form
+\begin{equation}
+       b_n=e^{-\tau\nu_n}=B\exp\big(-\alpha(n+c)^2\big),
+                             \qquad B,\alpha>0 .
+       \tag{LO4}\label{lo:heat}
+\end{equation}
+Fix one of the finitely many continuation rows \(i\) in (G2). For \(v=\sum_n v_n\phi_n\) in the range of \(K\), put \(x_n(v)=\alpha_{in}v_n\). Denote by \(y_k(v)\) the coefficient of \(z^{-k}\) in the normalized germ of (G3). That formula gives
+\begin{equation}
+       y_k(v)=\sum_{n\ge k}d_{n,n-k}x_n(v),\qquad
+       d_{n,0}=1,\qquad |d_{n,n-k}|\le D^{n-k}
+                   \quad(n\ge k\text{ sufficiently large}).
+       \tag{LO5}\label{lo:triangular}
+\end{equation}
+Here and below the initial index threshold is uniform in the heat vector. The estimate in (G2) with \(\epsilon<\tau\) implies \(|x_n(v)|\le C_v e^{-\eta n^2}\) for some \(\eta>0\). We need no lower estimate on a nonzero \(\alpha_{in}\).
+
+For the infinite-tail argument, take the space of sequences satisfying such a Gaussian bound for some positive constants, modulo sequences of finite support. Let \(D_*\) be the upper triangular matrix in \eqref{lo:triangular}. It has an upper triangular inverse with a similar exponential bound. Indeed the inverse entry at offset \(a>0\) is a signed sum over the \(2^{a-1}\) ordered positive subdivisions of \(a\), each product bounded by \(D^a\). Both matrices preserve the sequence space and finite support. Gaussian decay gives absolute convergence of all sums and rearrangements for inversion. We may ignore a finite initial segment.
+
+On the negative coefficients, multiplication by \(F\) is represented at sufficiently large row indices by
+\[
+                     (R_F y)_k=\sum_{i\ge0}f_i y_{k-m+i}.
+\]
+For \(k>m\) only negative powers of the other factor enter. The single-valued \(F\) preserves exponent classes and logarithm degrees. The analytic factor in \eqref{lo:letter} has coefficients of at most exponential growth. Hence \(S=D_*^{-1}R_FD_*\) satisfies
+\begin{equation}
+       (Sx)_k=\sum_{a\ge0}s_{k,a}x_{k-m+a},\qquad
+             s_{k,0}=f_0,\qquad |s_{k,a}|\le D_1^{a+1}
+       \tag{LO6}\label{lo:shift}
+\end{equation}
+by convolution of the three bounds. Let \(T\) be diagonal multiplication by \(b_n\) in \eqref{lo:heat}. On sequence classes we have
+\begin{equation}
+          x(Kv)=Tx(v),\qquad x(AKv)=STx(v)
+                           \quad\text{if }v\in W,\ AKv\in W .
+       \tag{LO7}\label{lo:transfer}
+\end{equation}
+The first equality needs only \(v\in W\). For the second, \(Kv\) and \(AKv\) are both heat vectors. Theorem LCG preserves their polynomial relation with coefficient \(F\) under the chosen operations, including any projections at irregular points. A finite discrepancy of two sequences remains finite after each formal operation by \eqref{lo:shift}.
+
+\subsection{Separating orders of application}
+
+\result{Lemma LO2.}Suppose \(x\) has infinite support in this sequence space. Consider words \(w\) of fixed length \(l\) in \(T,ST\) with exactly \(j\) occurrences of \(ST\). Let \(r_i\) count those occurrences among the first \(i\) letters in application order, including \(r_0=0\). Set
+\[
+                            \mathcal A(w)=\sum_{i=0}^{l-1}r_i .
+\]
+Choose one word for each distinct value of \(\mathcal A\). Their outputs on \(x\) are linearly independent even modulo finite support.
+
+\textit{Proof.} Take arbitrarily large \(n\) with \(x_n\ne0\) and \(|x_n|\ge |x_{n+a}|\) for all \(a\ge0\), by maximizing on successive tails. Evaluate each output at \(n+jm\). Selecting \(a=0\) at every use of \eqref{lo:shift} gives the term
+\begin{equation}
+    x_n f_0^j B^l
+       \exp\!\left[-\alpha\left(
+       l(n+c)^2+2m(n+c)\mathcal A(w)+m^2\sum_{i=0}^{l-1}r_i^2
+                            \right)\right].
+       \tag{LO8}\label{lo:leading}
+\end{equation}
+All other terms together have absolute sum at most \(O_l(e^{-\alpha n})\) times its modulus. To check this, denote the offset at position \(t\) by \(a_t\ge0\), zero at a plain \(T\). Reading backwards from the selected output, the heat factor at that step is taken at
+\[
+                 n+m r_{t-1}+\sum_{i=t}^{l}a_i .
+\]
+All intermediate indices remain high for fixed \(l\) and sufficiently large \(n\), even if \(m<0\). The input index is \(n+\sum_i a_i\). Once \(2(n-|m|l+c)\ge n\), the extra heat suppression relative to \eqref{lo:leading} is at most \(\exp(-\alpha n\sum_i a_i)\). Use the maximality of \(|x_n|\), the bound in \eqref{lo:shift} and the \(j\) geometric sums over the offsets, omitting the all-zero list. This proves the estimate.
+
+In a nontrivial linear relation the word with least \(m\mathcal A(w)\) among the surviving terms dominates the others by the distinct real linear exponents in \(n\). Thus cancellation at every sufficiently large selected index is impossible. \(\square\)
+
+At fixed \(l,j\) the values of \(\mathcal A\) run over consecutive integers in an interval of width \(j(l-j)\). The two extremes put all marked letters first or last. Interchanging adjacent unlike letters successively between these arrangements changes the count by one at each interchange.
+
+\subsection{Absorbing the finite codimension}
+
+\result{Proposition LO3.}Every vector of \(E\) has finite spectral support.
+
+\textit{Proof.} Suppose some \(u\in E\) has infinite spectral support. By (G2) of Theorem LCG, one fixed continuation row detects infinitely many nonzero components of \(u\). Use that row in \eqref{lo:triangular}. The space
+\[
+                    V_u=\operatorname{span}\{K^i u:i\ge1\}
+                                                \subset W
+\]
+is infinite dimensional. Each nonzero member still has infinite support detected by this row, since a nonzero polynomial vanishes at only finitely many of the distinct high multipliers.
+
+For one word of length \(l\) in \(K,AK\), requiring all successive outputs to lie in \(W\) imposes at most \(pl\) linear conditions on any subspace of \(W\). At each step the current output belongs to \(W\subset E\), so the next output belongs to \(E\) by \eqref{lo:propagation}. It suffices to annihilate its class in \(E/W\). This reasoning applies also on a subspace already restricted by other words.
+
+Choose an even integer \(l_0\ge72(p+1)\). Impose on \(V_u\) the finitely many conditions for all words through length \(l_0\), and select a nonzero survivor \(v\). It belongs to some \(E_{R_0}\) with \(R_0\) finite and now fixed. At length \(l_0\) with \(l_0/2\) marked letters \(AK\), select one word for each attainable count. By \eqref{lo:transfer} and Lemma LO2 their images of \(v\) are independent. Their span \(S_0\subset W\) has dimension \(d_0=l_0^2/4+1\).
+
+Let \(l_i=5^i l_0\). Inductively construct \(S_i\subset W\cap E_{R_0+l_i}\), of dimension \(d_i\), on which the sequence map \(x\) is injective modulo finite support. Its image will lie in the span of a list of formal words on \(x(v)\) of length \(l_i\) with \(l_i/2\) marked letters and pairwise distinct counts. The initial choice has this property.
+
+At step \(i\) set \(l=l_i\). The prefix counts occupy an interval of width at most \(l^2/4\). Choose nine suffixes of length \(4l\) with \(2l\) marked letters, with counts spaced by \(l^2/4+1\). This is possible since the suffix interval has width \(4l^2\) and \(8(l^2/4+1)\le4l^2\). Appending a suffix to a prefix adds its count and the common offset \(4l(l/2)\). The nine translated intervals are disjoint.
+
+For each suffix \emph{separately}, restrict \(S_i\) to the subspace whose successive outputs along this suffix stay in \(W\). Its dimension is at least \(d_i-4lp\). Equation \eqref{lo:transfer} applies at each step to the actual linear combination being propagated. The individual formal terms representing the prefix need not separately give admissible intermediate vectors. All resulting formal words have length \(5l\) and \(5l/2\) marked letters. Their combined list has distinct counts. Lemma LO2 therefore makes the nine restricted maps injective with independent images, also after passing to sequence classes. Taking the sum of the images gives the induction and
+\[
+             d_{i+1}\ge9(d_i-4p l_i),\qquad
+             \frac{d_i}{9^i}\ge d_0-4p l_0\sum_{t\ge0}(5/9)^t
+                                     =d_0-9p l_0>0.
+\]
+The dimensions \(d_i\) are bounded above by \(|B_{R_0+5^i l_0}(o)|\). For radii between two consecutive displayed radii the lower bound of order \(9^i\) at the first applies throughout, while the radii are \(O(5^{i+1})\). This contradicts the assumed finite linear liminf. \(\square\)
+
+\section{From finite support to a common local vector}\label{lo:filter}
+
+\subsection{The extreme shift of multiplication}
+
+By totality the projection of \(E\) onto each reached eigenline is onto. Every element of \(E\) now has finite spectral support, so polynomial interpolation in \(K\) on the support of a chosen preimage puts its projection in \(E\) itself. Hence \(E\) equals the algebraic sum of all reached eigenlines. Since all heat multipliers are nonzero, \(W=KE=E\). By \eqref{lo:propagation}, \(AE\subset E\).
+
+We now use the actual coefficients of \eqref{lo:triangular}, before quotienting out any finite supports. For a finite spectral vector with highest occupied index \(N\) sufficiently large, the greatest \(k\) with a nonzero \(y_k\) in any of the finitely many germs is exactly \(N\). Indeed a row with \(\alpha_{iN}\ne0\) detects it by (G2)--(G3), and none can have a higher index. A fixed finite set of low modes has a common finite bound on these indices. Apply this to \(\phi_N\) and its finite spectral product \(A\phi_N\). Multiplication by \eqref{lo:letter} changes the greatest detected index by exactly \(m\), including for negative \(m\). Taking \(N+m\) above every low exception gives
+\begin{equation}
+              \max\{j:\langle\phi_j,A\phi_N\rangle\ne0\}=N+m
+                                  \qquad(N\text{ sufficiently large}).
+              \tag{LO9}\label{lo:extreme}
+\end{equation}
+If \(m<0\), the nonzero entry from \(N\) to \(N+m\) contradicts \eqref{lo:extreme} at \(N+m\) by self-adjointness. Therefore \(m\ge1\). Again by symmetry, between high indices the possible changes lie in \([-m,m]\) and the upward change \(m\) always has a nonzero coefficient.
+
+\subsection{Two consecutive changes determine a filter}
+
+Fix \(l\ge2\) uses of \(A\). For one path of spectral indices \(n_0,\ldots,n_l\) put \(z_i=b_{n_i}/b_{n_{i-1}}\), \(1\le i\le l\). If the indices are high and two consecutive changes are \(d=n_i-n_{i-1}\), \(e=n_{i+1}-n_i\), the quadratic exponent in \eqref{lo:heat} gives
+\begin{equation}
+                    z_i^e/z_{i+1}^d=\exp(\alpha d e(d+e)).
+             \tag{LO10}\label{lo:pair}
+\end{equation}
+To remove all other pairs of changes, form
+\[
+  H(X,Y)=X^bY^b(X-1)(Y-1)
+   \prod_{\substack{1\le |d|,|e|\le m\\
+                   (d,e)\notin\{(m,m),(-m,-m)\}}}
+        \left(X^e-\exp(\alpha d e(d+e))Y^d\right).
+\]
+Here \(b\) is a nonnegative integer large enough to clear the negative exponents. On any pair other than \((m,m)\) and \((-m,-m)\), the factor for that pair vanishes by \eqref{lo:pair}, or one of the two changes is zero. On either desired pair the polynomial is nonzero for all sufficiently high initial indices. In fact when \(d\ne e\) the ratio \(X^e/Y^d\) on a desired pair is a real exponential with nonzero linear slope in the initial index. It meets the forbidden value at most once. When \(d=e=t\ne0\) the ratio is \(\exp(2\alpha t m^2)\), different from \(\exp(2\alpha t^3)\) for \(|t|<m\). Also neither \(X\) nor \(Y\) equals one at a high nonzero extreme shift.
+
+Let \(H_0\) bound the degree in either variable. Take \(2H_0+1\) heat factors immediately before each marked multiplication, in application order. Moving one such factor from before multiplication \(i\) to after it multiplies the path weight by \(z_i\). The polynomial
+\[
+                             \prod_{i=1}^{l-1} H(z_i,z_{i+1})
+\]
+has degree at most \(2H_0\) in each \(z_i\). Expanding into monomials and making the indicated moves implements this filter by a linear combination of words in \(K,AK\). Every multiplication retains at least one preceding heat factor. On paths with all indices sufficiently high, the only surviving possibilities have constant shift \(+m\) or constant shift \(-m\).
+
+\subsection{A quadratic number of distinct tests in linear length}
+
+Distribute \(l\) additional heat factors over the \(l+1\) slots. Write \(a_i\) for the number after \(i\) multiplications, \(0\le i\le l\). Choose one distribution for each \(r=\sum_i i a_i\) from zero through \(l^2\), possible since every such \(r\) is a sum of \(l\) integers between zero and \(l\). The length in \(K,AK\) is \(s_0=(2H_0+2)l\). On a surviving high path of initial index \(n\) and constant shift \(\delta=\pm m\), the extra factor is
+\begin{equation}
+      b_n^l\exp\!\left(-\alpha m^2\sum_{i=0}^l i^2a_i\right)
+                          \left(\exp(-2\alpha\delta(n+c))\right)^r .
+      \tag{LO11}\label{lo:waits}
+\end{equation}
+Cancel the middle scalar, common to both directions and all initial indices, by multiplying the whole filtered combination by its reciprocal.
+
+Choose \(N_0\) beyond all high-index thresholds in these calculations and with \(N_0+c>0\). Fix \(J\ge N_0\) also exceeding all output indices under \(A\) of inputs below \(N_0\). There are finitely many by Proposition LO3 and \(AE\subset E\). A path ending above \(J+ml\) cannot have visited any low index. Otherwise the last multiplication leaving a low index would have reached at most \(J\), with all later changes at most \(m\).
+
+In a site row \(h_x\), choose distinct occupied indices \(n>J\) and test output coordinates \(n+ml\). As a function of \(r\), each such coordinate has a nonzero term with base \(\exp(-2\alpha m(n+c))<1\) from the upward extreme path by \eqref{lo:extreme}. Its only possible other term is from \(n+2ml\) with base \(\exp(2\alpha m(n+2ml+c))>1\). All bases are distinct across the selected coordinates and signs. With \(D'\) such coordinates and \(2D'\le l^2+1\), the coordinate rows of the output matrix are independent by Vandermonde on \(r=0,\ldots,l^2\). Indeed in a dependence the coefficient of each upward base would have to vanish individually. The filtered combinations on \(h_x\) belong to the span of the rows of \(B_{s_0}(x)\). Thus at every site
+\begin{equation}
+       |B_{s_0}(x)|\ \ge\
+           \min\!\left\{\#\{n>J:\langle\phi_n,h_x\rangle\ne0\},
+                              \left\lfloor (l^2+1)/2\right\rfloor\right\}.
+       \tag{LO12}\label{lo:rowcount}
+\end{equation}
+
+\section{The rooted volume contradiction}\label{lo:merging}
+
+Choose \(l\) large enough that \(\lfloor(l^2+1)/2\rfloor>48 C s_0\). This fixes a single test radius \(s_0\). By \eqref{lo:rowcount}, every site with \(|B_{s_0}(x)|\le48 C s_0\) has its row supported on at most \(T_0=J+1+\lfloor48 C s_0\rfloor\) energies. Since its constant component is one, polynomial interpolation in \(K\) on that support extracts \(1\) from the row using at most \(T_0\) steps. The polynomial may depend on \(x\), but the implication
+\begin{equation}
+            |B_{s_0}(x)|\le48 C s_0
+                      \quad\Longrightarrow\quad 1\in E(B_{T_0}(x))
+             \label{lo:access}
+\end{equation}
+is uniform in \(x\).
+
+Let \(W_k(1)\) denote the span of all words of length \(k\) in \(K,AK\) applied to \(1\). Its dimension is at least \(k+1\). For any nonzero finite-dimensional space \(D'\), the space \(KD'\) has the same dimension by injectivity. It cannot be invariant under \(A\), since a nonconstant eigenfunction has null level sets and multiplication by it has no eigenvectors. Thus \(KD'+AKD'\) gains at least one dimension. Iteration from the unit proves the estimate.
+
+\subsection{Counting common subspaces at nested scales}
+
+We give the merging argument because the assumed volume bound holds only at one center and on a subsequence. Local finiteness and infinitude give a geodesic ray \(x_0=o,x_1,\ldots\) by taking nested subsequences of arbitrarily long shortest paths. For one of the specified \(R\ge2s_0\), call \(0\le i<\lfloor R/2\rfloor\) good if \(x_i\) passes the volume test in \eqref{lo:access}. Every tested ball lies in \(B_R(o)\). A vertex of depth \(j\), its distance from \(o\), lies in a tested ball only if \(|i-j|\le s_0\). Therefore
+\[
+          \sum_{0\le i<\lfloor R/2\rfloor}|B_{s_0}(x_i)|
+                         \le(2s_0+1) C R .
+\]
+At most \(R/16\) indices are bad, by the threshold \(48 C s_0\).
+
+For dyadic \(s\) with \(8(T_0+1)\le s\le R/32\), partition the nonnegative integer depths into intervals \([js,(j+1)s)\). A cell consists of \emph{all} graph vertices of the indicated depths. Call a full cell within the tested depth range usable if its middle half contains a good ray index. The ball of radius \(s/4\) about that ray vertex lies in the cell. By \eqref{lo:access} and propagation, the row span of every usable cell contains the same \(W_{s/4-T_0}(1)\), of dimension at least \(s/8\).
+
+At most \(R/(8s)\) full cells of size \(s\) are unusable, since each such cell requires \(s/2\) bad indices. There are \(\lfloor R/(4s)\rfloor\) full parents of size \(2s\). At least \(R/(16s)\) of them have both children usable, using \(s\le R/32\). For a finite vertex set \(S\) put \(\delta(S)=|S|-\dim E(S)\). On merging disjoint sets the exact formula is
+\[
+        \delta(S_1\cup S_2)=\delta(S_1)+\delta(S_2)
+                              +\dim(E(S_1)\cap E(S_2)).
+\]
+Every parent counted above contributes an extra \(s/8\) or more. All other increments are nonnegative. Perform these disjoint mergers from the smallest eligible size upwards, retaining the unmerged sets and finally taking their union with all remaining sites of \(B_R(o)\). Each eligible size contributes at least \(R/128\) to \(\delta(B_R(o))\). The number of eligible sizes tends to infinity, contrary to \(\delta(B_R(o))\le |B_R(o)|\le CR\).
+
+Thus \(\lim_{R\to\infty}|B_R(o)|/R=+\infty\) at every root. Returning to the geometric notation of Theorem LS, a subset of the line with separation \(a>0\) and jump bound \(J\) would have at most \(1+2RJ/a\) sites in every such ball. This proves Theorem LS for the single observed eigenfunction at the prescribed step. \(\square\)

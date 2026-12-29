@@ -1,0 +1,96 @@
+\chapter{Sharpness from a terminal subgroup and its invariant tensors}\label{ch:duality_max_branching}
+
+27 December 2026. This criterion admits unbounded branching multiplicities. It works by stopping the two sides of a matrix coefficient at different subgroups. One side uses a full chain to a torus. The other uses only a chain to a subgroup on which the actual invariant tensors admit a controlled decomposition.
+
+\section{1. A sufficient condition}
+
+Let \(Y=G/J\) be the effective normal homogeneous quotient of \hyperref[ch:duality_max_multiplicities]{Theorem NH}, with \(d=\dim Y\) and a separating finite complete band. Lifting to a finite cover of \(G\), we work with the preimage of \(J\). Let \(H\subset J\) be any closed subgroup of the same dimension, for instance the connected component of \(J\). We will construct the labels on \(X=G/H\), also of dimension \(d\), and use the sparse extension theorem for the pullback from \(Y\). The original observed functions need not separate this finite covering space.
+
+Use a compact acting group with the full multiplicity-free branching chains of \hyperref[ch:duality_max_groups]{L, Section 7}. Thus the group can be a product of tori, unitary, special unitary and spin groups, with the usual integral changes for orthogonal groups. On the \textbf{right} stop the chains at a connected subgroup \(K\) containing \(H\), possibly at the original group itself. A product of such stops is allowed. Denote the irreducible representations of \(K\) by \(W_\mu\) and let \(M_\mu=W_\mu^H\) be their \(H\)-fixed spaces.
+
+Suppose that in each nonzero \(M_\mu\) there is an orthogonal sum of pieces \(M_{\mu,b}\), labelled by integer tuples \(b\) in one fixed finite number of coordinates, with the following properties.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every piece has dimension bounded by a common finite number. The set of pairs \((\mu,b)\) with a nonzero piece is closed under addition.
+\item
+  The pieces may be conjugation-compatible by a fixed linear involution on the labels, but this is optional. The construction can use real and imaginary coordinates separately.
+\item
+  For each fixed \((\nu,c)\) there is a finite bound on \(\|b'-b\|_\infty\) whenever a \(K\)-intertwiner \(T:W_\nu\otimes W_\mu\to W_{\mu'}\) has a nonzero component from \(M_{\nu,c}\otimes M_{\mu,b}\) to \(M_{\mu',b'}\). This condition means that the orthogonal projection to the last indicated piece is not identically zero on that tensor product.
+\end{enumerate}
+
+\textbf{Theorem BR.} Under these conditions the least Euclidean dimension in the fixed positive-gap protocol is \(d+1\). This includes all complete finite spectral cutoffs giving the indicated effective quotient and every fixed positive heat time. The simultaneous support-envelope criterion at exponent \(d\) is again exactly \(\sum_{k\ge0}1/L(2^k)<\infty\) for finite nondecreasing \(L\ge1\). In particular the containing group need not act multiplicity-freely on \(X\) or \(Y\).
+
+\textbf{Proof.} On the left of the matrix coefficient space choose the full branching chain down to torus weight lines. On the right choose a branch from the top weight to \(W_\mu\), and there keep an orthonormal basis in each \(M_{\mu,b}\). These choices give an orthogonal decomposition of all right \(H\)-invariant functions on \(G\) by Peter--Weyl and orthogonal restriction to subgroups. Each array consists of a top weight, the left lower rows, the right rows through \(\mu\), and \(b\). At most a fixed number of basis vectors share an array. The array set is additive. Indeed the interlacing inequalities and any parity or determinant twists add as in MH, Section 7. Choosing the sum of the terminal pairs is permitted by condition 1.
+
+For a nonzero multiplication entry \(\langle u_j,u_p u_i\rangle\) with \(u_p\) fixed in a finite band, integrate the lifts on \(G\). Every top or intermediate highest weight changes by a bounded amount by subgroup equivariance and the tensor estimate of L. To verify the additional bound on \(b\), decompose the full matrix entry product into tensor product representations. In its output type choose adjoints of orthonormal copies in the tensor product as in (6) of \hyperref[ch:duality_max_fock]{FO}. At least one such intertwiner has a nonzero right-side component between the indicated right vectors. Include the two chosen right copies of \(W_\nu,W_\mu\) into their top representations and project the output to its chosen copy of \(W_{\mu'}\). These inclusions and projections are \(K\)-equivariant by the nested branch construction. The resulting \(K\)-intertwiner meets condition 3. Thus the bound holds for the additional coordinates. Only finitely many observed types and pieces enter the bound. Lifting to \(G\) in this argument is important because the right subgroups need not act on the quotient.
+
+Let \(t\) be the dimension of the real span of all arrays. Choose \(t\) independent ones. The \(\binom{k+t}{t}\) nonnegative combinations of them of total degree at most \(k\) all occur, hence give at least this many orthogonal eigenvectors of energies \(O((1+k)^2)\) by their top weights and the Casimir formula. Weyl counting on \(X\) gives \(t\le d\). Use a lattice basis on their span. When the label involution is available, fold conjugation by the finite-piece linear construction of D, Section 7.1. In this case the conditions give bounded coordinate changes and bounded multiplicities on passing to real orthonormal bases. In the applications below the entries of \(b\) are \(O(1+\|\mu\|)\), giving the two-sided size control in SF directly.
+
+When conjugation does not act by the indicated involution, simply keep the complex coefficient coordinates, take absolute values of the signed lattice labels, and split the complex coefficient of each real function into its real and imaginary parts. Use the realification of the complex coefficient Hilbert space with inner product \(\operatorname{Re}\langle\cdot,\cdot\rangle\), restricting the input to real functions. This gives a real isometry with at most twice as many rows in each already folded fiber. From a signed-label bound \(B\) in \(t\) coordinates the bound \(2^{t+1}B\) works. No real orthonormal basis on the same lines is required in this case. The Hermitian matrix of multiplication by any real observed function is represented by its real two-by-two blocks, preserving both self-adjointness and bounded label displacement. This is precisely where the redundant-row version of the criterion helps.
+
+For general terminal pieces, Section 2 proves the bound \(\|b\|=O(1+\|\mu\|)\) from condition 3 itself. Every intermediate row is \(O(1+\|\lambda\|)\) for top weight \(\lambda\) by interlacing. Conversely the top weight is part of the array. Passing to lattice coordinates and either folding preserves these two norm comparisons up to additive constants. The isometry from \(L^2(Y)\) into \(L^2(X)\) given by pullback therefore satisfies \hyperref[ch:duality_max_frame]{SF}, with the ambient multiplications just proved sparse. The observed image is algebraic on \(Y\) by transitivity. Apply that theorem and NH for the lower bound. This also forces \(t=d\), by the upper construction in \(t+1\) and the obstruction below \(d+1\). \(\square\)
+
+\section{2. A bound on terminal coordinates}
+
+The following verification is useful when applying the criterion to other branching systems. Form the commutative Cartan-product algebra
+
+\ResearchDisplay{}{%
+\mathcal R=\bigoplus_\mu W_\mu .
+}
+
+One concrete realization uses the functions \(g\mapsto\langle v_\mu,\pi_\mu(g)x\rangle\) with \(v_\mu\) a fixed unit highest vector and \(x\in W_\mu\). The product of two such functions is in the corresponding space for the sum of the highest weights, because the two highest vectors tensor to a highest vector of that sum. The product map is a nonzero equivariant projection onto this top representation, so the span of products fills it. The right action is the action on the \(x\)\textquotesingle s.
+
+This algebra has a finite-dimensional \(K\)-stable generating subspace. Indeed the dominant weights are a finitely generated monoid. On the finite covering by tori and simply connected simple factors, the generators are the signed torus basis and fundamental weights. To descend through a finite central kernel, take multiples by its order, and additionally the finitely many admissible remainders after division of all coordinates by that order. The Cartan-product property just proved gives the finite generating subspace.
+
+The algebra of \(H\)-invariants is \(\bigoplus_\mu M_\mu\) and is finitely generated as well. Here is the short invariant-theoretic argument. The polynomial algebra on the finite generator space surjects equivariantly, and averaging over \(H\) shows that its invariant subalgebra surjects onto the invariants. In the polynomial algebra, the ideal generated by homogeneous positive-degree invariants is generated by finitely many such invariants by the Hilbert basis theorem. Express a homogeneous invariant of positive degree in this ideal using homogeneous coefficients, then average the coefficients over \(H\). They are invariants of strictly smaller degrees. Induction proves algebra generation by the finite list. Split their images into their finitely many weight components in \(\mathcal R\) and then into terminal pieces. The enlarged list still generates the algebra.
+
+Let the resulting generator weights be \(\nu_1,\ldots,\nu_M\). Every \(M_\mu\) is spanned by their monomials of weight \(\mu\). Any submonomial of weight zero is a scalar, since \(W_0\) is one dimensional. Thus it suffices to use exponent tuples \(n\in\mathbb N_0^M\) with \(\sum_i n_i\nu_i=\mu\) and no nonzero subtuple of weight zero. Such tuples have \(\sum n_i\le C(1+\|\mu\|)\) uniformly. Otherwise along a violating sequence normalized by \(\sum n_i\), take a limit \(\alpha_i\ge0\) with \(\sum\alpha_i=1,\ \sum\alpha_i\nu_i=0\). The positive support of \(\alpha\) admits a strictly positive rational solution on that same support by rational row reduction and density. Clear denominators. The resulting fixed integer tuple lies below each sufficiently late member of the violating sequence and has weight zero, a contradiction.
+
+Every occurring piece \(M_{\mu,b}\) receives a nonzero projection from at least one of these monomials. Expand the intermediate products by their terminal pieces. Along some nonzero path each successive Cartan projection is a \(K\)-intertwiner multiplying by one of the fixed generators, so condition 3 bounds each change in \(b\) uniformly. The weighted monomial length bound now gives \(\|b\|=O(1+\|\mu\|)\), as claimed.
+
+\section{3. Every terminal Gelfand pair}
+
+If \(K/H\) is multiplicity-free, use an empty \(b\)-tuple and a single piece on each occurring \(\mu\). Conjugation preserves the set with its usual weight involution. The occurring weights add because products of nonzero highest vectors in \(\mathcal R^H\) are nonzero by analyticity on the connected group \(K\). Thus all conditions are automatic. No assumption of multiplicity-free action on the \textbf{larger} quotient \(G/H\) occurs here.
+
+For example take \(G=U(N)\), \(K=U(j)\) in its ordinary chain, and \(H=U(p)\times U(j-p)\) inside the first \(j\) coordinates. The terminal space is a complex Grassmannian, so its representation is multiplicity-free by \href{https://arxiv.org/pdf/0806.2317}{Roy, Sections 4--5}. The larger quotient retains an orthonormal frame of \(N-j\) columns together with a \(p\)-plane in its orthogonal complement. Its real dimension is
+
+\ResearchDisplay{}{%
+d=N^2-p^2-(j-p)^2 .
+}
+
+The metric is the normal metric of the ambient group and need not be a product. Any complete cutoff separating this space has the sharp minimum \(d+1\), including the growth alternative of BR. A sufficiently large finite cutoff separates, since the matrix entries of the retained columns and the projector onto the plane are representative functions, and their combined values determine the coset. One must use the effective quotient for a smaller cutoff that forgets part of these data.
+
+\section{4. Arbitrary products of rank-one groups and tori}
+
+\textbf{Corollary BR1.} Suppose the transitive group of the effective normal homogeneous space is covered by a product of a torus and copies of \(SU(2)\). Then every closed stabilizer is allowed. The sharp minimum is \(d+1\) for all \(d\) in this family, with the same summability criterion for a simultaneous growth envelope.
+
+\textbf{Proof.} Take \(K=G=\mathbb T^q\times SU(2)^m\) on the cover, and let \(H\) be the identity component of the lifted stabilizer. Its compact Lie algebra splits as a sum of an abelian center and simple ideals. Each simple ideal must map nontrivially onto at least one \(\mathfrak{su}(2)\) factor, because it has zero projection to the central torus. Such a projection is an isomorphism by simplicity and the absence of any proper nonabelian subalgebra in \(\mathfrak{su}(2)\). Distinct simple ideals occupy disjoint sets of factors, since they commute. The center of \(\mathfrak h\) has zero projection onto all factors covered in this way, and in each remaining factor it lies in a circle after conjugation. Every automorphism of \(\mathfrak{su}(2)\) is inner, for example by the cross-product realization. It follows that the connected subgroup \(H\) is the product of diagonal copies of \(SU(2)\) on disjoint sets of factors and a subtorus in the remaining circle and torus coordinates. This follows already at group level from equality of the Lie algebras of the indicated connected subgroups.
+
+The irreducible representations of the individual \(SU(2)\) factors are \(V_a=\operatorname{Sym}^a\mathbb C^2\), \(a\ge0\). On a diagonal block of size \(l\), couple successively from left to right and write \(t_1=a_1\), \(t_l=0\). Use
+
+\ResearchDisplay{}{%
+V_u\otimes V_v=
+              \bigoplus_{h=0}^{\min(u,v)} V_{u+v-2h}.
+}
+
+This follows directly by multiplying the characters with weights \(-u,-u+2,\ldots,u\), or see \href{https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf\#page=6}{the Clebsch--Gordan series}. Each path of intermediate nonnegative integers \(t_j\) with
+
+\ResearchDisplay{}{%
+|t_{j-1}-a_j|\le t_j\le t_{j-1}+a_j,\qquad
+                         t_j\equiv t_{j-1}+a_j\pmod 2
+}
+
+ending at zero gives one invariant line. Distinct paths are orthogonal. For \(l=1\) the only possibility is \(a_1=0\). On the other factors take individual circle weights \(p_i=-a_i,-a_i+2,\ldots,a_i\), retaining just those for which the full torus character is trivial on the indicated subtorus. The product of the paths and signed weights is the terminal label \(b\). All its integer inequalities, congruences and character equations are additive under addition of the top and terminal tuples together. Conjugation fixes all partial \(SU(2)\) types, which are self-dual, and reverses the torus and circle weights.
+
+Finally a \(K\)-intertwiner also intertwines the subgroup rotating the first \(j\) factors of a given diagonal block simultaneously. Every piece with a specified partial type belongs to that type\textquotesingle s isotypic subspace. The Clebsch--Gordan inequalities show that the change in this partial degree is at most the corresponding degree of the fixed multiplying piece. On each of the remaining circles, characters add, giving the required bound as well. This proves condition 3 on all terminal labels. Apply BR and then pass to the actual stabilizer by the finite covering construction there. \(\square\)
+
+In particular \(SU(2)^m/\operatorname{diag}SU(2)\), \(m\ge2\), with its quotient normal metric from arbitrary positive independent factor scalings, has threshold \(3m-2\) for any separating complete band. The multiplicities of invariant tensors can grow with the top degrees. For example in a block of four equal degrees \(a\), the intermediate \(t_2\) can take the \(a+1\) values \(0,2,\ldots,2a\), while \(t_3=a,t_4=0\). This calculation is compatible with the dimension-sized frame because the intermediate type is itself an additional controlled coordinate.
+
+\section{5. Other terminal subgroups}
+
+The same proof of BR1 supplies the terminal data whenever the subgroup \(K\) at the end of the right chains is a product of tori and spins of rank one, and \(H\) is any closed connected subgroup there. For instance \(K\) may be a product of \(U(2)\) factors and a torus. Pass to their finite central cover by \(SU(2)\) and circles. The additional central descent equations select additive sets of top weights and are respected by duality. To retain the connected-subgroup description, it suffices to take the identity component of the inverse image of \(H\). The other components differ from it by elements of the finite central kernel of \(K\)\textquotesingle s cover, since the identity component surjects onto \(H\). Such elements already act trivially in the lifted representations of \(K\). Hence the invariant vectors are unchanged.
+
+Consequently one can stop the right chains of \(U(N_1)\times\cdots\times U(N_m)\) at \(U(2)^m\) and impose an arbitrary connected stabilizer in this latter product, including coupled diagonal \(SU(2)\) constraints. The larger quotient need not have a single right-invariant line per top weight, and its stabilizer need not be a single block in the original chains.

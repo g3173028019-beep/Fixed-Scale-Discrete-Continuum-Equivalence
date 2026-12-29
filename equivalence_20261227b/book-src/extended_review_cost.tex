@@ -1,0 +1,66 @@
+\chapter{Independent review of the two-parameter algebraic cost obstruction}\label{ch:extended_review_cost}
+
+\textbf{Verdict.} The proof of \hyperref[ch:extended_cost]{EC2} passes the audit, including the grid lemma, the reduction to convergent real Laurent series, and the bound \(p-1/p\) on the Hausdorff dimension of exceptional ratios for a fixed limiting concave family. I found no blocking defect. For a standalone statement, I would make two inherited hypotheses explicit. The critical balls use the uniform polynomial bound on \textbf{all} support balls from \hyperref[ch:focus_collapse]{SC}, and the finite algebraic list is fixed independently of the ball. The three size estimates for the critical balls alone do not provide the uniform induced-subgraph decomposition.
+
+\section{1. Grid lemma and simultaneous approximation}
+
+Fix a compact interval \(I\) in the positive \(s\)-axis. For the one-sided sequence of rational approximants let
+
+\ResearchDisplay{}{%
+D_i(s)=\frac{F(s,p_i/q_i)-F(s,\theta_0)}{\delta_i},\qquad
+                    \delta_i=p_i/q_i-\theta_0 .
+}
+
+Concavity in \(\theta\) gives pointwise convergence to the appropriate one-sided slope \(G(s)\). Local Lipschitz bounds give a uniform bound on the compact rectangle in use. Therefore \(D_i\to G\) in \(L^1(I)\). Cell averaging \(A_i\) has \(L^1\) norm at most one and \(A_i G\to G\) by continuous approximation. Partial endpoint cells may be averaged only over their intersection with \(I\). The error in (3) is bounded by
+
+\ResearchDisplay{}{%
+|\delta_i|\big(\|D_i-G\|_1+\|G-A_iG\|_1\big)=o(q_i^{-2}).
+}
+
+The second derivative of the tiled test costs \(O(q_i^2)\), and the test and its derivatives vanish near every cell edge. Discontinuities of the averaged correction across cells consequently contribute nothing. The sign in (2) is correct. Positivity of \(-\partial_s^2 F\) allows the lower estimate from its absolutely continuous part alone, since the bumps are nonnegative. The bump averages against an arbitrary \(L^1\) density converge to its mass times the positive mean of the bump, including after omission of the two boundary cells.
+
+For (8), write the approximating integral vector as
+
+\ResearchDisplay{}{%
+(a,q)=q(\theta_0,1)+O(q^{-1}).
+}
+
+Multiplication by the fixed invertible rational change of logarithmic coordinates and clearing denominators preserves that error order. The final component remains comparable to \(q\), by positivity of the new limiting weight. Dividing by it gives vector error \(O(q^{-2})\). A convergent subsequence of the unit directions suffices. The Lipschitz bound controls the difference between the two directional quotients by a constant times the difference of the directions. No differentiability in all directions at once is needed.
+
+\section{2. Algebraic functions and the uniform degree estimate}
+
+\begin{itemize}
+\tightlist
+\item
+  For a retained off-diagonal edge both endpoint rows are good. Detailed balance gives the counting entry \(\sqrt{P_{ij}P_{ji}}\). The conjugate-product construction indeed gives a finite list over the rational function field for these entries. Nonzero polynomial exceptional factors, including denominators, leading coefficients and squarefree discriminants, eventually do not vanish. The unique least exponential weight dominates each fixed finite polynomial. When taking squarefree parts one may also include denominators from the factorization and divisibility identities to ensure specialization preserves the union of roots.
+\item
+  In the common strict cone each difference from the minimizing exponent pairs strictly positively with each chosen integral ray. After substitution each excluded factor is a monomial times a unit on a full small bidisk. Over the punctured product each squarefree polynomial gives a finite unramified covering by its roots. Boundedness of roots on compact subpaths follows from the usual leading-coefficient root estimate. Killing the two commuting monodromy permutations by one common power therefore yields genuine single-valued branches. The resulting root bound is a product of fixed inverse monomials. After multiplying by those monomials, bounded holomorphic functions extend across both axes by successive Cauchy integrals. This justifies convergent Laurent expansions with a lower bound in each coordinate, even when the original polynomial was not monic.
+\item
+  The positive real logarithmic inverse has strictly positive limiting coordinates by the interior cone condition. Rational independence survives the invertible rational transformation. After clearing negative powers, the tail of any fixed convergent series is negligible compared with its leading monomial by a geometric estimate in total degree, using a positive common lower bound on the limiting weights. Thus a branch real at infinitely many sequence points has real coefficients, by applying this argument to the imaginary coefficient series. Every retained branch has nonnegative order because the actual entries are bounded along its infinite set of uses. A zero minimum at the irrational ratio comes from the exponent \((0,0)\) alone. The finite family therefore admits the common open interval used in Section 4.
+\item
+  At rational ratios, initial Laurent polynomials multiply without annihilation in the integral domain. This is a formal monomial valuation. Direct evaluation on a rational ray could cancel initial terms and is unnecessary. Multiplication matrices in one fixed algebraic extension have one common denominator. Degree \(n\) expressions become matrices with denominator its \(n\)-th power and polynomial numerators of degree \(O(n)\). The field dimension is fixed. Clearing the characteristic equation has degree \(O(n)\), with nonzero constant term by invertibility. This proves (4) independently of cancellations or coefficient sizes. The lower bounds on the exponents and the positive bounded weight range then bound every minimizing pair by \(O(n)\), giving the stated Lipschitz estimate.
+\item
+  For \(c_j\), the degree in the original entries is \(2j\), which only changes the fixed constant. The ordered squared-eigenvalue exponents are obtained by evaluating on irrational rays and differencing the logarithms of the elementary symmetric coefficients, with at most \(n\log 2\) error before dividing by the diverging logarithmic scale. At fixed piece size this error vanishes. Nonnegative and ordered increments extend by continuity to rational slopes, where their formal values belong to \(q^{-1}\mathbb Z\). This last step supplies the grid. Intersections of arbitrary affine functions in (6) would not suffice.
+\end{itemize}
+
+\section{3. Spectral limits and rank losses}
+
+The decomposition of \hyperref[ch:focus_review_collapse]{SCL} applies after deleting the bad rows and columns because every remaining induced ball lies inside the corresponding original ball. For fixed deletion tolerance \(\epsilon\), bounded piece size and finite branch choices yield finitely many types with one common symbolic entry on each undirected edge. The rank stability and logarithmic asymptotics in (5) need only hold for this finite family at this stage. The probability normalization in \(\nu_\epsilon\) is by the original number of sites. Additional exact zero eigenvalues cause no difficulty.
+
+Uniform tightness follows from the integrated first moment \(n_A^{-1}L_{r_A}\) of the limiting piece laws. For each fixed union of \(L\) bounded open intervals, \hyperref[ch:extended_dispersion]{ED11} is applied with unscaled length \(bR^2|I|/2\). The complement in signed nonzero eigenvalues uses at most \(2(L+1)\) intervals. Deleting \(k\) sites and padding by zero costs rank at most \(2k\), so \hyperref[ch:end_windows]{EWA} loses \(O((1+L)k)\) in that complement. Passage to a weak limit on the closed complement gives the asserted lower bound, since the limiting mass there is at least the limsup of the masses. First pass to the finite-type law for fixed \(\epsilon\), then let \(\epsilon\to0\), with the interval union still fixed. The extracted laws converge weakly as measures, so these inequalities hold for every such fixed union without selecting a separate subsequence for each union. The null compact set used at the end may include zero, covered by intervals open in the ambient real line. This checks (7) and its contradiction with singularity.
+
+\section{4. Dimension of exceptional directions}
+
+For a fixed limiting \(F\), choose \(I\) with rational endpoints on which the absolutely continuous part at \(\theta_0\) has positive mass. The tiled test gives the lower bound \(c_I q^{-2}\) on the integrated interpolation error for all sufficiently large \(q\), because concavity makes that error nonnegative. Put \(r=\operatorname{dist}_\infty(q\theta_0,\mathbb Z^p)\). If \(r=0\) rational-grid affinity already excludes the asserted absolutely continuous part. Otherwise the nearest vertex contributes at most \(r\) times the cube supremum of departure from a supporting affine function, by convexity along its ray. The other vertices have total product weight at most \(pr\). Affine interpolation preserves the affine function exactly, giving (9) with a factor \(1/(p+1)\) absorbed into the constant.
+
+For the covering argument let \(L_y\) be any supporting affine majorant at \(y\). On the cube of radius \(3t\) about \(y\), \(0\le L_y-J\le E_t(y)\). This follows by expressing a displacement \(h\) as the average of \(p h_i e_i\), then using convexity on each axial segment. If \(\|y-\theta_0\|_\infty\le t\), testing at \(\theta_0\pm t e_i\) gives
+
+\ResearchDisplay{}{%
+J(\theta_0)\pm t(b_0)_i
+\ \ge\ J(\theta_0\pm t e_i)
+\ \ge\ J(\theta_0)\pm t(b_y)_i-E_t(y).
+}
+
+Thus any two chosen supporting slopes at these centers differ coordinatewise by at most \(E_t(y)/t\). On the radius-\(t\) cube about \(\theta_0\) the departure is bounded by \((p+1)E_t(y)\). Integrating the symmetric differences over a fixed enlarged rectangular box gives \(O(t^2)\) by the two boundary strips in each coordinate. A large-departure center at dyadic scale \(t\) therefore consumes at least \(c t^{p+2-1/p}\) of this integral on its radius-\(t\) cube, using the simultaneous pigeonhole subsequence in the note. The number of disjoint such cubes is \(O(t^{-p+1/p})\). Doubling their radii and summing over dyadic \(t\) gives finite Hausdorff cost for each exponent strictly above \(p-1/p\), with vanishing tail. The countable choices of compact parameter boxes, rational intervals and positive lower constants preserve the bound.
+
+The Hausdorff conclusion concerns ratio variables for one fixed limiting family. It does not give a uniform exceptional set over uncountably many varying families. For \(p=1\) the grid lemma is stronger than the dimension bound, since it rules out every irrational ratio and the rational ratios have piecewise affine slices.

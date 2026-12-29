@@ -1,0 +1,87 @@
+\chapter{CR. Missing central directions force recurrences on a generic coefficient profile}\label{ch:critical_recurrence}
+
+\section{1. The statement}
+
+Let \(n\le3d+2\) and take a reversible Laurent system as in \hyperref[ch:critical_centers]{CZ}, with the full heat twist. The discussion also applies to expanding systems about interior centers. In an expanding family choose rows \(u_{y_i}\) at distances tending to infinity from the outer boundaries. Use their whole supports, possibly after recentering the entire configuration by a common right monomial. Form the support ideals over a nonprincipal ultrapower field as in \textit{CL §2}. Allow any choice of centers in the stated interior class, which is closed under moving the row by any fixed radius. Take a component \(\mathfrak p\) of maximum possible dimension in this class and write
+
+\ResearchDisplay{}{%
+H=\{g\in\Gamma_d:g\mathfrak p=\mathfrak p\},\qquad
+  Z=\{w\in\mathbb Z^d:(0,0,w)\in H\}.
+}
+
+The rank of \(Z\) is at least one by CL, though the proof below does not need this in advance. The subgroup \(Z\) is saturated, since invariance under a multiple gives invariance along the full line by polynomial continuation. Assume \(\operatorname{rank}Z<d\).
+
+Take a generic occupied monomial of this component, in the precise sense of Section 2. Right translate the rows by its inverse, so the chosen monomial occurs at the identity. Write \(c(z)\), \(z\in Z\), for the resulting coefficients of \(A_{0,0,z}\) at the distinguished row, in the enlarged coefficient field. In particular \(c(0)\ne0\). These are coefficients of individual ordinary monomials after an algebraic enlargement. No summability in \(z\) is assumed or inferred.
+
+\textbf{Theorem CR.} Some nonzero finite Laurent polynomial \(q\) on \(Z\), with coefficients in this enlarged field, annihilates \(c\) by convolution:
+
+\ResearchDisplay{CR1}{%
+\sum_{h\in Z} q_h c(z-h)=0
+                                  \qquad(z\in Z).
+}
+
+The polynomial can depend on the component and generic choice. If \(\operatorname{rank} Z=1\), the corresponding bi-infinite sequence is an exponential polynomial over the algebraically closed enlarged field. In any rank the occupied set of \(c\) contains a two-sided chain with a fixed finite step set, strictly increasing under one real linear form. In particular it is impossible to have a generic profile with an extremal occupied point along a linear form injective on \(Z\).
+
+This identifies a necessary phenomenon in any lower-dimensional central component that a single common denominator or algebraic projection may miss. The recurrence is only on the enlarged profile. A nonzero finite Laurent polynomial in the original system cannot itself be annihilated by a nonzero polynomial. We do not infer that such components exist in a comparison.
+
+\section{2. Generic pointed systems and cosets}
+
+Call the scalar ultrapower field \(F\) and the chosen support ideal \(I\subset F[b,v,w]\). For a sequence of rows \(y_i\), let \(S\) be the set of all label sequences supported in these rows modulo the ultrafilter. Pointwise vanishing on \(S\) is equivalent to membership in \(I\), by choosing a violating sequence if necessary. The family of conditions
+
+\ResearchDisplay{}{%
+f(h)=0\quad(f\in\mathfrak p),\qquad
+                  f(h)\ne0\quad(f\notin\mathfrak p)
+}
+
+on \(h\in S\) is finitely satisfiable. Indeed \(I\) is radical with finitely many minimal primes, of which \(\mathfrak p\) is one. Take a product \(u\) in all other minimal primes and outside \(\mathfrak p\), using \(1\) if there are no others. For any finite list \(f_j\notin\mathfrak p\), the product \(u\prod f_j\notin I\) is nonzero at some \(h\in S\). Since \(u f\in I\) for every \(f\in\mathfrak p\), this \(h\) lies on the required component. A further ultrafilter on these finite tests gives a generic label \(h\) in a field extension of \(F\), with vanishing ideal over \(F\) equal to \(\mathfrak p\). This is the generic choice in Section 1. The ultrafilter may be any one realizing all the indicated tests.
+
+Enumerate the bounded physical neighborhoods of the initial site before this further enlargement. Every fixed ball is finite by packing. Thus every new site at bounded distance still represents one of these old sites. After right translation by \(A_h^{-1}\), at each of these sites \(y\) record a coefficient array \(a_y\) on the ordinary \(\Gamma_d\). Left multiplication by each ordinary monomial is defined by the usual weighted shift. The exact equations (CZ1) pass to these arrays, since at each ordinary output label the left shift tests a single input label. Each array is supported on at most \(C\) right-\(H\) translates \(gH\), with a common \(C\).
+
+For the last assertion, a nonzero coefficient at \(g\) certifies \(gh\) was a support point. Thus the support ideal of that site over \(F\) lies in \(g\mathfrak p\). The latter is a top prime, and there are at most \(C\) such primes per site by the uniform bound in CL §2. This bound holds over the entire first interior class, which includes all bounded-distance movements. To see uniformity in this class, if the bounds on dependencies of a larger coordinate set failed, one could diagonalize the finitely many degree tests with increasing boundary clearance along an unbounded sequence of indices in the first ultrafilter, obtaining a larger independent set on an admissible interior sequence. There are finitely many coordinate subsets. Distinct \(gH\) give distinct translates. This proves the assertion. In particular, with fixed \(b,v\) the support is in at most \(C\) cosets of \(Z\).
+
+\section{3. Forcing torsion on the hidden central coefficients}
+
+Take a surjective integral map \(P:\mathbb Z^d\to\mathbb Z^s\) with kernel \(Z\), \(s>0\). Define \(\Delta,\theta,\lambda,p\) as in CZ, so \(\theta\) is injective on the ordinary quotient lattice, \(\lambda=\theta P\). Use the projected stabilizer \(\bar H\) in \(\Delta\). It contains no nonzero pure central element, since such a lift in \(H\) would already have time and angle zero, hence central part in \(Z\). Construct the shear \(\alpha\) as in CZ §4.
+
+Each projected position \(\delta\) of an \(a_y\) now has a coefficient vector in the product space of all scalar sequences over its central \(Z\)-fiber, perhaps with infinite support. An ordinary monomial \(A_g\) maps this vector invertibly to the corresponding translated fiber, including the fixed weight factors. Call a vector in a fiber alive if no nonzero polynomial in the central \(X^Z\) annihilates it. The other vectors constitute a linear subspace of that fiber, since any finite family of annihilators has a common nonzero product in the commutative ring. Monomial multiplication preserves this property in both directions by conjugation, which only rescales the central generators.
+
+Suppose that \(c\) in the identity fiber at the root is alive. Along \textbf{any} prescribed forward word \(l\) one can follow its successive fibers to a site with a living fiber at \(l\) in \(\Delta\), by the shifted linear equations and the closure of the nonliving subspaces under finite addition. Choose this word so that
+
+\ResearchDisplay{}{%
+l^{-1}g_j^{-1} g_i l\notin\bar H
+}
+
+for \(g_i,g_j\) in a prescribed finite \(\Delta\)-box with \(p(g_i)\ne p(g_j)\), exactly as in CZ §4. Recenter the physical site and right translate by the inverse of the word. On this \(\Delta\)-box each row now has at most \(C\) occupied \(p\)-positions, because distinct such positions before recentering used distinct cosets \(g_i l\bar H\). Its seed fiber at the identity is alive. There is no bound required on the length of \(l\), since the generic pointed system with the exact equations exists on every ordinary bounded neighborhood. Right translation sends central coefficient vectors bijectively to the translated fibers and commutes with their left annihilator tests.
+
+Do this for expanding boxes and pass to another pointed enlargement retaining all ordinary \(\Delta\)-positions. As coefficient vectors use the ultraproduct of the previous full sequence spaces on each fiber. The new identity fiber is still alive. For any fixed finite exponent list the corresponding \(X^h\)-translates of the seed were independent at every preceding index, so remain independent over the enlarged scalar field. Each row has at most \(C\) \(p\)-positions in the resulting product module. Split by these positions as in CZ §3. The packet at the root containing the identity has no pure \(U,X\) annihilator. Indeed it has a single time. At fixed angular value zero it has only a single retained central coordinate, the identity, by the injectivity of \(\theta\). A polynomial in all \(X\) decomposes as a direct sum of monomial multiples of polynomials in \(X^Z\) over the different retained quotient labels. Nonzero summands cannot cancel one another on this living component. Other angular values do not enter. This argument does not require the other packets to be alive.
+
+The KF-A and localization argument of CZ §3 now yields a finite Laurent system on arbitrarily large balls with at most \(C\) occupied \(p\)-positions per site and a nonzero root, contrary to the sheared VC assertion. This contradiction proves (CR1).
+
+\section{4. Consequences and the boundary of the method}
+
+In rank one choose a generator, shift the recurrence to have exponents from zero through \(k\) and both endpoint coefficients nonzero. The space of solutions is then the two-sided orbit of an invertible companion matrix on \(k\) entries. Its Jordan form gives a finite sum of powers of nonzero scalars times polynomials of the integer variable. In any rank choose a real linear form separating the finite exponent support of \(q\). At a nonzero coefficient at \(z\), in the equation evaluated at \(z+h_{\max}\) one needs a distinct nonzero term \(c(z+h_{\max}-h)\) with strictly larger functional value. Likewise using \(h_{\min}\) gives a smaller value. Iteration gives the two-sided chain. All steps are drawn from the same finite set, and their nonzero signed increments have a uniform lower bound in modulus. This is the same elementary escape mechanism as in the \hyperref[ch:route_audit_cz]{central quotient review}, now within the actual stabilizer of each top component.
+
+This also gives a criterion avoiding any assumption of a uniform bound on the cardinality of hyperplane slices. If every generic profile on a top component of proper central rank admits, for some separating linear form, a strict upper support bound on its stabilizer, no such component can occur. Conversely large flat coefficient arrays with polynomial recurrences along entire central lines can pass the generic-profile test. The argument concerns these profiles, not all labels in the original finite polynomial away from a generic support point.
+
+\section{5. One common recurrence and a strict drop of dimension for each row}
+
+The recurrence can be made uniform over an entire generic component, with coefficients in the original field \(F\) of the first support ideals. The following is stronger than merely working with each further generic enlargement separately.
+
+\textbf{Theorem CR2.} For each top component \(\mathfrak p\) of the chosen row with proper central stabilizer \(Z\), there is a nonzero finite Laurent polynomial \(q_{\mathfrak p}\in F[X^Z]\) such that the support of \(q_{\mathfrak p}u_y\) above this component has no Zariski dense subset of it. More precisely the component \(\mathfrak p\) is absent from the maximal-dimensional components of the product row. If all the top components of \(u_y\) are of proper central rank, a nonzero central polynomial \(q_y\), over \(F\), can be chosen so that
+
+\ResearchDisplay{CR2}{%
+\dim \overline{\operatorname{supp}(q_yu_y)}
+                   < t=\dim\overline{\operatorname{supp}(u_y)} .
+}
+
+Closures are for the uniform support ideals of Section 1. The multiplication is on the left. The polynomial may depend on the site.
+
+\textbf{Proof.} Let \(S\) be the first enlarged support from Section 2 of this chapter. Work with the set \(S_{\mathfrak p}\) of its points on the component, omitting the other components. This set is Zariski dense there by the finite product argument of Section 2. Define an \(F\)-vector space \(E\) of all \(F\)-valued functions on \(S_{\mathfrak p}\) modulo the subspace of functions vanishing off a proper Zariski closed subset of the component. The latter is a subspace by irreducibility. We make no evaluations at a generic monomial now. Instead for each relative label \(g\in\Gamma_d\) use the vector in \(E\) represented by the coefficient at \(g\) of \(u_z A_h^{-1}\) as a function of \(h\in S_{\mathfrak p}\). Here \(z\) is any bounded-distance site and \(A_h^{-1}\) is the inverse of the monomial, taken on finite representatives before enlargement. At the initial row \(y\) the identity coefficient is everywhere nonzero. The equations (CZ1) hold in these vector coefficients since all relative labels and left letter weights are ordinary, all physical equation coefficients are in \(F\), and actual right multiplication commutes with every left action.
+
+Each coefficient vector at \(g\) nonzero in this quotient forces \(g\mathfrak p\) to be a top prime of the corresponding site. Indeed nonzero occurrences mean that the set of contributing \(h\)\textquotesingle s is Zariski dense in the component, and the pullback of any support equation vanishes there. Thus each site again uses at most \(C\) cosets \(gH\). The entire argument of Section 3 works on these arrays. It uses only the vector space of each fiber, torsion under finite central polynomials and boundedly many packet equations. No scalar coefficient norm for the vectors in \(E\) is ever used. After the Ore localization a single scalar linear functional over the division ring yields the same finite Laurent contradiction. Hence the vector sequence at the initial identity fiber obeys a recurrence with coefficients in \(F\). The field stays \(F\) in this conclusion: if it had no recurrence over \(F\), every fixed family of its distinct translates would be independent over \(F\), surviving the next enlargement exactly as in Section 3.
+
+For a central relative label \(l=(0,0,z)\), the coefficient in \(u_y A_h^{-1}\) equals the original coefficient at \(lh\) without any twisting factor, because \(X^z A_h=A_{lh}\). The relation (CR1) at the zero relative coordinate is therefore the vanishing of the coefficient of \(q_{\mathfrak p}u_y\) at the original point \(h\), off a proper closed subset of \(S_{\mathfrak p}\). The same relation at every fixed relative \(z\in Z\) also covers points \(lh\) in the translates of \(S_{\mathfrak p}\), with a possibly different exceptional proper set. The entire output support is contained in the union of finitely many such translates of the original support by the exponents of \(q_{\mathfrak p}\). This observation is necessary when the support has holes. Contributions from the other components can meet \(\mathfrak p\) only in proper closed subsets, because the selected translations fix \(\mathfrak p\) and are invertible. This proves the first assertion.
+
+For the second assertion take the product of the finitely many \(q_{\mathfrak p}\), nonzero in the commutative Laurent ring. Split the original row into the portions on each top component and the lower-dimensional residue, assigning points of multiple components to the residue. These are internal restrictions: each of the finitely many component ideals has finitely many polynomial generators over \(F\). On the portion assigned to a given component, its polynomial annihilates all terms except those confined to a finite union of lower-dimensional subsets by the previous paragraph. Apply the other factors afterwards. They can only take finite unions of translates of the remaining support. Thus each summand of the final row has dimension strictly less than \(t\), proving (CR2). This argument concerns \(t\) maximal in the class used in Section 1. No claim is made for a row whose top dimension is smaller than that maximum. \(\square\)
+
+\textbf{Outstanding compatibility condition.} The recurrence in CR2 multiplies a single row on the left. To lower the dimension of an entire system and repeat the obstruction, the same operation must respect (CZ1) or come with a new bounded local family of equations. The angular shifts conjugate the central variables by nontrivial scalars, and the annihilators produced here need not agree at neighboring sites. Thus (CR2) does not furnish a common right multiplier for the row family.

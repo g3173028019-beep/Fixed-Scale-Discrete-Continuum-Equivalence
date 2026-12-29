@@ -1,0 +1,179 @@
+\section{Separating solutions at the irregular points}\label{iu:section}
+
+In the phase \(z=e^{i\omega s}\), the observed eigenfunction \(F\) is rational and has energy \(\lambda>0\). The equations for reached eigenfunctions of energy \(\nu\) are
+\begin{equation}
+ u''+p u'+\nu r u=0,\qquad
+ p=\frac{\lambda F/(\omega^2z^2)-F''}{F'},\qquad
+ r=-\frac{1}{\omega^2z^2}.                                      \label{iu:phase}
+\end{equation}
+At infinity use \(1/z\) and the corresponding expression for \(F\) in that coordinate. The formula for the coefficients is unchanged under this substitution. Away from zero and infinity, \(r\) is holomorphic. At either phase end, if \(F\) has a finite nonzero value, write it in the local coordinate as \(F_*+a\zeta^l+O(\zeta^{l+1})\), with \(l\ge1\) and \(a\ne0\). The numerator defining \(p\) has a nonzero double pole, so \(p\) has pole order \(l+1\) and \(r/p\) is holomorphic. If \(F\) has a zero or a pole there, \(p\) has at most a simple pole and \(r\) has a double pole.
+
+We enlarge the continuation tests in Theorem O. At a point where \(p\) has pole order \(k+1\ge2\) and \(r/p\) is holomorphic we will construct a pair of solutions \(S_\nu,M D_\nu\) on each of finitely many overlapping sectors. The factor \(M\) is independent of \(\nu\). A projection on such a sector retains either summand of a solution \(a S_\nu+b M D_\nu\), including its coefficient. A \emph{row} consists of any fixed finite succession of ordinary continuations and these projections, followed by evaluation at a common ordinary point. We apply the operations separately to eigenfunctions and sum on heat vectors.
+
+\result{Theorem IU.}The enlarged rows preserve every linear relation with polynomial coefficients in \(F\) among heat vectors. On compact terminal charts, the values and first derivatives produced from a unit eigenfunction of energy \(\nu\) are bounded by \(C_\epsilon e^{\epsilon\nu}\) for every \(\epsilon>0\), with constants depending on the chosen operations. Finite matrices of rows tested on heat vectors or eigenfunctions have rank at most \(q\), the field-rank bound for \(W=KE\) over \(\C(F)\).
+
+Choose reached eigenfunctions and rows giving a nonzero minor of maximum rank among tests on eigenfunctions. The coefficients expressing any further eigenfunction column in these columns are single-valued meromorphic functions off the punctures. At every irregular point just described, these coefficients extend meromorphically with pole orders bounded independently of the further eigenfunction. The same holds at punctures where \(p,r\) have at most simple poles. Consequently, if every puncture is of one of these two types, the rooted linear liminf is impossible.
+
+\subsection{Uniqueness on a sector wider than a half-plane}
+
+We first prove an elementary fact used twice below. Work on the logarithmic cover and let \(g(x)\) be holomorphic in a sector at infinity of opening greater than \(\pi\), with at most polynomial growth on closed subsectors. If \(|g(x)|\le e^{-\epsilon |x|}\) for all sufficiently large \(|x|\) on a nonempty open interval of directions, then \(g=0\).
+
+Choose a closed subsector of width \(\alpha\in(\pi,2\pi)\) containing a smaller open interval of decay directions in its interior. Rotate to \(0\le\theta\le\alpha\), choose an inner radius \(R_0\) large enough, and divide by a monomial and a constant so the modulus is at most one, decreasing \(\epsilon\) if necessary. On the annular sector out to radius \(R\), let \(v_R\) be harmonic with outer boundary data a smooth, nonzero \(0\le\phi\le1\) supported inside the decay interval, and zero data elsewhere. At a fixed interior point \(t e^{i\theta}\), \(v_R\sim c(t,\theta)R^{-\pi/\alpha}\) with \(c(t,\theta)>0\). Indeed the separated solution has terms
+\[
+    \phi_j\sin(j\pi\theta/\alpha)
+       \frac{(t/R_0)^{j\pi/\alpha}-(R_0/t)^{j\pi/\alpha}}
+            {(R/R_0)^{j\pi/\alpha}-(R_0/R)^{j\pi/\alpha}},
+                       \qquad j\ge1 ,
+\]
+where \(\phi_j\) are the Fourier sine coefficients. The first is positive and the remaining terms are of smaller order by geometric summation. The logarithm of the normalized modulus is subharmonic and bounded above by \(-\epsilon Rv_R\) by boundary comparison. This tends to minus infinity at the chosen point, proving the assertion.
+
+\subsection{A normalized solution and its energy dependence}
+
+In a local coordinate \(\zeta\) vanishing at the irregular point, consider
+\begin{equation}
+ u''+p u'+p h_\nu u=0,\qquad
+ p=c\zeta^{-k-1}(1+O(\zeta)),\qquad c\ne0,\quad k\ge1,           \label{iu:local}
+\end{equation}
+where \(h_\nu\) is holomorphic on a fixed disk and \(|h_\nu|\le C(1+\nu)\) there. First take \(h_\nu=\nu r/p\). Define
+\[
+ x=-\frac{c}{k}\zeta^{-k},\qquad
+ p_0=\frac{dx}{d\zeta}=c\zeta^{-k-1},\qquad
+ a=1/p_0,\qquad b=p/p_0 .
+\]
+Thus \(a=O(|x|^{-1-1/k})\), \(b=1+O(|x|^{-1/k})\). With \(v=u_\zeta\) the equations become
+\begin{equation}
+                 u_x=a v,\qquad v_x=-b v-b h_\nu u .             \label{iu:system}
+\end{equation}
+For any small fixed margin \(\delta_0>0\) there is a solution \(S_\nu\) tending to one as \(x\) tends to infinity in
+\begin{equation}
+                 |\arg x-\pi|<3\pi/2-\delta_0 .                 \label{iu:sector}
+\end{equation}
+Use a continuous argument on the specified lift. On smaller closed sectors, for all sufficiently large \(|x|\), it satisfies
+\begin{equation}
+        |S_\nu|+(1+\nu)^{-1}|(S_\nu)_\zeta|
+                \le C_1\exp\!\big(C_1(1+\nu)|x|^{-1/k}\big).    \label{iu:estimate}
+\end{equation}
+The constants and the radial threshold here are independent of \(\nu\).
+
+To construct the solution, take a unit direction \(w\) strictly in the left half-plane. Integrate along \(x+tw\), \(t\ge0\), starting within angle \(\pi-\delta\) of \(w\). Then \(|x+tw|\ge c_\delta(|x|+t)\), and \(\Re(w b(x+tw))\le-c_w<0\) for sufficiently large \(|x|\). Write \(U_t,V_t,a_t,b_t,h_t\) for the values of \(u,v,a,b,h_\nu\) at the ray parameter \(t\). Solve
+\begin{equation}
+\begin{aligned}
+ V_t&=\int_t^\infty
+       \exp\!\left(\int_t^s w b_l\,dl\right) w b_s h_s U_s\,ds,\\
+ U_t&=1-\int_t^\infty w a_l V_l\,dl .
+\end{aligned}                                                    \label{iu:volterra}
+\end{equation}
+The first identity follows from the decaying integrating factor for the second equation in \eqref{iu:system}. Substitution into the second integral gives a Volterra equation for \(U\). Its integral operator acting on \(g\) is bounded in absolute value by
+\[
+                  C_2(1+\nu)\int_t^\infty
+                        (|x|+s)^{-1-1/k}|g_s|\,ds .
+\]
+Indeed the earlier integral is bounded using
+\[
+ \int_t^s (|x|+l)^{-1-1/k}e^{-c_w(s-l)}\,dl
+   \le (|x|+s)^{-1-1/k}\int_0^\infty(1+v)^{1+1/k}e^{-c_w v}\,dv .
+\]
+The \(j\)-fold iteration on a bounded input costs at most
+\[
+           \frac{\big(C_3(1+\nu)(|x|+t)^{-1/k}\big)^j}{j!}
+\]
+times its supremum norm, by ordering the integration variables. The series therefore converges and gives the unique bounded solution of \eqref{iu:volterra}. The first integral then bounds \(V\) with one extra factor \(C(1+\nu)\), proving \eqref{iu:estimate}. All integrals and successive approximations are holomorphic in the initial \(x\) by local uniform convergence. Moving the origin along its ray translates the unique solution in the parameter, so differentiation gives \eqref{iu:system}. For fixed \(\nu\), \(U\) tends to one and \(V\) stays bounded.
+
+The choices of \(w\) agree on their overlap containing the negative real direction. On that ray a solution with these limits satisfies \eqref{iu:volterra} with \(w=-1\) by integration of its differential equation. Uniqueness there and the identity theorem give agreement. Finitely many directions with \(\Re w<0\) suffice to cover \eqref{iu:sector} with the given margin. All sectors here and below are on specified lifts, including when their widths exceed \(2\pi\).
+
+\subsection{The second solution and the common exponential}
+
+Choose a primitive on the lift once for all energies and put
+\[
+                  M(\zeta)=p(\zeta)^{-1}\exp\!\left(-\int p\,d\zeta\right).
+\]
+Substitution of \(u=M v\) into \eqref{iu:local} gives
+\begin{equation}
+\begin{aligned}
+      v''+p_*v'+p_*h_{*,\nu}v&=0,\qquad p_*=-p-2p'/p,\\
+      p_*h_{*,\nu}&=p h_\nu+2(p'/p)^2-p''/p .
+\end{aligned}                                                     \label{iu:fast}
+\end{equation}
+The extra term on the right has at most a double pole. Since \(p_*\) has pole order \(k+1\ge2\), the function \(h_{*,\nu}\) is holomorphic with the required bound on a smaller fixed disk. The leading coordinate is now \(-x\). The preceding construction gives a normalized solution \(D_\nu\) on \(|\arg x|<3\pi/2-\delta_0\), satisfying the analogue of \eqref{iu:estimate}.
+
+On the overlap we have a fundamental pair for the original equation,
+\begin{equation}
+                             S_\nu,\qquad M D_\nu .               \label{iu:pair}
+\end{equation}
+Indeed the Wronskian divided by \(\exp(-\int p\,d\zeta)\) is constant by the equation. In the displayed order it equals
+\[
+         -(1+p'/p^2) S_\nu D_\nu+
+                      (S_\nu D_\nu'-S_\nu'D_\nu)/p .
+\]
+For fixed \(\nu\) this tends to \(-1\) by the normalized limits and bounded derivatives. Thus the Wronskian is nonzero and independent of \(\nu\).
+
+Take \(0<\delta_0<\pi/4\). One overlap is
+\[
+                    -\pi/2+\delta_0<\arg x<3\pi/2-\delta_0 .
+\]
+There is another around the other imaginary direction, using the slow sector centered at \(-\pi\) instead of \(\pi\). These overlaps and their translates cover all directions. On smaller closed sectors we can retain opening greater than \(\pi\) in \(x\) and a nonempty open interval with \(\Re x>\delta |x|\) for some \(\delta>0\). On this interval \(M\) decays exponentially in \(|x|\), since \(\int p\,d\zeta=x+o(|x|)\) on each fixed lift. The same slow sector and fast sector are used for all entries of a column test at a given overlap.
+
+\subsection{A lower bound for normalized determinants}
+
+For fixed \(\nu\), each normalized solution \(S_\nu,D_\nu\) has a power series asymptotic expansion in \(\zeta\). After retaining orders \(0,\ldots,n-1\) the remainder on smaller closed sectors satisfies
+\begin{equation}
+                  |\mathcal R_n(\zeta)|\le C B^n(n!)^{1/k}|\zeta|^n .
+                                                                   \label{iu:remainder}
+\end{equation}
+Here and in the determinant argument the constants may depend on the particular energy. We give the bound explicitly because a merely formal cancellation of every power would not by itself give an identity of holomorphic functions.
+
+Write \(1/p=\zeta^{k+1}a_1(\zeta)\) with \(a_1\) holomorphic. Starting with constant coefficient one, solve
+\[
+                u'+h_\nu u+\zeta^{k+1}a_1 u''=0
+\]
+formally. In the equation for \(u_n=[\zeta^n]u\) the divisor is \(n\). The term from \(h_\nu\) uses \(u_j\) with \(j\le n-1\), and the last term uses \(j(j-1)u_j\) with \(j\le n-k\). For these latter indices
+\[
+             \frac{j(j-1)}{n}
+                 \left(\frac{j!}{n!}\right)^{1/k}\le1 ,
+\]
+since \(n!/j!\ge(j+1)^k\). If the Taylor coefficients of \(h_\nu,a_1\) are bounded by \(C_4 B_0^i\) at order \(i\), induction gives \(|u_n|\le B^n(n!)^{1/k}\). Indeed after division by this majorant the two sums are bounded together by \(C_4(B^{-1}+B^{-k})/(1-B_0/B)\), less than one for \(B\) sufficiently large.
+
+For the truncation \(U_n=\sum_{j<n}u_j\zeta^j\), the residual in the last differential equation vanishes through order \(n-2\). Its supremum on a fixed small closed disk is at most \(C B_1^n(n!)^{1/k}\), by the coefficient bound and absorption of the derivative factors into \(B_1^n\). Dividing out the zero with the maximum modulus principle gives a bound \(C B_2^n(n!)^{1/k}|\zeta|^{n-1}\). The difference of the true normalized solution and \(U_n\) tends to zero with bounded first derivative at the normalizing end of the ray. Its integral equations are \eqref{iu:volterra} with zero constant and the residual added to \(h_s U_s\) in the first integrand, where \(U_s\) now denotes the difference along the ray. The absolute size of this forcing, apart from the exponential, is bounded by
+\[
+                      C B_3^n(n!)^{1/k} (|x|+s)^{-(n-1)/k}.
+\]
+The exponentially decaying integration preserves the power, and integration against \(a_l\) adds \(1/k\) to the decay exponent. The remaining Volterra iterates respect this improved bound because the weight is decreasing, with the same factorial majorant as before. Since \(|x|^{-1/k}\) is a constant multiple of \(|\zeta|\), this proves \eqref{iu:remainder} for \(S_\nu\), and \eqref{iu:fast} gives it for \(D_\nu\).
+
+Finite sums and products preserve the bound with changed constants. For a product truncate the first factor at \(n\) and in each retained term of degree \(j<n\) truncate the second at \(n-j\). Use \(j!(n-j)!\le n!\) and absorb the number of terms by increasing \(B\). Thus a determinant of finitely many constant multiples of normalized solutions on one overlap also satisfies \eqref{iu:remainder}. If its entire expansion vanished, taking \(n=\lfloor c_0|\zeta|^{-k}\rfloor\) with \(c_0>0\) sufficiently small and using \(n!\le n^n\) would give exponential decay in \(|x|\). The determinant is bounded on a sector wider than \(\pi\) in \(x\), so the uniqueness argument forces it to vanish identically. Consequently every non-identically-zero such determinant has a first nonzero term and, for some integer \(m\ge0\), a lower bound \(c_1|\zeta|^m\) near zero on smaller closed sectors.
+
+\subsection{Heat vectors and preservation of polynomial identities}
+
+On any overlap in \eqref{iu:pair} the two projections act by
+\[
+   a S_\nu+b M D_\nu\longmapsto a S_\nu,\qquad
+   a S_\nu+b M D_\nu\longmapsto b M D_\nu .
+\]
+Each output is again a solution of \eqref{iu:phase} at its input energy. It can therefore be continued on the punctured sphere and projected further. The factor \(M\) stays on the fast output. For a general heat vector the definition uses spectral summation, which we now justify.
+
+As in Theorem O, a unit eigenfunction of energy \(\nu\) has initial value and derivative bounded by a polynomial in \(1+\nu\) on the chosen real chart. Ordinary continuation of the system on \((u,u'/\sqrt{1+\nu})\) along a fixed compact path avoiding all punctures costs at most \(C e^{C\sqrt{1+\nu}}\). This follows by integration on finitely many charts and applies on small disks along the path as well.
+
+To perform one projection, continue on the specified overlap to a fixed point of arbitrarily small radius. By \eqref{iu:estimate}, \eqref{iu:fast} and the Wronskian calculation, the fundamental matrix and its inverse at that point have norms at most \(C_\epsilon e^{\epsilon\nu}\) for any prescribed \(\epsilon>0\) after the radius is chosen small enough. The value of \(M\) there and the inverse Wronskian are fixed nonzero scalars. Read the two coefficients, retain the selected component and continue back to the desired ordinary chart. Changing the auxiliary radius does not change the projection, by uniqueness of the normalized solutions and ordinary continuation on the overlap. Consequently every fixed finite list of operations satisfies the same type of bound \(C_\epsilon e^{\epsilon\nu}\), for arbitrarily small \(\epsilon>0\), by distributing the exponent among the finitely many operations. If the list ends with a decomposition, the bound also holds for its two coefficients and for the two normalized terms after removing \(M\) from the fast term, uniformly toward zero on a sufficiently small closed subsector. There is no uniformity requirement over the lists.
+
+For any vector \(e^{-\tau\Delta}h\), \(h\in\HH\), choose \(\epsilon<\tau\). Cauchy--Schwarz and finiteness of the heat trace at \(2(\tau-\epsilon)>0\) give local uniform convergence on ordinary charts and continuity in \(\|h\|_2\). These bounds apply to every positive heat range, one at a time. At a terminal decomposition the resulting heat sum has the form
+\[
+                              S(\zeta)+M(\zeta)D(\zeta)
+\]
+with both \(S,D\) bounded near zero on smaller closed subsectors. The bound can be taken on a sector still wider than \(\pi\) in \(x\), retaining a nonempty open interval of exponential decay directions of \(M\). There is no assertion that a heat sum solves a single eigenvalue equation.
+
+Suppose heat vectors \(w_i\) satisfy \(\sum_i P_i(F)w_i=0\) on the initial chart, for polynomials \(P_i\). Ordinary continuation preserves this identity because \(F\) is single valued. On reaching an overlap it gives
+\[
+               \sum_i P_i(F) S_i=-M\sum_i P_i(F)D_i .
+\]
+The left side has at most polynomial growth in \(x\), since each \(P_i(F)\) is meromorphic at the puncture. On an interior subinterval of directions it decays exponentially by the right side. Wide-sector uniqueness makes the left side identically zero, hence also the right side. This proves the identity for either projected collection, and induction proves it after every common operation list. In particular two presentations of the same germ give the same two projected germs.
+
+For \(q+1\) columns in \(W=KE\), finite field rank gives such a dependence with polynomials not all zero. All the rows terminating at one ordinary chart satisfy it with the same coefficients. Even if the coefficients all vanish at the tested point, the minors vanish in a neighborhood off their common zeros and hence at the point by holomorphy. Approximate arbitrary heat preimages by elements of \(E\) in \(\HH\). The continuity just proved passes these finite minor identities to all heat vectors, and therefore also to all eigenfunctions, each of which has a heat preimage. By approximation with finite spectral sums it holds on every positive heat range, since the same continuity estimates apply there. The rank bound concerns these evaluation matrices. It does not require preservation of field rank under Hilbert space closure.
+
+\subsection{Removing the irregular points from the coefficient problem}
+
+Let \(d\le q\) be the largest rank attained on reached eigenfunctions, allowing all enlarged rows. It is positive by the unit. Choose \(d\) eigenfunctions \(u_1,\ldots,u_d\) and \(d\) rows giving a nonzero determinant on one ordinary chart. For any further eigenfunction \(u\), the coefficients expressing its column in these columns are given by Cramer's rule wherever this minor is nonzero. By maximality the coefficients solve the equations for every other row terminating on that chart. Continuing the chosen rows along any common path produces a non-identically-zero minor on the new chart. Two such systems of coefficients must agree off the isolated zeros of their minors, since either one solves the equations of the other. The coefficients are therefore single-valued meromorphic on the punctured sphere. On compact subsets of that locus the possible poles and their orders are bounded by finitely many fixed minors.
+
+At an irregular puncture take a common overlap of the sectors above and transport the fixed rows there. In each row split every entry into its two projections, including the entry for \(u\). By multilinearity of the determinant, some choice of one projection per row gives a non-identically-zero determinant of the fixed columns. All these projected rows are allowed in the rank test, so the same coefficient identities hold. Divide each fast row by \(M(\zeta)\) across every column. Each entry is now a constant multiple of a normalized solution of the corresponding energy. On smaller closed subsectors the determinant of the fixed columns has the lower bound \(c_1|\zeta|^m\) already proved. The numerator determinants are bounded there, with constants allowed to depend on \(u\). The coefficients thus have at most polynomial growth with exponent independent of \(u\). Finitely many smaller overlaps cover a full turn. Single valuedness gives a meromorphic extension with a uniform pole-order bound at that puncture.
+
+At a puncture with at most simple poles of \(p,r\), the common monodromy gauge of Theorem O applies to the enlarged rows as well. Indeed each entry on an eigenfunction column is still an eigenfunction solution on the ordinary chart, and the continuations adding one local turn to each row are permitted tests. The energy-independent monodromy polynomial and the uniform polynomial growth order used in that gauge are unchanged. The resulting uniform pole bound therefore holds for the same Cramer coefficients.
+
+If all punctures are of the two treated types, the coefficients have a fixed finite list of possible poles on the sphere with bounded orders. They belong to a finite-dimensional space, since the principal parts and one ordinary value determine a meromorphic function on the sphere. Using the unprojected identity row on an initial arc, every \(u\) would then lie in a finite-dimensional space of germs spanned by products of these functions with \(u_1,\ldots,u_d\). Restriction to that arc is injective on finite eigenfunction sums. Indeed powers of the local Laplacian separate the finitely many energies, and unique continuation applies on the original connected manifold. This contradicts the infinite dimension of the reached space, which contains every power of \(F\) and has a complete eigenbasis. It proves Theorem IU. In particular \(F\) cannot have finite nonzero values at both phase ends. Any remaining unbounded pole orders in the coefficient problem can occur only at the regular singular phase ends where \(r\) has a double pole.\qed

@@ -1,0 +1,225 @@
+\chapter{Regular maps, top cohomology and the cost of lowering dimension}\label{ch:audit_rg}
+
+\textbf{Verdict.} \hyperref[ch:regular]{RG, RG1, RG2 and RG3} pass under their stated hypotheses. There is no orientation assumption, no requirement of finite asymptotic dimension and no need for uniform inverse control on the original regular maps. The extraction concerns recentered patches. It does not turn a particular regular map into a quasi-isometry. Sections 2--5 below extend RG1 from closed aspherical manifolds to Poincaré duality groups over a field, and prove a dimension inequality when even the multiplicity bound on the maps is weakened. Section 6 gives a quantitative obstruction in lower dimension. Section 7 extends RG3 beyond the flat examples in the high-time-rank regime.
+
+\section{1. Checks on the geometric proof}
+
+The hypotheses of RG force the dual graph to be connected. Indeed every one-skeleton edge belongs to a top simplex, and any two top simplices containing a vertex can be joined inside its incident star by a path of bounded length. Consequently a finite top cycle over \(\mathbb F_2\) has constant coefficient across the entire dual graph and hence is zero. This is used both for chain extensions and for the last degree of the homotopy. All local chain statements involve finite sums at each coefficient, including when the chain being tested has infinite support.
+
+For a face \(\tau<\alpha\), every target simplex \(\sigma\) occurring in \(P\tau\) is within \(R_0\) of the image of \textbf{each vertex of \(\alpha\)} on increasing \(R_0\) by \(J\) if necessary. Its image is within the original bound of each vertex of \(\tau\), and one edge reaches the other vertices. This harmless enlargement is worth specifying since a pair of face terms may cancel before either is visible in \(\partial P\alpha\). All contributions carry the same face tag. The choice of \(R_0\) is existential in RG. This fixes the constants also in the case \(P\alpha=0\).
+
+For fixed \(R\), the diameter bound on an individual tag is the bound on the cardinality of the \textbf{whole} preimage of a target ball, applied to a connected induced component. A reverse filling for a tagged face can be supported near any vertex of its tag. Every coface tag is a subset of that face tag, so the chain induction has a uniform support radius in the original complex. In top degree the homotopy proves equality of the actual locally finite top chains, since there is no next chain group. Folding that kills the ordinary mod-two degree cannot kill the image in all tagged components.
+
+At adjacent target top simplices, the face tags contributing through one small tagged facet are in a common clique. Indeed their representatives all lie in its single small component and hence have mutual distance at most \(B_{R_0}\). Inside the large dual ball they are in the same large-scale component relative to the center. This verifies the balance and the propagation of the odd coefficient. The extraction with minimal fiber cap is valid with multisets of representatives. Two large-threshold odd components at a bad center are more than \(T\) apart. Cuts with radii between \(T/4\) and \(T/3\) avoiding the finitely many forbidden distance intervals retain disjoint nonzero balanced systems. They would reduce the cap on arbitrarily large balls. Once the odd component is unique, grouping over an adjacent pair at threshold \(T\) necessarily joins the two odd components. Every component of that pair consists of whole individual components and has equal parities from the two sides.
+
+Convergence of sections on stabilizing balls uses bounded degree and the bounds on edge jumps and projection error, never a bound on the displacement of a section from an initially chosen point. The two new centers are chosen together. To transfer an inequality on balls back to the original spaces, stabilize also all vertices on shortest paths of length at most twice the tested radius and the corresponding enlarged target balls. This uses only finitely much additional radius. The argument for quasi-isometric embeddings applies to the limiting section after conversion from the dual graph to the one-skeleton. Its coarse surjectivity, together with the projection estimate and the original edge bound, makes the limit of the forward maps a quasi-isometry.
+
+The comparison with \href{https://arxiv.org/pdf/1604.07375\#page=27}{Xin Li, Corollary 4.49} is accurate. That result uses a coarse embedding into a Poincaré duality group, with additional homological hypotheses on the source. A regular map in RG can fold with arbitrarily large diameter of its point fibers. \href{https://arxiv.org/pdf/2411.04745\#page=1}{Margolis, introduction} likewise discusses monotonicity for coarse embeddings. The algebraic extension below is proved directly. No bibliographic priority is claimed.
+
+For RG2 the necessary input of \textit{Q5} is available at the indicated positive step. Its finite filter works in the reduced frequency lattice even when the observation subspace does not separate the original torus. A maximal separated family of fewer than \(k\) orbit centers covers the Fourier support by at most \(k|G|\) translates of a cube of radius \(O(k)\) in that lattice. The constants are fixed before the tested patch is taken large. Interpolation to the unit uses at most this finite support bound. The defect count then uses a common space in each inner ball, and only balls contained in the test are needed. Divergence of the reciprocal dyadic sum passes to radii \(2D8^i+1\) by grouping a fixed number of consecutive dyadic scales. In RG3 the pointed limit can be taken on the actual support and its quasi-isometric complex simultaneously. Their growth bounds transfer up to fixed linear changes of radius. The cell maps of \textit{PT2} give the required regular patch by fixing any initial cell, since the overlap bound counts the possible label values even when several cells have the same image. A proof for arbitrary stationary models would require another argument producing such patches.
+
+\section{2. A group version}
+
+Let \(k\) be a field. Consider finitely generated groups \(G,H\) for which the trivial modules over \(kG,kH\) admit resolutions of finite length by finitely generated projectives. Denote their cohomological dimensions over \(k\) by \(m,n\). Use word metrics for finite generating sets. Write
+
+\ResearchDisplay{}{%
+t(K)=\dim_k H^{\operatorname{cd}_k K}(K,kK).
+}
+
+It can be infinite. Say a map has \textbf{bounded preimage components} if it has a finite edge-jump bound and for every integer \(r\) there is a finite \(b(r)\) such that every connected component of the preimage of a target \(r\)-ball has diameter at most \(b(r)\) in the source. Use the induced Cayley subgraph. Uniform versions on a family of balls use the same bounds. Regular maps have this property. For each fixed \(D\), the condition also bounds the diameter of components using all source edges of length at most \(D\), since replacing the new edges by paths increases the target radius by at most \(DJ\) for jump bound \(J\). On source balls the same replacement works in their interiors.
+
+\textbf{Theorem AG.} The following statements hold.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(G\to H\) has bounded preimage components, then \(m\le n\). The same follows from maps on arbitrarily large balls with common controls.
+\item
+  Suppose \(m=n>0\) and \(t(H)<\infty\). Every regular map \(G\to H\) has a recentered limit \(f_\infty:G\to H\) admitting a quasi-isometric embedding \(s:H\to G\) with \(d_H(f_\infty s(y),y)\le C\). If the original map is a coarse embedding, it is coarsely onto.
+\item
+  Under the assumptions in part 2, existence of a regular map \(G\to H\), even just a family on arbitrarily large balls with uniform constants, is equivalent to quasi-isometry. A given regular map has a recentered limit which is a quasi-isometry. No bound on \(t(G)\) is required.
+\end{enumerate}
+
+In particular the third conclusion applies to any two Poincaré duality groups of the same positive dimension over \(k\). For them \(t=1\). No realization by a manifold is used. If a group has cohomological dimension zero, splitting the augmentation gives a left-invariant finite-support element of augmentation one, forcing finiteness. The dimension-zero cases in parts 1 and 3 are then immediate.
+
+\section{3. Finite resolutions and local chain transfer}
+
+For a group \(K\) as in AG of dimension \(q>0\) we use a free resolution \(F_*\), finite free in every degree, with \(F_0=kK\) and the usual augmentation. Through degree \(q-1\) use finitely generated free modules. The kernel at that last stage is finitely generated projective. To recall the justification, two surjections from projectives to the same module have kernels stably identified after adding the opposite projectives, by splitting the two projections of their fiber product. Iterating this comparison with the given finite projective resolution shows finite generation of the kernels needed up to degree \(q\). Comparing also with any resolution of length \(q\) makes the degree-\(q\) syzygy projective, by the same stable comparison. Embed it as a summand in a finite free \(F_q\), with projection \(E\). Use projection followed by inclusion of that kernel as \(d_q\), then use \(I-E,E,I-E,\ldots\) as successive higher differentials, repeating \(F_q\). The operators have finite propagation in the translates of chosen free generators. They act on finite-support chains and on chains with arbitrary coefficients at the locally finite basis of translates.
+
+The dual of finite-support cochains is the space of all locally finite chains. Finite-support cochains with the transposed differential are the complex \(\operatorname{Hom}_{kK}(F_*,kK)\) after taking the coefficient of the identity. Indeed the other coefficients are recovered by translating the input. Thus the locally finite \(q\)-homology is the algebraic dual of \(H^q(K,kK)\), since dualizing vector spaces is exact. This group is nonzero. If the cohomology vanished, every module functional from \(EF_q\) to \(kK\) would extend to \(F_{q-1}\). Extending all coordinate functions from \(EF_q\subset F_q\) and applying \(E\) would split the inclusion \(EF_q\to F_{q-1}\). This would shorten the resolution below \(q\). Consequently a locally finite cycle \(z\) with \(Ez=z\) and \(z\ne0\) exists in degree \(q\). No nonzero cycle in \(EF_q\) can be a boundary since boundaries there come from \(I-E\).
+
+The resolutions admit uniform fillings of finite cycles up to any fixed degree, with reduced cycles in degree zero. For a fixed radius the cycles supported in the ball at the identity form a finite-dimensional space. Fill a basis using exactness on finite-support chains, take the largest radius used, and translate. This works for infinite fields too.
+
+Take a map \(f:G\to H\) with bounded preimage components and jump bound \(J\). Use resolutions \(F_*\) for \(G\) and \(D_*\) for \(H\). Construct an augmented \(k\)-linear chain map \(P:F_*\to D_*\) through degree \(m\), by sending \(x\) to \(f(x)\) and using the finite fillings just proved. At degree \(n\) project all chosen fillers into \(E_H D_n\). Continue by zero in larger degrees since the projected top kernel is zero on finite chains. Every translate at source center \(x\) maps into a fixed-radius ball about \(f(x)\), by finite propagation of the source differential and induction. The map \(P\) by itself need not send locally finite chains to locally finite chains under the weaker component assumption.
+
+Fix \(D\ge1\) at least the propagation of all source differentials needed through degree \(m\). Write \(c\ge1\) for a common propagation bound on the target differentials. For large \(R\) tag each degree-\(j\) target generator centered at \(y\) by a component of
+
+\ResearchDisplay{}{%
+f^{-1} B_H(y,R-jc)
+}
+
+using the power-\(D\) source graph. Components have uniformly bounded diameter for fixed \(R\). A differential term centered at \(y'\) has a unique enlarged tag containing the current tag. Transitivity gives a chain complex because the coefficient of a two-step differential at a given basis term acquires the same final tag along every contributing path. A fixed tagged lower term has finitely many incident higher terms since all their tags are subsets of its finite tag.
+
+Lift \(P\) to \(P_R\) by retaining the tag containing the input center. Choose \(R\) large enough for all terms including all terms from the individual faces before cancellation. Their input centers are within \(D\) of the original center, and hence joined to it in the power graph inside the enlarged tag. All cancellations are preserved. The lift extends to locally finite chains because each tag contains only finitely many source centers. Conversely choose a source vertex for each degree-zero tag and extend over the tagged complex by finite fillings in \(F_*\), through degree \(m\). The resulting \(Q_R\) is supported at uniformly bounded distance from every point in the corresponding tag. In fact, face tags contain the given tag and have uniformly bounded diameter. A source ball therefore meets images of only finitely many tags, since such tags must meet a bounded enlargement of the ball and their target centers lie within \(R\) of those finitely many images under \(f\). This justifies the locally finite extension.
+
+The composition \(Q_R P_R\) is uniformly close in support to the identity. Fill the difference inductively on each free generator to produce a controlled chain homotopy through degree \(m\), using also the degree-\((m+1)\) module of the source. This homotopy extends to locally finite chains by the bounded displacement. For the nonzero source cycle \(z\) chosen above one has
+
+\ResearchDisplay{AG1}{%
+[Q_RP_R z]=[z]\ne0.
+}
+
+If \(m>n\) the map \(P_R\) is zero in degree \(m\), which proves the first assertion. On arbitrarily large balls recenter and pass to a diagonal limit of the maps. Preimage component control survives, since a violation is witnessed by a finite path.
+
+\section{4. Finite top cohomology gives a local balance law}
+
+Now \(m=n>0\), \(t=t(H)<\infty\) and \(f\) is regular. In degree \(m\) of the target, the compactly supported cochains \(\theta_{y,i}\) reading the \(i\)-th coordinate at center \(y\) \textbf{after applying \(E_H\)} are cocycles, because \(E_H(I-E_H)=0\). They span the compactly supported cocycles. Indeed any such cocycle vanishes on \(I-E_H\), hence is a finite linear combination of coordinate readings after \(E_H\). Let \(\varphi_1,\ldots,\varphi_t\) be compactly supported representatives of a basis of top cohomology. Write \(\varphi_y\) for the column of their translates by \(y\in H\). Translations commute with the differentials and act invertibly on top cohomology. For every generator \(s\) of \(H\) there are an invertible matrix \(A_s\), row vectors \(b_i\), and cochains of degree \(m-1\) such that
+
+\ResearchDisplay{AG2}{%
+\varphi_{ys}-A_s\varphi_y=\delta\psi_{y,s},\qquad
+\theta_{y,i}-b_i\varphi_y=\delta\eta_{y,i}.
+}
+
+To obtain these equations, choose compactly supported representatives of the coboundaries at the identity and translate. The supports of all cochains on display are uniformly close to \(y\).
+
+For each source center \(x\in G\), let \(z_x\) be the finite part of \(z\) at \(x\). Put
+
+\ResearchDisplay{}{%
+a_y(x)=\varphi_y(Pz_x)\in k^t .
+}
+
+Choose \(L\) large enough that \(a_y(x)=0\) for \(d_H(f(x),y)>L\), also including all possible contributions from the other tests of (AG2). For a compactly supported cochain \(\xi\) from the right side of (AG2), \(\xi(\partial Pz_x)=\xi(P\partial z_x)\) is supported on the same type of set. A nonzero test on any degree-\((m-1)\) generator of \(P\partial z_x\) involves a source face with center within \(D\) of \(x\). Increase \(L\) once so that all centers of top generators contributing to any such tested face are included. All these bounds are independent of \(R\).
+
+At each \(y\) retain one representative for each \(x\) with \(a_y(x)\ne0\), using its actual position in \(G\) and the weight \(a_y(x)\). These sets have uniformly bounded cardinalities, since \(f\) is regular and target balls of radius \(L\) have bounded size. For adjacent \(y,ys\) first group \textbf{all} source centers in \(f^{-1}B_H(y,L)\) by their \(2D\)-components, taking \(L\) also large enough for the adjacent test. In each component all terms at every tested face cancel in \(\partial z\), because all incident source centers are within \(2D\) of one another. Thus on each component the sum over \(ys\) equals \(A_s\) times the sum over \(y\). Removing the zero representatives could disconnect such a component, which requires enlarging the joining radius.
+
+For the fixed adjacent pair include temporarily every center in \(f^{-1}B_H(y,L)\), including those with both weights zero. Each component has at most \(M\sup_{y'}|B_H(y',L)|\) points, where \(M\) is the point fiber bound. Thus the remaining representatives in that component lie in a clique if we use the single enlarged threshold
+
+\ResearchDisplay{}{%
+K=2DM\sup_{y'}|B_H(y',L)|.
+}
+
+The balance asserted above therefore holds at threshold \(K\), with this enlargement understood. Only this threshold is used below. For the second equation of (AG2) the same proof gives the coordinate total after applying \(b_i\), with the same uniform enlargement if necessary.
+
+By (AG1), choose any arbitrarily large \(R\) and a center \(y_0\), top coordinate \(i\) and tag \(C\) such that \(P_R z\) has nonzero coefficient there. For clarity we may use the power-\(2D\) source graph for the tags of Section 3. The coefficient in question is
+
+\ResearchDisplay{}{%
+\sum_{x\in C}(Pz_x)_{y_0,i}
+            =\sum_{x\in C}\theta_{y_0,i}(Pz_x)
+            = b_i\sum_{x\in C}a_{y_0}(x)\ne0 .
+}
+
+The first equality uses the chosen range of the degree-\(m\) map \(P\). In the second, the tested face terms cancel inside \(C\) since every incident center lies in \(f^{-1}B_H(y_0,R-mc)\) for sufficiently large \(R\). Restrict the representatives at every \(y\) of the ball \(B_H(y_0,R-mc-L-2)\) to those with \(x\in C\). This restriction respects each of the local cancellation groups in the preceding paragraph. Hence each joined component still has the balance law at threshold \(K\). Its total over the fiber propagates by invertible matrices and stays nonzero on the whole ball.
+
+\section{5. Extraction and coarse surjectivity}
+
+We have bounded point sets over arbitrarily large target balls. Their projection errors are bounded by \(L\). Their total weights are nonzero, and on every neighboring pair, each joined component has weight totals related by the same invertible matrix for that edge. These are the precise properties required in RG, Section 4. For general vector weights, replace ``odd'' there by ``of nonzero total weight.'' If two components of nonzero weight lie farther apart than \(T\) at a vertex, disjoint cuts of radii in \([T/4,T/3]\) avoiding all forbidden \(K\)-intervals in a fixed large ball give two disjoint systems. Because the edge matrices are invertible, both systems have nonzero total at every vertex. This contradicts minimality of the uniform cap on arbitrarily large balls. A single nonzero component in each fiber gives representatives at uniformly bounded distances over every edge by the same enlarged-threshold argument. This establishes uniformly controlled sections on arbitrarily large balls.
+
+Translate the central representative to the source identity and its target center to the target identity. Take a diagonal subsequence of maps and sections. The limit has a Lipschitz section \(s:H\to G\) up to the fixed projection error \(L\). From \(f_\infty s\) being at bounded distance from the identity and \(f_\infty\) Lipschitz, this section is a quasi-isometric embedding.
+
+If the original map is a coarse embedding, all centers contributing to a coordinate at \(y\) are at uniformly bounded mutual distance, independently of \(y\). Joining them by source geodesics uses only centers whose images lie at a uniformly bounded distance from \(y\). For \(R\) larger than this constant plus \(mc\), all contributors to that coordinate are in one tag. Consequently the ordinary, unrestricted vector sum at \(y_0\) is nonzero by the same coordinate relation above. By (AG2) the unrestricted sums propagate with invertible matrices throughout \(H\). Every \(y\) has a representative, so it is within \(L\) of the image. This proves coarse surjectivity.
+
+For part 3, when \(t(G)<\infty\) as well, apply this last assertion to the quasi-isometric embedding \(s\), with the roles reversed. In general use the minimizing argument of \hyperref[ch:regular_lifts]{RL, Section 4}. Every recentered limit has the same jump and fiber bounds. The projection error \(L\) for the section is independent of which limit we start from, since the chain-map radii use just the resolutions, finite generators, chosen cochain representatives and jump bound. Recenterings here use left translations of the source and target, normalizing the value at the source identity to be the target identity. This does not change the section error. Iterated limits are still limits of such recenterings by diagonal extraction.
+
+Among these limits \(g\), minimize the positive integer
+
+\ResearchDisplay{}{%
+N(g)=\sup_y\#g^{-1}(B_H(y,L)).
+}
+
+It cannot increase by further recentering and taking limits, since a violation has a finite witness. Apply the section construction to this minimizing map, obtaining another limit \(g'\) with the same minimum and a section \(s\) up to error \(L\). If \(s(H)\) were not coarsely dense, there would be a sequence of centers at distances tending to infinity from \(s(H)\). In any recentered limit at those centers, \(N\) must be at most \(N(g')-1\). Indeed an \(L\)-ball with \(N(g')\) preimages there would give that many vertices within bounded distance of those centers by stabilization. The section applied to the center of the corresponding target ball supplies one further preimage outside that neighborhood. This contradicts minimality. Therefore \(s\) is coarsely onto, making \(g'\) a quasi-isometry. Starting with maps on arbitrarily large balls, translate their centers and pass to a diagonal limit first, exactly as in RG. This proves AG. \(\square\)
+
+\textbf{Why the target coefficient space matters.} The same argument with no finite-dimensional assumption on \(H^m(H,kH)\) would require uniform bounds on the supports of representatives of all their translates and the corresponding coboundaries. The present proof uses a fixed finite basis and finitely many target generators. Without this assumption equal dimensions do not force quasi-isometry. The infinite line regularly embeds as a geodesic in a regular tree of degree four, and both are Cayley graphs of groups of cohomological dimension one over any field.
+
+\section{6. Quantitative cost of dimension loss}
+
+\textbf{Theorem AGW.} Let \(m>n\ge1\). Let \(Y\) be either an \(n\)-complex satisfying the hypotheses of RG, or a Cayley graph of a finitely generated group of cohomological dimension \(n\) over any field. For each \(J\) there is \(c>0\) such that \textbf{every} vertex map
+
+\ResearchDisplay{}{%
+f:\{0,\ldots,N\}^m\longrightarrow Y,\qquad
+                d_Y(f(u),f(v))\le J\quad(u\sim v)
+}
+
+has some point fiber of cardinality at least \(c N^{m-n}\). This persists up to constants under replacing the target by a bounded-degree graph quasi-isometric to it. The exponent is optimal for the class by coordinate projection onto \(\mathbb Z^n\). In the group case no finite-generation assumption on the projective modules of a resolution is necessary.
+
+\textbf{Target chain model.} In the complex case take the ordinary simplicial chains of \(Y\) over \(\mathbb F_2\). In the group case choose a free resolution over the given field with \(F_0=kY\) in group notation, allowing arbitrary ranks. As in Section 3 take the last syzygy as a projective summand of a free module. Use projection to that summand for the degree-\(n\) differential followed by the syzygy inclusion. Only finite chains are used in this section.
+
+Fold the cubical torus of side \(L=2N\) onto the box by sending each coordinate to its distance from zero on the cyclic graph. This costs at most \(2^m\) in multiplicity and preserves the edge bound. Ignore bounded \(N\), for which the result follows by decreasing \(c\). Let \(M\) be the original maximum multiplicity. Construct an augmented chain map \(P\) from this cubical torus to the target model extending the new vertex map and zero above degree \(n\). In degree \(n\), use the projective summand in the group case, so a finite cycle in the chosen top range is zero. In the complex case this holds by the hypotheses of RG.
+
+The propagation of \(P\) is bounded in terms of the target, \(J\) and \(m\). For groups one must also control the number of basis types in each degree. At degree zero there is one type. If at smaller degrees only finitely many image chains up to translation were used, the images of boundaries of the next cells have only finitely many patterns after translating one vertex image to the identity. There are finitely many choices of the other vertex images by bounded jumps. Choose one finite-chain filling per pattern, then translate. This proves the induction, also for an infinite field. We need only the finitely many types used and the terms in their differentials, adding lower faces recursively. The restricted list need not be a resolution. Its boundary matrices still square to zero, and there is a uniform bound \(D\) on the number of cofaces of any target basis term in this list, by equivariance and finite support. For a complex all these bounds follow from uniform acyclicity and bounded degree.
+
+For each target basis term \(\sigma\) in degree \(j\) let \(a_\sigma\) be its coefficient cochain on source \(j\)-cells under \(P\). Then
+
+\ResearchDisplay{AG3}{%
+\delta a_\sigma=\sum_\tau d_{\sigma\tau}a_\tau,
+                      \qquad |\operatorname{supp}a_\sigma|\le C M ,
+}
+
+where \(d_{\sigma\tau}\) are the target boundary entries. Indeed each contributing cell has a vertex landing within a fixed distance of the center of \(\sigma\). Count such vertices by bounded degree of the target and the bound \(2^m M\), and then incident cells by bounded degree of the cubulation. The list may be restricted to the finite set used on this torus plus their faces.
+
+\textbf{Sparse cochain filling on the torus.} Write \(|z|\) for cochain support size. A cubical \(j\)-cocycle \(z\), \(1\le j<m\), with \(|z|<L^{m-j}/2\), has a primitive \(b\) with
+
+\ResearchDisplay{AG4}{%
+|b|\le 3mL |z| .
+}
+
+For a circle of length \(L\), choose independently a uniform vertex \(p\) and uniform edge \(e\). Project degree-zero cochains to their constant value at \(p\), and degree-one cochains to their sum on cyclically oriented edges times the indicator of \(e\). Write \(Q\) for this cochain map. Integration of an edge cochain along the unique path from \(p\) to a vertex avoiding \(e\) defines a degree-minus-one operator \(U\), zero on degree zero. Then \(\delta U+U\delta=I-Q\), including the omitted edge by summation around the circle. For elementary cochains the expected support after \(Q\) is one, and the support after \(U\) is at most \(L\).
+
+Take the tensor product of these projections independently in the \(m\) coordinates. The homotopy \(W\) from the identity to \(\Pi=\bigotimes_i Q_i\) is the sum of the tensor maps with \(Q\)\textquotesingle s up to the chosen position, \(U\) there and identities thereafter, using the usual sign from the sum of degrees of preceding factors. This follows by telescoping. By subadditivity of support and independence,
+
+\ResearchDisplay{}{%
+\mathbb E|\Pi z|\le |z|,\qquad
+                 \mathbb E|Wz|\le mL|z|.
+}
+
+Any nonzero \(j\)-cochain in the range of \(\Pi\) has at least \(L^{m-j}\) nonzero entries. Every choice of its \(j\) edge directions contributes one disjoint block with fixed edges and free vertices in the remaining coordinates, at a constant coefficient on that block. With probability above \(1/2\), \(\Pi z=0\). With probability at least \(2/3\), \(|Wz|\le 3mL|z|\). Thus some choices give (AG4) with \(b=Wz\).
+
+\textbf{Descending through the target degrees.} Set \(b_\tau=0\) above \(n\). For \(j=n,\ldots,1\) at each degree-\(j\) basis term set
+
+\ResearchDisplay{}{%
+z_\sigma=a_\sigma-\sum_\tau d_{\sigma\tau} b_\tau,
+                      \qquad \delta b_\sigma=z_\sigma .
+}
+
+The cocycle condition follows from (AG3), the preceding step and \(d^2=0\). Inductively \(|z_\sigma|\le C_j L^{n-j} M\), with constants from (AG3), (AG4) and \(D\), if \(M<c_0 L^{m-n}\) for sufficiently small \(c_0>0\). Indeed \(C_n=C\), and \(C_{j-1}=C+3mD C_j\) suffices. Choose \(c_0\) so that \(c_0\max_j C_j<1/2\). This validates (AG4) at every step. At degree zero each \(z_\sigma\) is a constant cochain with support below \(L^m\), hence zero. Yet summing \(z_\sigma\) over all target vertices gives the constant one by the augmentation of \(P\) and the zero augmentation of boundaries. This contradiction proves AGW. \(\square\)
+
+For example, mapping a lattice box of dimension \(d+1\) with fixed jump bound into the integer Heisenberg group times \(\mathbb Z^{d-3}\), \(d\ge3\), requires some fiber of order at least \(N\), even though both the source box and a target ball of comparable radius have volume of order \(N^{d+1}\). For this example it suffices to use the lifted finite triangulation of the compact quotient of the real Heisenberg product as in \textit{PD}. The target complex dimension is \(d\).
+
+\textbf{Strengthening AGW2.} For the same hypotheses, there is a fixed radius \(R\), independent of \(N\) and the map, for which a connected component over some \(R\)-ball has at least \(c N^{m-n}\) vertices. Also a component over some \(R\)-ball has diameter at least \(cN\) in the source box. The two conclusions may use different balls. Both orders are sharp already for coordinate projection.
+
+Use the same folded torus and the same finite type list, and tag every target term of degree \(j\) centered at \(y\) by a connected component \(C\) of the preimage of \(B_H(y,R-jc_1)\) in the torus, using coordinate edges. Here \(c_1\ge1\) bounds target boundary propagation on the finite type list. Take \(R\) sufficiently large for the support bound of \(P\) on every vertex of each source cell, including all contributions from its faces, as in Section 1. In a group target at top degree there may be finite cycles on the full free module outside the projective summand. The needed vanishing is only for \(P\partial\alpha\), which already vanishes before tagging since the top image lies in the projective summand. The tag of every contribution contains all vertices of \(\alpha\), so the same vanishing holds after tagging. This gives an augmented chain map \(P_R\) into the tagged complex truncated at \(n\).
+
+In (AG3) a tagged term has coefficient cochain supported on at most \(C'|C|\) source cells by the vertex incidence bound. For each untagged coface type with its specified center, the coface tags contributing to a given tagged boundary term are disjoint subsets of \(C\). Hence the sum of their cardinalities over \textbf{all} cofaces is at most \(D|C|\) for the same untagged incidence bound \(D\). With \(M\) replaced by the individual \(|C|\), the induction of (AG4) gives
+
+\ResearchDisplay{}{%
+|z_{\sigma,C}|\le C_j L^{n-j}|C|.
+}
+
+If all tags had size below \(c_0 L^{m-n}\), the entire cochain argument would still give a contradiction. Hence at least one tag is large. Folding sends it into one component over a ball in the box and identifies at most \(2^m\) vertices. Enlarging its target radius to \(R\) preserves the conclusion.
+
+For the diameter estimate, suppose instead all tags have torus graph diameter less than \(\epsilon L\). Choose a return chain map \(Q\) from the tagged complex to the torus by the same filling induction as RG, then a homotopy from \(QP_R\) to the identity. Here the needed filling radius is at most a fixed multiple of the input radius as long as that radius is sufficiently small compared with \(L\). Indeed all cells supported in the graph ball of radius \(u<L/4-2\) about a vertex lie in the product of the corresponding lifted cyclic coordinate intervals of radius \(u+1\). This cubical box is contractible and its vertices lie within \(m(u+1)\) of the center. Thus every reverse chain at a tag lies within \(C_j(1+\epsilon L)\) of each vertex of the tag, by face containment and induction, and every homotopy filler is within \(C'_j(1+\epsilon L)\) of its source cell. The constants depend only on the dimensions. Choose \(\epsilon\) small and then \(L\) large enough for all the finitely many filling radii to satisfy the box condition. In top degree a cycle in such a box vanishes. The resulting homotopy gives the impossible equality of the torus fundamental class with its image through an \(n\)-dimensional complex. Hence some tag has diameter at least \(\epsilon L\).
+
+If its folded image is contained in a box component of diameter \(u<N\), the coordinate projections of that component lie in intervals of length at most \(u\) in \([0,N]\). The preimage under the cyclic folding of each interval has connected components which are arcs of length at most \(2u\), since at most one folding endpoint can lie in the interval. The tag is connected, so its diameter is at most \(2mu\). This proves the required linear estimate, including the alternative \(u\ge N\). For a quasi-isometric change of target, each inverse ball used after composing with the quasi-isometry lies inside an inverse ball of uniformly bounded radius in the given target, by taking a point in the nonempty preimage and using the lower distance inequality.
+
+\section{7. Local high-rank exclusion on all smooth records}
+
+\textbf{Theorem AGH.} Use the all-order smooth protocol of \textit{F} with a nonconstant band. Suppose \(q\ge1\) functions in the gradient algebra \(\mathcal A_F\) of \textit{C} are algebraically independent. Take a fixed list of times of rational rank greater than \(q\), or an infinite family with a common support graph of bounded degree. With \(d=q\), the local conclusion of RG2 and the regular-patch exclusion of RG3 hold for these observations, even without a flat source. In this version every listed step used in the interpolation has to be supported by the graph being tested. There is no ambient Euclidean placement assumption. The comparison on flat quotients in RG2 still has the advantage of needing only one step.
+
+\textbf{Proof.} Suppose arbitrarily large balls satisfy the opposite envelope on all their subballs. Use \(q+1\) independent steps, so at each interior site the first \(l\)-ball of translated rows contains translates at \(\binom{l+q+1}{q+1}\) distinct times, including zero. The dimension of their span is at least the smaller of the number of times and the number of occupied energies of the row. Project to that many distinct energy spaces and apply elementary exponential interpolation. Choose \(l\) fixed so the time count exceeds the presumed volume bound, possible since \(L(r)/r\) tends to zero along a sequence. The resulting energy count at each site with that fixed buffer is at most a common \(K\). For infinitely many times one uses \(l=1\), independent of rational rank. This latter argument includes infinite sets of rank one.
+
+Each buffered row therefore gives the unit within its radius-\(K\) span, by polynomial interpolation on its occupied levels and its unit coefficient one. Using positive powers of one step as in C also puts each letter times the row, and \(L_{\rm op}\) applied to that row, in its radius-\(K\) span. Here \(L_{\rm op}\) denotes the smooth Laplacian to distinguish it from the envelope. Every such row is smooth. On smooth functions the identity
+
+\ResearchDisplay{}{%
+M_{\Gamma(u,v)}=-\tfrac12 [[L_{\rm op},M_u],M_v]
+}
+
+expresses each fixed gradient multiplier as a finite linear combination of differential words in the letters and Laplacian. The iterates agree with the actual functions on the reached space by reduction and smoothness. Fix a length bound \(b\) for the chosen \(q\) functions. Every ball of radius \(K(1+bt)\) lying in the buffered region has in its row span all their monomials on the unit through degree \(t\). This is a common space of dimension \(\binom{t+q}{q}\), by continuity, full support and algebraic independence. No estimate on the interpolation coefficients is needed. The local deficit proof of RG2 now applies word for word, taking the top tested ball large enough for the stated fixed buffer and all its descendant pieces. The deduction of RG3 uses only this local contradiction and the equal-dimensional rigidity theorem. \(\square\)
+
+For a band whose differentials span the cotangent space at one point take \(q=\dim M\). If its gradient algebra has larger independence rank, one can instead apply the test at that larger integer whenever the time assumption allows it.
+
+\section{8. Checks on the branching-lift application}
+
+\hyperref[ch:regular_lifts]{RL} uses positive transport couplings. It additionally requires bounds on components over bounded sets of labels. The equalities on the coupling sums themselves do not impose those bounds. In constructing the flags one uses the positive coupling edges, which ensures that each tag of a label vertex is a single state. This explicit clarification is now in RL, Section 2. If one used every edge of the ambient graph, including edges joining states of identical label, the coefficient at a zero-face tag would instead have to be the sum of the weights of all its states.
+
+Only the local box chain is pushed down the label projection. This avoids a nonexistent properness assumption on that projection. For the target tags the \(D\)-power of the state graph is needed. The path replacement inside a label box is legitimate because the contributing tag is buffered by \(D\operatorname{Lip}(\pi)\), in addition to the fixed return-map radius and the diameter of one unit cube. At each fixed test radius the balanced systems survive passage to a graph limit by stabilization of a finite pattern. One may reuse the weights of that pattern, as no limit of the original measures is asserted. Minimizing the maximum cardinality over a fixed error ball as in RL Section 4 requires only that this projection error be fixed in advance. The jumps of the resulting sections may vary with the limiting data. A non-coarsely-dense section would strictly lower the minimum, which justifies the two-limit argument used also in AG.
+
+There is a useful intermediate hypothesis. It suffices that the one-cube condition hold globally and that for each fixed label radius \(R\), every state be within \(E(R)\) of \textbf{some} state \(a'\) whose component above \(B(\pi(a'),R)\) has diameter at most \(E(R)\). Indeed choose the box size in RL Section 3 from the target test radius and the one-cube bound, before choosing a state. Enclose that box in a fixed label ball. Move to such a nearby \(a'\) and take the box about \(\pi(a')\). The local finite chain there certifies a nonzero tagged coefficient within a uniformly bounded distance from the original center at this fixed scale. Every later pointed-limit and section step is unchanged. In the geometry of \hyperref[ch:nil_collapse]{NC} this nearby-state requirement follows from NC by taking its label parameter \(T=R\), assuming the Lipschitz quotient hypothesis there. Thus in that setting the global one-cube condition suffices for the RL contradiction. This implication takes NC as an input. The argument does not infer one-cube control from the transport equations alone.

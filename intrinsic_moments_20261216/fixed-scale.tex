@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=26mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,enumitem,titlesec,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Four dimensions from a finite spectral band},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Research note \quad 16 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Restricted moments and intrinsic reconstruction}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.45em plus .12em minus .08em}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{1.0em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{.8em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont Four dimensions from a finite spectral band\par}
+{\large\itshape Exact equivalence, dimension ambiguity and a curved example\par}
+\smallskip
+
+A finite graph can determine a smooth four-manifold up to isometry from a fixed part of its spectrum and two norms on that subspace. The decisive information is which products of the observed functions agree. In the example below, the first 11 modes give exactly the same observations in dimensions four and five. The first 31 force the four-dimensional base and its metric. A separate graph with 1,200 sites gives a curved example using a single positive transition.
+
+\section{What the comparison preserves}
+
+Let \(X\) be a finite set with positive probability weights and fixed minimum separation \(a>0\). A graph operator can select a subspace \(V\subset\C^X\) by a low spectral cutoff. On \(V\) record the constant, the forms
+\[
+ Q_2(f)=\sum_x w_x |f(x)|^2,\qquad Q_4(f)=\sum_xw_x|f(x)|^4,
+\]
+and, when specified, the operator acting on the subspace. On a closed connected manifold use normalized volume and the nonnegative Laplacian, or a specified heat operator. Equivalence means a unital complex-linear bijection preserving the indicated data on every vector. A \emph{complete cutoff} retains every eigenfunction through the threshold, including every degeneracy.
+
+This definition supplies no matching of points or modes. Equality of \(Q_4\) on every vector gives by polarization the entire form
+\[
+ B(f,g;h,k)=\int fg\,\overline{hk}.
+\]
+For instance the coefficient of \(z_1z_2\overline{z_3z_4}\) in \(Q_4(\sum z_i f_i)\) is \(4B(f_1,f_2;f_3,f_4)\). Its radical on \(\operatorname{Sym}^2V\) records exactly the quadratic identities. The quotient \(W\) is the Hilbert space of pair products. Write \(b(f,g)\in W\) for a product. The test \(b(f,g)=b(1,h)\) recovers \(fg=h\) pointwise on the sites and in every continuous realization with full support. Orthogonal projection onto \(b(1,V)\) also recovers the projected product of every pair.
+
+\result{Two distinctions.}The observations do not include unrestricted products. On an \(M\)-cycle a first character has \(M\)-th power one, whereas a circle character of frequency one does not. Nor does equality of compressed energies imply that a subspace is invariant. For an orthogonal projection \(P\) and self-adjoint \(H\) on the relevant domains,
+\[
+ PH^2P-(PHP)^2=((I-P)HP)^*((I-P)HP).
+\]
+The right side must vanish for invariance. The geometric results below use an actual invariant action. The obstructions to positive jump generators require only selected quadratic-form entries.
+
+\section{How to recognize torus characters without their names}
+
+\result{Intrinsic test.}In any finite character band of a connected torus the nonzero equality cases of \(Q_4(f)=Q_2(f)^2\) are precisely the character lines. The equality says that \(\lvert f\rvert\) is constant. If a Fourier polynomial has at least two terms, choose a real linear functional with distinct values on its support. The coefficient of \(\lvert f\rvert^2\) at the difference of the extreme frequencies is a single nonzero product. This proves the assertion.
+
+For a finite weighted input let \(S\) be its equality lines and \(o\) the constant line. The following are necessary and sufficient for an exact character-band realization on some connected torus.
+\begin{enumerate}[label=\arabic*.]
+\item The lines are mutually orthogonal and number \(\dim V\).
+\item For unit representatives \(u_s\), the unit vectors \(b(u_s,u_t)\) are pairwise proportional or orthogonal. Record proportional pairs by \(st\sim ij\).
+\item In the free part \(F\) of the group
+\[
+ G=\Z^S/\langle e_o,\ e_s+e_t-e_i-e_j\ \ (st\sim ij)\rangle,
+ \qquad F=G/\operatorname{Tor}G ,
+\]
+the labels \(a_s=[e_s]\) satisfy \(a_s+a_t=a_i+a_j\) only when \(st\sim ij\).
+\end{enumerate}
+Necessity follows because the lattice of characters is free. For sufficiency normalize all \(u_s\) to 1 at any one site. This is possible by constant modulus, and turns every proportionality of products into equality. Send \(u_s\) to the character indexed by \(a_s\) on \(\widehat F=\operatorname{Hom}(F,U(1))\). The two Gram matrices coincide by construction. This proves the test. The quotient uses the \href{https://link.springer.com/article/10.1007/s10485-026-09852-4}{universal Freiman group construction}, with an origin fixed.
+
+\subsection{What rank means}
+
+Let \(r=\operatorname{rank}F\) and \(A=\{a_s\}\). Call the band effective when its differences generate the target character lattice. Every effective realization factors through a free quotient of \(F\) whose kernel misses every nonzero member of \(A+A-A-A\). Conversely every such quotient works. Thus \(r\) is the \emph{largest} possible effective dimension. Every integer from one to \(r\) occurs when \(r>0\). Indeed a first row \((1,N,\ldots,N^{r-1})\) avoids the finite forbidden set for a suitable integer \(N\). Adding coordinate rows \(2,\ldots,j\) gives a surjection onto \(\Z^j\) with the required property.
+
+For a band containing all lattice midpoints of its elements, two labels have equal parity precisely when their sum equals twice a retained label. This is a measured relation. If there are \(c\) classes, the effective dimension \(d\) satisfies
+\[
+                  \lceil\log_2 c\rceil\le d\le r .
+\]
+A full frequency box of order \(L\ge1\) in four dimensions has \(r=4\) by unit steps from zero, and all 16 parity classes. Hence every effective midpoint-closed realization has dimension four. A complete positive quadratic spectral cutoff is midpoint-closed. The next example shows why completeness by itself can still leave the answer open.
+
+\section{A discrete graph that resolves four versus five}
+
+Let \(M\ge5\) be fixed. Use the finite group
+\[
+ X_M=\{x\in(\Z/M)^5:\textstyle\sum_i x_i=0\},
+ \qquad \text{steps }\ \pm(e_i-e_j),\quad i<j .
+\]
+All edges have length \(a>0\) and common rate \(c_0>0\). The graph has degree 20 and \(M^4\) vertices. Its positive Laplacian is \(Hf(x)=c_0\sum_{y\sim x}(f(x)-f(y))\). Put \(\lambda=16c_0\sin^2(\pi/M)\).
+
+\result{Theorem.}The entire graph spectral subspace through \(3\lambda/2\), with \(Q_2,Q_4,1,H\), has a smooth four-dimensional realization. It is unique up to isometry among closed connected four-manifolds with a complete cutoff. Every smooth realization has dimension at least four. At cutoff \(\lambda\), both a four-torus and a five-torus realize the complete data, with point separation in both.
+
+\subsection{Existence and the exact cutoff}
+
+Graph characters have exponent labels \(k\) modulo \(M\) and a common shift. This follows by testing \(e_i-e_5\). The graph eigenvalues are
+\[
+ q_M(k)=4c_0\sum_{i<j}\sin^2\bigl(\pi(k_i-k_j)/M\bigr).
+\]
+The candidate continuum is the torus \(T=\{z\in U(1)^5:\prod_i z_i=1\}\), with character lattice \(\Gamma=\Z^5/\Z(1,1,1,1,1)\). Give it the flat cometric
+\[
+ q([k])=\frac{\lambda}{4}\sum_{i<j}(k_i-k_j)^2 .
+\]
+For binary \(k\) with \(j\) ones the two eigenvalues equal \(j(5-j)\lambda/4\). No other labels enter the stated cutoff. On the continuum, if the range of the entries is at least two, the two extremes contribute at least four to the sum of squares and each other entry contributes at least two in its differences from those extremes. Thus \(q\ge5\lambda/2\). On the graph a nonbinary pattern up to shifts has two residues at cyclic distance at least two. Their contribution, in units of \(\sin^2(\pi/M)\), is at least \(4\cos^2(\pi/M)>2\). Each other entry contributes at least two, giving
+\[
+ q_M\ge\lambda\bigl(3/2+\cos^2(\pi/M)\bigr).
+\]
+A difference of pair sums of binary labels has entries in \([-2,2]\). Being constant modulo \(M\) is therefore the same as being constant over the integers. Character orthogonality proves exact agreement of all polarized moments. For example \(M=101,\ c_0=a^{-2}\) gives a shortest retained wavelength \(2\pi/\sqrt{3\lambda/2}>41a\) at a single fixed graph size.
+
+\subsection{Why the first 11 modes cannot decide}
+
+Write \(v_i=[e_i]\). The first band has labels \(0,\pm v_i\). A pair-sum difference of the corresponding signed unit vectors in \(\Z^5\) has \(\ell^1\)-norm at most four. The shortest nonzero multiple of the diagonal vector has norm five. Thus the pair relations coincide exactly with those of \(0,\pm e_i\) on the square five-torus of first eigenvalue \(\lambda\). Both sets generate their respective character lattices. Their second and fourth moments, their actual Laplacians and completeness through \(\lambda\) all agree.
+
+The next level adds the 20 labels \(\pm(v_i+v_j)\). Now a quadratic identity in band vectors reads
+\[
+               (v_1+v_2)+v_3=(-v_4-v_5)+0.
+\]
+The two terms in parentheses are retained modes. This recovers the previously invisible five-term relation. The first ten lines give five inverse pairs. Every other label is a sum of two of these, and the one displayed relation leaves exactly \(\Gamma\) since mapping back to that lattice gives an inverse. The two possible simultaneous orientations differ by inversion. The recovered rank is four, and the 31 labels represent all 16 residues modulo two since binary strings are identified modulo complement.
+
+\subsection{Rigidity without assuming a flat target}
+
+Suppose a closed connected manifold \(Y\) has the same complete data. The relations give five smooth functions \(z_i\) of modulus one with \(\prod_i z_i=1\). Their eigenvalues are \(\lambda\), and the products \(z_i z_j\) for \(i\ne j\) have eigenvalue \(3\lambda/2\). Write locally \(z_i=e^{i\theta_i}\). The positive Laplacian identity
+\[
+ e^{-i\theta}\Delta e^{i\theta}=|d\theta|^2+i\Delta\theta
+\]
+makes the phases harmonic and gives
+\[
+ \langle d\theta_i,d\theta_j\rangle=\frac{\lambda}{4}(5\delta_{ij}-1).
+\]
+This matrix has rank four and is exactly the cometric of \(T\). Simultaneous evaluation \(p:Y\to T\) is a Riemannian submersion, onto by openness and compactness. The harmonic phases give \(\Delta_Y(F\circ p)=(\Delta_T F)\circ p\) for every smooth \(F\).
+
+If \(Y\) has dimension four, \(p\) is a finite Riemannian cover. A proper cover has a strictly larger frequency lattice. In basis \(v_1,\ldots,v_4\) subtract nearest integers from an extra frequency. It remains outside \(\Gamma\) and has a representative \((t_1,\ldots,t_4,0)\) with \(|t_i|\le1/2\). Its eigenvalue is at most \(5\lambda\sum_i t_i^2/4\le5\lambda/4\). It would give an additional mode below the complete cutoff, a contradiction. This proves uniqueness. Higher-dimensional products with sufficiently small extra compact factors remain possible. \hfill\(\square\)
+
+\section{A general criterion for the least smooth dimension}
+
+Work over the real observation space, or the real part of a conjugation-stable complex space. Take a unital \(V\) with polarized product map \(b\), unit \(1\), and nonnegative symmetric \(H\) killing constants. Real unital data determine their complexifications by expansion. The quadratic identities give a candidate space of evaluations
+\[
+ Z=\{\ell\in V^*:\ell(1)=1,\quad(\ell\otimes\ell)(\ker b)=0\},
+ \qquad \hat f(\ell)=\ell(f).
+\]
+Every site gives a point of \(Z\). An arbitrary smooth realization maps into \(Z\) because an identity of squared norm zero holds everywhere for continuous functions with a full-support measure. Surjectivity will follow from a rank condition.
+
+Set \(\mathcal D=b^{-1}(b(1,V))\) and let \(m(t)\) be the unique element of \(V\) with \(b(t)=b(1,m(t))\). For \(t=\sum_i f_i\odot g_i\in\mathcal D\), form
+\[
+ \begin{split}
+ C_\ell(t)&=\sum_i d\hat f_i\odot d\hat g_i\big|_\ell,\\
+ 2h_\ell(t)&=(\ell\otimes\ell)\big((H\otimes I+I\otimes H)t\big)-\ell(Hm(t)).
+ \end{split}
+\]
+The symmetric tensor product averages the two orders. Assume \(Z\) is a compact connected smooth embedded manifold without boundary of dimension \(d>0\). Require \(C_\ell(\mathcal D)\) to span \(\operatorname{Sym}^2 T_\ell^* Z\) everywhere. Require the linear equations \(\langle A_\ell,C_\ell(t)\rangle=h_\ell(t)\) to be consistent with positive definite solution. This solution is unique and smooth by local matrix inversion. Put \(g=A^{-1}\).
+
+\result{Minimum-dimension theorem.}Under these hypotheses there is a realization by the ordinary Laplacian on a smooth invariant band of a closed connected Riemannian manifold if and only if all three tests pass.
+\begin{enumerate}[label=\arabic*.]
+\item The equations \(d\hat f(B)=\widehat{Hf}-\Delta_g\hat f\) for \(f\in V\) are consistent for a vector field \(B\).
+\item The one-form \(-B^\flat\) is exact. Write it as \(d\log\rho\) with \(\rho>0\).
+\item The normalized measure proportional to \(\rho\,d\vol_g\) gives the observed moments on the coordinate functions \(\hat f\).
+\end{enumerate}
+The least possible dimension is \(d\) when \(B=0\), and \(d+1\) otherwise. Every larger dimension is possible. If \(d=4\), a four-dimensional realization exists exactly when these tests pass and \(B=0\). In that case the four-dimensional realizations are the connected finite Riemannian covers of \(Z\) for the specified invariant band.
+
+\subsection{Proof}
+
+In any realization \(Y\), simultaneous evaluation is a smooth map \(p:Y\to Z\). Apply the positive Laplacian product identity to \(\sum f_i g_i=m(t)\). It says that the pushforward of the cometric by \(dp\) solves the displayed equations for \(A\). Uniqueness and positivity force \(p\) to be a Riemannian submersion and thus onto.
+
+For a pullback the horizontal Hessian trace is the base trace. The vertical contribution to the positive Laplacian equals \(dF(dp\,T)\), with \(T\) the horizontal part of \(\sum_\beta\nabla_{v_\beta}v_\beta\) for a vertical orthonormal frame. Applying this formula to the coordinates, whose differentials span, gives the unique field \(B\) and \(dp\,T=B\circ p\). Hence the operator on all smooth pullbacks is \(L=\Delta_g+B\cdot\nabla\).
+
+The pushed probability volume has a smooth strictly positive density \(\rho\) by integration in submersion charts and compactness. For all smooth real functions \(F,G\), integration by parts upstairs and the submersion identity give
+\[
+ \int_Z F LG\,\rho\,d\vol_g=\int_Z\langle dF,dG\rangle_g\,\rho\,d\vol_g .
+\]
+Integrating by parts downstairs forces \(B=-\nabla\log\rho\). The moment condition follows by pushforward. A realization of equal dimension is a covering, with no vertical term.
+
+Conversely for \(B=0\), use \(Z\) itself. Otherwise take the product \(Z\times S^1\) with the metric
+\[
+                       g+\epsilon^2\rho(z)^2d\theta^2,\qquad \epsilon>0 .
+\]
+Its probability volume pushes to the specified density. Its Laplacian on pullbacks equals \(-\rho^{-1}\operatorname{div}_g(\rho\nabla)=L\) directly. This proves existence and minimality. Extra product factors give higher dimensions. \hfill\(\square\)
+
+For a complete cutoff through \(\Lambda\), the recovered span must additionally be the full low spectral space of \(L\) on the weighted base. This is sufficient too. Choose one \(\epsilon>0\) such that \(\epsilon^{-2}\|\rho\|_\infty^{-2}>\Lambda\). The fiberwise circle Poincar\'e inequality puts every mode orthogonal to the pullbacks above the cutoff. The argument uses no limiting process.
+
+\subsection{An example where the extra dimension is necessary}
+
+On the unit round \(S^4\subset\R^5\), take the 20-dimensional space of polynomial restrictions through degree two, with round probability norms. Compare
+\[
+ H_0=\Delta_0,\qquad H_c=\Delta_0-cK^2,\qquad
+ K=x_1\partial_2-x_2\partial_1,\quad c=1/4 .
+\]
+The quadratic relations recover the sphere since \(\sum x_i^2=1\) and every quadratic coordinate is a product. All pairs of linear coordinates occur, so their differentials determine the cometric. For \(H_c\) it is \(A=g_0^{-1}+cK\otimes K\). The rank-one determinant identity gives
+\[
+ d\vol_{A^{-1}}=(1+c(x_1^2+x_2^2))^{-1/2}d\vol_0 .
+\]
+The rotation field preserves round volume, so the required density relative to the recovered metric is proportional to \(\sqrt{1+c(x_1^2+x_2^2)}\). It is nonconstant. The same two forms now give minimum dimension five with \(H_c\) and four with \(H_0\). Both bands are complete through 11. The rotation frequencies at harmonic degree \(j\) have magnitude at most \(j\), so degree two reaches at most 11 and higher degrees start at 18. The companion notes give a positive 1,125-site realization of both moment forms and finite matrices for the operators.
+
+\section{Obstructions that survive restriction}
+
+For a unital moment equivalence to a torus band containing unit characters \(u_i\) and every \(u_i\bar u_j\), suppose the corresponding nonzero frequencies \(v_i\) satisfy \(\sum_i t_i v_i=0\), where \(t_i>0\) and \(\sum_i t_i=1\). Polarization forces the indicated products and unit moduli at every atom. The continuum quadratic form obeys
+\[
+ \sum_i t_i q(v_i)-\sum_{i<j} t_it_jq(v_i-v_j)=0 .
+\]
+For a positive graph jump generator, a single ordered edge \((x,y)\) contributes to the analogous expression, before its nonnegative weight, exactly
+\[
+             \frac12\left|1-\sum_i t_i\overline{u_i(x)}u_i(y)\right|^2 .
+\]
+Equality forces all the ratios to be one at every positive edge. All the selected energies would vanish. This contradicts their strictly positive continuum values, even for a mere compression and even allowing long edges.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Continuum & First impossible cutoff & Witness in the band\\
+\midrule
+Square four-torus & \(4\lambda\) & Opposite frequencies and their difference\\
+Five-direction four-torus & \(5\lambda/2\) & Five balanced vectors and all differences\\
+Round \(S^4_R\) & \(10/R^2\) & Coordinate products of degree two\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+All boundaries in the table are sharp for positive jump generators preserving a complete spectral band and both forms. For the first two rows \(\lambda\) denotes the first positive eigenvalue. Below the indicated threshold, take a fixed sufficient cycle length and match the first eigenvalue with a common edge rate. On the square product the first doubled frequency costs \(4\lambda\cos^2(\pi/M)\), while every retained coordinate of magnitude one contributes exactly \(\lambda\). The five-direction graph has the lower bound derived above. The companion sphere proof gives a 160-site first-band graph. At degree two its obstruction follows from the unit coordinate tuple \(p\). For \(A=\sum_i\mathcal E(p_i)\) and \(B=\sum_{ij}\mathcal E(p_ip_j)\), a smooth Dirichlet form gives \(B=2A\). The graph defect \(2A-B\) is the weighted sum of \((1-p(x)\cdot p(y))^2\), strictly positive when \(A>0\).
+
+\section{A curved realization at one fixed heat time}
+
+Take the product of \(\mathrm{SL}_2(\mathbb F_5)\) and a ten-cycle. In the group factor use the neighbor average over the conjugacy class of \(\left(\begin{smallmatrix}4&1\\0&4\end{smallmatrix}\right)\). Denote it by \(D\), and let \(C\) be the cycle neighbor average. Put
+\[
+ P=((1-p)I+pD)\otimes((1-q)I+qC),\qquad l(t,z)=1-t(1-z).
+\]
+With \(x=(1+\sqrt5)/4,\ y=(1+\sqrt5)/6,\ v=(\sqrt5-1)/4\), choose the least roots in the indicated intervals of
+\[
+ l(p,y)^3=l(p,x)^8,\quad .616<p<.617,
+ \qquad l(q,v)=l(q,x)^4,\quad .348<q<.349 .
+\]
+These two algebraic calibrations align two ratios of spectral levels. The graph is finite, symmetric and stochastic. The whole space with multiplier at least \(7/10\) has dimension 26. With the two norms and constants it agrees exactly with the corresponding whole heat band at any specified \(\tau>0\) on
+\[
+ S^3_R\times S^1_r,\qquad
+ R^2=\frac{3\tau}{-\log l(p,x)},\qquad r^2=\frac{\tau}{-\log l(q,x)} .
+\]
+
+Here is the finite verification and geometric argument. The first two nonconstant levels of \(D\) have eigenvalues \(x,y\) and dimensions four and nine. The diagonal-normalized projector of the first is a Gram matrix of points on the unit three-sphere. The row means of its entrywise powers through eight agree with the round moments. For each degree the squared norm of the sample moment tensor is that row mean, and its inner product with the round tensor is the squared norm of the latter. Hence the moment tensors coincide. The quadratic harmonic projector equals the second projector. The companion certificate checks these identities by exact arithmetic on 120 entries of each translation-invariant row.
+
+The ten-cycle is exact through frequency eight. The multipliers on the product retain exactly the pairs of sphere degree \(j\) and absolute cycle frequency \(|k|\) with \(j+|k|\le2\). Thus the band contains every coordinate and every quadratic product of coordinates. The logarithm on this finite spectral subspace recovers the Laplacian, so the product rule determines the full product cometric. Any closed four-dimensional realization covers the indicated product isometrically. A proper connected cover lengthens the circle and introduces a slower mode, violating the complete cutoff.
+
+\result{Scope.}The positive transition matches heat at all integer multiples of \(\tau\) on the band. A positive graph generator cannot match the infinitesimal form there, by the same spherical product identity. The transition alone gives radius ratios relative to the heat time. Absolute calibration of that time remains additional structure.
+
+\section{A sharp condition on the elementary step}
+
+There is a quantitative constraint even at one fixed heat time. Suppose a positive stochastic matrix acts correctly on the coordinate tuple \(p\) of a unit sphere in \(\R^{d+1}\) with metric radius \(R\), and on all \(p_i p_j\). Write \(u=e^{-d\tau/R^2}\) and \(v=e^{-2(d+1)\tau/R^2}\). In each row starting at \(y\), let \(s=p(y)\cdot p(z)\) for a random destination \(z\) under that row. The first two levels give
+\[
+ \mathbb E_y s=u,\qquad \mathbb E_y s^2=\frac{1+dv}{d+1}.
+\]
+Consequently the number
+\[
+ b=\frac{1-2u+(1+dv)/(d+1)}{1-u}
+   =\frac{\mathbb E_y(1-s)^2}{\mathbb E_y(1-s)}
+\]
+is a weighted mean of the strictly positive values of \(1-s\), since the weights are proportional to \(P_{yz}(1-s)\). The greatest jump in this factor must be at least \(R\arccos(1-b)\). The minimum distance between distinct recovered values can be no larger than this same number. Equality on either side forces a single angle for every jump changing the factor, with probability of a change \((1-u)/b\).
+
+For the 1,200-site example the greatest off-diagonal entry of the normalized spherical Gram matrix is \(x=\cos(\pi/5)\), attained precisely on the 12 graph neighbors. The cycle has the same neighbor angle. Thus the two factors attain both bounds individually. Their nearest distances are \(\pi R/5\) and \(\pi r/5\). This identifies a real cost of locality. Changing the heat-time calibration alone cannot increase the ratio of the recovered radii to their own nearest separations. The companion note gives a separate construction with a freely chosen large ratio using a denser transition and a finite union of rotated designs.
+
+\subsection{Can a higher moment substitute for more modes?}
+
+On the 11-mode example, polarizing a sixth norm reveals the missing relation already at fixed cutoff. One can pair \(z_1 z_2 z_3\) with \(\bar z_4\bar z_5\cdot1\). Among effective midpoint-closed bands the five oriented labels must then sum to zero. Their five distinct nonzero parity classes cannot fit into rank two. In rank three the seven nonzero binary vectors sum to zero, so the two omitted distinct vectors would have to sum to zero as well. This is impossible. Thus four dimensions are forced. Yet the lengths of five directions leave the cross terms of a four-dimensional metric undetermined. The companion note gives a continuous family of nonisometric flat metrics with exactly the same first eigenvalue, entire first eigenspace and all its moments. The 31-mode data recover the missing cross terms.
+
+\subsection{What the finite data settle}
+
+The recovered four dimensions describe the continuum base determined by the visible functions. Microscopic dimension \(n\) could count independent cyclic generators, dimensions in a chosen cell complex, or another invariant. Adding finite graph factors with first eigenvalues above the retained window changes the microscopic space without changing these observations. Analogous compact factors on the smooth side explain why a forced four-dimensional quotient can coexist with higher-dimensional completions.
+
+The sharp issue left by these results is how to recover a metric when the observed products do not span the symmetric tensors. The companion notes include a nonround \(S^4\) with the round first eigenspace, eigenvalue and all its normalized moments. Thus extending the argument requires genuinely additional information in that case.
+
+\smallskip
+{\small\color{ink}\textbf{Proofs and verification.} The accompanying archive contains five detailed notes, the arithmetic certificates, their recorded outputs and source links. The finite computations support the displayed examples. The geometric arguments are analytic. No claim of publication priority is made.}
+\end{document}

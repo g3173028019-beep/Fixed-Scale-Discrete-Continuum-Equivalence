@@ -1,0 +1,180 @@
+\documentclass[11pt,oneside,a4paper]{book}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{adjustbox,booktabs,array,longtable,calc,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Dimension and equivalence at a fixed scale. Proof volume},pdfauthor={Fixed-scale mathematics project},bookmarksdepth=1]{hyperref}
+\usepackage{bookmark}
+\usepackage{fix-cm}
+\newcounter{none}
+\usepackage{xurl}
+\newcommand{\partlabel}{Research notes}
+\newcommand{\bookpage}{\fancyhf{}\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}\fancyhead[R]{\sffamily\small\color{ink}Proofs and research notes}\fancyfoot[L]{\sffamily\footnotesize\color{ink}\partlabel}\fancyfoot[R]{\sffamily\small\color{accent}\thepage}}
+\pagestyle{fancy}\bookpage
+\fancypagestyle{plain}{\bookpage}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .1em minus .09em}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlist{nosep,leftmargin=1.9em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{3em}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\LARGE}{\sffamily\color{accent}\normalsize CHAPTER \thechapter}{.35em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{.6em}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{\raggedright}
+\titlespacing*{\section}{0pt}{.98em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.8em}{.16em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\ResearchDisplay}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{.1em}\noindent%
+\if\relax\detokenize{#1}\relax
+\makebox[\linewidth][c]{\adjustbox{max width=.994\linewidth}{\(\displaystyle #2\)}}%
+\else\makebox[.882\linewidth][c]{\adjustbox{max width=.875\linewidth}{\(\displaystyle #2\)}}\hfill\makebox[.116\linewidth][r]{\footnotesize(#1)}%
+\fi\par\endgroup}
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{2em}
+{\large\sffamily\bfseries\color{accent}MATHEMATICS \hfill 27 DECEMBER 2026\par}
+\vspace{1.1em}\hrule
+\vspace{4em}
+{\sffamily\bfseries\fontsize{30}{36}\selectfont\color{ink}Dimension and equivalence\\at a fixed scale\par}
+\vspace{1.5em}
+{\LARGE\itshape Proofs and research notes\par}
+\vfill
+{\large\color{ink}When can a discrete structure with positive separation and bounded jumps reproduce all the observed operations of a smooth continuum? Which dimensions can these observations actually determine?\par}
+\vspace{1.6em}
+The joint criterion, sharp thresholds and obstructions use one prescribed heat step. Each chapter specifies its observation order and any additional hypotheses. The closing reviews record the scope of the independent checks.
+\vspace{1.8em}
+
+{\sffamily\small\color{accent}RESEARCH COMPANION \hfill ENGLISH EDITION\par}
+\end{titlepage}\hypersetup{pageanchor=true}
+{\small\linespread{.91}\selectfont\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\section{Reading paths}
+\textbf{Existence in two given dimensions.} Start with Chapters 1--3. They treat the same abstract record on both sides. Chapter 4 adds several time steps and Chapter 5 gives the explicit flat torus classification.
+
+\textbf{Fixed length and fixed time.} The lattice spacing and heat step remain positive. A band is a finite spectral subspace. Each positive-gap measurement is multilinear in its separate factors. It may use any vector in the band, including the constant. The number of observed factors need not be bounded. The comparison does not individually identify sites with smooth points.
+
+\textbf{Selecting the right hypothesis.} Parts 2--5 treat algebraic and homogeneous examples. Part 6 gives the distinct behavior of generic smooth metrics. Parts 7 and 9 separate finite observation order from the unrestricted protocol. Part 8 studies singular quotients and the smallest smooth dimension. Parts 10 and 11 impose additional conditions on the microscopic support or multiplication errors.
+
+\textbf{Status and dependencies.} These are mathematical research drafts with local theorem labels. Linked references to earlier dates use the December 26 and December 16 files included in the source archive. References such as C6, H1, P and RH can denote those earlier theorems. Numbering inside a proof is local to the indicated chapter or original note. Chapters 96--107 give the literature comparison, ten scoped independent reports and a synthesis of corrections. Chapters 108--109 are unfinished drafts, excluded from the conclusions. Where a later result changes a provisional statement, use the latest statement with its own hypotheses. The overview identifies the primary results separately from the more specialized drafts. No external peer review or priority is claimed.
+\mainmatter
+
+\input{book-src/joint_feasibility}
+\input{book-src/compactness}
+\input{book-src/intrinsic_reverse}
+\input{book-src/spectral_graph}
+\input{book-src/duality_max_recognition}
+\input{book-src/duality_max_summary}
+\input{book-src/duality_max}
+\input{book-src/duality_max_growth}
+\input{book-src/duality_max_embedding}
+\input{book-src/growth_max}
+\input{book-src/growth_max_envelopes}
+\input{book-src/growth_max_validation}
+\input{book-src/growth_max_cosines}
+\input{book-src/growth_max_palindromes}
+\input{book-src/curvature_growth}
+\input{book-src/curvature_general}
+\input{book-src/curvature_shells}
+\input{book-src/projective_labels}
+\input{book-src/curvature_general_eigenmap}
+\input{book-src/curvature_general_holonomy}
+\input{book-src/duality_max_quotients}
+\input{book-src/duality_max_groups}
+\input{book-src/duality_max_grassmann}
+\input{book-src/duality_max_homogeneous}
+\input{book-src/duality_max_multiplicities}
+\input{book-src/duality_max_products}
+\input{book-src/duality_max_indefinite}
+\input{book-src/duality_max_frame}
+\input{book-src/duality_max_fock}
+\input{book-src/duality_max_branching}
+\input{book-src/duality_max_transverse}
+\input{book-src/duality_max_strong_branching}
+\input{book-src/duality_max_four}
+\input{book-src/duality_max_six}
+\input{book-src/duality_max_seven}
+\input{book-src/generic_growth}
+\input{book-src/curvature_surface}
+\input{book-src/generic_algebra}
+\input{book-src/generic_cyclicity}
+\input{book-src/generic_transversality}
+\input{book-src/generic_words}
+\input{book-src/generic_cuts}
+\input{book-src/curvature_cuts}
+\input{book-src/curvature_tails}
+\input{book-src/curvature_cones}
+\input{book-src/curvature_four}
+\input{book-src/curvature_five}
+\input{book-src/curvature_five_anytime}
+\input{book-src/finite_witness}
+\input{book-src/sparse_schedules}
+\input{book-src/six_only}
+\input{book-src/fifth_leakage}
+\input{book-src/intrinsic_scalar}
+\input{book-src/intrinsic_bundles}
+\input{book-src/intrinsic_finite}
+\input{book-src/intrinsic_common}
+\input{book-src/intrinsic_jacobi}
+\input{book-src/intrinsic_plane}
+\input{book-src/intrinsic_six}
+\input{book-src/intrinsic_ambiguity}
+\input{book-src/intrinsic_sensitivity}
+\input{book-src/finite_positive_lower}
+\input{book-src/finite_positive_upper}
+\input{book-src/finite_positive_size}
+\input{book-src/finite_positive_mass}
+\input{book-src/finite_positive_hybrid}
+\input{book-src/finite_threshold}
+\input{book-src/finite_cost}
+\input{book-src/finite_cost_grid}
+\input{book-src/finite_equal}
+\input{book-src/finite_growth}
+\input{book-src/finite_lifts}
+\input{book-src/finite_periodic}
+\input{book-src/growth_max_uniform_summary}
+\input{book-src/growth_max_uniform}
+\input{book-src/growth_max_uniform_obstructions}
+\input{book-src/growth_max_uniform_scale}
+\input{book-src/growth_max_uniform_stencil}
+\input{book-src/growth_max_uniform_rows}
+\input{book-src/growth_max_stencil_summary}
+\input{book-src/growth_max_stencil_all}
+\input{book-src/growth_max_stencil_kernel}
+\input{book-src/growth_max_stencil_box}
+\input{book-src/growth_max_stencil_cayley}
+\input{book-src/growth_max_stencil_commutation}
+\input{book-src/growth_max_stencil_cosines}
+\input{book-src/growth_max_stencil_cosine_kernel}
+\input{book-src/kernel_guide}
+\input{book-src/kernel_lower}
+\input{book-src/kernel_freedom}
+\input{book-src/kernel_mixed}
+\input{book-src/kernel_planes}
+\input{book-src/kernel_sparse}
+\input{book-src/kernel_lattice}
+\input{book-src/kernel_anytime}
+\input{book-src/literature}
+\input{book-src/review_joint}
+\input{book-src/review_reverse}
+\input{book-src/review_generic}
+\input{book-src/review_growth}
+\input{book-src/review_duality}
+\input{book-src/review_finite}
+\input{book-src/review_fock}
+\input{book-src/review_seven}
+\input{book-src/review_kernel}
+\input{book-src/review_compact}
+\input{book-src/review_lead}
+\input{book-src/duality_max_label_draft}
+\input{book-src/growth_max_quotient_draft}
+\end{document}

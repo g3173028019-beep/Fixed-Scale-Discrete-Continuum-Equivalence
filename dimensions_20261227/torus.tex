@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={The minimum lattice dimension of a flat torus at fixed spacing},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Research article \quad 27 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}The minimum lattice dimension of a flat torus}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1.}}
+\begin{document}
+
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}
+The minimum lattice dimension\\of a flat torus at fixed spacing\par}
+\vspace{.45em}
+{\large\itshape A sharp realization theorem for positive-gap heat correlations\par}
+\vspace{.7em}
+
+\textbf{Abstract.} Fix a flat \(d\)-torus, a positive heat time and a finite spectral band containing the first phases in a lattice basis. We ask for a countable reversible probability chain, with bounded jumps between separated Euclidean sites, that reproduces every stationary multilinear correlation of the band at distinct integer times. The exact minimum Euclidean dimension is \(d+1\). Thus the first complete band of the square four-torus requires and admits five dimensions. We give a lower bound using ordered Fourier shifts and an upper construction on the whole lattice using weighted averages over dyadic cubes. The constructed step is positive semidefinite, preserves the entire cutoff and contains all nearest-neighbor bonds. It has a kernel. We explain why that feature is necessary and how an incomplete torus band changes the answer. All parameters are fixed in the exact comparison.
+
+\section{Statement}
+
+Use angular coordinates on \(\T^d=\R^d/(2\pi\Z^d)\) with Haar probability. Let \(\chi_p(x)=e^{ip\cdot x}\). A flat heat step \(K\) at the prescribed time has \(K\chi_p=e^{-Q(p)}\chi_p\) for a positive definite quadratic form \(Q\) incorporating that time. Put \(D\) for its polarization. Let \(V\) be the full real spectral space at multipliers in \([\beta,1]\), \(0<\beta<1\), and suppose its complexification contains \(\chi_{\pm e_j}\) in a lattice basis. For \(f\in V\) let \(M_f\) denote multiplication. The observations are all
+\[
+ \langle 1,M_{f_1}K^{k_1}M_{f_2}\cdots K^{k_{m-1}}M_{f_m}1\rangle ,
+ \qquad m\ge1,\quad k_j\in\{1,2,\ldots\}.
+\]
+Complex expressions stand for multilinear combinations of real observations.
+
+\result{Theorem 1.}Fix \(a>0\) and \(n\ge1\). The following are equivalent.
+\begin{enumerate}
+\item A countable \(a\)-separated subset of \(\R^n\) carries positive probability weights \(w_x\) and a reversible stochastic transition \(P\) of bounded jump length. Its entire band through threshold \(\beta\) consists of bounded functions and admits one real unital isometry from \(V\) onto that band, intertwining the steps and matching all observations.
+\item Such a model exists on the entire \(a\Z^n\), with every loop and nearest-neighbor bond positive, and with \(P\) positive semidefinite.
+\item \(n\ge d+1\).
+\end{enumerate}
+
+We impose no matching of points or prescribed choice of eigenvectors in a repeated eigenvalue. The proof also shows that no uniform support-ball bound \(C(1+k)^d\) is possible. We do not require the probabilities to be translation invariant.
+
+\newpage
+\section{The isometry forced by the observations}
+
+Write \(g_f\) for the discrete representative of \(f\). Start at 1 and successively apply \(K^j M_f\) with \(j\ge1\). The inner product of two such propagated words is a measured correlation. To see this, reverse the operators of the first word and add the two adjacent propagation lengths at the junction. Real symmetry of \(K\) suffices. The same argument uses reversibility of \(P\) for the discrete words.
+
+The smooth propagated words span a dense space. Indeed each character \(\chi_p\) is a nonzero multiple of a word in the given first phases. Moving one unit in frequency costs one multiplication and one heat step, with a nonzero scalar multiplier. The Gram identity therefore gives a unique isometry \(U\) on \(L^2(\T^d)\) into \(\ell^2(w)\) for the chosen identification. By adding a step or adding a letter and a step,
+\begin{equation}
+ U1=1,\qquad PU=UK,\qquad PM_{g_f}U=UK M_f .
+\end{equation}
+Also \(Uf=g_f\) on the band since the restricted step is invertible. Conversely (1) and the band conditions give every observed identity by induction from the right.
+
+Write \(h_x=U^*(\mathbf1_x/w_x)\) and \(g_s=U\chi_s\), including \(g_0=1\). Then \(\langle1,h_x\rangle=1\). Taking adjoints of (1) for the conjugate phase gives
+\begin{equation}
+      M_{\chi_s}K h_x=\sum_y P_{xy}g_s(y)h_y .
+\end{equation}
+The sum is finite under a uniform polynomial growth bound or under the geometric hypotheses of Theorem 1. Hence the span of length-\(k\) words of \(A_s=M_{\chi_s}K\) applied to a row has dimension at most \(|B_k(x)|\), the number of vertices within \(k\) edges of \(x\) in the positive support graph.
+
+\subsection{Ordered words}
+
+For a word applied in order \(s_1,\dots,s_N\in\{0,\pm e_j\}\) put \(v_j=s_1+\cdots+s_j\), \(v_0=0\), \(v=v_N\) and \(S=\sum_{j=0}^{N-1}v_j=\sum_{i=1}^N(N-i)s_i\). Expanding the quadratic form gives
+\begin{equation}
+ A_{s_N}\cdots A_{s_1}\chi_p
+  =c\,e^{-NQ(p)-2D(p,S)}\chi_{p+v},
+ \qquad c=\exp\!\left(-\sum_{j=0}^{N-1}Q(v_j)\right)>0.
+\end{equation}
+Thus a span calculation may ignore \(c\). Two schedules will be used.
+
+\begin{enumerate}
+\item For \(\|v\|_1\le k\), list its signed unit vectors \(b_i\). At weights \(k+i,2k+i,3k+2i\) put \(b_i,b_i,-b_i\), filling other positions by zero. The weights are distinct, each triple has weighted sum zero, and \(N=5k+1\) suffices.
+\item In \(2dt\) steps one can have \(v=0\) and any \(\|S\|_\infty\le t^2\). In a block of \(2t\) consecutive weights per coordinate, pair the ends inward and place opposite signs or two zeros. Signed sums of \(1,3,\ldots,2t-1\) with optional omission fill the integer interval \([-t^2,t^2]\) by induction.
+\end{enumerate}
+
+\newpage
+\section{Why critical growth is impossible}
+
+Put \(V_d(k)=\#\{v\in\Z^d:\|v\|_1\le k\}\). The first schedule supplies all vectors \(\chi_v K^{5k+1}h_x\) up to scalars. They are independent, since \(K^{5k+1}h_x\ne0\) and a nonzero trigonometric polynomial vanishes only on a null set. The latter fact follows by the one-variable polynomial root bound and induction using Fubini. Therefore \(|B_{5k+1}(x)|\ge V_d(k)\).
+
+\result{Lemma 2.}If the Fourier support of \(h_x\) contains \(J\le k\) points \(p_i\) at pairwise sup-distance greater than \(4k\), then
+\[
+                       |B_{(4d+5)k+1}(x)|\ge J V_d(k).
+\]
+
+\textit{Proof.} Apply the zero-endpoint schedule with \(t=2k\), followed by the zero-weighted-sum schedule. The former ends at zero, so its weighted sum is unchanged by appending the second. With \(N=(4d+5)k+1\) and \(z(p)_j=e^{-2D(p,e_j)}\), (3) now gives all the vectors
+\[
+              \sum_p \widehat h_x(p)e^{-NQ(p)} F(z(p))\chi_{p+v},
+\]
+for \(\|v\|_1\le k\) and Laurent polynomials with exponents in \([-4k^2,4k^2]^d\).
+
+On each cube \(C_i=p_i+[-2k,2k]^d\) of integer points the monomials of exponents in \([-2k,2k]^d\) interpolate arbitrary data. Index columns by negatives of cube offsets and factor out the nonzero value from \(p_i\) in each column. The resulting matrix is \((\exp(2D(u,v)))_{u,v}\) on distinct offsets. It is strictly positive definite. Expanding the exponential, a null combination would annihilate all tensor powers of the offsets after an invertible linear change, hence all polynomials. Polynomials separate any finite set.
+
+Take the cardinal polynomial equal to one at \(p_i\) and zero at the other points of \(C_i\), with evaluation understood at \(z(p)\). For each \(j\ne i\), one cardinal polynomial of \(C_j\) is nonzero at \(p_i\), since their sum is identically one. If its distinguished point is \(u\), multiply by \(z_l-z_l(u)\) in a coordinate with \(z_l(u)\ne z_l(p_i)\). Such a coordinate exists by positive definiteness. This gives a factor vanishing on \(C_j\) and nonzero at \(p_i\). Multiply all the factors and the initial cardinal polynomial and normalize. The exponent bound per coordinate is \(J(2k+1)\le4k^2\).
+
+Use these \(J\) polynomials with the \(V_d(k)\) distinct endpoints. Testing at \(p_j+w\), \(\|w\|_1\le k\), evaluates the polynomial at \(z(p_j+w-v)\) in the corresponding cube. The coefficient vanishes unless \(i=j\) and \(v=w\), when it is nonzero. This gives the asserted independent vectors.\hfill\(\square\)
+
+Assume \(|B_k(x)|\le C(1+k)^d\) uniformly. Take an integer \(J>C[d(4d+7)]^d\) and fix \(k\ge\max(J,d)\). Since \(V_d(k)\ge(k/d)^d\), Lemma 2 excludes \(J\) such separated points. A maximal separated set covers the support by at most \(J-1\) cubes of radius \(4k\). Hence every row has at most \(T=(J-1)(8k+1)^d\) frequencies.
+
+\newpage
+\subsection{The incidence contradiction}
+
+Let \(I_p=\{x:(U\chi_p)(x)\ne0\}\), the set of rows supporting frequency \(p\). The direct relation \(P(g_{-s}U\chi_{p+s})=e^{-Q(p)}U\chi_p\) shows that each member of \(I_p\) has a neighbor in \(I_{p+s}\). Starting with \(I_0\) equal to all sites, every site is within \(\|p\|_1\) steps of \(I_p\). Thus for every center \(o\) and integer \(R\ge1\),
+\[
+ T |B_{2R}(o)|\ \ge\
+    \sum_{\|p\|_1\le R}|I_p\cap B_{2R}(o)|
+  \ \ge\ \frac{|B_R(o)|}{C}
+       \sum_{\|p\|_1\le R}(1+\|p\|_1)^{-d}.
+\]
+The final sum diverges, since the nonnegative vectors of norm \(j\) alone number \(\binom{j+d-1}{d-1}\). The ratio \(|B_{2R}(o)|/|B_R(o)|\) is bounded at large \(R\) by the assumed upper bound and the first schedule's lower bound. This contradiction excludes uniform growth of order at most \(d\). In Euclidean dimension \(n\), separation \(a\) and jump cap \(L\) give \(|B_R(x)|\le(1+2RL/a)^n\) by disjoint ball packing. Therefore \(n\ge d+1\).
+
+\section{A hierarchy on the entire lattice}
+
+We prove sufficiency for each \(n\ge d+1\). Write the real orthonormal Fourier basis as \(1,\phi_i\), taking \(\sqrt2\) times the sine and cosine at one representative of each pair of nonzero opposite frequencies. Write \(b_i\) for the heat multipliers, \(O\) for the finite set of nonconstant observed indices, and \(\nu(i)\in\mathbb N_0^d\) for the coordinatewise absolute frequency. Each label has at most \(b=2^d\) indices. With \(\ell=\max_{p\in O}\|\nu(p)\|_\infty\), Fourier integration gives
+\begin{equation}
+       T_{pij}:=\int\phi_p\phi_i\phi_j\ne0,\ p\in O
+       \quad\Longrightarrow\quad
+                        \|\nu(i)-\nu(j)\|_\infty\le\ell.
+\end{equation}
+All \(\|\phi_i\|_\infty\le M=\sqrt2\). The series \(\sum_i b_i\) is finite by Gaussian decay, and the smooth heat density has a strictly positive minimum \(c_*\), for instance by periodizing the Euclidean Gaussian with covariance given by \(2Q\).
+
+Use an auxiliary base \(X=\Z^n\) with product probability \(\mu(x)=\prod_{j=1}^n[(1-\rho)/(1+\rho)]\rho^{|x_j|}\), \(\rho=1/16\). Clusters have types \(u\in\mathbb N_0^d\) with weights \(p_u=Z^{-1}\delta^{\|u\|_\infty}\), where \(Z\) normalizes the sum and \(0<\delta<1\) will be small. For \(t=\|u\|_\infty=0,1\) start with one cluster per base point, located there with mass \(p_u\mu(x)\). Type zero is called the head.
+
+For \(t\ge2\), choose the unique power of two \(q\ge1\) with \(2q\le t<4q\). Put \(s=t-2q\). Partition the base into half-open cubes \(C=2qh+[0,2q)^n\) of lattice points and set \(c_j=(2h_j+1)q\), \(\sigma_j=(-1)^{h_j}\). Use one cluster of mass \(p_u\mu(C)\) per cube. Different cubes retain separate clusters even at equal locations.
+
+\newpage
+\subsection{Locations and multiplicity}
+
+Let \(v=(0,0,u_1-u_d,\ldots,u_{d-1}-u_d,0,\ldots,0)\in\Z^n\). The differences are absent when \(d=1\). For \(x\in C\), locate its type-\(u\) cluster at
+\[
+ F_u(x)_2=c_2+\sigma_2\max(s-q,0),\qquad
+ F_u(x)_j=c_j+\sigma_j\min(s,q)+v_j\quad(j\ne2).
+\]
+For small types use \(F_u(x)=x\) before the split below. The offset-free center moves at most one per increment in \(t\), reaching the parent center at the scale boundary. The offset changes by at most two for neighboring types. Consequently \(\|F_u(x)-x\|_\infty\le2t\) and the same-base distance for types differing by at most one in sup norm is at most three before splitting.
+
+At a given location \(y\), in the first part \(s<q\), \(y_2\) is an odd multiple of \(q\). In the second part \(y_1\) is an odd multiple of \(2q\). There is at most one candidate scale in each part. At that scale \(\|y-c\|_\infty<5q\), leaving at most \(6^n\) cubes. Given a cube, the first coordinate in the first part or second in the second part determines \(s\). The remaining differences and \(\max u_i=t\) determine the whole type. Hence a uniform finite number of clusters occurs at each location.
+
+\subsection{Exact balance at each location}
+
+Restore total mass \(\mu(y)\) at \(y\) by splitting one type \(u_*=(1,0,\ldots,0)\). Temporarily multiply all masses by \(Z\). For every \(t\ge2\), each type on that shell and each base point \(x\), route \(\delta^t\mu(x)\) along a coordinate-monotone nearest-neighbor path from \(F_u(x)\) back to \(x\). Total outgoing flow at \(y\) is bounded by
+\[
+  \mu(y)\sum_{t\ge2}\big((t+1)^d-t^d\big)
+                       \delta^t(4t+1)^n\rho^{-2nt}.
+\]
+Indeed the path stays in the sup-ball of radius \(2t\) about \(x\) and visits \(y\) at most once. The series is \(O(\delta^2)\) for small \(\delta\). Fix \(\delta\) so it is at most \(\delta/2\). Split the mass \(\delta\mu(y)\) of the reserved type according to these outgoing flows, moving each positive piece just one step and leaving the remainder in place. Incoming minus outgoing flow exactly compensates the high types' displacement, by cancellation along each path. Restoring the normalization proves balance, and the head has conditional fraction \(p_0\) at every location.
+
+Let \(\pi\) be the resulting cluster law. Write \(E_*\) for averaging by location. For each nonempty unit face \(A\) of the type grid, including a singleton or a whole cube, group its clusters by their common coarsest base cube, retaining all finer clusters and the split pieces by original base. Partitions are nested with side ratio at most two. Group size and diameter are uniformly bounded. In fact all locations before splitting are within three of the coarsest location by comparison at their own base point. After splitting radius four and diameter eight suffice. The type proportions are exactly \(p_u/p_A\), \(p_A=\sum_{u\in A}p_u\), by summation over finer cubes. Let \(E_A\) average within these groups and act by zero on other types.
+
+\newpage
+\section{A positive motion and frequency profiles}
+
+On each coordinate of the base, move toward zero with probability \(c=2/5\) off the origin, to each child with probability \(c\rho\), and otherwise hold. The origin has two children and no parent. This reversible step is
+\[
+                    H_1=I-c(I-V)^*(I-V)+c\Pi_0 ,
+\]
+where \(Vg(x)\) is the value at the parent off zero, zero at zero, and \(\Pi_0\) projects onto that coordinate site. Since \(\|V\|\le\sqrt{2\rho}\), this step is strictly positive in quadratic form. Its Rayleigh quotient on functions vanishing at zero is at most \(\theta_0=1-c(1-\sqrt{2\rho})^2<1\). The same upper bound holds on the orthogonal complement of constants. Otherwise the span of a violating vector and the constant would give a violating vector vanishing at zero.
+
+Take \(H_X=H_1^{\otimes n}\), with the same bound off constants by tensor decomposition. The lift \(J\) from base locations to their clusters is an isometry by balance and \(JJ^*=E_*\). Write \(m(u)\le3^d\) for the number of unit faces containing \(u\), and put
+\[
+ E=3^{-d}\sum_A E_A+\operatorname{diag}(1-3^{-d}m(u)),\quad
+ D_0=(I+E_*+E+JH_XJ^*)/4,\qquad B=D_0^N .
+\]
+The sum is locally finite. Each term is positive semidefinite, \(E\) is stochastic and \(D_0\) is a reversible stochastic contraction of norm at most \((3+\theta_0)/4\) off constants. Choose \(N\) so its \(N\)-th power is strictly below \(\beta\) there. The support of \(B\) has sup-range at most \(8N\) and contains all cluster pairs at location distance at most one. Keeping only one specified move and identity terms at the other steps yields the entrywise bounds
+\[
+               B\ge4^{-N}I,\qquad B\ge4^{-N}E_*,
+                          \qquad B\ge4^{-N}3^{-d}E_A .
+\]
+
+\subsection{Parameters for the spectral tail}
+
+Set \(C_0=4^N\max(p_0^{-1},(1-p_0)^{-1},3^d2^d/\delta)\) and \(h_i=\|\nu(i)\|_\infty\). Choose an integer \(H\ge 2\ell\) and \(0<\epsilon\le1/8\) with
+\[
+ (1+4C_0) M^2\sum_{h_i>H}b_i<c_*/4,\qquad
+                  12\epsilon M^2\sum_i b_i<c_*/4 .
+\]
+Define
+\[
+ c_1=\frac{(1+\epsilon^2)^{3/2}-1}{3\epsilon^2},\qquad
+ \kappa=\frac{(1-c_1)^{3/2}\epsilon^3}{(1+\epsilon^2)^{3/2}} .
+\]
+The mean value theorem gives \(1/2\le c_1<1\). Fix an integer \(T>2\ell\) so large that
+\[
+        b(2\ell+1)^d |O|M\left[\sec(\pi\ell/(2T))^d-1\right]\le\kappa/2 .
+\]
+This choice is made after fixing the mean motion and its support.
+
+\newpage
+\subsection{Unit profiles and the transfer identity}
+
+In \(\ell^2(\mathbb N_0^d)\) write \(e_u\) for coordinate vectors. Put
+\[
+   w_*=(\sqrt{p_u})_u,\quad f_*=\frac{w_*-\sqrt{p_0}e_0}{\sqrt{1-p_0}},
+   \quad\gamma=\arccos\sqrt{p_0},\quad H_*=H+\ell,\quad R_*=H_*+T+\ell.
+\]
+For \(x\ge0\), \(j=\lfloor x\rfloor\), put
+\(\sigma(x)=\cos(\pi(x-j)/2)e_j+\sin(\pi(x-j)/2)e_{j+1}\)
+in one coordinate. Use the following nonnegative unit profiles \(w_i\):
+\[
+ w_i=\begin{cases}
+ w_*, &h_i\le H_*,\\
+ \cos(\gamma_i)e_0+\sin(\gamma_i)f_*,
+       & H_*<h_i<H_*+T,\\
+ e_0,& H_*+T\le h_i\le R_*,\\
+ \bigotimes_{j=1}^d\sigma((\nu(i)_j-R_*)_+/T), & h_i>R_*,
+ \end{cases}
+ \qquad
+ \gamma_i=\gamma\!\left(1-\frac{h_i-H_*}{T}\right).
+\]
+Whenever labels differ by at most \(\ell\) in sup norm, write
+\[
+        \omega_{ij}=\langle w_i,w_j\rangle^{-1},\qquad
+                    1\le\omega_{ij}\le\sec(\pi\ell/(2T))^d .
+\]
+Indeed both scalar rotations have path length at most \(\pi/2\) per unit of their scaled argument, and the plateau at \(e_0\) prevents a single neighboring pair from crossing both nonconstant stages.
+
+At a cluster \(z\) of type \(u\), set \(\alpha_i(z)=w_i(u)/\sqrt{p_u}\). Its \(L^2(\pi)\) norm is one. Call \(i\) active where \(\alpha_i>0\). The active count is uniformly bounded. There are only finitely many indices up to \(R_*\), and thereafter each coordinate of \(\nu(i)\) lies in a bounded interval of length at most \(R_*+2T+2\) determined by \(u\). All observed profiles are identically one in these coordinates.
+
+Write \(D_i\) for multiplication by \(\alpha_i\) on the clusters. Define
+\[
+ W_i=\begin{cases}
+     B,&h_i\le H,\\
+     D_i E_*D_i,&H<h_i<H_*+T,\\
+     p_A D_i E_A D_i,&h_i\ge H_*+T,\quad A=\operatorname{supp} w_i .
+ \end{cases}
+\]
+In the last case \(A\) is a unit face. In the middle case \(\alpha_i\) is constant separately on the head and nonheads. The conditional second moments satisfy \(E_*(\alpha_i^2)=1\) in the middle case and \(E_A(\alpha_i^2)=\mathbf1_A/p_A\) in the last, where the indicator is on types. Thus these last two operators are orthogonal projections. Their entries are nonnegative and at most \(C_0 B\) entrywise, since \(p_A/\min_{u\in A}p_u\le2^d/\delta\). In all cases
+\begin{equation}
+           W_i\alpha_i=\alpha_i,\qquad
+           W_j\alpha_i=\omega_{ij}^{-1}\alpha_j
+                       \quad(\|\nu(i)-\nu(j)\|_\infty\le\ell).
+\end{equation}
+For low \(j\) the incoming profile is identically one. For middle \(j\) both profiles are constant on heads and on nonheads, so averaging their product gives their type inner product. In the last case only types in \(A\) contribute and their conditional proportions give the inner product divided by \(p_A\), canceled by the prefactor.
+
+\newpage
+\section{Conditional moments and the stochastic step}
+
+At each cluster use a finite probability law of torus points \(y\) reproducing all products of up to four active functions. The vector of their integrals is in the convex hull of the compact evaluation image, so affine dependence elimination gives finitely many positive weights with a uniform bound on the number of outcomes. Independently take a common symmetric sign \(Z_1\), signs \(\xi_p\) for \(p\in O\), and signs \(s_i\) for unobserved active indices, all independent. Put \(V_p=\xi_p\), and on the unobserved indices set
+\[
+  F_{ij}=\sum_{p\in O:\,T_{pij}\ne0}
+                  \frac{(\omega_{ij}-1)T_{pij}}\kappa\,\xi_p ,
+       \qquad (V_i)_{i\notin O}=(I+F)^{1/2}(s_i)_{i\notin O}.
+\]
+The diagonal of \(F\) is zero since \(\omega_{ii}=1\). By (4), the multiplicity bound, \(|T_{pij}|\le M\) and the choice of \(T\), its absolute row-sum norm is at most \(1/2\). The binomial series bounds the corresponding norm of the square root by two. Conditional covariance on the unobserved block is \(I+F\). Unconditionally the \(V_i\) are centered with identity covariance.
+
+Use the actual functions
+\[
+            A_i=\frac{(1+\epsilon\sqrt{c_1}Z_1)\phi_i(y)
+                  +\epsilon\sqrt{1-c_1}V_i}{\sqrt{1+\epsilon^2}} .
+\]
+They are centered and orthonormal under each conditional law. Their absolute values are at most \(2M\) and \(|A_i-\phi_i(y)|\le4\epsilon M\). For \(p\in O\),
+\[
+ \mathbb E(A_pA_iA_j)
+  =\frac{1+3c_1\epsilon^2}{(1+\epsilon^2)^{3/2}}T_{pij}
+                      +\kappa\mathbb E(V_pV_iV_j)
+   =\begin{cases}
+        \omega_{ij}T_{pij},&T_{pij}\ne0,\\
+        0,&T_{pij}=0 .
+     \end{cases}
+\]
+Indeed mixed terms vanish by centering. The first coefficient equals one, and conditional covariance supplies the correction for two unobserved indices. When \(i\) or \(j\) is observed the correction vanishes by symmetry or conditional centering. A nonzero triple in that case forces both labels within \(2\ell\), hence both profiles are \(w_*\).
+
+Give each outcome its cluster mass times its conditional probability. For functions on the sites write \(G_0=\mathbb E(G\mid z)\), \(G_i=\mathbb E(A_iG\mid z)\), using zeros on inactive indices. Set
+\begin{equation}
+       PG=B G_0+\sum_i b_i A_i W_i G_i,\qquad
+                U1=1,\qquad U\phi_i=\alpha_i A_i .
+\end{equation}
+The sum at each site is finite. Conditional orthogonality makes \(U\) an isometry. The step is the orthogonal sum of \(B\) on conditional means, the \(b_iW_i\) on active coefficient spaces and zero on the remaining directions. It is self-adjoint, positive semidefinite, fixes 1 and satisfies \(PU=UK\).
+
+\newpage
+\subsection{Positivity, cutoff and lattice placement}
+
+For an entry from a site of cluster \(z\) to one of \(z'\), divide by the destination conditional mass. If \(B(z,z')=0\) the entry vanishes. Otherwise divide also by \(B(z,z')\). The low contribution including the mean differs from the truncated smooth heat density at the two nodes by at most \(12\epsilon M^2\sum_i b_i<c_*/4\). The omitted tail and the actual high contribution cost at most
+\[
+                      (1+4C_0)M^2\sum_{h_i>H}b_i<c_*/4 .
+\]
+The quotient therefore exceeds \(c_*/2\). This proves entrywise positivity on exactly the allowed cluster pairs, hence stochasticity since the unit is fixed.
+
+For an observed \(p\), \(U\phi_p=A_p\). In the product \(A_p U\phi_i\) the conditional mean is \(\delta_{pi}\). For each nonzero triple, the coefficient on the active output \(j\) is \(\alpha_i\omega_{ij}T_{pij}\). The operator \(W_j\) ignores inactive output locations and (5) cancels the reciprocal overlap. This is precisely \(PM_{U\phi_p}U=UK M_{\phi_p}\), first on basis vectors, then by boundedness. All words follow from (1).
+
+Off constants \(B\) has norm below \(\beta\). For each observed channel \(W_i=B\), so only its constant profile reaches the cutoff. All omitted \(b_i\) lie uniformly below \(\beta\) by discreteness, and all \(W_i\) are contractions. Thus the full band is correct.
+
+The number of conditional sites at each location is uniformly bounded and positive. Choose \(m\) with \(m^n\) more than twice this bound. Duplicate sites and divide each original mass equally among its copies until each location has exactly \(m^n\) sites, with each old site represented at least twice. Formula (6) with the split conditional laws is unchanged on the copied subspace. Differences between copies belong to the kernel. Assign these sites bijectively to the block \(a(my+\{0,\ldots,m-1\}^n)\) at each location \(y\). The resulting lattice contains every nearest-neighbor bond and loop, and the jump length is at most \(a\sqrt n\,m(8N+1)\). This proves Theorem 1.\hfill\(\square\)
+
+\section{Scope and the missing instantaneous products}
+
+The comparison on propagated words reconstructs all of \(L^2(\T^d)\) inside the stationary space. It leaves an orthogonal complement. If \(P\) were injective, (1) would force every observed multiplier to intertwine before the step. All powers of a nonconstant real cosine would have identical scalar moments on both spaces. Their bounded laws would coincide by polynomial approximation, impossible for a countably atomic law and this nonatomic cosine distribution.
+
+In fact the construction has a strict excess in the fourth moment of every observed nonconstant real Fourier basis function. With \(s^2=c_1\epsilon^2,\ h^2=(1-c_1)\epsilon^2,\ m_4=\int\phi_p^4\), the moment is
+\[
+             \frac{(1+6s^2+s^4)m_4+6h^2(1+s^2)+h^4}{(1+\epsilon^2)^2}>m_4,
+\]
+since \((6c_1-2)\epsilon^2+(c_1^2-1)\epsilon^4>0\). Equality of the positive-gap tensors is compatible with this explicit difference at a repeated instant.
+
+\newpage
+\section{Recovering the rank without a frequency dictionary}
+
+\result{Corollary 3.}Let a complete flat torus band generate a frequency subgroup of rank \(r>0\), possibly smaller than the ambient torus dimension. Its minimum separated Euclidean placement dimension with bounded jumps is \(r+1\). The smallest possible smooth dimension among flat tori is \(r\). Both numbers are determined by the record.
+
+\textit{Proof.} Choose \(r\) linearly independent observed frequencies. Even if they generate only a proper sublattice of the observed subgroup, the observations restricted to these phases and the unit are exactly the corresponding first-phase words on an \(r\)-torus, with the restricted quadratic form. This follows directly by multiplying characters and testing whether their sum is zero. The lower proof of Theorem 1 needs only this restricted family and its actual action, with no completeness on the restricted band. Thus \(n\ge r+1\).
+
+For the upper assertion take a basis of the full generated subgroup, and use the restriction of \(Q\) in this basis for an \(r\)-torus. Every frequency in the subgroup inside the cutoff was observed by completeness in the ambient lattice, so we obtain the whole band again. Equality of all words follows from the character calculation. In the upper construction it is enough that the observed label set be finite. It does not require that its individual elements include a lattice basis. This gives \(n=r+1\). Products with sufficiently high-energy flat directions give all larger ambient torus dimensions.
+
+Let \(h(k)\) be the rank of the observed Gram matrix of all length-\(k\) propagated words using only unit steps. These ranks do not depend on the orthonormal basis of the measured space. In Fourier coordinates they count the distinct sums of \(k\) observed frequencies, including zero for padding. They are at least the size of the integer one-norm ball of radius \(k\) in the independent directions, and at most the size of a box of side \(O(k+1)\) in the full rank-\(r\) subgroup. Therefore
+\[
+                h(k)\asymp(1+k)^r,\qquad
+                r=\lim_{k\to\infty}\frac{\log h(k)}{\log k}.
+\]
+Every flat torus realizing the record must have at least this many dimensions. The limit is a way of reading the rank from a single fixed law and fixed spacing.\hfill\(\square\)
+
+\subsection{A special property of dimension four}
+
+Write \(R\) for the cutoff radius in the frequency norm. Choose \(r\) independent observed vectors \(v_i\). For any ambient frequency \(x\) in their real span, write \(x=\sum_i t_i v_i\). Round the \(t_i\) independently to neighboring integers \(m_i\) with respective means \(t_i\). Then
+\[
+          \mathbb E\left\|x-\sum_i m_i v_i\right\|^2
+                     \le \tfrac14\sum_i\|v_i\|^2\le rR^2/4 .
+\]
+When \(r\le4\), some outcome gives a residual inside the closed cutoff. Hence \(x\) belongs to the generated subgroup. At \(r=d=4\) there is no invisible finite-index extension. For \(d=5\) with the standard Euclidean frequency norm, the half-integral coset of \(\Z^5\) shifted by \((1/2,\ldots,1/2)\) is invisible at radius one. Adding it gives a second lattice with the same words and different covolume.
+
+\newpage
+\section{What the data determine and what they leave free}
+
+The rank computation used Fourier coordinates to prove the value of an invariant computed directly from data. The full frequency group and its quadratic form can also be read intrinsically within the torus class. On the Gram completion, the matrix elements of the observed multipliers are known by inserting a factor at the junction between half words. This gives actual multiplication on the reached Fourier subspace, since it is invariant under each observed multiplier.
+
+In the complexified band find all lines of unitary multipliers, up to normalization. Precisely the character lines occur. Indeed a finite Fourier sum of constant modulus can have only one term. A real linear functional separating its support gives unique highest and lowest frequencies. If they differ, their difference occurs just once in the expansion of the squared modulus, with nonzero coefficient. This contradicts constancy.
+
+Generate the group of these unitaries modulo scalar phases. Their products applied to the unit supply orthogonal character lines indexed by the generated lattice. The negative logarithm of the heat multiplier on each such line is \(Q\) on its index. At a known time this recovers the cometric by polarization. In particular if the complete band has rank four and the underlying flat torus has dimension four, the preceding saturation argument gives the entire torus up to isometry. Choosing phases on a \(\Z\)-basis changes the origin of the angular coordinates. Products then fix the phases of the remaining representatives. Neither the identification of microscopic sites with continuum points nor uniqueness of the stochastic completion is implied.
+
+\subsection{Comparison with adjacent results}
+
+The finite conditional integration step uses the elementary compact version of positive cubature. See \href{https://arxiv.org/abs/math/0502473}{Bayer and Teichmann} for the more general theorem. \href{https://arxiv.org/abs/1707.06849}{Filipovi\'c, Larsson and Pulido} study moment matching by finite Markov cubature rules for polynomial processes. The present law is countably infinite, at a prescribed step, with bounded spatial displacement and an exact complete spectral band. An ordinary finite cubature on its own would not supply all separated-time measurements.
+
+A graph with uniform polynomial growth admits a bounded-displacement integer placement in some finite dimension by the graph geometry results discussed in \href{https://arxiv.org/abs/2302.04727}{Bernshteyn and Yu}. Here the argument constructs the transition as well and fixes the minimum dimension. The product structure of eigenfunctions is the subject of distinct inverse results such as \href{https://arxiv.org/abs/2406.12868}{Schaefer} and \href{https://arxiv.org/abs/2609.16399}{Schildkraut and Speciel}. Our proof uses only a finite band at each insertion and a positive gap between insertions.
+
+\subsection{Scope of the manuscript}
+
+This article combines the December 26 Fourier obstruction with the December 27 dyadic construction and rank test. The full companion volume treats flat quotients, nonflat sources, the support-growth envelope, and stronger requirements on displacements and multiplication. None is required for the theorem proved here. The two parts were checked internally in their longer versions. The condensed proof is a research draft. No external peer review or claim of priority is implied.
+\end{document}

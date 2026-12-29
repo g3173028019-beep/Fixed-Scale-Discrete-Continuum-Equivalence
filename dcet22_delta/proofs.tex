@@ -1,0 +1,81 @@
+\documentclass[11pt,oneside,a4paper]{book}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{adjustbox,booktabs,array,longtable,calc,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={DCET 2.2 delta. Proofs and research notes},pdfauthor={Fixed-scale mathematics project},bookmarksdepth=1]{hyperref}
+\usepackage{bookmark}
+\usepackage{fix-cm}
+\newcounter{none}
+\usepackage{xurl}
+\newcommand{\partlabel}{Research notes}
+\newcommand{\bookpage}{\fancyhf{}\fancyhead[L]{\sffamily\small\color{accent}DCET 2.2 delta}\fancyhead[R]{\sffamily\small\color{ink}Proofs and research notes}\fancyfoot[L]{\sffamily\footnotesize\color{ink}\partlabel}\fancyfoot[R]{\sffamily\small\color{accent}\thepage}}
+\pagestyle{fancy}\bookpage
+\fancypagestyle{plain}{\bookpage}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .1em minus .09em}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlist{nosep,leftmargin=1.9em}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{3em}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\LARGE}{\sffamily\color{accent}\normalsize CHAPTER \thechapter}{.35em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{.6em}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{\raggedright}
+\titlespacing*{\section}{0pt}{.98em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.8em}{.16em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\ResearchDisplay}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{.1em}\noindent%
+\if\relax\detokenize{#1}\relax
+\makebox[\linewidth][c]{\adjustbox{max width=.994\linewidth}{\(\displaystyle #2\)}}%
+\else\makebox[.882\linewidth][c]{\adjustbox{max width=.875\linewidth}{\(\displaystyle #2\)}}\hfill\makebox[.116\linewidth][r]{\footnotesize(#1)}%
+\fi\par\endgroup}
+\makeatletter
+\renewcommand{\numberline}[1]{\hb@xt@3.15em{#1\hfil}}
+\makeatother
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{2em}
+{\large\sffamily\bfseries\color{accent}DCET 2.2 \quad / \quad ADDENDUM \hfill 30 DECEMBER 2026\par}
+\vspace{1.1em}\hrule
+\vspace{3.4em}
+{\sffamily\bfseries\fontsize{30}{36}\selectfont\color{ink}From finite observations\\to exact realization\par}
+\vspace{1.4em}
+{\Large\itshape How much does a uniform jump bound determine?\par}
+\vspace{2.2em}
+{\large Each finite observation depth may use different sites, times, masses and marks. The spacing stays positive. In the high rational rank regime a single bound on jumps relative to spacing can force one realization for every depth.\par}
+\vspace{1.5em}
+{\sffamily\bfseries\color{accent}THE SHARP CASE\par}
+For a smooth complete band with bounded reached multiplicity and full gradient rank somewhere or transverse drift closure, let \(e\) be the observed differential rank and \(B\) the maximal number of output energies from one energy under the observed multipliers. Then
+\[
+      J(n)\quad\Longleftrightarrow\quad B<\infty
+                   \ \text{ and }\ n\ge e+1.
+\]
+The rebuilt realization works on any prescribed compact positive time interval. In full rank four, finite valence gives exactly five coordinates.
+\vspace{1.6em}
+
+{\sffamily\bfseries\color{accent}BEYOND BOUNDED MULTIPLICITY\par}
+A condition on short linear relations yields existence in some finite dimension. Bounded ranks across the cuts of a binary tree suffice under the stated frame estimates. A periodic grid obstructs the universal version of this argument. A separate three-atom example shows how a limiting record can lose absolute integrability.
+\vfill
+{\small\color{ink}The proofs use the DCET 2.2 base edition. The source archive links all dependencies and records the remaining questions in the delta checkpoint. This is an internally reviewed research draft.\par}
+\end{titlepage}\hypersetup{pageanchor=true}
+\tableofcontents
+\mainmatter
+
+\input{book-src/sharp}
+\input{book-src/audit_j}
+\input{book-src/packet}
+\input{book-src/check_jt}
+\input{book-src/frame}
+\input{book-src/compact}
+\end{document}

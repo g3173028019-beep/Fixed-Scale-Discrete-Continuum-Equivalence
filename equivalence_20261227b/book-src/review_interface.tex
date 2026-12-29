@@ -1,0 +1,101 @@
+\chapter{Independent audit of the four-dimensional interface transfer}\label{ch:review_interface}
+
+\textbf{Verdict.} I found no blocking defect in \hyperref[ch:five_global_interface]{the smooth-layer argument}, including the tangential approximation and passage through \(h=0\). The resulting bound on the real \(z\)-interval has the size and uniformity needed for \hyperref[ch:five_global_sector]{the sector argument} and \hyperref[ch:five_global_transfer_draft]{Theorem G4}. Below I isolate the geometric, analytic and quantifier checks. The statement concerns the reduced fifth array, under the line-class bounds of \hyperref[ch:five_genuine_entropy]{GE}. This audit takes the independent Fourier determinant calculation of \hyperref[ch:five_genuine_angular]{GEA} and the line covering estimate of GE as inputs. It does not verify the separate endpoint-attainment theorems.
+
+\section{1. Geometry and the path to the piecewise reference}
+
+A two-torus embedded in a three-plane in a coordinate ball has a trivial rank-two normal bundle in four-space, with one normal in the plane and the extra constant normal. A small tube boundary is a three-torus, so a two-sided collar gives the required \(\mathbb T^3\times[0,\pi]\) on any closed connected smooth four-manifold. Either side of the collar is permitted to belong to a different exterior component. Each exterior component has boundary, which is needed for the positive Dirichlet gap used in (S1).
+
+The angular perturbation (X2) is block diagonal and even about both slab faces, since its normal frequencies are integers and its normal dependence is through cosines. Continue those functions evenly in the layer using unscaled distance \(h t\). A cutoff in \(t\) only, followed by the change of the flat scale \(1/z\) to one, matches all real jets at both ends. The exterior product collar must have the exact constant horizontal metric of the flat background. This is available by construction and is important for the horizontal strip bound. For complex \(h\) the Fourier evaluations and matrix operations are analytic on an inverse-power disk. The smooth cutoff is evaluated only at real \(t\in[0,1]\). In particular no complex extension of an arbitrary smooth exterior function is being presumed.
+
+For the path calculation identify the enlarged exterior collar with the old one by a change of normal coordinate \(r\mapsto r+h\eta(r)\), with \(\eta=0\) near the slab and \(\eta=1\) near the far boundary. Its derivative is uniformly close to one. In these physical coordinates the energy and mass forms are uniformly comparable to the fixed ones, including as \(h\downarrow0\) for \(z\) in a fixed compact positive interval. No normal derivative of an oscillatory or steep coefficient occurs in this comparison. The metric tensors tend almost everywhere to the prescribed piecewise tensors at real limits of the parameters. The perturbation bounds on the Fourier coefficients are uniform for \(K\to\infty\) after the indicated inverse-power restrictions.
+
+I checked the simple-eigenvalue path argument also at the discontinuous endpoint. The interfaces remain fixed along the initial affine cometric path. The family there is continuous in the bounded form norm. If a weak eigenfunction vanishes on one whole smooth component, its function and weak gradient vanish on that side. One can extend the neighboring coefficients smoothly across an interface patch. The same function satisfies the weak equation for the extended coefficients across that patch, since only the coefficients on the zero side were changed. Interior unique continuation and connectedness then propagate vanishing to every piece. Thus arbitrary variations supported off the interfaces suffice for the pair-splitting argument. In dimension four a trace-free obstruction to the two independent splitting directions would force a rank-at-most-two symmetric tensor to be a scalar multiple of a nonsingular four-dimensional metric. Its scalar must vanish, yielding \(u^2=v^2\) on ordinary patches and violating independence by continuation. Spectral compactness on the fixed path makes a finite selection of variations possible. The local codimension-two strata and their projections into the coefficient space have the dimensions required in GE.
+
+Replacing the piecewise endpoint by its smoothed version does not require convergence of the coefficients in supremum norm. Along a putative sequence closing the gap, take a converging path parameter and real \(z\) parameter, with thickness going to zero and Fourier perturbations going to zero. Upper eigenvalue bounds follow by min-max on a fixed finite-dimensional subspace. Real normalized low eigenvectors have bounded \(H^1\) norm and subsequential strong \(L^2\) convergence. In testing against a fixed function, the coefficient error times its gradient tends to zero in \(L^2\) by dominated convergence, while the eigenvector gradients remain bounded in \(L^2\). The same argument with the mass and the strong \(L^2\) limits preserves orthogonality. Closing the first gap would yield two orthogonal first eigenfunctions at a simple point of the limiting path. This gives a uniform gap for all large \(K\), sufficiently small real \(h\), and a sufficiently small fixed \(J\) about \(z_*>0\). Positivity of the cometric on the path is stable as well, since the detour perturbations are uniformly small and have support away from the interface.
+
+\section{2. Holomorphic continuation along the path}
+
+At an isolated spectral circle or at a nonconstant heat contour point \(w\) use the mass-plus-energy norm with mass factor \(1+|w|\). At a real base the inverse form norm is bounded by
+
+\ResearchDisplay{}{%
+\sup_{\lambda\in\sigma}
+                    \frac{1+|w|+\lambda}{|\lambda-w|}.
+}
+
+On the compact contour portions the gap bounds this, and on the rays the nonzero angular separation does. The cometric varies holomorphically and uniformly in \(L^\infty\) on a fixed neighborhood of each real path piece. The change in the mass term multiplied by \(w\) costs a bounded multiple of the coefficient change in this norm. Therefore the Neumann series works in a fixed complex path neighborhood independently of \(h\) and \(K\). This explains why the polynomially large real \(C^k\) norm of the smoothed metric need not shrink that complex path neighborhood. Normalized first eigenfunctions can be chosen locally by a simple projection onto the eigenspace and a bilinear mass normalization. Neighboring choices agree up to sign, which disappears in a squared minor.
+
+The uniformly bounded \(H^1\to L^4\) embedding on the physical four-manifold gives \(f^2\in L^2\) and bounds the final integral by the \(L^2,L^4,L^4\) product estimate. The rays have positive real part proportional to their radius. Consequently the time-one heat powers at all integer waits under consideration are bounded from \(L^2\) to \(H^1\) with constants independent of the wait. Cauchy estimates on inverse-polynomial disks for the additive derivative directions give only polynomial losses per entry. A size-\(l\) minor and its square have upper bounds \(\exp(O(l\log K))\), since \(l\) is polynomial in \(K\).
+
+The direction carried along the path is the actual derivative of the slab cometric at the chosen endpoint and background parameters, held fixed during path continuation. Thus the differential at the far end is precisely the one in G4 even when the original cometric family is nonlinear in the parameter. At the smooth start the directions and path speeds in the fixed \(C^k\) chart cost at most polynomial powers of \(K\) when \(K^{-B}\le h\le 2K^{-B}\), with \(B\) fixed. The interior hypothesis applies on a real initial interval of length at least \(K^{-C_B}\). No smooth-norm control at \(h=0\) is required there.
+
+I checked the propagation loss from the short interval explicitly. For \(j+1\) equally spaced nodes on an interval of length \(\delta\), the Lagrange denominators are \((\delta/j)^j i!(j-i)!\). On the fixed smaller disk the summed coefficient bound is at most \((C/\delta)^j\), using \(j^j/j!\le e^j\) and the binomial sum. A smaller target disk and fixed surrounding circle give remainder bounded by the global norm times \(C2^{-j}\). Taking \(j\) a sufficiently small multiple of \(Rl/\log K\) absorbs the interpolation coefficients against the initial bound \(\exp(-cRl)\), with another fixed loss in \(c\) allowed to depend on \(B\). The finite continuation along the rest of the path keeps the resulting scale \(\exp(-c'Rl/\log K)\). This proves the claimed power of the logarithm in (I2).
+
+\section{3. The tangential estimate at and above zero thickness}
+
+The Fourier restriction on a layer and its traces is closed in the real form domain. At positive \(h\) its mass closure need not contain every layer function. Applying the restricted resolvent to a general square input by the mass pairing implements exactly the projection onto this closure. In particular it does not require \(f^2\) to have horizontal degree at most \(N\).
+
+Fix a collar of positive physical width lying in the flat exterior product neighborhood, both ends of the smoothing layer, and the adjacent slab strip. Its horizontal coefficient derivatives satisfy
+
+\ResearchDisplay{}{%
+\|\partial_x^\gamma A\|_\infty+\|\partial_x^\gamma m\|_\infty
+                 \le C |\gamma|!(C K^{C_1})^{|\gamma|}.
+}
+
+The inverse-polynomial strip in the horizontal variables follows directly from the maximal frequency and number of terms in (X2) and the uniform real background scale on \(J\). The smooth normal cutoffs are independent of \(x\). At \(h=0\) the horizontal translations preserve the transmission interface. One can work in a single fixed normal coordinate across the interface, using ordinary weak solutions with matching traces. The jump is not differentiated.
+
+To see the power of \(j\) in (I4), differentiate only in horizontal variables and test the derivative with its conjugate times the square of a cutoff with gradient \(O(1+j)\). For order \(a\ge1\), the \(L^2\) norm of the new derivative on the preceding collar is bounded by the preceding \(H^1\) norm \(Y_{a-1}\). The leading term thus absorbs its cutoff cross term by ellipticity and Young\textquotesingle s inequality. The zero-order factor \(w\,m\partial_x^\beta u\) costs at most \(C|w|Y_{a-1}^2\) in the energy estimate. Each differentiated principal coefficient multiplies a lower-order gradient with \(L^2\) norm at most \(Y_{a-\nu}\), and its summed multiplicity is \(\binom a\nu\). These bounds imply (I4), with its deliberately generous squared prefactor. To justify differentiation at the weak level take a horizontal difference quotient of the preceding weak equation. Its undifferentiated leading coefficient is uniformly elliptic after translation, its difference quotients have the stated derivative bounds, and the difference quotient of the preceding solution is bounded in \(L^2\) by \(Y_{a-1}\). The weak limit gives the same estimate.
+
+For \(a\le j\), \(\binom a\nu\nu!\le j^\nu\). Choose a power of \(K(1+j)\) per derivative order larger than the coefficient cost and the polynomial prefactor, uniformly through \(|w|\le K^{24}\). The induction sum divided by the proposed majorant is then geometric with sufficiently small ratio. For the square source first use the eigenfunction bound on a slightly larger collar. The differentiated mass times the two eigenfunction factors is bounded in \(L^2\) by the same type of estimate through the total order \(j\), by the uniform \(H^1\to L^4\) embedding and the product rule. Thus the exponent in (I3) is \(O(1+j)\) on a base \(C K^C(1+j)\), rather than a multiple of \(j^2\) on that base.
+
+For a large horizontal frequency some coordinate has magnitude at least \(N/\sqrt3\). Parseval applied to both the function and its gradient gives the tail cost \((\sqrt3/N)^j\) up to fixed constants. Multiplying by a fixed normal cutoff before subtracting this tail produces the required trial vector, including both traces and the whole layer. At \(j=\lceil K^{23}\rceil\) its logarithmic error is bounded by
+
+\ResearchDisplay{}{%
+-Pj\log K+O(j\log K+j\log(1+j)).
+}
+
+One fixed \(P\) therefore yields \(H^1\) error at most \(e^{-K^{22}}\). All cutoff gradients used for this last step are bounded independently of \(h\). The estimate does not use a power of \(h^{-1}\).
+
+The unit belongs to the restricted space. Removing the mean and normalizing the trial eigenfunction give a Rayleigh excess \(O(e^{-K^{22}})\). The next restricted eigenvalue is at least the corresponding full eigenvalue by min-max. The fixed gap bounds the squared \(H^1\) norm of the higher component by the Rayleigh excess times a fixed constant, giving the claimed \(O(e^{-K^{22}/2})\) eigenvector difference after a choice of orientation. For the weak resolvent \(u\), trial vector \(v\), and restricted solution \(u_N\) with the same source, the equation of \(u_N-v\) is the restricted form applied to \(u-v\). The uniformly bounded inverse on the contour therefore gives an error \(O((1+K^{24})e^{-K^{22}})\) in fixed \(H^1\) norm. Replacing the source by the square of the restricted first eigenfunction adds \(O(e^{-K^{22}/2})\). Integrating the truncated contour costs at most polynomial factors, and the excluded tails decay as \(e^{-cK^{24}}\).
+
+To compare first derivatives it suffices that the real entry error is \(e^{-K^{21}}\) on the relevant real parameter interval and both second derivatives are polynomially bounded there. These derivative bounds follow from the same weak resolvents by choosing common smaller complex disks, including for the restricted spaces. At difference-quotient step \(d=e^{-2K^{20}}\), the derivative discrepancy is bounded by
+
+\ResearchDisplay{}{%
+2e^{-K^{21}}/d+C K^C d\le e^{-K^{20}}
+}
+
+for large \(K\). Positivity of the near-unit overlap allows a coherent orientation of the eigenvectors throughout the small neighborhood. The final sign can be removed by squaring. This use of a tiny step in a derivative estimate does not entail varying the inserted layer over a non-polynomial interval.
+
+\section{\texorpdfstring{4. Extension across \(h=0\)}{4. Extension across h=0}}
+
+The extra variable \(\xi\) is a finite-horizontal-mode function of the normal variable \(t\), vanishing at \(t=0\), with norm \(\|\partial_t\xi\|_2\). It is generally infinite dimensional in \(t\). The inverse at zero follows from coercivity of its derivative form, with no determinant in that variable needed. For \(h>0\), an arbitrary restricted function gives a unique \(\xi\) by subtracting the inner trace and dividing by \(h\). Subtracting \(h\mathcal E\xi(1)\) from the exterior then gives the common-trace bulk variable. This is bijective and the norm of its inverse need not stay bounded as \(h\to0\).
+
+Write \(D_I,D_E\) for the bulk parts of the form \(\mathfrak a-w\mathfrak m\), and \(D_0\) for their sum on the common-trace space. For bulk variables \(U,V\), with exterior components \(U_E,V_E\), the four leading blocks of the pulled-back system are
+
+\ResearchDisplay{}{%
+\begin{array}{ll}
+\text{bulk test, bulk input} & D_0(U,V)+O(h),\\
+\text{bulk test, extra input} & h D_E(\mathcal E\xi(1),V_E)+O(h^2),\\
+\text{extra test, bulk input} & D_E(U_E,\mathcal E\chi(1))+O(h),\\
+\text{extra test, extra input} & \int a(0)\partial_t\xi\,\partial_t\chi+O(h).
+\end{array}
+}
+
+The last two rows have been divided by \(h\). Both layer normal derivatives supply factors \(h\) against \(h^{-1}\). A tangential or mass term starts with a factor \(h\) and has one more for each extra variable. On the exterior each extra variable contributes \(h\). Consequently the lower-left block can survive, but the upper-right block vanishes at zero. The same division in the extra right side from a mass pairing leaves the exterior source on \(\mathcal E\chi(1)\) and a layer term of order \(h\). This confirms both the orientation of the triangular system and the absence of a singular forcing term.
+
+At zero the bulk diagonal has the restricted resolvent bound proved in Section 3, and the extra diagonal is uniformly invertible. Trace extension, differentiation in the finite horizontal subspace and its \(L^\infty\) bound cost powers of \(1+N\). Evaluation in \(t\) is bounded by the derivative norm because the initial value is zero. The total error in the displayed block expansion is \(O(|h| K^C)\) on a smaller inverse-power disk, by the horizontal mode estimates and Cauchy\textquotesingle s estimate for the coefficients in (I1). The inverse at zero has polynomial norm on the truncated heat contour and the isolated first contour. A Neumann series gives a common disk of radius \(K^{-C''}\), with \(C''\) fixed before selecting \(B\).
+
+Only the truncated heat and the first projection require this analytic continuation. A fixed smooth interior test has nonzero first-mode projection by the small-\(z_*\) Neumann limit and the restricted projection approximation. A smaller disk preserves a nonzero bilinear mass for normalization. The analytic first eigenfunction has polynomial \(H^1\) bounds on the bulks and polynomial \(L^\infty\) bounds in the layer coordinates, by finite horizontal counting. Its square, the final triple integral, and the constant term are therefore analytic with polynomial costs per entry. At zero the extra unknown disappears from the bulk solution, and the direct layer integrals vanish by their mass factor. This verifies the desired restricted transmission value at zero. A complex power \(h^{1/2}\) or transport of arbitrary nonsmooth inputs through a complex collar diffeomorphism is unnecessary.
+
+\section{5. Exponents and the interface with the sector argument}
+
+The order of choices is consistent. Shrink \(J\) in the fixed positive region, choose the Fourier parameter exponent and \(P\), truncate at \(K^{24}\), choose the inverse exponent \(C''\) for the restricted analytic disks, then take \(B>C''+2\). The smooth path now starts on a polynomially short interval, with exponent depending on the final \(B\). After propagation to the smooth endpoint and the real tangential approximation, rescaling \(h\mapsto K^B h\) places the small interval \([1,2]\) and the target zero in a fixed disk. The restricted analytic bound there is only \(\exp(O(l\log K))\), so no further logarithmic loss is forced. Transfer back at \(h=0\) is valid because
+
+\ResearchDisplay{}{%
+e^{-K^{20}}\exp(O(l\log K))\ll e^{-c Rl/\log K},
+                             \qquad Rl=O(K^{15.9}).
+}
+
+I checked the join to the sector estimates against the physical scaling. Scaling the interior metric by \(1/z\) multiplies the four-dimensional volume by \(z^{-2}\) and its energy form by \(z^{-1}\). Multiplying the global forms by \(z^2\) therefore gives exactly the mass and energy pair in G4. Exterior elimination at scaled spectral parameter \(s\) introduces \(+zN_E(zs)\) in the interior form. At the two higher cuts the norm of the trace squared in the contour norm is \(O(K^3)\), from one \(O(K^2)\) closest normal denominator times an \(O(K)\) horizontal weight. At \(|z|\le4K^{-3.1}\) this costs \(O(K^{-0.1})\), small enough for a Neumann inverse. On the separate physical heat sector, \(T_E\le T_I\) controls the boundary form uniformly on the rays, and the small connecting arc avoids zero and the first scaled mode. No continuation of the exterior heat to a negative real time is required.
+
+The real-interval minor estimate feeds the sector bound with \(R z_K^{1.05}\asymp K^{4.645}\). Undoing the determinant normalization costs \(O(l\log K)\) in its logarithm. The later interpolation cost per row has order \(M z_K K^2\asymp K^{4.3}\), strictly below \(K^{4.645}/\log K\) and strictly above \(K^4\log K\). Thus the available inequalities survive the move from the raw Jacobian to the two isolated low contours. This check concerns the transfer margin and its premises. The prescribed Fourier sample determinants and the independent fifth-moment endpoint arguments lie outside this interface review.

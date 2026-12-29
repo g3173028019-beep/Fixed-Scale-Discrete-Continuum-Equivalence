@@ -1,0 +1,70 @@
+\chapter{Independent audit of generic smooth results}\label{ch:review_generic}
+
+27 December 2026. I reviewed the proofs in \hyperref[ch:generic_growth]{E}, \hyperref[ch:generic_algebra]{EA}, \hyperref[ch:generic_cyclicity]{EC}, \hyperref[ch:generic_transversality]{ET and ET2}, \hyperref[ch:generic_words]{EW} and \hyperref[ch:finite_witness]{W and W+}. I also checked the statement and relevant rank input of \textit{RH}. This is an audit of the written arguments with limited exact arithmetic tests. It is neither formal verification nor a priority assessment.
+
+\textbf{Verdict.} E, EA, EC, ET and ET2 pass the mathematical audit. EW and the finite W/W+ tests pass with the intended independent eigenprobe and finite-measurement conventions. I found no substantive failure in the tensor perturbation, the passage to arbitrary Poisson vectors, the rank calculation or the submersion proof. Three scope clarifications should be made before presenting the statements independently.
+
+\section{1. Specific edits}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  In EC, Section 1, change ``every eigenfunction square is cyclic'' to ``the square of every \textbf{nonconstant} eigenfunction is cyclic.'' The constant eigenfunction is a literal exception. The off-diagonal consequence assumes two distinct positive eigenlines. Its constant coefficient is zero by orthogonality and is supplied separately.
+\item
+  In the opening of EW write ``Let \(f_1,\ldots,f_b\), \(b\ge1\), be real eigenfunctions from distinct positive eigenlines.'' Use the same convention for the rank sentence of EA. Simple spectrum alone does not prevent listing \(f\) and \(-f\) as two probes. Such a list would duplicate labels already at degree two. Theorem E and the W hypotheses already avoid this problem.
+\item
+  In EW just before (EW3) specify that \(N_D\) uses the whole fixed complete band \(V\), as in RH. The exact expression for \(h_r\) invoked there is immediate for the whole band. If an incomplete list with a larger prescribed spectral cutoff is intended, add that the RH proof can keep the extra finitely many smooth modes in its fixed base space \(E\) and take \(W\) to be the span of products of the \textbf{tested} list only. The extra modes then cost a bounded additive constant. The lower bound in EW never needs completeness.
+\end{enumerate}
+
+For W+ it is useful to say explicitly that the observed correlations exist as finite expectations. No \textbf{common} amplitude bound is needed. If one allows genuinely unbounded representatives in \(L^2\), the finite list must include all cross entries used in the Gram matrices as ordinary integrable moments. This ensures by absolute integrability and reversibility that each required \(P(g_i Uv)\) has finite squared norm via the joined six-factor expression. For bounded representatives with bounds depending on the competitor this issue does not arise.
+
+\section{2. E and EA}
+
+\begin{itemize}
+\tightlist
+\item
+  The contravariant density variation gives \(\dot G=A-(\operatorname{tr}_g A)G/(d-2)\) for \(G=g^{-1}\). The divergence of the fast factor loses its \(N\)-term exactly by \(A\,d\varphi=0\). Derivatives of the cutoff and the fixed volume density do not reintroduce it. Coefficients through order \(p\) are uniformly bounded for amplitude \(N^{-p}\). Finite-regularity closeness is needed to remain in one prescribed open set, so \(p\) can be chosen after its basic neighborhood is fixed.
+\item
+  The \(H^{p+2}\) bound for a heat vector and each fixed Laplace power follows by the small zeroth-order difference of the leading coefficients, interpolation of the \(H^{j+1}\) term, and spectral bounds on all fixed powers. At the top index, differentiating a leading coefficient once or more leaves at most \(p+1\) derivatives on the vector. Products with one derivative per factor have \(H^{p+1}\) bounds, enough for an \(O(N^{-p-1})\) oscillatory integral. The \(N^{-p}\) leading term has a fixed sign after localization because the witness satisfies a fixed positive lower bound on the entire test ball. No uniform \(C^{p+1}\) bound on the metric coefficients is used.
+\item
+  Closedness uses smoothly converging metrics and bounds on every fixed spectral power. Inverse heat norms are lower semicontinuous by nonnegative partial sums. For EA the cosh quadratic form itself, as explicitly specified, avoids changing the finite bound on passing to the limit. The bounded polynomial coefficient boxes are compact in finite dimension. Rational phases and transverse rank-one matrices suffice since the linear map on the trace direction has eigenvalue \(-2/(d-2)\). Choosing a common smaller rational smoothing parameter covers arbitrary finite lists. These arguments justify simultaneous conclusions, including the later uncountable choices of delays.
+\item
+  The divergence identity has the correct factor. For a fixed sum \(\Lambda\), the second divergence gives \(\Lambda\operatorname{tr}S-2\sum c_{ij}\lambda_i\lambda_j\phi_i\phi_j=0\). Reapplication of E1 is to an actual identity equal to zero. At fixed sum the products are distinct for distinct unordered pairs and are nonzero. This avoids relying on nonresonance to prove quadratic independence. The infinite series for E is locally absolutely convergent with its derivatives near zero by heat weights and polynomial eigenfunction bounds.
+\item
+  The density variation in EA2 first gives \(S=Fg/(d-2)\) for every metric in the assumed open subset. In the oscillatory test the fixed \(g\) multiplies \(F_N\) on the regular side of the identity. Thus the leading \(N^{-p}\) term is not estimated away. The argument correctly invokes quadratic independence at only one chosen base metric. Continuous eigenvalue sums and countably many integer relations yield simultaneous rational independence.
+\item
+  The polynomial chain rule iterates on enlarged lists of \(H^j u_i\), which stay in the union of positive Poisson ranges. The heat-time Taylor series need not converge at zero. The cosine series in square-root energy has a genuine strip of analyticity since \(\sqrt{\sum\lambda_i}\le\sum\sqrt{\lambda_i}\). Averaging isolates each total, rational independence isolates each multiset, and a finite basis of spectral coefficient columns gives the invertible affine substitution. This establishes independence modulo the constant, including arbitrary finite real linear combinations of the smoothed vectors.
+\item
+  For ranks, on a finite-dimensional \(D\) let \(W=KD\cap V\). A sum returning to \(V\) has every input \(Ku_i\) in \(W\) by E and subtraction of \(Ku_0\). The kernel on \(V\otimes W\) is \(\bigwedge^2 W\). The return space is \(V\) if \(1\in W\) and \(W\) otherwise, by the symmetric-square quotient by \(W\). With \(p=b+1\), a nonconstant starting line retains intersection dimension at most one without a constant. Its rank is \(p^k\). Starting at 1 gives \(D_1=p\), \(D_{k+1}=pD_k-\binom p2\), or \((p^k+p)/2\). The weaker lower bound in E is independently valid.
+\end{itemize}
+
+\section{3. EC and ET}
+
+The weak first variations in EC are correct for ordinary volume, including repeated eigenfunction factors. In ET, for probability volume one has
+
+\ResearchDisplay{}{%
+\int f_i\dot f_i\,d\mu=-\tfrac12\int\omega(f_i^2-1)\,d\mu.
+}
+
+Together with the variation of \(\int P(f)\,d\mu\), the reduced equation for \(u_i\), and the Rayleigh formula, this gives exactly ET2, including \(-\overline{P(f)}\), \(-r_i(f_i^2-1)/2\) and the sign of the \(c_i\lambda_i f_i^2\) term. In the simple prefix the reduced resolvent gap stays positive locally. Uniform Sobolev bounds on \(u_{i,N}\) follow by bootstrapping its inhomogeneous equation. An inverse smoothing estimate on \(u_i\) would be unjustified but is not needed.
+
+On an open region without full derivative rank, take its largest achieved rank. Nearby fixed test directions witnessing a nonzero minor still span the derivative image. A nonzero row relation obtained from that minor is continuous even under the finite differentiability needed for the perturbation sequence. The same holds if maximal rank is zero, by a constant nonzero choice. This justifies the application of the polynomial derivation throughout the open set. All relation coefficients are constant under spatial differentiation. No derivative of the choice of that relation, or of the chosen finite test directions, enters the oscillatory argument.
+
+For each \(x_i y_i\), the factor \(X-2\lambda_i\) gives \(x_iP_i-r_i x_i^2\). Subsequent factors are diagonal on monomials of \(x\), yielding (ET3). There are no higher-degree terms from normalization. For \(s_\nu=2\lambda_j\), rational independence would force \(\nu=2e_j\), outside the prescribed index set. The inequality in EC3 applies with repetitions. With a dominant summand the quotient by the one-negative-factor product is negative, so the coefficient before division is positive. With equality to half the total exactly one term survives. After the coefficients of \(P\) are gone the remaining eigenvalue relation follows from the original \(F=0\), where quadratic independence finishes the contradiction.
+
+Thus the submersion result is local at an open dense set of metrics. It does not assert a global image equal to Euclidean space. Countable intersection over \(m,I\) is legitimate. The surface proof uses only conformal variations and a residual set in each separately prescribed conformal class. For the dimension ambiguity choose the fixed threshold strictly between the last retained and first omitted eigenvalues to preserve it under small changes. The product with a high first fiber energy preserves this transcript on an open neighborhood. The note correctly avoids claiming that all variations preserving data are nontrivial modulo diffeomorphisms.
+
+For Theorem ET2, the parameter dimension \(N-1+E\) is valid because a complete simple cutoff gives only finitely many real eigenbasis choices over the weights and conductances. A lower-dimensional semialgebraic image has nowhere dense closure. When time varies, logarithms are used only on positive multipliers and compact chart exhaustion suffices, with one extra parameter. For static moments the dimension is \(N(m+1)-\binom{m+2}{2}\) before adding the higher-moment outputs. The counted higher coordinates number \(\binom{m+h}{h}-\binom{m+2}{2}\), yielding the stated bound. These are incidence obstructions, not sufficient conditions.
+
+\section{4. EW and the finite tests}
+
+EW cancels the least delay only in a finite linear relation, using injectivity and bijectivity on \(V\). The remaining positive translates are in \(\mathcal D\), so independence modulo \(\mathcal D\) suffices. At each depth distinct expressions are distinct formal monomials after the inner pair reduction. Extending a basis modulo constants by a putative smoothed sum introduces at worst one affine term, which cannot cancel any monomial of degree at least two. No Baire intersection over real times occurs. For the positive-gap rank count, joining across \(s+s'+1\) with \(0\le s,s'<\lceil D/2\rceil\) respects the gap bound. Across \(2q+1\) insertions a middle unit gives every positive central gap through \(2D\) by splitting those above \(D\) into two legal waits. The discrete step can be signed in spectrum, since the lower rank uses only a factorization on the discrete side. The asymptotic slope in EW3 follows from RH and the exact word rank.
+
+The extra smoothing step on the left of W is essential for the bound on the stationary mean squared norm of the rows. With it, \(t=\|K|_S\|_{\rm HS}^2\) is uniformly bounded by \(\operatorname{Tr}K^2\). The telescoping error in W3 has one factor \(k\) before squaring, and the comparison columns use precisely \(k+1\) transitions. Compactness gives a strictly positive least \(r\)-th singular value on the full bounded weakly compact test set. Finite compression converges uniformly there in the required operator estimates. In W+, Jensen and \(\|g_i(Pg_i-\eta_i g_i)\|_1\le a_i\zeta_i\) give W6 with the stated powers of \(\eta_i\). The first \(j-1\) truncated operators act on \(L^1\), so the previous heights occur on the left. Fixing \(S_0\) before the successive heights and increasing the larger space only after that prevents a dimension-dependent error. The finite-list continuity argument uses competitor data and a fixed compact coordinate ball, not continuity of unknown infinite-dimensional reconstructions.
+
+\section{5. Checks and overlap}
+
+I enumerated all padded words at \(D=1\) for \(b=1,\ldots,4,\ q=2,\ldots,7\). All 24 counts agree with \(((b+1)^q+b+1)/2\). Exact arithmetic on all 2,975 multisets of lengths 3 through 8 drawn from \(1,2,3,4,7,15\) gave a strictly positive EC3 coefficient before division, including the equality and dominant cases. These checks target indexing and signs and do not verify the analytic proof by computation.
+
+The \href{https://arxiv.org/pdf/2610.40859\#page=2}{Main Theorem of Fürst, Hekkelman and Leimbach} already states generic rational spectral independence and independence of finite eigenfunction monomials. EA\textquotesingle s comparison with that input is appropriate. Its assertion about arbitrary Poisson-range vectors goes beyond the finite-monomial statement itself. \href{https://arxiv.org/pdf/2611.03568\#page=2}{Agrachev, Da Ponte, Lerario and Testa} give local openness for one simple eigenfunction in the specified class of eigenpairs. That statement alone does not give the simultaneous derivative rank for several eigenvalues and joint moments in ET. I have not established novelty for the additional claims or audited the full external preprint proofs.

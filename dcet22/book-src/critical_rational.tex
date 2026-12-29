@@ -1,0 +1,158 @@
+\clearpage\phantomsection\addcontentsline{toc}{part}{10  /  Compact errors and obstructions}
+\renewcommand{\partlabel}{10 / Compact errors and obstructions}
+\chapter{KR. A sharp placement obstruction for rational central coefficients}\label{ch:critical_rational}
+
+\section{1. Result}
+
+Let \(d\ge1,\ m=3d+1\). Use the torus label group with integer lattice \(\Gamma\) in its real completion \(G\), with products on the left:
+
+\ResearchDisplay{}{%
+(b,v,w)(a,p,q)=(b+a,v+p,w+q+a v),\qquad
+          s_\nu=(1,\nu,\nu),\qquad \nu=0,\pm e_j.
+}
+
+Use a right-invariant Carnot metric \(\rho\) with norm comparable to \(|b|+|v|+\sqrt{|w|}\) at the identity, and dilations \(\delta_s(b,v,w)=(sb,sv,s^2 w)\). The Haar volume of a ball is proportional to its radius to the power \(m\). All uniform bounds below are independent of scales and coefficient sizes.
+
+In the notation of \textit{CD}, homogeneous rows are represented by \(A_h C(X)\), with horizontal coordinate \(h=(b,v)\), \(A_h=U^b T_v\) and central coefficients on the right over \(\mathbb K=\mathbb F(X_1,\ldots,X_d)\). Here \(\mathbb F\) denotes the complex numbers or a complex ultrapower with conjugation. A fixed common vector space of central coefficients is allowed as well, using scalar denominators. Left letters \(L_\nu=T_\nu U\) act by
+
+\ResearchDisplay{KR1}{%
+L_\nu(A_h C)=a(h,\nu) A_{h+(1,\nu)} X^{(b+1)\nu} C,
+              \qquad a(h,\nu)\ne0,\qquad a(h,0)=1.
+}
+
+Only this rule is needed. A common right multiplier may be removed before testing it. For a general left module a local system of such formal representatives suffices, as in \textit{FD}.
+
+Each site \(y\) in \(\mathbb R^n\) carries a finite sum \(u_y\) of such rows. We require bounded occupancy in unit balls and actual directed equations
+
+\ResearchDisplay{KR2}{%
+L_\nu u_y=\sum_z P(y,z)D_\nu(z)u_z,\qquad D_0=1.
+}
+
+The matrix \(P\) has bounded jumps, is real and reversible for positive weights, and can have arbitrary nonzero entry sizes. The signs of the entries are immaterial. Only reversibility of the idle letter will be used, so each nonidle equation could use its own arbitrary bounded-propagation scalar matrix. It suffices to have (KR2) in a large test ball, with all incident terms available.
+
+\textbf{Theorem KR.} Fix finite constants \(K,D\). Suppose at most \(K\) horizontal labels occur per site and every nonzero central coefficient is of the form
+
+\ResearchDisplay{}{%
+C_{y,h}=\frac{N_{y,h}(X)}{Q_{y,h}(X)} .
+}
+
+The numerator is supported on at most \(K\) monomials with completely arbitrary exponents. Its vector coefficients can be arbitrary. The denominator is a nonzero Laurent polynomial supported in a translate of \([-D,D]^d\). There is no common-denominator requirement. Then a nonzero seed with the equations on arbitrarily large physical neighborhoods requires
+
+\ResearchDisplay{KR3}{%
+n\ge m+2=3d+3.
+}
+
+Even with no reversibility at all \(n\ge m+1\) is necessary. The statement for growing balls permits all data to depend on the test, subject only to the indicated uniform bounds.
+
+Thus a formal rational coding of this kind at \(d=4\) cannot reduce the upper dimension 15. The result allows, for example, sums of fixed numbers of arbitrary central translates divided by independently varying linear factors. After common clearing their ordinary Laurent supports can have unboundedly many central labels. This is beyond the bounded-label test of \textit{DC2} and does not impose bounded relative degrees across edges as in \textit{RV}. Under the hypothesis of KR, sums of boundedly many such rational fractions per horizontal packet can be combined locally without changing the conclusion. The bounds may increase. Neither this condition nor any a priori bound on the numbers of horizontal labels has been established for general compact-error comparisons.
+
+\section{2. Actual labels and a bounded-fiber count}
+
+Translate the numerator and denominator exponents together to put each denominator in \([-D,D]^d\). The resulting mark of a nonzero numerator coefficient is the full label \(g=(b,v,w)\) at that packet and site. Let \(\mathcal M(B)\) be all distinct such labels over a physical radius-\(R\) ball \(B\), with a fixed large multiple enlargement in the domain.
+
+The scalar span of the packets occurring in \(B\) has dimension \(O((1+R)^m)\) if \(n=m+1\). For \(n\le m\) this is already true by spatial packing. For \(n=m+1\) use the idle-current argument of \textit{RA §2} with full horizontal labels. We recall the details, as a version with controlled central errors will be needed later. Pass to symmetric counting coordinates by multiplying the row at a site by the square root of its reversing mass and conjugating \(P\). For each initial \(h=(b,v)\) put, after suppressing the common horizontal symbols,
+
+\ResearchDisplay{}{%
+V_i(y)=C_{y,(b+i,v)},\qquad W_i(y)=C_{y,(b-i,v)}.
+}
+
+Missing packets are zero. Since the idle preserves central coefficients, \(P V_{i+1}=V_i\) and \(P W_i=W_{i+1}\). Use row coordinates of these vectors on a basis of their finite scalar span. Assign the directed edge from \((i,y)\) to \((i+1,z)\) the rank-at-most-one matrix \(P(y,z)W_i(y)^*V_{i+1}(z)\). Its outgoing and incoming sums match \(W_i(y)^*V_i(y)\) at each intermediate vertex. At time zero the charges are positive Gram matrices. Stop at layer \(\lceil R\rceil\) or at exit from a fixed enlarged physical ball with enough margin for that number of jumps.
+
+Any independent list of starting rows at this \(h\) has edge-disjoint undirected escape paths, one per starting row. Indeed the signed total across each cut away from both sinks is the sum of its enclosed initial charges, whose rank is at least the number of enclosed selected starts. The rank-one bound supplies the cut inequality for integral max flow, after adjoining a source with one unit edge per selected start. Count physical edges with orientation from earlier to later layer. The horizontal labels of a nonzero edge at its two ends have time difference \(2i+1\), hence determine \(i\) and \(h\). Thus all paths for all \(h\) together have bounded physical congestion, visits included. Their length is at least \(\lceil R\rceil\). This proves the dimension bound by packing.
+
+Consequently
+
+\ResearchDisplay{KR4}{%
+|\mathcal M(B)|\le C(1+R)^m .
+}
+
+To check this, for each horizontal pair separately multiply its scalar span by all denominator monomials in the fixed cube. The enlarged span contains every numerator and has dimension at most \((2D+1)^d\) times the former dimension. A basis for the span of the numerators can be selected from the numerators themselves. Each selected vector uses at most \(K\) exponents, hence their union covers all central exponents at this horizontal label. Sum over the independent horizontal degrees. The same argument proves a useful converse: any list of \(M\) distinct marks in \(B\) gives starting numerator rank at least \(M/K\), with no restriction on how often each mark occurs.
+
+\section{3. Approximate transport and exact filling to fixed resolution}
+
+A minor normalization is needed when a representation has separated groups of monomials whose partial sums are zero. Combine coincident numerator terms and discard zeros. For each letter equation projected to one horizontal degree, multiply by the product of the finitely many denominators on this star. Their degrees are uniformly bounded. The resulting equality has terms supported within distance \(D_0\) in sup norm of the individual shifted source and destination central marks, with \(D_0\) fixed. Form components of the intersecting boxes of that radius. Each component has bounded diameter because the star has boundedly many marks. The identity holds separately on each component by disjointness. A component containing any source coefficient has a nonzero source contribution, since the sum of the corresponding distinct monomials multiplied by the same nonzero denominator product cannot vanish. It therefore has a destination mark. Thus from every mark \(g=(b,v,w)\) there is an actual successor at bounded physical distance with mark
+
+\ResearchDisplay{KR5}{%
+(b+1,v+\nu,w+(b+1)\nu+e),\qquad |e|\le D_1
+}
+
+for a fixed \(D_1\). This argument uses only the forward equations. Horizontal motions are exact and the central errors add.
+
+\textbf{Lemma KR-A.} From any such mark, in \(O(l)\) jumps one can realize at least \(c l^m\) distinct marks within Carnot distance \(O(l)\), uniformly for all sufficiently large \(l\).
+
+Use right recentering at the initial mark, preserving (KR5). \textit{CE5} realizes every \((b,v,w)\) with \(l\le b\le2l,\ |v|_1\le c_0 l,\ \|w\|_\infty\le c_0l^2\) by a forward word of length \(b\), for small fixed \(c_0>0\). The resulting mark has central error at most \(2D_1l\). A further word with endpoint \((l_1,0,w_1)\) can correct this signed error up to new error \(D_1 l_1\) if \(l_1=\lceil A\sqrt{2l}\rceil\) with \(A\) sufficiently large. Indeed the discrepancy is integral and in the allowed central cube of CE5, and the word with zero total angular change does not introduce any cross term. Repeat with \(l_{i+1}=\lceil A\sqrt{l_i}\rceil\) until the current length is below a fixed sufficiently large threshold. These lengths are chosen \emph{independently} of the target and of the errors, with their sum \(O(\sqrt l)\) by geometric decrease while above threshold. Thus all realized marks have the prescribed \(v\), the prescribed \(b\) plus \textbf{one common offset}, and central coordinates differing from their prescribed \(w\)\textquotesingle s by at most a fixed constant. Selecting a separated subgrid of central targets proves the lemma. \(\square\)
+
+By KR4 and KR-A the marks above every physical \(l\)-ball lie in a bounded number of group balls of radius \(C l\), \(l\ge1\). Indeed apply KR-A at scale \(l\) to marks mutually farther apart than twice that construction\textquotesingle s maximum group radius. Their lists of \(c l^m\) endpoints are disjoint and all endpoints occur over a fixed enlarged physical ball. Small scales follow from bounded occupancy.
+
+\section{4. Vertical transport using sparse local tests}
+
+Take \(n=m+1\). This section is the reason bounded degrees of the individual denominators suffice, even when a common denominator has very large degree.
+
+Take a scale \(R\to\infty\) and any fixed larger physical ball of radius \(C_0 R\) deep in the tested region. Partition the central lattice \(\mathbb Z^d\) into cubes of side \(H_R=\lceil R^{3/2}\rceil\) with a uniform random offset modulo \(H_R\) in each direction. Mark as bad any physical site whose numerator has an exponent within \(2D_0+2\) of one of the grid walls, in at least one coordinate, and also every site adjacent to such a site. Packing, the bounded count of numerator marks and bounded degree give a deterministic choice with at most
+
+\ResearchDisplay{KR6}{%
+O_{C_0}(R^{m+1}/H_R)=o(R^m)
+}
+
+bad sites in the region. Include the needed adjacent layer in the count. Shifting all central positions by one common vector before making the partition is harmless.
+
+For each \(h\) split \(C_{y,h}=N_{y,h}/Q_{y,h}\) into the pieces \(C_{y,h,I}=N_{y,h,I}/Q_{y,h}\) obtained by retaining only numerator exponents in the grid cube \(I\). At a good site the \textbf{idle} equation holds separately for all these pieces. Indeed the idle changes no central exponent. On multiplying the star by the same product of denominators as in Section 3, all terms from one cube stay in that cube and cannot meet terms from a different cube. Divide the identity of that cube by the common product. This argument does not project a rational function in a chosen power-series expansion.
+
+For each starting \(h\) and cube \(I\), apply the idle current of Section 2 to these pieces, with both \(V_i,W_i\) using the very same cube. A bad site is a sink at every layer, just as is the outer physical boundary. All other divergence identities hold exactly. Each oriented physical edge can again be used boundedly often in the entire collection of paths, because the ordered pair of participating horizontal labels determines \(i,h\), and each endpoint has only boundedly many participating cubes. This includes edges entering any bad site, regardless of layer. By (KR6) only \(o(R^m)\) paths altogether can end at bad sites. This estimate does \textbf{not} incur a separate loss per layer.
+
+Start with \(\gtrsim R^m\) distinct marks in a given bounded scaled region, for instance from KR-A at a fixed fraction of \(R\). Good starting sites account for all but \(o(R^m)\) labels. For each \(h,I\) select a maximal independent list of their pieces. The sum of these ranks is \(\gtrsim R^m\) by the denominator-monomial argument of Section 2 applied separately to each bin. Every selected piece can be marked by one of its exponents in \(I\). Other exponents of the same piece differ by \(O(H_R)\), which is \(o(R^2)\). Send the paths as above to layer \(\lfloor c_1 R\rfloor\) or the exterior, keeping a fixed larger margin for the latter, and discard paths hitting bad sites. At least \(c_2 R^m\) paths remain, of lengths at least \(c_1R-O(1)\), with bounded aggregate congestion. Constants \(c_1,c_2>0\) may depend on the scale fraction used for KR-A.
+
+At each tick \(i\) of such a path let \(l_i\) be its layer, so \(l_0=0,\ |l_{i+1}-l_i|=1\). A used edge between layers \(l,l+1\) certifies a mark at the earlier-layer site in packet \((b-l,v,I)\) and at the later-layer site in \((b+l+1,v,I)\). In either direction of travel we can record at each tick a mark with horizontal coordinates \((b+l_i+O(1),v)\) in this same cube, at the actual site or a neighboring site. In fact the plus mark is present whenever a neighboring tick has a lower layer. When that fails, use an adjacent tick of higher layer, except at the start where the mark is already known. Thus after right translating its initial group mark to the identity the group\textquotesingle s displacement along the interpolated path, at scaled times \(i/R\), is
+
+\ResearchDisplay{KR7}{%
+(l_i/R,0,0)+o(1)
+}
+
+in scaled Carnot distance. This is uniform along the whole path, since the angular coordinate does not move and the central differences within a cube are \(O(H_R)\). The physical path is interpolated linearly and has bounded speed. The layer is also Lipschitz after scaling. Mark each path by mass \(R^{-m}\) and give each tick duration \(1/R\). Bounded aggregate congestion gives a uniform upper bound by a constant times Lebesgue measure on the physical projection of every limiting occupation measure, by spatial packing. The total limiting mass is positive.
+
+\section{5. A physical translation and the critical contradiction}
+
+Suppose systems exist on arbitrarily large neighborhoods. Use scales \(R\to\infty\) with margin divided by \(R\) tending to infinity. Recenter at any occupied site and one of its group marks by spatial translation and group right translation, then dilate by \(1/R\). Take local Hausdorff limits \(S\subset\mathbb R^n\times G\) of the resulting joint sets. All sets considered contain the identity. The class is closed under recentering at its points, further blowups and local limits by diagonal extraction on successively larger compact sets.
+
+Each such limit has the following properties.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Above any physical radius-\(r\) ball its marks are covered by at most \(M\) group balls of radius \(C r\). This follows at scale \(rR\) from Section 3 by approximation of finite separated lists.
+\item
+  For every \(z=(x,g)\in S\), every forward cone displacement \(h\) in the strict open cone of CE5 gives \((x',h g)\in S\) with \(|x'-x|\le J b(h)\). Indeed choose approximating positive words in the cone and follow (KR5). The \(O(R)\) accumulated central error disappears under \(R^2\) rescaling. In particular the positive flows of each individual constant letter are available, with physical Lipschitz trajectories and precise group motion, by the same calculation along all prefixes and compactness.
+\item
+  At \(n=m+1\), \(S\) is Ahlfors \(n\)-regular in the product metric. The upper bound follows from property 1 by covering physical balls at finer scales. For the lower bound about any \(z\), work at a small fixed fraction of \(rR\) about an approximating mark in KR-A, with its occurrence as first site. Use the vertical paths of Section 4 for another small fixed fraction of \(rR\) ticks. The whole list and its paths remain in the radius-\(r\) product ball after scaling, by KR5 and KR7. For each fixed \(r>0\) the loss in KR6 is negligible. At least \(c(rR)^m\) paths of length at least \(c rR\) give limiting occupation of mass \(\gtrsim r^n\) in that ball. Its physical projection has bounded density, so product Hausdorff measure is at least this mass times a fixed positive constant. The paths used for fixed \(r\) can be extracted on a further subsequence since their positions, initial marks and scaled layer coordinates are in a fixed compact region. Every convergent trajectory is in \(S\) by KR7 and the marked-set convergence.
+\item
+  At \(n=m+1\) there is a nonzero limiting path law on each \(S\) as in Section 4 for which the occupation measure is dominated by \(C\mathcal H^n|_S\) and the group paths, relative to their starting marks, stay on the pure-time subgroup. Just use \(r=1\) above. The paths in this law could have zero velocity on part of their time domain. We next exclude this issue.
+\end{enumerate}
+
+Choose \(S\) with the greatest possible dimension of its horizontal translation space \(W\) as in \textit{NT §4}. These are the horizontal \(V\) with \(\exp(tV) S=S\) for all \(t\in\mathbb R\). They commute and form a vector space since a nonzero pure central translation would give infinitely many marks over one point, contrary to property 1. The group component of every \(V\in W\) is zero. To see this, translate one of the short constant-letter trajectories of property 2 by \(\exp(V)\) on the left. Its connected image above a physical ball of radius \(O(t)\) has group diameter \(O(t)\) by property 1 and the connected chain of its boundedly many mark-cover balls. But a nonzero bracket of the translating group vector with the letter adds a central difference of order \(t\) by conjugation, contradicting the \(O(t^2)\) bound on that central difference in group coordinates. The horizontal directions of the letters generate the entire first layer, whose only vector commuting with all of them is zero.
+
+By \textit{NTb}, almost every trajectory of property 4 has derivative in \(W\) almost everywhere. The inputs to that argument are property 3, absolute continuity of the occupation and maximality of \(W\) in a class closed under the stated blowups. Explicitly, positive occupancy of velocities away from \(W\) gives positive measure of points with the same approximate tangent at all sufficiently short signed times, by a finite velocity net. Blow up at a density point, using both ball bounds to approximate every point in the new set by points with that tangent. Letting the tolerance tend to zero adds another invariant horizontal direction while retaining \(W\), a contradiction.
+
+There are now two cases. If \(W\ne0\), write \(S=W\times S'\) with \(S'\) in \(W^\perp\times G\). Its physical dimension \(n-\dim W\) is at most \(m\), and it retains the mark cover and forward cone continuation. This is impossible by the critical cone argument below. If \(W=0\), the upper bound on occupation instead gives a density estimate on arbitrary lists of \emph{distinct} marks. This will give a nonzero group velocity in a path law to which NTb applies, again impossible.
+
+\subsection{The critical cone argument}
+
+More generally suppose a closed marked set \(E\) in \(\mathbb R^a\times G\), \(a\le m\), satisfies properties 1 and 2 above and contains the origin. If \(a<m\) packing using property 1 precludes the group projection of even a compact piece from containing an open ball, contrary to property 2. For \(a=m\), the same covering gives \(\mathcal H^m(E\cap K)<\infty\) on compact boxes \(K\), and \(\mathcal H^m(A)\le C|\operatorname{pr}_{\mathrm{phys}} A|\) on compact subsets. The latter follows by covering the spatial projection by fine dyadic cubes and using property 1 above each cube. Almost every group label has finitely many spatial lifts in a fixed compact box. Indeed count physical cubes of mesh \(\epsilon\) carrying that label and integrate over the label. The total integral is bounded by the number \(O(\epsilon^{-m})\) of cubes times the \(O(\epsilon^m)\) group volume over each. Use Fatou as the mesh tends to zero.
+
+For completeness the remaining argument is \textit{CE §4}. Take a positive Haar measure family near an interior point of the open cone from the origin, with all lifts in a chosen compact physical box separated into disjoint small closed balls, exactly one lift per ball and the selected ball away from the box boundary. This uses finite fibers almost everywhere, compactness, property 2 and countably many rational choices. For nearby labels where one lies in the other\textquotesingle s strict forward cone the selected lifts are at distance at most a fixed multiple of their group distance, since continuation must stay on the selected sheet. By differentiation select a positive-measure subfamily with a common high density in the original family at all sufficiently small radii. Every nearby pair therein has a common future ball of radius comparable to its distance, a comparable distance away, by \textit{CE §2}. The future ball therefore meets the original family. This gives the Lipschitz bound on the selected sheet for arbitrary nearby pairs. Pansu differentiability gives zero Euclidean \(m\)-volume for the image of this sheet, as in CE, because a homogeneous homomorphism to Euclidean space kills the commutator. The group-volume bound above spatial cubes then gives zero measure for the original subfamily, a contradiction. This proof also settles the nonreversible conclusion of KR when \(n\le m\), using only Sections 2--3.
+
+\subsection{When the translation space is zero}
+
+For \(W=0\) we claim that every weak limit of lists of distinct marks in a fixed bounded scaled product region, each with one chosen occurrence and mass \(R^{-m}\), is dominated by \(C\mathcal H^n|_S\) with a common constant. Subsequences do not change the chosen limit set \(S\). To see this, compare the list to the independent starting lists from Section 4. There is a subtlety here because a rational coefficient can have other terms far away. We therefore make the comparison of the measures within each physical and central bin, not just on the whole ball.
+
+Take any nonnegative continuous compactly supported test \(\varphi\) and evaluate it on the given list. Choose the good central binning of Section 4. Bad sites lose only \(o(1)\) mass. For each horizontal label and central cube, a sublist of \(k\) distinct marks has coefficient-piece rank at least \(k/C_4\) by the denominator argument of Section 2. To check this, the span of the selected numerator pieces has coordinate union containing all \(k\) labels. Its dimension is at least \(k/K\), and multiplication by a bounded denominator can enlarge the rational piece span by at most \((2D+1)^d\). For that pair and cube order the occurrences by nonincreasing test value and greedily retain independent pieces. At every prefix this retains at least the stated fraction. Summation by parts therefore retains at least \(1/C_4\) of the test sum, with the constant uniform in the test. Run the paths of Section 4 for a fixed scaled duration, say one, losing only \(o(1)\) more mass. Each retained starting piece uses the chosen occurrence\textquotesingle s mark, even when this differs from a leading mark. KR7 uses only membership in its cube.
+
+Along a converging subsequence the trajectory law has bounded physical occupation density. Its joint occupation is therefore bounded by \(C\mathcal H^n|_S\). By NTb and \(W=0\) almost every trajectory is constant, since it is Lipschitz with a.e. zero velocity. Hence this same bound holds on the retained starting measure. The test inequality proves the claim for the original measure. The selected list may depend on the test, since the constants do not.
+
+Finally produce horizontal trajectories with marginals of this kind. Choose \(\gtrsim R^m\) distinct starting marks in a fixed bounded product region by KR-A, and advance them by the idle letter for scaled time one. To maintain bounded multiplicity of the transported labels, use blocks of length \(L=\lfloor\sqrt R\rfloor\). Follow \(L\) idle steps by a corrective sequence as in KR-A, of fixed length \(O(\sqrt L)\), which corrects the central error up to a fixed constant. At every block correct relative to the original starting mark, so the error before correction is at most \(D_1 L\) plus the previous fixed allowance. The universal length schedule of KR-A works after increasing its constants. The net angular displacement of every block is zero. At all block seams the marks therefore equal the starting labels translated by the same pure time step, up to a uniformly bounded integral central displacement. The seam multiplicity of any mark is uniformly bounded. Within a block the right-invariant distance traveled from the preceding seam is \(O(L)\) by (KR5), so every time marginal in the limit can be computed using the preceding seam. At most a fixed number of lists of distinct marks suffices there. The common density bound just proved applies to each such marginal. Interpolating the remaining short interval up to time one or stopping at the last seam has no effect on the limit.
+
+This produces a law of positive mass of Lipschitz paths in \(S\) with uniformly dominated occupation and with group motion exactly the unit pure-time flow. NTb with \(W=0\) excludes this nonzero velocity. This finishes KR. \(\square\)
+
+\section{6. Scope of the conclusion}
+
+The lower bound concerns (KR1)--(KR2) including the additional packet structure. Any common nonzero right scalar denominator or common right multiplier cancellable in a left module can be removed first. In particular the hypotheses admit arbitrarily large finite central gaps and boundedly many \emph{site-dependent} denominator monomials in a bounded box. They do not cover denominators whose exponent diameters diverge. The \textit{existing upper construction} uses \(m+2\) coordinates in the one-form quadratic setting. The proof here excludes two lower dimensions for this additional type of coding, without assuming a priori that a general compact-error isometry supplies it.

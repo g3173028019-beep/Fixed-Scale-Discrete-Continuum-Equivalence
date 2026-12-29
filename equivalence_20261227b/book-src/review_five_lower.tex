@@ -1,0 +1,82 @@
+\chapter{Independent review of the five-insertion line obstruction}\label{ch:review_five_lower}
+
+\textbf{Finding.} I found no blocking defect in \hyperref[ch:five_lower]{F5 and F5a--c}, the two versions of \hyperref[ch:five_lower_windows]{FW}, or the \hyperref[ch:five_lower_escape]{F5d escape construction}. The order threshold of five concerns a \textbf{single fixed} positive heat step and a separated line with bounded jumps and the stated spectral gap. The residual set can work for all choices of that step. The comparison for a given step never requires a common discrete action for a continuum of times.
+
+\section{1. Residual tests and the wave packets}
+
+The input from \textit{EC} is simplicity and the nonvanishing of every \(\int f^2\phi_j\) on positive eigenlines. The constant has coefficient 1. In particular no nonzero coefficient combination of the finitely many positive heat translates of \(f^2\) used in FW is constant. Otherwise a polynomial in the positive eigenvalue multipliers would vanish at infinitely many distinct points. The finite spectral list version needs only the absence of a constant in the selected subspace.
+
+For \(d=2\), implication (5) of \textit{CP} holds on the whole indicated heat family, including within a fixed conformal class. If \(\langle df,dv\rangle_g=0\), testing \((Lf)dv+(Lv)df=0\) against \(df\) gives \(Lv=0\) on the dense regular set of \(f\), and hence \(v\) constant. For \(d\ge3\) every elementary symmetric matrix has a zero column. The map \(A\mapsto(\det A)^{-1/(d-2)}A\) has invertible differential, since the scalar direction after normalizing at \(A\) has factor \(1-d/(d-2)\) and the trace-free directions have factor 1 up to the common scalar. Thus the test matrices detect a nonzero \(df\odot dv\). Its vanishing on the regular set would give \(dv=0\). These arguments justify the finite collection of point tests. Compactness gives a \textbf{uniform} positive lower bound on the largest absolute test, preserved after separating the finitely many test points and shrinking their disjoint boxes. The choice of box may depend on \(v\), but then works for every interval.
+
+The \(m_N\) balls fit in each box since \(m_N N^{-\gamma}\to0\). Derivatives up to order \(m-1\) of the second-order coefficient perturbation cost \(O(\epsilon N^{m-1})\). For the first-order coefficients of \(L_N\) the divergence derivative of the cosine is zero by the chosen zero column. Cutoff derivatives instead cost at most \(O(\epsilon N^{m-1+\gamma})=o(1)\). On a surface \(L_N=(1+\eta_j)L\) gives the stronger direct bound. Disjoint supports mean these estimates have no factor \(m_N\). Absorbing coefficient errors in the fixed elliptic estimate gives (FW2). For heat families, every fixed spectral power after time at least \(s_0>0\) has bounded norm, and \(\|f_N^2\|_2\) is bounded. These facts supply the claimed uniform \(H^{m+1}\) bounds on \(v_N,L_N v_N\) by iteration. Truncation off a spectral endpoint, convergence of finite clusters and the exponential remainder give continuity in the compact parameter interval. Simplicity is needed only in the fixed selected prefix. The openness argument can discard any boundary eigenvalues of each moving window and retain the whole interior cluster at the chosen metric.
+
+The normalization \(N^{\gamma d/2}\) gives a bounded \(L^2\) norm on the shrinking packets. Their Fourier transforms at frequencies below a small multiple of \(N\) are rapidly decreasing to every order because the centers are at comparable frequencies \(N\) and the width is \(N^\gamma\). This proves (FW3) against a localized background Sobolev norm. In the product identity the unperturbed cometric and the two moving Laplacian terms have uniform \(H^m\) bounds. Their pairing is \(O(N^{-m})\). The first cometric variation has fixed sign in the selected box. Rescaling the integral against \(\chi_j^2\cos^2\) gives a lower bound proportional to
+
+\ResearchDisplay{}{%
+\epsilon N^{-\gamma d/2}=N^{-m+1/2-1/24}.
+}
+
+Both the \(O(N^{-m})\) error and the quadratic Taylor remainder are smaller. This step only uses the background Sobolev bound on the unperturbed terms. It does not incorrectly differentiate the oscillating metric through order \(m\).
+
+\section{2. Localization for the perturbed Laplacian}
+
+The two scales in (FW5) have different roles. Powers of the \textbf{fixed} shifted operator control the inner spectral tail. In coordinates scaled by \(N^\gamma\), conjugation by either exponential gives a zeroth-order principal error bounded, together with fixed scaled derivatives, by \(O(N^{2-\gamma})\). The other coefficients are bounded by \(O(N^{1+\gamma}+N^{2\gamma}+N)\). Hence the \(q\)-th power on the packet has norm \(O_q(N^{(2-\gamma)q})\). The rescaled support and \(L^2\) normalization stay bounded. Dividing by the inner half-width to the power \(q\) gives \(O_q(N^{-(\gamma-\alpha)q})\), arbitrarily small polynomial order because \(q\) is free for this fixed metric.
+
+For transfer, denote by \(A'\) the moving Laplacian on its upper exterior range and \(B'\) the fixed Laplacian on its inner range. The identity map between the two probability \(L^2\) spaces is uniformly bounded in both directions. With \(X\) its restriction followed by the upper exterior projection, \(A'X-XB'\) is precisely the projected \(L_N-L\). Its norm is at most \(C\epsilon(N^2+N^{1+\gamma})\) by the inner spectral \(H^2,H^1\) bounds. The identity
+
+\ResearchDisplay{}{%
+X=\int_0^\infty e^{-tA'}(A'X-XB')e^{tB'}\,dt
+}
+
+holds since the smooth finite-dimensional domain maps into the domain of \(A'\) and the integrand is bounded by \(e^{-t h_N/2}\) times its middle norm. For the lower exterior the signs reverse. This proves the \(O(\epsilon N^\alpha)\) transfer estimate. Replacing the volume-normalized packet costs \(O(\epsilon)\). No lower bound on individual eigenvalue spacings is used.
+
+The low-mode removal in (FW6) is essential. If \(m+1=2k\), the differential expression \(L_N^k H\) uses derivatives of coefficients through \(2k-2=m-1\). If \(m+1=2k+1\), the energy norm of \(L_N^kH\) uses them through \(2k-1=m-1\). The \(H^{m+1}\) product bound therefore suffices in both cases for a bounded \(\|L_N^{(m+1)/2}H\|_2\). For the low part, iterating (FW2) costs at most \(C(1+D)^{1+\lceil(m+1)/2\rceil}\), below the stated coarser bound. Applying (FW3) with \(m+1\) gives \(O(N^{-m})\) for \(D=N^{1/(m+3)}\). For the remaining modes outside \(I\) the exponent in the high tail is
+
+\ResearchDisplay{}{%
+\frac{m-1}{2(m+3)}\ge\frac14,\qquad
+          \alpha+\frac{\gamma d}{2}\le\frac1{48}+\frac1{24}<\frac14 .
+}
+
+Thus the amplification \(N^\alpha\) is absorbed. After division by the upper energy \(2N^2\), the interval contribution proves the polynomial lower bound uniformly in the coefficients and intervals. The differentiability order \(m\) is chosen for each neighborhood before \(N\) increases. Any prescribed \(\omega_N\to\infty\) eventually beats that fixed exponent. Countable intersection over thresholds, lists and compact time intervals proves the stated residual assertion.
+
+The consequence for decreasing rearrangements also follows directly. Deleting \(m_N-1\) individual coefficients leaves at least one tested interval untouched. A stretched exponential bound would give a tail of order \(\exp(-c' N^{a\alpha})\), inconsistent with \(N^{-\log N}\). For the heat family the normalization is the coefficient norm. A formulation retaining an additional factor \(\|v\|_2\) can take the comparison constant dependent on the fixed family. 
+
+\section{3. The discrete obstruction and its dependence on degree}
+
+For each fixed heat time, strict positivity of the two outer waits yields the common scalar \(b^2\) when the waits are one. The four-insertion Gram argument then pairs all \(K^u f^2,K^v f^2\) with \(u,v\ge1\). The absence of spectral mass at zero for \(K\), together with cyclicity, implies density by polynomial approximation with zero constant term. The intertwining extends by continuity and \(KU^*g^2=Kf^2\) gives the last assertion of (6). The fifth letter recovers exactly (7) by testing against the same dense span. There is no assertion of a propagated multiplication identity on all inputs. For an \(L^{6+\varepsilon}\) probe, Markov contraction and Hölder give
+
+\ResearchDisplay{}{%
+\|gP^\nu g^2\|_{2+\varepsilon/3}\le\|g\|_{6+\varepsilon}^3,
+}
+
+so the exponential truncation in (8) needs only the stated mass-tail hypothesis.
+
+For the cut argument the interior equation is \(E_t\Pi_B(tI-A)=E_t C_B^*\) on interior vectors. Factoring through the cut rank and taking the adjugate loses at most \(|B|\) roots and gives degrees at most \(|B|-1\). Continuous spectral measure and eigenvalue multiplicities cause no problem since only genuine eigenvectors \(U\phi_j\) are tested. On the separated line, the lazy-step tail estimate gives (2) with a ball of \(O(R)\) sites and no more than \(2(1+\lfloor J/a\rfloor)\) possible interior boundary sites. This bound uses the fixed ratio \(J/a\). Bounded graph degree by itself gives no bound on cut ranks.
+
+For generic polynomial rank \(s>0\) the chosen wedge has degree at most \(s q\). There are at most \(\binom{sq+1}{2}\) potentially bad coefficient comparisons, each excluding at most one log interval. Off them the largest monomial cannot change and the relative norm error is at most \(sq e^{-N}\). A normalized wedge comparison and contraction with the perpendicular unit vector give (9), including arbitrarily ill-conditioned coefficients. The zero-rank case needs no comparisons. Thus the cost is quadratic in \(q\) for \textbf{fixed} \(l=r+1\). With the selected \(R=\lceil\omega_N^2\log N\rceil\), both choices of envelope imply \(q=N^{o(1)}\) and \(e^{-c'R}=o(N^{-\omega_N})\). The interval count dominates \(q+O_l((1+q)^2)\). Since \(\tau>0\) is fixed, \(2\tau h_N>2N\) eventually even for small \(\tau\). The good interval yields a single perpendicular direction for every eigenline in it, and summing squared coefficients incurs no spectral-count penalty. This contradicts the appropriate version of FW1. For \(r=0\) use \(g^2\) directly and only the four-letter Gram data. No conclusion for growing \(r\), sparse exceptional radii or a universal subexponential envelope beyond the asserted quantifiers is implied.
+
+\section{4. Finite exclusions and the escape construction}
+
+The median clip in F5b has Dirichlet form at most \(J^2/2\). At least half the mass lies on the opposite side of zero from the mean, so the squared mean is at most twice the variance. This gives the stated tightness. The bin limit preserves positive-site separation, reversibility and all surviving row sums by finite propagation. The gap passes on finitely supported tests. Stationary words converge for bounded probes. The two correlations at waits 1 and 2 together with the norm recover the exact eigenvector equation in the limit.
+
+For F5c, the hyperbolic function in the proof of (11) is indeed increasing and concave. At \(x=\cosh s\) the derivative of \(\cosh(c\operatorname{arcosh} x)\) is \(c\sinh(cs)/\sinh s\), decreasing for \(0<c<1\). The perspective preserves concavity. Under the tilted pair weights its value averages to at least \(b\) by \(P|g|\ge b|g|\). Inverting gives (11). The fourth-word cap gives \(\|g_j\|_4^4\le b_j^{-6}\) times that cap. The spectral estimate for \(|g|^p\) and Hölder give exactly (12). At \(p=3\) the largest right-side exponent on \(g\) is 4. For \(3<p<9/2\) it is at most 6, allowing the second step with \(D_p(b)>\theta\). This gives the required uniform integrability and justifies removing clipping in the compactness argument. The strict inequality \(D_p(b)>b^p\) follows from strict increase of \(\log(\cosh u)/u\). The stronger complementary bound is needed for this conclusion.
+
+\section{5. The revised escape construction at every positive step}
+
+I checked the revised F5d with \(P=Q^2\), which supersedes the earlier long-time proof. The negative ray of \textit{CF} at time \(\tau/2\) carries no high channel, so the retained and compressed blocks have the stated form. In CF a smaller positive \(s\) only requires a later choice of the truncation. The low density margin \(c_*/4\) at this fixed half time stays available independently of \(s\).
+
+The crossing argument works because \(h+2p\sqrt{\rho}\) increases continuously from \(h\) to 1, and \(1/r+\rho r>2\sqrt{\rho}\) strictly at the crossing. The junction diagonal correction replaces an old outgoing factor \(\beta\) by \(c\omega^2r\) and compensates exactly. At the first altered cell the incoming coefficient divided by the local amplitude is \(cp/r\). At the endpoint one has
+
+\ResearchDisplay{}{%
+1-p_e+p_e/r=1-p-p\rho+p/r+p\rho r=h+p/r+p\rho r.
+}
+
+This gives the claimed eigen-equation, with no \(Y\) channel beyond \(L\). The absolute bound on the finite segment follows from the positive vector \(\rho^{-k/2}\). Its last-row ratio \(1-p_e(1-\sqrt\rho)\) is less than \(\eta=1-p(1-\sqrt\rho)^2\) because \(\rho r<\sqrt\rho\). Removing the restored holding probability at \(L\) decreases the entries while keeping them nonnegative. The connecting bonds in counting coordinates cost at most \(s+\sqrt\delta\). The root-vanishing upper bound and the full lower bound on the spectrum therefore hold with strict margin on the complement before squaring. This controls both signs in the final cutoff.
+
+The sixteen-outcome covariance is uniformly positive definite since \(\|\gamma\|^2+\sqrt{1+\epsilon}/8<1\). The identities (E4) follow by conditioning on \(X,H\). At the core junction the quotient error is \(O(s)\). On the segment, \(c(1+\epsilon)<1\) leaves a positive margin before choosing \(\delta\) and then \(u_*\). The scalar beyond \(L\) contributes exactly the mean. Thus the common probability floor for \(Q\) survives in the square, and positive holding preserves nearest-neighbor communication.
+
+The two powers \(\rho r^4=\rho^{1/9}\) and \(\rho r^5=\rho^{-1/9}\) give the uniform fourth bound and unbounded fifth correction capacity. For \(k>2M\), no path of \(2M\) half steps reaches the core. The \(Y\) projection of the initial square is zero on the segment, the mean part and mixed terms vanish in the fifth pairing, and only the two opposite \(Z\) terms survive with exactly the factor in (E5), including \(\epsilon^2/W\) from the two initial coefficients and the normalized cell masses. The symmetrized Vandermonde tensors with nodes \(t_h^2\) are a basis, including a factor two on the diagonal tensors. The \(\mu_k\) may therefore pay each coefficient separately. For fixed \(M\) the strip \(-2M\le k\le 2M\) has vanishing mass and a uniform amplitude bound independent of \(L>2M\). Normalization tends to one uniformly in \(L\) by the fourth-tail estimate. This supports the indicated diagonal selection of \(N(M)\), then the correcting sites and \(L\). The sequence concerns convergence on finite tests at \textbf{any fixed positive time} and cannot be used as an exact line comparison.
+
+For the further sub-fifth-moment variant take \(r=\rho^{-1/5}\). Both strict crossing and endpoint inequalities still follow from \(r<\rho^{-1/2}\). For each fixed \(0<q<5\) the sum over the growing segment is bounded by a geometric sum with ratio \(\rho^{1-q/5}<1\). At order five every usable interior cell has the same strictly positive factor. Splitting each correction among a finite block of cells therefore works using the uniform upper bound on \(W\) to size the blocks. This gives one sequence with a separate finite bound for every \(q<5\). Uniform integrability at order five is not implied.
+
+This was an analytic review of the three drafts and their stated inputs. No numerical or external priority claim is made.

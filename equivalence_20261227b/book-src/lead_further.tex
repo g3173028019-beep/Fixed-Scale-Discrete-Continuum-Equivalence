@@ -1,0 +1,51 @@
+\chapter{Further results after the first integrated edition}\label{ch:lead_further}
+
+The overview is followed here by the results from the second research interval. The short articles keep their proofs and scope. This chapter gives the dependencies and distinguishes the open endpoints from proved special cases.
+
+\section{1. Single-step equivalence at all orders}
+
+\textbf{Dimension and conditioning.} An immersion has a further necessary condition, \hyperref[ch:lead_condition]{AC}. Assume a candidate at the matching Euclidean dimension \(d\) with a uniform positive transition floor. Fix a root. For most pairs of a center in its radius-\(R\) ball and a dyadic scale \(s\) between \(R^\alpha\) and \(R\), \(d/(d+2)<\alpha<1\), at least \(c s^d\) strictly positive singular values of the local map \(U^*\) are below \(e^{-\delta s^3}\). Zero singular values do not count. The argument uses the \hyperref[ch:general_operator_cut]{Rayleigh descent} and \hyperref[ch:general_operator_stable]{stable synthesis} to produce the same low spectral vectors in separated pieces up to cubic exponential accuracy. If the local positive singular values are well separated from zero, these differences can be converted to exact null vectors, whose dimension cannot be incurred afresh at every scale. The \hyperref[ch:review_condition]{audit} gives stronger estimates, including the scale endpoint with the fixed-root convention. No general impossibility is inferred solely from poor conditioning.
+
+\textbf{Strengthened smooth obstructions.} \hyperref[ch:general_regular_simple]{RS} removes transverse zeros in HA. At a nonanalytic point all common vectors in the degree-two product range have vanishing first jet. Multiple shared zeros are not removed in general. \hyperref[ch:general_metric_scalar]{MS}, \hyperref[ch:general_metric_period]{MP} and \hyperref[ch:general_slices_period]{GP} exclude any finite Euclidean dimension under the indicated complex continuation hypotheses. \hyperref[ch:general_metric_sphere]{MX} treats analytic spheres including dimension four. \hyperref[ch:general_metric_wave_rank]{MW and MWR} give analytic torus examples whose speed varies along a level, using \hyperref[ch:general_metric_wave]{a wave estimate}. \hyperref[ch:general_operator_windows]{OW4} is a separate lower bound of order \(R^{d+1}\) in the limsup for a residual analytic family with the very same first Fourier embedding and volume law. The proofs and estimates are compared in \hyperref[ch:review_metric]{the metric review}, \hyperref[ch:review_wave]{wave review} and \hyperref[ch:review_observability]{observability review}.
+
+\textbf{Products.} \hyperref[ch:singular_extension_product]{DP} requires only one controlled factor beside the algebraically independent probes of the other. For the stated tensor sectors of total rank \(r\), the reciprocal dyadic sum \(\sum_j 2^{jr}/\sup_x|B_{2^j}(x)|\) must converge. In particular the least separated dimension is at least \(r+1\). See the \hyperref[ch:review_products]{product review} for the exact scope and the distinction between projection of the row space and a comparison on a smaller graph.
+
+\textbf{Symmetry.} For the family on \(SU(2)\times S^1\) with a nonzero mixed term and a complete separating band containing the circle phases, \hyperref[ch:homogeneous_tilt]{TF}, \hyperref[ch:homogeneous_tilt_complete]{TX} and \hyperref[ch:universal_growth_principal]{the principal-axis argument} now exclude every finite dimension whenever the quadratic part fails to commute with the coupling direction. The bound concerns the supremum of support-ball sizes. The commuting case has minimum five in this setting. This does not settle zero coupling. The \textit{explicit first-band example} is the smaller self-contained family.
+
+\section{2. An identifiable four-sphere which is not metrically unique}
+
+For the \hyperref[ch:singular_extension_disk]{disk example} the visible differential rank is two and the exact separated placement minimum is three. For \(k=3,\sigma>-1\) the smallest smooth model has dimension four. All smooth models at this dimension have the standard smooth sphere topology, with ordinary Riemannian volume
+
+\ResearchDisplay{}{%
+\frac{8\pi^2}{3a^2\sqrt{1+\sigma}} .
+}
+
+Here \(a\) is the generator scale of the disk, independent of the discrete separation. There are uncountably many nonisometric smooth metrics producing that same complete record. In the first-pair range \(-1<\sigma<6\), the band action and four delayed scalars suffice for this smooth conclusion. The short discrete fit in \hyperref[ch:singular_extension_test]{DQ} gives a distinct inference at six. The proof of \hyperref[ch:singular_extension_topology]{topology and volume} and \hyperref[ch:review_disk]{its audit} identify where a smooth sphere-diffeomorphism result enters.
+
+\section{3. Observation length and mixed times}
+
+The generic single-step transitions \(1,2,\infty\) at orders four, five and six need not hold on particular metrics. For the complete first pair consisting of the unit and a normalized eigenfunction on the sources of \hyperref[ch:six_late_plane]{SL} and \hyperref[ch:six_late_three]{SG6}, the outcomes are
+
+{\def\LTcaptype{none} % do not increment counter
+\small\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Maximum order & Analytic example SL & Smooth example SG6 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Through five & 1 & 1 \\
+Six and seven & 2 & 3 \\
+Eight and above & No finite dimension & No finite dimension \\
+\end{longtable}
+}
+
+These hold in every smooth dimension at least two, at sufficiently long fixed heat time on each given source or at any prescribed positive time after a constant rescaling of its metric. In each example the even and odd sectors have different reach at order two. Three inputs reach the whole scalar sector. The upper bound at seven therefore needs exact propagated multiplication on only the pair space and compression on the larger space. The extra condition at eight restores the full obstruction. The \hyperref[ch:review_late_plane]{plane audit}, \hyperref[ch:review_late_poles]{analytic lower audit}, \hyperref[ch:review_late_packets]{packet audit} and \hyperref[ch:review_three]{three-dimensional audit} check these new arguments separately. The separate \hyperref[ch:six_late_delay]{variable delay construction}, also checked in the three-dimensional audit, concerns the first order of failure on a line. It does not determine the subsequent minimum in general.
+
+At order four and smooth dimension four the worst case for each finite list of rational rank \(r\ge2\) lies between \(r\) and \(r+1\), by \hyperref[ch:five_mixed_lower]{FM} and \hyperref[ch:four_sharp]{FS}. The upper construction commutes on the whole atomic space. \hyperref[ch:mixed_two_sparse]{TS} gives a sufficient condition for a three-coordinate, two-time comparison at five. \hyperref[ch:review_four_sharp]{The review} explains why the extra tail hypothesis cannot silently be discarded. The order-five worst case is \(r+2\) at each prescribed list of rank \(r\ge3\), and the unrestricted rank-two case lies between three and four at this checkpoint.
+
+\section{4. Changes of support}
+
+The \hyperref[ch:general_dilation]{signed operator criterion} is an alternative test for a prescribed subexponential growth envelope. It uses commuting observables and a contraction inequality for sign changes of each of finitely many operators. The contraction condition produces positivity and the correct reducing subspace. It can also be combined with the probability-floor test in \hyperref[ch:review_dilation]{the review}.
+
+For the whole lattice at fixed \(n\) the \hyperref[ch:general_fill_phase]{phase refinement} asks that the components corresponding to both orientations of the coordinate moves have zero kernel, and adds the analogous test at the identity when loops are required. The \hyperref[ch:general_fill]{direct lattice upgrades} can change some of the old transitions while preserving the measured data. Preserving the entire old Markov process is stronger. The \hyperref[ch:general_fill_dilation]{dilation criterion} includes a four-torus model in minimal dimension five for which preservation of the old process fails in every finite dimension under the new full nearest-neighbor requirement. Preservation of its measured action still succeeds on the five-lattice. The \hyperref[ch:review_fill]{audit} checks the finite correction and infinite fibers. This example leaves open the equality of the two purely observational minima on arbitrary smooth records.

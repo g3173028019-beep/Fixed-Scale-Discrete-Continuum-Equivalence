@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{booktabs,array,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Exact equivalence at a fixed scale. Main results},pdfauthor={Fixed-scale mathematics project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}FIXED-SCALE GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Main results \quad 26 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Discrete structures and four-dimensional continua}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em plus .1em minus .08em}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{accent}\thesection}{.7em}{\raggedright}
+\titlespacing*{\section}{0pt}{1.1em}{.3em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.9em}{.2em}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\result}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chap}[1]{\textit{Proof volume, Ch.~#1.}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont Exact equivalence at a fixed scale\par}
+{\large\itshape When a discrete structure determines a smooth four-manifold\par}
+
+\result{Main finding.}A fixed discrete structure can reproduce enough of a continuum to force its dimension and metric. There are finite examples with variable curvature and countable examples that reproduce records of arbitrary length. The conclusion depends on exactly which measurements are permitted. Even with a single fixed low-frequency band, whether two observations can be made at the same instant changes the existence theorem.
+
+\section{The mathematical problem}
+
+Consider a discrete set \(X\) with positive probability masses and a reversible stochastic matrix \(P\). Its graph has fixed edge length \(a>0\). The dimension \(n\) is left open. A growth exponent, an embedding dimension and the number of independent graph directions are different invariants. Let \(V\) be the full subspace with transition multipliers at least \(\beta\), for a prescribed \(0<\beta<1\). It contains the constant 1 and consists of bounded functions. On a smooth closed connected manifold \(M\), take normalized volume and the heat step
+\[
+              K=e^{-\tau\Delta_g},\qquad \tau>0,\qquad
+              \Delta_g=-\operatorname{div}_g\nabla_g .
+\]
+The corresponding full band retains eigenvalues at most \(\Lambda=-\log(\beta)/\tau\). On both sides retain the unit, the inner product, the band action and a specified list of multilinear observations. Write \(M_f\) for multiplication by \(f\). A record of \(j\) factors is
+\[
+ C_j(f_1,\ldots,f_j;n_1,\ldots,n_{j-1})
+   =\langle f_1,K^{n_1}M_{f_2}K^{n_2}\cdots M_{f_{j-1}}K^{n_{j-1}} f_j\rangle .
+\]
+Use \(P\) on \(X\). The factors are real and range over \emph{every} vector in the band. A complex notation below stands for linear combinations of real measurements. A gap of zero allows two factors to multiply before propagation. All gaps are in units of a single fixed positive step.
+
+An exact equivalence is one unital orthogonal identification preserving every stated tensor and intertwining the band action. It is sought from the given data. No map of sites to smooth points is postulated. The following conclusions answer different versions of that question.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.35\linewidth}p{.59\linewidth}@{}}
+\toprule
+Observation class & Result within the stated model class\\
+\midrule
+Any fixed finite list & A finite positive reversible realization always exists. Geometry is generically nonunique even for point-separating bands.\\
+Bounded order, all integer gaps including zero & Finite realization is equivalent to a finite-rank condition on joined records. The first possible failure is at four factors.\\
+All orders, strictly positive gaps & Countable models exist for every finite heat band. On specified graph classes the support and spectral conditions below are additional tests.\\
+All orders, zero gaps allowed & No purely atomic probability model can match a nonconstant smooth real probe on a connected manifold.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{One common object and two necessary-and-sufficient tests}
+
+The common object is a consequence of equality of observations. Form vectors from successive operations \(K^n M_f\), \(n\ge1\), starting at 1. The inner product of any two vectors is a measured record obtained by reversing the first sequence and adding the waits at the junction. Quotient the formal real span by its zero-norm subspace and complete. This gives a Hilbert space \(\HH\) with unit \(e\). Shifting the free end by one step determines an operator \(T\). Inserting a factor \(f\) at the junction recovers an operator \(A_f\) by all its matrix elements. The two outer waits stay separate, so no coincidence is needed.
+
+In a given reversible model \(\HH\) is the closed span actually reached. It reduces the transition, and \(A_f\) is the compression of multiplication to it. All data are recovered by \(T^n A_f\) acting on this representation. Consequently two such models agree at every strictly positive gap and length if and only if these reached representations are unitarily equivalent with their unit and observed operators. The implementing unitary is forced on a dense set of vectors once the band correspondence is fixed. \chap{6, 33}
+
+\subsection{Test A. Does the reached representation come from a smooth four-manifold?}
+
+We give an equivalence within the following class. On the smooth side the observed functions, together with all functions generated from them by multiplication and by gradient inner products, must separate points and span each cotangent space by their differentials. The condition holds for a band giving a smooth embedding. A criterion for a single generic function is discussed later.
+
+\begin{enumerate}[label=\arabic*.]
+\item Require \(T\) nonnegative, injective and compact, fixing the simple constant, with the stated entire cutoff. Form \(H=-\tau^{-1}\log T\) on its spectral domain.
+\item Starting with the \(A_f\) and the identity, close under real sums, products and
+\[
+                  (A,B)\longmapsto-\tfrac12[[H,A],B].
+\]
+Require commuting self-adjoint bounded operators, preserving the common smooth domain \(\bigcap_j\operatorname{Dom}H^j\) continuously, and cyclic vector \(e\) for their norm closure. The resulting commutative function algebra has a compact character space \(Z\) with full-support probability measure given by \(e\).
+\item Find a finite tuple \(p=(p_i)\) of derived functions separating \(Z\). Its joint spectrum gives \(Z\subset\R^b\). Require the matrix \(B_{ij}=-[[H,M_{p_i}],M_{p_j}]/2\) to be smooth in these coordinates, positive semidefinite of rank four, with image exactly the tangent space of the connected smooth embedded \(Z\). An equivalent test by flows and rank in Chapter 6 detects embeddedness as well.
+\item On the tangent bundle let \(g\) be the inverse of \(B\) there. Require normalized metric volume to be the recovered probability and \(Hp_i=\Delta_g p_i\) on each coordinate.
+\end{enumerate}
+
+\result{Why this suffices.}The double commutator gives the cometric of every polynomial in the coordinates. Applying the product rule and using the coordinate equations gives \(H=\Delta_g\) on polynomial restrictions. These form a core on an embedded compact manifold by \(C^2\) approximation, so equality holds on the full self-adjoint domains. Conversely the product identity on a smooth manifold gives the required operators. Injectivity of the continuum heat step makes the reached space invariant under actual probe multiplication. Separation and compactness then give the whole function space. This proves necessity.
+
+Every other smooth realization maps onto \(Z\) by simultaneous evaluation of the derived coordinates. Their gradient matrix makes the map a Riemannian submersion. The coordinate Laplacian equations force minimal fibers. The converse holds provided the spectrum outside the pullbacks contributes no additional modes at the cutoff. In equal dimension the possibilities reduce to finite Riemannian covers. Thus a four-dimensional base can be forced even when the dimension of an unseen extension is not. \chap{6}
+
+\subsection{Test B. Can a prescribed discrete graph give the same representation?}
+
+Let \(E\subset X^2\) be the allowed symmetric pairs, with loops specified. The test permits a finite or countably infinite graph. First seek positive masses and vectors \(z_x\in\HH\) satisfying
+\[
+ \langle z_x,e\rangle=1,\qquad
+ \sum_xw_x z_x\otimes z_x=I,\qquad
+ \sum_xw_xg_f(x) z_x\otimes z_x=A_f,\quad
+       g_f(x)=\langle z_x,f\rangle .
+\]
+Require the \(g_f\) bounded. Define \(Ju=(\sqrt{w_x}\langle z_x,u\rangle)_x\), an isometry, and
+\[
+        L_f=\operatorname{diag}(g_f)J-J A_f,\qquad
+        Q=I-JJ^*-\Pi_{\overline{\sum_f\operatorname{ran}L_f}} .
+\]
+The displayed equations give \(J^*L_f=0\). The transition must annihilate every \(L_f\). Take \(\alpha=0\) for a positive semidefinite transition, or \(-1\) if negative multipliers are allowed. For a prescribed upper bound \(0\le\gamma<\beta\) on the remaining spectrum, the exact additional test on this frame is
+\[
+ \tr\bigl(Y(JTJ^*+\alpha Q)\bigr)+
+       (\gamma-\alpha)\tr((QYQ)_+)\ \ge\ 0
+\]
+for every symmetric finite-support matrix \(Y\) nonnegative on the permitted pairs and unrestricted elsewhere. The positive part is spectral. All choices of support, including a jump radius on \(a\Z^n\), enter this same test.
+
+Indeed the symmetrized transition is \(JTJ^*+\alpha Q+R\), with \(0\le R\le(\gamma-\alpha)Q\). The inequality maximizes the linear functional over this interval. Convex separation gives feasibility on each finite list of entries. Weak compactness gives a single matrix satisfying all of them. Since it fixes \(Je=(\sqrt{w_x})_x\), undoing the symmetrization gives a stochastic matrix. If hidden spectrum may accumulate at the threshold, Chapter 7 replaces the scalar upper bound by an injective trace-class margin on the free space. These tests are exact existence statements. The frame search is nonlinear and may be infinite. \chap{7}
+
+Together the two tests give necessary and sufficient conditions within one specified class. Both begin with the same tensors. The geometric point set, the metric and the permitted graph realization are outputs of separate arguments.
+
+\section{When a finite number of sites actually suffices}
+
+\subsection{Arbitrary finite lists}
+
+\result{Existence.}For every smooth closed connected target, every fixed positive step and every finite list of word patterns there is a finite strictly positive reversible stochastic model matching the whole band and all those tensors. Here is a construction protecting the spectral cutoff. Let \(S=e^{-\tau\Delta/2}\) and write \(s_x\) for its heat-kernel row. Put in a finite-dimensional space \(F\) all the functions reached while evaluating each specified pattern on basis vectors, including intermediate individual time steps. Select a single finite spectral space \(E_0\supset V\) such that
+\[
+ \sup_x\|(I-\Pi_{E_0})s_x\|_2^2<\min_{x,y} K(x,y).
+\]
+It exists by compactness and heat regularity. Put \(E=E_0+SF\) and \(L=S\Pi_E S\). The kernel of \(K-L\) is a Gram kernel of residual rows bounded by this same number. Thus \(L\) is strictly positive entrywise and \(0\le L\le K\) as an operator. It acts exactly as \(K\) on the specified inputs. Its complement to the retained band cannot acquire extra eigenvalues above the threshold.
+
+Choose a finite positive quadrature integrating every pair product on the span of \(1,F,V,\operatorname{ran}L\). The elementary convex hull argument for a finite vector of functions supplies such a rule. The matrix \(P_{ij}=w_j L(x_i,x_j)\) then has exactly the nonzero spectrum of \(L\) and evaluates every required propagation and insertion correctly. This existence proof uses the target to find a model. It should not be confused with recovering a target from given graph data. \chap{1}
+
+\result{Nonuniqueness.}Within any open set of smooth metrics with a spectral gap at the cutoff, a fixed finite list of these data admits arbitrarily large finite-dimensional families of pairwise nonisometric metrics with identical entries. This remains true with an embedding band. The resulting common data have one shared finite model by the preceding argument.
+
+To see why parameter counting can be made rigorous, choose local frames for the entire band by a resolvent projection. The measurements are a smooth finite-dimensional map \(\Phi\) of the metric. On open patches of locally maximal differential rank its level sets admit finite-dimensional slices by the constant-rank theorem. To exclude coordinate artifacts, use arbitrarily many isometry invariants \(I_j=\int \mathrm{Scal}^j\,d\vol\), starting at \(j=2\). Their conformal derivatives at independently chosen points contain \(2(d-1)j(j-1)\mathrm{Scal}^{j-2}\Delta\mathrm{Scal}\). Distinct curvatures and independent changes of fourth jets give a nonzero Vandermonde determinant. On an open dense set these invariants therefore supply arbitrarily many independent directions beyond the finite measurement rank. This proof produces families through generic points. An exceptional outcome can be rigid. \chap{4}
+
+\subsection{All waits with a bounded number of observations}
+
+Allow zero gaps and let \(R_0=\R 1\). For \(j\ge1\) form the algebraic span
+\[
+ R_j=\operatorname{span}\{K^n(fu): f\in V,\ u\in R_{j-1},\ n\ge0\}.
+\]
+For records of length at most \(2r\) or \(2r+1\), a finite realization exists \emph{if and only if} \(\dim R_r<\infty\). Indeed joining two halves measures their Gram matrix, whose rank bounds the required site count from below. Conversely when this span is finite, use it in the preceding kernel construction. Pair the halves directly for even order. For odd order include the extra integrals of two half vectors times one band factor.
+
+At four or five factors the test is simply that each product of two observed eigenfunctions have finite Laplace spectral support. For an independently supplied finite model there is even a stopping rule. If its residual pair products reach \(s\) distinct transition multipliers outside \(V\), compare all central waits through \(2s\). The monic polynomial \(p\) vanishing on those multipliers satisfies
+\[
+                   \|p(K)b\|^2=0
+\]
+on every corresponding residual product \(b\) of the candidate, since this norm uses only the verified moments. The same recurrence now controls all further waits. At five factors the unit can split a central wait in two, reducing the maximum individual gap to \(s\). Both bounds are sharp. \chap{1--3}
+
+\subsection{A two-mode counterexample in four dimensions}
+
+In angles of period \(2\pi\), let \(A=1+c\sin^2 x\), \(0<c\le 1/4\), \(0<\epsilon\le1/2\), and take
+\[
+ g=A^{-1} dx^2+\epsilon^2 A^{-2}dy^2+\epsilon^2(dz^2+dw^2).
+\]
+The only functions through eigenvalue one are spanned by \(1,f=\cos x\). In fact \(H\cos x=\cos x\) and \(H\sin x=(1+c)\sin x\). A Rayleigh comparison excludes additional low modes. Writing \(u=\cos x\) gives
+\[
+          H F(u)=u F'(u)-(1-u^2)[1+c(1-u^2)]F''(u).
+\]
+For a polynomial of degree \(k\ge2\) this raises degree by exactly two. Hence \(H^j(f^2)\) are linearly independent. The heat correlation \(m_n=\langle f^2,K^n f^2\rangle\) has infinitely many distinct visible multipliers, and the matrix \((m_{i+j})_{i,j=0}^D\) is positive definite for every \(D\). One fixed finite chain cannot realize the four-factor record. Yet every finite list admits a finite model. More generally for a fixed heat step and all four-factor gaps up to \(D\), the least site count is
+\[
+       \dim\operatorname{span}\{K^j(fg): f,g\in V,\ 0\le j\le\lfloor D/2\rfloor\}
+                        +O_\tau(1).
+\]
+The additive constant can depend on the band and geometry. The explicit warped example has only one visible coordinate in the first band. At fixed finite waiting horizon the cost as a function of step is of order \(1+\tau^{-1/2}\), even though the ambient manifold has dimension four. \chap{1, 17--18}
+
+\section{Where space and the elementary length enter}
+
+\result{Local finite existence.}Fix the manifold, a finite complete band and any finite list of static moments. Write \(\ell=\min(\sqrt{\tau},\operatorname{diam}M)\). At every prescribed positive step there is a finite reversible transition with the entire retained heat action, exact prescribed moments, separated sites and bounded degree. Separation and covering radius are comparable to \(\ell\), jumps are bounded by \(C\ell\), and the graph path metric with edge length \(\ell\) is comparable on the sites to their geodesic distance. Constants depend on the fixed geometric and observation data. Scaling lengths and time together allows a fixed elementary length and a chosen large macroscopic radius. No limiting graph is used.
+
+The ingredient beyond quadrature is preservation of the spectral gap after enforcing locality. Compress the half-step heat kernel to piecewise restrictions of the observed space on small cells. Local quadrature gives a nearly isometric matrix representation. Overlapping local Gram inverses correct the action exactly, with the skew parts transferred along a spanning tree. Delete each remaining distant edge by interpolating both endpoint functionals near its midpoint. The identity
+\[
+ [e_i,e_j]-[e_i-u,e_j-v]=[e_i,v]+[u,e_j]-[u,v],\quad
+               [x,y]=xy^\top+yx^\top
+\]
+preserves the band when \(u,v\) represent the endpoint evaluations on it. Each generated edge is shorter by a fixed factor. Gaussian decay makes the signed corrections smaller than the available short-edge weights. Comparing the forms of both \(I-P\) and \(I+P\) controls the omitted spectrum before squaring the half-step. \chap{9--11}
+
+\result{Where the local statement stops.}For real-analytic metrics the same conclusion extends to every fixed finite list of repeated observations. A smooth metric can fail already at four factors. In Chapter 14 two nonnegative quadratic observables have spatially separated supports, and retained quadratic identities force different moduli of a third function on their two supports. Smooth heat has a strictly positive kernel at every positive step. A matching delayed fourth tensor must therefore use an edge across the two supports. Its length in the dual norm of the observed band has a fixed positive lower bound. This rules out a uniform \(C\sqrt\tau\) jump bound in that metric for this family of tests. The distinction is an exact one at every sufficiently small positive step. \chap{12--14}
+
+\result{Size.}On any smooth four-manifold a sufficiently high but fixed band and the static fourth tensor plus the two central waits 1 and 2 force at least \(c(1+R^4/\tau^2)\) distinct site evaluations after scaling the reference metric by \(R^2\). No site map is needed for this bound. For analytic targets the upper bound has the same order. For a lower cutoff, rank \(q\) of a tuple of observed functions at one point yields a bound of order \(1+(R^2/\tau)^{q/2}\) from a fixed list through \(2q+2\) factors. The sharper lower bounds for spheres and complex projective spaces and the finite graph counterexamples are in the proof volume. \chap{15--18, 21--23}
+
+\section{Two ways a small data set can force a curved geometry}
+
+\subsection{A local 27-mode example}
+
+For any single integer \(N\ge64\), take the product of four \(N\)-cycles with edge length \(a>0\). Chapter 19 specifies a reversible local rule using a periodic modulation in one coordinate, a nearest-neighbor average and fixed probabilities for joint hops. Each row has at most 50 other destinations. Its maximum graph jump is \(4a\). Set \(\tau=a^2/4\). The complete 27-dimensional slow spectral space agrees with that of a smooth curved four-torus, including the restricted transition and the second and fourth forms.
+
+The first four complex phases are recognized through norm identities. Their products determine all but one entry of the inverse metric in the reconstructed angles. The remaining divergence equations leave the one-parameter family
+\[
+ g_\rho^{-1}=R^{-2}\!
+ \begin{pmatrix}
+ A&0&0&0\\
+ 0&B&-b(x)&0\\
+ 0&-b(x)&D&q_\rho(x)\\
+ 0&0&q_\rho(x)&E
+ \end{pmatrix},\qquad
+ q_\rho(x)^2=E\big(\rho-b(x)^2/B\big),\quad R=\frac{a}{\sin(\pi/N)} .
+\]
+Here \(A,B,D,E\) and the nonconstant function \(b\) are fixed by the measured spectral levels and product identities. The determinant is proportional to \(D-\rho\), so distinct admissible values of \(\rho\) yield nonisometric metrics. Every smooth realization has dimension at least four and has negative Ricci curvature somewhere. The shortest retained wavelength exceeds \(1.4Na\).
+
+The last parameter can be inferred from one real observation. For the two recovered phases \(U=e^{iz}\), \(V=e^{iw}\), take
+\[
+ \mathcal C=\tfrac12\left|
+     \langle U\bar V,P(U\bar V)\rangle-
+     \langle UV,P(UV)\rangle\right|.
+\]
+These products lie outside the retained band, so this is additional information. The corresponding smooth quantity is strictly monotone in \(\rho\). Its range contains the graph value. Existence and uniqueness thus give one four-dimensional metric matching all these observations. For \(N=64\) the computed value is \(\rho_N\simeq0.066659\). The equality itself is proved by bracketing and monotonicity.
+
+In the recovered metric the sites are separated by more than \(1.5a\), every point is within \(3a\) of a site, and every jump is shorter than \(6a\). The construction deliberately tunes a relation between neighboring layer weights. Its independent content is that the finite rule uses those weights and elementary hops and can be stated without any continuum metric. The half-\emph{sum} of the same two correlations distinguishes the original chain from every member of the four-dimensional family. \chap{19, 34}
+
+\subsection{A sharp gap forces the missing quadratic products}
+
+Write \(\lambda\) for the first positive eigenvalue of a smooth manifold and \(\mu\) for the next distinct one. Suppose the first eigenspace \(E\) has dimension \(m\ge3\) and vanishing cubic tensor. For \(f\in E\) of norm one let \(M_4=\int f^4\). The residual \(f^2-1\) lies outside the first band. The variational principle and integration by parts give
+\[
+               \mu(M_4-1)\le \langle f^2,\Delta f^2\rangle
+                     =\tfrac43\lambda M_4 .
+\]
+Averaging over the unit sphere of \(E\) gives \(\mathbb E M_4\ge 3m/(m+2)\). Consequently \(\mu/\lambda\le2m/(m-1)\). At equality every residual square is an eigenfunction at the next level. The equality case also fixes the sum of squared coordinates pointwise. Polarization of the resulting equations recovers the round cometric.
+
+At \(m=5\) the sharp ratio \(5/2\) therefore forces a round four-sphere as a quotient, and isometry in dimension four. A nonround example retains the first eigenvalue, its entire first eigenspace and all its first-band moments when this gap is not required. For an eight-dimensional eigenspace with the specified traceless Hermitian cubic tensor the corresponding ratio is \(8/3\), forcing the complex projective plane. Chapter 20 constructs a 300-label positive reversible transition with this first cutoff. Its modification agrees through four factors at all integer waits, while one fifth-order test fails. \chap{20}
+
+\Needspace{8\baselineskip}
+\section{An unrestricted number of observations}
+
+\subsection{Why simultaneous and distinct times are different}
+
+Assume the continuum band separates points. Positive-gap words then reach the full \(L^2(M)\). Equality with a reversible discrete model for all such words is equivalent to a unital isometric embedding \(U\) satisfying
+\[
+ PU=UK,\qquad M_{Uf}U=UM_f+L_f,\qquad
+                        \operatorname{ran}L_f\subseteq\ker P .
+\]
+The map is forced by the Gram construction; the error terms \(L_f\) are orthogonal to its image. Every strictly positive wait annihilates these terms, so the equations suffice at every order. If arbitrary zero waits are also required, squared norms at the junction force \(L_f=0\). The resulting equality of all moments would give identical laws of the bounded functions. A smooth nonconstant real function has a nonatomic part in its law by a regular coordinate patch. A countable probability space cannot supply that law.
+
+The distinction can be enforced by a small extra assumption. If the smooth tuple satisfies \(\sum_i f_i^2=1\) and the discrete tuple lies in the closed unit ball, then
+\[
+        U^*\Big(\sum_i M_{Uf_i}^2\Big)U-I
+                      =\sum_i L_i^*L_i\ \succeq 0 .
+\]
+The left side is nonpositive by hypothesis, so every defect vanishes. The atomic model becomes impossible. In particular, the distinct-time models of a round sphere must violate the exact unit-sphere constraint in the original site values. The continuum multiplication is recovered by compression. \chap{6, 33--34}
+
+\subsection{Exact countable realizations with local transitions}
+
+Every fixed finite heat band of a smooth closed connected manifold has a countably atomic realization of all distinct-time words. The general construction uses a countable collection of finite conditional probability spaces and has unrestricted jumps. For closed flat manifolds, round spheres and further spaces with bounded changes of eigenfunction labels under multiplication by the probes, there are also \emph{bounded-degree} graphs with finite propagation, for each independently specified positive heat step and cutoff.
+
+Here is how the construction avoids imposing a site-to-point map. For a circle, take overlapping supports for successive frequency labels on a countable branching graph. At each cluster only finitely many labels are active. Its conditional coordinate functions \(A_n\) have orthonormal second tensor. Their third tensor is adjusted by the reciprocal overlap of neighboring supports. The stochastic averaging on each output channel supplies precisely the missing overlap. Thus multiplication followed by one step satisfies
+\[
+              P M_{Ue_p}U=UKM_{e_p}
+\]
+on every input mode for every observed frequency \(p\). Small adjustments of the conditional third tensor and a strictly positive heat-kernel bound keep the matrix entries nonnegative. An independent fast motion on the clusters keeps the omitted spectral levels below the threshold. Tensor products and a finite group lift give flat manifolds. Real harmonic bases give the analogous construction on the sphere. The transition uses calibrated rates and can require many local states. \chap{42--49}
+
+For the square four-torus any prescribed finite complete frequency cutoff containing the first mixed modes determines the continuum up to isometry in dimension four from these observations. To see this, compare two smooth competitors. Each heat step is injective, so polynomials \(1-(1-K)^j\) in positive powers recover the identity strongly on each fixed space. It follows that even their coincident tensors agree. For a coordinate phase \(z=e^{i\phi}\), the eigenfunction equation says \(\Delta\phi=0\) locally and \(|d\phi|^2=1/R^2\). The first mixed products force these differentials to be mutually orthogonal. A proper finite cover would introduce an extra fractional frequency with each component of magnitude at most \(1/2\), hence with energy at most \(1/R^2\), contrary to the complete cutoff. The singular microscopic transition cannot be used to infer such coincident identities about the original site values.
+
+\subsection{Which dimension is recovered?}
+
+At fixed order the full 33-mode first and mixed band of the square four-torus has a positive graph-generator example on the ordinary grid. For a connected simple graph of rate \(a^{-2}\) per edge, uniform mass and \(a^2\lambda_1<2\), the minimum degree is eight. At that degree every matching graph is a cover of a cycle grid with a spectral restriction on the invisible directions. A separation or local square-count condition forces the grid itself. If that condition is dropped there are examples with any specified integer growth exponent \(n\ge4\) on a prescribed finite range, and examples with tree neighborhoods of any prescribed finite radius.
+
+At unrestricted order with strictly positive waits the spatial obstruction is stronger. For the flat \(d\)-torus with its first phases, no matching chain can have the uniform bound \(\lvert B_k(x)\rvert\le C(1+k)^d\) at every site and radius. The proof counts propagated Fourier products and then counts how frequently a given frequency must occur near each starting site. An \(a\)-separated subset of Euclidean \(\R^n\) with jumps bounded by \(L\) has at most \((1+2kL/a)^n\) sites in such a ball. Thus \(n\le4\) is excluded for the four-torus in this comparison. Larger Euclidean dimensions remain open. For certain smooth four-tori a single nonconstant probe forces exponential growth, excluding every fixed Euclidean dimension under the same spacing and propagation assumptions. The positive examples above use another geometry. \chap{24--25, 39--49}
+
+\section{An obstruction that needs no geometric matching}
+
+Suppose a reversible stochastic step is actually \(e^{-\tau A}\) for a continuous-time reversible Markov semigroup on a fixed countable probability space. For a smooth nonconstant real eigenfunction \(f\) of energy \(\lambda\), even the four-point data at gaps \((1,n,1)\), \(n=1,2,\ldots\), together with its eigenvalue and normalization, are impossible.
+
+Indeed let \(g\) be the matching bounded probe. These observations, after dividing by \(e^{-2\tau\lambda}\), give every positive moment of the multiplier distribution of \(g^2\). There is no mass at zero since both exponentials are injective. Thus this distribution agrees with that of \(f^2\). In particular \(g^2\in\operatorname{Dom}(A)\) and
+\[
+         \langle g^2,A g^2\rangle=\tfrac43\lambda\int g^4 .
+\]
+On a stationary pair separated by an auxiliary semigroup time \(s\), put \(D=g(Y)-g(X)\). Symmetrizing the two inner products gives
+\[
+ \frac{1}{6s}\mathbb E D^4
+   =\tfrac43\left\langle g^3,\frac{I-e^{-sA}}s g\right\rangle
+           -\left\langle g^2,\frac{I-e^{-sA}}s g^2\right\rangle .
+\]
+The right side tends to zero, and \(\mathbb E D^2=O(s)\). Stationarity and Taylor expansion of any smooth test function \(\psi\) now imply
+\[
+ \lambda\int g\psi'(g)=\tfrac12\int b\psi''(g),\quad
+ b=2\lambda g^2-A(g^2)\ge0,\quad \int b=2\lambda .
+\]
+Choose \(\psi''\) supported arbitrarily near one atom value of \(g\), with height one there and bounded by one. The primitive \(\psi'\) can be arbitrarily small. Every such level must have zero \(b\)-mass, contradicting countability. This argument uses generator calculus on a fixed measure space. The only measured waits are positive integer multiples of \(\tau\). If \(f^2\) occupies \(h\) distinct levels, already \(2h+1\) positive waits suffice by integrating \(z\prod_{\xi}(z-\xi)^2\) against the candidate multiplier law. \chap{8}
+
+\section{Which measurements can identify dimension?}
+
+There are two further answers when the waiting-time record is unlimited.
+
+\result{A single scalar can suffice.}For a generic smooth metric in dimension at least three, a nonconstant real Laplace eigenfunction \(f\) has the property that the vectors \(K^n f^2\) span a dense subspace. The proof perturbs the metric locally while keeping \(f\), its eigenvalue and the volume exactly fixed. If a projection of \(f^2\) on another eigenfunction vanished throughout a neighborhood, the first variation would force the gradients of the two functions to be dependent. The local perturbation then contradicts the differential equation of the second function.
+
+With \(\eta=e^{-\tau\lambda}\) and \(u_n=K^n f^2\), two types of record give
+\[
+ C_4(1,m+n,1)=\eta^2\langle u_m,u_n\rangle,\qquad
+ C_5(1,m,n,1)=\eta^2\langle u_m,M_f u_n\rangle .
+\]
+Here every factor is \(f\). The records recover the heat step and \(M_f\) on the whole reached space. Double commutators recover multiplication by the functions \(h_0=f\), \(h_{i+1}=\langle df,dh_i\rangle\). Local variations show that \(h_0,\ldots,h_{2d}\) separate regular points generically. Thus these five-factor data determine the metric up to isometry when both candidates meet the generic conditions. Chapter 32 strengthens the result in dimensions at least four to a single fifth-order sequence with all gaps equal. The assumptions of genericity refer to a residual set of metrics, and exact expectations over an unbounded set of positive waits are required. No robustness to finite-precision observations is claimed. \chap{30--32}
+
+\result{A dimension from the failure of multiplication.}For the entire distinct-time record and a finite smooth heat band, let \(d\) be the maximum differential rank of the measured tuple. Each countable reversible realization has its own multiplier errors \(L_i\) on the canonical reached space. With \(S_p\) denoting the compact operators whose singular values are \(p\)-summable, the sharp threshold is
+\[
+ d=\inf\{p\ge1:\ \text{some matching countable model has every }L_i\in S_p\}.
+\]
+For \(d>1\) the infimum is attained. For \(d=1\) trace class is impossible. The lower bound uses the compression of finite atomic projections and a local singular-integral commutator estimate. The upper construction uses finite local probability dilations on a countable union of boxes. The variable-rank argument treats lower-rank sets even when they have positive volume and no interior. This result concerns the rank visible to the measured functions. It places no locality condition on the realizing graph. \chap{33--38}
+
+\section{What is established and what remains open}
+
+The most useful criterion for existence and reconstruction is the pair of tests in Section 2. It specifies the observation class, derives a common reached representation and separates the analytic and graph constraints. The sparse 27-mode construction gives a concrete finite answer in variable curvature. The countable examples give an exact answer at unbounded observation order when the instants are distinct. Allowing arbitrary simultaneous products rules out atomicity on much simpler grounds.
+
+The theory still leaves open the best general conditions for finite propagation on countably many sites. For example, the four-torus case excludes uniformly separated Euclidean models of dimension at most four but does not decide all higher Euclidean dimensions. The examples achieving bounded degree use substantial hidden structure. Dimension-dependent estimates need explicit hypotheses on which functions and products are accessible.
+
+\subsection{A practical dimension test and its cost}
+
+The rank can also be read directly from observations without searching over countable realizations. In the representation of Section 2 let
+\[
+ C_{ij}=-\tfrac12[[H,A_{f_i}],A_{f_j}],\qquad
+ m_q=\sum_{|I|=q}\langle e,\det(C_{ij})_{i,j\in I}\,e\rangle .
+\]
+Whenever a smooth heat realization exists, these are means of sums of nonnegative principal minors of the differential Gram matrix. Thus the largest \(q\) with \(m_q>0\) is the maximum rank of the tuple. This works because a nonzero minor is positive on an open set of positive volume. The test can be applied to further functions obtained by the same double commutators. For the four unscaled sine-cosine pairs of the square torus, the generating polynomial is
+\[
+                            1+\sum_{q\ge1}m_q z^q=(1+z/R^2)^4.
+\]
+The precise cost is access to the recovered operators on the entire reached space. This information need not be obtainable from any finite list of records. \chap{51}
+
+For a finite reference, Chapter 2 additionally proves a uniform error bound for the delayed fourth tensor. If the residual multipliers are \(\xi_1,\ldots,\xi_s\in(-1,1)\), and residual product Gram matrices agree to operator error \(\epsilon\) through gap \(2s\), then the error at every gap is bounded by
+\[
+        \epsilon\left(1+2\prod_{i=1}^s
+           \left(\frac{1+|\xi_i|}{1-|\xi_i|}\right)^2\right).
+\]
+This follows by dividing each monomial by the square of the annihilating polynomial. The bound requires no minimum spacing between distinct reference levels. It deteriorates near the endpoints. It does not claim stable reconstruction of a whole metric from noisy data.
+
+\subsection{Reading and verification}
+
+Start with Chapters 1, 6 and 7 for the main equivalence criteria. For concrete checks read Chapters 19 and 20, then Chapters 40, 46 and 49. Chapter 52 proves an extra finite test. For \(f=\sqrt2\cos x\) at eigenvalue \(\lambda\), a nonnegative self-adjoint discrete step reproducing its delayed fourth moments with at most \(N\) probe values cannot have a stochastic principal \(n\)-th root for \(n>24N^2\tau\lambda\). The source archive includes the mathematical notes, 15 executable checks and their outputs. The calculations include rational and symbolic identities as well as numerical tests of finite examples. Infinite-state identities, variational estimates and the reconstruction arguments are analytic proofs. The notes link to the underlying literature, with conditional uses of recent preprints identified separately. These are research drafts. There is no claim of priority or external peer review.
+\end{document}
