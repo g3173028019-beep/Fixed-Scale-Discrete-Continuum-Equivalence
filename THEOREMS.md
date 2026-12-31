@@ -14,7 +14,19 @@ There is one factor at each instant. Each gap allows any nonempty ordered compos
 
 For positive times the rational rank is the dimension of their span over the rationals. Two regimes recur in these volumes. One asks if **some** list of rank above the candidate placement dimension works. The other prescribes an infinite set in a compact positive interval and a common finite jump cap. A negative result requiring time rank greater than the candidate dimension excludes only $n<r$ on a fixed finite list of rank $r$.
 
-## The new comparison theorem
+## From one binary process to exact placement
+
+For each candidate dimension $n$, [Theorem 23](dcet-fractals-chaos/binary.md) encodes the mixed positive-gap data in a stationary binary process. A hierarchy of finite, spatially local reversible models characterizes the existence of an exact comparison at freely chosen times of rational rank greater than $n$. The spatial bounds are uniform across stages. Each stage is finite and the criterion requires unbounded depth. It allows unbounded spectral multiplicities.
+
+For a single physical sampling time, [Theorem 16](dcet-fractals-chaos/finite-test.md) uses an additional local waiting-rank test. [Chapter 47](dcet-fractals-chaos/jet-extension.md) reduces that test to a scalar inequality.
+
+### What the observations can distinguish
+
+- [One bit on a torus](dcet-fractals-chaos/scalar-torus.md) and [entropy inversion](dcet-fractals-chaos/entropy-recovery.md) recover active coordinates under the stated cosine model.
+- [Hidden geodesics](dcet-fractals-chaos/prescribed-entropy.md) vary the metric while preserving the complete measured band. A higher cutoff reveals an obstruction to finite-dimensional realization.
+- [Prediction and memory](dcet-fractals-chaos/fiber-information.md) separate the entropy rate of the signs from the average contraction of the forecast. In the stated parameter window the lost information rate is their positive difference for almost every parameter.
+
+## The 2.2 comparison theorem
 
 For a candidate dimension $n$, ask whether arbitrarily deep finite models admit a uniform bound on jump length divided by spacing. Under the hypotheses below this yields a new all-order model. The input models need not have a common upper bound on their observation amplitudes, nor must their time lists converge.
 

@@ -5,7 +5,18 @@
 
 A manifold supplies observables in a finite spectral band. Measure their correlations at times separated by heat evolution. Can a reversible Markov chain on separated sites reproduce every required measurement exactly, with jumps of bounded length? The microscopic spacing stays positive. The locations of the sites and the identification of the observables are part of the problem.
 
-**Public research edition · 30 December 2026**  
+## Fractals, prediction and discrete dimension · 31 December 2026
+
+**[Read the five-page synthesis](dcet-fractals-chaos/synthesis.pdf)** · [187-page proof volume](dcet-fractals-chaos/proofs.pdf) · [51 chapters](dcet-fractals-chaos/README.md) · [Download the edition](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/fractals-2026-12-31)
+
+How much can a binary signal tell us about the dimension of space? In a family of cosine observations on a square torus, exact probabilities of words up to length 27 suffice to recover four active directions. On another four-torus, a whole finite band of observations can hide any prescribed geodesic entropy.
+
+- [Theorem 23](dcet-fractals-chaos/binary.md) gives a necessary and sufficient hierarchy of finite tests for each proposed dimension when the high-rank times can be chosen freely. One binary process encodes data from several heat times.
+- [Theorem 17](dcet-fractals-chaos/fiber-information.md) quantifies how much of the past a single exact forecast can retain in the weak cosine experiment.
+- [Theorem 18](dcet-fractals-chaos/prescribed-entropy.md) identifies the first spectral band that exposes a hidden direction in the torus example.
+
+## DCET 2.2 · 30 December 2026
+
 [22-page synthesis](dcet22/report.pdf)　 [17-page addendum](dcet22_delta/proofs.pdf)　 [439-page proof volume](dcet22/proofs.pdf)　 [Scope and review](STATUS.md)
 
 ## From finite observations to one model
@@ -44,6 +55,6 @@ In four coordinates the necessary range grows slowly but without bound. Five all
 | Can a small change of metric exclude every finite dimension? | [Two axes](equivalence_20261227b/axes.pdf) · [Aspherical manifolds](dcet21/lead_lifts.md) |
 | How much of a manifold is visible? | [Effective dimension](dcet22/post_transverse.md) · [Invisible fibres](dcet22/post_visible.md) |
 | Which conclusions survive growing multiplicities? | [Packet criterion](dcet22/lead_packets.md) · [Tree decomposition](dcet22_delta/packet.md) |
-| Where can I check the proofs? | [Volume index](LIBRARY.md) · [Searchable list of 884 chapters](chapters.tsv) |
+| Where can I check the proofs? | [Volume index](LIBRARY.md) · [Searchable list of 935 chapters](chapters.tsv) |
 
 The research was developed with AI assistance. The library includes original arguments, internal checks, counterexamples and unfinished directions. Review labels describe the work recorded here. External peer review and historical priority remain open. [Build and integrity instructions](LIBRARY.md#using-the-sources)

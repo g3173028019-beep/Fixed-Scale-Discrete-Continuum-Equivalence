@@ -1,0 +1,186 @@
+\documentclass[11pt,oneside,a4paper]{book}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{adjustbox,booktabs,array,longtable,calc,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={DCET. Fractals, forecasts and the dimension of exact realizations},pdfauthor={Fixed-scale mathematics project},bookmarksdepth=1]{hyperref}
+\usepackage{bookmark}
+\usepackage{fix-cm}
+\newcounter{none}
+\usepackage{xurl}
+\newcommand{\partlabel}{Research notes}
+\newcommand{\bookpage}{\fancyhf{}\fancyhead[L]{\sffamily\small\color{accent}DCET / Fractals and chaos}\fancyhead[R]{\sffamily\small\color{ink}Research synthesis}\fancyfoot[L]{\sffamily\footnotesize\color{ink}\partlabel}\fancyfoot[R]{\sffamily\small\color{accent}\thepage}}
+\pagestyle{fancy}\bookpage
+\fancypagestyle{plain}{\bookpage}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .1em minus .09em}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlist{nosep,leftmargin=1.9em}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{3em}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\LARGE}{\sffamily\color{accent}\normalsize CHAPTER \thechapter}{.35em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{.6em}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{\raggedright}
+\titlespacing*{\section}{0pt}{.98em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.8em}{.16em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\ResearchDisplay}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{.1em}\noindent%
+\if\relax\detokenize{#1}\relax
+\makebox[\linewidth][c]{\adjustbox{max width=.994\linewidth}{\(\displaystyle #2\)}}%
+\else\makebox[.882\linewidth][c]{\adjustbox{max width=.875\linewidth}{\(\displaystyle #2\)}}\hfill\makebox[.116\linewidth][r]{\footnotesize(#1)}%
+\fi\par\endgroup}
+\makeatletter
+\renewcommand{\numberline}[1]{\hb@xt@3.15em{#1\hfil}}
+\makeatother
+\begin{document}
+\renewcommand{\partlabel}{Research synthesis \quad / \quad 31 December 2026}
+\newcommand{\chapters}[1]{\par{\color{accent}\sffamily\small Proofs, chapters #1.\par}}
+\newcommand{\leadtitle}[2]{{\sffamily\bfseries\color{accent}#1\par}\vspace{.7em}{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont\raggedright #2\par}\vspace{.7em}}
+\leadtitle{01 \quad / \quad THE MECHANISM}{When one probability remembers\\an infinite past}
+{\large Exact discrete--continuum agreement can force a fractal in an observable quantity. On the square torus a single conditional probability can encode an infinite binary history. Even the first loss of uniqueness has a fractal structure of its own.\par}
+
+\section{Which data are shared?}
+Take a complete finite Laplace band on a closed connected probability manifold. DCET matches its heat actions, spectral cutoff and every stationary product with strictly positive gaps by a reversible chain on separated sites in \(\mathbb R^n\). Spacing stays positive and jumps are bounded. The identification of the band is an unknown. A word means a finite ordered sequence of observations.
+
+Choose a normalized mode \(f\), and use the two probabilities \((1\pm\epsilon f)/2\) at each tick, with \(\epsilon>0\) small. Every binary word probability is the expectation of a product of these affine factors. Expanding that product uses only the shared words. Thus the probability of a plus given an infinite past, obtained by limits of finite ratios, is the same on both sides. Implementing the draw at each microscopic site also requires the transported likelihoods to be nonnegative there. The readout is chosen. The resulting forecast geometry is forced by the record.
+
+\section{Two competing effects}
+If \(Kf=rf\) and \(1+\epsilon v\) is the current predicted density, the next-plus forecast equals \((1+\epsilon^2\langle f,v\rangle)/2\). After seeing \(s=\pm1\), normalization and heat give
+\[
+         v\longmapsto
+     \frac{K[v+sf+s\epsilon(fv-\langle f,v\rangle)]}
+          {1+s\epsilon^2\langle f,v\rangle}.
+\]
+The leading coordinate is a weighted sum of past signs, with weights \(r,r^2,\ldots\). At \(r=1/2\) the leading intervals just touch. The denominator opens a gap of width \(\epsilon^4+O(\epsilon^6)\) on the actual probability line. Higher harmonics make subsequent gaps depend on the preceding signs.
+
+For an isolated slow mode and fixed \(r\le1/2\), the forecast set is Cantor at sufficiently small positive strength. Its dimension tends to \(\log2/|\log r|\). Its stationary probability has strictly smaller dimension. On this set, deleting the latest sign is conjugate to the full binary shift and has entropy \(\log2\). Given the next sign, forward updates contract. This identifies exactly which operation is chaotic.
+
+\section{Beyond the isolated mode}
+At every fixed positive time, any nonconstant eigenletter admits an affine readout near its two extrema for which the \emph{entire conditional future law} encodes the past. At an extremum one likelihood vanishes. Heat makes the previous density positive, so undoing the injective heat step reveals the last sign. Iteration recovers the rest. On the square torus a finite forecast horizon already suffices.
+\chapters{1--2 and 6--9}
+\newpage
+
+\leadtitle{02 \quad / \quad THE TRANSITION}{Four thresholds inside one narrow window}
+For \(f=\sqrt2\cos x_1\) on a square torus of period \(2\pi\), set
+\[
+        r=e^{-t}=\tfrac12+\tfrac12\epsilon^2+\rho\epsilon^4,
+                  \qquad |\rho|\le1.
+\]
+Keep a sufficiently small \(\epsilon>0\) fixed. Increasing \(\rho\) increases memory. The four thresholds satisfy \(\rho_L<\rho_P<\rho_U<\rho_M\). The statements about almost every parameter use Lebesgue measure.
+
+\begingroup\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}p{.243\linewidth}p{.71\linewidth}@{}}
+\toprule
+\textbf{Parameter range}&\textbf{What happens to one-step forecasts}\\
+\midrule
+\(\rho\le\rho_L\)&The probability determines every past. The support is Cantor.\\
+\(\rho_L<\rho<\rho_P\)&Different pasts can agree on the probability. The support is still a Cantor set of zero length.\\
+\(\rho_P<\rho<\rho_U\)&Holes persist at arbitrarily small scales. For almost every parameter the support has positive length. The stationary law is singular.\\
+\(\rho_U\le\rho\le\rho_M\)&The support is an interval, and the stationary law is singular even at the upper endpoint.\\
+\(\rho_M<\rho\le1\)&For almost every parameter the stationary law has a density. Throughout this window it has no square-integrable density.\\
+\bottomrule
+\end{tabular}\endgroup
+
+\(\rho_P=1/60+O(\epsilon^2)\) and \(\rho_M=0.7176587\ldots+O(\epsilon^2)\). The finite-prefix contact parameters accumulate on a Cantor set with endpoints \(\rho_L,\rho_U\) and dimension tending to \(1/3\). This exponent comes from the decay ratio \(r^4/r\) at \(r=1/2\). Whether the disconnected positive-length support can contain a small interval remains open.
+
+\section{How much of the past is lost?}
+Let \(h\) denote the stationary entropy in nats per sign, \(\chi>0\) the mean logarithmic contraction of the forecast, and \(Z_n\) the most recent \(n\) signs. For almost every parameter, if the probability \(Y\) is known then
+\[
+                  \lim_{n\to\infty} H(Z_n\mid Y)/n=(h-\chi)_+ .
+\]
+Below \(\rho_M\) the past is recovered almost surely for almost every parameter, even where a continuous update fails. Above it, the law of the next updated forecast, conditional on the current forecast and either sign, is itself fractal. Its dimension is \((h-\chi)/\chi_2\), where \(\chi_2=4|\log r|+O(\epsilon^2)\). The dimension of the full predicted density law is then \(1+(h-\chi)/\chi_2\). These are almost-everywhere conclusions in the parameter and stationary history.
+
+\section{A short forecast horizon}
+The joint conditional law of the next three signs identifies every past near \(r=1/2\). Two signs can fail. For a single vector symbol of eight signs drawn from one affine likelihood on the full first band of the four-torus, the same sharp horizon works. At \(r=1/2\) the unperturbed one-symbol forecast set has dimension strictly between seven and eight. The experiment measures memory in the eight modes.
+\chapters{9--20}
+\newpage
+
+\leadtitle{03 \quad / \quad DIMENSION}{One bit distinguishes four active directions}
+
+Let \(f=\sqrt2\sum_{i=1}^d a_i\cos x_i\) on the square torus with all \(a_i\ne0\) and \(\sum_i a_i^2=1\). Use a single heat time and the same weak binary observation as on page 1. Its marginal is fair. Its lag-\(j\) sign correlation is \(\epsilon^2e^{-tj}\) in every dimension. Every finite word has positive probability. Yet the entire binary law requires exactly \(d+1\) placement coordinates for a stationary reversible hidden model with fixed positive spacing and bounded jumps.
+
+\section{A finite identification within this family}
+Keep only Fourier paths with successive energies \(1,4,9,\ldots,k^2\). At each stage there are at most three possible next energies, so a polynomial using three positive waits selects the required one. Pair two copies across a blank. The resulting squared norm is
+\[
+                      2^{1-k}\sum_i a_i^{2k}.
+\]
+Newton's identities recover the squared amplitudes with multiplicity. Their first vanishing elementary symmetric function has index \(d+1\). Words through \(6d+3\) positions suffice, hence through 27 for four active directions. The test requires exact probabilities over the possible strings. The order-eight term in the weak-readout entropy deficit is already sensitive to \(d\) for equal weights. For equal weights and \(r\le1/2\) the quartic dimension difference between the forecast set and its law also determines \(d\).
+\chapters{35--36}
+
+\section{The cost of finite precision}
+Write \(L=\log(1/\delta)\) for absolute word error \(\delta\). Building a frequency of order \(k\) needs order \(k\) insertions, each followed by heat. Along a minimal path the sum of the squared frequencies grows like \(k^3\). The amplitude is therefore exponentially small in \(k^3\), and the number of visible directions is of order \(L^{d/3}\). The log covering number of the convex hull of predictions has order \(L^{1+d/3}\) in the norm determined by pairing words. The least number of hidden sites has order \(L^{d/3}\). These powers extend to spanning observations on compact normal homogeneous spaces, using the dimension of the visible quotient.
+
+On the square four-torus the optimal jump cap divided by spacing satisfies
+\[
+         A_{\min}\asymp
+         \begin{cases}
+           L^{(4/n-1)/3},&n<4,\\
+           (\log L)^{1/4},& n=4,\\
+           1,&n\ge5 .
+         \end{cases}
+\]
+The upper construction can match next probabilities at every history length as well. The lower bound uses absolute word errors alone. It holds even when the reversible hidden model chooses its own emissions. Reversibility matters. A directed chain on a line can approximate all absolute word probabilities with jump ratio four and exactly reversible output. Whether an irregular directed chain on a line can realize the exact law in the full-band experiment remains open.
+\chapters{29--42}
+\newpage
+
+\leadtitle{04 \quad / \quad THE MICROSCOPIC CHAIN}{The cost of 42 joint values}
+Take the full first band of the square four-torus, with eight real centered coordinates. The observed value at a site is the joint vector of those eight coordinates. Every realization has nine affinely independent possible successor values at \emph{each} site. Otherwise an affine relation on that neighborhood would annihilate a propagated evaluation row. On the smooth side this forces a nonzero finite spectral sum to vanish on an open set, violating unique continuation.
+
+There are at least \(9^k\) distinguishable words from any site. Locality puts their endpoints at only polynomially many sites. Many different words consequently share a single endpoint. They can be paired with independent reversed words, yielding repeatable loops with entropy arbitrarily close to or above \(\log9\) nats per step.
+
+\section{An exact alphabet minimum}
+The quadratic expressions in the eight observations span 41 continuum frequencies. A realization confined to exactly those 41 independent values would preserve all circle equations. Equality of compressed multiplication would then force atomic evaluation of continuous circle coordinates. This is impossible. One additional joint value suffices at every sufficiently late time. A positive angular cubature on 41 nodes together with the origin realizes all orders in five placement coordinates. The construction has full 42-symbol support. It uses infinitely many sites.
+\chapters{2 and 21--22}
+
+\section{Typical histories can be much less complex}
+Let \(h_{\min}(t)\) be the infimal stationary entropy rate of the transported mark process at time \(t\), allowing arbitrary alphabet size. These asymptotics compare exact realizations at different finite times, with spacing fixed and the jump cap allowed to vary. The sharp coefficients are
+\[
+ \lim_{t\to\infty}\frac{h_{\min}(t)}{t e^{-t}}=
+ \begin{cases}
+     \sqrt7,&\text{reversible, complete upper cutoff},\\
+     \sqrt8,&\text{also a fixed spectral gap above }-1,\\
+     8/(\sqrt{11}-1),&\text{positive semidefinite}.
+ \end{cases}
+\]
+Low entropy forces one or two values to carry almost all the mass. In the two-value case those values nearly alternate, saving one direction in the rare part of the law. Excluding this negative mode removes the saving. The upper constructions attain the coefficients in five dimensions. When restricted to exactly 42 joint values the lower limiting coefficient is strictly above \((7+\sqrt{449})/8\), about 3.524, and the upper limiting coefficient is at most four. The sharp value remains open.
+\chapters{23--28}
+
+The freedom goes further. At a common sufficiently late time the raw history support can have any metric mean dimension in \([0,8]\), even with the same sites, masses, allowed jumps and the same prescribed moments. This quantity counts growth in the number of distinguishable values as resolution improves. The affine forecast experiment has the same law throughout.
+\chapters{3}
+\newpage
+
+\leadtitle{05 \quad / \quad THE RETURN TO DCET}{Exact realization and hidden chaos}
+\section{A full-support binary test at each proposed dimension}
+
+The free high-rank question asks for a common comparison on some list of positive heat times of rational rank greater than the proposed placement dimension \(n\). The reconstruction may choose sufficiently late times. The following test works without a spectral multiplicity bound or an assumed identification between sites and continuum points.
+
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+\item Choose \(n+1\) independent times on a sufficiently late scale, and one affine readout of the band. Encode observations and time labels into a stationary process. Encode each label once more by the holding probability on a short excursion. This gives one binary law computed from the original mixed moments, with every finite string possible.
+\item For fixed outer constants, test at each integer \(j\) whether a finite reversible model on a lattice box with at most \((2Cj+1)^n\) sites can reproduce these probabilities through length \(\lfloor\log_2(j+1)\rfloor\) to absolute error \(2^{-j}\). Require uniformly bounded jumps and a common upper spectral gap. Deterministic binary labels suffice.
+\item The dimension is attainable exactly when some common choice passes at unbounded stages. One can replace the gap by a condition on nearby stationary mass. The reverse proof first recovers the excursion labels, then the heat actions and finally the complete-cutoff comparison in the very same \(n\) coordinates.
+\end{enumerate}
+
+The number of real constraints at a stage is polynomial in \(j\) for fixed outer constants. The hierarchy has no known universal stopping depth. This binary encoding uses several times. The single-heat-time version uses an extra waiting-rank test. A separate untagged scalar experiment already suffices for the square-torus family on page 3.
+\chapters{43--45 and 47--51}
+
+\section{A geometric counterexample with one invisible coordinate}
+On \(\mathbb T^3\times S^1\) choose
+\[
+      g_A=dx^2+dy^2+dz^2+\eta^2(d\theta+A_1(x,y)dx+A_2(x,y)dy)^2.
+\]
+Every band below the first vertical energy sees exactly the base heat operator. Yet at nonzero fiber momentum the curvature of the one-form changes the projected geodesic equation. For any prescribed finite cutoff through at least the first base band, \(\eta\) can be chosen so all these records agree. Real analytic metrics arbitrarily close in \(C^0\) to one flat metric can then have any prescribed nonnegative unit geodesic entropy. The positive examples admit fractal invariant sets. For each prescribed compact positive time interval a single four-coordinate comparison serves the entire family.
+
+When the band first detects the circle, its gradient algebra attains full rank. The high-rank obstruction then excludes every finite placement dimension for the positive-entropy examples. Thus the same continuum can pass the exact test at dimension four and later fail at every dimension as the observed band grows.
+\chapters{4--5 and 43}
+
+{\footnotesize\color{ink}Research status. The accompanying proof volume gives the hypotheses, derivations, internal checks and unresolved cases. The proofs are research drafts. The entropy-germ argument in chapter 36 has not had a separate proof review.\par}
+\end{document}

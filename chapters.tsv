@@ -1,4 +1,55 @@
 volume	chapter	key	title	pdf_page
+dcet-fractals-chaos	1	research-note	A contracting heat mode forces branching histories	5
+dcet-fractals-chaos	2	branching	What exact words force at every site	7
+dcet-fractals-chaos	3	support	The freedom in the closed support of histories	9
+dcet-fractals-chaos	4	hidden-geodesics	One invisible circle permits arbitrarily large geodesic entropy	11
+dcet-fractals-chaos	5	prescribed-entropy	Prescribing the hidden entropy exactly	14
+dcet-fractals-chaos	6	all-times	A Cantor set of predictive states at every positive heat time	16
+dcet-fractals-chaos	7	prediction	A Cantor set in the probability of the next outcome	19
+dcet-fractals-chaos	8	dimensions	The dimension of a forecast and the dimension of its support	22
+dcet-fractals-chaos	9	transition	Two thresholds and a Cantor set of transitions	26
+dcet-fractals-chaos	10	transition-review	The dimension deficit across the first transition	32
+dcet-fractals-chaos	11	interior	Singleton components and large sets of ambiguous forecasts	34
+dcet-fractals-chaos	12	fat-support	Positive length forces interleaving at a positive fraction of scales	37
+dcet-fractals-chaos	13	overlap-law	Positive length with holes and a singular stationary law	40
+dcet-fractals-chaos	14	overlap-review	Which powers of the stationary density are integrable?	44
+dcet-fractals-chaos	15	fiber-information	Information left in a forecast fiber	49
+dcet-fractals-chaos	16	typical-update	Recovering the past almost surely and measuring the ambiguity that remains	52
+dcet-fractals-chaos	17	state-dimension	Where the lost dimension goes	56
+dcet-fractals-chaos	18	multi-forecast	Fractal forecasts from a whole eigenspace	59
+dcet-fractals-chaos	19	multi-review	Three future symbols resolve a whole torus band	64
+dcet-fractals-chaos	20	vector-dimension	A sharp dimension coefficient for critical vector forecasts	67
+dcet-fractals-chaos	21	alphabet-lower-review	Small torus alphabets force extra symbolic structure	72
+dcet-fractals-chaos	22	torus42	Forty-two observable values in five coordinates	74
+dcet-fractals-chaos	23	entropy-cost	The minimum mark entropy at a given late time	77
+dcet-fractals-chaos	24	alternation	How a nearly alternating mode enters the entropy lower bound	79
+dcet-fractals-chaos	25	entropy-extension	Sharp entropy costs and the effect of negative spectrum	81
+dcet-fractals-chaos	26	other-entropy	First-band entropy beyond the square torus	87
+dcet-fractals-chaos	27	low-entropy	Two low-multiplicity spectral obstructions	92
+dcet-fractals-chaos	28	entropy42	Entropy with exactly 42 joint observations	97
+dcet-fractals-chaos	29	precision	Recovering dimension from the geometry of shared predictions	101
+dcet-fractals-chaos	30	approximation	A sharp precision exponent for finite reversible models	104
+dcet-fractals-chaos	31	jump-precision	How much displacement is needed at a fixed accuracy?	107
+dcet-fractals-chaos	32	jump-review	Local jump obstructions from the word law alone	111
+dcet-fractals-chaos	33	directed	Exact directed models and the missing zero gap	117
+dcet-fractals-chaos	34	directed-extension	Where a directed realization would have to carry the record	121
+dcet-fractals-chaos	35	scalar-torus	A single untagged bit detects the torus dimension	126
+dcet-fractals-chaos	36	entropy-recovery	Recovering active directions from the entropy of one bit	130
+dcet-fractals-chaos	37	homogeneous-precision	What the cubic precision exponent sees on homogeneous spaces	132
+dcet-fractals-chaos	38	upper-review	Local spectral truncation and a short spherical projector	137
+dcet-fractals-chaos	39	general-selector	A short constant selector on normal homogeneous spaces	142
+dcet-fractals-chaos	40	selector-review	A square-root selector for every normal homogeneous metric	147
+dcet-fractals-chaos	41	spatial-extension	Cubic precision from the depth filtration, without a group	149
+dcet-fractals-chaos	42	single-step	A fixed-time dimension theorem by weighted Taylor coefficients	154
+dcet-fractals-chaos	43	word-closure	Exact reconstruction from the closure of reversible word laws	157
+dcet-fractals-chaos	44	closure-review	Two converses for the closure of word laws	161
+dcet-fractals-chaos	45	finite-test	A finite test of exact dimension from one output stream	165
+dcet-fractals-chaos	46	closure-extension	A local alternative to the global expansion test	168
+dcet-fractals-chaos	47	jet-extension	A scalar waiting test and stable recovery of gradient coordinates	172
+dcet-fractals-chaos	48	tagged-stream	One stationary output process tests the exact placement dimension	175
+dcet-fractals-chaos	49	tagged-review	Three letters force the two sides, with a stable finite reduction	179
+dcet-fractals-chaos	50	binary	A binary process suffices to test the exact dimension	182
+dcet-fractals-chaos	51	binary-stability	Stable finite decoding from binary labels	185
 dcet22_delta	1	sharp	An exact dimension test using jump bounds alone	3
 dcet22_delta	2	audit_j	JA. Uniform jumps, simultaneous vector tests and bounded-rank windows	5
 dcet22_delta	3	packet	A spectral filling condition for reconstruction from uniform jumps	7

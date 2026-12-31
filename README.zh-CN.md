@@ -5,7 +5,18 @@
 
 在光滑流形上选取一个有限谱带，记录热演化分隔开的多次观测。能否用离散点上的可逆 Markov 链，精确复现这些关联？基本间距保持为正，每一步的跳跃距离有统一上界。离散点的位置、稳态概率和观测函数的对应关系都要在构造中确定。
 
-**2026 年 12 月 30 日公开研究版**  
+## 分形、预测与离散维数 · 2026 年 12 月 31 日
+
+**[5 页综合短稿](dcet-fractals-chaos/synthesis.pdf)** · [187 页证明集](dcet-fractals-chaos/proofs.pdf) · [51 章索引](dcet-fractals-chaos/README.md) · [下载本期合集](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/fractals-2026-12-31)
+
+只记录 0 和 1，能辨认空间有几维吗？在标准平坦环面的一类余弦观测中，知道长度不超过 27 的各个符号串的精确概率，就足以辨认四个有效方向。另一族四维环面却可以在整个有限谱带的观测都相同的情况下，具有任意指定的非负测地流熵。
+
+- [定理 23](dcet-fractals-chaos/binary.md) 将多个热演化时间的数据编码成一个二元过程。在允许自由选择有理秩足够高的时间组时，逐级有限检验给出指定维数下精确实现的充要条件。
+- [定理 17](dcet-fractals-chaos/fiber-information.md) 定量刻画了弱余弦观测中，一个精确的预测概率能保留多少过去的信息。
+- [定理 18](dcet-fractals-chaos/prescribed-entropy.md) 找到了上述环面例子中，首次探测到隐藏方向的谱带。
+
+## DCET 2.2 · 2026 年 12 月 30 日
+
 [22 页总报告](dcet22/report.pdf)　[17 页增补](dcet22_delta/proofs.pdf)　[439 页证明卷](dcet22/proofs.pdf)　[审读范围及未解问题](STATUS.md)
 
 ## 有限次实验能否确定一个全阶模型？
@@ -45,4 +56,4 @@ $$
 | 只能看到部分几何时，哪一维数起作用？ | [有效秩](dcet22/post_transverse.md) · [不可见纤维](dcet22/post_visible.md) |
 | 当谱重数无界时还能得到什么？ | [谱分组判据](dcet22/lead_packets.md) · [树分解](dcet22_delta/packet.md) |
 
-本项目使用 AI 辅助研究、推导、代码编写和交叉检查。全库 [884 章](chapters.tsv)包含不同版本的证明、内部审读、例子和未完成方向。章节数不代表独立定理数。成果尚未经外部同行评审，未作首创权认定。
+本项目使用 AI 辅助研究、推导、代码编写和交叉检查。全库 [935 章](chapters.tsv)包含不同版本的证明、内部审读、例子和未完成方向。章节数不代表独立定理数。成果尚未经外部同行评审，未作首创权认定。

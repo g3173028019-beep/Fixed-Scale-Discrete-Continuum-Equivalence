@@ -2,7 +2,7 @@
 
 [Home](README.md) · [中文](README.zh-CN.md) · [Theorems](THEOREMS.md) · [Library](LIBRARY.md)
 
-**Research manuscripts, 30 December 2026.** AI systems assisted with mathematical exploration, drafting, coding, review and editorial preparation. The companion volumes include mathematical reviews performed in separate passes within the project. No external peer review, formal proof-assistant certification or claim of priority is implied. References to independent checks in the manuscripts refer to these internal readings. The articles and volumes overlap.
+**Research manuscripts, 31 December 2026.** AI systems assisted with mathematical exploration, drafting, coding, review and editorial preparation. The companion volumes include mathematical reviews performed in separate passes within the project. No external peer review, formal proof-assistant certification or claim of priority is implied. References to independent checks in the manuscripts refer to these internal readings. The articles and volumes overlap.
 
 ## Results with separate internal checks
 
@@ -23,6 +23,10 @@ The following extensions warrant separate checks before reliance. The list is se
 - **2.2 and addendum.** The spectral-packet extension QT, finite comparison results DC and DZ in full generality, H10 and DPE, LW4, the later periodic sphere analysis, RGn, broader signed-flow constructions, operator capacity examples, and the unreviewed extensions of JA. See the [2.2 volume index](dcet22/README.md) and [addendum index](dcet22_delta/README.md).
 - **2.1.** The sharper orbitwise bounds AN1–AN2, AGC, ASJ2, RMx, NF and the general homogeneous lower bound AO. See the [2.1 index](dcet21/README.md).
 - **2.0 and earlier.** The immersion extension IA was a later addition. The final two chapters of the December 27 volume are incomplete. Some earlier conjectures and bounds were sharpened in the later volumes.
+
+## Fractals and prediction
+
+[Chapter guide](dcet-fractals-chaos/README.md) · [Scope of the results and open questions](dcet-fractals-chaos/CHECKPOINT.md)
 
 ## Questions still open
 

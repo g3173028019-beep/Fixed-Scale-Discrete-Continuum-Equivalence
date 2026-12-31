@@ -1,0 +1,94 @@
+\clearpage\phantomsection\addcontentsline{toc}{part}{8  /  From output laws to exact equivalence}
+\renewcommand{\partlabel}{8 / From output laws to exact equivalence}
+\chapter{Exact reconstruction from the closure of reversible word laws}\label{ch:word-closure}
+
+This returns to the \textit{2.2 addendum}. The data now consist of finite-alphabet histories alone. The hidden models in the approximating sequence may be arbitrary stationary reversible chains, with unknown emissions. A random starting site replaces any need for a distinguished atom surviving across models. The proof recovers a local spectral representation, including the particular short relations needed for the packet criterion.
+
+\section{1. Quantifiers}
+
+Fix a closed connected smooth probability-volume manifold, the nonnegative Laplacian \(L\), and a complete nonconstant finite band with real centered orthonormal eigenletters \(f_1,\ldots,f_b\). For one \textbf{fixed} \(\epsilon>0\) use the positive spanning experiment
+
+\ResearchDisplay{}{%
+a_{i,\pm}=(1\pm\epsilon f_i)/(2b),\qquad
+                         \epsilon\max_i\|f_i\|_\infty<1.
+}
+
+More generally any strictly positive finite alphabet of likelihoods whose real span is the band works for necessity. Use one fixed finite list \(T\) of positive heat times, rational rank \(>n\). At each tick choose a step from \(T\). All finite output strings and step strings are tested. Summing over omitted outputs allows arbitrary mixed nonempty gaps. An infinite common time set also works with a finite sublist of rank \(>n\), or with countably many distinct times by the one-step argument below.
+
+Call the following property \(\mathcal W(n,T,\epsilon)\). There are stationary hidden Markov models on countably many sites at fixed positive separation in \(\mathbb R^n\), with a common jump cap, whose output probabilities converge to every tested probability. Within each model the hidden transitions are reversible for the same stationary measure. All emissions use one common state-dependent probability vector and are conditionally independent given the hidden trajectory. Site positions, laws, readouts and transition matrices can vary with the model. The models have no prescribed band action, cutoffs, mixing, or spectral gap. Finite hidden models are permitted.
+
+\textbf{Theorem 13.} Property \(\mathcal W(n,T,\epsilon)\) implies
+
+\ResearchDisplay{28}{%
+\sum_{k\ge1}\frac{\dim W_k}{k^{n+1}}<\infty,\qquad
+                       n\ge e+1,
+}
+
+and the simultaneous projected-vector test UJ7 at exponent \(n\). Here \(W_k\) are the \textit{propagated half-word spaces} and \(e\) is the maximum rank of the observed gradient algebra. These necessities allow arbitrary reached multiplicities. With full gradient rank somewhere or the \textit{transverse drift condition TV1}, the following additional statements hold.
+
+\begin{itemize}
+\tightlist
+\item
+  With uniformly bounded reached multiplicity, \(\mathcal W\) at some such fixed \(T,\epsilon\) is equivalent at the \textbf{same} integer \(n\) to finite whole-energy one-letter valence and \(n\ge e+1\). This gives an exact complete-cutoff comparison on every prescribed compact positive time interval in dimension \(n\).
+\item
+  With uniformly bounded ranks of individual transition blocks, or the \textit{PX measured-path expansion}, \(\mathcal W\) in some finite dimension is equivalent to exact all-order DCET realization in some finite dimension at freely chosen high-rank times. Reached multiplicities can grow. Neither the tree condition JT nor universal sparse filling JJ1 is required. This part can change dimension and time list.
+\end{itemize}
+
+In these equivalences existence on the word-law side quantifies over a fixed admissible readout strength. Necessity applies to \textbf{each} such experiment. For the converse use the exact model and choose one small enough strength for its bounded marks and the smooth letters. If desired the countable models on the approximation side can always be taken finite: restrict a countable comparison to a common finite set of mass tending to one, fill the missing row probabilities at the diagonal, and renormalize the stationary measure there. Reversibility is preserved, and over any fixed finite horizon the discrepancy is bounded by the probability of starting outside or exiting, tending to zero by stationarity. This operation imposes no new jump cost.
+
+\section{2. A stationary rooted limit with local propagation}
+
+Form the union transition graph, including all positive edges of all named steps. Degree is bounded and every radius-\(l\) ball has at most \((1+2Al)^n\) sites by packing, with \(A\) the common jump ratio enlarged to at least one. Root at a random site sampled from stationarity. Decorate every vertex with its emissions and each oriented edge, including holding, with the list of transition probabilities. Record both directions, relative position vectors in spacing units and independent uniform labels in \([0,1]\) to distinguish vertices almost surely. These labels preserve the re-rooting identities by averaging. Take a weak limit of rooted laws in the topology of convergence on finite neighborhoods with converging decorations. For an elementary construction, use all bounded-degree finite ball shapes with compact decorations modulo their finite rooted symmetries. Pass to compatible limits of the laws at each radius by diagonal extraction. The inverse limit gives the desired random rooted network. For countably many times use a countable compact product for decoration. Keep edges of zero limiting weight. The ball bounds persist and row sums stay one.
+
+Let \(\Omega\) be the space of these rooted networks with limit law \(\nu\). Each step \(P_i\) moves the root along its marked transition. For bounded continuous local functions, the bilinear functional \(\int a P_i b\,d\nu\) is the limit of its finite-radius counterparts. Thus each \(P_i\) is stationary and reversible. The same symmetry holds for tests of an edge with both endpoints distinguished, by detailed balance before passage to the limit. All word probabilities are continuous local integrals. Hence they are exact on this probability space. The root can have a nonatomic distribution even though each realized neighborhood is finite. For background on local limits see \href{https://arxiv.org/abs/math/0603062}{Aldous and Lyons}. The present stationarity uses weighted re-rooting.
+
+For the chosen likelihoods write \(d_i=(b/\epsilon)(p_{i,+}-p_{i,-})\) at each root, with \(p_{i,\pm}\) its emission probabilities. Let \(D_i\) be multiplication by \(d_i\), uniformly bounded. Expansion recovers all mixed words of the \(f_i\). For a general spanning readout use any fixed coefficients expressing the centered letters and use the sum of symbols for the unit. Write \(W\) for the closed reached continuum space, \(A_i=M_{f_i}|_W\), and \(K_j=e^{-t_j L}|_W\). Pair propagated halves exactly as in F, conjugating and reversing the left string. A central blank is allowed. We get an isometry \(J:W\to L^2(\nu)\) satisfying
+
+\ResearchDisplay{29}{%
+J1=1,\qquad P_jJ=JK_j,\qquad
+                         P_j D_i J=J K_j A_i.
+}
+
+In general the linear combination \(d_i\) of raw emissions has an extra component killed by propagation. Equation (29) and the signed construction use the bounded multiplication \(D_i\) directly. No equation \(Jf_i=d_i\) is needed.
+
+\section{3. Atomic spectral rows without atomic root masses}
+
+Choose simultaneous versions of \(Jv\) on a countable orthonormal eigenbasis of \(W\), including one. At almost every root \(x\) evaluation defines a functional on the algebraic sum of the eigenspaces. On that domain \(P_\omega J=JK_\omega\) holds pointwise simultaneously for every finite composition. After discarding a null set these statements hold at all roots accessible by paths of positive weight from the sampled root, by stationarity and countability. Each such root has the same polynomial ball cap.
+
+Take an integer \(l\) with \(\binom{l+n+1}{n+1}-1>(1+2Al)^n\), and put \(K_0=\lfloor(1+2Al)^n\rfloor\). Choose \(n+1\) independent times. The translates of any row by all corresponding sums through length \(l\) are combinations of at most \(K_0\) other row functionals. If the row met \(K_0+1\) distinct energies, evaluating on a nonzero direction at each energy would give rank \(K_0+1\) by exponential interpolation. A nonzero combination of \(k\) real exponentials has at most \(k-1\) distinct zeros, by division by one exponential and Rolle induction. For infinitely many distinct steps use \(l=1\) and as many single times as needed.
+
+Thus the row meets at most \(K_0\) finite-dimensional energies, and has a representing vector \(w_x\in W\) for almost every root. Its norm may vary without a uniform bound. For any fixed \(v\in W\), spectral truncation shows \((Jv)(x)=\langle w_x,v\rangle\) almost everywhere: the truncations converge in \(L^2\), and at each good root the pointwise expansion eventually stabilizes. Use countably many input basis vectors and their multiplied images in (29). Taking row identities and using density gives
+
+\ResearchDisplay{30}{%
+\sum_y P_\omega(x,y)w_y=K_\omega w_x,\qquad
+\sum_y P_\omega(x,y)d_i(y)w_y=A_i K_\omega w_x.
+}
+
+All sums are finite. Interpolation isolates every \(\Pi_\lambda w_x\) and \(A_i\Pi_\lambda w_x\) inside the span of rows in the \(l\)-ball. In particular every ball of this radius spans the same constant, since \(\langle w_x,1\rangle=1\).
+
+Integration of row outer products gives the identity on each energy by isometry. From a single projected row, the span of all projected paths of length at most \(k\) lies in a ball of radius \((2k+1)l\), giving the UJ7 vector bound. In each level integrate the rank-one projections of the nonzero normalized rows with weight \(\|\Pi_\lambda w_x\|^2/\dim H_\lambda\). The direction conditions are closed by finite minors, including simultaneously over all depths. Compact convex reduction in that level gives a finite Parseval family obeying all bounds. Each energy has a finite spanning list of projected rows. Every such row reaches at most \(b K_0^2\) energies under all letters, so every fixed energy has finite valence. In particular \(W_k\) is finite dimensional by induction. Uniform multiplicity at most \(m\) gives the bound \(b m K_0^2\) for the whole-energy valence.
+
+A single typical network suffices for the remaining rank count. All its accessible roots have local access to the unit and hence to \(W_k\) within radius \((2k+1)l\). Apply the nested-cell rank count \textit{DF §§1,3} to any finite depth with these same local rows. Only the common subspaces and packing enter that count. This gives (28), because the gradient algebra\textquotesingle s independent monomials through degree \(k\) belong to \(W_{Ck}\) by the double commutator. Now \textit{QS} or \textit{TV} proves the first equivalence.
+
+\section{4. The precise local relations for unbounded multiplicity}
+
+Here use \textit{MP}, \textit{DMP}, \textit{PX} and \textit{VP} with their specified feature choices and hypotheses. We give the changes needed when the root law is nonatomic. Projected paths of fixed length starting on any row occupy only boundedly many features: there are boundedly many accessible energies at each step by (30), bounded reuse of the path specifications and bounded rank per feature block. Each initial feature space is spanned by the images of boundedly many such rows from its opposite end. Applying the same argument again gives the uniform overlap condition, exactly as in PX §2. These statements use the row span from the integral Parseval identity. The spectral-scale comparison and the packet choices therefore apply.
+
+For a finite spectral packet \(P\) group roots by the feature support of \(\Pi_Pw_x\). There are polynomially many groups in the packet height \(h_P\). Each group spans bounded dimension by injectivity of the feature map on this packet. Diagonalize the integral of \((\Pi_Pw_x)(\Pi_Pw_x)^*\) in each group and use its positive eigenpairs \((\tau_a,e_a)\) to form \(v_a=\sqrt{\tau_a}e_a\). Write \(r_{xa}=\langle w_x,e_a\rangle/\sqrt{\tau_a}\) on its group and zero elsewhere. Then
+
+\ResearchDisplay{}{%
+\Pi_Pw_x=\sum_a r_{xa}v_a,\qquad
+\int r_{xa}r_{xb}\,d\nu=\delta_{ab}
+}
+
+within the packet. The first identity holds almost surely since the nullspace of each covariance annihilates its rows almost everywhere. In the formal coordinates of MP write \(q_{xP}=\sum_a r_{xa}b_a\). Thus \(\int q_{xP}q_{xP}^*=G_P\), \(\int q_{xP}(\Pi_P w_x)^*=R_P\), and the integrated squared coefficient cost is polynomial. Only uniformly many terms appear at any root.
+
+The local selectors of \textit{DI1} apply on this probability space. To see it directly, expand each finite-propagation formula DI2--DI4 in directed paths. A matrix entry adjacent to the distinguished root becomes integration against its finite transition kernel. Transposing a path reverses it by the edge symmetry in §2, with the scalar coefficients evaluated at the reversed distinguished sites. In probability coordinates the middle kernel of DI3 from \(y\) to \(x\) is \(P(y,x)k_{ab}^{xy}\). The diagonal node sets are measurable from the rows. The divided-difference polynomial remainder proof is pointwise on finite neighborhoods. The absolute kernel bound by a constant times a finite sum of transition powers gives the same \(L^2(\nu)\) norm estimate by stationarity. Applying the sandwich \(P Z_f P\) as in F4, a smooth bump at the packet and its energy-weighted version give symmetric local operators \(S_P\) with norms and absolute row bounds at most \(C e^{C h_P}\) and a common propagation radius. They implement the packet projection and its marked insertion on (29). The smooth transitions are made in the exterior gaps as in MP §3, so internal eigenvalue spacings do not enter.
+
+In particular the two relations MP4 hold with sums over the finite neighborhood of a random root. Their differences are short nulls because synthesis gives (30) with the appropriate selectors. The squared coefficient costs are integrable with bound \(Ce^{C(h_P+h_Q)}\) by the above selector estimates, bounded \(D_i\), the group normalization and the feature coefficient bound of PX. Multiply the energy-weighted first relation by \(q_{xP}\) on the other leg and integrate. Symmetry gives \(DG-GD\equiv0\). For an incident pair \(P,Q\), integrate \(d_i(x)q_{xP}q_{xQ}^*\). Moving the selector for \(Q\) to the first leg gives \(Y_i\Pi_Q R_Q^*\) on the appropriate packets, modulo short nulls. Contract the \(Q\) leg against a physical column \(v\in H_Q\) by synthesis. This gives \(Y_i v\) there. Moving the \(P\)-selector instead before the contraction gives \(R_P A_i v\) by (29). This is precisely the other required column congruence (MP1). The integrated costs obey Cauchy--Schwarz, and finite-dimensional convexity replaces each integral of short nulls by a finite certificate within the same budget, as the short-null unit balls form a finite union of compact sets. No global finite measure on unrooted graphs is used.
+
+DMP or PX §4 supplies the remaining covariance blocks. MP §§4--7 then reconstruct a positive comparison on a separated countable support in a finite dimension. The construction may use fresh times. Conversely an exact comparison gives the required word law by choosing the fixed readout sufficiently weak. This proves Theorem 13.
+
+\section{5. Relation to the December checkpoint}
+
+This proves a closure statement for fixed observation strengths and fixed high-rank steps. The new hypothesis describes which finite output probabilities can be approached by stationary reversible models with uniform spatial locality. It excludes the escaping, arbitrarily large observation values in \textit{DCO} by its \textbf{fixed} finite readout. Sending the strength to zero along the approximating sequence would erase that control. Recovering the original integer \(n\) in the general unbounded-multiplicity case, or removing the uniform readout constraint from the moving-list problem \(J(n)\), remains open.
