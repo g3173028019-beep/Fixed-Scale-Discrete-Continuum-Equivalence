@@ -1,9 +1,19 @@
 # DCET · Discrete–Continuum Equivalence Theory
 
 **How many discrete coordinates does a continuum require?**  
-[中文](README.zh-CN.md) · [Theorem guide](THEOREMS.md) · [Nine papers](PAPERS.md) · [Proof library](LIBRARY.md) · [Download 2.2](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/v2.2.0)
+[中文](README.zh-CN.md) · [Theorem guide](THEOREMS.md) · [Nine papers](PAPERS.md) · [Proof library](LIBRARY.md) · [DCET 2.2](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/v2.2.0)
 
 A manifold supplies observables in a finite spectral band. Measure their correlations at times separated by heat evolution. Can a reversible Markov chain on separated sites reproduce every required measurement exactly, with jumps of bounded length? The microscopic spacing stays positive. The locations of the sites and the identification of the observables are part of the problem.
+
+## Dynamics and fractal functions · 1 January 2027
+
+**[10-page synthesis](dcet-dynamics-20270101/synthesis.pdf)** · [431-page proof volume](dcet-dynamics-20270101/proofs.pdf) · [67 chapters](dcet-dynamics-20270101/README.md) · [Download](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/dynamics-2027-01-01)
+
+How much of a dynamical system can one real function reveal? This edition connects the geometry of a graph, the choice of a metric and the spatial cost of reproducing a continuous record.
+
+- **Entropy and geometry.** For a continuous map on a compact metrizable space, the optimized HausLip bound is either the topological entropy or infinite. [Interval and finite graph maps](dcet-dynamics-20270101/interval.md) give equality. [General result](dcet-dynamics-20270101/light.md)
+- **Reconstruction.** In the binary heat experiment, a smooth match between open arcs of two distribution graphs recovers the entire stationary law up to exchange of symbols. [Local inverse](dcet-dynamics-20270101/arc.md)
+- **Four or five coordinates?** For the first band of the square four-torus, the directed model needs four and detailed balance requires five under the stated common-time and spectral conditions. [Construction](dcet-dynamics-20270101/construction.md) · [Cost of near reversibility](dcet-dynamics-20270101/construction2.md)
 
 ## Fractals, prediction and discrete dimension · 31 December 2026
 
@@ -55,6 +65,6 @@ In four coordinates the necessary range grows slowly but without bound. Five all
 | Can a small change of metric exclude every finite dimension? | [Two axes](equivalence_20261227b/axes.pdf) · [Aspherical manifolds](dcet21/lead_lifts.md) |
 | How much of a manifold is visible? | [Effective dimension](dcet22/post_transverse.md) · [Invisible fibres](dcet22/post_visible.md) |
 | Which conclusions survive growing multiplicities? | [Packet criterion](dcet22/lead_packets.md) · [Tree decomposition](dcet22_delta/packet.md) |
-| Where can I check the proofs? | [Volume index](LIBRARY.md) · [Searchable list of 935 chapters](chapters.tsv) |
+| Where can I check the proofs? | [Volume index](LIBRARY.md) · [Searchable list of 1,002 chapters](chapters.tsv) |
 
 The research was developed with AI assistance. The library includes original arguments, internal checks, counterexamples and unfinished directions. Review labels describe the work recorded here. External peer review and historical priority remain open. [Build and integrity instructions](LIBRARY.md#using-the-sources)

@@ -1,9 +1,19 @@
 # DCET · 离散—连续等价理论
 
 **一个连续几何至少需要多少个离散坐标？**  
-[English](README.md) · [定理导读](THEOREMS.md) · [九篇专题论文](PAPERS.md) · [证明卷索引](LIBRARY.md) · [下载 2.2](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/v2.2.0)
+[English](README.md) · [定理导读](THEOREMS.md) · [九篇专题论文](PAPERS.md) · [证明卷索引](LIBRARY.md) · [DCET 2.2](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/v2.2.0)
 
 在光滑流形上选取一个有限谱带，记录热演化分隔开的多次观测。能否用离散点上的可逆 Markov 链，精确复现这些关联？基本间距保持为正，每一步的跳跃距离有统一上界。离散点的位置、稳态概率和观测函数的对应关系都要在构造中确定。
+
+## 动力系统与分形函数 · 2027 年 1 月 1 日
+
+**[10 页综合稿](dcet-dynamics-20270101/synthesis.pdf)** · [431 页证明集](dcet-dynamics-20270101/proofs.pdf) · [67 章索引](dcet-dynamics-20270101/README.md) · [下载本期合集](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/dynamics-2027-01-01)
+
+一个实函数能透露多少动力学信息？本卷从曲线的几何、度量的选择和精确实现所需的空间维数三个角度研究这个问题。
+
+- **熵与几何。** 对紧可度量空间上的连续自映射，优化度量所得的 HausLip 量要么等于拓扑熵，要么为无穷大。[连续区间映射与有限图映射](dcet-dynamics-20270101/interval.md)均取等号。[一般定理](dcet-dynamics-20270101/light.md)
+- **从局部恢复整体。** 在二元热观测模型中，两幅分布函数图像只要有一段开弧在局部 C¹ 微分同胚下重合，便能恢复同一完整平稳概率律，至多交换两个符号。[局部反演](dcet-dynamics-20270101/arc.md)
+- **四维还是五维？** 对标准平坦四环面的首个完整谱带，在规定的共同时间区间和谱条件下，有向实现最低需要四维，满足细致平衡则最低需要五维。[精确构造](dcet-dynamics-20270101/construction.md) · [逼近可逆性的代价](dcet-dynamics-20270101/construction2.md)
 
 ## 分形、预测与离散维数 · 2026 年 12 月 31 日
 
@@ -56,4 +66,4 @@ $$
 | 只能看到部分几何时，哪一维数起作用？ | [有效秩](dcet22/post_transverse.md) · [不可见纤维](dcet22/post_visible.md) |
 | 当谱重数无界时还能得到什么？ | [谱分组判据](dcet22/lead_packets.md) · [树分解](dcet22_delta/packet.md) |
 
-本项目使用 AI 辅助研究、推导、代码编写和交叉检查。全库 [935 章](chapters.tsv)包含不同版本的证明、内部审读、例子和未完成方向。章节数不代表独立定理数。成果尚未经外部同行评审，未作首创权认定。
+本项目使用 AI 辅助研究、推导、代码编写和交叉检查。全库 [1,002 章](chapters.tsv)包含不同版本的证明、内部审读、例子和未完成方向。章节数不代表独立定理数。成果尚未经外部同行评审，未作首创权认定。

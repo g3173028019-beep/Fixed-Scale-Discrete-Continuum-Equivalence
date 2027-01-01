@@ -1,0 +1,75 @@
+\chapter{Independent check of the pressure boundary and graph extension}\label{ch:review-interior2}
+
+I reviewed \hyperref[ch:interior2]{interior2.md} through Theorem C and \hyperref[ch:critical2]{critical2.md} §§6--7, including the forced runs and the pressure comparison after (D26). I find no blocking error in these arguments. The graph check takes (D1)--(D19) as inputs, in particular the conditional entropy identity (D16) and the trial bound (D18). It is not a separate verification of the entropy-growth theorem used to establish them. The zero-length proof does not depend on that input.
+
+\section{Critical pressure}
+
+\begin{itemize}
+\tightlist
+\item
+  The comparison \(A_v(p)\asymp\nu[v]\) controls each level sum from both sides. If a finite chart has positive length, at each depth some reindexed child must have length bounded away from zero. Upper semicontinuity gives a positive infinite chart. The positive transfer eigenfunction follows by the stated Cesàro argument. At a maximum of \(L/h\) both successor values realize the same maximum, since both normalized weights are strictly positive. Upper semicontinuity extends equality from the dense descendants. Equality in length subadditivity gives almost-disjoint cylinder images at each level and thus an almost-everywhere unique lift.
+\item
+  In the density rescaling a fixed stopped hull is retained with probability \(O(t)\). For a specified terminal word the predecessor cylinders belong to a fixed-factor band of widths comparable to \(t/a_{\bar d}\). A branch visits that band boundedly often, so the total Gibbs mass of the predecessors is bounded. This gives \(O(a_{\bar d}/t)\) possible cylinders and hence (A2). Excluding only the first \(n\) bad cylinders at stage \(n\) is sufficient, since each fixed exclusion is clopen. The bounded number of retained hulls follows from their positive relative length and almost-disjointness. The finite limiting union covers the normalized interval, so one closed constituent has interior.
+\item
+  In (A4) the lift uses unnormalized length. Removing the first-coordinate part of the logarithmic normalizer by the Möbius change gives the \(C^1\) control \(O(|t|)\) in (A3), using \hyperref[ch:interior]{the transverse recursion}. Applied to ordered endpoint secants in the narrow cone, this gives a relative width comparison uniform in depth. The short-hull distortion and the ratio \(h(\bar v q)/h(\bar v p)\) tend uniformly to one. For fixed \(p,q\) one can refine a given cylinder arbitrarily far before comparing the measures. No derivative of \(h\) in the parameter \(t\) is needed.
+\item
+  For a collision after a fixed common prefix \(v\), the scalar equality and the cone yield the small correction \(h_0\) in (A6). By \textit{(T9)}, the last common pullback gives \(|D_3/D_2|\ge\epsilon/2\) with fixed sign. The pairing divided by \(D_2\) is \(4C_*\epsilon^2 D_3/D_2+O(\epsilon^5)\). Its magnitude is at least a positive multiple of \(\epsilon^3\). The wedge comparison of \hyperref[ch:interior]{§9}, valid at either initial state, gives \(|D_2|\asymp_v|t|\) since the extra fixed prefix costs a bounded factor in the two products. This proves (A5) with constants depending on the collision. Nonvanishing alone would not suffice without the same orientation on both sides.
+\item
+  I checked both distributional signs. On an interval \(\int f'v_+\le C\int f\) gives a nondecreasing representative of \(v_++Cy\), whereas \(\int f'v_-\ge-C\int f\) gives a nonincreasing representative of \(v_--Cy\). Both inequalities can use the same approximating unique-address points. Positive length remains in every cylinder of either nested address. Ordering the two approximating sequences on a subsequence forces opposite weak orderings of the limiting velocities, contradicting their common strict orientation. Absence of a collision on a proposed interval contradicts compactness and total disconnectedness of the address space.
+\end{itemize}
+
+The finite-type extension uses full hull widths throughout, so it does not require the two extreme tails to belong to the restricted system. In a strongly connected component the finitely many compatible future languages have uniformly positive Gibbs mass, with dense prehistory descendants even with a period. Histories allowing only one-sided approach are among the countably many cylinder extremes. Reduction to components uses countably many initial transients. These observations justify A1. Neither result rules out an interval at strictly positive unrestricted pressure.
+
+\section{The correlation and gauge estimates}
+
+The common-prefix cutoff \(k\ge2\) matters for (B3). The first two reversed symbols give uniform sign separation since the tail of the signed pair sum has weight at most \(256/1785-1/8<1/8\). Even analyticity along the pressure curve then makes the signed gap derivative of order \(\epsilon^3\), whereas the near-collision offsets contribute only \(O(\epsilon^5|\log\epsilon|)\). The sign persists on a small positive-pressure rectangle. The four depth-two submeasures and the neighbor-cell inequality account for the excluded shallow splits in the upper estimate.
+
+For two surviving triples the derivative bound in the small-value band and the exponential chart and tail forgetting give the root agreement (B4), including endpoint minima. At stage \(j\), the logarithm of a one-step conditional ratio costs at most \(O_I(j+1)\) in its parameter derivative, including the backwards word by invariance. A joint probability tree using one parameter per node has admissible leaf weights within a common factor of the respective fixed-root products, since \(\sum_j(j+1)\kappa^j<\infty\). Full continuation of a fixed triple of initial strings gives the positive lower bound. This justifies (B5) and removes a potential extra logarithm.
+
+The first-crossing contribution is \(O(Nt)\) at zero pressure and \(O((Nt)^{1+c_I\delta})\) above it. For other pairs the restriction \(|D|\le2/N\) implies distance \(O_I(1/N)\) to the clipped root. Thus the \(O(N)\) logarithmic derivative of the cylinder weights costs a fixed factor only. The lower estimate uses a negative sibling gap with a genuine common address value. The nested-intersecting-hulls proof applies because the relative center gap is smaller than the maintained ratio \(1/3\) of the two current widths. Opposite signs at the two nearby parameters persist for a fixed block uniformly over completions and \(p\). The integrated contributions per depth are of order \(t\) at the boundary and between \(ct e^{-C_I k\delta}\) and \(Ct e^{-c_I k\delta}\) above it, giving the claimed logarithmic and truncated geometric orders.
+
+The sampled grid densities are nonnegative submartingales. Integrating their maximal inequality through \(2^j\) levels gives the summable \(O(j^{-1-\tau/2})\) estimate. The \(1/3\)-translated grid allows passage to balls. The little-oh upper density bound yields infinite measure for the stated gauge by restricting to uniform small upper density. The strength exception may depend on the chart. For \(\delta>0\) the increasing squared norms of dyadic density approximations give the integrated upper \(L^2\) bound. The limiting normalized pair correlation is \(2\|f\|_2^2\), giving the matching lower order. Cauchy--Schwarz bounds the mean reciprocal support length only from above. Upper semicontinuity on the compact family with termination included yields (C3).
+
+\section{Graph dimensions at fixed parameters}
+
+This section checks (D20)--(D26) and the optimization at the end of §7 for the Gibbs input laws. It does not audit the separate extension to unrestricted stationary ergodic inputs in §8.
+
+For \(\lambda_0>\chi\), (D20) forces a common prefix through \((1-\zeta)N/\lambda_0\) at radius \(e^{-N}\). Rounding down, one may apply (D18) with \(m=(1-\zeta)N/\chi\). The lower exponent after decreasing \(\zeta\) is \((h-b)/\chi+b/\lambda_0\). When \(b=(h-\chi)_+\) this is exactly \(G(h/\lambda_0,\chi/\lambda_0)\). For \(\lambda_0\le\chi\), separation of the companion alone gives the claimed lower bound. The one-ball and long-rectangle covers match in both cases. For a general metric companion the bounded-depth exclusion in (D20) is understood on compact supports, where the cylinder diameter estimate and continuity exclude arbitrarily close partners at a fixed split. This is automatic in the chart and rank applications away from the null double-address set. For the support graph, the Gibbs choice at \(P(\phi+\beta(1)\psi_H)=0\) is valid when \(\beta(1)>0\), since \(h=\chi+\beta(1)\lambda_0\le\lambda_0\). The box cover uses all cylinders stopped in horizontal length. The statement is simultaneous for all charts as a dimension assertion, without needing one sample set good for every possible conditional decoder.
+
+For (D22), trial loss on prescribed signs vanishes. At free sites first fix a bounded continuous predictor with stationary loss within a given tolerance of \(b\), then approximate its log loss on the two-sided shift by a finite-window function. Boundary windows have sublinear total cardinality. The exponential deviation bounds for Gibbs free segments and the short-prefix estimate in \hyperref[ch:regularity]{R21} give the cumulative log loss uniformly in the cut depths. The conditional likelihood-ratio test and the cell-neighbor estimate permit a union over \(O(N^2)\) choices of \(k,m\). This avoids assuming that the sample-dependent stopping depths preserve the original Gibbs law. The deterministic guards ensure (D20) against the partners of the forced-block law, even though (D20) can fail against arbitrary partners close to an unusually long run.
+
+Putting \(q=F(x),\,\Lambda=1+L,\,M=x+\gamma L<\Lambda\), the two candidate upper rates are \(q/M\) and \(1+(q-M)/\Lambda\). For \(q\le x\le M\) the first wins and (D23) is exact. For \(q>x\) their respective differences from the second line of (D23) are
+
+\ResearchDisplay{}{%
+(q-x)(1/M-1/\Lambda),\qquad (M-x)(1/M-1/\Lambda).
+}
+
+This verifies (D24) and the sign of both differences. The uniform \(O(\epsilon^8)\) error uses both \(q-x=O(\epsilon^4)\) and \(\Lambda-M\le1-x=O(\epsilon^4)\). The first estimate does require bounded tilt in this regime. The derivative of \(q-x=\beta+(1-t)\beta'\) is \((1-t)\beta''\), and its values at sufficiently large fixed positive and negative tilts are negative by (D25)--(D26). This justifies the bounded-tilt restriction.
+
+\subsection{Why one must keep both crossing depths}
+
+When \(x<1\le M<\Lambda\), the coarser simultaneous estimates in (D23) could lose information. In the scale limit at one long free block followed by its prescribed run, the normalized free counts at the two stopping depths are the piecewise linear functions \(u,v\) following (D26). Since consecutive block sizes have unbounded ratios, no other run has comparable length along the chosen subsequence. Substitution in \([xv(y)+(q-x)u(y)]/y\) at the breakpoints gives
+
+\ResearchDisplay{}{%
+\begin{array}{c|cccc}
+       y&x&1&M&\Lambda\\ \hline
+\text{rate}&1+q-x&q&q/M&1+(q-M)/\Lambda .
+\end{array}
+}
+
+The rate is monotone or constant on intervening intervals and has limit \(1+q-x\) at either outer end. This proves exactness in that regime. In particular the last optimization can safely assume \(M<1\), which forces \(L=O(\epsilon^4)\) and \(a=1+O(\epsilon^4)\). Merely knowing \(M<\Lambda\) would not give this accuracy.
+
+\subsection{The sign at the entropy threshold}
+
+For the leading observable \(-\sum c_j z_0z_j\), independent fair signs make only repeated edges contribute to the variance, and only triangles contribute to the third cumulant. Ordering the three edges gives the factor six and the minus sign remains, so \(p_3=-6T\epsilon^6+O(\epsilon^8)\). The perturbation of the base potential from the fair law costs \(O(\epsilon^2)\) relative to these leading cumulants. The mean of the order-two term of \(\psi_H+\log2\) vanishes at the fair law, giving the \(O(\epsilon^4)\) directional-derivative correction needed in (D26).
+
+The positive comparison margin can be verified by elementary rational bounds. Using \(\log2<7/10\) and \(T\le K(K/3-1/30)^2\), the lower bounds for \(C/\log2-4T/B\) are
+
+\ResearchDisplay{}{%
+\frac{33391}{371665}\quad(K=2),\qquad
+        \frac{159769}{865585}\quad(K=3).
+}
+
+I checked the fractions by exact rational arithmetic. At \(t=2+\theta\epsilon^2\) the second-cumulant term in \((q-x)\log2\) contributes \(-B\theta\epsilon^6\) and the third contributes \(+4T\epsilon^6\), so \(p_1\le0\) implies \(t<2+\theta\epsilon^2\) wherever \(q>x\). In the last possible unresolved case \(M<1,\ x>a\), differentiating both candidate bounds at fixed \(a\) gives the two signs displayed in §7. They reduce to \(t-1-\gamma+O(\epsilon^4)<0\) by this strict margin. Lowering \(x\) slightly increases both candidate values and is allowed since the possible maximizing ratio is interior. This excludes that case even at \(p_1=0\).
+
+Thus the proof supports the exact whole-graph dimensions for every parameter, the whole level spectrum at and below the relevant entropy threshold, and exact levels \(a\ge b_*\) at all parameters. For remaining levels above threshold, the uniform eighth-order control in §7 is an error estimate. The almost-everywhere exact formula should be kept distinct from the fixed-parameter conclusions.

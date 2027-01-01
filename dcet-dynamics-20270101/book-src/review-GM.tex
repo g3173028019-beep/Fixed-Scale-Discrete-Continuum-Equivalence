@@ -1,0 +1,81 @@
+\clearpage\phantomsection\addcontentsline{toc}{part}{10  /  Further results and proof checks}
+\renewcommand{\partlabel}{10 / Further results and proof checks}
+\chapter{Audit of the graph germs and angular sets}\label{ch:review-GM}
+
+The arguments in \hyperref[ch:germ]{GM1--GM5} and \hyperref[ch:angular2]{AC--AB} hold under their stated assumptions. Two refinements are useful. The countable exceptional set in the prefix-rigidity argument of GM4--GM5 can be removed entirely. For AC--AB the precise symmetry group of the resulting metric set explains the distinction between a complete invariant up to isometry and an equivariant choice of a measurement on every copy of a manifold.
+
+\section{1. No exceptional parameters are needed in GM4--GM5}
+
+\textbf{Proposition.} For every sufficiently small positive parameter in the glued circle construction, distinct finite words give nonproportional midpoint states from the unit prior. Consequently the upper rigidity conclusion of GM5 holds at every such parameter, and every increasing \(C^2\) patch correspondence acts identically on the graph.
+
+Use the notation of (Gm7)--(Gm9). The extremal constant histories have densities
+
+\ResearchDisplay{}{%
+v_\pm=S\pm\delta\cos x,\qquad S-1=O(\delta^2),
+\qquad e=\sqrt2\cos x .
+}
+
+The mean-one density \(1\), corresponding to the empty past, lies \textbf{strictly between} these two densities in the very same cone as in GM4. In the scaled centered space the two differences are
+
+\ResearchDisplay{}{%
+\frac{v_+-1}{\delta}=\frac{e}{\sqrt2}+\frac{S-1}{\delta},
+\qquad
+        \frac{1-v_-}{\delta}=\frac{e}{\sqrt2}-\frac{S-1}{\delta}.
+}
+
+The second summand in each is transverse to \(e\) by half-period symmetry, with norm \(O(\delta)\). Enlarge the fixed cone constant before choosing the small parameter range. Both differences have strictly positive first coordinate, and the cone estimate preserves strict positivity under every finite sequence of common updates. The forecast functional is strictly increasing on these differences.
+
+For a chronological word \(w\), its density from the unit prior therefore gives a forecast strictly inside \(P(I_{\operatorname{rev} w})\). The two one-digit intervals meet exactly at \(1/2\). Indeed \(F_+v_-=F_-v_+\) has a half-period invariant density because \(p_+v_-=(S^2-h^2)/(2S)\), while \(p_+-1/2\) changes sign under that translation. The unit prior likewise has forecast \(1/2\). Thus two finite densities cannot coincide if the last digits differ, or if exactly one word is empty. If the last digits agree, cancel the common map \(F_i\): injective heat recovers the normalized likelihood product, and strict positivity of the likelihood and unit integral recover its input. Repeating these cancellations proves the assertion about finite densities.
+
+Proportional midpoint vectors would give equal densities after applying \(K_r^{1/2}\) and normalizing. A constant ratio \(g_v/g_w\) would give proportional midpoint vectors by testing all finite continuations, as in GM4. Both are therefore impossible for distinct words throughout the small positive parameter range. The remaining upper-bound proof of GM5 uses just this nonconstancy. In particular the alternating-orbit cutoff applies to \textbf{every} nontrivial replacement in this range. This argument uses a comparison with the two constant histories and does not require the empty prior to equal the density at the dyadic seam.
+
+\section{2. Graph-germ proof checks}
+
+\textbf{GM1.} In the first rescaling, density in dyadic cylinders transfers to large relative measure in the unit interval by both inequalities of (Gm1). A common interior frequency above \(3/4\) for the two generic orbits yields arbitrarily many simultaneous visits. The small common subinterval of the rescaled images supplies a uniform positive mass on the target, while the fixed source subinterval has positive mass by full support. Hence the two original cylinder masses are comparable before passage to the limit. The limiting comparison on intervals passes to Borel sets by nonatomicity and regularity. In the second rescaling no differentiability at a point typical for the singular measure is being presumed. Ordinary length-a.e. differentiability applies to the map after obtaining a comparison on an interval. At a dyadic point the same argument works with a one-sided enclosing cell. The affine intercept and slope conclusions use mixing of both normalized restrictions and triviality of the rotation groups. Local translations by sufficiently small dyadic offsets are allowed by finite prefix replacements. Applying this also to the inverse shows that the slope and its reciprocal are dyadic rationals, hence the slope is \(2^k\).
+
+\textbf{Axis interchange and GM2.} In (Gm2) the two pushforwards have the required opposite roles. \(H_*dx\) is locally comparable to \(\nu\) and \(H_*\mu\) to length. Thus the derivative lattice for \(B_i\) transfers to \(\mu\)-typical inputs even though the transfer \(W\) in (Gm3) need only be measurable. The twisted transfer operator contracts \(L^1(\mu)\). Its depth-\(m\) iterates on bounded depth-\(m\) cylinder functions have common modulus bounded by a constant times the tail sum of the log variations. This follows by comparing one prefixed word at a time, then summing its positive conditional weights. Uniform compactness gives a continuous circle-valued version of \(R\). After the clopen lift, the recursion for \(2^{-\beta}\) forces finite memory by the ratio squeeze. The contradiction uses infinite memory of the nonconstant heat law.
+
+The strict two-point derivative in (Gm4) controls nearby derivatives on both positive-length tangent types. The diagonal or anti-diagonal alternatives follow because a bi-Lipschitz increasing parameter change has speeds bounded above and away from zero. The group assertion has a separate justification. On the complement of the specified exceptional sets the differential is a relative Baire-one map, locally a pointwise limit of continuous difference quotients. That complement on the rectifiable arc is a dense \(G_\delta\) of full length. At a relative continuity point both tangent types still occur arbitrarily near it outside the discarded set, and the chain rule gives the required fixed local assignment of axes. Ordinary differentiability at an isolated point of an arbitrary parametrization would not give this control.
+
+\textbf{GM3.} The order-two seam test follows from the crossing pairs in a log conditional ratio. The first differing coefficient of two reversed digit polynomials has magnitude four when both digits are present, or two after one word has ended. The entire subsequent tail is bounded by that same magnitude times \(r/(1-r)\) relative to its position. Thus the condition \(r<1/2\) works also for unequal lengths. The second factor in (Gm6) changes by \(4(1-2r)/(1-r)\) up to sign across the two seam codes. The positive top spectral projection gives analytic dependence for these eventually constant tails, so the nonzero witness excludes a null analytic set in the positive finite-band sensor domain. Countably many word pairs suffice.
+
+\textbf{GM4.} The differential for (Gm7) on the centered continuous functions and the scalar parameter is invertible because heat has a strict sup-norm contraction there, by its positive minimum. The normalized mean equation gives \(r=1/2+\delta^2/4+O(\delta^4)\). In the constant-plus derivative the first transverse coefficient is \((1/32)/(1/2-1/16)=1/14\). The first-coordinate factor is therefore
+
+\ResearchDisplay{}{%
+q=1/2+\delta^2(1/56-1/2)+O(\delta^3)
+   =1/2-27\delta^2/56+O(\delta^3).
+}
+
+The order and exact dyadic identifications follow by applying the common cone on both sides of (Gm8). For the singularity proof, keeping the suffix length \(j\) fixed before shrinking the outer cylinder is essential. The lower ratios at a point of positive finite derivative would approach \(2^{-j}\) for \(P\), or be bounded below by a fixed multiple of \(r^j\) for \(P\circ F_\mu^{-1}\), contradicting the upper bound \(Cq^j\) for sufficiently large fixed \(j\). The \(C^2\) argument uses singularity in the second coordinate as well as the first. The nonconstancy input is strengthened in §1 above.
+
+\textbf{GM5.} Uniform product bounds for the widths and masses imply a bounded error between their logs and the repetition rates by applying subadditivity in both directions. This includes equality in the Hölder threshold. Stopping at prescribed graph-coordinate width works because both horizontal lengths and vertical masses have a uniform child-to-parent lower bound. The jet estimates for extension are precisely the finite-dimensional derivative and value inequalities in \href{https://arxiv.org/pdf/1912.13317\#page=1}{Azagra--Mudarra, (1.2)} with modulus \(t^\alpha\). The inverse map is locally of the same class by invertibility of the derivative. For the converse the signed secant quotients in (Gm12) have uniformly vanishing oscillation on deep cylinders. Telescoping on one cylinder with nonzero endpoint quotient gives a deep cylinder where all secants have a positive absolute lower bound. Product estimates then propagate the necessary bound from its descendants to every suffix.
+
+The second-order slope in (Gm14) gives the log correction \(A_{1/8}/4-A_{1/2}\). The increment of \(r\) cancels the constant normalization term. At the alternating orbit \(G(-1)=-11/36\), and
+
+\ResearchDisplay{}{%
+\min_{[-1,1]}G'(x)\ \ge\ 2/27-18/343>0 .
+}
+
+For a word with fraction \(\eta\) of adjacent agreements this gives an excess at least \(2\eta(2/27-18/343)\) in the mean of \(G\). The complement-invariant variation bound makes the corresponding remainder difference \(O(\delta^4\eta)\). This factor of \(\eta\) is what handles arbitrarily long almost-alternating periods. On the alternating orbit the denominator per digit is \(\log 2\), while it never exceeds \(\log 2\) elsewhere. Thus the orbit, coefficient and endpoint inclusion in (Gm13) are consistent.
+
+\section{3. The angular estimates and the meaning of a canonical choice}
+
+\textbf{AC and AB.} Read the ordered eigenframes as real \(L^2\)-orthonormal frames for normalized volume, and all static distances and gradient products in the metric \(g/t\), as fixed at the start of \hyperref[ch:angular2]{AC}. Orthogonality of the cosine columns in (AC4) gives the unit simplex and the coefficient bound \(\sqrt{2/b}\). The propagated tail in (AC5) therefore costs at most \(0.01\). Equation (AC7) follows by projecting onto constants after the midpoint update. Its error estimate applies along the orbit from zero by comparison to the affine iterates. It does not require the whole radius-two ball to map into itself. The accessible centered states are within \(0.013\) of their newest simplex vector. The additional unit normalization costs less than \(0.001\epsilon\) in chord distance. Consequently equal-branch distances are below half the global chord diameter, and different-branch distances are above it.
+
+The derivative error \(5\epsilon F\) is at most \(0.005\min(1-r,s-q)\). Thus the centered-band cone is strictly preserved with lower projected factor \(s/2\) and upper factor \(r+5\epsilon F<1\). Separation at every depth and the mass and cover bounds in (AC11) follow. For AB the same estimates use the sum of propagated norms of the single cap vector. Its negative has the same norm estimates and their separation is two. The cap of radius \((1-r)/1000\) satisfies (AC12) since \(s<1/1000\). The conic exceptional set for gradient separation remains null after the finite-dimensional inverse square root, and on every positive-area subcap after restriction to the sphere. Each \(d_j\) is continuous by minimization over a fixed compact set of pairs. The union bound on the rejected subsets is at most \(1/4\), so the compact set used for lexicographic selection is nonempty.
+
+For reconstruction, the \hyperref[ch:angular-set]{image lemma} applies to positive self-adjoint midpoint operators with strictly positive pairings on the dense spanning set. It fixes the projective branch maps given their image pieces. The equal marginal convention is part of both constructions and is exactly what is used by \hyperref[ch:multiplicity]{(M5)} to fix their scales. In AC the likelihood tuple embeds the manifold. In AB the tuple of gradient expressions separates by construction. In each case the recovered law therefore identifies the smooth metric and the sensor tuple up to isometry and a common permutation. No general equal-marginal claim for unspecified measurements is needed.
+
+\textbf{Why the frame rule suffices.} The successive minima on the compact frame space give equality of all monomial integrals in the values and gradient products. Polynomial approximation and full support give identical compact joint images. The embedding and the cometric entries then give an isometry carrying the ordered frames to one another. Stabilization of the polynomial ideals of differences justifies the existence of a finite determining initial list for that manifold. The list length is unspecified. In AB the additional countable cap constraints are also invariant under transport by any such isometry. This proves well-definedness of the output \emph{isometry class}.
+
+\textbf{Exact symmetry group.} For a selected family of likelihoods \(a=(a_i)_{i=1}^m\) in AC or AB, let \(\operatorname{Isom}(M;\{a_i\})\) be the subgroup of source isometries permuting that family. Write \(p(w)\) for the corresponding law. There are natural group identifications
+
+\ResearchDisplay{}{%
+\operatorname{Isom}(X)
+\ \cong\ \{\tau\in S_m:p(\tau w)=p(w)\ \text{for every word }w\}
+\ \cong\ \operatorname{Isom}(M;\{a_i\}) .
+}
+
+Indeed a metric self-isometry permutes the half-diameter pieces and conjugates the recovered branches by the image lemma. Its action on the full shift is therefore the same permutation on every digit. A map acting trivially on the pieces fixes every infinite address. Equal-marginal recovery makes the induced permutation preserve all word probabilities. Conversely, a law-preserving permutation gives an isometry directly from (AC1). Such a permutation is realized on the source by the reconstruction argument applied to the original and permuted tuples, using the embedding for AC and the separating gradient algebra for AB. The realizing isometry is unique since fixing every likelihood fixes all the separating functions. Conversely a source isometry permuting the family preserves the word law by heat equivariance. One may use inverse pullback for the actions on functions to keep the group convention consistent.
+
+Thus the output has a \textbf{finite} isometry group even on a homogeneous source with a continuous transitive isometry group. The selection identifies isometric inputs with isometric outputs and distinguishes nonisometric inputs. It does not retain the entire group of source automorphisms. A faithful assignment of all isometries to output isometries would be impossible on a round sphere or a flat torus by the finite-group bound alone. Requiring the chosen finite likelihood family itself to be preserved by all source isometries would also force every likelihood to be constant on connected transitive orbits. This is the precise scope of naturality for these constructions.

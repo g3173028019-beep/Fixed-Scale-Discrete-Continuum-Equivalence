@@ -1,0 +1,141 @@
+\documentclass[11pt,oneside,a4paper]{book}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{adjustbox,booktabs,array,longtable,calc,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={DCET / Fractals and chaos. Dynamics from fractal functions},pdfauthor={Fixed-scale mathematics project},bookmarksdepth=1]{hyperref}
+\usepackage{bookmark}
+\usepackage{fix-cm}
+\newcounter{none}
+\usepackage{xurl}
+\DeclareUnicodeCharacter{2032}{\ensuremath{{}^{\prime}}}
+\newcommand{\partlabel}{Research notes}
+\newcommand{\bookpage}{\fancyhf{}\fancyhead[L]{\sffamily\small\color{accent}DCET / Fractals and chaos}\fancyhead[R]{\sffamily\small\color{ink}Fixed-scale equivalence}\fancyfoot[L]{\sffamily\footnotesize\color{ink}\partlabel}\fancyfoot[R]{\sffamily\small\color{accent}\thepage}}
+\pagestyle{fancy}\bookpage
+\fancypagestyle{plain}{\bookpage}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .1em minus .09em}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlist{nosep,leftmargin=1.9em}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{3em}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\LARGE}{\sffamily\color{accent}\normalsize CHAPTER \thechapter}{.35em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{.6em}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{\raggedright}
+\titlespacing*{\section}{0pt}{.98em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.8em}{.16em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\ResearchDisplay}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{.1em}\noindent%
+\if\relax\detokenize{#1}\relax
+\makebox[\linewidth][c]{\adjustbox{max width=.994\linewidth}{\(\displaystyle #2\)}}%
+\else\makebox[.882\linewidth][c]{\adjustbox{max width=.875\linewidth}{\(\displaystyle #2\)}}\hfill\makebox[.116\linewidth][r]{\footnotesize(#1)}%
+\fi\par\endgroup}
+\makeatletter
+\renewcommand{\numberline}[1]{\hb@xt@3.15em{#1\hfil}}
+\makeatother
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}\begin{titlepage}\thispagestyle{empty}
+\vspace*{1.2em}
+{\sffamily\bfseries\color{accent}DCET \hfill RESEARCH NOTES \quad / \quad 1 JANUARY 2027\par}
+\vspace{1.1em}\hrule
+\vspace{3.3em}
+{\sffamily\bfseries\fontsize{31}{36}\selectfont\color{ink}Dynamics from\\fractal functions\par}
+\vspace{1.4em}
+{\Large\itshape How much of a dynamical system can one recover from a graph?\par}
+\vspace{2.6em}
+{\large On a smooth compact manifold, the dimension of a joint graph can detect positive entropy. A single real response suffices. In four dimensions, four readings of that response can detect chaos that three readings miss.\par}
+\vspace{2em}
+{\sffamily\bfseries\color{accent}THE INVERSE QUESTION\par}
+An open patch of a binary distribution graph can recover the law that generated it. For a separating heat observation it recovers the minimal Riemannian manifold in sampling units. The graph itself has dimension one.
+\vspace{1.8em}
+
+{\sffamily\bfseries\color{accent}THE COST OF SYMMETRY\par}
+Removing detailed balance changes the exact placement problem. On the square four-torus a directed chain can realize all positive-gap words in four coordinates. The required displacement diverges when the allowed time asymmetry tends to zero.
+\vspace{1.8em}
+
+{\sffamily\bfseries\color{accent}THE METRIC QUESTION\par}
+If a continuous map is Lipschitz in any compatible metric of finite Hausdorff dimension, the optimal dimension--Lipschitz entropy bound is exact. The infimum of the eligible Hausdorff dimensions is an integer determined by finite orbit tests.
+\vfill
+{\small\color{ink}Research proofs. The introductory synthesis explains the assumptions and the relations among chapters. Local theorem numbers restart within chapters. The Markdown originals preserve links to the December editions. Internal checks are included separately.\par}
+\end{titlepage}\hypersetup{pageanchor=true}
+\tableofcontents
+\mainmatter
+
+\input{book-src/readings}
+\input{book-src/phase}
+\input{book-src/review-P}
+\input{book-src/scalar-resolvent}
+\input{book-src/discount}
+\input{book-src/autonomous}
+\input{book-src/review-SR}
+\input{book-src/weierstrass}
+\input{book-src/entropy3}
+\input{book-src/interval}
+\input{book-src/review-interval}
+\input{book-src/topological}
+\input{book-src/light}
+\input{book-src/counter}
+\input{book-src/review-counter}
+\input{book-src/finite-smooth}
+\input{book-src/common}
+\input{book-src/countable}
+\input{book-src/curve}
+\input{book-src/arc}
+\input{book-src/germ}
+\input{book-src/inverse}
+\input{book-src/inverse2}
+\input{book-src/inverse3}
+\input{book-src/multiplicity}
+\input{book-src/angular-set}
+\input{book-src/angular2}
+\input{book-src/rigidity}
+\input{book-src/affine}
+\input{book-src/regularity}
+\input{book-src/regularity2}
+\input{book-src/interior}
+\input{book-src/interior2}
+\input{book-src/critical}
+\input{book-src/critical2}
+\input{book-src/entropy}
+\input{book-src/entropy2}
+\input{book-src/hidden}
+\input{book-src/directed}
+\input{book-src/directed2}
+\input{book-src/geometry}
+\input{book-src/geometry2}
+\input{book-src/review-AC}
+\input{book-src/geometry3}
+\input{book-src/construction}
+\input{book-src/construction2}
+\input{book-src/review-light}
+\input{book-src/review-RL}
+\input{book-src/review-FS}
+\input{book-src/trace}
+\input{book-src/stable}
+\input{book-src/review-trace}
+\input{book-src/review-GM}
+\input{book-src/review-H}
+\input{book-src/review-L}
+\input{book-src/review-S}
+\input{book-src/review-U}
+\input{book-src/review-WA}
+\input{book-src/review-affine}
+\input{book-src/review-arc}
+\input{book-src/review-critical}
+\input{book-src/review-discount}
+\input{book-src/review-entropy2}
+\input{book-src/review-graphs}
+\input{book-src/review-interior2}
+\input{book-src/review-readings}
+\input{book-src/review-sumset}
+\end{document}

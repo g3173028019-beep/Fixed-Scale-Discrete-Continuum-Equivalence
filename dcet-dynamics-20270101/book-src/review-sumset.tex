@@ -1,0 +1,211 @@
+\chapter{Independent check of the moving-chart dimension argument}\label{ch:review-sumset}
+
+The argument in \hyperref[ch:critical2]{critical2.md} gives the stated alternatives at every parameter in the small cosine window. In particular the sumset gain in Section 4 applies to one rounded conditional fiber, with the displacement between charts tending to zero. No uniform rate of convergence to local dimension over all charts is needed. Below I verify the geometric and measure-theoretic dependencies, give a second proof of the precise sumset input, and check the passage to each prescribed initial chart.
+
+\section{1. Geometry used before taking conditional measures}
+
+All constants may depend on the fixed positive strength. Terms that are small as the strength decreases are used only to choose the original window. The later variable resolution \(2^{-n}\) does not change the experiment.
+
+On either newest-sign piece, \hyperref[ch:critical]{the invariant cone (C25)} gives \(\epsilon\|H_{\ge3}\|\le\|P_2 H\|/4\) for every secant \(H\), including after arbitrarily many common signs. In particular the full state and the first two coefficients are bi-Lipschitz on each piece. For the thin-direction lower bound in (D3) there are two genuinely different cases.
+
+\begin{itemize}
+\tightlist
+\item
+  If the ordered displacement at the inner split is greater than \(K\epsilon^4\), the bounded normalized first-coordinate functional sees at least half of it for large fixed \(K\). This follows from \textit{T3--T6}, since the contribution from the two inner endpoints is \(O(\epsilon^4)\), and the remaining transverse contribution is \(O(\epsilon^2)\) times the ordered displacement. The scale \(a_w\) dominates \(B_w\).
+\item
+  In the other case the second initial difference is \(O(\epsilon^5)\), while the third is \(4C\epsilon^2+O(\epsilon^4)\). The \textit{exterior-square computation} pairs \(e_1\wedge H\) with the normalized adjoint of the first two-coordinate area. Its entry \(13\) has modulus \(\asymp\epsilon\), since the common word is nonempty and the geometric ratio \(r^5<1/2\) prevents cancellation. All terms except this one are \(O(\epsilon^5)\). Only the conversion in the earlier proof from an area to the \textbf{second coordinate alone} needed identical first forecasts. Here the determinant itself gives a lower bound on the norm after dividing by \(\|DF_w e_1\|\). The exact projective secant factor is bounded above and away from zero.
+\end{itemize}
+
+The thin-cylinder upper estimate and the uniformly nonvanishing chart derivative in the long direction then yield (D3). In particular different inputs within the chosen piece give different states. Across opposite newest signs, if the first coordinate vanishes in the difference then the nonzero third-coordinate estimate at the inner endpoints rules out a coincident state. No such global injectivity for the first \emph{two} coefficients is needed.
+
+For (D4), use the modified denominator \(\beta_p\) of \hyperref[ch:interior]{the cross-ratio argument}. At a common \(P=G_p\) value, \(|H_1|\le C\epsilon\|P_2H\|\), by the sizes \(O(\epsilon),O(\epsilon^2)\) of the second and higher transverse coefficients of \(u_p\) and the cone. In the divided difference of the two charts the possible loss from the high coordinates is at most
+
+\ResearchDisplay{}{%
+(2\epsilon+C\epsilon^2)\|H_{\ge3}\|
+                  \le(1/2+O(\epsilon))\|P_2H\|.
+}
+
+The denominator error is \(O(\epsilon^3\|H\|)=O(\epsilon^2\|P_2H\|)\). This leaves a fixed positive part of the second-coordinate term. The divided differences are uniformly Lipschitz on the whole bounded state region, including across different fibers, by direct subtraction of the fractions and the pullback bounds. Thus the lower bound along a fiber and the upper bound between fibers hold with constants independent of the new chart \(q\). The latter bound is required in the last count of (D15).
+
+\section{2. The information and dimension identities}
+
+Bounded distortion of a Hölder Gibbs law gives uniform comparability of the conditional future measures \(\nu_p\) with \(\nu\) by conditioning first on finite preceding words and then taking limits. The exact normalized chart restriction implies that once the first sign is given, the pair of updated history and residual scalar value is determined. This gives the shifted posterior product (D5) by the chain rule. If \(b=0\) the first posterior is a point mass almost surely, and iteration really does give a single code. This argument uses the stationary joint distribution of preceding histories and inputs.
+
+For the finite-radius identity (D7) each restricted step costs its first-symbol probability \(q_i\), and each unrestricted step costs \(q_i/g_s\). The restricted depth \(k\) therefore removes exactly the first \(k\) log-ratio terms. For a component submeasure, the bad set where its centered ball mass ratio is below \(e^{-u}\) has component mass \(O(e^{-u})\), by selecting intervals of bounded overlap and summing total masses. This bound is uniform in the history. Thus the supremum of the negative logs has an integrable majorant, and the small-radius differentiation error tends to zero also in \(L^1\). The lag-\(M\) bound in (D7) uses one such majorant for \textbf{all} terms at least \(M\) steps from the end. The last \(M\) terms divided by \(n\) tend to zero by summability of the tails of an integrable random variable at linearly growing thresholds. Partial sums with errors \(o(j)\) have maximum error \(o(n)\) through \(n\). This supplies the uniformity needed at random \(k,n\).
+
+At state resolution \(e^{-L}\) the first crossing depths are \(k=L/\chi_2+o(L)\) and \(n=L/\chi+o(L)\). On a newest-sign piece, (D3) and uniform bounded distortion change the two depths by at most a fixed additive constant when replacing a state ball by a prefix together with a scalar ball. The resulting information is \(n(h-b)+kb+o(L)\). On an exact scalar fiber the first term is absent and the information is given by (D5). These computations give the three dimensions \(d=(h-b)/\chi,\ f=b/\chi_2,\ d+f\) before any sumset growth. Conditioning on a fixed sign or changing to comparable inputs preserves these almost-sure conclusions by the corresponding normalized conditional density. For a two-piece planar mixture use differentiation of the component measures relative to their sum.
+
+\section{3. Checking the external sumset input}
+
+\href{https://arxiv.org/pdf/2503.21923\#page=20}{Wu, Theorem 4.7, page 20} has the hypotheses and conclusion of (D8)--(D9), including the probability threshold \(1/2\), the fraction \(1-\gamma/2\) \textbf{at each selected grid point}, and the freedom to choose different \(B_a\) inside a common \(B\). Here is an alternative derivation for the interior dyadic grid used in the application. It replaces regularization of the translation set by a relative-entropy estimate. All entropies in this section use base two.
+
+Suppose the conclusion fails for arbitrarily small gains and arbitrarily large \(n\). Take a sequence with \(n\to\infty\) and gain tending to zero. Denote the mesh-\(2^{-n}\) translation measure by \(\eta\). Discard points of weight less than \(2^{-2n}\), losing \(O(2^{-n})\) mass. Sorting the rest of \(A\) into dyadic weight ranges gives \(A_0\subset A\) of mass at least \(c/n\) with all point weights within a factor two. Apply the \href{https://arxiv.org/pdf/2503.21923\#page=20}{asymmetric Balog--Szemerédi--Gowers theorem in Wu, Theorem 4.8} with the \textbf{first} set \(B\), second set \(A_0\), graph \((b,a)\) for \(b\in B_a\), and scale \(2^{n+1}\). The graph density is at least \(2^{-o(n)}\), its restricted sums number at most \(2^{o(n)}|B|\), and \(|B|\le 2^{n+1}|A_0|\). By passing to a diagonal subsequence we obtain \(A'\subset A_0,\ B'\subset B\) with
+
+\ResearchDisplay{}{%
+|A'|\ge 2^{-o(n)}|A_0|,\qquad
+       |B'|\ge 2^{-o(n)}|B|,\qquad
+       |A'+B'|\le 2^{o(n)}|B'|.
+}
+
+Indeed for each desired loss tending to zero take a sufficiently late input meeting the corresponding density, sum and scale thresholds.
+
+Let \(\sigma,\tau\) be uniform on \(A',B'\) respectively. Then
+
+\ResearchDisplay{RS1}{%
+D_2(\sigma\Vert\eta)\le\log_2\frac{2|A_0|}{\eta(A_0)|A'|}=o(n),
+\qquad
+   H(\tau*\sigma,\mathcal D_n)\le H(\tau,\mathcal D_n)+o(n).
+}
+
+The second relation uses distinct mesh points in distinct cells, so \(H(\tau,\mathcal D_n)=\log_2|B'|\le(1-\gamma)n\). Let \(m=\max(2,\ell)\). Apply \href{https://arxiv.org/pdf/1212.1873\#page=28}{Hochman\textquotesingle s inverse theorem, Theorem 4.11} at both block lengths \(m\), with the same small parameter \(\kappa>0\). Apart from \(\kappa n+O(1)\) levels, we obtain two classes of levels, with the following alternatives.
+
+\begin{itemize}
+\tightlist
+\item
+  At a level in the first class, a \(\tau\)-sample sees conditional entropy of its next \(m\) dyadic digits at least \((1-\kappa)m\), with probability at least \(1-\kappa\).
+\item
+  At a level in the second class, a \(\sigma\)-sample sees conditional entropy of the next \(m\) digits at most \(\kappa m\), with probability at least \(1-\kappa\). This uses \href{https://arxiv.org/pdf/1212.1873\#page=20}{the entropy definition of atomicity}.
+\end{itemize}
+
+Discarding \(O(m)\) endpoint levels, the sum over levels of expected \(m\)-digit conditional entropies for \(\tau\) is at most \(mH(\tau,\mathcal D_n)\) by the chain rule. The first class therefore has at most \((1-\gamma)n/(1-\kappa)^2\) levels. Fix \(\kappa\) small enough that the second has at least \(3\gamma n/4\) levels for large \(n\), and that \((1-\kappa)2^{-\kappa m}>7/8\).
+
+For level \(k\), write \(\sigma_{k,x}\) and \(\eta_{k,x}\) for the conditional distributions of the next \(m\) digits inside the level-\(k\) cell containing \(x\). On a second-class level the expected \(\sigma\)-probability of drawing a heaviest child, using these \(m\) digits and breaking ties consistently, is at least \((1-\kappa)2^{-\kappa m}\). More precisely this bound counts draws from parents with entropy at most \(\kappa m\), where the largest probability is at least \(2^{-\kappa m}\). By the relative-entropy chain rule and Pinsker,
+
+\ResearchDisplay{RS2}{%
+\sum_{k=1}^{n-m}\int
+        \|\sigma_{k,x}-\eta_{k,x}\|_{\rm TV}^{\,2}\,d\sigma(x)
+              \le \tfrac{\log_e 2}{2}\,m D_2(\sigma\Vert\eta)=o(n).
+}
+
+Each one-digit divergence occurs at most \(m\) times. Except for a total \(o(n)\) of level--sample mass, the conditional total variation is below \(1/4\). At every counted draw remaining, its \(\eta\)-conditional \(m\)-digit mass is strictly greater than \(1/2\), hence so is its \(\ell\)-digit mass. This is a failure of (D8)\textquotesingle s doubling inequality. Averaging over \(\sigma\), the number of failures exceeds
+
+\ResearchDisplay{}{%
+\tfrac78\,\tfrac{3\gamma}4 n-o(n)
+                           >\tfrac\gamma2 n .
+}
+
+Every point of the support belongs to \(A\), where at most \(\gamma n/2\) failures are allowed. This contradiction gives the required uniform gain for fixed \(\gamma,\ell\). The argument uses only the two cited inverse and additive-combinatorial inputs, without relying on the intermediate scale counts in Wu\textquotesingle s proof of Theorem 4.7.
+
+\section{4. Uniformity of the moving-chart argument}
+
+Assume \(f>0\) and \(d<1\), restricting the reference law to the newest-plus piece. The use of one fixed planar reference measure \(\mu\) is legitimate by Section 2. For two distinct good charts \(P,Q\), the restriction of \(Q\) to a \(P\)-fiber is bi-Lipschitz with lower constant proportional to the nonzero chart displacement \(|t|\). For this step alone, no bound uniform in \(|t|\) is necessary. A full \(Q_*\mu\)-measure Borel set of dimension \(d\) pulls back to a set of full conditional measure on almost every \(P\)-fiber. By that lower constant, \(d\ge f>0\). This supplies the strict positivity needed in (D11).
+
+The following order of choices avoids a dependence of the sumset gain on the pair of charts.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Fix \(\gamma=(1-d)/2\) and the scaling \(L\) using the global bounds for \(P\) and \((Q-P)/t\). The rescaled fiber map has two-sided constants independent of the approaching chart. The constants in the conversion between depths and dyadic scales are now fixed.
+\item
+  By (D5), at a sampled point the conditional mass of its length-\(m\) prefix tends to zero since \(b>0\). Fix a threshold sufficiently below \(1/4\) to absorb the bounded change of input law. Choose one \(m\) so that the probability of exceeding this threshold is arbitrarily small. This is an expectation over the stationary pair of history and input. Ergodicity gives the same small frequency of failures for ratios of successive prefix masses \(m\) digits apart. Conditioning on the first sign cancels from those ratios once the shorter depth is at least one. Thus the good test can be imposed at a fixed typical \(p\) on the reference samples without any dependence on \(q\).
+\item
+  For a fiber distance comparable to \(\exp S_j\xi\), the first \(j\) crossing a given dyadic scale grows at most linearly in the scale index. A given \(j\) occurs a bounded number of times because \(-\xi\) is bounded. The positive lower bound for \(-\xi\) controls the total number of starts. Hence one may make the fraction of bad scale indices smaller than \(\gamma/16\) by the preceding choice of \(m\). Since the crossing overshoot is bounded, a single sufficiently large \(\ell_1\) puts the smaller ball of (D10) inside the longer prefix while the larger ball contains the shorter prefix. This converts the conditional mass ratio to the required ball ratio at all good indices.
+\item
+  The translation by \(u\) is chosen \textbf{after} choosing a fiber, and may depend on that fiber and \(n\). Only \(\ell_0\) must be fixed beforehand. A uniform \(u\) in the indicated interval puts a fixed point within \(2^{-k-\ell_0}\) of a level-\(k\) boundary with probability \(O(2^{-\ell_0})\), uniformly in \(k\). Fubini followed by Markov gives the small exceptional fiber mass in Section 4.1 of the main proof. The ball and boundary tests each discard at most \(\gamma n/16\) indices. Including the end indices, the number discarded is at most \(\gamma n/8+O(\ell_0+\ell_1)<\gamma n/2\) for large \(n\). Rounding down preserves every dyadic ancestor through level \(n\), with the half-open convention. Thus each chosen representative gives a valid rounded translation. Distinct representatives that round to the same point need only one test, and their rounding does not subtract any mass from the image probability.
+\item
+  Now \(\ell=\ell_0+\ell_1\) is fixed, so the sumset gain \(\delta\) can be chosen before the dimension error \(\eta\). The good marginal test can be made valid below a common threshold on more than \(0.999\) of the reference law for every chart in one positive-measure set. Its existence follows from exact dimensionality and monotonicity of the good sets in the threshold. The nonatomic chart law allows a good accumulation point \(p\) in this set and a sequence \(q\to p\) in it. Conditional and spreading estimates are only needed at \(p\). The marginal estimates for \(P,Q\) are the only ones requiring the common threshold across charts.
+\end{enumerate}
+
+For each resulting \(n\) the exceptional cell estimate in (D14) is independent of the moving \(q\). Indeed summing the masses of all bounded neighbor lists costs only a dimensional factor. Cells where that sum exceeds \(2^{n\eta/2}\) times the cell mass have total mass \(O(2^{-n\eta/2})\). A typical centered ball has mass at least \(r_0^{d+f+\eta/2}\). Removing the cells with less than half their mass in the pair-dependent good set costs at most twice its exceptional mass. This leaves enough reference mass for the choice of a single fiber and the subsequent translation. One does not need convergence on every point of every moving fiber.
+
+\section{5. Rechecking all three cardinalities}
+
+Set \(r_0=2^{-n}\asymp |t|\). The unscaled projections of the good points all lie in an interval of length \(O(r_0)\). A maximal \(r_0^2\)-separated subcollection has disjoint smaller balls, each of mass at least \(c r_0^{2d+2\eta}\). Their union has mass at most \(C r_0^{d-\eta}\) using any such good center. Thus both projections meet at most \(C r_0^{-d-3\eta}\) mesh intervals of width comparable to \(r_0^2\). For \(P\) these are the rescaled bins of \(B\). For \(Q\) the difference between the scaled value and the corresponding grid sum is \(O(r_0)\): the change of \(D_{p,q}\) from the representative to any point in its cell costs \(O(r_0)\), and the two roundings cost at most \(2r_0\). This gives the first and third upper bounds in (D15) after allowing fixed constants.
+
+For the opposite count, a single \(P\)-bin has marginal mass at most \(C r_0^{2d-2\eta}\). The relevant slice in the cell of the representative has conditional mass at most \(C r_0^{f-\eta}\). This follows for almost every conditioning value from (D13) at any one good point of that slice. No measurable choice of such a point is needed since the bound is independent of it. The product bound for the mass of each bin in that cell is therefore \(C r_0^{2d+f-3\eta}\). Against the lower cell mass \(\tfrac12 r_0^{d+f+\eta}\), this requires at least \(c r_0^{-d+4\eta}\) bins. The conditional dimension has canceled. For large \(n\) these bounds imply (D15) and (D11) gives the contradiction to (D9). The scale sign can be chosen either way because all rescalings use the same signed \(t\).
+
+This proves the alternative \(f=0\) or \(d=1\). In the first case \(b=0\) and \(h\le\chi\). In the second \(b=h-\chi\). The cases agree at equality.
+
+\section{6. Prescribed charts and later consequences}
+
+The trial decoder of (D17) uses only the previously exposed word and the coarse cell in the prescribed chart. The inverse affine errors are uniformly \(o(1)\) up to depth \((1-\zeta)N/\chi\), since \(W_j=e^{-\chi j+o(j)}\) and the maximum of those errors in the exponent is \(o(N)\). A stationary comparison history and the artificial extension share \(j\) leading digits at step \(j\), and the chart functions converge uniformly in this comparison. Thus the cumulative continuous log-loss difference is \(o(N)\). Conditional on any given prefix and observed cell, the trial word weights sum to one even if the artificial trial states lie off the actual support. This permits the likelihood-ratio inequality and its summable union over all \(O(N^2)\) depth pairs. The neighboring-cell comparison takes place inside each prefix\textquotesingle s own submeasure, then sums over the partition of prefixes. It gives (D18) for balls, with no factor exponential in the prefix length.
+
+At \(k=0\), (D18) and the elementary cylinder upper bound prove (D1) for each initial chart. For the cross-ratio coordinate in \hyperref[ch:interior]{the chart theorem}, taking \(k\) at rate \(1/(\chi_2-\chi)\) in that same inequality gives the claimed addition \(b/(\chi_2-\chi)\). In the general companion-coordinate statement compact-domain continuity ensures positive distance from a typical point to partners splitting at any bounded depth if they cannot coincide. This covers the intended cross-ratio and rank coordinates. The pressure substitutions use Gibbs distributions on the same maps and do not assume absolute continuity. On the critical curve \hyperref[ch:critical]{the positive variance and central-limit argument} gives infinite upper length density at sampled points at every strength, hence singularity independently of the pointwise dimension calculation.
+
+Finally (D19) is an upper rate for every prescribed chart. At \(h=\chi\) it gives zero conditional information \textbf{per digit} there. Exact inversion at that boundary for almost every stationary infinite chart comes separately from the one-step posterior identity (D5). The moving-chart argument alone supplies no first-symbol certainty for a prescribed empty chart at every strength.
+
+\section{7. Check of the pointwise graph extension}
+
+In the prescribed-run construction, a split between two codes in its support must occur at a free site. The guards and prescribed minus keep a forced run from starting immediately after that split. This is why the sublinear-run estimate on the free blocks suffices for (D20) \textbf{on the support}, although partners outside the support can detect the long runs in the pointwise oscillation exponent. In the trial argument the prescribed signs require no information, and the free-site losses of a continuous predictor can be approximated uniformly by a fixed finite digit window. Only \(O(1)\) sites per block are affected at the edges for each such approximation. The large-deviation and short-prefix argument of \hyperref[ch:regularity]{R21} then gives (D22) with suffix-uniform errors.
+
+For \(q>x\) the lower bound in (D23) is \(x/M+(q-x)/\Lambda\). Its difference from \(q/M\) has magnitude \((q-x)(1/M-1/\Lambda)\). Its difference from \(1+(q-M)/\Lambda\) has magnitude \((M-x)(1/M-1/\Lambda)\), with both candidate bounds at least the lower one. In the case \(1\le M<\Lambda\) the breakpoints of the refined free-site counting functions are ordered \(x<1\le M<\Lambda\). Substitution into \((xv(y)+(q-x)u(y))/y\) gives the four values in the main proof. Both additional endpoint rates are at least the target since \(q/M\le q<1+q-x\). This verifies the refinement before the pressure argument.
+
+At \(t=2+\theta\epsilon^2\) the expansion of \(P_0(t)+(1-t)P_0'(t)\) gives \(p_1+(4T-B\theta)\epsilon^6+O(\epsilon^8)\). The quadratic contribution uses \(t-t^2/2=-\theta\epsilon^2+O(\epsilon^4)\), and the cubic contribution uses \(t^2/2-t^3/3=-2/3+O(\epsilon^2)\). The coefficient bound \(T\le K(K/3-1/30)^2\) gives \(4T/B<C/\log 2\) for both stated \(K\)\textquotesingle s. At fixed \(a\), direct differentiation of the candidate rates gives the signs of \(-(a+\gamma)\beta(t)-\gamma a t\) and \(-\beta(t)-\gamma\), respectively. In the remaining \(M<1,\ q>x\) case, \(L=O(\epsilon^4)\) and \(a=1+O(\epsilon^4)\). Thus both derivatives are negative for the permitted \(t<2+\theta\epsilon^2\) at \(p_1\le0\). This check includes \(p_1=0\), where the sixth-order sign is essential. Above that threshold the displayed eighth-order bound is a bound on the remaining shortfall, not a proof of equality at every level.
+
+\section{8. The two history laws may be mutually singular}
+
+I checked the later extension in \hyperref[ch:critical2]{Section 8 of the main proof} separately. Its critical feature is that the second history only supplies nearby \textbf{good image points}. No comparison of conditional masses on two different histories or on their exact fibers enters the proof.
+
+\textbf{Stationary conditional calculations.} Without the Gibbs condition, the conditional first-sign information remains integrable because its conditional mean is at most \(\log 2\). Zero conditional probabilities on unsampled branches do not affect that integrability. The small-ball component ratio estimate of Section 2 above is valid for every pair of component submeasures with a common sum. Thus (D5)--(D7) still apply under the joint law. At this stage the local state mass and scalar mass estimates concern the law given the history. Attaching the sampled first digit to the planar state ensures that a full-measure statement about this state has a unique code interpretation. The restriction to a fixed digit cancels in the fiber cylinder ratios at starts \(j\ge1\). All uniform symbolic tests for (D10) can consequently be imposed on a positive joint-measure set along with the dimension estimates. No concentration estimate for a continuum of shifted conditionals is being assumed.
+
+\textbf{Matching finite words.} For a fixed \(K\) let \(J=Km\). On the joint good set, (D26a) gives \(g_p(w)\le e^{c_m}\nu[w]\) with \(c_m=o(m)\), simultaneously for all words of length \(J\). Indeed if \(g_p(w)>0\), at least one good input has that prefix, which suffices to invoke the word estimate. Zero marginal words have no good weight, after removing a single joint null set. Within an \(m\)-cylinder \(C\) of positive history mass put \(\bar g_C(w)=\mathbb E[g_p(w)\mid C]\). Conditional independence of the two draws and the upper bound just proved give
+
+\ResearchDisplay{}{%
+\mathbb E\!\left[\sum_w g_p(w){\bf1}_{g_q(w)>0}\ \middle|\ C\right]
+\ge e^{-c_m}\sum_{\nu[w]>0}\frac{\bar g_C(w)^2}{\nu[w]}
+\ge e^{-c_m}\Big(\sum_w\bar g_C(w)\Big)^2 .
+}
+
+The second inequality is Cauchy--Schwarz over the \textbf{unconditional} probability on length-\(J\) words. Jensen after averaging \(C\) leaves the square of the fixed positive joint mass. The integrand is at most one. At a history \(p\) with any good weight the conditional probability of matching \(2m\) digits is at most \(e^{-hm/2}\), so for \(h>0\) its removal does not change the subexponential lower bound. This proves (D27). The sampling scheme has both marginals \(\lambda\), which permits discarding any prescribed history-null exceptional sets.
+
+The comparison of \(t=(u_q-u_p)_2\) at first split between \(m\) and \(2m-1\) gives \(c m\le n\le C m\) independently of \(K\) for large \(m\). Thus one can first fix \(K\) so a common prefix of length \(J\) gives error at most \(2^{-2n}\) in \(Q\). Then the uniform entropy errors \(o(J)\) still cost \(o(n)\). Every retained \(p\)-state has a \(q\)-good witness in the same word. For the upper count of scaled \(Q\)-bins one uses (D12) under \(\mu^q\) on the witnesses, then enlarges their intervals by the matching error. Neither the mass of the witness set nor its overlap with the \(p\)-law affects this count.
+
+\textbf{Restricting a small fraction of one fiber.} If \(E\) is the retained set and \(\theta=\mu^p(E)\), the cells with relative \(E\)-mass below \(\theta/2\) contain at most \(\theta/2\) of its absolute mass. The remaining set \(E'\) has mass \(e^{-o(n)}\) or larger, and each retained cell contains \(E\)-mass at least \((\theta/2)r_0^{d+f+\eta}\). For the lower count of translations one can take \(E_a=E\cap C_n(v_a)\) as before. Conditioning at a suitable \(P\)-value and further on the fixed sign gives a fiber measure \(\omega\) with \(\omega(E')\ge e^{-o(n)}\). This conclusion uses an average over \(P\)-values under \(\mu^p\), so a full-measure family of regular conditional versions is sufficient.
+
+When \(d=0\), a mesh-\(r_0^2\) interval in \(Q\) cuts this \(P\)-fiber in diameter \(O(r_0)\) by (D4) and \(|t|\asymp r_0\). The test (D13) bounds its mass inside \(E'\) by \(C r_0^{f-\eta}\). The resulting lower count \(e^{-o(n)}r_0^{-f+\eta}\) contradicts the upper count \(C r_0^{-3\eta}\) from the \(q\)-witnesses for \(\eta<f/10\). This handles zero projected dimension before the choice requiring \(d>0\) in (D11).
+
+For \(d>0\), put \(\widetilde\omega=\omega|_{E'}/\omega(E')\). Choose the translation using \textbf{this} probability. The ball test at its sampled points still bounds the mass ratios of \textbf{the original} \(\omega\). After the common rounding, the density of \(\widetilde\eta_n\) relative to \(\eta_n\) is at most \(1/\omega(E')\), so its divergence in nats is \(o(n)\). For a level-\(k\) parent, an original descendant proportion at most \(1/4\) and a restricted one greater than \(1/2\) imply total variation at least \(1/4\). The conditional divergence at that parent is at least \(1/8\). The argument in (RS2) with block length \(\ell\) bounds the sum of expected parent divergences by \(\ell\,o(n)=o(n)\). Thus the probability of more than \(\gamma n/8\) extra failures tends to zero under the restricted measure. Together with the two original error allowances this leaves strictly more than half the restricted mass meeting (D8). One can keep only actual rounded images of points in \(E'\) on this event. Combining the modified cell lower bound with the unchanged single-bin estimate yields
+
+\ResearchDisplay{}{%
+|B_a|\ge e^{-o(n)}r_0^{-d+4\eta}
+                                \ge r_0^{-d+6\eta}
+}
+
+eventually. The count permitting Wu\textquotesingle s theorem therefore survives the two restrictions.
+
+\textbf{Returning to unconditional input.} The artificial trial predictor is strictly positive and continuous, even on histories containing forbidden words. It needs to approximate the actual posterior only under the stationary joint measure. The likelihood-ratio estimate compares its normalized word weights with the true weights where the latter are positive. Thus (D17)--(D19) continue to hold with forbidden words. The state lower bound for the unconditional law uses (D18) and (D3) on the marked newest-sign pieces, followed by planar differentiation to remove the mark. It does not integrate a local dimension formula for the individual conditional laws. If \(h=0\), the entropy theorem and uniform exponential cylinder shrinkage directly give zero dimensions on typical inputs, and vanishing conditional entropy given the preceding history determines the sampled sign.
+
+\section{9. Arbitrary subsets of generic histories}
+
+The quantifiers in (D28)--(D30) are stronger than almost-sure exact dimensionality. They follow from counts that hold on a countable exhaustion of the generic set, with no typicality of the particular subset or target value required.
+
+Fix an initial chart \(p\) and use the continuous positive trial predictor of Section 5 of the main proof. On any two-sided extension of a generic one-sided code, time averages of finite-window observables have the prescribed values since changing the extension affects only a fixed number of windows at the start. Uniform approximation gives the same for continuous observables. The logarithmic predictor loss at the exact value differs by \(o(n)\) in total from the corresponding two-sided observable. Consequently at every point of a prescribed level set the trial assigns the sampled prefix at least \(e^{-n(b+2\eta)}\) eventually. The starting index can depend on the code. Grouping by that index gives a countable cover with the asserted uniform prefix counts in (D28). On the same fiber (D3) converts a common prefix to a state diameter bounded by the second scale, giving the second packing bound. Typical lower bounds use disintegration of the generic set of full input measure and (D5)--(D6).
+
+For the interval test in (D29), a prefix of length \(j\le n\) has width at least the final length-\(n\) width. Moving the target to the interval center therefore changes \textbf{all} intermediate positions by at most \(e^{-\eta n}\) after clipping. Every candidate prefix sees the same initial center and its own trial history. Since log prediction is uniformly continuous, the product assigned to an occupied length-\(n\) prefix is at least \(e^{-n(b+3\eta)}\) for large \(n\) on the chosen piece. The products sum to one, giving the required count in every interval. Rounding a cover interval up to length \(e^{-n(\chi+2\eta)}\) costs a bounded factor. Pullback by the counted cylinders gives the Hausdorff estimate. For packing dimension, on each piece pull back arbitrary countable covers of the image by sets with controlled upper box dimension, and apply exactly the same count to the fixed-scale covers of each such set. No measurability of the subset is used.
+
+For the full generic set, the overlapping \(k\)-word frequency test gives the claimed entropy upper bound by using disjoint blocks at each of the \(k\) offsets. The summed edge loss over offsets, after dividing by \(k\), is \(O(k)\) bits. Concavity at fixed \(k\) bounds the remaining average by the entropy of the empirical block distribution averaged over the test words. Taking the tolerance to zero and then \(k\to\infty\) gives the upper bound \(h\), matching the entropy theorem. At \(h\le\chi\) the term \(b\) in (D29) vanishes. Projection of the two-sign vector or the full state onto the original probability, together with the long-direction cylinder bound, gives (D30) for arbitrary subsets. Neither zero-dimensional fibers of generic codes nor equality of these dimensions by itself proves one-to-one decoding.
+
+\section{10. A two-scale check above the threshold}
+
+Here is a further consequence of the same counts. For a nonempty \(E\subset\mathcal G_\nu\), write \(s=\dim E,\ d_E=\dim T_p(E),\ v_E=\dim V(E)\), choosing Hausdorff or packing dimension consistently. Then
+
+\ResearchDisplay{RS3}{%
+\boxed{\quad
+\max\left\{d_E,\ \frac{s}{\chi_2},\
+             \frac{s-b}{\chi}+\frac b{\chi_2}\right\}
+\ \le\ v_E\ \le\
+\min\left\{\frac{s}{\chi},\ d_E+\frac b{\chi_2}\right\}.
+\quad}
+}
+
+The same bounds hold with the full state replaced by any prediction vector of at least two future signs. At \(b=0\) this gives (D30) directly. On the whole generic set it gives the full dimension in (D2). On any single chart fiber one has the sharper equality \(v_E=s/\chi_2\) by (D3) and the two-sided typical bounds for \(B_w\).
+
+\textbf{Proof.} Work on one newest-sign piece and exhaust the generic set by countably many pieces on which the following estimates hold uniformly at every sufficiently large \(j\). The negative log width and negative log thin scale of the length-\(j\) prefix are \(j\chi+O(\eta j)\) and \(j\chi_2+O(\eta j)\). The accumulated trial loss at the exact scalar value differs from \(jb\) by at most \(2\eta j\), using a positive continuous predictor of stationary loss in \([b,b+\eta]\). These assertions hold by the deterministic genericity argument. Constants in the scale exponents can be taken as one by enlarging the starting depth, since \(\eta>0\) is fixed. The three immediate bounds \(d_E\le v_E,\ s/\chi_2\le v_E\le s/\chi\) follow from Lipschitz projection, (D3)\textquotesingle s lower separation and the long-direction cylinder estimate, respectively. On a single scalar fiber, (D3) also supplies the matching thin-scale upper estimate.
+
+For the remaining lower bound take a state ball of radius \(e^{-N}\) and put
+
+\ResearchDisplay{}{%
+k=\left\lfloor N/(\chi_2+2\eta)\right\rfloor,\qquad
+       n=\left\lfloor N/(\chi+2\eta)\right\rfloor .
+}
+
+At large \(N\) all its candidate codes in the piece share the first \(k\) digits by (D3). The bounded initial split depths are harmless because each has a strictly positive separation. All candidate scalar values differ from one reference value by \(O(e^{-N})\). Starting with the common \(k\) digits, use the trial predictor for the suffix through \(n\) at that one reference value. Errors in the normalized chart coordinates are bounded by \(O(e^{-N+n(\chi+\eta)})\), which tends to zero exponentially. The loss over this suffix is at most
+
+\ResearchDisplay{}{%
+(n-k)b+2\eta(n+k)+o(N)
+}
+
+by subtracting the two exact-value loss estimates. Since conditional trial probabilities sum to one, the ball meets at most the exponential of this quantity in length-\(n\) words. Pulling covers back to the symbolic metric as in Section 9 and then letting \(\eta\downarrow0\) gives \(s\le\chi v_E+(1-\chi/\chi_2)b\).
+
+Conversely take a scalar interval of length \(e^{-N}\) and now put \(k=\lceil N/(\chi_2-\eta)\rceil\). Choose \(\eta\) small enough that \(\chi+\eta<\chi_2-\eta\). The same single-center trial test through \(k\) uses at most \(\exp(k(b+2\eta)+o(N))\) occupied prefixes. Within each of them the scalar diameter is at most \(e^{-N}\) and the thin scale is at most \(C e^{-N}\). Hence the state diameter is \(O(e^{-N})\) by (D3). The cover argument gives \(v_E\le d_E+b/\chi_2\). Both estimates use countably many pieces and fixed-scale covers, so the same proof via modified upper box dimension applies to packing dimension. The two-sign vector and full state are bi-Lipschitz equivalent on each of the two newest-sign pieces. Finite union and marginalization give the last claim.

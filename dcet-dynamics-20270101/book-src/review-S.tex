@@ -1,0 +1,57 @@
+\chapter{Independent review of the small-asymmetry construction}\label{ch:review-S}
+
+I find the two-sided order in \hyperref[ch:construction2]{S1--S15} supported for the first band of the square torus at one fixed heat time, a \textbf{finite} strictly positive affine likelihood alphabet spanning that band, and the stated countable stationary site class. The argument does not require a uniform gap or a complete cutoff on the unseen subspace. The positive margin of the prescribed likelihoods is used when choosing the finite block, so infinitely many strictly positive effects with no common perturbation margin would require a separate argument.
+
+\section{Lower bound and finite block}
+
+For a stationary edge measure \(J\), the logarithmic bound implies \(\|J-J^\top\|_{\rm TV}\le(e^\varepsilon-1)/2\). The relative entropy per step against reversal is \(D(J\Vert J^\top)\). Pinsker gives the analogous control by \(\sqrt{\varepsilon/2}\) under an entropy budget, and the log bound itself implies \(D\le\varepsilon\). The two logarithms in \textit{J5} retain the same asymptotic order under these powers. The lower bound applies since the complexified likelihood span contains the signed coordinate characters, with generated lattice rank \(d\).
+
+The geometric change from \textit{AP, Sections 4--5} preserves the required type balance. For \(q\le s-1<2q\) the center is within \(O(q)\) cyclic distance of the assigned address in each coordinate. For fixed center and a coordinate with \(u_j=s\), its residue has slope \(3+\sigma_j\in\{2,4\}\) in \(s\), giving bounded multiplicity because \(q\le M/2\). Other residues have slope three. This gives \(O(\log M)\) clusters per location after summing scales. The folded base is a bijection with adjacent folded addresses differing by at most one in cyclic distance \textbf{from the origin}. This last qualification matters. It gives comparable adjacent masses for the new local motion even where adjacent folded addresses have widely separated cyclic preimages. For the mass split one works in the original cyclic coordinates, where (S5) changes the routing radius only by a constant factor. The earlier cluster domination estimates need the identity, location and face averages with fixed positive weights. None requires a spectral gap here.
+
+For the conditional construction \textit{D, equations (9)--(17)}, restrict the profiles to the finite type cube with the normalized finite type law. Every nonzero coefficient of every retained profile is supported in this cube. For a retained output index \(q\) and a nonzero triple, the conditional projection on its variable has amplitude \(\alpha_p\omega_{pq} T^i_{pq}\) on the active clusters. Applying \(W_q\) gives \(\alpha_q T^i_{pq}\) because of D(13). Components perpendicular to the retained conditional variables are annihilated. The constant component is the usual orthonormal pairing. This proves the finite compression at the boundary, and using \(D^{K-1}\) on the left and the eigenvalue of \(D^K\) on the right gives precisely the two half-times in S4. The tail controlling entrywise positivity can include all omitted smooth modes. The finite alphabet has a uniform positive margin on the torus, so the conditional perturbation in D(16) can preserve it.
+
+When \(h(p)=m\), a maximizing frequency contributes the pure type \(b\). Every other active coordinate differs from the floor in S3 by at most one. The last scale has one cell with no pre-offset drift. Three times the type displacement followed by the two-Lipschitz fold therefore costs at most six addresses per coordinate. This bound is independent of all conditional tuning parameters, which permits the choice \(K=100(d+1)\) before the finite block is built.
+
+\section{The scalar return and its placement}
+
+For the outward--inward pair the incidence masses are proportional to \(v,\lambda u\). Normalization gives \(u,v\), since \(\lambda=v^2/u^2\) and \(u+v=1\). Thus the vertex transition between two averages has probabilities \(p=v^2\), \(q=u^2\) and root sign switch \((q-p)/2\). For a direct check of the boundary return, write \(h=(z-r-pq h)^{-1}\) for the tail resolvent at large \(z\). The root diagonal entries of the even and odd sectors are \(r+q,r+p\), so
+
+\ResearchDisplay{}{%
+\frac{h}{1-qh}-\frac pq\frac{h}{1-ph}
+      =\frac{(1-p/q)h}{(1-qh)(1-ph)}
+      =\frac{1-p/q}{z-1}.
+}
+
+The prepared value \(a_0\) has even and odd coefficients \(1/(1-\lambda),-\lambda/(1-\lambda)\) on the two root signs. The displayed equality gives the return one at all powers. Inserting \(E\) at both ends costs nothing, and removing adjacent equal projections reduces each ordered word to these powers. Expansion by linearity proves S6 for mixtures as well.
+
+At the \(E\) endpoint the outward and inward addresses of a positive level are \(2lM\) and \(2lM-1\). At the \(F_1\) endpoint the two addresses across levels are \((2l+1)M-1\) and \((2l+1)M\). The extra root incidences introduce no separation at the designated switches. The graph on the six root incidences alone is connected by the two vertex groups and the root-to-root \(C\) pair. For consecutive retained indices \(S_{k+1}=S_k A\), it is \(A\) and \(A^{-1}\) that appear in S10, regardless of the support of the partial product \(S_k\). At the last switch the outgoing positive root at \(M-1\) meets the incoming positive level one at \(M\). Along the removed part a single new frequency step either advances within the oriented interval or uses one of the indicated switches. Hence changes of basis at widely separated addresses never occur in a single move.
+
+For S9, integrate over the conditional head on each intermediate visit. Its total mass at any address is bounded below by \(e^{-CM}\). The incidence edge probabilities in a permitted move have a uniform positive lower bound independent of the level. Padding by holding allows the fixed \(K\) steps. The resulting bound retains \(\mu_{a'}\) at the terminal site, including for arbitrarily small individual positive cubature weights. A lower bound independent of the terminal weight would not follow by this argument.
+
+\section{Ordered words and the positive lift}
+
+The unweighted incidence indicators in the definitions of \(U_j,V_j\) give the ordinary matrix contraction \(V_j U_k=\delta_{jk}\). In particular the boundary row uses \(\mu h_p\) at fixed incidence, without a factor of \(\rho\). The high rows use a probability on the chosen head with one centered sign. Mixed contractions consequently vanish, and high--high contractions are the Kronecker delta even if a sign coordinate is reused at other locations.
+
+Along a run from one boundary frequency to another all retained changes of basis telescope in each coordinate. At removal and return the resulting factor is \(a_0 b_0\), and additional removals insert \(b_0a_0=1\). The two vectors have different roles. Replacing one by the stationary adjoint of the other would lose this calculation. For each fixed within-block path all intervening incidence factors are products of the allowed mixtures. Its coefficient after incidence summation is
+
+\ResearchDisplay{}{%
+(\rho G_0a_0)\left(\prod_{j=1}^{h-1} b_0G_j a_0\right)
+         (b_0G_h{\bf1})=1
+}
+
+if there are \(h\ge1\) removals, with \(\rho G_0{\bf1}=1\) if there are none. This justifies summing the finite low-block paths only \textbf{after} the scalar cancellations. The endpoint constant or an adjacent unperturbed transfer rules out a dangling high sign. S4 then recombines the boundary elements into the low-frequency compressions. At a fixed intermediate point the sender supports meet only boundedly many channels, and each recipient row has bounded absolute sum for fixed \(M\). The stationary outer sum is finite, so expanding each fixed-length word in this order is legitimate. The argument does not assume commutativity of the two projections or invariance of a Fourier subspace before incidence summation.
+
+For the positive lift the row corrections are centered respectively by the refreshed sign and by \(W_{i,j}{\bf1}=0\). Stationarity uses \(\widehat\nu U_j=0\) and the refreshed site sign. In the cross product of the two corrections the mass at a coinciding head gives exactly
+
+\ResearchDisplay{}{%
+\sum_w\kappa_j(w)d_k(w)\eta_j\eta_k g_i(w)g_l(w)
+       =\delta_{jk}\delta_{il}.
+}
+
+Indeed disjoint heads give zero and distinct sign coordinates at a common head are orthogonal. The conditional head covariance includes the unit. The two linear terms vanish by the same sign average. This verifies \(L M_{g_i}Q=\mathcal M_i\). The measured-band action on adjoints uses orthogonality of every \(U_j\) to those functions in the stationary pairing, not just annihilation of the constants. For a boundary channel the factor left after summing the incidence weights is a scalar times \(\langle h_p,h_i\rangle_\mu=0\), and for a high channel it is zero by sign centering. The \(V_j\)\textquotesingle s likewise kill every measured input.
+
+Heat suppression on a perturbed pair is at most \(e^{-t m^2}\). The head normalizations, the boundary amplitudes and the reciprocal baseline lower bound each cost at most \(e^{CM}\), after retaining the common terminal mass and sign factor. Thus the two relative corrections are bounded by \(e^{-c_0M^2+CM}\) and \(e^{-(c-c_0)M^2+CM}\) for suitable \(0<c_0<c\). Their allowed supports follow from S9--S10. Multiplying the two nonnegative kernels preserves an exponentially small relative error against the reversible baseline, with the same stationary masses. For entrywise relative error at most \(\delta<1\), the log flux bound is \(\log((1+\delta)/(1-\delta))\). The \(O(\log M)\) occupancy is unchanged by the fixed sign multiplicities. The choice \(M\asymp\sqrt{\log(1/\varepsilon)}\) therefore gives the claimed order after replacing each address by an equal lattice cube.
+
+\section{Verification scope}
+
+I also checked S6 by exact rational arithmetic for all \(8191\) ordered words in \(E,F_1\) of lengths zero through twelve. Starting at the positive root, no path of these lengths reaches the artificial truncation at level thirteen. For each dyadic \(M\) from 16 to 512 I checked the terminal fold value six, the bound six on successive unpaused address changes, the adjacency bound on the folded radial exponents and both incidence seams through level thirteen. These checks supplement the all-length proofs. I did not generate the full conditional cubature or a numerical infinite-chain realization.

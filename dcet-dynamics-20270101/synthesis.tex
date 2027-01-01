@@ -1,0 +1,293 @@
+\documentclass[11pt,oneside,a4paper]{book}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{adjustbox,booktabs,array,longtable,calc,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={DCET. Dynamics from fractal functions},pdfauthor={Fixed-scale mathematics project},bookmarksdepth=-1]{hyperref}
+\usepackage{bookmark}
+\usepackage{fix-cm}
+\newcounter{none}
+\usepackage{xurl}
+\newcommand{\partlabel}{Research notes}
+\newcommand{\bookpage}{\fancyhf{}\fancyhead[L]{\sffamily\small\color{accent}DCET / Fractals and chaos}\fancyhead[R]{\sffamily\small\color{ink}Research synthesis}\fancyfoot[L]{\sffamily\footnotesize\color{ink}\partlabel}\fancyfoot[R]{\sffamily\small\color{accent}\thepage}}
+\pagestyle{fancy}\bookpage
+\fancypagestyle{plain}{\bookpage}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .1em minus .09em}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlist{nosep,leftmargin=1.9em}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{3em}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\LARGE}{\sffamily\color{accent}\normalsize CHAPTER \thechapter}{.35em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{.6em}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{\raggedright}
+\titlespacing*{\section}{0pt}{.98em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.8em}{.16em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\ResearchDisplay}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{.1em}\noindent%
+\if\relax\detokenize{#1}\relax
+\makebox[\linewidth][c]{\adjustbox{max width=.994\linewidth}{\(\displaystyle #2\)}}%
+\else\makebox[.882\linewidth][c]{\adjustbox{max width=.875\linewidth}{\(\displaystyle #2\)}}\hfill\makebox[.116\linewidth][r]{\footnotesize(#1)}%
+\fi\par\endgroup}
+\makeatletter
+\renewcommand{\numberline}[1]{\hb@xt@3.15em{#1\hfil}}
+\makeatother
+\begin{document}
+\bookmark[page=1,level=0]{Overview}
+\bookmark[page=2,level=0]{One smooth observation}
+\bookmark[page=3,level=0]{The metric question}
+\bookmark[page=4,level=0]{Recovering the map}
+\bookmark[page=5,level=0]{A local inverse}
+\bookmark[page=6,level=0]{Information at a threshold}
+\bookmark[page=7,level=0]{Other inverses}
+\bookmark[page=8,level=0]{The cost of exact agreement}
+\bookmark[page=9,level=0]{An integer classification}
+\bookmark[page=10,level=0]{One unmarked curve}
+\renewcommand{\partlabel}{Research synthesis \quad / \quad 1 January 2027}
+\newcommand{\chapters}[1]{\par{\color{accent}\sffamily\small Proofs, chapters #1.\par}}
+\newcommand{\leadtitle}[2]{{\sffamily\bfseries\color{accent}#1\par}\vspace{.7em}{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont\raggedright #2\par}\vspace{.7em}}
+\leadtitle{01 \quad / \quad THE QUESTION}{What can one fractal function\\tell us about dynamics?}
+
+{\large Positive topological entropy can be detected from one scalar response on a smooth compact manifold. A different inverse result starts from a graph of dimension exactly one. Even a small open piece of that graph can determine the entire observation law and the minimal manifold that generated it.\par}
+
+\section{Three meanings of recovery}
+A dynamical system gives a map, and sometimes an invariant probability. Neither singles out a coordinate or a preferred scalar measurement. A complete answer must specify what is observed, what can change in its presentation and what is to be recovered.
+
+\textbf{Entropy.} For smooth maps, growth in the dimension of a joint graph detects positive entropy, with a sharp worst-case number of readings. If the metric can also be chosen, an optimization problem about entropy has a dichotomy. The answer is either exact or infinite. On intervals and finite graphs it is always exact.
+
+\textbf{The map.} For an ergodic probability-preserving map with positive entropy, knowing which pairs of events have positive-dimensional histories recovers the map up to measured conjugacy. For suitable affine torus maps the rough part of a single real function can already suffice. A separate construction with an auxiliary rotation recovers every continuous map in its declared class, even at zero entropy.
+
+\textbf{The continuum.} A noisy binary observation of a stationary heat chain leads to a singular distribution function. A local change of plane coordinates need not destroy the information it carries. Under a separation hypothesis the observed law reconstructs the continuum in sampling units. A common change in spatial and temporal units remains invisible.
+
+\section{Where fixed-scale equivalence enters}
+Take sites separated by a fixed positive distance and a motion with bounded jumps. In the finite-band problem one seeks a stationary model agreeing with a continuum heat family on a measured space of functions. The correspondence is unknown. Agreement includes every ordered product at strictly positive time gaps. A binary likelihood in that space gives a common probability for every word by multilinearity, provided the likelihood is admissible on the sites. The forecasts and the geometry computed from those probabilities are shared. The hidden trajectories can still differ.
+
+All results here concern a fixed time step or a prescribed set of positive times. Varying a discount, the length of a record or the precision of a measurement leaves the microscopic spacing unchanged.
+
+\chapters{1--9, 10--18, 19--29 and 38--46}
+
+\clearpage
+\leadtitle{02 \quad / \quad ONE SMOOTH OBSERVATION}{Four readings can find chaos\\that three miss}
+
+Let \(T\) be a \(C^\infty\) self-map of a closed Riemannian \(d\)-manifold \(M\), with topological entropy \(h\) in nats per iterate. Choose one smooth real function \(f\) and form
+\[
+ V_a(x)=\sum_{j\ge0}\frac{e^{-aj}}{j+1}\, f(T^j x),\qquad a>0 .
+\]
+The factor \(1/(j+1)\) matters. For ordinary geometric weights the next reading is a multiple of the first plus a smooth function, so delay coordinates add no graph dimension. Here they can.
+
+\section{A test without the map}
+For a real function \(V\), let \(\mathcal J_k(V)\) be the supremum of the Hausdorff dimensions of the graphs
+\[
+ x\longmapsto \big(V(g_1x),\ldots,V(g_kx)\big),\qquad g_i:M\to M\ \text{smooth}.
+\]
+This uses only \(V\) and the smooth structure. Smooth changes of domain and smooth additions to \(V\) preserve the test. For each fixed \(T\), almost every \(f\) drawn once from the smooth Gaussian law of chapter 4 satisfies
+\[
+ \boxed{\quad h>0\quad\Longleftrightarrow\quad
+             \mathcal J_d(V_{1/m})>d\ \text{for some integer }m\ge1.\quad}
+\]
+The witness is \(g_i=T^{i-1}\). Any fixed \(a<h/d\) works almost surely. The null set may depend on \(T\). The criterion is existential, with no finite search guarantee. If the actual delays are retained, their graph dimensions at \(a=1/m\), using \(m^2\) readings and dividing by \(m\), converge to \(h\).
+
+\section{Why the dimension changes}
+The discounted distance \(D_a(x,y)=\sup_{j\ge0}e^{-aj}\rho(T^jx,T^jy)\) resolves future separation. The map is \(e^a\)-Lipschitz for this distance. Smooth parametrization controls its covering numbers and gives
+\[
+ \max(d,h/a)\le\dim_H(M,D_a)\le\overline{\dim}_{B}(M,D_a)\le d+h/a .
+\]
+For the scalar lower bound, positive-entropy trajectories supply many separated visits. At those visits the reciprocal weights of the delays form a Cauchy matrix. This prevents cancellation of a whole linear combination. For sharpness, a smooth map of the four-sphere with entropy \(\log 2\) confines the irregularity to a thin Cantor set. Every joint graph of three such smooth tests has dimension four for that map. The construction works in each dimension \(d\ge2\) with \(d-1\) tests.
+
+\chapters{1, 4--7 and 16, with the checks of SR and the reading theorem}
+
+\clearpage
+\leadtitle{03 \quad / \quad THE METRIC QUESTION}{When changing the metric\\recovers exactly the entropy}
+For a continuous self-map of a compact metrizable space, \href{https://arxiv.org/pdf/1807.01196\#page=4}{Roth and Roth} ask how sharp the dimension bound for entropy can be. Define
+\[
+  \operatorname{HausLip}(X,T)=
+  \inf_\rho\ \dim_H(X,\rho)\log^+\operatorname{Lip}_\rho T ,
+\]
+using compatible metrics with both quantities finite, and infimum \(+\infty\) for the empty class. The research proof in chapter 13 gives
+\[
+ \boxed{\ \operatorname{HausLip}(X,T)\in\{h_{\rm top}(T),+\infty\}.\ }
+\]
+Thus a finite strict gap is impossible. On finite-dimensional compacta, every map with zero-dimensional point fibers, including every homeomorphism, gives equality. Every continuous interval or finite-graph map gives equality as well.
+
+\section{How to recognize the finite case}
+Assume finite entropy. There must be an integer \(D\), independent of the number of measurements, with the following property. Perturb any finite list of continuous real functions as little as desired so that on each forward orbit there are at most \(D\) distinct pairs of a point and a function vanishing there. Repeated visits to one pair count once. This is also sufficient.
+
+Necessity follows by avoiding a tuple of \(D+1\) levels on disjoint patches using Lipschitz approximation. Sufficiency must control near misses. Many distinct samples can approach the same periodic point. A running maximum limits the number of possible binary patterns. A continuous interpolation near the periodic set then uses only a bounded number of independent real values even when periods merge. The resulting covers give the required compatible metrics.
+
+\section{Two ways the geometry can surprise us}
+On products of nondegenerate connected finite graphs with factor entropies \(h_i\), the optimal Hausdorff dimension at Lipschitz cap \(e^a\) equals \(\sum_i\max(1,h_i/a)\). The slope changes after multiplication by \(a\) recover the individual \(h_i\), even if a conjugacy mixes coordinates.
+
+A continuous surjection of the square can have every point eventually fixed and still give infinite cost. Arbitrarily tall finite stacks of collapsed intervals force a Lipschitz map onto a cube of every finite dimension in any admissible metric. Even for diffeomorphisms, measuring the discounted path in a prescribed metric can give excess dimension at zero entropy at every finite differentiability order. The choice of metric in the infimum is essential.
+
+\chapters{10--16}
+
+\clearpage
+\leadtitle{04 \quad / \quad RECOVERING THE MAP}{Which information comes\\from the experiment?}
+
+\section{An invariant without a chosen partition}
+For every ordered pair of measurable events \(A,B\), take the sequence of indicators of \(A\) now and \(B\) one tick later, jointly. Use these bits as the ternary digits \(0,2\) of a random real. Write \(F_{A,B}\) for its cumulative distribution. For an ergodic law,
+\[
+ \dim_H dF_{A,B}=h_T(A\cap T^{-1}B)/\log 3.
+\]
+Here \(h_T(E)\) is the entropy rate of the binary process for \(E\). The dimension belongs to the measure. Every continuous monotone distribution graph has dimension one.
+
+Forget the events' names, Boolean operations and probabilities. Draw just one arrow \(A\to B\) whenever the displayed dimension is positive. On standard ergodic probability spaces of positive entropy, every isomorphism of these directed graphs comes from a measured conjugacy. Even a zero-entropy factor inside the system is recoverable. For zero-entropy systems the graph has no edges.
+
+For a countable dense Boolean algebra closed under pullback, the arrows recover the order and the pullback. One more bit per event, indicating whether its own entropy rate exceeds half the supremum among events, recovers the measure by testing empirical frequencies. Density without the closure condition can fail.
+
+\section{One scalar on an affine torus}
+For \(Tx=Ax+b\) on a four-torus, suppose \(A\) is an integral automorphism of spectral radius \(\rho>1\). Fix a generic smooth seed and choose \(1/\rho<\lambda<1\). Observe \(W=\sum_{j\ge0}\lambda^j f\circ T^j\) modulo addition of \(C^4\) functions. The pairs \((S,\mu)\), with \(S\) of class \(C^4\) and \(0<\mu<1\), for which \(W-\mu W\circ S\) is \(C^4\) are exactly \((T^m,\lambda^m)\), \(m\ge1\). The largest such \(\mu\) gives the original tick. Three derivatives can fail.
+
+For more general continuous maps an auxiliary irrational rotation and explicit smooth phase probe allow Fourier inversion. A record at a dense orbit recovers its closure and the dynamics there, even with unknown initial phase and gain. The phase coordinate is additional information. Symmetries can preclude any nonzero intrinsic rough scalar class on the original space.
+
+\chapters{2--3, 8--9 and 17--18}
+
+\clearpage
+\leadtitle{05 \quad / \quad A LOCAL INVERSE}{An open arc can determine\\a minimal continuum}
+
+Let \(M\) be a closed connected Riemannian manifold with normalized volume. At each positive heat tick independently read a bit given the current position \(x\), with probability \(0<p(x)<1\) of one. The probability \(p\) is smooth and nonconstant. Define
+\[
+ F(y)=\Pr\left\{\sum_{j\ge1}2^{-j}Y_j\le y\right\}.
+\]
+The distribution is singular and has full support. Its graph is an increasing rectifiable arc of Hausdorff dimension one.
+
+\section{The role of the coordinates}
+Two such graphs have open pieces related by a \(C^1\) diffeomorphism of plane neighborhoods exactly when the two stationary laws agree up to bit exchange. Even a bi-Lipschitz correspondence of pieces suffices if at one point it has an invertible strict differential, a linear approximation controlling errors for every pair approaching that point. Mere bi-Lipschitz equivalence loses this information. A shear flattens every graph in the class.
+
+The key is to separate horizontal variation from singular vertical variation. Local changes of binary prefixes then impose strong constraints on the horizontal map. A rotation of the circle preserving a heat law would have to move the endpoint of the heaviest constant cylinders to another dyadic point. The resulting half-turn symmetry would imply independent fair bits, contrary to positive heat covariance.
+
+\section{From words to the manifold}
+If \(p\) and its successive derivatives along \(\nabla p\) separate points, the word probabilities recover multiplication and heat on a dense space. Commutators with the logarithm of the heat operator recover the metric. Almost every sensor in a sufficiently large complete band separates. Two separating sources are isometric in sampling units. An arbitrary smooth competitor can retain extra dimensions through a volume-preserving Riemannian submersion intertwining the Laplacians.
+
+There is also an inverse with unknown positive weighting and unknown integer stride. For the nonconstant affine family of chapter 24 the baseline, strengths and stride are recoverable. Joint rescaling of metric tensor and tick time is invisible. In a different experiment a residual smooth sensor permits reconstruction from five plus readings with gaps \(m,m^2,m^3,m^4\) over any unbounded set of integers \(m\). A sixth reading handles arbitrary smooth heat rivals. This uses infinitely many probabilities in general. The finite-band counterexample in chapter 23 prevents an unrestricted fixed-order conclusion.
+
+\chapters{19--24 and the corresponding graph and spectral checks}
+
+\clearpage
+\leadtitle{06 \quad / \quad INFORMATION AT A THRESHOLD}{Dimension one can coexist\\with exact memory}
+
+On the square torus take \(f=\sqrt2\cos x_1\), \(Kf=rf\), and use probabilities \((1\pm\epsilon f)/2\) with fixed small \(\epsilon>0\). Keep the most recent symbol first in a past \(z\). Let \(Y(z)\) denote the forecast probability of the next plus. A finite word selects a set of possible forecasts. Its width shrinks at typical rate \(\chi\), while its probability shrinks at entropy rate \(h\). Write \(\chi_2\) for the faster contraction rate visible in the remaining predicted state.
+
+\section{An exact dimension formula}
+Throughout \(r=1/2+\epsilon^2/2+\rho\epsilon^4,\ |\rho|\le1\), the following formulas hold at every fixed parameter. For any stationary ergodic binary input, compute the three rates using that law. The scalar forecast and the predicted state have exact dimensions
+\[
+ \dim Y_*\nu=\min(1,h/\chi),\qquad
+ \dim V_*\nu=\min(1,h/\chi)+(h-\chi)_+/\chi_2 .
+\]
+Two future signs jointly attain the state dimension. When \(h\le\chi\), the scalar map divides both Hausdorff and packing dimensions of \emph{every subset} of generic histories by \(\chi\), in the metric \(e^{-k}\) at common prefix length \(k\). In particular every individual fiber has generic part of packing dimension zero. This permits many-to-one behavior.
+
+The core argument compares two nearby normalized forecasts. If the conditional entropy inside one fiber is positive, changing the forecast moves its points through many distinct small translations. A discretized sumset estimate forces full scalar dimension. The comparison uses \href{https://arxiv.org/pdf/2503.21923\#page=20}{Wu's Theorem 4.7}.
+
+\section{The actual sign law at equality}
+The original forecast is singular on a full interval, with dimension one. Almost every stationary infinite chart decodes the past at every strength on the small critical curve. For the original forecast, the stronger inverse holds for almost every \emph{strength along the curve}. At these strengths let \(N=\log(1/\delta)/\chi\) for a dyadic mesh \(\delta\). The optimal success probability for reading the newest \(\lfloor uN\rfloor\) symbols from the rounded forecast tends to
+\[
+                   \frac{2}{\pi}\arccos\sqrt u,\qquad 0\le u\le1.
+\]
+Even at \(u=1/2\) the best decoder succeeds only half the time.
+
+\chapters{30--35 and the critical and sumset checks}
+
+\clearpage
+\leadtitle{07 \quad / \quad OTHER INVERSES}{Which structure survives\\when the labels disappear?}
+
+\section{An unmarked Cantor set}
+For finite chronological histories \(u,v\), write \(p(w)\) for the stationary probability of a word, and \(v^*\) for its reversal. Form the angle
+\[
+        \arccos\frac{p(uv^*)}{\sqrt{p(uu^*)p(vv^*)}} .
+\]
+The construction takes limits along growing suffixes, then forgets the histories and probabilities. For any closed connected manifold and any prescribed positive heat time \(t\), one can choose a complete band and an observation so this compact metric Cantor set is a complete invariant of the manifold with metric \(g/t\). A two-outcome version works if linear spanning of the band is dropped. The newest digit classes are separated by distances alone. Recognizing them leads to deletion, the word law, then geometry.
+
+The experiment can require very high modes with extremely small contrasts. Exact distances are assumed. Its isometry class is canonical, while its isometry group can be strictly smaller than the source symmetry group.
+
+\section{A rough function determined by the process}
+For an ergodic binary law with strictly positive, exponentially continuous conditional probabilities, let \(q(z)\) be the next-plus probability. Among bounded functions the conditions
+\[
+ q(z)R(+z)+(1-q(z))R(-z)=\lambda R(z),\qquad
+ R(+z)-R(-z)=1-\lambda
+\]
+select a unique function. It is the discounted sum of one-step prediction errors. For \(\lambda<1\) close enough to one, put the histories in probability rank order. Its graph has box dimension \(1+u\), where the pressure of \(u\) times the log conditional probability is \(-\log\lambda\). An open interval of jump locations and magnitudes determines \(\lambda\) and the whole law, despite bi-Lipschitz horizontal distortion and bounded relative errors in jump heights. The contrast and the bit convention are chosen.
+
+\section{The dimension curve as data}
+For a normalized heat eigenfunction one can use unequal weak readings at at least four slots. With rationally independent response orders together with one, a single local dimension-loss curve recovers the bidirectional distance matrix of the slots, baseline, common gain and signed moments on those slots. Smooth changes of both axes are allowed. Translation, reversal and an integer choice of tick remain. A single finite list tests only its own moments.
+
+\chapters{25--31, 36--37 and the checks on symmetries and calibration}
+
+\clearpage
+\leadtitle{08 \quad / \quad THE COST OF EXACT AGREEMENT}{Four coordinates with direction,\\five with detailed balance}
+
+For the first complete band of the square four-torus compare all stationary moments with positive gaps. Require separated sites, uniformly bounded jumps, a common stationary probability, commuting steps over a nondegenerate compact positive interval, correct band action in both time orientations, an isometric band map and a strict operator norm cutoff on its orthogonal complement.
+
+\section{The minimum placement dimension}
+Four coordinates are necessary and sufficient if the steps may be directed. Detailed balance raises the minimum to five in the reversible comparison of the December edition. On the corresponding flat \(d\)-tori, spheres, real projective spaces and the stated products, the directed minimum is \(d\) for the separating bands covered in chapters 42 and 45.
+
+The upper construction places the frequencies locally. A finite positive part handles the low modes. Centered functions of auxiliary signs transmit the remaining coefficients. An exact return identity cancels the scalar contribution of excursions at every length. No high frequency is discarded. The model does not assume a microscopic semigroup.
+
+The lower argument alternates the row and column labels of consecutive word pairs. For \(k\) pairs and \(D\) independent propagated functions, the continuum has rank \(D^k\) after a suitable joining test. Each new cut on the discrete side costs at most the size of one bounded ball. The initial concentration cost is paid only once. Full norm control supplies this concentration. Unrestricted heavy-tailed directed realizations in fewer coordinates remain open.
+
+\section{Almost balanced is quantitatively different}
+At one fixed time, for a finite strictly positive affine alphabet spanning the first band, allow absolute stationary edge log flux ratio at most \(\varepsilon\). In exactly \(d\) coordinates the optimal jump-to-spacing ratio has order
+\[
+                  \big(\log\log(1/\varepsilon)\big)^{1/d}
+                     \quad (\varepsilon\downarrow0).
+\]
+This sharp version imposes no uniform spectral cutoff on the invisible complement. It still matches all words exactly. For positive immersed heat likelihoods, or nonconstant positive torus likelihoods, the hidden path retains strictly positive conditional entropy given the entire output in every irreducible countable realization. Exact agreement can leave a fractal of hidden choices.
+
+\section{Status}
+These are research proofs with targeted independent internal checks. External refereeing and a comprehensive priority search remain outstanding. No claim of full-state equivalence follows from agreement of the selected words alone.
+\chapters{38--46 and the hidden-entropy and asymmetry checks}
+\clearpage
+
+\leadtitle{09 \quad / \quad A CLASSIFICATION}{How many independent real\\readings can an orbit force?}
+For continuous dynamics on a compact metrizable state space, choose a finite list of times \(t_i\ge0\) and continuous real measurements \(f_i\). They force a simultaneous zero if, after every sufficiently small independent uniform perturbation of the measurements, some initial point still gives zero in all the specified slots. The point may depend on the perturbation. Times may repeat.
+
+Let \(D_*\) be the supremum of the possible list lengths, allowing zero and infinity. It is intrinsic to the topological dynamics. In particular no given metric or measure enters. At finite topological entropy \(h\) the full result is
+\[
+ \boxed{\quad D_*=\inf_{\rho:\operatorname{Lip}_\rho T<\infty}\dim_H(X,\rho).\quad}
+\]
+For every \(a>0\), the infimum at Lipschitz cap \(e^a\) lies between \(\max(D_*,h/a)\) and \(D_*+h/a\). Finite cost is now a precise topological test. When \(D_*<\infty\), the limit \(a\downarrow0\) recovers entropy after multiplication by \(a\). The opposite limit recovers the integer. The map and its actual tick remain fixed in both.
+
+\section{The two infima need not be attained}
+An example of covering dimension \(d\ge1\) is the cone over a two-sided full shift on two symbols, times a \((d-1)\)-cube. The shift acts on the symbolic coordinate. The best dimension at any cap is \(d+\log(2)/a\). It is attained at each finite cap. Neither the global dimension infimum \(d\) nor the global HausLip infimum \(\log 2\) is attained.
+
+\section{A time step can change dimension even at entropy zero}
+A one-dimensional fan with \(N\) layers moves down one layer at a time, losing an independent real coordinate at each step. The only recurrent point is its apex. For every positive integer \(l\) it has
+\[
+ D_*(T)=N,\qquad D_*(T^l)=\lceil N/l\rceil .
+\]
+In general \(D_*(T^l)\le D_*(T)\le lD_*(T^l)\). This integer measures the cost of making time evolution Lipschitz in a compatible metric. Euclidean placement of separated sites is a different optimization problem, governed by the positive-gap identities on page 8.
+
+\chapters{12--15, 47--49 and 51}
+
+\clearpage
+\leadtitle{10 \quad / \quad ONE UNMARKED CURVE}{A geometric record of every\\state on a dense orbit}
+
+Choose a compact state space embedded by \(f:X\to(0,1)^q\), an irrational circle rotation by \(\omega\) and a discount \(0<\lambda<1\). At the current state use a scalar probe. It has just one irregular point in the phase variable. In a neighborhood of that point its formula is
+\[
+ u^k\left[\cos(\log|u|)+
+         \sum_{j=1}^q2^{-j}f_j(x)\cos((j+1)\log|u|)\right],\qquad k\ge2.
+\]
+Set the value at zero to zero and cut the probe off smoothly away from zero. Denote the resulting periodic function by \(H\). Draw a radial curve with radius
+\[
+               2+\kappa\sum_{n\ge0}\lambda^n H(T^nx,u-n\omega)
+\]
+for small positive \(\kappa\). Keep only the resulting plane curve up to arbitrary local \(C^k\) changes of coordinates on a neighborhood of the curve.
+
+\section{How time is recovered}
+The exceptional points have a degree-\(k\) remainder that oscillates periodically in the logarithm of the distance to the point. A coordinate change multiplies that wave by a nonzero factor and shifts its phase. Ratios of harmonic amplitudes therefore give the coordinates of the state. The fundamental amplitudes, ordered by size, determine the discount. Their rank differs from true time by a bounded amount.
+
+That bounded error leaves the empirical distribution unchanged. Irrational rotation makes the limiting distribution a measure of angular length. The unique rotation taking the exceptional points into themselves while omitting just one identifies the original step. The omitted point is time zero. Consecutive recovered pairs now have closure equal to the graph of the dynamics on the orbit closure. For a dense orbit this recovers the whole system.
+
+\section{The cost of this inverse}
+The result uses an explicitly designed measurement. If the state and phase orbit is dense in their product and the state space is infinite, any open arc suffices to recover the embedded system within that class. The starting time can remain unknown. An orbit visiting each open set infinitely often satisfies the product condition for almost every phase step. An alternative with dense phase tags permits local recovery without this condition. With one fewer derivative and a Lipschitz last derivative allowed, all the records can be flattened. The records are rectifiable. The family of recovered tracks, measured with its recovered discount, has the geometry of the discounted orbit metric. This separates the roughness put into the probe from the dimension growth caused by the dynamics.
+
+\chapters{2--3, 50 and 52}
+\end{document}

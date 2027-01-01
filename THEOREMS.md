@@ -14,6 +14,15 @@ There is one factor at each instant. Each gap allows any nonempty ordered compos
 
 For positive times the rational rank is the dimension of their span over the rationals. Two regimes recur in these volumes. One asks if **some** list of rank above the candidate placement dimension works. The other prescribes an infinite set in a compact positive interval and a common finite jump cap. A negative result requiring time rank greater than the candidate dimension excludes only $n<r$ on a fixed finite list of rank $r$.
 
+## Dynamics and fractal functions
+
+The January volume distinguishes detection of positive entropy, recovery of a map and reconstruction of a measured space. Each result uses different observations.
+
+- **Detection on a smooth manifold.** For each fixed smooth self-map in dimension $d$, a single smooth scalar seed drawn from the specified law almost surely detects positive entropy through $d$ readings of a weighted orbit sum at a suitable discount. The test takes a supremum over smooth input maps. [Readings](dcet-dynamics-20270101/readings.md) · [Scalar response](dcet-dynamics-20270101/scalar-resolvent.md)
+- **Choice of metric.** Let $\mathrm{HausLip}$ be the infimum of Hausdorff dimension times the positive logarithm of the Lipschitz constant over compatible metrics for which both quantities are finite. The [classification](dcet-dynamics-20270101/light.md) excludes a finite strict gap above topological entropy. [Interval case](dcet-dynamics-20270101/interval.md) · [Nonattainment](dcet-dynamics-20270101/review-RL.md)
+- **Inverse problems.** [Event graphs](dcet-dynamics-20270101/common.md) recover ergodic positive-entropy systems up to measure-theoretic conjugacy. [Open arcs](dcet-dynamics-20270101/arc.md) and [sensors](dcet-dynamics-20270101/inverse.md) recover binary heat records and minimal visible geometry.
+- **Placement.** The [directed construction](dcet-dynamics-20270101/construction.md) and [matching lower bounds](dcet-dynamics-20270101/directed2.md) give four coordinates on the square four-torus under the specified mixed-time and spectral conditions. The [sharp cost near detailed balance](dcet-dynamics-20270101/construction2.md) concerns one fixed time and does not impose the same uniform cutoff on the invisible complement.
+
 ## From one binary process to exact placement
 
 For each candidate dimension $n$, [Theorem 23](dcet-fractals-chaos/binary.md) encodes the mixed positive-gap data in a stationary binary process. A hierarchy of finite, spatially local reversible models characterizes the existence of an exact comparison at freely chosen times of rational rank greater than $n$. The spatial bounds are uniform across stages. Each stage is finite and the criterion requires unbounded depth. It allows unbounded spectral multiplicities.

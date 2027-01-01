@@ -1,4 +1,71 @@
 volume	chapter	key	title	pdf_page
+dcet-dynamics-20270101	1	readings	Positive entropy detected by one real function	6
+dcet-dynamics-20270101	2	phase	Reconstructing a map from one scalar response with an auxiliary rotation	11
+dcet-dynamics-20270101	3	review-P	Phase reconstruction and the exact arithmetic condition for its metric bound	14
+dcet-dynamics-20270101	4	scalar-resolvent	Ordinary resolvents of one fixed smooth scalar seed	16
+dcet-dynamics-20270101	5	discount	What one discounted function reveals about the expansion spectrum	23
+dcet-dynamics-20270101	6	autonomous	One fixed spatial observable suffices for the discounted graph laws	32
+dcet-dynamics-20270101	7	review-SR	Scalar resolvents, close returns and unequal discounts	38
+dcet-dynamics-20270101	8	weierstrass	Recovering torus dynamics from one rough scalar function	45
+dcet-dynamics-20270101	9	entropy3	Recovering a map from one scalar function	58
+dcet-dynamics-20270101	10	interval	HausLip for arbitrary continuous interval and graph maps	66
+dcet-dynamics-20270101	11	review-interval	Interval review and sharp Lipschitz costs on products	72
+dcet-dynamics-20270101	12	topological	Optimizing a Lipschitz metric by exact contacts	77
+dcet-dynamics-20270101	13	light	The HausLip equality for light maps, with arbitrary periodic sets	82
+dcet-dynamics-20270101	14	counter	Entropy zero, infinite HausLip in finite topological dimension	87
+dcet-dynamics-20270101	15	review-counter	The sharp Hölder dimension of a collapsing fan	91
+dcet-dynamics-20270101	16	finite-smooth	Finite differentiability admits excess dimension at zero entropy	95
+dcet-dynamics-20270101	17	common	Recovering a dynamical system from positive-dimensional binary histories	101
+dcet-dynamics-20270101	18	countable	When a countable graph of dimensions determines the dynamics	112
+dcet-dynamics-20270101	19	curve	A single plane curve recovers a stationary process	118
+dcet-dynamics-20270101	20	arc	Local reconstruction from any open arc	121
+dcet-dynamics-20270101	21	germ	What one patch determines and when its symmetries disappear	123
+dcet-dynamics-20270101	22	inverse	From periodic local dimensions to a Riemannian quotient	133
+dcet-dynamics-20270101	23	inverse2	Five observations of one smooth sensor	143
+dcet-dynamics-20270101	24	inverse3	Undoing an unknown weighting and an unknown sampling stride	154
+dcet-dynamics-20270101	25	multiplicity	Reconstructing a heat record from an unlabeled metric dynamical system	161
+dcet-dynamics-20270101	26	angular-set	The metric set alone can determine the dynamics and the manifold	168
+dcet-dynamics-20270101	27	angular2	A canonical metric Cantor set at every positive heat time	172
+dcet-dynamics-20270101	28	rigidity	Reading dynamics from an unlabelled forecast set	177
+dcet-dynamics-20270101	29	affine	Recovering probability calibration by time reversal	184
+dcet-dynamics-20270101	30	regularity	What the jumps of a chaotic forecast remember	189
+dcet-dynamics-20270101	31	regularity2	Local jump data and the stationary law	205
+dcet-dynamics-20270101	32	interior	Superpolynomially small intervals and a binary family of fractal functions	215
+dcet-dynamics-20270101	33	interior2	The pressure boundary has zero length	228
+dcet-dynamics-20270101	34	critical	Exact memory and the arcsine law at the entropy threshold	236
+dcet-dynamics-20270101	35	critical2	Dimension at every cosine parameter by moving the forecast chart	249
+dcet-dynamics-20270101	36	entropy	Signed words from entropy and fractal dimension	264
+dcet-dynamics-20270101	37	entropy2	One sparse dimension curve with an unknown sampling pattern	272
+dcet-dynamics-20270101	38	hidden	Hidden entropy without spectral gaps	280
+dcet-dynamics-20270101	39	directed	Hidden chaos forced by the complete output law	288
+dcet-dynamics-20270101	40	directed2	A sharp mixed-time dimension bound without a finite preparation	293
+dcet-dynamics-20270101	41	geometry	Reconstructing a spectral gap from long wavelengths	301
+dcet-dynamics-20270101	42	geometry2	Alternating cuts recover the directed placement dimension	310
+dcet-dynamics-20270101	43	review-AC	Review of alternating cuts and tests at infinity	316
+dcet-dynamics-20270101	44	geometry3	Conditional escape, entropy cost and the remaining directed case	324
+dcet-dynamics-20270101	45	construction	Exact directed realization in the spectral lattice dimension	330
+dcet-dynamics-20270101	46	construction2	Sharp displacement cost for arbitrarily small hidden time asymmetry	344
+dcet-dynamics-20270101	47	review-light	Repeated periodic contacts with exactly D parameters	359
+dcet-dynamics-20270101	48	review-RL	Final check of RL1–RL2 and sharp nonattainment	363
+dcet-dynamics-20270101	49	review-FS	Periodic smoothing checks and the sharp zero-entropy coefficient	366
+dcet-dynamics-20270101	50	trace	A plane curve that recovers its generating dynamics	373
+dcet-dynamics-20270101	51	stable	An integer read from finite orbit experiments	376
+dcet-dynamics-20270101	52	review-trace	Trace review and the information in an untagged arc	378
+dcet-dynamics-20270101	53	review-GM	Audit of the graph germs and angular sets	382
+dcet-dynamics-20270101	54	review-H	Review of hidden entropy and a direct return-time bound	386
+dcet-dynamics-20270101	55	review-L	Review of L1–L4 and a limit of local inversion	389
+dcet-dynamics-20270101	56	review-S	Independent review of the small-asymmetry construction	393
+dcet-dynamics-20270101	57	review-U	Audit of the weighted inverse and a quantitative spectral estimate	396
+dcet-dynamics-20270101	58	review-WA	Review of WA and WH, with a critical extension	400
+dcet-dynamics-20270101	59	review-affine	Independent audit of the support and calibration inverses	404
+dcet-dynamics-20270101	60	review-arc	Proof checks for the distribution curves and the angular set	406
+dcet-dynamics-20270101	61	review-critical	Independent check of the critical inverse and arcsine law	409
+dcet-dynamics-20270101	62	review-discount	Check of the discounted affine and conformal graph formulas	411
+dcet-dynamics-20270101	63	review-entropy2	Independent check of the sparse uncalibrated inverse	413
+dcet-dynamics-20270101	64	review-graphs	Graph spectra across all charts	415
+dcet-dynamics-20270101	65	review-interior2	Independent check of the pressure boundary and graph extension	418
+dcet-dynamics-20270101	66	review-readings	Checks on the discounted reading theorem	422
+dcet-dynamics-20270101	67	review-sumset	Independent check of the moving-chart dimension argument	424
 dcet-fractals-chaos	1	research-note	A contracting heat mode forces branching histories	5
 dcet-fractals-chaos	2	branching	What exact words force at every site	7
 dcet-fractals-chaos	3	support	The freedom in the closed support of histories	9
