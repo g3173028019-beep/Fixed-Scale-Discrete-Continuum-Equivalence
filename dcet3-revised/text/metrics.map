@@ -1,0 +1,6 @@
+dcet-dynamics-20270101/stable sections 1-3, light sections 2-5, review-light section 2 and review-RL section 1. Delayed smoothing at horizon 3M+K replaces the earlier doubled parameter bound.
+dcet-dynamics-20270101-delta/caps sections 1-7 and pressure sections 1-4. The weighted minimum includes the sharp constant-cap formula, with common-length stages for the lower box estimate.
+dcet-dynamics-20270101-delta/meetings section 1 and review-caps sections 1-2. The fiber recursion and terminal deletion recover the coefficients and light-map case.
+dcet-dynamics-20270101/interval sections I1-I5 and review-interval section 1, with dcet-dynamics-20270101-delta/caps and meetings. The Roth--Roth interval question, finite graph extension, simultaneous lower box bounds, finite length and zero-entropy attainment.
+dcet-dynamics-20270101/interval section I7 and review-interval sections 3-6. Synchronized horizons and robust zero sets yield the sharp product minimum, factor entropy recovery and the bound on the set of large fibers.
+dcet-dynamics-20270101/counter sections 1 and 3, review-RL sections 2-3 and dcet-dynamics-20270101-delta/caps section 7. Shrinking fans, connected nonattainment and realization of all finite profiles.

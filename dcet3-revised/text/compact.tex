@@ -1,0 +1,927 @@
+\chapter{A compact-error realization in fifteen dimensions}\label{ch:compact}
+
+On the square four-torus let the first positive eigenvalue be
+\(\lambda\), and observe the whole first band, consisting of \(1\)
+and the eight real functions \(f_i\) given by \(\sqrt2\) times the
+coordinate cosines and sines.  Fix \(\tau>0\) and set
+\[
+   \eta=e^{-\tau\lambda/2},\qquad
+   K\chi_p=\eta^{|p|^2}\chi_p,\qquad p\in\mathbb Z^4 .
+\]
+Thus \(K\) denotes half a tick.  We use Euclidean frequency norm
+unless the maximum norm is specified.
+
+\begin{theorem}[A local step with compact errors]\label{compact:main}
+For every \(a>0\) there is a reversible positive semidefinite
+stochastic step \(P\) on a countable probability space of positive
+masses, with separation \(a\) in \(\mathbb R^{15}\) and bounded
+jumps.  There is a real unital isometry \(J\) from the entire torus
+\(L^2\) into the site space such that, for every first-band \(f\),
+\[
+    PJ=JK^2,\qquad P M_{Jf}J=JK^2 M_f,\qquad
+    M_{Jf}J-JM_f\ \text{is compact}.
+\]
+The marks \(Jf\) are bounded, and the spectral subspace of \(P\)
+on \([\eta^2,1]\) is precisely the image of the first band.
+Consequently all ordinary words at positive integer gaps agree.
+Together with Theorem~\ref{operators:kf} this puts the minimum
+placement dimension between thirteen and fifteen inclusive.
+\end{theorem}
+
+Theorem~\ref{compact:lorentz} below sharpens compactness to a
+singular-value estimate at the same placement dimension. We give
+the shorter construction first to isolate the locality argument.
+The main issue is to give large frequencies nearly exact pointwise
+phase multiplication.  A Fourier transform on a finite window does
+that on its interior.  The heat operator in these new coordinates is
+dense.  We will distribute its action across several layers of local
+matrix entries.  The layers are additional coordinates of a single
+matrix representation.  Traversing the layers does not insert extra
+time steps in the record.
+
+\section{Equations on the high frequencies}
+
+Take a large integer \(H\) to be fixed at the end.  The low box is
+\(\mathcal L=\{p:|p|_\infty\le H\}\), and all other frequencies
+are called high.  The box is auxiliary, while the observed band
+remains fixed.  Write \(\Lambda\) for the high diagonal of \(K\)
+and \(A_i\) for compression of \(M_{f_i}\) to the high space.
+Each \(A_i\) is a combination of the two shifts in one coordinate,
+with truncation at the low boundary.
+
+Use locations \(y\in\mathbb Z^{15}\) with probability
+\(\mu(y)=c\,4^{-|y|_1}\).  Over each location we shall put a finite
+conditional probability space with orthonormal low functions and
+further orthonormal functions called high channels.  A coefficient
+in a high channel at \(y\) multiplies that function divided by
+\(\sqrt{\mu(y)}\).  Thus high coefficients use counting measure.
+Let \(C_i\) be the block diagonal compression of the \(i\)-th measured
+multiplication to the high channels.  We need a matrix \(Q\) mapping
+high frequencies to those channels and a self-adjoint matrix \(S\)
+on the channels satisfying
+\begin{equation}\label{compact:equations}
+\begin{aligned}
+ Q^*Q&=I, & Q^*C_iQ&=A_i,\\
+ SQ&=Q\Lambda, & SC_i Q&=Q\Lambda A_i .
+\end{aligned}
+\end{equation}
+We require the jumps of \(S\) in location coordinates bounded
+independently of \(H\), and
+\(\|S\|=O_b((1+H)^{-b})\) for every \(b>0\).  Channel counts and
+conditional sup norms must be at most polynomial in \(1+H\),
+uniformly in \(y\).  Constants may depend on the fixed tick.
+
+\subsection{Conditional measurements}
+
+Write \(j_p=|p|_\infty-H\) and choose a large fixed integer \(T\).
+On high frequencies put
+\[
+ \theta_p=\frac{\pi}{2}\min(1,(j_p-1)/T),\qquad
+ \alpha_p=\cos\theta_p .
+\]
+The high frequencies with \(\theta_p<\pi/2\) form a finite collar.
+At every location retain orthonormal functions \(Y_p\) for the low
+box and the collar, in the conjugate Fourier convention
+\(Y_{-p}=\bar Y_p,\ Y_0=1\).  In real coordinates let \(g_i\)
+be their measured sine and cosine components.  Require that
+multiplication by \(g_i\) compressed to these functions have the
+usual Fourier entries, except that between two collar frequencies
+\(p,q\) multiply the entry by
+\[
+                       \omega_{pq}=\sec(\theta_p-\theta_q).
+\]
+Only adjacent frequencies are involved.  The collar is part of
+the high channels.  Its rows of \(Q\) at \(y\) are
+\(\sqrt{\mu(y)}\,\alpha_p u_p\) on input \(u\).
+
+Additional real high channels can be prescribed, with no mixed
+entries against the low box or collar and with diagonal compressed
+mark values \(d=(d_i)_{1\le i\le8}\) on each such channel.  The
+following values suffice.
+\begin{enumerate}
+\item \(d=f(\zeta)\) at any angle \(\zeta\), with
+\(g_i z=d_i z\) pointwise on the channel function \(z\).
+\item \(d=r f(\zeta)\) for \(1\le r\le r_*\) with a fixed \(r_*>1\).
+\item Every \(d\) in a fixed small ball about zero.
+\end{enumerate}
+In addition, for an arbitrarily small fixed \(\varepsilon>0\) all
+low \(Y_p\) at a conditional outcome differ from \(\chi_p\) at a
+common angle by at most \(C\varepsilon\), with absolute \(C\).
+
+Here is a construction.  Use a translated uniform angular grid of
+order greater than \(6(H+T+2)\) per axis, exact on all required
+triples.  With probability one half use its ordinary real basis
+\(\phi_j\) of normalized nonconstant sines and cosines of the low
+box and collar.  With probability one half apply the perturbation
+of \eqref{implementation:triples} in Chapter~\ref{ch:implementation}
+to the same basis, using the eight measured coordinates as protected
+indices and replacing each desired weight \(\omega\) by \(2\omega-1\).
+For precision, write \(T_{ijk}=\int f_i\phi_j\phi_k\), use weight
+one outside collar pairs, and set
+\[
+ c=\frac{(1+\varepsilon^2)^{3/2}-1}{3\varepsilon^2},\qquad
+ b=\frac{\varepsilon^3(1-c)^{3/2}}{(1+\varepsilon^2)^{3/2}} .
+\]
+Take a common fair sign \(Z\), independent fair signs \(V_i\)
+on protected indices and independent signs \(\sigma\) elsewhere.
+On unprotected indices use \(V=(I+F)^{1/2}\sigma\) with
+\[
+        F_{jk}=2 b^{-1}\sum_i(\omega_{jk}-1)T_{ijk} V_i.
+\]
+Here \(\omega_{jk}\) is independent of the choices of frequency
+signs for the real basis.  Each row has boundedly many possible
+partners by the shift rule.  Choose \(T\) sufficiently large that
+the absolute row sums are at most \(1/2\).  The binomial series bounds
+\(|V_j|\le2\).  The perturbed functions are
+\[
+    \frac{(1+\varepsilon\sqrt c\,Z)\phi_j+
+                  \varepsilon\sqrt{1-c}\,V_j}{\sqrt{1+\varepsilon^2}} .
+\]
+Their covariance is the identity since \(\mathbb EF=0\).
+In a measured triple the grid term has coefficient
+\((1+3c\varepsilon^2)/(1+\varepsilon^2)^{3/2}=1\).
+The remaining term is \(b\,\mathbb E(V_iV_jV_k)\), supplying twice
+the correction by conditional covariance, zero if another index is
+protected.  The mixture therefore gives exactly the desired entries.
+
+To add channels, choose a uniform component index, one per channel,
+using a suitable grid translation on each.  With no channels a single
+component suffices.  In its own component let \(z\) be a fresh fair
+sign times the square root of the density of a selected probability
+relative to the entire conditional law, zero elsewhere.  Disjoint
+supports and sign centering give the orthogonality and zero mixed
+entries.  Selecting the ordinary grid point \(\zeta\) in the first
+half gives the pointwise assertion.  Selecting the same grid point
+in the perturbed half with \(Z=1\), leaving the other signs free,
+gives mean mark vector \(r_* f(\zeta)\), where
+\[
+                r_*=(1+\varepsilon\sqrt c)/\sqrt{1+\varepsilon^2}>1
+\]
+for small \(\varepsilon\).  Mixing gives the segment.  For the ball
+use the ordinary grid tilted by \(1+\sum_i d_i f_i\), nonnegative
+for small \(|d|\), with the desired means by orthonormality.  Only
+the grid point, component, half and at most one sign were conditioned
+on.  Thus the sup norms are polynomial in \(1+H\) if the channel
+counts are, even though there can be many unused sign outcomes.
+
+\subsection{Windows and residual amplitudes}
+
+We first construct the matrices in complex Fourier coordinates.
+All extra channel diagonals are real.  Their complex outputs will be
+split into real and imaginary parts on real inputs.  The collar
+already has its conjugate real form.
+
+Fix \(\gamma=19/20\), \(\sigma=(1-\gamma)/64\).
+For \(R=2^j\) large set \(h_R=\lfloor R^\sigma\rfloor\).
+With \(\varphi(t)=\cos(\pi t/2)\) for \(|t|\le1\) and zero elsewhere
+take the vector of profiles, indexed by \(\omega=(j,\nu)\),
+\[
+  \phi_\omega(p)=\varphi(\log_2|p|-j)
+                   \prod_{i=1}^4\varphi(p_i/h_R-\nu_i),
+                   \qquad \nu\in\mathbb Z^4 .
+\]
+At sufficiently large radius these form a unit vector by the two
+neighboring cosine squares in each variable.  Bounded overlap and
+the Lipschitz bounds of the factors give
+\(\|\phi(p)-\phi(q)\|\le C |p|^{-\sigma}\) at bounded shifts.
+Put \(R_0=H^2\) and let \(\xi\) increase linearly from zero to one
+on \([R_0,2R_0]\), constant elsewhere.  Set
+\[
+   t_p=\arctan(\xi(|p|)|p|^\sigma/R_0^2),\quad
+   w(p)=\sin t_p\,\phi(p),\quad b_p=\sin\theta_p\cos t_p ,
+\]
+using \(w=0\) below \(R_0\).  The collar and windows are separated,
+so \(\alpha_p^2+\|w(p)\|^2+b_p^2=1\).
+On the positive support of \(b_p\) we have
+\(b_p^{-1}\le C_T(1+|p|)^\sigma\) and at infinity
+\(b_p=O_H(|p|^{-\sigma})\).
+
+Given arbitrarily small fixed \(\delta>0\), for \(T\) and then \(H\)
+large, adjacent high pairs with \(b_pb_q>0\) satisfy
+\begin{equation}\label{compact:ratio}
+     1\le r_{pq}:=
+      \frac{1-\alpha_p\alpha_q\omega_{pq}
+                     -\langle w(p),w(q)\rangle}{b_pb_q}
+        \le 1+\delta .
+\end{equation}
+Use the secant formula also for adjacent pairs outside the collar.
+Near the box \(r_{pq}=\sec(\theta_p-\theta_q)\) by the cosine
+difference identity, which also makes the numerator zero when
+either \(b\) vanishes.  Farther out \(r_{pq}-1\) is half the squared
+change of the unit vector \((w,b)\) divided by \(b_pb_q\).
+Writing \(A(r)=\xi(r)r^\sigma/R_0^2\), the derivatives of
+\(\arctan A\) divided by \(\cos(\arctan A)\), and those of
+\(\log\cos(\arctan A)\), are bounded in absolute value by
+\(|A'|/\sqrt{1+A^2}\).  This is \(O(R_0^{\sigma-3})\) on the ramp
+and \(O(1/r)\) beyond.  Profile variation times \(\tan t_p\) is
+\(O(R_0^{-2})\).  These estimates prove \eqref{compact:ratio}
+and give bounded ratios of positive neighboring \(b\)'s independently
+of large \(T,H\), using \(\sin(2u)\le2\sin u\) near the inner edge.
+
+For each active \(\omega\) take a cube of \(4h_R\) slots per axis
+centered at \(c_\omega=h_R\nu\), with integer offsets from
+\(-2h_R\) through \(2h_R-1\).  Every slot \(k\) has
+\(R/3\le |k|\le3R\) for large \(H\).  The profile vanishes in a
+margin wider than all single shifts.  Apply unitary discrete Fourier
+synthesis \(V_0\) on the cube to \((w_\omega(k)u_k)_k\), using
+positive exponents.  Give its output rows the ordinary phase tuples
+on that grid.  These are the principal rows of \(Q\).
+Conjugating a mark by the synthesis gives the usual cyclic shift
+combination, with no wrap contribution because of the margin.
+Thus their ordinary Gram is diagonal with entries \(\|w(p)\|^2\),
+and the \(C_i\)-weighted Gram entries are
+\((A_i)_{pq}\langle w(p),w(q)\rangle\).
+
+\subsection{Completing the two Gram matrices}
+
+Choose \(0<\nu_0<1/4\) with \((1-\nu_0)^{-1}<r_*\).
+Reserve an interior-layer contribution with zero weighted Gram
+and diagonal ordinary Gram at most \(\nu_0 b_p^2/8\), constructed
+below.  Fix a ball radius \(c_0>0\) allowed by the conditional law.
+Take \(\delta\) small enough in terms of \(c_0,\nu_0\) and the fixed
+shift counts, then \(T\) as above and \(W\) fixed with \(1/W<\delta\).
+
+Use every translate of the integer cube of side \(W\).  Synthesize
+its entries with a zero margin on a periodic grid of side \(W+4\),
+using amplitudes \(\sqrt{1-\nu_0}\,b_p/W^2\), zero off the positive
+support.  Give each row the phase tuple scaled by \((1-\nu_0)^{-1}\).
+A point belongs to \(W^4\) cubes and an adjacent pair to
+\(W^4(1-1/W)\).  Thus the added diagonal is \((1-\nu_0)b_p^2\)
+and the missing entry in weighted Gram \(i\) is
+\[
+         r=(A_i)_{pq} b_p b_q(r_{pq}-1+1/W).
+\]
+It is zero when either \(b\) vanishes.  For each nonzero entry take
+one orientation of the pair and use rows
+\[
+    \sqrt{|r|/(2c_0)}\,\bigl(u_p\pm(r/|r|)u_q\bigr)
+\]
+with respective tuples \(\pm c_0 e_i\).  They supply that entry and
+its conjugate with diagonal ordinary cost \(|r|/c_0\) at each endpoint.
+By \eqref{compact:ratio} and the neighboring ratios, their total cost
+per frequency is at most \(\nu_0 b_p^2/8\) by the choice of \(\delta\).
+
+For each \(b_p>0\) reserve nine rows supported on \(p\), each of
+amplitude \(\sqrt{\nu_0/36}\,b_p\), with tuples the vertices of a
+fixed nondegenerate centered regular simplex in the allowed ball in
+\(\mathbb R^8\).  They add \(\nu_0 b_p^2/4\) and zero weighted Gram.
+Fill the remaining nonnegative diagonal by one row per frequency
+with tuple zero.  We call the nine rows a group at \(p\).
+Its importance is that the rows \((1,d_1,\ldots,d_8)\) of its tuples
+form an invertible square matrix.  These fixed-width corrections,
+groups and final singletons will be copied at multiple locations,
+always with replication factors of total squared norm one.
+This proves the first line of \eqref{compact:equations} subject to
+the reserved interior-layer bound.
+
+\section{Factoring the window equations}
+
+Split \(\Lambda=\Lambda_{\rm in}+\Lambda_{\rm out}\) at
+\(|p|_\infty=H+W_0\) with \(W_0=100(T+W+10)\), keeping the lower
+part in \(\Lambda_{\rm in}\).  All window frequencies, including the
+shifts used below, lie in the outer part for large \(H\).  To solve
+the outer equations put
+\begin{equation}\label{compact:columns}
+    \mathcal F=[Q,C_1Q,\ldots,C_8Q],\qquad
+    \mathcal G=Q\Lambda_{\rm out}[I,A_1,\ldots,A_8].
+\end{equation}
+We seek a Hermitian matrix with product \(\mathcal G\) against
+\(\mathcal F\).  Its existence requires \(\mathcal F^*\mathcal G\)
+Hermitian, which follows from the two Gram identities.  The collar
+rows of \(\mathcal G\) vanish.
+
+In a window of scale \(R\) take \(L=\lfloor R^{1/4}\rfloor\)
+layers beyond the principal one.  Write \(V_l=B_lV_{l+1}\),
+\(0\le l<L\), \(V_L=I\), where each \(B_l\) is a unitary rotation
+of two consecutive slots, a diagonal unitary or the identity.
+With \(M=(4h_R)^4\) slots, elimination below each diagonal entry
+from the bottom up uses at most \(M(M-1)/2\) rotations and leaves a
+diagonal unitary.  The extra identity layers will accommodate movement
+of the slots.
+
+Choose a small constant \(\kappa>0\), say \(1/100\).
+A state \(\alpha=(\zeta,b,v,T')\) has offset \(\zeta=0,\pm e_i\),
+integer \(b\ge0\), and \(v,T'\in\mathbb Z^4\).  Define its raw rows
+and its contribution at layer \(l\) by
+\begin{align*}
+ (H_\alpha u)_k&=w_\omega(k+\zeta)
+      \eta^{\,b(|k|^2-\kappa R^2)+2k\cdot T'} u_{k+v},\\
+ Q_{l,\alpha}u&=a_l V_l H_\alpha u,\qquad a_l=R^{-B l},
+\end{align*}
+where \(B\) is a large fixed integer.  At layer zero the zero state
+gives exactly the principal block.  At every subsequent layer take
+sixteen copies of each state with respective tuples \(\pm c_0 e_i\),
+\(1\le i\le8\), constant within a copy.
+
+For a shift evaluating input \(u\) at \(p+s\) from row \(p\), with
+\(s=0,\pm e_i\) in frequency coordinates, right application of
+\(\Lambda_{\rm out}\) times this shift to \(H_\alpha\) gives
+the scalar \(\eta^{\kappa R^2+|v|^2}\) times the raw state
+\begin{equation}\label{compact:move}
+              (\zeta,b+1,v+s,T'+v).
+\end{equation}
+This follows by expanding \(|k+v|^2\).  At each new layer keep
+these successors and the copies of earlier states needed for adjoint
+terms below, identifying equal states at the same layer.  For the
+first adjoint return one also uses \((s,0,s,0)\).  Every generated
+state therefore has \(b\le L,\ |v|\le L+2,\ |T'|\le b(L+2)\).
+Since \(L=o(R)\), all raw coefficients have modulus at most one,
+and all involved frequencies have size comparable to \(R\).
+There are polynomially many states, layers, windows and slots per
+scale, with the exponent independent of \(B\).  Each positive-layer
+block contributes diagonal ordinary Gram by unitarity, and the signed
+copies contribute zero weighted Gram.  A given frequency can occur
+only at boundedly many dyadic scales comparable to its size.  The
+factor \(R^{-2B}\) or smaller therefore makes the positive-layer
+cost at most \(\nu_0 b_p^2/8\) by increasing \(B\) and then \(H\),
+using the polynomial bound on \(b_p^{-1}\).  This verifies the
+reservation above.
+
+Construct \(S^0\) using blocks \(x_{\alpha\beta} B_l\) from layer
+\(l+1\) into \(l\) and their adjoints.  Here indices include actual
+copies.  Suppose all edges to earlier layers have been assigned.
+On each block of layer \(l<L\) subtract their contributions from
+the desired \(\mathcal G\), then apply \(V_l^*\) on the left.
+Each of its nine column blocks is a sum of scalar multiples of
+raw rows available at layer \(l+1\).  Indeed the direct terms use
+\eqref{compact:move}, while \(B_{l-1}^*V_{l-1}=V_l\) returns the
+previous raw states for adjoint contributions.  Only the first return
+uses nonconstant principal tuples.  There \(V_0^* C_i V_0\) shifts
+slots cyclically, giving exactly the offsets \((s,0,s,0)\), without
+wrap contributions by the zero margin.
+
+For a term \(x H_\beta\) in column block zero assign
+\(x/(2a_{l+1})\) to both edges into the first signed pair of
+\(\beta\).  For column block \(i>0\) instead assign
+\(\pm x/(2c_0 a_{l+1})\) to its \(i\)-th pair.  Add repeated assignments
+and include their adjoints.  The first pair rule cancels the weighted
+columns and the second cancels the unweighted one.  Thus each earlier
+equation stays solved, including when a successor is shared.
+
+Record \(g=(b,v,T')\) in the integer group with law
+\begin{equation}\label{compact:group}
+     (b,v,T')(b',v',T'')=(b+b',v+v',T'+T''+v b').
+\end{equation}
+Use the word metric of the signed coordinate generators.  Every
+forward move multiplies on the right by \((1,s,0)\).  A copied
+predecessor uses the inverse of an earlier displacement, with just a
+fixed finite list added at the first return.  Hence all displacements
+lie in one fixed finite set.  Offsets and copy counts are bounded, so
+the incident block counts are bounded in both directions.  If \(x_l\)
+bounds the magnitudes of the scalar couplings into layer \(l\),
+the two rules give
+\[
+ x_l\le C\bigl(R^B\eta^{\kappa R^2}+R^{2B}x_{l-1}\bigr),
+       \qquad x_{-1}=0 .
+\]
+The second factor is \(a_{l-1}/a_{l+1}\).  Thus all couplings are
+at most \(\exp(-cR^2+C_B L\log R)\).  The residual
+\(\mathcal G-S^0\mathcal F\) on window rows is supported at the
+last layer.  At terminal slot \(k\) every involved frequency is
+\(k+v+O(1)\), including the incoming terms since \(V_L=I\).
+
+\section{Fifteen coordinates for the rows}
+
+We need to recover the terminal frequency to bounded error from its
+location.  We first keep \(v\) as four actual coordinates and assign
+shorter addresses to the rest of the group.
+
+\begin{lemma}\label{compact:address}
+For the group in \eqref{compact:group} with word distance \(d_G\)
+there is a map \(j:G\to\mathbb Z^{10}\), zero at the identity,
+such that \((v,j)\) is injective and
+\[
+          |j(g)-j(g')|_\infty\le C d_G(g,g')^\gamma .
+\]
+\end{lemma}
+
+\begin{proof}
+In a word ball of radius \(r\) about the identity, \(b,v\) have
+size \(O(r)\), and \(T'\) has size \(O(r^2+r)\).
+Thus balls have size \(O((1+r)^{13})\), and each fixed-\(v\)
+intersection has size \(O((1+r)^9)\), also after left translation.
+Use the random fields and density iteration of
+Lemma~\ref{arms:anchor}, with these changes.  Take the
+translate density cap \(D\) separately on each fixed-\(v\) set,
+simultaneously.  At level \(l\) take side \(R=2^l\), seed radius
+\(lR^{1/\gamma}\), and relative excess \(\delta_l=l^{-2}\).
+Start on a finite subset with zero map at an upper scale with
+\(R^{10}\) at least its cardinality. The active set is the whole
+subset throughout, without a taper. Use the uniform field from that
+lemma with the ball count of the entire group. Its coordinate
+Lipschitz bound is \(O(\log(2+l^{13}R^{13/\gamma})/
+(lR^{1/\gamma}))\). The mean bound is unchanged on each fiber.  For one target cube
+in that fiber the coloring uses \(O(l^9 R^{9/\gamma})\) colors.
+Thus the exceptional probability in the proof there is at most
+\[
+         \exp(-c R^{10-9/\gamma} l^{-13}).
+\]
+The event has \(O(DR^{10})\) candidates by the fiber cap on all
+translates.  Each shares seeds with at most
+\(O(l^{13}R^{13/\gamma})\) vertices, each a candidate for
+\(O(\delta_l^{-10})\) events in its own fiber.  The cap remains
+bounded by \(\prod_{l\ge2}(1+l^{-2})^{11}\).
+Since \(10>9/\gamma\), the local lemma therefore works on all
+fibers at once from a fixed level on.
+
+The difference of the random displacement at two points distance
+\(t\ge1\) apart is at most \(C\min(R,R^{1-1/\gamma}t)\) by the
+field estimate there.  Summing on either side of \(R=t^\gamma\)
+gives \(O(t^\gamma)\).  The final bounded residue assignment need
+only separate occupants in a unit cube in the same fiber.
+Translation to put the identity at zero and the same diagonal
+subsequence on increasing finite balls prove the lemma.
+\end{proof}
+
+Use addresses \((z,v)\in\mathbb Z^{11}\times\mathbb Z^4\).
+Before translating the window, \(z\) consists of depth \(l\) and
+\(j(g)\) shifted in its first axis by an amount depending on the
+slot and depth. Every generated state can be reached from the
+identity in \(O(L)\) bounded group moves, so all states have \(|j(g)|_\infty\le C_1L^\gamma\).
+Space successive slots by
+\(D=\lceil10(C_1+1)L^\gamma\rceil\) in the shift coordinate.
+Before rotating two consecutive slots, move the second one to the
+first by unit steps over \(D\) identity layers, rotate at coincidence
+and restore over \(D\) more layers.  The shift remains fixed during
+the rotation itself.  This costs \(O(DM^2)=o(L)\) layers since
+\(\gamma/4+8\sigma<1/4\).  Pad with identities and end at the
+original spacing.  This makes all internal displacements bounded.
+At any address at most two slots are possible.  A slot and \(v,j(g)\)
+determine the state up to the bounded offsets and copies.  Local
+\(z\) lies in an \(O(L)\) box and terminal slots have separation
+at least \(c L^\gamma\) in \(z\), greater than their possible
+\(O(h_R)\) frequency separation for large \(R\).
+
+Translate the \(z\)-box for \(\omega\) by
+\[
+              (c_\omega,\ P_0(c_\omega\bmod P_0),\ R,\ 0,\ 0),
+\]
+where \(P_0\) is a sufficiently large fixed integer multiple of \(L\)
+and residues are taken coordinatewise.  These translations are
+\(O(R)\).  Windows of one scale have separation at least \(cL\)
+since different residues separate them, or a center difference
+is at least \(P_0\).  Different scales separate by a constant times
+the larger scale.  On terminal \(z\)'s the assignment
+\(\Phi(z)=k\), and \(\Phi(0)=0\), is therefore well-defined and
+Lipschitz.  Within a window use the slot separation.  Between
+windows of one scale the first four coordinates recover the center
+up to \(O(L)\), absorbed by the separation.  Extend each component
+to the full integer \(z\)-lattice by the infimum of cones
+\(\Phi_i(z')+C|z-z'|_\infty\) over assigned points, with fixed
+integer slope at least the Lipschitz constant.
+
+For frequency \(p\) use the finite set
+\[
+      E_p=\{(z,p-\Phi(z)):|z|_\infty\le C_2(1+|p|_\infty)\}.
+\]
+It contains the anchor \((0,p)\) and is connected by bounded jumps
+by moving \(z\) to zero.  It has radius \(O(1+|p|)\), and a location
+in these sets specifies \(p\) uniquely.  Nearby frequencies have
+sets at bounded Hausdorff distance by clipping \(z\) to the smaller
+box.  At a terminal slot the incident frequencies are \(k+v+O(1)\),
+of size comparable to \(R\), so the slot lies within bounded distance
+of the corresponding \(E_p\)'s for \(C_2\) sufficiently large.
+
+\section{A local Hermitian completion}
+
+The window rows occur just once.  Rows of bounded frequency width
+can be copied.  The locations for copies must accommodate the
+spatially constant collar, give local partners for terminal rows and
+allow adjoint equations at neighboring frequencies to be solved
+together.  We describe the sets explicitly.
+
+\begin{lemma}\label{compact:lists}
+There are sets \(\mathcal R_p\supset E_p\) of locations with
+pointwise multiplicity \(O((1+H)^4)\) over \(p\), equal to the entire
+lattice when \(|p|_\infty\le 3H\).  At bounded frequency differences
+their Hausdorff distances are bounded independently of \(H\).
+From each \(y\in\mathcal R_p\) there is a finite path of uniformly
+bounded jumps in that set to a fixed root \(o_p\), along which every
+visited \(w\) satisfies
+\begin{equation}\label{compact:path}
+              |w|_1+|y-w|_1\le |y|_1+C(1+|p|).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use two blocks of axes of sizes five and ten, the second containing
+the four anchor axes.  Clip each \(p_i\) to
+\(\operatorname{sgn}(p_i)(|p_i|-3H)_+\), then encode each signed
+integer \(j\) by \(2j\) for \(j\ge0\) and \(-2j-1\) otherwise.
+The resulting type \(u(p)\in\mathbb N_0^4\) is uniformly Lipschitz
+and has \(O((1+H)^4)\) preimages.  In each block use
+Lemma~\ref{implementation:copies} with this type in five coordinates,
+leaving any remaining coordinates unchanged.  Let \(C_{i,p}\)
+be the set of copy locations obtained as the base point ranges over
+block \(i\), and \(c_{i,p}\) the location from base point zero.
+The sets have the required multiplicities and Hausdorff bound,
+by comparing types at a common base point.  Their selected centers
+have size \(O(1+|p|)\), move boundedly at bounded frequency changes
+and the zero type supplies all locations.
+
+Add to \(E_p\) the two sets
+\(C_{1,p}\times\mathbb Z^{10}\) and
+\(\mathbb Z^5\times C_{2,p}\).  Also add a coordinate path from the
+anchor to the point with first block \(c_{1,p}\) and second block
+unchanged.  Use a common coordinate order.  The paths have bounded
+Hausdorff changes by their endpoint changes, and bounded multiplicity
+by the unchanged anchor coordinates.  This gives \(\mathcal R_p\).
+In the first added set move the second block to \(c_{2,p}\) and
+then the first to \(c_{1,p}\), reversing the order in the second set.
+These paths to \(o_p=(c_{1,p},c_{2,p})\) are coordinatewise monotone,
+so the left side of \eqref{compact:path} is at most
+\(|y|_1+2|o_p|_1\).  From \(E_p\) use first the connection to the
+anchor and the added path, all within radius \(O(1+|p|)\).
+\end{proof}
+
+For an ordinary correction row or singleton choose one supporting
+frequency \(p\).  Copy it at all \(y\in\mathcal R_p\) with factor
+\[
+      \sqrt{\mu(y)/Z_p},\qquad
+      Z_p=\sum_{w\in\mathcal R_p}\mu(w),\qquad
+      e^{-C(1+|p|)}\le Z_p\le1 .
+\]
+The lower bound uses the anchor.  Do the same for each nine-row group
+at \(p\).  Keep the collar at all locations with the prescribed
+\(\sqrt{\mu(y)}\) factors.  All Gram contributions are unchanged.
+Only boundedly many unreplicated bounded-width rows are associated
+with a given frequency.  The lemma, the window occupancy estimate
+and the finite collar count therefore give polynomial local counts.
+In \(\mathcal F\) the group at \((p,y)\) sees only the nine input
+entries at \(p\), by a square matrix \(R_{p,y}\) with
+\begin{equation}\label{compact:inverse}
+\begin{aligned}
+ \|R_{p,y}^{-1}\| &\le C(1+|p|)^C/\sqrt{\mu(y)},\\
+ \|R_{p,y}\| &\le C e^{C|p|}\sqrt{\mu(y)} .
+\end{aligned}
+\end{equation}
+Indeed this is the fixed invertible simplex matrix times the common
+amplitude and replication factor.
+
+\subsection{Equations at the groups}
+
+Keep the complex calculation for the outer frequencies.  The residual
+\(\mathcal H'=\mathcal G-S^0\mathcal F\) vanishes on the collar
+and every nonterminal window layer.  At any row \(a\) at \(y\)
+with a nonzero requirement \(\mathcal H'_{a,p}\), its frequencies
+in \(\mathcal F,\mathcal H'\) differ from \(p\) by bounded amounts.
+All have \(b_q>0\) by the margin \(W_0\), and
+\(|p|\gtrsim H\).  The location is within bounded distance of
+\(\mathcal R_p\).  We have
+\begin{equation}\label{compact:small}
+ \|\mathcal H'_{a,p}\|\le C e^{-c|p|^2}\sqrt{\mu(y)},\qquad
+ \|\mathcal F_a\|\le C e^{C|p|}\sqrt{\mu(y)} .
+\end{equation}
+For copied rows use their bounded width, the Hausdorff bound,
+the bound on \(Z_p\) and the Gaussian half-step multiplier.
+For a terminal row use the incidence calculation above,
+\(|p|\asymp R\), \(|y|=O(R)\), and the coupling estimate
+\(\exp(-cR^2+C_B L\log R)\).  A decrease of \(c>0\) absorbs all
+linear exponential factors.
+
+For each nonzero requirement outside the groups choose a nearby group
+\(\alpha=(p,y')\).  Put
+\(X_{a,\alpha}=\mathcal H'_{a,p}R_\alpha^{-1}\) and install the
+adjoint block as well, summing all entries.  This solves the equation
+at \(a\) with that frequency because the group supplies only those
+nine columns.  Each group can be used at most polynomially many times
+in \(1+H\) since the displacement is bounded.  By
+\eqref{compact:inverse} and \eqref{compact:small}, entries of \(X\)
+are bounded by \(C e^{-c'|p|^2}\).  The remaining
+\(\mathcal H''=\mathcal H'-X\mathcal F\) vanishes outside the groups,
+and \(\mathcal F^*\mathcal H''\) is Hermitian.  For each group put
+\[
+            T_{(p,y),q}=R_{p,y}^*\mathcal H''_{(p,y),q}.
+\]
+These matrices vanish except for bounded \(|p-q|\), and
+\[
+           \|T_{(p,y),q}\|\le C e^{-c|p|^2}\mu(y).
+\]
+Indeed the added adjoint terms multiply the preceding small entries
+by \(\mathcal F_a\) at bounded displacement.  The neighboring weights
+are comparable and polynomial local counts and first-power
+exponentials are absorbed by decreasing \(c\), since active
+frequencies have \(|p|\gtrsim H\).
+
+We need Hermitian edge blocks \(Y_{\alpha\beta}=Y_{\beta\alpha}^*\)
+whose sum from \(\alpha=(p,y)\) to all groups of frequency \(q\)
+is \(T_{\alpha,q}\).  For distinct \(p,q\) the matrices
+\[
+       T_{(p,y),q}\quad\text{and}\quad -T_{(q,y'),p}^*
+\]
+on the two lists have total zero by Hermiticity of
+\(\mathcal F^*\mathcal H''\).  Send each matrix to the root of the
+\(p\)-list along a path alternating between the two lists.  A point
+of the \(q\)-list first moves to a nearby \(p\)-point.  Replace each
+edge of the path of Lemma~\ref{compact:lists} by two edges through
+a nearby \(q\)-point, possible by the Hausdorff bound.  Erase loops.
+The jumps remain bounded and \eqref{compact:path} persists with
+a larger constant.  Sum these flows oriented from the \(p\)-side
+to the \(q\)-side, counting the opposite orientation negatively.
+Take these sums as \(Y_{\alpha\beta}\) in the indicated orientation,
+and adjoints for the reverse.  The sign in the second list then gives
+exactly the required two row sums.
+
+For an edge incident to \(w\), the total absolute flow is bounded by
+\[
+ C e^{-c|p|^2+C(1+|p|)}\mu(w)
+               \sum_{z\in\mathbb Z^{15}}4^{-|z|_1}.
+\]
+This follows by applying \eqref{compact:path} to each starting
+location \(y\), with \(z=y-w\), and using at most two starting
+groups per location for this pair.  Absolute convergence justifies
+the row sums even at the root.  For \(p=q\) put the Hermitian part
+of each \(T\) on its own diagonal.  Send the skew-Hermitian parts,
+which sum to zero, along the one-list paths to its root.  Reversal
+negates a skew-Hermitian block, which is its adjoint.  The same
+absolute bound holds.
+
+Add the blocks \(R_\alpha^{-*}Y_{\alpha\beta}R_\beta^{-1}\)
+to \(S^0+X\), writing \(R^{-*}=(R^*)^{-1}\).  Their product against
+\(\mathcal F\) has exactly the remaining rows \(\mathcal H''\)
+by the row sums.  Equation~\eqref{compact:inverse} and comparability
+of adjacent masses show that entries are bounded by
+\(C e^{-c'|p|^2}\).  The displacement is bounded and counts per row
+and column are polynomial in \(1+H\).  The same conclusions hold
+for \(X\) and the internal couplings, using the window scale for the
+latter.  The Schur bound proves that the resulting Hermitian
+\(S_{\rm out}\) has norm smaller than every inverse power of \(H\)
+for large \(H\), and the matrix calculations give the bounded-operator
+identity \(S_{\rm out}\mathcal F=\mathcal G\).
+
+\subsection{Real coefficients and the inner part}
+
+Restrict Fourier inputs to the real form \(u_{-p}=\bar u_p\).
+For every extra channel split its output into real and imaginary
+parts, using the same tuple twice, and replace \(S_{\rm out}\) on
+these channels by its real matrix on the two parts.  All \(C_i\)
+there are real diagonal.  Collar rows already represent real
+functions by conjugate pairs and \(S_{\rm out}\) vanishes there.
+Taking real parts of inner products preserves the two Gram identities
+on real inputs, and the outer equations persist.
+
+Write \(Q_y\) for the rows at location \(y\) in these real coordinates.
+Take the direct sum of the matrices
+\[
+            S_{\rm in}(y)=\mu(y)^{-1}Q_y\Lambda_{\rm in}Q_y^* .
+\]
+Every row meeting an inner frequency is replicated at all locations
+with common factor \(\sqrt{\mu(y)}\), since \(H+W_0+2W+10<3H\)
+for large \(H\).  This includes every partner in the collar block,
+and the remaining compressions are diagonal.  Thus on inner output
+indices the rows of \(Q_y^*Q_y\) and \(Q_y^*C_i(y)Q_y\) are exactly
+\(\mu(y)\) times the corresponding global rows.  It follows that
+\(S_{\rm in}\) has norm at most \(\|\Lambda_{\rm in}\|\le e^{-cH^2}\)
+and solves both inner equations.  Consequently
+\(S=S_{\rm in}+S_{\rm out}\) satisfies \eqref{compact:equations}
+with the required propagation and norm.
+
+\section{The reversible step and its multiplication errors}
+
+\begin{proof}[Conclusion of Theorem~\ref{compact:main}]
+At each location take the conditional law already constructed for its
+real channels.  The full probability \(\pi\) is the location mass
+times the conditional probability, omitting any zero-mass outcomes.
+On the low box set \(J\chi_p=Y_p\) at every location and on high
+inputs use \(Q\) with the counting normalization.  This is a real
+unital isometry, written in its complexification on characters.
+In particular \(Jf_i=g_i\).
+
+Use the product walk on \(\mathbb Z^{15}\) from the proof of
+Theorem~\ref{implementation:reversible}.  In one coordinate it moves
+inward with probability \(1/4\), outward with \(1/16\), otherwise
+holding, and moves from zero to each neighbor with probability
+\(1/16\).  It is reversible for \(\mu\) and its norm off constants
+is at most \(15/16\) by the weighted increment estimate there.
+Take a fixed power \(\mathcal B\) of this walk with centered norm less than
+\(\eta/2\), using an exponent at least the maximum location jump of
+\(S\) in the sup metric and at least one.  Then \(\mathcal B(y,y')\) is
+bounded below by a fixed positive number for all required pairs,
+since each can be joined by that many allowed steps including holds.
+All displacement bounds were independent of large \(H\).
+
+Define a self-adjoint half-step \(P_*\) on low coefficient functions
+of \(y\) by \(\eta^{|p|^2}\mathcal B\) in frequency \(p\), on the high
+channels by \(S\) in counting coordinates and by zero on the remaining
+conditional directions.  It fixes the unit.  To see that it is
+stochastic, divide a site entry by the destination conditional
+probability.  The low contribution at sites \(x,x'\) over \(y,y'\)
+is
+\[
+     \mathcal B(y,y')\sum_{p\in\mathcal L}\eta^{|p|^2}
+                            Y_p(x)\overline{Y_p(x')}.
+\]
+The full unperturbed Fourier sum at the two angles is the half-time
+heat density, of strictly positive minimum by periodizing the Gaussian.
+First choose \(\varepsilon\) so small that the perturbation, bounded
+by \(C\varepsilon\sum_p\eta^{|p|^2}\), is below a quarter of this
+minimum.  Take \(H\) large enough to make the omitted tail smaller
+than another quarter.  Thus the displayed bracket is uniformly
+positive.  A high entry is the sum of products of the two conditional
+channel values times their \(S\)-entry and
+\(\sqrt{\mu(y')/\mu(y)}\).  On its support the mass ratio is bounded,
+there are polynomially many terms in \(1+H\), and channel values are
+polynomially bounded.  The high norm estimate therefore makes this
+contribution smaller in absolute value than half the low contribution
+wherever it occurs, for one sufficiently large finite \(H\).
+This proves nonnegativity.  The low channels constant in location have
+their prescribed eigenvalues.  Among them exactly the observed band
+has eigenvalue at least \(\eta\).  All location-centered and high
+directions have norm below \(\eta/2\) after increasing \(H\) if
+necessary.
+
+By construction \(P_*J=JK\).  To verify
+\(P_*M_{g_i}J=JKM_{f_i}\), first test a low input.
+Every low-to-low entry is unchanged and every low-to-high entry
+lands in the first collar layer where \(\alpha_p=1\).
+Its conditional coefficient is exactly the lifted \(Q\)-coefficient.
+For a high input the only low output again crosses this boundary,
+and is constant in location with its unaltered Fourier coefficient.
+All other mixed entries vanish by the sign centering.
+On high output from high input the required propagations are exactly
+\(SC_iQ=Q\Lambda A_i\).  Conditional directions outside these
+channels are killed by \(P_*\).
+
+Now take \(P=P_*^2\), which is positive semidefinite and keeps a
+bounded jump range.  The complementary norm bounds give the claimed
+complete cutoff.  Repeated use of the two propagation identities
+from the right, followed by integration against the unit, gives
+every stationary word at positive integer gaps.  At the fixed \(H\)
+the conditional outcome counts have a uniform finite bound, by the
+finite grid and sign counts and the local channel bound.  Place
+each location in its own equal-size integer cube with one distinct
+site per outcome and scale by \(a\).  This gives the stated separation
+and finite jumps.
+
+Finally restrict the input to frequencies \(|p|>N\) for \(N\)
+large compared with the now fixed \(H\).  The ordinary Gram outside
+the principal rows there is \(\operatorname{diag}(b_p^2)\), since
+the full Gram is the identity.  The corresponding portion of \(J\)
+has tail norm \(O_H(N^{-\sigma})\).  Its contribution to either term
+of the multiplication defect has the same order by bounded marks
+and bounded frequency shifts.  On each principal row the mark acts
+pointwise by the grid value.  Undoing the unitary synthesis, its
+error for a signed unit shift \(s\) is the difference of profile
+weights \(w_\omega(p+s)-w_\omega(p)\), with no wrap by the margin.
+First take the signed shifts in the complex arrays, then form their
+real sine and cosine combinations and restrict to the real form.
+Summing squared norms over windows bounds the operator norm by
+\[
+       \sup_{|p|>N}\|w(p+s)-w(p)\|=O_H(N^{-\sigma})
+\]
+by the profile and ramp estimates.  The argument applies to the
+real sine and cosine combinations and their realified output channels.
+Thus cutting off the input at finite Fourier radius approximates
+each defect in operator norm by finite-rank maps.  This proves
+compactness on the full reached space.
+\end{proof}
+
+\section{The sharp Lorentz threshold}
+
+For \(1\le q<\infty\) the Lorentz ideal \(S_{4,q}\) consists of the
+compact operators \(T\) satisfying
+\[
+             \sum_{j\ge1}\frac{(j^{1/4}s_j(T))^q}{j}<\infty .
+\]
+At \(q=1\) this is \eqref{words:lorentz} for \(k=4\). At \(q=4\)
+it is the ordinary Schatten class \(S_4\). The next theorem fixes
+one comparison for the entire range of admissible indices.
+
+\begin{theorem}[Lorentz threshold on the square four-torus]\label{compact:lorentz}
+For any fixed \(a,\tau>0\), all conclusions of
+Theorem~\ref{compact:main} hold on the full lattice
+\(a\mathbb Z^{15}\), with positive probabilities for every loop
+and every nearest-neighbor step, and with
+\begin{equation}\label{compact:rate}
+    s_j(E_f)\le \frac{C_f j^{-1/4}}{\log(2+j)},\qquad
+    E_f=M_{Jf}J-JM_f,\qquad j\ge1 ,
+\end{equation}
+for every first-band \(f\). These errors belong simultaneously
+to every \(S_{4,q}\) with \(q>1\). On any reversible countable
+realization of the positive-gap words, at least one of the four
+sine errors fails to belong to \(S_{4,1}\), even without placement
+or a cutoff.
+\end{theorem}
+
+\begin{proof}
+For the last assertion use the site marks corresponding to the
+letters, as in Theorem~\ref{words:defect}. The four sines have
+independent differentials at the origin. The upper assertion uses
+the two-stage construction of \cite[RFQ, \S\S2--5]{dcetX}. We give
+the changes to the preceding proof, specifying where the longer
+completion estimates enter.
+
+\emph{Wider frequency windows.}
+Set \(\alpha=1.025\) and \(\kappa=\sqrt\alpha\). Use the same cosine
+profile \(\varphi\), now with components
+\[
+   \phi_l(p)=\varphi(\log_\kappa\log |p|-l),\qquad
+   R=\exp(\kappa^{l-1}),\qquad R\le |p|\le R^\alpha
+\]
+on their supports at large radius. Their squares sum to one. The
+mean value theorem gives variation \(O(1/(r\log r))\) for a unit
+shift at radius \(r\). Replace \(r^\sigma\) in the ramp for \(t_p\)
+by \(r\log r\), starting at \(R_0=(C H)^\alpha\) with \(C\) large.
+The ratio estimate \eqref{compact:ratio} persists, since the
+profile variation times \(\tan t_p\) is \(O(R_0^{-2})\) and the
+derivative of \(t_p\) divided by \(\cos t_p\) on the ramp is
+\(O(\log R_0/R_0)\). Thus \(b_p=O_H(1/(r\log r))\) at infinity.
+Use one guarded Fourier cube per window, with dyadic side
+comparable to \(8R^\alpha\) \cite[RM, \S2]{dcetX}.
+
+\emph{Resolving one frequency first.}
+The slots of this larger cube require longer paths.
+Take \(L_1=\lfloor R^{1.15}\rfloor\), \(L=\lfloor R^{2.30}\rfloor\).
+Order the factorization \(V_l=B_lV_{l+1}\) so that after layer
+\(L_1\) every remaining matrix preserves the first raw frequency
+\(k_1\). In \eqref{compact:move} change only the first central update to
+\[
+              T'_1\longmapsto T'_1+\mathbf1_{\{b<L_1\}}v_1 .
+\]
+The counter \(b\) counts forward heat applications. It can lag
+behind the layer number. For a history with successive velocities
+\(v_h\) before each forward update, the exact exponent in base \(\eta\) is
+\[
+ \sum_{h=0}^{b-1}|k+v_h|^2
+   =b|k|^2+2k\cdot T'
+      +\sum_{h=0}^{b-1}|v_h|^2
+      +2k_1\sum_{h=L_1}^{b-1}(v_h)_1 .
+\]
+The last two terms are scalar on each remaining block. At the
+transition itself the last sum is empty. Hence histories arriving
+at one state can still be normalized by their least accumulated
+cost on each block, and the forward and adjoint equations retain
+their scalar coefficients there \cite[RFQ, (RFQ5)--(RFQ7)]{dcetX}.
+
+Here is the resulting saving in space. Along any path of \(r\)
+edges, including reversals, the first central increment differs
+from the initial \(v_1\) times the change in \(\min(b,L_1)\)
+by \(O(r^2)\). This follows by telescoping, since the velocity can
+change by at most \(r\). Thus the fixed-velocity ball count of
+Lemma~\ref{compact:address} remains \(O((1+r)^9)\), while the
+entire set at one velocity has size \(O(L^7L_1^2)\). Its first
+central coordinate has width \(O(L_1^2)\), the other three have
+width \(O(L^2)\) and \(b\) has \(L+1\) choices.
+
+Apply the finite version of Lemma~\ref{compact:address}, starting
+with the largest fiber size in place of the total cardinality
+\cite[EF, \S\S1--2]{dcetX}. With exponent \(0.901>9/10\), the
+ten auxiliary coordinates have radius \(O(R^{1.84})\), since
+\((L^7L_1^2)^{1/10}=O(R^{1.84})\), and radius \(O(L_1^{0.901})\)
+up to the first transition. On balanced ten-dimensional grids
+the first transform and the remaining three transforms therefore
+cost respectively
+\[
+    O(R^{1.15\cdot0.901+\alpha/10}\log R)=o(L_1),\qquad
+    O(R^{1.84+4\alpha/10}\log R)=o(L).
+\]
+The second estimate includes expanding the first grid and moving
+its whole blocks, keeping \(k_1\) fixed. The bounded-jump routing
+and separation during expansion are proved in
+\cite[RM, \S3 and RFQ, \S3]{dcetX}. Depth and the four velocity
+coordinates bring the total to fifteen.
+
+\emph{Completion for long paths.}
+Here \(L>R\), so the short-path argument that all shifted
+frequencies stay in the outer region no longer applies. A path
+from radius at least \(R\) to the low box pays order \(R^3\)
+in the exponent already on its first \(cR\) steps. The
+normalization in \cite[RL, (RL6)--(RL9)]{dcetX} reserves a
+small multiple of \(R^2+bR^{3-2.30}\) for each positive history.
+After masking the inner frequencies, the crossing errors are
+\(O(e^{-c'R^3})\). The signed copies now use the orthogonal
+projection onto their column space in the adjoint recursion,
+preventing a fixed loss at each layer.
+
+The Hermitian completion in \cite[RL, \S\S4--7]{dcetX} transports
+the crossing errors to the terminal rows and varies the replication
+weights of the correction groups while keeping each squared sum
+one. Its location and weight exponents can be taken as \(2.4\)
+and \(2.5\), since \(2.30<2.4<2.5<3\) and
+\(\alpha(2.5-1)<2\). The first-frequency scalars commute with the
+remaining synthesis and each crossing at a specified frequency
+still uses one raw slot. These are the compatibility checks in
+\cite[RFQ, \S5]{dcetX}. Thus both lines of \eqref{compact:equations}
+hold exactly. The same positivity argument and squaring give the
+closed cutoff of Chapter~\ref{ch:endpoint}. The uniformly bounded
+number of outcomes at each location permits filling equal lattice
+cubes by splitting outcomes into identical copies, dividing each
+arrival in proportion to the split masses. This adds only zero
+eigenvalues. Positivity within and between neighboring cubes gives
+the asserted edges.
+
+The last tail estimate in the proof of Theorem~\ref{compact:main}
+now gives \(\|E_f\mathbf1_{\{|p|>N\}}\|=O_{H,f}(1/(N\log N))\)
+in Fourier coordinates. The omitted input has dimension \(O(N^4)\).
+Rank approximation gives \eqref{compact:rate} for the map from
+the full torus space into the full site space. The Lorentz sum
+is bounded by a constant times
+\(\sum_{j\ge1}1/(j\log^q(2+j))\), finite for every \(q>1\).
+\end{proof}
+
+The sharp conclusion concerns a family of ideals. It supplies no
+matching pointwise lower bound on the singular values of a given
+letter. The minimum placement dimension in Corollary~\ref{scope:torus}
+still lies between thirteen and fifteen. The word count allows
+thirteen, whereas the construction uses ten auxiliary coordinates,
+four velocity coordinates and one for depth.

@@ -1,0 +1,652 @@
+\chapter{Exact placement from limits of output laws}
+\label{ch:closure}
+
+The microscopic steps associated with different observation times
+need not appear in a test for the placement dimension. We will encode
+the mixed observations in a stationary process with just two outcomes.
+Each finite test seeks one reversible transition and checks probabilities
+of consecutive bit strings. The law itself will distinguish two kinds
+of hidden state. This binary experiment serves a different purpose
+from the sign experiment in Chapter~\ref{ch:histories}. Here a run
+length carries information about a symbol or a transition time.
+
+There is a change of quantifier here. Chapter~\ref{ch:atlas} asks
+whether some smooth source exists. Chapter~\ref{ch:boxes} tests
+ordinary words at the specified schedule, with directed transitions
+allowed, by domination and a surviving mass at one site. Here the
+smooth source and a complete nonconstant band $V$ are given. We ask
+for a reversible comparison with the full closed cutoff of
+Chapter~\ref{ch:orders} at \emph{some} finite list of rational rank
+greater than the proposed dimension $n$. Call this property
+$\mathcal P_n$. By Theorem~\ref{orders:signed} it also gives a common
+comparison on each sufficiently late compact time interval. The
+procedure below can change the times in making the comparison. It
+does not solve the complete-cutoff problem at prescribed early times.
+
+Two routes lead to the same property. Theorem~\ref{closure:wait}
+uses a single sampled time and tests additional minors at hidden
+sites. Theorem~\ref{closure:binary} uses mixed times to build one
+binary law and dispenses with the minors. In both routes the
+spatial mass condition prevents probability from escaping in the
+passage from finite tests to a countable realization.
+
+Use centered real orthonormal eigenletters $f_1,\ldots,f_b$ in
+$V$ besides the unit. For an integer $B>\max_i\|f_i\|_\infty$ put
+\begin{equation}\label{closure:read}
+                 a_{i,\pm}=(1\pm f_i/B)/(2b).
+\end{equation}
+These positive likelihoods sum to one, and
+$f_i=bB(a_{i,+}-a_{i,-})$. Each hidden site may have an arbitrary
+probability vector on the output alphabet. Conditional on the
+trajectory the emissions are independent, using the probability
+vector of the current site. The same emissions are used at all
+times. The integer $B$ must stay fixed through the tests. Sending
+it to infinity would erase the information in the readout.
+
+\section{The local consequence of convergence}
+
+Fix a finite time list of rank greater than $n$. Consider a sequence
+of stationary reversible realizations of output laws, on finite or
+countable $a$-separated sets in $\mathbb R^n$ with a common jump
+bound. Suppose the probabilities of every finite string at every
+mixed schedule on this list tend to the smooth probabilities of
+\eqref{closure:read}. We impose no band action on the approximants.
+
+\begin{proposition}[Moving the origin with the chain]\label{closure:root}
+Under this convergence alone, all the necessary conclusions of
+Theorem~\ref{orders:uniform} hold. In particular
+\[
+                \sum_{k\ge1}w(k) k^{-n-1}<\infty,\qquad n\ge e+1 ,
+\]
+and each reached energy admits a finite Parseval frame with the
+simultaneous bounds on projected products stated there.
+\end{proposition}
+
+\begin{proof}
+Use integer cube addresses as in Theorem~\ref{boxes:test}, so the
+sites lie on $\mathbb Z^n$ in spacing units with jump bound $A$.
+Draw a site with stationary probability and shift it to the
+origin. Record at every integer address an occupancy bit, its
+emissions and all row probabilities indexed by allowed displacement
+and time. Pad unused addresses by a fixed holding rule. These
+arrays lie in a countable product of compact metric spaces.
+Along a subsequence their probability laws converge weakly to a
+law $\nu$ by compactness. The origin is occupied. All row sums and
+the prohibition on jumps to vacant sites are closed local conditions.
+
+On arrays let $P_t$ move the origin according to the row there,
+translating the entire array. For continuous functions depending
+on finitely many addresses the resulting function is again of
+this kind. Stationarity and
+$\int uP_t v\,d\nu=\int vP_t u\,d\nu$ pass to the limit from
+detailed balance by testing such functions, then extend by density.
+The output laws are local integrals too and now agree exactly.
+The distribution of the array can be nonatomic.
+
+Write $D_i$ for multiplication by $bB$ times the difference of
+the two raw probabilities in \eqref{closure:read}, and
+$A_i=M_{f_i}|_{\mathcal H}$. The Gram proof of
+Proposition~\ref{orders:gram} gives an isometry
+$J:\mathcal H\to L^2(\nu)$ satisfying
+\begin{equation}\label{closure:gram}
+          J1=1,\qquad P_tJ=JK_t,\qquad P_t D_i J=J K_t A_i .
+\end{equation}
+Indeed take propagated halves formed with these raw multipliers.
+Their inner products agree by affine expansion of the output laws,
+using a sum of symbols for a blank. Additional propagation and one
+additional insertion give the equations on a dense set. We have
+used no identification of $D_i1$ with $Jf_i$. Their difference can
+be killed by all propagations.
+
+Choose versions of the images of a countable orthonormal energy
+basis of $\mathcal H$. At almost every array, evaluation of these
+images defines a linear functional on the algebraic spectral sum,
+and all propagation equations for all finite compositions hold on
+this basis. By stationarity the same holds simultaneously at every
+address accessible by a path of positive probability, after deleting
+one null set. For each such root the functionals translated by
+positive heat times of length at most $l$ lie in the span of the
+rows at at most $(1+2Al)^n$ addresses. Choose $l$ as in
+Lemma~\ref{orders:select}. Exponential interpolation, applied on
+one nonzero coordinate at each occupied energy, bounds the number
+of such energies by $K=\lfloor(1+2Al)^n\rfloor$. Each functional
+is therefore a vector $h_x\in\mathcal H$ by finite multiplicity.
+For each fixed input $v$ the finite spectral approximations to
+$Jv$ converge in $L^2$ and stabilize pointwise on these rows.
+Their stabilized value represents $Jv$. Apply this also to the
+countably many images $A_i v$ of the chosen basis and use
+stationarity once more.
+
+Thus at all accessible addresses of a typical array the adjoint
+row identities hold exactly. For a composition with smooth elapsed
+time $t$ they place $K_t h_x$ and $A_i K_t h_x$ in the span of
+the neighboring rows within its jump radius. Interpolation places
+$E_\lambda h_x$ and $A_i E_\lambda h_x$ in the radius-$l$ span.
+Each row has constant coefficient one. Consequently every accessible
+address has $W_k$ in its radius-$(2k+1)l$ span by the same iteration
+as in Theorem~\ref{orders:uniform}, here with no loss of depth.
+The accessible address set is closed under further positive moves.
+Apply Lemma~\ref{selectors:sum} there to obtain the series and then
+the gradient-rank bound of Theorem~\ref{orders:uniform}.
+
+On each energy space integration of the outer products of the
+projected root rows gives the identity by isometry of $J$. Each
+projected row has all the orbit bounds by the same ball argument,
+and its image under one letter uses at most $K^2$ energies.
+The compact convex reduction in Theorem~\ref{orders:uniform}
+works for this integral as for a sum, giving the claimed frames.
+\end{proof}
+
+This argument gives obstructions even if the largest site mass tends
+to zero. For a converse at the same integer in complete generality
+we give a condition on the spatial distribution of mass.
+
+\section{Compactness and the missing upper gap}
+
+Use spacing units. Write $N_r(U)$ for the sites at distance at most
+$r$ from $U$, independently of the support of the observed steps.
+The mass condition is
+\begin{equation}\label{closure:expand}
+      \pi(N_r(U)\setminus U)\ge h\pi(U)
+                   \qquad(0<\pi(U)\le1/2)
+\end{equation}
+with common $r,h>0$. An upper gap $g>0$ for a reversible transition
+$B_0$ means
+$\langle v,(I-B_0)v\rangle_\pi\ge g\operatorname{Var}_\pi v$.
+Only the top of the centered spectrum is constrained.
+
+\begin{lemma}[Mass and a local transition]\label{closure:mass}
+Condition~\eqref{closure:expand} is equivalent, up to uniform
+changes of constants, to the existence on the same sites and masses
+of a reversible bounded-jump transition with positive upper gap.
+This transition may be unrelated to the observation transitions.
+\end{lemma}
+
+\begin{proof}
+An upper gap gives outbound flow from $U$ of at least
+$g\pi(U)(1-\pi(U))$ by testing its indicator. The exterior
+neighborhood has at least this mass. Conversely let $D$ bound
+the size of every radius-$r$ ball by packing. For each distinct
+pair at distance at most $r$ assign symmetric flow
+$\min(\pi_x,\pi_y)/D$, filling the remaining mass by holding.
+Let $c$ be the sum of minima on the crossing pairs of $U$ before
+division by $D$. Mark the lighter endpoint of every crossing pair,
+breaking ties. The marked mass is at most $c$. On deleting all
+marked sites from $U$ every exterior neighbor of the remainder is
+marked, so $c\ge h(\pi(U)-c)$. Hence the outbound flow is at least
+$\kappa\pi(U)$ with $\kappa=h/(D(1+h))$.
+
+For the remaining step we give the conductance argument behind
+Cheeger's inequality for Markov chains \cite{locLS}.
+For $u\ge0$ supported on mass at most half, integrate this bound
+over superlevel sets of $u^2$ and apply Cauchy--Schwarz to get
+\[
+ \kappa\|u\|_2^2
+ \le \tfrac12\sum_{x,y}\pi_x B_0(x,y)|u_x^2-u_y^2|
+ \le \sqrt{2\langle u,(I-B_0)u\rangle_\pi}\,\|u\|_2 .
+\]
+Apply it to the positive and negative parts about a median of $v$.
+Their energies sum to at most the energy of $v$ and their squared
+norms sum to at least its variance. This gives gap $\kappa^2/2$.
+\end{proof}
+
+\begin{lemma}[Compactness of the laws]\label{closure:limit}
+For a fixed finite alphabet and finite list, convergence of every
+mixed output probability under the common spatial bounds and
+\eqref{closure:expand} gives an exact countable reversible
+realization of the limiting probabilities in the same dimension.
+It has a bounded-jump auxiliary transition of positive upper gap.
+\end{lemma}
+
+\begin{proof}
+Use integer addresses as above, enlarging $r$ if needed. Translate
+a site of maximal mass $p_*$ to zero. Until the mass of the ball
+of radius $jr$ exceeds $1/2$, each enlargement multiplies that
+mass by at least $1+h$. But the enlarged ball has mass at most
+$C(1+j)^n p_*$. Thus the first crossing occurs at a uniformly
+bounded $j$ and $p_*$ has a uniform positive lower bound.
+Thereafter the complementary masses decrease by a factor at most
+$(1+h)^{-1}$ per enlargement, by applying \eqref{closure:expand}
+to the complement of the larger ball. In particular there are
+uniform exponential tails about the anchor.
+
+Pass to a coordinatewise subsequence of masses, emissions and
+all kernels, including one auxiliary kernel from
+Lemma~\ref{closure:mass}. Tightness preserves total mass one.
+Bounded jumps give finite row sums, and by detailed balance
+no positive limiting mass jumps to a discarded zero mass.
+Every fixed word probability passes to the limit by truncating
+the starting sites and then using the uniform tail. The upper
+gap for the auxiliary kernel passes first on finitely supported
+functions and then by density.
+\end{proof}
+
+We will twice restrict a chain to a subset $C$ after decoding an
+output. The following observation transfers the auxiliary gap.
+Suppose a stochastic assignment $L_0$ sends each site to sites of
+$C$ within bounded distance, with pushed mass $\sigma=\pi L_0$
+comparable above and below to $\mu=\pi|_C/\pi(C)$. As an operator
+from $L^2(\sigma)$ to $L^2(\pi)$ it preserves constants and means
+and is contractive by Jensen's inequality. Thus
+$L_0^*B_0L_0$ is stochastic and reversible on $\sigma$, with
+bounded jumps and centered upper bound $1-g$ if the original
+gap is $g\le1$. To change to $\mu$, multiply the off-diagonal
+flows by one small positive constant so that they fit the new
+masses, then fill with holding. The new energy is scaled by this
+constant, and the variances are comparable by taking the infimum
+over subtracted constants. This retains a positive upper gap.
+
+\begin{theorem}[Closure with spatial mass expansion]\label{closure:main}
+Property $\mathcal P_n$ holds if and only if for some fixed $B$
+and some fixed finite time list of rank greater than $n$ the
+approximations in Proposition~\ref{closure:root} exist with
+\eqref{closure:expand}. They may be required to use finite sites.
+\end{theorem}
+
+\begin{proof}
+First consider an exact countable realization of the mixed output
+law with an auxiliary transition $B_0$ of positive upper gap $g$,
+as supplied by Lemma~\ref{closure:limit}. We have
+\eqref{closure:gram} with the same raw multipliers on this countable
+space. Each row of $J$ has uniformly bounded energy support by
+Lemma~\ref{orders:select}, using just the first intertwining
+equation. Choose one step $P$ and its smooth heat $K$.
+For a smooth function equal to one at $1$ and zero on the rest
+of the reached heat spectrum, apply Lemma~\ref{orders:interp}
+to $P$ in counting coordinates. For its entrywise estimate the
+dominating matrix can be $(I+P)/2$ in these coordinates. The
+interpolation proof uses only spectral sparsity, symmetry and
+domination, without an upper gap. Returning to probability
+coordinates and sandwiching the interpolant between two copies
+of $P$ gives a self-adjoint finite-propagation operator $Z$ with
+\[
+ ZJ=J\Pi_0,\qquad ZD_iJ=J\Pi_0 A_i,\qquad
+ |Z|\le C\sum_{k=0}^q P^k ,
+\]
+where $\Pi_0$ projects to the unit. The right copy of $P$ is
+what allows raw emissions in the second identity.
+
+Set $S=P-Z(I-B_0)Z$. This symmetric correction leaves both
+equations \eqref{closure:gram} unchanged because $I-B_0$ kills
+constants. Absolute row sums and propagation remain bounded.
+Since $Z1=1$, Cauchy--Schwarz in each row gives
+\begin{align*}
+ \|(I-Z)v\|_2^2
+ &\le C'\sum_{k=0}^q\sum_{x,y}\pi_x P^k(x,y)|v_x-v_y|^2\\
+ &\le C''\langle v,(I-P)v\rangle_\pi ,
+\end{align*}
+using $1-u^k\le k(1-u)$ on $[-1,1]$. For centered $v$, $Zv$
+is centered too. Hence
+\[
+ \langle v,(I-S)v\rangle_\pi
+ \ge\langle v,(I-P)v\rangle_\pi+g\|Zv\|_2^2
+ \ge c\|v\|_2^2
+\]
+for some $c>0$. Conjugation by square roots of the masses now
+gives exactly the all-order test of Theorem~\ref{orders:signed}.
+It yields $\mathcal P_n$.
+
+Conversely use an exact complete comparison. Take $B$ large
+enough for its bounded transported marks to define probabilities
+as in \eqref{closure:read}. Any one step has an upper gap by
+the complete cutoff and the positive first energy. This gives
+\eqref{closure:expand}. To obtain finite approximants use the
+following truncation, also needed below.
+\end{proof}
+
+\paragraph{Finite truncation with a quantitative error.}
+Use integer addresses anchored at a site of maximal mass.
+In a single exact model with expansion, clamp every coordinate
+to $[-L,L]$. Push forward masses, symmetric edge flows of all
+steps and joint site-emission masses, dividing by new site masses
+to obtain the transitions and emissions. Gaps persist by pulling
+test functions back, since variance and energy are preserved.
+Jumps do not increase. Suppose the actual jump bound is $A$.
+Every path of length at most $2j$ starting within sup radius
+$L-(2A+1)j$ stays in the open box, where all fibers are singletons.
+The exceptional starting mass is at most
+$C_1 e^{-c_1(L-(2A+1)j)}$ by the proof of Lemma~\ref{closure:limit}.
+It bounds the error of each such word. Taking $L$ a sufficiently
+large fixed multiple of $j$ gives error at most $2^{-j}$, or
+any fixed smaller multiple thereof. If deterministic symbols must
+be retained, aggregate separately by symbol in each clamped cell
+and assign the symbols distinct lattice residues after a fixed
+dilation. The jumps and the box size change by fixed factors.
+This proves the finite assertion as well.
+
+\section{Finite tests at one sampled time}
+
+Here is a common format for the remaining tests. Given a stationary
+alphabet law, stage $j$ asks for a nonempty subset of
+$a\mathbb Z^n\cap[-aCj,aCj]^n$, positive probability masses there,
+one row-stochastic reversible matrix $P$ with jumps at most $Ca$,
+and one emission probability vector per site. The integer $C\ge2$
+is common to all stages. Require \eqref{closure:expand} with
+$r=C$, $h=1/C$ in spacing units. Compare the probabilities of
+all consecutive words through the specified horizon to the target,
+with absolute error at most $2^{-j}$ per word.
+
+\begin{theorem}[The waiting test]\label{closure:wait}
+Take the law from \eqref{closure:read} at a single integer time
+$s>0$ in fixed units and horizon $j$. For a candidate define
+$H_x(k,w)$ as the probability starting at $x$ of seeing the string
+$w$ beginning after $k+1$ transitions. Use $0\le k\le j$,
+$|w|\le j$ and the empty column of ones. Let $R_x$ be the largest
+absolute square minor of order $K_0+1$ of this matrix, zero if
+none exist. Add the condition
+\begin{equation}\label{closure:minors}
+                      \sum_x\pi_x R_x\le 2^{-j}.
+\end{equation}
+Then $\mathcal P_n$ is equivalent to passing these finite tests
+for common positive integers $s,B,C,K_0$ at every stage, or just
+at unboundedly many stages.
+\end{theorem}
+
+\begin{proof}
+Under $\mathcal P_n$, Theorem~\ref{orders:signed} gives a common
+model on a sufficiently late $[s,s+1]$. Choose $B$ large enough
+and use just the step at $s$. By Lemma~\ref{orders:select} on the
+interval every reached row meets at most $K_0$ energies uniformly.
+Each continuation column at $k=0$ is $Jv_w$ for the corresponding
+smooth propagated half, and the column at $k$ is $JK_s^k v_w$.
+The waiting matrix therefore has rank at most $K_0$ at each site.
+In the preceding truncation, paths for each tested entry have
+length at most $2j$. Outside the exceptional starting region
+the minors still vanish. Each minor is bounded by $(K_0+1)!$,
+so a sufficiently large $C$ gives \eqref{closure:minors} too.
+
+Conversely take a limit by Lemma~\ref{closure:limit}. Each fixed
+minor vanishes at every site of positive limiting mass, since it
+is local and its absolute value times the site mass tends to
+zero by \eqref{closure:minors}. In the exact law
+\eqref{closure:gram} holds at this single time, with no rank
+assumption needed for the Gram argument. The smooth $v_w$ span
+a dense subspace of $\mathcal H$ since the likelihoods span $V$
+and summing them inserts a blank. With the evaluation row $h_x$
+of $J$ in probability coordinates, the entries now read
+$\langle K_s^k h_x,v_w\rangle$. Thus the translates of $h_x$
+span at most $K_0$ dimensions. Otherwise some finite set of
+columns would separate $K_0+1$ independent translates. Ordinary
+Vandermonde inversion on the distinct heat multipliers gives
+at most $K_0$ occupied energies per row. This is precisely the
+spectral sparsity needed in the upper-gap correction in the
+proof of Theorem~\ref{closure:main}. That argument gives
+$\mathcal P_n$.
+\end{proof}
+
+The minors concern predictions starting from a hidden site
+in addition to the stationary word probabilities. We now remove them
+by computing a different scalar law from mixed observations.
+
+\section{Encoding the times}
+
+Fix $l=n+1$, $\omega_i=1/l$ and $t_i=s\sqrt{p_i}$ for the first
+$l$ primes $p_i$ and a positive integer $s$. These numbers are
+rationally independent. Indeed the prime square classes are
+independent by unique factorization. Inductively the products of
+the adjoined square roots form a basis and the independent sign
+changes act on it by distinct characters. A square root of the
+next prime in that field would have to be a simultaneous sign
+eigenvector, hence a rational multiple of one of those products,
+contradicting the square classes. This proves the induction and
+the assertion by changing one sign at a time.
+
+Take a central copy of $M$ with mass $1/2$ and $l$ peripheral
+copies with masses $\omega_i/2$, all with normalized volume.
+Let $T$ move from the center to copy $i$ by $\omega_i K_{t_i}$
+and from that copy to the center by $K_{t_i}$. Observe the
+reversible step
+\begin{equation}\label{closure:tag}
+             P_0=(1-\theta)T+\theta T^2,\qquad\theta=1/3 .
+\end{equation}
+At the center use \eqref{closure:read}, and on peripheral copy
+$i$ emit the time tag $i$. Every finite word on this combined
+alphabet has positive probability since the one- and two-step
+moves together connect every pair of copies. Expanding these
+choices gives its probability from ordinary mixed heat words.
+Tags require no multiplication by a new smooth function.
+
+\begin{lemma}[Decoding the tags]\label{closure:tags}
+Any exact stationary reversible hidden realization of this output
+law on countably many sites yields an exact common realization of
+\eqref{closure:read} at the mixed times $2t_i$ on a subset of
+those sites with at most twice the jump bound. An auxiliary upper
+gap with bounded jumps passes to the subset.
+\end{lemma}
+
+\begin{proof}
+Give the outputs sign $+1$ for observations and $-1$ for tags.
+The sign on the smooth copies is an eigenfunction of $P_0$ of
+eigenvalue $\alpha=2\theta-1\ne0$. In a candidate with transition
+$P$, let $u$ be the conditional mean of the sign at a site.
+The first two lag correlations are
+$\langle u,Pu\rangle=\alpha$ and $\|Pu\|^2=\alpha^2$.
+As $\|u\|\le1$, equality in Cauchy--Schwarz forces $\|u\|=1$
+and $Pu=\alpha u$. Thus $u=\pm1$ at every positive-mass site.
+The two sets $C,D$ have equal mass by the one-letter law, and
+the probability of changing sides is $1-\theta$ everywhere.
+
+Let $D_i$ multiply by the emission probability of tag $i$, which
+vanishes on $C$. On $C$ the vector $v_i=P_{CD}D_i1_D$ has
+constant value $(1-\theta)\omega_i$. Indeed the probability of
+an observation followed by tag $i$ gives its integral on $C$.
+The probability of two such tags on either side of an observation
+gives the integral of its square by conditional independence and
+reversibility. In the target the corresponding vector is constant,
+so the variance vanishes. Now put
+\begin{equation}\label{closure:return}
+          R_i=\frac{P_{CD}D_i P_{DC}}{(1-\theta)^2\omega_i}
+                              \quad\text{on }C .
+\end{equation}
+The two blocks are adjoints for the unnormalized restricted masses.
+These nonnegative self-adjoint operators fix the unit by the
+preceding identities. With normalized central masses they are
+reversible transitions.
+
+An alternating word of observations and $k$ single intervening tags
+has probability equal to the central word with transitions
+$R_{i_j}$ times
+$\tfrac12(1-\theta)^{2k}\prod_{j=1}^k\omega_{i_j}$.
+The same calculation in the target gives $K_{t_i}^2$ for each
+transition. Divide by the common factor and sum over unneeded
+observations to obtain all mixed gaps. The jump bound follows
+from \eqref{closure:return}. To transfer an auxiliary gap, leave
+each central site fixed and send each exterior site to a central
+neighbor using $P_{DC}/(1-\theta)$. By detailed balance this
+pushes the stationary law to twice its restriction to $C$, so the
+assignment following Lemma~\ref{closure:limit} applies.
+\end{proof}
+
+In the forward direction under $\mathcal P_n$, choose $s$ so large
+that Theorem~\ref{orders:signed} supplies a common positive
+semidefinite comparison at the $t_i$. Choose $B$ so the transported
+likelihoods are probabilities. On the corresponding copies of
+its sites, use \eqref{closure:tag} with the microscopic steps in
+place of the heat operators. Expansion gives the exact tagged
+word law. The extra copies cost only a fixed dilation and bounded
+offsets. The step has a positive upper gap. Indeed the centered
+norm of each original step is strictly below one by positive
+semidefiniteness and the cutoff. On functions centered separately
+in each copy, $T$ has off-diagonal blocks $v\mapsto(P_{t_i}v)_i$
+and its adjoint, with tuple norm weighted by $\omega_i$.
+The norm there is strictly below one. On copywise constants
+$T$ has simple eigenvalue one and remaining eigenvalues in
+$\{-1,0\}$. The polynomial in \eqref{closure:tag} is strictly
+below one on $[-1,1)$, proving the upper gap.
+
+\section{One fully supported binary law}
+
+Here is a binary encoding of any stationary law of a reversible
+hidden chain with $m_0$ output symbols. First make the original
+symbol deterministic by adjoining the draw at the current site.
+For old transition $Q_0$, law $\mu_0$ and emissions $e_i(x)$ use
+\[
+ \mu(dx,i)=\mu_0(dx)e_i(x),\qquad
+ Q((x,i),dy\times\{j\})=Q_0(x,dy)e_j(y).
+\]
+Detailed balance follows on multiplying both emission factors.
+This preserves the output law, acts as $Q_0$ on the old-state
+subspace and vanishes on its orthogonal complement.
+
+Assign to symbol $i$ the number $h_i=1/4+i/(4(m_0+1))$,
+$1\le i\le m_0$, and let $h$ be this function of the enlarged
+state. Take central and exterior copies, now denoted $C,D$, and
+put $\beta=1/4$, $c=1-\beta$. With multiplication operators in
+the indicated blocks, use
+\begin{equation}\label{closure:bit}
+ P_*=\begin{pmatrix}\beta Q&cI\\1-h&h\end{pmatrix},\qquad
+ \pi_C=\frac{\mu}{Z},\qquad
+ \pi_D=\frac{c}{1-h}\frac{\mu}{Z},
+ \qquad Z=1+c\int\frac{d\mu}{1-h}.
+\end{equation}
+The emitted bit indicates the side. The step is stationary and
+reversible. Staying or switching has positive probability at
+every site, hence every finite bit string has positive probability.
+Only consecutive central ticks move the old state. All intervening
+factors, including the initial density ratio, depend just on its
+symbol. Summing over the symbols at successive old states therefore
+computes every length-$j$ binary probability from original word
+probabilities of length at most $j$.
+
+If the original model is discrete, both enlargements have bounded
+multiplicity and preserve placement dimension by dilating positions
+and adding bounded offsets. A positive upper gap passes to $Q$
+and then to $P_*$, since
+\[
+  Z\langle u,(I-P_*)u\rangle_\pi
+    =\beta\langle u_C,(I-Q)u_C\rangle_\mu+
+                         c\|u_C-u_D\|_{L^2(\mu)}^2 .
+\]
+Indeed subtract the $\mu$-mean of $u_C$ from both components
+and use the bounded density ratios.
+
+\begin{lemma}[Rigidity of the binary encoding]\label{closure:decode}
+Every stationary reversible countable hidden realization of the
+binary law in \eqref{closure:bit}, even with probabilistic bit
+emissions, has deterministic side labels on positive-mass sites.
+On its central subset one can recover deterministic original
+symbols and a reversible transition with the original word law
+and no larger jump bound. An auxiliary upper gap with bounded
+jumps passes to this subset.
+\end{lemma}
+
+\begin{proof}
+The target $P_*$ is injective. Eliminating the exterior unknown
+using $h^{-1}$ yields the central operator
+$\beta Q-c h^{-1}(1-h)$, strictly negative definite since
+$h<1/2$ and $\|Q\|\le1$. Let $\mathcal R$ be the closed span of
+propagated bit halves starting at one and ending with a transition,
+including the unit. It reduces $P_*$. Write $H$ for multiplication
+by the central indicator. Then $P_*H\mathcal R\subset\mathcal R$,
+so $H\mathcal R\subset\mathcal R$ by reduction and injectivity.
+For a candidate $P$ with probability $H'$ of a central emission,
+the same Gram pairing as in \eqref{closure:gram}, including a
+middle bit, gives an isometry $J$ on $\mathcal R$ with
+\[
+           J1=1,\qquad PJ=JP_*,\qquad J^*M_{H'}J=H|_{\mathcal R}.
+\]
+Since $0\le M_{H'}\le I$, a vector in $JH\mathcal R$ is supported
+where $H'=1$, and a vector in $J(I-H)\mathcal R$ where $H'=0$,
+by equality in the two quadratic form bounds. Together these
+subspaces contain one in their sum, so the recovered sides exhaust
+the sites. We have $M_{H'}J=JH$. In particular the central mass
+is $1/Z$, $P_{CC}1_C=\beta 1_C$ and $P_{CD}1_D=c1_C$.
+
+For any $(v,0)\in H\mathcal R$, also $(0,v)\in\mathcal R$.
+Indeed the exterior part of $P_*(v,0)$ is $(1-h)v$, and on the
+exterior one can undo this factor by a polynomial in the compressed
+step $h$, since the $h_i$ form a finite list. Write $f,g$ for
+the respective images under $J$, restricted to their own sides.
+Intertwining gives
+\[
+                P_{CD}g=cf,\qquad P_{DC}f+P_{DD}g=g .
+\]
+With the unnormalized restricted stationary masses this yields
+\[
+ c\|f\|^2+\langle g,(I-P_{DD})g\rangle
+                    -2\langle f,P_{CD}g\rangle=0 .
+\]
+The left side is the sum of the Dirichlet energies on crossing
+and exterior edges. Indeed the total crossing probability from
+$C$ is $c$, and detailed balance supplies the cross term.
+Every summand in the squared-difference expression is nonnegative.
+Hence $f,g$ agree on every crossing edge and $g$ is constant
+along each exterior edge.
+
+It follows that $P_{CD}P_{DC}$ acts on the reached central subspace
+by multiplication by $b'=P_{CD}P_{DC}1_C$. For an exterior neighbor
+of a central site $x$, all central neighbors have the same $f$
+value as $x$, so the inner summation simply multiplies this value
+by the crossing probability. On the target the corresponding
+operator is multiplication by $c(1-h)$. Apply polynomials in it
+to the central unit. The polynomial
+$\prod_i(z-c(1-h_i))$ gives zero, so $b'$ takes only the stated
+values. Lagrange interpolation gives the original symbol
+indicators on $C$ and intertwines their multiplications on the
+reached central subspace. The step $P_{CC}/\beta$ on the normalized
+central law is stochastic, reversible and intertwines the original
+$Q$ there. Products of this step and symbol indicators therefore
+give all the original probabilities, using the common central
+mass to normalize both sides.
+
+For the gap assertion take the exterior images $g_i$ corresponding
+to the old symbol indicators. They sum to $1_D$, and
+$P_{DD}g_i=h_i g_i$. Constancy on exterior edges implies
+$(P_{DD}1_D-h_i)g_i=0$. At each exterior site some $g_i$ is
+nonzero, so the crossing probability exceeds $1/2$. Keep central
+sites fixed and send every exterior site to a central neighbor
+by conditioning on crossing. By detailed balance the pushforward
+of the candidate masses lies between their central restriction
+and $1+2c$ times that restriction. The assignment following
+Lemma~\ref{closure:limit} transfers the auxiliary gap.
+\end{proof}
+
+\begin{theorem}[A binary hierarchy at the exact dimension]\label{closure:binary}
+For fixed $n$ apply \eqref{closure:bit} to the tagged law
+\eqref{closure:tag}, with the same integer choices $s,B$ as above.
+Then $\mathcal P_n$ is equivalent to passing the finite tests
+at the start of the waiting-test section, using only the resulting
+binary word probabilities through
+$\lfloor\log_2(j+1)\rfloor$ and \emph{omitting}
+\eqref{closure:minors}. The same positive integers $s,B,C$
+must work at all stages. Unboundedly many stages also suffice.
+Equivalently one may demand deterministic bits and replace spatial
+expansion by an upper gap of at least $1/C$ for the single tested
+transition.
+\end{theorem}
+
+\begin{proof}
+Under $\mathcal P_n$ use the late comparison, then the forward
+tagged and binary constructions. They give a deterministic bit
+model with an upper gap. Apply the quantitative truncation after
+Theorem~\ref{closure:main} with symbol residues retained. Increasing
+$C$ absorbs all changes of jump bound, box width and inverse gap.
+The upper gap also implies expansion, with a possible change of
+$C$. Conversely even the weaker tests with probabilistic bits
+and expansion give an exact countable binary model with auxiliary
+gap by Lemma~\ref{closure:limit}, since every fixed word is
+eventually tested to vanishing error. Lemmas~\ref{closure:decode}
+and~\ref{closure:tags} give a mixed law at the independent times
+$2t_i$ with an auxiliary gap. The correction in the proof of
+Theorem~\ref{closure:main} yields the required full-cutoff
+comparison in the same $n$ dimensions.
+\end{proof}
+
+At fixed outer integers, the version with deterministic bits and
+an upper gap has polynomial size in $j$ over the reals. There are
+$O(j)$ requested binary probabilities, each given by expansions of
+at most exponential size in the word length, thus polynomially
+many original scalar entries. Use the full box, permitting zero
+masses with holding at unused sites, and binary variables satisfying
+$x^2=x$. Word probabilities use successive matrix-vector products.
+The gap is equivalent to existence of a real matrix $V_0$ with
+\[
+ (1-1/C)\operatorname{diag}(\pi)+C^{-1}\pi\pi^*
+             -\operatorname{diag}(\pi)P=V_0 V_0^* .
+\]
+This is a factorization of a finite quadratic form. The only
+transition variable is $P$. No site is assigned a time tag or
+an energy in advance. The target binary law uses mixed times,
+whereas Theorem~\ref{closure:wait} samples one heat time. Both
+criteria are infinite hierarchies without a claimed finite
+stopping rule.

@@ -1,0 +1,607 @@
+\chapter{Recovering dimension at a single tick}\label{ch:selectors}
+
+The shifts have two uses. Here we use them to bound the dimension
+of every realization from below. Chapters~\ref{ch:grids}
+and~\ref{ch:cauchy} will use them to construct realizations.
+
+At a fixed time \(\tau>0\) a polynomial of degree \(j\) in
+\(H=K_\tau\) costs \(j\) ticks. Direct projection onto constants
+through frequency \(R\) could cost as many ticks as there are
+distinct energies through \(R^2\). A shift gives access to the
+difference \(Q(x+w)-Q(x)\), which is affine in \(x\). This makes
+a shorter projection possible even when these differences fail to
+distinguish every label.
+
+\begin{theorem}[One-tick lower bounds]\label{selectors:lower}
+On a closed connected smooth Riemannian \(d\)-manifold, \(d\ge1\),
+let the finite real smooth alphabet include the blank. Assume the
+geometric hypotheses of Chapter~\ref{ch:regular}.
+\begin{enumerate}
+\item Every word in \(L=-\Delta\) and the measured multipliers
+      applied to \(1\) has finite spectral support.
+\item The gradient algebra \(\mathcal A\) has \(d\) independent
+      differentials at some point.
+\item For each \(g\in\mathcal A\), its restrictions to all complete
+      affinely parametrized geodesics are trigonometric sums with a
+      uniform finite term bound depending on \(g\).
+\end{enumerate}
+Suppose a stationary Markov model on \(a\)-separated sites in
+\(\mathbb R^n\), \(a>0\), with jumps at most \(Ja\) and bounded
+marks, agrees on all ordinary stationary words at one fixed tick.
+With concentration of the stationary law, \(n\ge d\). With detailed
+balance, \(n\ge d+1\), without any concentration assumption.
+\end{theorem}
+
+Only positive integer multiples of the same tick occur in this
+theorem. The three continuum hypotheses are inputs. In particular,
+the statement does not infer geodesic trigonometry from equality of
+one-tick words.
+
+The lower bound uses the simultaneous spatial estimate of
+Chapter~\ref{ch:spatial}, in particular Corollary~\ref{selectors:packing}.
+The only remaining cost is that of isolating a common vector
+with sufficiently few steps.
+
+\section{Which operators suffice}
+
+Call a list \emph{padded} if it is a finite real linear combination
+of words
+\[
+      H^{j_0}M_{f_{i_1}} H^{j_1}\cdots M_{f_{i_k}} H^{j_k},
+                      \qquad j_\nu\ge1 .
+\]
+Its cost is the largest sum of the exponents in a summand. Pure
+powers of \(H\) are allowed. Padding makes concatenations and formal
+reversals legal. Write \(\mathcal C_j\) for the span of \(A1\) for
+padded \(A\) of cost at most \(j\), and \(w_j=\dim\mathcal C_j\).
+Use the reached frequency window
+\[
+    \mathcal V_R=\bigoplus_{\lambda\le R^2} H_\lambda ,
+    \qquad E_0 v=\langle 1,v\rangle 1 .
+\]
+
+\begin{proposition}[Transfer to sites]\label{selectors:transfer}
+The conclusions of Theorem~\ref{selectors:lower} follow if
+\(w_j\ge c j^d\), if \(A^*B1\in\mathcal V_{Cj}\) for all padded
+lists of cost at most \(j\), and if a padded \(S_R\) of cost
+\(o(R)\) agrees with \(E_0\) on \(\mathcal V_R\) for large \(R\).
+\end{proposition}
+
+\begin{proof}
+Choose nested real orthonormal bases of \(\mathcal C_t\), writing
+the first \(w_t\) vectors as \(A_i1\) with cost at most \(t\).
+For \(i,l\le w_j\) we have
+\begin{equation}\label{selectors:pair}
+                   S_{Cj}A_i^*A_l1=\delta_{il}1 .
+\end{equation}
+Let \(a_j\ge1\) be the selector cost. Use \(T_i=S_{Cj}A_i^*\)
+and \(U_l=A_l\) in the alternating cut of
+Proposition~\ref{cuts:selector}. Under concentration,
+\(w_j\) is at most the maximum site count reachable within
+\(2(j+a_j)+1\) jumps, hence \(O(j^n)\). Only the continuum
+operators have been reversed in specifying the lists.
+
+In the reversible case discard zero-mass sites. Stationarity ensures
+that none can be entered from a positive-mass site. The squared
+norm of the difference in \eqref{selectors:pair} expands into
+measured words, because the hidden step too is self-adjoint and
+the lists are padded. The same identity therefore holds at every
+remaining site. Write tildes for evaluation on the sites, and put
+\[
+                  u_j(y)=((\widetilde A_l1)(y))_{l\le w_j}.
+\]
+At each site \(x\) the row of
+\(\widetilde S_{Cj}\widetilde A_i^{\,*}\) at \(x\) expresses the
+\(i\)-th coordinate vector as a combination of the \(u_j(y)\).
+For \(i\le w_t\), \(t\le j\), the support is within \(a_j+t\)
+jumps. After dividing coordinates by the spacing, the common span
+has dimension at least \(w_t\) in radius \(\max(1,J)(a_j+t)\).
+Corollary~\ref{selectors:packing} applies.
+\end{proof}
+
+\section{Testing horizontal displacements}
+
+We now work on the continuum. The following is the quantitative
+part of the proof.
+
+\begin{theorem}[Columns and a short selector]\label{selectors:window}
+Under the continuum assumptions of Theorem~\ref{selectors:lower},
+there are constants \(c_0,C>0\) such that \(w_j\ge c_0 j^d\)
+for \(j\ge1\), and for \(R\ge1\) there is a self-adjoint padded
+list \(S_R\) of cost at most \(C\sqrt R\) with
+\[
+                      S_R|_{\mathcal V_R}=E_0|_{\mathcal V_R}.
+\]
+There is no bound here on the coefficients of the list.
+\end{theorem}
+
+We recall the precise information from the angular construction
+that will be used. Write
+\[
+        B(x,v)=x^t S v,\qquad
+        Q(x)=B(x,x)-2B(c,x),\qquad c\in\mathbb Q^s .
+\]
+Here \(1\le s\le d\), \(S\) is real symmetric and
+\(\ker S\cap\mathbb Q^s=0\). No positivity of \(S\) on the whole
+lattice is needed.
+
+\begin{enumerate}
+\item The angular chart and its refinement
+      (Theorem~\ref{actions:chart} and
+      Corollary~\ref{actions:refined}) give \(d\) elements
+      \(g_i\in\mathcal A_{\mathbb C}\) with independent additive
+      leading exponents \(\widehat t_i=(t_i,\alpha_i)\) in
+      \(\mathbb Z^s\oplus\mathbb Z^{d-s}\). The first \(s\)
+      horizontal exponents \(t_i\) are independent. The second
+      coordinates record Taylor terms of the leading coefficient
+      germ. Distinct refined exponents imply linear independence.
+      For a finite spectral sum with horizontal leader \(x\), the
+      projection onto \(Q(x)\) preserves its whole leading germ.
+\item By Theorem~\ref{shifts:propagation}, each measured
+      multiplication changes square-root energy by at most a
+      fixed amount on a nonzero block. In particular
+      \(A^*B'1\in\mathcal V_{Cj}\) for padded lists \(A,B'\)
+      of cost at most \(j\).
+\item In a product of \(j\) measured multiplications with specified
+      energy projections at every stage, suppose the composite
+      from energy \(\lambda\) is nonzero. By
+      Lemma~\ref{shifts:finiteness} and Theorem~\ref{shifts:lift},
+      it has a single list of horizontal labels \(m_i\in\mathbb Z^s\)
+      with the prescribed numerical energies under \(Q\). Each
+      displacement belongs to a fixed finite list for its letter.
+      Crucially, \(|m_i|\le C(1+\sqrt\lambda+i)\), independently
+      of how many operations follow position \(i\).
+\end{enumerate}
+
+Each \(M_{g_i}\) has a fixed expansion in measured multipliers
+and powers of \(L\), since \(2M_{\Gamma(f,g)}=[M_f,[L,M_g]]\).
+In every such expansion keep all partial and total displacements
+allowed by the third property, even for summands subject to
+cancellation. Powers of \(L\) have zero displacement. Include
+the preferred displacement \(t_i\) as well. These finite lists
+will serve for both the ideal calculation with projections and
+the eventual padded calculation with heat steps.
+
+\subsection{Blocks and tests}
+
+Record factors in the order of application. Set
+\[
+    C_i=(g_1,\ldots,g_s,g_i),\qquad
+    a_j=\sum_{\nu\le j}t_\nu\quad(1\le j\le s),\qquad
+    b_i=a_s+t_i .
+\]
+Use hats for the corresponding refined sums. The common prefix
+has independent cumulative shifts \(a_1,\ldots,a_s\). The \(d\)
+vectors \(\widehat b_i\) are independent, as are \(b_1,\ldots,b_s\).
+Indeed adding the sum of the first \(s\) columns to each column
+of the respective basis has determinant \(1+s\).
+
+At the end of every factor of a block we intend to project onto
+the energy of the preferred cumulative leader. To control what
+the same operations might do on other inputs, consider one block
+or two consecutive blocks. Write \(u_j\) for their preferred
+cumulative horizontal displacements from the start of this short
+list, and \(v_j\) for a proposed list from the expanded expressions.
+For a lift starting at \(x'\), the energies \(\lambda_j=Q(x'+v_j)\)
+and \(\lambda_0=Q(x')\) satisfy
+\[
+  \sum_j r_j(\lambda_j-\lambda_0)=\sum_j r_j Q(v_j)
+          \quad\text{whenever }\ \sum_j r_jv_j=0 .
+\]
+Take integral vectors \(r\) spanning the
+rational relation space of each proposal. At a preferred start
+\(p'\), the left side on the preferred list is
+\[
+          2B\Big(p',\sum_j r_j u_j\Big)+\sum_j r_jQ(u_j).
+\]
+If this expression is not identically \(\sum_j r_jQ(v_j)\),
+include the Laurent factor
+\begin{equation}\label{selectors:mask}
+          \prod_j(h_j/h_0)^{r_j}
+                    -\exp\Big(-\tau\sum_j r_jQ(v_j)\Big),
+               \qquad h_j=e^{-\tau\lambda_j}.
+\end{equation}
+It vanishes on the proposed list. On the preferred list it can
+vanish only on a proper affine hyperplane or nowhere. Indeed the
+linear part is nonzero whenever \(\sum r_j u_j\ne0\), by the
+rational kernel condition. There are finitely many such tests.
+
+Choose positive integers \(n_i\) so that
+\(\rho=\sum_{i=1}^s n_i b_i\) avoids the homogeneous hyperplanes
+of the nonconstant tests. This is possible because the positive
+integer orthant is Zariski dense and the \(b_i\) form a basis.
+Put \(G=C_1^{n_1}\cdots C_s^{n_s}\). Use the fixed preparation
+\(G^T\) from \(1\), then arbitrary sequences of
+\[
+       G_i=G^K C_i,\qquad D_i=K\rho+b_i,\qquad
+       \widehat D_i=K\widehat\rho+\widehat b_i .
+\]
+The tests begin after preparation, at \(p=T\rho\). They apply at
+the level of the \(C_i\), including those inside \(G^K\). After
+\(q\) complete \(G_i\)'s and \(r\) complete copies of \(G\)
+within the next one, a preferred elementary start has the form
+\[
+                      (T+qK+r)\rho+O(1+q).
+\]
+The error includes an unfinished \(G\) and is independent of \(T,K\).
+For each excluded hyperplane, the absolute linear part along
+\(\rho\) is positive. Thus first \(K\) and then \(T\) can be
+chosen large enough to avoid all exceptional affine hyperplanes
+at every start. Require also independence of the \(d\) refined
+displacements \(\widehat D_i\) and of the first \(s\) horizontal
+ones \(D_i\). The two determinant polynomials in \(K\) are
+nonzero at zero.
+
+\begin{lemma}[Overlapping tests]\label{selectors:overlap}
+On a lift surviving all factors \eqref{selectors:mask}, a single
+\(P\in\operatorname{GL}_s(\mathbb Q)\) and a single rational-linear
+functional \(\varepsilon:\mathbb Q^s\to\mathbb R\) satisfy, on
+each elementary block starting at preferred \(p'\),
+\begin{equation}\label{selectors:error}
+    P v_j=u_j,\qquad
+    \lambda_j-\lambda_0=Q(p'+u_j)-Q(p')+\varepsilon(u_j).
+\end{equation}
+There are only finitely many possible \(P\). The energy identity
+also holds over any sequence of complete blocks with its total
+preferred displacement.
+\end{lemma}
+
+\begin{proof}
+On a block or adjacent pair every tested relation of \(v\) must be
+a relation of \(u\) with the same sum of quadratic constants, or
+its factor would vanish. Since \(u\) spans \(\mathbb Q^s\), the two
+relation spaces coincide. This proves the assertion about \(P\).
+The differences of actual and preferred energy increments vanish
+on the common relations, so they define the stated functional.
+On a pair, subtract the identities at the end of the first block
+from those on the second. This restricts the pair identities to
+the second block, just as direct restriction gives the first.
+The common prefix determines both \(P\) and \(\varepsilon\)
+uniquely in each block. The identities therefore agree through
+all overlaps. Summing the increments proves the last assertion.
+\end{proof}
+
+\subsection{Bounded cost on the constant}
+
+In the ideal calculation, multiply by each successive \(g_i\)
+and project to the numerical energy of the new preferred leader,
+also during preparation. Starting at \(1\), the refined leader
+survives every projection. In particular the resulting vector is
+nonzero. This calculation can be made on \(1\) at bounded tick
+cost per elementary block, uniformly in the length and order of
+the sequence.
+
+To prove this, consider a partial operation in the expansion of
+the next elementary block after a completed one. Any energy
+actually contributing there occurs in some nonzero expanded
+partial product. Include its whole prescribed past, with numerical
+projections inserted at each measured letter, and lift that product.
+All completed blocks have the preferred energies, so their tests
+are nonzero and \(\varepsilon=0\). At the start \(x'\) of the
+last completed block, with preferred start \(p'\), we have
+\[
+  2B(x',v)=2B(p',Pv)+k(v) \quad (v\in\mathbb Q^s),
+  \qquad k(P^{-1}a_j)=Q(a_j)-Q(P^{-1}a_j).
+\]
+Indeed \eqref{selectors:error} gives the equality on a basis,
+which defines \(k\) by rational linearity. Both \(P\) and \(k\)
+range over finite lists. A partial displacement \(v\) from this
+same start to the operation being considered has finitely many
+possibilities, since it passes through at most two blocks. Its
+energy is therefore one of boundedly many numbers
+\[
+             Q(p')+2B(p',Pv)+k(v)+Q(v).
+\]
+The preparation and first elementary block are fixed. This proves
+the uniform bound on the number of possibilities without assuming
+any successful future projection.
+
+On \(N\) distinct energies any scalar function of energy can be
+interpolated by \(H\) times a polynomial in \(H\) of degree at
+most \(N-1\), because the heat eigenvalues are distinct and
+nonzero. Use this for the powers of \(L\), the projections and
+the identities between consecutive measured letters. It also
+supplies padding at both ends. At every stage the interpolated
+calculation on the specified input equals the ideal one. Later we
+may insert extra heat powers at the projected positions. On this
+input they multiply each projected state by a scalar and so preserve
+the induction, with that scalar carried forward.
+
+Use fixed-order sequences of the \(G_i\) with all \(d\) counts
+of total at most \(l\). The resulting vectors have distinct refined
+leaders by independence of the \(\widehat D_i\). Their number is
+\(\binom{l+d}{d}\) and their cost is at most \(C(1+l)\).
+Complex combinations lie in the complexification of the real
+column space, so the same lower bound holds for its real dimension.
+This gives \(w_j\ge c_0j^d\), decreasing \(c_0\) if needed since
+\(H1=1\). Only the first \(s\) choices \(G_i\) will be needed for
+the selector.
+
+\section{Interpolation in the presence of null directions}
+
+The energy tests will give exponentials of linear forms in an
+unknown integer starting label \(x\). We need to isolate a fixed
+value of these exponentials using degree \(O(R)\) for \(|x|\le CR\).
+The useful quotient of the lattice can be found by rational linear
+algebra even when \(S\) is irrational or singular over \(\mathbb R\).
+
+In \(V=\mathbb Q^s\) put
+\[
+ U^\perp=\{v\in V:B(v,U)=0\},\qquad
+ \delta(U)=\dim U+\dim U^\perp-s .
+\]
+All these dimensions are rational. Choose a maximizer \(W\) of
+\(\delta\) of least dimension. Then
+\begin{equation}\label{selectors:defect}
+                 W\subset W^\perp,\qquad W^{\perp\perp}=W.
+\end{equation}
+Indeed \(\delta\) is supermodular since the annihilator of a sum
+is the intersection of the annihilators, and the annihilator of
+an intersection contains their sum. Thus the intersection of two
+maximizers is a maximizer and \(W\) is contained in every maximizer.
+Since \(W^{\perp\perp}\supset W\), we have
+\(\delta(W^\perp)\ge\delta(W)\). Equality gives the second assertion
+and minimality gives the first.
+
+\begin{lemma}[Interpolation on the quotient]\label{selectors:interpolation}
+Let \(w_1,\ldots,w_k\) be an integral rational basis of \(W^\perp\).
+For a fixed positive integer \(\nu\), set
+\[
+           Z(x)=\big(e^{-2\tau\nu B(x,w_i)}\big)_{i=1}^k .
+\]
+For \(R\ge1\) and fixed \(C_0>0\), arbitrary data on the distinct
+points of
+\[
+    \{Z(x):x\in\mathbb Z^s,\ |x|\le C_0R\}\ \cup\ \{z_*\},
+                 \qquad z_*\in(0,\infty)^k ,
+\]
+can be interpolated by a polynomial of degree at most \(C R\).
+The degree constant is independent of \(z_*\). The integer
+preimage of a fixed target is empty or a single coset of
+\(\mathbb Z^s\cap W\). On such a coset, \(Q(x)=O(1+|x|)\),
+with the constant allowed to depend on the target.
+\end{lemma}
+
+\begin{proof}
+By positivity of the exponentials and \eqref{selectors:defect},
+the kernel on the lattice is exactly \(\mathbb Z^s\cap W\).
+This sublattice is primitive, so the quotient is free of rank
+\(r=s-\dim W\). We have \(r\ge1\) since \(B\) is nonzero and
+vanishes on \(W\times W\). Also \(k-r=\delta(W)\ge0\).
+For a fixed preimage \(x_*\), expanding \(Q(x_*+w)\) for \(w\in W\)
+gives the claimed linear bound.
+
+Choose integral representatives \(a_1,\ldots,a_r\) of a basis of the
+quotient and write \(\bar x\in\mathbb Z^r\) for quotient coordinates.
+For \(t\in\mathbb Z^k\) define
+\[
+  w(t)=\sum_i t_i w_i,\qquad
+  y(t)=\big(e^{-2\tau\nu B(a_j,w(t))}\big)_{j=1}^r .
+\]
+Then \(Z(x)^t=y(t)^{\bar x}\) in multi-index notation. The entries
+of \(\bar x\) are \(O(R)\) throughout the box. Consequently a
+linear combination of the functions \(t\mapsto Z(x)^t\) on
+distinct points is a Laurent polynomial evaluated at \(y(t)\).
+After multiplication by a common monomial it is an ordinary
+polynomial of degree at most some integer \(D\) with
+\(1\le D\le C_1R\). A nontrivial combination gives a nonzero
+polynomial.
+
+We claim that no nonzero polynomial \(P\) of degree at most \(D\)
+can vanish on every \(y(t)\) with \(0\le t_i\le rD\).
+In the complex torus \((\mathbb C^*)^r\) form the decreasing
+algebraic sets
+\[
+ Y_j=\{z:P(y(t)z)=0 \text{ for all } t\in\{0,\ldots,jD\}^k\},
+                   \qquad 0\le j\le r ,
+\]
+with componentwise products. Under the proposed vanishing,
+\(1\in Y_r\) and \(\dim Y_0\le r-1\), so two consecutive sets
+\(Y_j,Y_{j+1}\) have the same dimension \(\ell\). Choose an
+irreducible component \(F\) of \(Y_{j+1}\) of dimension \(\ell\).
+Every \(y(t)F\), \(0\le t_i\le D\), is a top component of \(Y_j\).
+
+There are at most \(D^{r-\ell}\) such components by the
+projective B\'ezout inequality \cite[Theorem~I.7.7]{spHartshorne}.
+Indeed, starting with the torus,
+cut \(r-\ell\) times by generic linear combinations of the defining
+polynomials of \(Y_j\). At each step the components in the torus
+of dimension greater than \(\ell\) are not contained in \(Y_j\),
+so one combination avoids vanishing identically on any of them.
+Intersecting a projective closure with a degree at most \(D\)
+hypersurface not containing it multiplies the sum of component
+degrees by at most \(D\). Discard components outside the torus.
+The final intersection contains every top component of \(Y_j\)
+and has dimension at most \(\ell\), giving the bound.
+
+For the opposite count define
+\[
+   \Lambda=\{t\in\mathbb Z^k:y(t)F=F\},\qquad
+   U=\operatorname{span}_{\mathbb Q} w(\Lambda)\subset W^\perp .
+\]
+Write \(b=\dim U=\operatorname{rank}\Lambda\). The characters
+\(z\mapsto z^{\bar x}\) trivial on \(y(\Lambda)\) are precisely
+those with \(x\in U^\perp\), again by positivity, and
+\(W\subset U^\perp\). Choose \(s-\dim U^\perp\) integral vectors
+independent modulo \(U^\perp\). The corresponding characters are
+algebraically independent on \(y(\Lambda)\). In fact distinct
+monomials in them restrict to distinct group characters, hence
+are linearly independent. To see this last fact, translate a
+shortest nontrivial relation by an element distinguishing two
+characters and subtract a multiple of the original relation to
+eliminate one of them.
+
+For any \(z_0\in F\) the group \(y(\Lambda)\) is contained in
+\(z_0^{-1}F\), a variety of dimension \(\ell\). Algebraic
+independence and maximality of the defect give
+\[
+             \ell\ge s-\dim U^\perp
+                    = b-\delta(U)\ge b-(k-r).
+\]
+Thus \(k-b\ge r-\ell\). Choose \(k-b\) coordinate directions
+independent modulo the rational span of \(\Lambda\). Varying their
+entries from \(0\) to \(D\) gives at least
+\((D+1)^{r-\ell}\) distinct translates of \(F\), contradicting
+the B\'ezout bound. This proves the claim.
+
+It follows that the rows of evaluations on the lattice image
+against monomials with \(0\le t_i\le rD\) are independent. To
+include a distinct extra target, allow total degree \(krD+1\).
+If a linear relation holds, subtract \(z_{*,i}\) times its value
+at \(t\) from its value at \(t+e_i\), for each \(i\) and all
+\(t\) in the box. The target drops out. By the row independence
+just proved, each lattice coefficient multiplied by
+\(Z(x)_i-z_{*,i}\) is zero for every \(i\). All coefficients
+therefore vanish, including the target coefficient. This is
+surjectivity of the evaluation map and proves the lemma.
+\end{proof}
+
+\section{Encoding long waits by repeated displacements}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{selectors:window}]
+Take \(b=\lceil\sqrt R\rceil\). After the fixed preparation, use
+\(b\) consecutive copies of \(G_i\) for each \(i=1,\ldots,s\)
+in order. Implement the calculation on \(1\) by the heat
+interpolations above. On an arbitrary input of energy
+\(\lambda\le R^2\), expand these lists in measured letters and
+insert numerical projections between them. Every nonzero product
+has a common lift with labels of size \(O(1+R+b)=O(R)\). All
+spectral expansions here are finite. The inserted projections
+describe the computation and cost no measured ticks, since the
+lists themselves contain only heat steps and measured letters.
+
+Let \(x\) be the lifted start after preparation. First consider
+a path surviving the overlapping tests. In run \(i\), let
+\(p_i\) be the preferred start and \(h_{i,l}\) the heat
+eigenvalue at the end of \(l\) copies, with \(l=0\) at the
+start. Use the normalized ratios
+\[
+  Z_{i,l}=\frac{h_{i,l}}{h_{i,0}}
+              \exp\!\big(\tau[Q(p_i+lD_i)-Q(p_i)]\big).
+\]
+By Lemma~\ref{selectors:overlap},
+\begin{equation}\label{selectors:powers}
+         Z_{i,l}=\exp(-\tau l\,\varepsilon(D_i))=Z_{i,1}^{\,l}.
+\end{equation}
+In particular all ratios equal one on the preferred list.
+The first \(s\) cumulative displacements \(v_j\) after preparation
+form one of finitely many bases. By \eqref{selectors:error},
+\[
+     2B(x,v_j)=\varepsilon(a_j)+2B(p,a_j)+Q(a_j)-Q(v_j).
+\]
+Express each \(w_h\) of Lemma~\ref{selectors:interpolation} in
+the \(v_j\) basis and each \(a_j\) in the \(D_i\) basis. For
+each possible first basis this gives
+\[
+        2B(x,w_h)=C_h+\sum_{i=1}^s r_{hi}\,\varepsilon(D_i),
+                          \qquad r_{hi}\in\mathbb Q .
+\]
+The constants depend on the first basis and the fixed preparation,
+independently of \(b,R\). Taking a common positive denominator
+\(\nu\), the monomials
+\[
+      e^{-\tau\nu C_h}\prod_{i=1}^s Z_{i,1}^{\,\nu r_{hi}}
+\]
+give the coordinates of \(Z(x)\) on paths with that basis. At
+the preferred ratios their values form a fixed target \(z_*\).
+
+For each first basis, take a polynomial from
+Lemma~\ref{selectors:interpolation} equal to one at its target
+and zero on every other image point of the \(O(R)\) box. Substitute
+the indicated monomials and multiply these finitely many polynomials.
+The product is a Laurent polynomial in the \(Z_{i,1}\) with absolute
+exponents \(O(R)\), equal to one when all ratios are one. Any
+surviving lifted \(x\) lies in one of finitely many fixed cosets
+of \(W\). In particular,
+\begin{equation}\label{selectors:linear}
+                            |Q(x)|\le C(1+|x|).
+\end{equation}
+
+To implement the polynomial, replace each power in each monomial by
+\[
+        Z_{i,1}^{\,n}\ \longmapsto\ Z_{i,b}^{\,q} Z_{i,v},
+                \qquad n=bq+v,\quad 0\le v<b .
+\]
+This works also for negative \(n\) by \eqref{selectors:powers}.
+Paths on which that identity was not established are already
+killed by the factors \eqref{selectors:mask}, which we include
+in the product.
+
+At a given test position multiplication by its heat eigenvalue
+to a nonnegative integral power means inserting that many heat
+steps there. To eliminate negative exponents multiply the entire
+Laurent polynomial by one common monomial in those eigenvalues.
+The cost of clearing is the sum over positions of the largest
+negative exponent in absolute value at that position. Each
+position belongs to a bounded number of elementary blocks and
+adjacent pairs, so the local tests cost \(O(b)\) in all, including
+clearing. After the power replacement, at any intermediate copy
+endpoint the additional absolute exponent is \(O(1)\), and at
+the finitely many run boundaries it is \(O(1+R/b)\).
+Thus both clearing and all surviving powers in any one summand
+cost \(O(b+R/b)\). Divide by the nonzero value of the cleared
+polynomial on the preferred energies.
+
+For precision about this insertion, fix an expanded list of
+original letters and the sequence of its numerical projections.
+All inserted powers act by scalars at their specified positions.
+Summing over the added monomials multiplies this term by exactly
+the cleared polynomial evaluated on its energies. Hence a zero
+of any test kills the term. On the input \(1\), each summand
+with nonnegative insertions still produces the ideal projected
+states up to its accumulated scalar, as shown in the bounded-cost
+calculation. The normalization preserves their nonzero final value.
+
+It remains to bound the possible initial energies uniformly.
+The box estimate \(|x|=O(R)\) alone in \eqref{selectors:linear}
+would be insufficient. By \eqref{shifts:prefix} on this same lift,
+\(|x|\le C(1+\sqrt\lambda)\), since \(x\) occurs just after the
+fixed preparation. The initial label differs from \(x\) by a
+bounded displacement, so
+\eqref{selectors:linear} yields
+\[
+                 \lambda\le C(1+|x|)\le C'(1+\sqrt\lambda).
+\]
+Only a fixed finite list of nonconstant input energies remains.
+Apply first a fixed polynomial in \(H\) with zero constant term,
+value one at \(1\) and zeros at their heat eigenvalues.
+
+We now have a possibly complex padded list \(U_R\) of cost
+\(O(\sqrt R)\) with \(U_R1\ne0\) and \(U_R=0\) on
+\(\mathcal V_R\ominus\mathbb C1\). Frequency propagation puts
+\(U_R^*U_R1\) in \(\mathcal V_{C\sqrt R}\subseteq\mathcal V_R\)
+for large \(R\). This vector is orthogonal to
+\(\mathcal V_R\ominus\mathbb C1\) and has inner product
+\(\|U_R1\|^2\) with \(1\). Thus
+\[
+                  \frac{U_R^*U_R}{\|U_R1\|^2}
+\]
+agrees with \(E_0\) on \(\mathcal V_R\). Average with its complex
+conjugate to obtain a real self-adjoint padded list. For bounded
+\(R\) use direct heat interpolation on the largest required
+window. This proves the selector estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{selectors:lower}]
+Theorem~\ref{selectors:window} provides the column count and
+sublinear selector in Proposition~\ref{selectors:transfer}.
+The remaining frequency bound is Theorem~\ref{shifts:propagation}.
+\end{proof}
+
+\begin{example}[Flat tori]
+On \((\mathbb R/2\pi\mathbb Z)^d\) take a constant positive
+definite cometric \(S\) and marks \(\cos x_i,\sin x_i\).
+The gradient algebra consists of trigonometric polynomials, with
+full rank already on the original marks. Geodesics are affine in
+these coordinates, and all differential words have finite Fourier
+support. Here multiplication by \(e^{ix_i}\) shifts an individual
+Fourier label by \(e_i\), and \(Q(x)=x^t Sx\) on labels, with
+\(s=d\). The defect maximizer of least dimension is zero since
+\(\dim U^\perp\le d-\dim U\). The tests therefore isolate one
+label. For a rectangular torus with diagonal \(S\), the ratios
+for shifts in the coordinate directions are already separate
+one-variable exponentials. Ordinary interpolation on
+\([-CR,CR]\cap\mathbb Z\) in each coordinate followed by
+\eqref{selectors:powers} gives the square-root cost directly.
+The two lower bounds are four and five when \(d=4\).
+\end{example}

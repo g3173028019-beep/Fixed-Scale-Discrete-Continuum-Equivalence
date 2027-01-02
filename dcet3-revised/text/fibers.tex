@@ -1,0 +1,754 @@
+\chapter{What an exact reading leaves undetermined}\label{ch:fibers}
+
+At criticality the exact reading determines the sampled history
+almost surely. Does the reading single it out among all histories
+with the correct limiting frequency of \emph{every} finite word?
+Even that test leaves a Cantor set of choices. The distinction is
+between the posterior, a probability distribution on histories,
+and the fiber, the set of all histories with the given value.
+
+Use the cosine experiment, notation and affine charts of
+Chapter~\ref{ch:histories}. Thus $\nu$ is the stationary sign law,
+$\psi$ its log probability potential, $\phi$ the log width potential,
+$h=-\int\psi\,d\nu$ and $\chi=-\int\phi\,d\nu$. For a prescribed
+finite or infinite chart $q$, write $Y=T_q(x)$, $Z_n=x|_n$,
+$\mu=(T_q)_*\nu$, $W_w=W_w(q)$ and $I_w$ for the closed hull of
+$T_q([w])$. Recall that the empty chart is an increasing affine
+normalization of the probability of the next plus.
+
+\begin{theorem}[One reading and the full fiber]\label{fibers:main}
+There exist $\delta_0,\epsilon_0>0$ such that for
+$|r-1/2|<\delta_0$, $0<\epsilon<\epsilon_0$, in every prescribed
+chart, one exact $Y$ determines the sampled $x$ almost surely if and
+only if $h\le\chi$. More precisely,
+\begin{itemize}
+\item For $h\le\chi$ the posterior is a point mass almost surely.
+\item For $h>\chi$ it is almost surely nonatomic, with
+\[
+ H_\nu(Z_n\mid Y)=n(h-\chi)+O(1).
+\]
+In the first-disagreement metric $e^{-|x\wedge x'|}$ its almost sure
+local dimension is $h-\chi$.
+\item For $h=\chi$ and $\mu$-almost every $y$, every nonempty
+relatively open part of $T_q^{-1}(y)$ contains a Cantor set of
+histories generic for $\nu$, meaning that all their finite word
+frequencies converge to the prescribed values. The entire generic
+part of the fiber has packing dimension zero in this same metric.
+\end{itemize}
+The full-measure sets may depend on the chart.
+\end{theorem}
+
+Theorem~\ref{histories:fiber} concerns a related conditioning
+problem. There the past that selects the chart is supplied along
+with the scalar, and the next sign is tested under the resulting
+conditional law. Here a chart is prescribed in advance, the input
+has law $\nu$, and the inverse must recover the whole sequence.
+At equality Theorem~\ref{critical:main} supplies this inverse.
+We treat the two strict inequalities first. To construct the
+competing histories at equality we will change probabilities on
+the \emph{same} sign space, keeping the chart and the target value
+fixed.
+
+\section{Uniformity away from the equality}
+
+The geometric separation used for the inverse requires more care
+than the forward density estimates. We record their precise ranges.
+
+\begin{lemma}[The transition region]\label{fibers:window}
+Put $r_\pm=1/2+\epsilon^2/2\pm\epsilon^4$. In a sufficiently small
+neighborhood as in Theorem~\ref{fibers:main} the unique root of
+$\chi-h=0$ lies between $r_-$ and $r_+$. The difference $\chi-h$
+decreases strictly with $r$. For $r<r_-$ all sibling hulls are
+disjoint in every chart. Throughout $[r_-,r_+]$ the angular and
+sibling estimates, the fiber entropy formula and the local word
+counts of Chapter~\ref{ch:histories} hold. In the part of this
+interval with $h<\chi$, the recognition theorem of
+Chapter~\ref{ch:scenery} holds for laws dominated by a constant
+times the stationary two-sided law times $d\log R$.
+\end{lemma}
+\begin{proof}
+All minor products and logarithms used in
+\eqref{histories:linear}--\eqref{histories:lag} are controlled by
+the same contraction estimates in a neighborhood of $(0,1/2)$.
+In particular $\chi-h=-\log(2r)+\epsilon^2+O(\epsilon^4)$ with
+analytic remainder, proving monotonicity. To locate the root
+write $r=1/2+\epsilon^2/2+\rho\epsilon^4$, $|\rho|\le1$.
+For $u=u_{+^\infty}$ and $\kappa$ the top eigenvalue of $M_+$,
+the first two mode recurrences give
+\[
+ \kappa-1=\frac{\epsilon^2 r}{\kappa-r}
+                       (1+r^2 u_2/\sqrt2),\qquad
+ u_2=\frac{\epsilon^2r^3}{\sqrt2(1-r)(1-r^4)}+O(\epsilon^4).
+\]
+Hence $\kappa=1+\epsilon^2+\epsilon^4/30+O(\epsilon^6)$.
+The inner endpoint calculation in Theorem~\ref{histories:cosine}
+uses only $r=1/2+\epsilon^2/2+O(\epsilon^4)$ up to its final
+pressure comparison. It therefore gives, for $g_p=1-W_+(p)-W_-(p)$,
+\[
+       \left|g_p/\epsilon^4-(1/30-2\rho)\right|\le .002
+\]
+uniformly at small strength. Indeed the first coordinate term is
+$(\kappa-2r)(1+O(\epsilon^2))$, and the third coordinate term is
+bounded using $|b_{p,3}|\le\epsilon^2/50$ and
+$|\Delta_3|\le\epsilon^3/100$.
+
+The pressure of $\phi$ lies between the extrema of $\log(1-g_p)$,
+whereas Taylor expansion at $\psi$ gives
+\[
+ \mathcal P(\phi)=-(\chi-h)+
+          \tfrac12(3-1/5+1/252)\epsilon^4+O(\epsilon^6).
+\]
+The variance coefficient in \eqref{histories:lag} is unchanged across
+the strip. Thus $\chi-h$ is positive at $r_-$ and negative at $r_+$.
+For smaller $r$ use $\partial_r g_p=-2+O(\epsilon)$ uniformly near
+$1/2$. This follows from \eqref{histories:width} by analytic
+contraction and Cauchy's estimate, removing the common simple
+factor $\epsilon$ from the endpoint spans. Positivity of every
+gap gives injectivity by \eqref{histories:affine}.
+
+Within the strip the angular proof in Lemma~\ref{histories:angle}
+requires just $\Delta_1=O(\epsilon^5)$, the nonzero third component
+and the stated transverse bounds. All follow from these same
+recurrences. The proof of Theorem~\ref{histories:fiber} uses only
+the angular estimate and the contracting geometry. The constant
+exponent $d_*$ still lies below one since at a constant sign the
+positive pair sum in \eqref{histories:lag} contributes order
+$\epsilon^2$ to $\psi-\phi$ while $-\log(2r)+\epsilon^2=O(\epsilon^4)$.
+Thus Lemma~\ref{histories:penalty} and the Fourier proof through
+Theorem~\ref{histories:siblings} apply unchanged. These proofs
+use the hulls and their endpoints, without assuming that every
+point of a hull is attained.
+
+For the recognition assertion let the joint distribution at the cut
+be bounded by a constant times the stationary two-sided law times
+$d\log R$ and impose the strict crossing section of
+Theorem~\ref{scenery:recognition}. When $h<\chi$, the backward
+ergodic theorem and \eqref{histories:gibbs} give
+$\log(P_j/W_j)=(\chi-h)j+o(j)$ almost surely, using the notation of
+\eqref{scenery:measure}. This proves its growth hypothesis with
+$\rho=1$. In Lemma~\ref{scenery:center} the same positive drift
+makes the forward cell density lower bound exceed every polynomial
+eventually in place of the centered fluctuation argument.
+Equivalently $b_\nu=0$ in Theorem~\ref{histories:fiber} already
+gives uniqueness given a stationary past and reading, by iteration
+of the first-sign decision. Intersect over the shifts. The endpoint
+proof uses the mass penalty, angular estimate and prescribed-tail
+sibling bound just verified, and the charge and four-reading
+arguments use only \eqref{histories:lag}, \eqref{histories:cone}
+and $r=1/2+O(\epsilon^2)$. In particular the limiting cross-ratio
+derivative in Lemma~\ref{scenery:four} is unchanged. This verifies
+all the inputs of the recognition proof.
+\end{proof}
+
+We will need the suffix bound of Lemma~\ref{histories:suffix} in the
+strip. It follows there directly from
+\eqref{histories:commoninput} and the first part of its proof. A
+broader version of the forward estimates is established below.
+
+\section{The strict decoding side}
+
+Assume $h<\chi$ inside the strip. Write $\Delta=\chi-h>0$. For
+any fixed positive tolerance, the probability that either
+$-l^{-1}\log\nu[x|_l]$ or $-l^{-1}\log W_{x|_l}(p)$ differs from
+$h$ or $\chi$, respectively, by more than that tolerance is
+$O(e^{-cl})$, uniformly over charts even in the width test itself.
+Indeed \eqref{histories:gibbs} has bounded errors. For a centered
+H\"older test $F$ the exponential moment of $S_l F$ at small real
+$t$ is at most $C_t\exp(l\mathcal P(\psi+tF))$ by the Gibbs estimate.
+The pressure is $O(t^2)$ by the derivative formula
+of Chapter~\ref{ch:histories}, since its value and first derivative
+vanish at zero. Take $t$ small of either sign and apply
+Markov's inequality. This argument also works for any H\"older Gibbs
+input using its own normalized potential.
+
+\begin{lemma}[Pieces of the input]\label{fibers:pieces}
+For every prescribed chart $q$ a countable family of compact sets
+$E$ covers a full $\nu$-measure set, with
+\[
+ |T_q(x)-T_q(x')|\ge c_E (1+j)^{-A_1} W_{x|_j}
+       \qquad(x,x'\in E,\ j=|x\wedge x'|<\infty)
+\]
+for some $A_1<\infty$. Write $\sigma_E=(T_q)_*(\mathbf1_E\nu)$
+and $m_i=\nu[x|_i]$, $w_i=W_{x|_i}$. For fixed $M$ and $\alpha>0$,
+uniformly for $i,l\ge1$,
+\begin{equation}\label{fibers:local}
+ \nu\{x\in E:\sigma_E(B(Y,Mw_i))>e^{\alpha l}m_i\}
+                                            \le C e^{-cl}.
+\end{equation}
+Moreover, in units $m_i$ the mass in this ball from outside
+$[x|_{i-J}]$ is $\le C e^{-cJ}$ except on a set of mass
+$\le C e^{-cJ}$ for $0\le J\le i$.
+\end{lemma}
+\begin{proof}
+Choose $0<4\eta<\Delta$. At a split depth $j$ set
+$l_j=\lceil L\log(2+j)\rceil$, $b_j=e^{-(\chi-2\eta)l_j}$ with
+large fixed $L$. Call a continuation admissible if its length-$l_j$
+prefix has mass at least $e^{-(h+\eta)l_j}$ and width at most $b_j$
+in every chart. This fails with probability $O(e^{-c l_j})$.
+Suppose that a competitor splitting at $j$ has admissible continuation
+and reading at distance $< b_j w_j$ from $Y$. Attach to $x$ its
+stationary past, and at the split replace the prescribed restriction
+chart by the stationary one there. They agree for $j$ chart digits,
+so the change is $O_\epsilon(.51^j)=o(b_j)$. In the stationary
+chart a whole cylinder of opposite-first-sign codes of mass at least
+$e^{-(h+\eta)l_j}$ therefore projects within $C b_j$ of the true
+continuation. The mean of the total such mass is at most $C b_j$
+by stationarity, conditional comparison and \eqref{histories:sib}.
+This event has probability at most $C e^{-(\Delta-3\eta)l_j}$.
+
+For large $L$ both bounds are summable. Impose sampled admissibility
+and absence of the close competitor for every $j\ge j_0$, then
+intersect with each length-$j_0$ cylinder. These sets are compact
+since the strict competitor test is open and admissibility a finite
+word test. Their union over $j_0$ covers almost every sample. They
+satisfy the claimed separation.
+
+For a competitor in $E$ in the indicated ball splitting at $j=i-a$,
+$a>0$, this separation forces $a\le C_M\log(2+i)$, since
+$w_i/w_j\le .51^a$. Replacing the chart at $j$ by the stationary
+one therefore costs $O_\epsilon(.51^j)=O_M(w_i/w_j)$ by the lower
+ratio $.49^a$. Write $D=A(x_j\ldots x_{i-1})\asymp w_i/w_j$.
+The whole contribution of this split divided by $m_i$ is bounded
+by a constant times
+\[
+ \frac{\nu\{z:z_0\ne x_j,\ 
+        |T_p(z)-T_p(\sigma^j x)|\le C_M D\}}
+      {m_i/m_j},
+\]
+where $p$ is the attached stationary history at $j$.
+Outside probability $C e^{-ca}$ we have
+$m_i/m_j\ge D e^{\Delta a/2}$ by the deviation estimate and
+bounded distortion. Group $D$ into $O(1+a)$ dyadic ranges.
+In a range $D\asymp D_0$, use the larger radius $C_M' D_0$,
+and drop the range condition after replacing the denominator by
+its lower bound. The resulting expected upper bound is at most
+$C_M e^{-\Delta a/2}$ by \eqref{histories:sib}. Markov's inequality
+and summation in the ranges show that the normalized split contribution
+is at most $C e^{-ca}$ outside probability $C e^{-ca}$, with a
+possibly smaller $c$. Summing for $a>J$ proves the tail assertion.
+For \eqref{fibers:local} take $J=\min(i,\lfloor c' l\rfloor)$.
+The entire inside part costs at most $.49^{-J}$ in units $m_i$.
+Choose $c'$ so that this is at most $e^{\alpha l/2}$, and enlarge
+the probability constant for bounded $l$. If $J=i$ there is no
+outside part.
+\end{proof}
+
+\begin{proposition}[Uniqueness across the pieces]\label{fibers:strict}
+For $h<\chi$ the reading has an almost sure inverse in every chart.
+\end{proposition}
+\begin{proof}
+Outside the strip the assertion follows from Lemma~\ref{fibers:window}.
+If uniqueness failed in the strip, some incompatible cylinders would
+both have positive conditional probability on a set of positive
+output mass. By the compact cover, two pieces $E,E'$ within such
+cylinders would have projected measures with a nonzero common part.
+Choose $Y$ from their normalized common part, obtained by taking
+the smaller of the two densities relative to their sum, and use
+the inverse on each piece to obtain $x,x'$. These marginals are
+bounded by fixed multiples of $\nu$, and the two inputs split before
+a fixed depth. All estimates below are for these marginals without
+assuming independence.
+
+Independently take $L$ uniform on $[T,2T]$ and let $t=e^{-L}$.
+On each side stop at first width $w_n\le t$, writing $R=w_n/t$.
+Attach an infinite stationary past conditional on the sampled input
+and use the shifted history and future at $n$, together with $R$,
+as the triple $\Theta$. Use primes for the second side. Uniformly
+over $T$, each marginal triple law is dominated by a fixed multiple
+of the stationary two-sided law times $d\log R$ on $[.49,1]$.
+Indeed sum over the $O(T)$ possible deterministic depths. At each
+depth change variables by $\log R=L+\log w_n$, enlarge the interval
+of integration, use stationary domination and divide by $T$.
+The same argument transfers an exceptional probability uniform
+over deterministic depths to the random cut with a bounded factor.
+
+We claim that the triples coalesce in probability as $T\to\infty$.
+To see this, consider the rescaled measures
+\[
+        \beta_t=m_n^{-1}\bigl(y\mapsto(y-Y)/t\bigr)_*\sigma_E
+\]
+and their primed counterparts. For fixed $J$, retain in $\beta_t$
+only the ancestor $[x|_{n-J}]$. Its mass divisor relative to that
+ancestor is $m_n/m_{n-J}$, bounded away from zero for fixed $J$.
+Removing the restriction to $E$ inside the ancestor costs $o(1)$
+in probability in the rescaled measure, since the conditional
+mass of $E$ given the growing prefix tends to one almost surely on
+$E$ by martingale convergence. The ancestor then differs weakly
+by $o(1)$ from $\tau_J(\Theta)$ in \eqref{scenery:measure}. Indeed
+the ancestor chart and continuation law share $n-J$ history digits
+with the stationary versions. The scale there is
+$R/(w_n/w_{n-J})$ and the centering input is exactly the connecting
+$J$-word followed by the new future. The restriction identities and
+uniform forgetting give convergence on each continuous compactly
+supported test.
+
+By Lemma~\ref{fibers:pieces} the omitted part on $[-M,M]$ is at
+most $C_M e^{-cJ}$ outside probability $C_M e^{-cJ}$ uniformly
+at large $T$, using $t\le w_n/.49$ and summing the deterministic
+estimates over the random cut. Thus in any joint limiting law of
+the two triples the corresponding rescaled measures converge
+jointly on compactly supported tests to the two full measures
+$\tau,\tau'$ of \eqref{scenery:measure}. More explicitly one first
+passes to a converging subsequence of the triples by compactness.
+For fixed $J$ the finite measures depend continuously on the triples.
+The limiting triples obey the same domination, the crossing is
+strict by the continuous log phase and chart forgetting, and the
+backward drift gives local finiteness by Lemma~\ref{scenery:decay}.
+Now take $J\to\infty$ in the bounded Lipschitz tests of the resulting
+finite lists of integrals, using the uniform tail probabilities.
+A countable determining set of functions suffices.
+
+These two limiting measures are proportional. In fact let
+$\lambda=\sigma_E+\sigma_{E'}$ and $f,f'$ be the two densities.
+At the sampled $Y$ both are positive. For each fixed integer $M\ge1$
+their mean absolute deviations from their values at $Y$ on
+$B(Y,Mt)$ relative to $\lambda$ tend to zero by differentiation.
+Both $\beta_t([-M,M])$ and its primed version are tight by the
+ancestor bounds, and at $M=1$ both are at least $1-o(1)$ in
+probability since the sampled terminal cylinder fits inside that
+ball. Hence $\lambda(B(Y,Mt))/m_n$ and its primed analogue are
+tight, and $m_{n'}'/m_n$ and its reciprocal are tight as well.
+For this deduction first bound $f(Y),f'(Y)$ below by a small
+constant, with arbitrarily small loss. Differentiation now gives
+on each compactly supported test
+\[
+           \beta_t-\frac{m'_{n'} f(Y)}{m_n f'(Y)}\,\beta'_t
+                         \longrightarrow 0
+                       \quad\text{in probability}.
+\]
+Pass also to a limit of the positive factor, bounded away from zero
+and infinity in probability. The resulting proportionality forces
+equality of the limiting triples by Theorem~\ref{scenery:recognition}
+as extended in Lemma~\ref{fibers:window}. This proves the claim.
+
+Consequently for any fixed $l_0$ the terminal words share at least
+$l_0$ final signs with probability tending to one. We show that this
+probability instead becomes small uniformly as $l_0$ increases.
+
+Strip the longest common suffix $\rho$ of length $l$, writing the
+terminal words as $u\rho,v\rho$. For large $T$ at least one remainder
+is nonempty by the fixed initial disagreement. The remainders have
+opposite last signs or exactly one is empty. Since the terminal widths
+are comparable and the suffix has the same scale up to bounded factors,
+$D^{-1}W_u\le W_v\le DW_u$ for fixed $D$. Both hulls contain $Y$.
+Let $I_u^+$ enlarge $I_u$ on both sides by $(1+D)W_u$. It contains
+every possible $I_v$ and for the actual pair is contained in
+$B(Y,C_D W_v)$.
+
+Fix a small $\alpha>0$. Outside probability $C e^{-cl_0}$, for
+every $l_0\le l\le n'$ the second-side prefix $v$ of length $n'-l$
+satisfies
+\[
+             \sigma_{E'}(B(Y,C_D W_v))\le e^{\alpha l}\nu[v].
+\]
+Indeed \eqref{fibers:local} applies for each deterministic terminal
+depth and lag. Sum over lags, and integrate over $L$ as above,
+using that the stopping interval at a deterministic depth has
+bounded length. Depth zero for the remainder is immediate.
+Also, outside an arbitrarily small probability $\zeta$, all prefixes
+$v$ of $x'$ satisfy $\nu(E'\cap[v])\ge c_\zeta\nu[v]$. This follows
+since these ratios tend to one and each is positive almost surely
+on $E'$.
+
+For any given $u,l$ form a list before reading the next $l$ signs.
+Require the remainder sign condition, width comparability,
+$I_v\subset I_u^+$ and
+\[
+ \nu(E'\cap[v])\ge c_\zeta\nu[v],\qquad
+             \sigma_{E'}(I_u^+)\le e^{\alpha l}\nu[v].
+\]
+There are at most $C_D c_\zeta^{-1}e^{\alpha l}$ entries since
+comparable-width prefixes have bounded multiplicity along any
+input. If the left side of the last inequality is zero the list is
+empty. For each entry the conditional probability under $\nu$ that
+the next $l$ signs $\rho$ give meeting hulls $I_{u\rho}, I_{v\rho}$
+is at most $C e^{-\kappa l}$ by Lemma~\ref{histories:suffix}.
+Take $\alpha<\kappa$. For deterministic $n,l$ sum over the possible
+first prefixes of length $n-l$, using domination of the marginal
+of $x$ \emph{after} this calculation. The resulting bound is
+$C_\zeta e^{-(\kappa-\alpha)l}$. Integrating the stopping interval
+for $n$ again removes the factor $O(T)$ for possible depths. Thus
+the probability of a common suffix of length at least $l_0$ is
+at most $\zeta+C e^{-cl_0}+C_\zeta e^{-(\kappa-\alpha)l_0}$.
+First choose $\zeta$ small, then $l_0$ large. This contradicts
+coalescence and proves the proposition.
+\end{proof}
+
+At $h=\chi$, Theorem~\ref{critical:main} proves the point-mass
+assertion. A point-mass conditional law gives a Borel inverse on
+a full-measure set by reading its probabilities of the countably
+many cylinders.
+
+\section{Positive entropy surplus and densities}
+
+The argument on the other side will also yield a supply of probability
+measures for the critical fibers. For $0\le s\le1$ consider the
+H\"older potentials and their Gibbs laws
+\[
+ V_s=s\psi+(1-s)\phi,\qquad L(s)=\mathcal P(V_s),
+                         \qquad \lambda_s\ \text{the equilibrium law}.
+\]
+Here $\lambda_1=\nu$. For the next lemma use any such law
+$\lambda=\lambda_s$ with positive surplus
+\[
+        D=h_\lambda+\int\phi\,d\lambda>0 .
+\]
+Constants may depend on the experiment and tilt, uniformly over the
+initial chart. Let $\sigma_p=(T_p)_*\lambda$.
+
+\begin{lemma}[Uniform density approximation]\label{fibers:density}
+Each $\sigma_p$ has a density $f_p$ with $\int f_p^{1+c}\le C$
+for some $c>0$. For every translated grid at mesh $2^{-j}$,
+\begin{equation}\label{fibers:imbalance}
+               \sum_I|\sigma_p(I^+)-\sigma_p(I^-)|\le C2^{-\tau j}
+\end{equation}
+with $\tau>0$. If every chart has full interval image then
+\begin{equation}\label{fibers:lower}
+           |\{y\in[0,1]:f_p(y)\le z\}|\le C z^c,\qquad 0<z<1 ,
+\end{equation}
+possibly decreasing $c$.
+\end{lemma}
+\begin{proof}
+We verify the extension of Theorem~\ref{histories:heavy} to $\lambda$,
+including when only a neighborhood of $r=1/2$ is assumed.
+
+First there is a direct coarse count in that neighborhood. Given
+large fixed $m$, make $\sup_p |g_p|<.49^{m+3}$ by continuity.
+Follow the tree of hulls meeting a given length-$t$ interval, stopped
+at width at most $t$. If both children of a node of width $W$ meet
+the interval and $t/W\le .49^{m+3}$, then relative to either child
+all possible readings there are within $2(.49)^{m+2}$ of its inner
+endpoint. Consequently the next $m$ signs in that child, up to
+stopping, are forced toward that endpoint. Indeed the opposing sign
+at any one of those steps starts at distance at least $.49^m$ from
+the endpoint in the child coordinates. The non-forced terminal part
+where $t/W>.49^{m+3}$ has bounded length depending on $m$.
+Each path has $O(1+|\log t|)$ digits and thus at most
+$C|\log t|/m+O_m(1)$ genuine binary splits. The number of leaves
+is at most two to this power. This proves the count in
+\eqref{histories:smallball} with any prescribed small loss by taking
+$m$ large and shrinking the neighborhood.
+
+Next the variations of $V_s$ after $j$ common signs are bounded by
+$C\epsilon^2 .52^j$ from the minor contractions and the off-diagonal
+row size $O(\epsilon)$. Its oscillation is $O(\epsilon^2)$.
+Normalize by the positive transfer eigenfunction and subtract
+$L(s)$ to get a log conditional kernel. Its variation has the
+same bound. Indeed the log ratio of the transfer weights on two
+tails agreeing for $j$ digits is bounded by the sum of the variations
+from $j$ onward, and the same holds for normalized iterates on
+one and hence their positive limit. The normalized log kernel
+differs from $-\log 2$ by $O(\epsilon^2)$. The density of the tail
+after a finite word relative to $\lambda$ is the product of the
+prepending probabilities divided by the word mass. Thus these
+densities have log oscillation $O(\epsilon^2)$ and variations
+$O(\epsilon^2 .52^j)$. For two prefixes agreeing in their last $l$
+digits, the log ratio of their continuation densities has oscillation
+$O(\epsilon^2 .52^l)$ by cancellation, hence also this absolute bound
+since both densities integrate to one. The law is reversible, since
+its cylinder weights are uniformly comparable to
+$\nu[w]^s A(w)^{1-s} e^{-|w|L(s)}$, invariant under reversal.
+The reversed law consequently has the same Gibbs bounds and equals
+the unique Gibbs law.
+
+Together with the near-half ratios this gives the interval bound
+in \eqref{histories:smallball} for $\lambda$ and all conditional
+continuations, with arbitrarily small prescribed loss. Indeed each
+stopped word has mass at most $t^{1-O(\eta)}$ using one-step
+mass and width ratios in $[2^{-1-\eta},2^{-1+\eta}]$. We only
+need the state part of Lemma~\ref{histories:fourier}. In
+Lemma~\ref{histories:smoothing} the mixed Plancherel estimate uses
+just this interval bound on free halves and their reversals, and
+conditioning on buffers uses the bounded Gibbs ratios. The directional
+test \eqref{histories:derivative} requires only the lower probabilities
+of fixed cylinders. The tail replacements there and in
+Lemma~\ref{histories:mixture} now cost $O(.52^l)$ at $l$ common
+digits. This is already allowed by the choice of $\beta$ in the
+Fourier proof and leaves the mixture errors unchanged since
+$(a/4)\log_2(1/.52)>.2$ and
+$(1-2\delta)\log_2(1/.52)/3>.3$ for its small $\delta$. Hence the
+suffix, mixture and heavy-cell proofs apply using $\lambda$ for
+all word probabilities and projected masses. In particular these
+arguments need neither the derivative test \eqref{histories:angular}
+for a varying plane nor critical centering. The finitely many small
+exponent losses can be fixed in the same order as there, then the
+neighborhood shrunk once independently of $s$.
+
+The heavy-cell estimate \eqref{histories:heavyineq} holds for any
+$B_0>0$ here. Its proof uses the size of $B_0$ only in comparing
+the sampled diagonal term $\le4B_0$ with $B_0 2^{40K_0}$.
+At target level $j$ choose $L=\lfloor c_0 j\rfloor$ in that theorem
+with $c_0$ small. The retained-word test is
+$\lambda[w]\le e^{-c_1 j}W_w$ at the specified stop $j-K_0-2$.
+The discarded mass is $O(e^{-c_2 j})$ for some $c_1,c_2>0$,
+since the possible depths are between fixed positive multiples
+of $j$, and the log mass-to-width sum has mean $-D$ per sign.
+Use the pressure deviation argument of the preceding section.
+These constants can be fixed for $K_0\le j/4$. Choose $c_0$ so
+small that $e^{-c_1 j}2^{40K_0}\le e^{-c_1j/2}$. The light cells
+together have mass $O(e^{-c_1j/2})$ by counting. Add back the
+discarded mass and apply \eqref{histories:heavyineq} to the heavy
+cells. This proves \eqref{fibers:imbalance}.
+
+Successive dyadic cell densities now have $L^1$ differences at most
+$C2^{-\tau j}$ and supremum differences $O(2^j)$. Interpolation
+gives summable differences in $L^{1+c}$ for small $c>0$. Their
+limit is the density since the cell averages reproduce all fixed
+coarse masses. In particular the $L^1$ approximation error is
+$O(2^{-\tau j})$. The density has a positive-power $L^1$ translation
+modulus. Indeed translating the level-$j$ approximation by $t$
+costs at most $C2^j|t|$, so take $2^j\asymp|t|^{-1/2}$.
+This modulus, averaged within cells, gives a positive-power
+approximation rate also for every translated dyadic grid with
+initial mesh between $1/2$ and $1$, and for affine copies on
+intervals of length bounded above and away from zero.
+
+For \eqref{fibers:lower}, suppose $E=\{f_p\le z\}\cap[0,1]$ has
+positive length. Take $\alpha<1$ close to one, and maximize
+$|E\cap I|/|I|^\alpha$ over closed subintervals of $[0,1]$.
+A maximum exists by continuity and uniform decay at small lengths.
+Rescale a maximizing interval of length $R$ onto $[0,1]$. The
+normalized length $g$ on its part of $E$ gives every interval $J$
+mass at most $|J|^\alpha$. Choose a code of the center of the
+original interval and stop it at width $R/5$. Its hull lies inside
+that interval and has width at least $.49 R/5$. By conditional
+comparison the rescaled probability dominates $c'\lambda[w]$ times
+a probability density $f$ on this rescaled hull, an affine copy of
+the descendant density.
+
+Uniformly for such copies, $\int f\,dg\ge1/2$ for $\alpha$ close
+enough to one. Indeed the integral of the absolute dyadic density
+increment at level $j$ costs at most
+$C 2^{(1-\alpha)(j+1)-\tau'j}$ for some $\tau'>0$ by the
+approximation estimate just proved. Sum the tail uniformly for
+$1-\alpha<\tau'/2$. On a fixed finite partition the upper bounds
+on the cell masses of $g$ sum to a number tending to one, so these
+masses approach the lengths uniformly. Each individual $g$ has
+bounded Lebesgue density, justifying passage to the limit.
+We obtain $zR\ge c'\lambda[w]/2\ge c''R^{D_0}$ for some fixed
+$D_0>1$ by the one-step lower probabilities and width ratios.
+Since $|E|\le R^{1-\alpha}$ by maximality, this proves the claim.
+\end{proof}
+
+\begin{proof}[The strict nondecoding side of Theorem~\ref{fibers:main}]
+Take $\lambda=\nu$, so $D=h-\chi>0$. Conditionally on $[w]$ the
+density of the normalized future reading in the descendant chart,
+say $f_w$, also has uniformly bounded $L^{1+c}$ norm by comparison.
+At the sampled $Y$ and $w=Z_n$ the conditional probability of the
+true word is
+\[
+          \frac{\nu[w]}{W_w}
+                 \frac{f_w((Y-a_w)/W_w)}{f_q(Y)},
+\]
+where $a_w$ is the left endpoint. The log of each density here
+has exponentially decaying tails under its own sampling law,
+uniformly over words, by the $L^{1+c}$ bound above and the unit
+support length below. The log ratio therefore contributes $O(1)$
+in mean absolute value and $o(n)$ almost surely by Borel--Cantelli.
+Use \eqref{histories:gibbs} and ergodicity on the other factors.
+The mean log loss is $n(h-\chi)+O(1)$ and the sampled loss per sign
+tends to $h-\chi$. Disintegrate over $Y$ and use the cylinder balls
+in the stated metric. This gives the conditional dimension and
+excludes atoms.
+\end{proof}
+
+\section{Changing the probabilities at a singular reading}
+
+Return to the critical curve. Now $L(1)=L'(1)=0$ and
+$L''(1)=v^2>0$ by Theorem~\ref{histories:cosine}. The tilted law
+$\lambda_s$ has surplus
+\[
+          D(s)=L(s)-sL'(s)>0
+\]
+for $s<1$ sufficiently close to one, since $D'(1)=-v^2$.
+Its projections enjoy Lemma~\ref{fibers:density} including
+\eqref{fibers:lower}. A conditional law given a Lebesgue-typical
+reading for this tilt would be inadequate here. The true reading
+law is singular. We construct probabilities on its fibers directly
+from finite cells.
+
+For any $d<1$ the law $\mu$ is carried up to a null set by countably
+many restrictions $\rho$ satisfying
+\begin{equation}\label{fibers:carrier}
+                   \rho(I)\le C_\rho |I|^d
+\end{equation}
+on all intervals. Indeed $\mu$ is exact dimensional of dimension one
+by Theorem~\ref{histories:fiber}. Restrict to points with
+$\mu(B(y,t))\le k t^d$ for all $0<t\le1$ and increase $k$.
+Any interval hitting the restriction fits in a centered ball of
+radius its length. We may choose $d$ as close to one as needed for
+each countably specified test.
+
+Fix one tilt with positive surplus. Use $p$ for a starting chart
+and $f_j(y)$ for the density of the level-$j$ dyadic approximation
+of $(T_p)_*\lambda_s$. Allow also translated nested grids with first
+mesh in $[1/2,1]$. For $d$ sufficiently close to one, the estimates
+of Lemma~\ref{fibers:density} imply
+\begin{align}
+ \int |f_{j+1}-f_j|\,d\rho &\le C C_\rho 2^{-\tau_1j},
+ \qquad
+ \int(\sup_{j\ge0} f_j)^{1+c}\,d\rho\le C C_\rho ,
+ \label{fibers:trace}\\
+ \rho\{y\in[0,1]: f_\infty(y)\le e^{-\beta m}\}
+                              &\le C C_\rho e^{-c' m}.
+ \label{fibers:positive}
+\end{align}
+Here $f_\infty$ is the $\rho$-almost everywhere limit for that grid,
+and any fixed sufficiently small $\beta>0$ is allowed, taking $d$
+close enough to one afterwards. The constants are uniform in charts
+and grid choices. To verify the first line, integration of a
+nonnegative step function on cells of size $\asymp 2^{-j}$ costs at
+most $C C_\rho 2^{(1-d)j}$ times its length integral. Apply the
+positive-power approximation bound, then use the supremum increment
+bound $O(2^j)$ and sum in $L^{1+c}$ with $c$ sufficiently small.
+For the second line replace the limit by $f_m$ with error probability
+at most $C C_\rho e^{\beta m}2^{-\tau_1m}$ by the first line.
+Whole cells with $f_m\le 2e^{-\beta m}$ have at least half their
+length where the ordinary density is at most $4e^{-\beta m}$.
+Thus their total length is exponentially small by
+\eqref{fibers:lower}. Convert this to a $\rho$-bound by the same
+cell estimate, adding at most two boundary cells. This proves
+\eqref{fibers:positive}, in particular strict positivity.
+
+Let $\Pi_{s,y}$ be any weak subsequential limit of $\lambda_s$
+conditioned on shrinking dyadic cells at $y$ in the original chart.
+Such limits exist by compactness for all the sampled points just
+retained. They are supported on $T_p^{-1}(y)$ by continuity.
+For a prefix $w$ write $y_w=(y-a_w)/W_w$ and let $F_w(y)$ be zero
+outside its closed hull and inside it the supremum of the descendant
+densities on the induced grid at $y_w$. Start at the first original
+mesh at most $W_w$, so the first relative mesh is in $[1/2,1]$.
+Then
+\begin{equation}\label{fibers:lift}
+ \Pi_{s,y}[w]\le
+       \frac{C\lambda_s[w] F_w(y)}{W_w f_\infty(y)},\qquad
+                 \int F_w^{1+c}\,d\rho\le C C_\rho W_w^d .
+\end{equation}
+The first bound follows by conditional Gibbs comparison before
+taking the limit, since cylinders are clopen. For the second,
+the pulled-back restriction to the hull has interval constant
+$C_\rho W_w^d$, so use \eqref{fibers:trace}. The same bound holds
+for the first moment by H\"older on the hull.
+
+\begin{lemma}[A controlled start in the next chart]\label{fibers:extension}
+Fix a tilt as above, a finite collection of cylinder frequencies and
+a positive tolerance. Say a code is good from $m$ if every prefix
+of length $l\ge m$ has frequencies within the tolerance of the
+$\lambda_s$ values, computed using periodic completion. For each
+chart there are measurable exceptional sets $B_m(p)$ satisfying
+\[
+                    \rho(B_m(p))\le C C_\rho e^{-c_0 m}
+\]
+for all interval bounds \eqref{fibers:carrier} with $d$ sufficiently
+close to one. Outside $B_m(p)$ in $[0,1]$ every lift gives probability
+at least $3/4$ to good codes from $m$. For $\mu$-almost every $y$
+every lift is nonatomic and, for any fixed second such tilt and tests
+with exceptional sets $B'_m$, and any $\xi>0$,
+\begin{equation}\label{fibers:transition}
+ \Pi_{s,y}\{x:y_{x|_n}\in B'_{\lceil\xi n\rceil}
+                  (\overline{x|_n}p)\}\longrightarrow 0 .
+\end{equation}
+Here $\mu$ in the almost-everywhere assertion denotes the critical
+law in the starting chart $p$. The same assertions hold simultaneously
+in all descendant charts containing the sampled reading in their
+hulls, at their normalized values, for countably many fixed tests.
+\end{lemma}
+\begin{proof}
+At depth $l$ the total $\lambda_s$-mass of failing words is
+$O(e^{-c_1 l})$ by pressure deviations. Periodic completion changes
+a fixed test average by $O(1/l)$. Enlarge the failing list to include
+words with $\lambda_s[w]/W_w>e^{-3D(s)l/4}$, still at exponential
+cost. The integral of the sum of the numerators
+$C\lambda_s[w]F_w/W_w$ from \eqref{fibers:lift} over this list is
+at most
+\[
+            C C_\rho e^{-c_1 l}(.49)^{-(1-d)l}.
+\]
+Also exclude at each $y$ the words with $F_w(y)>e^{D(s)l/4}$.
+Their integrated cost satisfies the same bound with $c_1$ replaced
+by $cD(s)/4$, using the higher moment in \eqref{fibers:lift}.
+Choose $d$ sufficiently close to one, then sum over $l\ge m$.
+This leaves at most $C C_\rho e^{-c_2m}$, with $c_2$ bounded
+below independently of any further increase of $d$.
+
+Exclude the points where this numerator sum exceeds $e^{-\beta m}/4$
+and where the limiting density fails to exist or is below
+$e^{-\beta m}$. Take $0<\beta<c_2/2$ sufficiently small and increase
+$d$ if necessary. Markov's inequality and \eqref{fibers:positive}
+give the asserted measurable exception bound. Outside it all lifts
+assign mass at most $1/4$ to the excluded paths. Moreover for
+$\rho$-almost every $y$ the total numerator series is finite and
+$f_\infty(y)>0$. Thus for every lift almost every path eventually
+avoids the excluded prefixes, by summability of their probabilities
+in \eqref{fibers:lift}. Its cylinder masses are eventually at most
+$C e^{-D(s)l/2}/f_\infty(y)$, proving nonatomicity.
+
+For a given $w$ of length $n$ the bad next chart condition on its
+hull in \eqref{fibers:transition} costs at most
+$C C_\rho W_w^d e^{-c_0'\xi n}$ in the original scalar variable
+by applying the second tilt estimate to the pulled-back measure.
+H\"older and \eqref{fibers:lift} therefore give
+\[
+             \int_{\rm bad} F_w\,d\rho
+                        \le C C_\rho W_w^d e^{-c_3 \xi n}.
+\]
+Multiply by $C\lambda_s[w]/W_w$ and sum over $w$. Taking $d$
+sufficiently close to one absorbs the loss $(.49)^{-(1-d)n}$.
+The upper numerators are summable. At a sampled point divide by
+the fixed positive $f_\infty(y)$ to obtain \eqref{fibers:transition}
+simultaneously for every lift. The estimates giving the pointwise
+claims were proved for any carrier \eqref{fibers:carrier}, so they
+apply in every fixed descendant to the rescaled restriction of each
+such carrier as well. Countably many descendants, tilts and tests
+suffice, choosing the carriers anew for each. This passage does not
+require the true law in a descendant to equal the pulled-back root
+law.
+\end{proof}
+
+\begin{proof}[Cantor sets in Theorem~\ref{fibers:main}]
+Choose $s_j\uparrow1$ with $D(s_j)>0$ and at stage $j$ use the
+first $j$ cylinder frequencies in an enumeration with tolerance
+$1/j$. Apply Lemma~\ref{fibers:extension} simultaneously to these
+tests, adjacent pairs and $\xi=1/j$. Choose $y$ in the resulting
+full-measure set. Begin either at the root or at any finite prefix
+whose image contains $y$, with its corresponding normalized value.
+The first chart passes the good-start test for some $m_1$ by the
+summable exceptional bounds.
+
+At a node of stage $j$ take a lift for $s_j$ there. Its good codes
+from the prescribed $m_j$ have probability at least $3/4$.
+For each sufficiently large $n$ the codes both good and passing
+the next chart test at $m_{j+1}=\lceil n/j\rceil$ have probability
+at least $1/2$ by \eqref{fibers:transition}. A nonatomic law has
+maximum length-$n$ cylinder mass tending to zero, since otherwise
+a nested subsequence of prefixes would yield an atom. Choose $n_j$
+large enough to obtain two distinct such prefixes, with
+\[
+          n_j\ge\max\left(m_j,j^2,j\Big(1+\sum_{i<j}n_i\Big)\right).
+\]
+The length may be chosen separately at each node. Use these two
+extensions as children. Both carry the same exact target in their
+hulls and both have the next good-start property. Nested hulls shrink
+to the target. The resulting map from the compact binary tree boundary
+to the set of input codes is continuous and injective, so its image
+is a Cantor set.
+
+For a fixed cylinder test, the averages at block ends tend to the
+$\nu$ value since $\lambda_{s_j}\to\nu$ by continuity of equilibrium
+laws and the terminal block dominates its predecessors. In the next
+block a prefix shorter than $m_{j+1}$ changes that average by
+$O(1/j)$, and every longer prefix is already controlled by the new
+test. Each boundary affects only boundedly many terms of the fixed
+test. This proves genericity at all lengths. Starting at every
+admissible prefix gives the asserted local conclusion. The packing
+dimension bound is the generic-fiber consequence of
+Lemma~\ref{histories:penalty}. This completes the theorem.
+\end{proof}
+
+Return to $\sqrt2\cos x_1$ on the four-torus. At the critical tick,
+almost every forecast admits continuum many histories with the
+correct frequencies, yet the conditional law assigns probability
+one to a single history. Both assertions transfer to every exact
+realization of the sign words. Neither identifies the unobserved
+site or the three omitted coordinates. The same forecast and the
+same ambiguity already occur on the circle.

@@ -1,0 +1,557 @@
+\chapter{A sphere with controlled multiplication at high energies}
+\label{ch:product}
+
+We need a surface on which two operations coexist. Squaring a low odd
+eigenfunction must reach every even energy with a quantitative lower
+bound. Multiplication by one low even eigenfunction must send an entire
+space of inputs into each of many disjoint high spectral intervals,
+with controlled loss in every direction. The latter requirement
+concerns singular values. We construct one surface for all scales
+before any observation times are chosen. In Chapter~\ref{ch:mixedlower}
+two copies of this surface, with a relative change of scale, will give
+two consecutive embedding bands of dimensions sixteen and seventeen.
+The square of the odd mode is available in both. The even multiplier
+is exactly the seventeenth mode.
+
+Write $g_0,L_0,d\sigma$ for the metric, nonnegative Laplacian and
+probability volume of the round unit two-sphere. For a smooth positive
+even density $\rho$ use the metric $\rho g_0$ with
+$L_\rho=\rho^{-1}L_0$. Even and odd refer to the antipodal map. In
+the perturbations we use the measure $\rho\,d\sigma$. Passing to its
+probability normalization at the end changes the estimates by fixed
+factors only.
+
+\begin{lemma}[A sphere for the product construction]\label{product:sphere}
+There is a smooth positive even $\rho$ with the following properties.
+The first positive cluster consists of three simple odd lines with
+energies in $(1.95,2.05)$. Together their eigenfunctions embed the
+sphere. The next cluster consists of five even lines with energies
+in $(5.9,6.1)$, and all subsequent energies exceed $11$. Let $f$
+be the first odd eigenfunction and $g$ the first positive even
+eigenfunction, real and normalized. The function $g$ is Morse.
+
+The spectrum on the even subspace is simple. Its normalized eigenpairs
+$(\lambda_i,\phi_i)$ with $\lambda_i\le X$, $X\ge2$, satisfy
+\begin{equation}\label{product:gaps}
+\begin{aligned}
+       |\lambda_i-\lambda_l|&\ge e^{-C\log^2(2+X)}\quad(i\ne l),\\
+       |\langle f^2,\phi_i\rangle|&\ge e^{-C\log^2(2+X)} .
+\end{aligned}
+\end{equation}
+There exist $\delta>0$, an integer $K>1$ and a sequence of dyadic
+integers $B\to\infty$ with $B_{\rm next}=B^K$ such that the following
+holds at each sufficiently large stage. There are at least $cB^{1/16}$
+spectral multipliers $0\le G_j\le I$ of $L_\rho$ with supports enclosed
+in ordered intervals in $[B^2/2,5B^2]$, separated by gaps at least
+$cB^{3/2}$. For $a_B=\exp(-10\log^2 B)$ and every $v$ in the even
+spectrum of energies in $(0,B^\delta]$,
+\begin{equation}\label{product:windows}
+     c a_B B^{-2-1/128}\|v\|_2
+       \le\|G_j(gv)\|_2
+       \le C a_B B^{-2+1/128}\|v\|_2
+                       \qquad\text{for all }j .
+\end{equation}
+\end{lemma}
+
+The exclusion of the constant input in \eqref{product:windows} is
+necessary because $g$ is itself a single eigenfunction. The ratio
+of the bounds grows at most as $B^{1/64}$, strictly slower than
+the number of windows. This difference of exponents pays for
+independent time translates in Lemma~\ref{mixedlower:variation}.
+The two inequalities in \eqref{product:gaps} instead control
+the cost of interpolating the inputs to those windows.
+
+\section{The low modes and the first finite prefix}
+
+Write $P_l$ for the round projection onto harmonics of degree $l$.
+Use the logarithmic norm \eqref{spacing:log} of Chapter~\ref{ch:spacing}.
+The space is a weighted summable direct sum of finite-dimensional spaces.
+Polynomials are dense and its balls are uniformly bounded in every
+fixed smooth norm. Indeed $L_0$ has eigenvalue $l(l+1)$ on degree $l$,
+so elliptic estimates and Sobolev embedding bound any fixed derivative
+in supremum norm by a polynomial in $l$ times the $L^2$ norm. These
+polynomial losses are absorbed by the weight.
+
+For densities sufficiently close to one the claimed low cluster
+intervals and parities follow by min--max applied separately in the
+two sectors. The next round energy after $6$ is $12$. The projection
+of the coordinate triple onto the first cluster varies continuously
+in $C^1$, by continuity of the isolated spectral projection
+\cite[Ch.~IV]{finKato} and elliptic estimates.
+Thus its map remains an embedding. Indeed local injectivity persists
+in a fixed finite cover by small patches, and the images of points
+outside a neighborhood of the diagonal stay separated by compactness.
+A change of basis in the cluster preserves this property.
+
+For a variation of the density by $h$, the splitting form on a
+positive eigenspace of energy $\lambda$, in an orthonormal basis
+for $\rho\,d\sigma$, is
+\[
+                     -\lambda\int h\,u_i u_j\,d\sigma .
+\]
+This follows by differentiating the energy and mass forms on the
+moving finite cluster, as in Chapter~\ref{ch:finitelower}. Here
+the energy form stays fixed. In either parity an eigenspace of
+dimension at least two admits a nonscalar splitting by an even
+polynomial. Otherwise two orthonormal members would satisfy both
+$u_1u_2=0$ and $u_1^2=u_2^2$ by density of even polynomials, which
+is impossible. Repeated small perturbations split any finite
+collection of clusters while keeping previously opened gaps.
+
+We first arrange that the lowest positive even line is Morse. At
+the round metric the even cluster of energy six consists of traceless
+quadratics. Their unordered products span all homogeneous quartics.
+For coordinates $x,y,z$ the monomials $x^2y^2$ and $x^2 yz$ are
+$(xy)^2$ and $(xy)(xz)$, and
+\begin{align*}
+   x^3y&=(xy)(x^2-z^2)+(xz)(yz),\\
+   x^4&=(x^2-y^2)(x^2-z^2)+x^2y^2+x^2z^2-y^2z^2 .
+\end{align*}
+Permutations exhaust the monomials. Homogeneous restriction to the
+sphere is injective, and both the symmetric square and the quartic
+space have dimension $15$. Thus the products are independent, and
+their Gram matrix shows that even polynomial variations realize
+every symmetric splitting form. Choose one with simple eigenvalues
+and lowest eigenline $x^2-y^2$. After a sufficiently small positive
+variation the first even eigenfunction is $C^2$-close up to scale to
+this quadratic, by diagonalizing the first derivative on the isolated
+cluster. The critical points of the quadratic are its three pairs of
+axes, nondegenerate since its three eigenvalues are distinct. The
+Morse property persists. Now split the odd triple by a still smaller
+variation.
+
+Fix a small open ball about such a density, with room for a slightly
+larger ball preserving these conditions. We require
+$\|\rho-1\|_\infty<1/4$, a uniform gap for the first odd line,
+and $C^2$ closeness of its eigenfunction to a normalized round
+linear function as in Lemma~\ref{coeff:visible}. This is possible
+by starting close enough to the round metric, since the whole odd
+cluster converges in $C^2$ to the linear space.
+
+\subsection{Nonvanishing in an arbitrary finite prefix}
+
+We show that after an arbitrarily small change inside this ball
+the square of $f$ has nonzero coefficient on every even line of
+a prescribed finite simple prefix. The argument must work in the
+weighted norm, where polynomial perturbations are available but
+concentrating smooth bumps need not be small.
+
+Suppose the coefficient of an even positive line $\phi$ vanishes
+on an open subset of simplicity. Write $\lambda,\mu$ for the
+energies of $f,\phi$, and choose local signs. In their respective
+parities solve
+\[
+ \begin{aligned}
+ (L_\rho-\lambda)u&=f\phi,& u&\perp f,\\
+ (L_\rho-\mu)v&=f^2,& v&\perp\phi .
+ \end{aligned}
+\]
+The assumed identity gives solvability. Differentiating
+$\int \rho f^2\phi\,d\sigma=0$ in an even polynomial direction
+$h$ gives
+\[
+    \int h F\,d\sigma=0,\qquad
+              F=f^2\phi+2\lambda f u+\mu\phi v .
+\]
+Indeed $(L_0-\lambda\rho)\dot f=\dot\lambda\rho f+\lambda h f$,
+and pairing with $u$ removes the energy derivative. The same
+calculation with $v$ handles $\dot\phi$. Since $F$ is even, it
+vanishes pointwise on the sphere at each density of the open set.
+
+On polynomials of the variables $z=(f,\phi,u,v)$ and the two
+energies let $X$ be the derivation defined by
+\[
+\begin{aligned}
+ Xf&=\lambda f,&X\phi&=\mu\phi,&X\lambda&=0,\\
+ Xu&=\lambda u+f\phi,& Xv&=\mu v+f^2,&X\mu&=0.
+\end{aligned}
+\]
+Every polynomial identity $Q=0$ throughout the open set implies
+$XQ=0$ there. To see this use $L_0Q=0$ to get
+\[
+         \rho XQ=\sum_{i,j}Q_{ij}
+                         \langle dz_i,dz_j\rangle_{g_0}.
+\]
+At a fixed density differentiate in $h$. Apart from $h XQ$ every
+term defines a compact operator of $h$ from even $L^2(d\sigma)$
+to $L^2(d\sigma)$. Here are the bounds behind that assertion.
+The differentiated eigenvalue equations have right sides bounded
+in $L^2$ by $C\|h\|_2$, by the splitting formula and the fixed
+smooth eigenfunctions. Normalization fixes the line components of
+the derivatives, and the reduced inverse gives $H^2$ bounds. The
+differentiated equations for $u,v$ have right sides consisting of
+fixed smooth factors times $h,\dot f,\dot\phi$ or the eigenvalue
+derivatives. Differentiated orthogonality fixes the remaining line
+components. Hence all four derivatives are bounded into $H^2$, and
+their first spatial derivatives are compact into $L^2$. The
+differentiations along each polynomial direction are justified
+by the isolated spectral projections and inversion on their
+complements. Density extends the resulting compact maps from
+polynomial directions to even $L^2$.
+
+Multiplication by $XQ$ would therefore be compact on even inputs.
+If it were nonzero, disjoint normalized indicators on a patch where
+its modulus is bounded below, symmetrized over antipodal patches,
+would contradict compactness. This proves the implication. Since
+$X(fu)=2\lambda fu+f^2\phi$ and $X(\phi v)=2\mu\phi v+f^2\phi$,
+applying $(X-2\lambda)^2(X-2\mu)$ to $F=0$ gives
+$4\lambda^2\mu f^2\phi=0$. This is impossible by open-set unique
+continuation. The vanishing condition is closed relative to the
+open simplicity region, and we have excluded interior. Taking
+the intersection of the finitely many dense open conditions, then
+approximating by an even polynomial, gives the required starting
+density. The constant coefficient is automatically nonzero.
+
+\section{One sequence of perturbations}
+
+We now fix the constants used in all stages. Lemmas~\ref{spacing:gaps}
+and~\ref{coeff:visible} apply successively on the chosen ball, with
+room to move in the larger ball. They supply fixed $k>9$, $M_0$
+and $C_*$ such that for each sufficiently large dyadic $B$ the
+following two even polynomial additions are possible.
+\[
+\begin{array}{c|cc}
+ &\text{maximum degree}&\text{upper bound on round } L^2\text{ norm}\\ \hline
+ h_1&B^4&\exp(-32\log^2 B)\\
+ h_2&B^{2k}&\exp(-8k^2\log^2 B)
+\end{array}
+\]
+The first opens even gaps of size at least $\exp(-41\log^2 B)$
+through $10B^2$. After both additions the gaps through $8B^2$ are
+at least $\exp(-42\log^2 B)$ and all even lines of energies in
+$[M_0,6B^2]$ have square coefficient of modulus at least
+$\exp(-C_*\log^2 B)$. The square always uses the first odd line of
+the current metric. Take an initial polynomial density as above
+with a simple even prefix extending beyond $2M_0$ and all its
+square coefficients nonzero. Reserve a neighborhood preserving
+these finitely many conditions.
+
+Choose an integer $K$ such that
+\[
+          2k/K<1/100,\qquad 8K^2>10(C_*+100).
+\]
+Take a sufficiently large dyadic starting frequency $B_1$ and iterate
+$B_{\rm next}=B^K$. At a stage $B$ denote the preceding polynomial
+density by $\rho_b$ and its operator by $L_b$. Its degree is at most
+$B^{1/100}$, initially by choice of $B_1$ and subsequently by the
+degree bounds below.
+
+\paragraph{Creating the oscillations.}
+Choose a fixed finite cover by pairs of small opposite patches, with
+even smooth cutoffs $\chi_\nu$ supported there, $1\le\nu\le b_0$,
+and $\sum_\nu\chi_\nu^2\ge c>0$. For each pair take a smooth even
+phase $y_\nu$ with
+$|dy_\nu|_{\rho_b g_0}=1$ on a neighborhood of the support.
+For example, take signed distance to a short transverse arc and copy
+it to its disjoint antipodal patch. To make the neighborhoods uniform,
+start with round normal coordinate rectangles along finitely many
+arcs, shrinking to compactly contained rectangles still covering
+the sphere. The normal exponential maps vary in $C^1$ with the
+metric in $C^2$, by the geodesic equation, so the inverse charts
+still cover the smaller rectangles for all metrics sufficiently
+close to round. Differentiating the equation and the inverse charts
+gives uniform bounds for each fixed number of derivatives, by the
+uniform smooth bounds on the logarithmic ball. The round norms of
+the phase differentials are bounded away from zero there.
+
+With $m_B=\lfloor B^{1/16}\rfloor$ set
+\begin{align}
+  \xi_{j,\nu}&=B+\big((j-1)b_0+\nu\big)\lfloor B^{1/2}\rfloor,
+                    &&1\le j\le m_B,\nonumber\\
+  \eta&=a_B\sum_{j,\nu}\chi_\nu\cos(\xi_{j,\nu}y_\nu).
+                                             \label{product:packets}
+\end{align}
+Add to $\rho_b$ the round projection of $-\rho_b\eta$ through
+degree $B^2$. To the result apply the two polynomial corrections
+$h_1,h_2$ above. This ends the stage at degree at most $B^{2k}$.
+
+The truncation of $\rho_b\eta$ has error $O_N(a_B B^{-N})$ in
+any fixed smooth norm, for every fixed $N$. Indeed its untruncated
+$H^s$ norm is $O_s(a_B B^{s+1/16})$. For a fixed target Sobolev
+order $u$ the high degree tail gains $O(B^{-2(s-u)})$, so we can
+take $s$ sufficiently large before using Sobolev embedding.
+For an even polynomial of degree $D$ the logarithmic norm costs at
+most $(D+1)^{1/2}e^{\log^2(2+D)}$ times the round $L^2$ norm.
+The three additions therefore cost, in this norm,
+\[
+   e^{(-6+o(1))\log^2 B},\qquad
+   e^{(-16+o(1))\log^2 B},\qquad
+   e^{(-4k^2+o(1))\log^2 B}
+\]
+as upper bounds. Their sums can be made arbitrarily small by
+increasing $B_1$. This justifies all applications on the prescribed
+ball and gives a smooth even limit $\rho$ within the reserved
+neighborhood.
+
+\paragraph{Preserving the spectral tests.}
+The actual supremum norms of the additions are smaller still.
+The packet term is $O(a_B B^{1/16})$, and for the corrections
+the round polynomial supremum bound costs only a fixed power of
+the degree. All changes after the end of stage $B$ have total
+supremum norm at most $e^{-8K^2\log^2 B}$ for large $B$.
+Along the segment from that stage to the limit write $\Delta\rho$
+for the total change. Min--max on the fixed energy and varying mass
+forms bounds the movement of each energy through $7B^2$ by
+$C B^2\|\Delta\rho\|_\infty$. Thus all gaps needed through $6B^2$
+stay open with at least half their lower bound. With consistent
+signs the square coefficients on this prefix change by at most
+\[
+            C B^2 e^{42\log^2 B}\|\Delta\rho\|_\infty .
+\]
+Indeed differentiating the eigenvalue equation and projecting off
+the simple line costs the reciprocal gap times the energy and
+$\|\Delta\rho\|_\infty$. The normalization fixes the line component.
+For the first odd mode the gap is fixed, and its sup norm is bounded,
+so differentiating the coefficient integral gives the stated bound
+by Cauchy--Schwarz.
+
+Our choice of $K$ preserves both lower bounds up to a fixed factor
+for the final spectrum through $5B^2$, using the initial open
+conditions near $M_0$ and below. For arbitrary large $X$ take
+the first stage with $B^2\ge X$. Then $\log B=O(\log X)$ because
+the preceding frequency is $B^{1/K}$. Increasing the constant on
+bounded ranges proves \eqref{product:gaps}.
+
+At every sufficiently large stage we also have
+\begin{equation}\label{product:density}
+  \rho^{-1}=\rho_b^{-1}(1+\eta+e_B),\qquad
+          \|e_B\|_\infty=O_N(a_B B^{-N})\quad(N>0).
+\end{equation}
+In fact the projection error, both corrections, the future tail and
+$\eta^2$ all have the stated smallness relative to $a_B$. We use
+this identity only in supremum norm.
+
+\section{Controlling the background at the new frequencies}
+
+Fix a stage $B$. Write $L=L_\rho$, $M=B^\delta$ with
+$0<\delta<1/100$, and $P=\mathbf1_{[0,2M]}(L_b)$. We will decrease
+$\delta$ at the end. Use fixed round Sobolev norms. The round,
+background and final $L^2$ norms are uniformly equivalent. All
+polynomial losses in $1+M$ below have fixed exponents independent
+of $\delta$. In particular the uniform elliptic estimates on our
+ball bound every fixed Sobolev norm of any unit vector in the low
+spectrum through $2M$ of either operator by $C(1+M)^C$.
+
+For any $v$ in the final spectrum through $M$,
+\begin{equation}\label{product:low}
+ \|(I-P)v\|_{H^2}\le
+       C(1+M)^C \|\rho-\rho_b\|_\infty\,\|v\|_2 .
+\end{equation}
+Indeed for an eigenfunction $u$ of final energy $\lambda\le M$,
+\[
+ (L_b-\lambda)(I-P)u=(I-P)\lambda(\rho/\rho_b-1)u .
+\]
+The inverse on the complement costs a bounded factor into graph
+norm since $(1+\lambda')/(\lambda'-\lambda)$ is uniformly bounded
+for $\lambda'>2M$. Elliptic estimates give the claim for one
+eigenfunction. Expanding over $O(1+M)$ modes by comparison with
+the round count gives the stated polynomial loss.
+
+For a unit such $v$ set
+\[
+             A=(Lg)v+g(Lv)-2\langle dg,dv\rangle_{\rho_b g_0}.
+\]
+Form $A_0$ by replacing the four functions $g,v,Lg,Lv$ by their
+individual $P$-projections. In particular $Lv$ is replaced by
+$P(Lv)$. Equation~\eqref{product:low} applies to all four inputs
+for large $B$, and $\|\rho-\rho_b\|_\infty=O(a_B B^{1/16})$. In a
+difference of products, use the $H^2$ error in one factor and the
+uniform low $C^2$ bound in the other. This gives
+\begin{equation}\label{product:replace}
+ \|A-A_0\|_{H^1}\le C(1+M)^C a_B B^{1/16},\qquad
+                  \|L_b A_0\|_2\le C(1+M)^C .
+\end{equation}
+The latter estimate uses one further fixed derivative of the
+projected inputs.
+
+\begin{lemma}[Suppression for a polynomial density]\label{product:suppress}
+At sufficiently large $B$, uniformly in these inputs,
+\[
+   \|\mathbf1_{[B^2/2,\infty)}(L_b) A_0\|_{2,b}\le e^{-B^{1/10}},
+\]
+where $\|\cdot\|_{2,b}$ denotes the norm for $\rho_b\,d\sigma$.
+\end{lemma}
+
+\begin{proof}
+Put $n=\lfloor B^{1/2}\rfloor$ and
+$d_0=\max(1,\deg\rho_b)\le B^{1/100}$. For a normalized background
+mode $u$ of energy $\lambda\le2M$, the equation
+$L_0u=\lambda\rho_bu$ gives in round harmonics
+\[
+   \|P_{>m}u\|_{2,\sigma}
+      \le C M m^{-2}\|P_{>m-d_0}u\|_{2,\sigma}.
+\]
+Here $P_{>m}$ sums the $P_l$ with $l>m$. The product of a degree
+$d_0$ polynomial and harmonics through $m-d_0$ has degree at most
+$m$. For $m\ge n$, iterate $\lfloor m/(2d_0)\rfloor$ times. Every
+factor is at most $4CM/m^2<1/2$ for large $B$, giving a tail
+$O(\exp(-c m/d_0))$. Sum over individual degrees using the
+polynomial round $C^2$ bounds. Since $n/d_0\gtrsim B^{49/100}$,
+truncating at $n$ costs $O(e^{-c B^{2/5}})$ in $C^2$ even after
+the polynomial losses for linear combinations of these modes.
+
+Approximate $\rho_b^{-1}$ by the geometric series $p$ in
+$1-\rho_b$ through order $\lfloor n/d_0\rfloor$. Its degree is at
+most $n$, its norm is uniformly bounded and its sup error is
+$O(e^{-cB^{2/5}})$ since $\|1-\rho_b\|_\infty<1/4$. Thus $A_0$
+has a polynomial approximant $p_0$ of degree $O(n)$ with polynomially
+bounded norm and $L^2$ error $O(e^{-c'B^{2/5}})$. For the gradient
+term use round tangential derivatives of the truncated polynomials,
+obtained by projecting ambient derivatives at $x$ by $I-xx^\top$,
+and multiply their inner product by $p$.
+
+Write $Q=\mathbf1_{[B^2/2,\infty)}(L_b)$. Starting at $p_0$, put
+$p_{h+1}=2B^{-2}p L_0 p_h$ for $h<J_0=\lfloor B^{1/8}\rfloor$.
+All degrees are $O((J_0+1)n)$. The norm of $L_0$ on polynomials
+through degree $D$ is at most $D(D+1)$ in round coordinates. Hence
+\[
+      \|p_{h+1}\|_{2,b}\le C B^{-2}(J_0+1)^2 n^2\|p_h\|_{2,b}
+                         \le C' B^{-3/4}\|p_h\|_{2,b}.
+\]
+The spectral lower bound on $Q$ and the approximation of $\rho_b^{-1}$
+give
+\[
+ \|Qp_h\|_{2,b}
+   \le 2B^{-2}\|Q L_b p_h\|_{2,b}
+   \le \|Qp_{h+1}\|_{2,b}
+                      +C e^{-cB^{2/5}}\|p_h\|_{2,b}.
+\]
+After summing, the errors are bounded by a polynomial times
+$e^{-cB^{2/5}}$, and the terminal norm by a polynomial times
+$(C' B^{-3/4})^{J_0}$. Including the error in $p_0$ proves the lemma.
+\end{proof}
+
+\section{The windows for a single even letter}
+
+We require a lower bound on differentiation in one direction even
+near the critical points of $g$.
+
+\begin{lemma}[A derivative along a Morse gradient]\label{product:morse}
+On a closed connected Riemannian manifold let $g$ be a smooth Morse
+function. For a mean-zero vector $v$ in the spectrum through $M\ge1$,
+\[
+          \|\langle dg,dv\rangle\|_2
+                        \ge c(1+M)^{-C}\|v\|_2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Use a real unit input in probability volume. By elliptic estimates,
+$\|v\|_{C^2}\le H=C(1+M)^C$ with $H\ge1$. Write
+$D_g v=\langle dg,dv\rangle$, of Lipschitz constant at most $C_g H$.
+Let $b$ be the finite number of critical points of $g$. Outside their
+$\epsilon$-neighborhood the gradient norm is at least $c_g\epsilon$
+for small $\epsilon$, by nondegeneracy and compactness. From any
+point ascend by the gradient flow until entering this neighborhood.
+The time needed is at most $C_g\epsilon^{-2}$ since $g$ increases
+at rate $|\nabla g|^2$. Thus every value of $v$ lies within
+\[
+                H\epsilon+C_g\epsilon^{-2}\|D_g v\|_\infty
+\]
+of one of its $b$ values at the critical points of $g$.
+The image of $v$ is an interval of length at least one by normalization
+and mean zero. Its covering by the $b$ intervals has total length at
+least one. Taking $\epsilon=c'_g/H$ sufficiently small therefore gives
+$\|D_gv\|_\infty\ge c''_g H^{-2}$. At least half this lower bound
+persists on a ball of radius $c'''_g H^{-3}$ about a maximizing
+point. The volume of small balls is bounded below by a constant
+times radius to the dimension on a compact smooth manifold. This
+proves the polynomial bound. Real and imaginary parts give the
+complex result as well.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{product:sphere}]
+Fix an even smooth function $\psi$ supported in $(-1,1)$ with
+$0\le\psi\le1$ and $\psi=1$ on $[-1/2,1/2]$. Define
+\[
+ G_{j,\nu}=\psi\left(\frac{L-\xi_{j,\nu}^2}{B^{3/2}/4}\right),
+ \qquad G_j=\sum_{\nu=1}^{b_0} G_{j,\nu}.
+\]
+Write $G^b_{j,\nu}$ for the same cutoff of $L_b$. The centers are
+consecutive squares of frequencies separated by $\lfloor B^{1/2}\rfloor$
+in \eqref{product:packets}, with all frequencies $B+O(B^{9/16})$.
+Thus the supports are disjoint and the enclosing intervals for
+successive groups have the required locations and separation.
+
+For $u\in H^2$ we have
+\begin{align*}
+ \|(G_{j,\nu}-G^b_{j,\nu})u\|_2
+      &\le C B^{-3/2}\|\rho-\rho_b\|_\infty\|L_bu\|_2,\\
+ \|G_{j,\nu}u\|_2&\le C B^{-1}\|u\|_{H^1}.
+\end{align*}
+For the first inequality use Fourier inversion for $\psi$. In the
+difference of the two exponential groups use the integral of
+$i e^{i(t-s)L}(L-L_b)e^{isL_b}u$ from $0$ to $t$, up to sign.
+Both groups are uniformly bounded in the same $L^2$ norm, and
+$L-L_b=(\rho_b/\rho-1)L_b$. Commuting $L_b$ past its own group
+gives the estimate after time rescaling, since
+$\int |s\widehat\psi(s)|\,ds<\infty$. The second follows from the
+spectral support and the Dirichlet form. Using
+\eqref{product:replace} and Lemma~\ref{product:suppress} on the
+three terms $G_{j,\nu}(A-A_0)$, $(G_{j,\nu}-G^b_{j,\nu})A_0$
+and $G^b_{j,\nu}A_0$ gives
+\begin{equation}\label{product:background}
+      \|G_{j,\nu}A\|_2\le
+             C a_B B^{-1+1/16}(1+M)^C+C e^{-B^{1/10}} .
+\end{equation}
+
+For a unit input $v$ in the positive even spectrum through $M$, put
+\[
+    T_\nu=\chi_\nu\langle dg,dv\rangle_{\rho_b g_0},\qquad
+    W_{j,\nu}=T_\nu\cos(\xi_{j,\nu}y_\nu).
+\]
+Each amplitude has $C^2$ norm at most $C(1+M)^C$. The contraction
+in the background metric differs from that in the final metric
+by the factor $\rho/\rho_b$, bounded above and away from zero.
+The covering and Lemma~\ref{product:morse} give
+$\max_\nu\|T_\nu\|_2\ge c(1+M)^{-C}$.
+Since $y_\nu$ has differential bounded away from zero on the
+support, integrate by parts once in the doubled phase, using a
+vector field $Y$ with $Y y_\nu=1$. Uniform bounds on this field
+and the smooth densities give
+\[
+        \|W_{j,\nu}\|_2^2
+          =\tfrac12\|T_\nu\|_2^2+O(B^{-1}(1+M)^C).
+\]
+Furthermore
+\[
+            \|(L-\xi_{j,\nu}^2) W_{j,\nu}\|_2\le C B(1+M)^C .
+\]
+Indeed the leading term after differentiating twice is
+$\xi_{j,\nu}^2 (|dy_\nu|_{\rho g_0}^2-1) W_{j,\nu}$, with the
+parenthesis $O(a_B B^{1/16})$ by \eqref{product:density}. All
+other terms have at most one frequency factor. By spectral calculus
+the norm of $(I-G_{j,\nu})W_{j,\nu}$ is at most
+$C B^{-1/2}(1+M)^C$, since the discarded frequencies in energy
+are at least $B^{3/2}/8$ from the center. The same bound holds for
+$G_{j,\nu}W_{j',\nu'}$ whenever $(j',\nu')\ne(j,\nu)$.
+
+The product rule and \eqref{product:density} now give
+\[
+ L(gv)= A-2a_B\sum_{j',\nu'} W_{j',\nu'}+E_B,\qquad
+            \|E_B\|_2\le C_N a_B B^{-N}(1+M)^C
+\]
+for every fixed $N$. In this identity $Lg$ and $Lv$ remain the
+true low-frequency inputs. Only the gradient contraction uses the
+expansion of the inverse density. With \eqref{product:background}
+and the $O(B^{1/16})$ packets this yields
+\[
+ \|G_{j,\nu} L(gv)+2a_B W_{j,\nu}\|_2
+                    \le C a_B B^{-1/2+1/16}(1+M)^C .
+\]
+All powers of $1+M$ used in the last estimates come from finitely
+many fixed derivative bounds and the Morse estimate. Choose
+$\delta>0$ so small that with $M=B^\delta$ each such power costs
+at most $C B^{1/128}$. For the $\nu$ maximizing the amplitude
+we have $\|W_{j,\nu}\|_2\ge c B^{-1/128}$ for every $j$, since
+the error in the squared norm is $O(B^{-1+1/128})$. The last
+display has error $o(a_B B^{-1/128})$. The other amplitudes
+are bounded above by $C B^{1/128}$. Orthogonality of the outputs
+for distinct $\nu$, and the fixed number $b_0$ of patch pairs, give
+\[
+     c a_B B^{-1/128}\le\|G_j L(gv)\|_2\le C a_B B^{1/128}.
+\]
+Division by the spectral energies in $[B^2/2,5B^2]$ proves
+\eqref{product:windows}. This completes the construction.
+\end{proof}
+

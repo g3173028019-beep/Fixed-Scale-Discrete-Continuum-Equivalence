@@ -1,0 +1,304 @@
+\chapter{Separating a growing spectral prefix}\label{ch:spacing}
+
+To make the dimension bound sharp we need many independent products
+at actual observation times. In the interpolation matrix
+\((e^{-t_i\lambda_j})_{ij}\), coincident energies give identical
+columns and small gaps can make inversion expensive. An arbitrarily
+small change of metric can split a finite cluster. Here we control
+how far apart the new energies are across a growing interval, even
+when nearby branches have nearly equal slopes.
+
+This is the first of three steps on the sphere. We separate the
+energies, Chapter~\ref{ch:coeff} makes them visible in the square
+of one low mode, and Chapter~\ref{ch:product} preserves both
+estimates while arranging the action of a second low mode. The
+resulting metric will be fixed before any waits are specified.
+
+Use the unit round two-sphere, its probability volume \(\sigma\), and
+its nonnegative Laplacian \(L_0\).  Even and odd refer to the antipodal
+involution.  For a positive even density \(\rho\) the metric
+\(\rho g_0\) has operator \(L_\rho=\rho^{-1}L_0\).  We use the
+inner product with measure \(\rho\,d\sigma\), retaining its total
+mass.  This convention does not change the energies.
+
+Let \(P_\ell\) be round projection to the spherical harmonics of
+degree \(\ell\), of energy \(\ell(\ell+1)\) and dimension \(2\ell+1\)
+\cite[Ch.~5]{geoHarmonics}.
+For even functions define
+\begin{equation}\label{spacing:log}
+    \|\rho\|_{\log}=\sum_{\ell\ {\rm even}}
+         e^{\log^2(2+\ell)}\|P_\ell\rho\|_{2,\sigma}.
+\end{equation}
+Here and below logarithms are natural.  A bounded set in this norm
+is bounded in every fixed smooth norm, by the spectral formula
+for the round Sobolev norms and Sobolev embedding.  We will use
+\begin{equation}\label{spacing:round}
+    \|P_\ell u\|_\infty
+        \le\sqrt{2\ell+1}\,\|P_\ell u\|_{2,\sigma}.
+\end{equation}
+Indeed the sum of squares of any orthonormal basis of the degree
+space is rotation invariant and has integral \(2\ell+1\).
+Consequently the supremum norm of a polynomial of degree at most
+\(D\) is at most \(D+1\) times its round \(L^2\) norm, by
+Cauchy--Schwarz and \(\sum_{\ell=0}^D(2\ell+1)=(D+1)^2\).
+
+\begin{lemma}[Uniform separation in the even sector]\label{spacing:gaps}
+Let \(\|\rho-1\|_\infty<1/4\) and let \(\rho\) be even in a bounded
+set for \eqref{spacing:log}.  For every sufficiently large dyadic
+\(B\), one can add a real even polynomial \(h\) with
+\[
+         \deg h\le B^4,\qquad
+         \|h\|_{2,\sigma}\le e^{-32\log^2 B}
+\]
+so that, listing the even energies of \(L_{\rho+h}\) in increasing
+order with multiplicities starting at \(\lambda_0=0\),
+\begin{equation}\label{spacing:bound}
+    \lambda_{j+1}-\lambda_j\ge e^{-41\log^2 B}
+                    \qquad\text{whenever }\lambda_j\le10 B^2 .
+\end{equation}
+In fact the fraction of the indicated polynomial ball failing this
+condition under uniform Euclidean volume tends to zero uniformly in
+\(\rho\).  Throughout the ball \(\|h\|_{\log}=o(1)\) uniformly.
+\end{lemma}
+
+The last assertion follows by Cauchy--Schwarz over the degrees,
+which bounds the norm by
+\[
+       (B^4+1)^{1/2}e^{\log^2(2+B^4)-32\log^2 B}.
+\]
+Thus an initial smaller ball stays inside a prescribed larger one
+for all large \(B\), including when a simple first odd line is
+required on the larger ball.  The proof of \eqref{spacing:bound}
+involves only the even spectrum.
+
+\section{The compact pencil and a finite set of directions}
+
+Write \(\omega=\rho+h\) for any density in the polynomial ball.
+By \eqref{spacing:round} we have \(1/2\le\omega\le3/2\) uniformly
+for large \(B\).  On the even subspace orthogonal to constants
+in round \(L^2\), let \(A=L_0^{-1/2}\), extended by zero on constants.
+With \(\bar u=\int u\,d\sigma\), form the operator
+\[
+     K_\omega=A\left(M_\omega-
+             \frac{\omega\otimes\omega}{\bar\omega}\right)A ,
+      \qquad
+      (\omega\otimes\omega)v=\omega\int\omega v\,d\sigma .
+\]
+Its quadratic form on \(u\) is the minimum of
+\(\int\omega(Au-c)^2\,d\sigma\) over constants \(c\).  Thus the
+operator is compact, positive and injective on the indicated
+complement.  The subtraction accounts for the moving condition
+of orthogonality to constants.
+
+List its eigenvalues \(\kappa_1\ge\kappa_2\ge\cdots>0\), and let
+\(u_i\) be real round orthonormal eigenvectors.  Put
+\[
+       v_i=Au_i-\frac{\overline{\omega Au_i}}{\bar\omega}.
+\]
+Then \(A(\omega v_i)=\kappa_i u_i\) and \(\overline{\omega v_i}=0\),
+so \(L_0v_i=\kappa_i^{-1}\omega v_i\).  Conversely any positive-energy
+even eigenfunction has zero \(\omega\)-mean, and applying
+\(L_0^{1/2}\) to it gives the corresponding eigenvector of the pencil.
+Consequently \(\lambda_i=\kappa_i^{-1}\) for \(i\ge1\).  These \(v_i\)
+have unit gradient norm, with
+\(\int\omega v_i v_j\,d\sigma=\kappa_i\delta_{ij}\).
+The eigenfunctions normalized in \(\omega\,d\sigma\) are
+\(\kappa_i^{-1/2}v_i\).  Differentiating the form with the input
+vectors fixed gives
+\begin{equation}\label{spacing:derivative}
+      \langle u_i,K_\omega'[a]u_j\rangle
+                        =\int a\,v_i v_j\,d\sigma.
+\end{equation}
+Derivatives of the minimizing constants drop out by the zero means.
+For a round unit polynomial direction \(a\) of degree at most \(B^4\)
+we have along the ball
+\[
+       \|K_\omega'[a]\|\le C B^4,\qquad
+       \|K_\omega''[a,a]\|\le C B^8 ,
+\]
+by the formula for \(K_\omega\), the lower bound on \(\bar\omega\)
+and \eqref{spacing:round}.
+
+The min--max principle compares the energies with their round values
+up to uniform factors by comparing the mass forms.  The \(i\)th
+positive even round energy is comparable to \(i\), by the multiplicities
+above.  Hence \(J=\lceil C_0 B^2\rceil\) for a fixed \(C_0\) covers
+all positive indices through \(10B^2\), and
+\[
+       c B^{-2}\le\kappa_i\le C\qquad(1\le i\le J+1).
+\]
+These estimates include any choice of eigenvectors at a collision.
+
+For \(1\le j\le J\) write \(v=v_j,\ w=v_{j+1}\) and \(z=v^2+w^2\).
+Then \(\|z\|_{2,\sigma}\ge\bar z\ge c B^{-2}\) and
+\[
+             (v^2-w^2)^2+(2vw)^2=z^2 .
+\]
+Almost all this squared norm lies in the polynomial space used for
+perturbations.  Indeed
+\[
+ 0\le\int z L_0 z\,d\sigma
+  =2\int z\big(\omega(\lambda_jv^2+\lambda_{j+1}w^2)
+                      -|dv|^2-|dw|^2\big)\,d\sigma .
+\]
+The pointwise sum of squared gradient norms of \(v^2-w^2\) and
+\(2vw\) equals \(4z(|dv|^2+|dw|^2)\), so its integral is at most
+\(CB^2\|z\|_{2,\sigma}^2\).  The round energy above degree \(B^4\)
+exceeds \(B^8\).  The combined squared norm lost on truncation
+therefore costs at most \(CB^{-6}\|z\|_{2,\sigma}^2\).
+
+Fix once and for all at this \(B\) a round orthonormal basis of
+the real even polynomial space of degree at most \(B^4\), of
+dimension \(D_B=O(B^8)\).  By \eqref{spacing:derivative} and
+Parseval, for some basis direction \(a\) the matrix
+\(H_{ik}=\langle u_i,K_\omega'[a]u_k\rangle\) satisfies
+\begin{equation}\label{spacing:alternative}
+   |H_{jj}-H_{j+1,j+1}|\ge c_1B^{-6}
+          \quad\text{or}\quad |H_{j,j+1}|\ge c_1 B^{-6} .
+\end{equation}
+The constant \(c_1>0\) is independent of the spacing itself.
+
+\section{Partial sums along a line}
+
+Fix a basis direction \(a\), and along any parallel line parametrize
+the density by \(\omega(t)=\omega_*+ta\) on the chord inside the
+ball. Its length is at most two. Use the variational principle
+for sums of eigenvalues \cite{finFan} in the form
+\[
+ F_l(t)=\sum_{i=1}^l\kappa_i(t)
+       =\sup_{\operatorname{rank}Q=l}
+                    \operatorname{tr}\big(QK_{\omega(t)}\big),
+                    \qquad F_0=0 ,
+\]
+where \(Q\) ranges over orthogonal projections.  In an eigenbasis
+the trace has weights between zero and one summing to \(l\), so
+the first \(l\) eigenvectors attain the supremum.  Each fixed
+projection gives a function of slope at most \(CB^6\) in absolute
+value and second derivative at least \(-M_B\) for
+\(M_B=C_2B^{10}\), uniformly for \(l\le J+1\).  Hence \(F_l\)
+is \(CB^6\)-Lipschitz and
+\[
+                       G_l(t)=F_l(t)+M_B t^2/2
+\]
+is convex as the supremum of convex functions.
+
+The one-sided derivatives of \(G_l\) are monotone and have total
+increase at most \(2CB^6+2M_B\), by the slope bound and the
+length of the chord.  Thus \(F_l'\) has a representative of total
+variation \(O(B^{10})\).  Also \(G_l\) has a second-order Taylor
+expansion almost everywhere, with nonnegative second derivative
+of integral \(O(B^{10})\).  Indeed its right derivative is monotone,
+hence differentiable almost everywhere with integral of the
+derivative bounded by the total increase.  Integrating the linear
+expansion there gives the quadratic expansion for \(G_l\).
+
+\subsection{Exact collisions}
+
+At every point of differentiability of \(F_j\) along the line,
+every maximizing projection \(Q\) has
+\[
+                    F_j'(t)=\operatorname{tr}(QK_{\omega(t)}'[a]).
+\]
+This follows by touching the supremum from below by the function
+with that fixed projection.  By Fubini, at almost every point of
+the polynomial ball this holds for every basis direction and every
+cut \(j\le J+1\).  At a collision \(\kappa_j=\kappa_{j+1}\) with
+\(j\le J\), keep the first \(j-1\) eigenvectors.  Either \(u_j\)
+or \(u_{j+1}\) completes a maximizing frame, as does either of
+\((u_j\pm u_{j+1})/\sqrt2\).  Equality of slopes would give both
+\(H_{jj}=H_{j+1,j+1}\) and \(H_{j,j+1}=0\) in every direction,
+contradicting \eqref{spacing:alternative}.  Thus exact collisions
+in the tested range have volume zero.
+
+\subsection{The two ways a small gap is detected}
+
+Fix \(j\le J\), and along the chosen line put
+\[
+         d=\kappa_j-\kappa_{j+1}=2F_j-F_{j-1}-F_{j+1}.
+\]
+At almost every point its derivative is
+\(H_{jj}-H_{j+1,j+1}\) by the maximizing projection formula.
+It has essential supremum \(O(B^6)\) and total variation
+\(O(B^{10})\).  For \(\delta>0\), integration by parts gives
+\begin{equation}\label{spacing:clipped}
+ \int_{\{0<d<\delta\}} |d'|^2\,dt
+       \le\delta\big(2\|d'\|_\infty+\operatorname{Var}(d')\big).
+\end{equation}
+Indeed the derivative of the Lipschitz function
+\(\min(d,\delta)\) is \(d'\mathbf1_{\{0<d<\delta\}}\) almost
+everywhere, since a Lipschitz function has zero derivative almost
+everywhere on any level set.  Integrate its derivative against
+the bounded-variation representative of \(d'\).  The two endpoint
+terms cost \(2\delta\|d'\|_\infty\) and the measure derivative
+costs \(\delta\operatorname{Var}(d')\).
+
+For the second alternative in \eqref{spacing:alternative}, use
+the curvature of \(G_j\).  At a point with \(d>0\) where the
+quadratic expansion holds, fix the eigenbasis there and let \(Q\)
+project onto the first \(j\) vectors.  At \(t+s\) use the trial
+frame with the same first \(j-1\) vectors and last vector
+\[
+                u_j\cos(\theta s)+u_{j+1}\sin(\theta s).
+\]
+It realizes equality at \(s=0\).  The trial trace is bounded above
+by \(F_j(t+s)\), so comparison of second derivatives gives
+\[
+ F_j''(t)\ge\operatorname{tr}(QK_{\omega(t)}''[a,a])
+          +4\theta H_{j,j+1}-2\theta^2 d .
+\]
+Here the mixed term comes from differentiating the last vector and
+the pencil once each.  Take \(\theta=H_{j,j+1}/d\) and use the
+choice of \(M_B\) to obtain
+\begin{equation}\label{spacing:rotation}
+                     G_j''(t)\ge 2 |H_{j,j+1}|^2/d .
+\end{equation}
+This estimate uses only a two-dimensional trial rotation.  Other
+gaps can be arbitrarily small.
+
+On a chord the part of \(0<d<\delta\) with
+\(|d'|\ge c_1B^{-6}\) has length \(O(B^{22}\delta)\) by
+\eqref{spacing:clipped}.  The part where
+\(G_j''\ge2c_1^2 B^{-12}/\delta\) has the same length bound
+by the integral estimate for the convex second derivative.
+At almost every point in the ball with this small gap at least
+one of these tests holds for one of the fixed directions, by
+\eqref{spacing:alternative} and \eqref{spacing:rotation}.
+Using directional derivatives of the ordered sums in the tests
+keeps them measurable without any choice of eigenbasis across
+different points.
+
+\section{The cost of slicing the polynomial ball}
+
+If a measurable subset of a Euclidean ball of radius \(r\) in
+dimension \(D\) has length at most \(l\) on almost every chord
+parallel to a fixed direction, its relative volume is at most
+\begin{equation}\label{spacing:slice}
+          \frac{\operatorname{vol}_{D-1}(\mathbb B^{D-1})}
+               {\operatorname{vol}_D(\mathbb B^D)}
+                 \frac{l}{r}\le C\sqrt D\,\frac{l}{r} ,
+\end{equation}
+where \(\mathbb B^D\) is the unit ball.  The first bound is Fubini's
+theorem.  For the second, the slices of the unit ball at distances
+at most \(1/(2\sqrt D)\) from the center have volume bounded below
+by a fixed fraction of its central slice, since their volume ratio
+is \((1-t^2)^{(D-1)/2}\).
+
+Apply \eqref{spacing:slice} at \(D=D_B=O(B^8)\) and
+\(r=e^{-32\log^2 B}\), then sum over the \(D_B\) basis directions
+and the \(O(B^2)\) adjacent gaps.  The volume fraction for any
+reciprocal gap smaller than \(\delta=e^{-40\log^2 B}\), including
+the null collision set, is at most
+\[
+               C B^{36}e^{-8\log^2 B}=o(1).
+\]
+Outside this exceptional set each positive energy gap tested is
+at least \(\delta/(\kappa_j\kappa_{j+1})\ge c\delta\).
+The gap from zero is uniformly positive by the round comparison
+and simplicity of constants.  Absorbing the fixed factor into
+the exponent gives \eqref{spacing:bound}, proving
+Lemma~\ref{spacing:gaps}.
+
+The estimate includes the gap just above the last tested energy.
+Thus the reduced inverse at every tested line has a bound on
+both sides of its eigenvalue. This is the input to the coefficient
+variation in Lemma~\ref{coeff:variation}.

@@ -1,0 +1,788 @@
+\chapter{The geometry determined by observations}\label{ch:geometry}
+
+Chapter~\ref{ch:atlas} tested whether a manifold can carry a table.
+Which part of its geometry must every realization share? A point is
+easy to recognize once there is an algebra of functions on which it
+can act by evaluation. The difficulty is to recover multiplication.
+Words give the multipliers for the measurements. Heat can carry a
+function of those measurements to a new vector whose multiplier is
+unknown.
+
+We use three ways of obtaining multiplication. Positivity can determine
+a whole algebra with its order. Wave propagation gives a canonical
+algebra of distance functions even when the order test fails. In
+Chapter~\ref{ch:ambiguity}, three independent futures supply a trilinear
+form. A dissipation identity decides when that form determines the
+missing products.
+
+Throughout the chapter assume an ordinary heat realization on a closed
+connected smooth Riemannian manifold \(M\) with probability volume \(m\).
+The measured tuple \(F=(f_i)\) is real and continuous unless otherwise
+specified. A blank is always available. Compare models with the same
+time unit and all finite stationary words at one tick \(\tau>0\).
+Use Chapter~\ref{ch:words} to recover the real Hilbert space
+\(\mathcal H\), the unit \(1\), the mark operators and
+\[
+ L=-\tau^{-1}\log K_\tau,\qquad K_t=e^{-tL}.
+\]
+In any realization these act on the closed reached subspace of
+\(L^2(M,m)\), which reduces both heat and measured multiplication.
+On that subspace \(L=-\Delta\). We call the realization \emph{cyclic}
+if \(\mathcal H=L^2(M,m)\). Every heat time used in reconstruction is
+calculated from the given step. No measurements at decreasing spacings
+are required.
+
+\section{An algebra from order}
+
+A \emph{future column} is the conditional value of a word given the
+starting point, with a wait of at least one tick before the first
+reading. Include the constant column \(1\). Thus an elementary recursion
+is \(u\mapsto K_\tau M_{f_i}u\). Blanks allow arbitrary positive integer
+waits.
+
+\begin{lemma}[Two useful densities]\label{geometry:density}
+The future columns span a dense subspace of \(\mathcal H\). Their
+linear span is also uniformly dense in
+\(\mathcal H\cap C(M)\). If two models have the same words, their
+canonical isometry of reached spaces takes smooth vectors to smooth
+vectors continuously in the smooth topology.
+\end{lemma}
+
+\begin{proof}
+The \(L^2\) assertion follows from Lemma~\ref{words:strict}.
+For the uniform assertion we must approximate by columns with a
+positive gap at every join. A finite sum of reached eigenfunctions has a preimage
+under \(K_\tau\) in the same finite sum of eigenspaces. Approximate
+this preimage in \(L^2\) by strict columns and use boundedness of
+\(K_\tau:L^2\to C(M)\). For \(u\in\mathcal H\cap C(M)\) first
+approximate \(u\) uniformly by \(K_su\) for \(s>0\) small. Truncating
+the spectrum of \(K_{s/2}u\) before applying \(K_{s/2}\) approximates
+\(K_su\) uniformly. Finally, the domains of all powers of \(L\)
+intersect in the smooth vectors, with their usual topology by elliptic
+estimates and Sobolev embedding. The isometry preserves all the graph
+norms.
+\end{proof}
+
+Form the closed convex cone \(C\subset\mathcal H\) generated from \(1\)
+by positive rational multiples of the tick as heat times, and by
+multiplication by nonnegative continuous functions of the measured
+tuple. Allow alternating strings and nonnegative sums. The joint
+spectrum of the measured multipliers is precisely \(F(M)\). Indeed,
+their action on \(1\) already sees the distribution of \(F\), whose
+support is the whole image. Thus the construction makes sense in the
+table. Write \(C^*=\{v\in\mathcal H:\langle v,C\rangle\ge0\}\).
+We always have \(C\subset C^*\).
+
+\begin{theorem}[Positive reconstruction]\label{geometry:cone}
+The following conditions are equivalent.
+\begin{enumerate}
+\item \(C=C^*\) in the reached Hilbert space.
+\item In one realization the pointwise square of every finite real
+linear combination of future columns belongs to \(C\).
+\item In every realization there is a continuous surjection \(p:M\to B\)
+onto a compact metrizable space with \(\nu=p_*m\) and
+\[
+ \mathcal H=p^* L^2(B,\nu),\qquad C=p^* L^2_+(B,\nu),\qquad
+ \mathcal H\cap C(M)=p^* C(B).
+\]
+\end{enumerate}
+When these hold, \(B\), its measure, its marks and the restricted heat
+are intrinsic. Here \(B\) is taken with the displayed continuous
+algebra.
+\end{theorem}
+
+\begin{proof}
+Let \(Q\) be orthogonal projection onto the reached space in a
+realization. Under the first condition \(Qv\in C\) for every \(v\ge0\),
+by testing against \(C\). Thus \(Q\) is positive, \(Q1=1\) and it
+preserves integrals. For bounded \(u\), applying \(Q\) to \((u-a)^2\)
+for rational \(a\) gives
+\[
+                   Q(u^2)\ge(Qu)^2 .
+\]
+When \(Qu=u\), the integrals agree, so \(u^2\) is fixed. Polarization
+makes \(\mathcal H\cap C(M)\) a uniformly closed unital algebra.
+Moreover \(C\) consists of all nonnegative reached vectors.
+
+Under the second condition the same algebra conclusion follows
+directly by uniform approximation in Lemma~\ref{geometry:density}.
+Every nonnegative continuous member has its square root in the algebra
+by polynomial approximation. Approximate that root uniformly by
+linear combinations of columns and square. This puts the original
+member in \(C\).
+
+In either argument take the quotient identifying points on which the
+algebra agrees, using a countable dense list of functions for the map
+into a product of compact intervals. Stone--Weierstrass identifies
+the algebra with \(C(B)\). Its Hilbert closure is \(\mathcal H\) by
+the lemma, and nonnegative continuous functions are dense in the
+positive cone of \(L^2(B,\nu)\). This proves the display in the
+chosen realization. It implies self-duality there, hence intrinsically,
+so the first argument works in every realization. The display implies
+the second condition as well.
+
+The order on bounded vectors recovers their uniform norm as
+\(\inf\{a:-a1\le u\le a1\}\), using full support for continuous
+vectors. The word isometry and its inverse preserve order. They
+therefore identify the uniform closures of the column spans.
+The square inequality just proved applies to the isometry as a
+positive unital map on these algebras. Equality follows by integration
+and isometry. Hence products agree. Characters of \(C(B)\) are
+evaluations, which recovers the compact space. The integral is the
+inner product with \(1\), and the marks and heat are already given.
+\end{proof}
+
+There is a useful way to check positivity without guessing all the
+experiments. For smooth marks let \(\mathcal A\) be the unital real
+algebra they generate under products and
+\(\Gamma(u,v)=\langle du,dv\rangle\).
+
+\begin{lemma}[Positive access to gradients]\label{geometry:grad}
+Multiplication by every nonnegative continuous function of finitely many
+members of \(\mathcal A\) preserves \(C\). In particular, if
+\(\mathcal A\) separates points then the cone test holds and the
+extracted space is \(M\). The last conclusion also holds for a
+point-separating continuous tuple.
+\end{lemma}
+
+\begin{proof}
+Suppose all nonnegative continuous functions of a smooth \(b\) act on
+the cone. For \(h>0\) an allowed heat time, weight its kernel by
+\[
+       \frac{1\pm\cos((b(y)-b(x))/\sqrt h)}{2}.
+\]
+This operator preserves \(C\). Product partitions of unity on the
+range of \(b\) approximate the weight uniformly by positive sums of
+separated nonnegative functions. The operator norm error is at most
+the uniform error by positivity and contraction of heat.
+
+The complex operators
+\(e^{-ib/\sqrt h}K_{sh} e^{ib/\sqrt h}\) are contractions on \(L^2\)
+with generator in the variable \(s\) given by
+\[
+ h\Delta+i\sqrt h\big(2\langle db,d\,\cdot\,\rangle+\Delta b\big)
+                       -\Gamma(b,b).
+\]
+For smooth \(v\), substituting \(e^{-s\Gamma(b,b)}v\) in this
+evolution gives an \(L^2\) residual \(O_v(\sqrt h)\) uniformly on
+\(0\le s\le1\), since the derivatives through order two are bounded.
+Integration against the contraction gives convergence at \(s=1\),
+and density extends it to every input. Taking real parts shows that
+both \(p=(1+e^{-\Gamma(b,b)})/2\) and \(1-p\) act by multiplication
+on \(C\). Bernstein polynomials with nonnegative coefficients in
+the basis \(p^j(1-p)^{k-j}\) give every nonnegative continuous
+function of \(\Gamma(b,b)\), since \(p\) determines that scalar.
+
+Product partitions give joint nonnegative functions of available
+coordinates, extending continuously and nonnegatively to a compact
+box when necessary. This permits continuous combinations, and
+polarization now gives \(\Gamma(u,v)\). Induction proves the lemma.
+Separation gives uniform density by Stone--Weierstrass, with
+nonnegative approximation by squares.
+\end{proof}
+
+\section{Which total spaces give the same heat?}
+
+A function on \(M\) is \emph{basic} for \(p:M\to B\) when it is a
+pullback from \(B\). A \emph{submetry} is a surjection of metric
+spaces sending every closed ball onto the closed ball of the same
+radius about the image of its center. For compact spaces this means
+precisely
+\[
+                 d_M(x,p^{-1}(c))=d_B(p(x),c).
+\]
+For a coupling of probabilities on two fibers, the smallest possible
+distance between paired points is therefore the base distance. Whether
+the \emph{whole} coupling can achieve this distance controls the
+induced heat.
+
+This condition has a useful precedent in metric measure foliations
+\cite[Definition~8.5]{geoGalaz}. For a submetry, every coupling
+has mean squared distance at least \(d_B(b,c)^2\). On compact
+fibers the minimum is attained, and equality forces the minimizing
+coupling to use only pairs at distance \(d_B(b,c)\). The theorem
+below recovers such couplings from heat for \emph{every} pair of
+fibers and uses them to test a proposed realization.
+
+\begin{theorem}[Distance and conditional measures]\label{geometry:fibers}
+Suppose \(p:M\to B\) is a compact metrizable quotient satisfying the two algebra
+identities
+\[
+ \mathcal H=p^*L^2(B,\nu),\qquad
+ \mathcal H\cap C(M)=p^* C(B),\qquad \nu=p_*m.
+\]
+The algebra, its integral and the reached heat determine a geodesic
+metric on \(B\) making \(p\) a submetry. A closed connected smooth
+heat manifold \(N\) gives the same words by pullback from this algebra
+exactly when it admits a continuous surjection \(q:N\to B\) with
+the following properties.
+\begin{enumerate}
+\item It is \(1\)-Lipschitz, pushes probability volume to \(\nu\)
+and pulls the descended marks back to the measured ones.
+\item Probability volume disintegrates into probability measures
+\(\sigma_b\) supported on the fibers. For every \(b,c\) there is a
+coupling of \(\sigma_b,\sigma_c\) supported on
+\(\{(y,y'):d_N(y,y')=d_B(b,c)\}\).
+\end{enumerate}
+Here giving the words by pullback means that the word isometry is
+pullback on \(C(B)\). The map is unique. Under
+Theorem~\ref{geometry:cone} every competitor is of this form.
+\end{theorem}
+
+\begin{proof}
+For nonempty open \(U\subset B\), the continuous representative of
+\(K_t1_{p^{-1}U}\) is basic. The uniform short-time heat kernel
+formula \eqref{atlas:varadhan} of Chapter~\ref{ch:atlas} gives
+\[
+ \lim_{t\downarrow0}-4t\log K_t1_{p^{-1}U}(x)
+                           =d_M(x,p^{-1}U)^2 .
+\]
+Bound the integral above using the infimum distance. For the reverse
+bound integrate over a ball in the open preimage as close to the
+infimum as desired. By compactness, shrinking a neighborhood basis of
+\(c\) with nested closures gives
+\begin{equation}\label{geometry:heatdistance}
+ d_B(p(x),c)=\sup_{U\ni c}
+      \lim_{t\downarrow0}\sqrt{-4t\log K_t1_{p^{-1}U}(x)}
+             =d_M(x,p^{-1}(c)).
+\end{equation}
+The right side is constant on the first fiber, so equals the minimum
+distance between fibers. This proves symmetry and separation.
+Successive nearest points prove the triangle inequality and the ball
+property. Compactness identifies the resulting topology with the
+original quotient topology. Projection of a shortest segment between
+fibers gives a minimizing path. In any model giving the words by
+pullback, the same argument works because the reached heat on \(C(B)\)
+pulls back to continuous functions. In particular a smoothed basic
+\(L^2\) function has a continuous basic representative there.
+
+Write \(Q\) for conditional expectation onto the basic functions.
+It is the reached projection, hence commutes with heat.
+For continuous \(u\), the functions \(QK_tu=K_tQu\) are continuous
+and basic, and converge uniformly as \(t\downarrow0\) by contraction
+of \(Q\) in essential supremum norm and strong continuity of heat on
+\(C(M)\). Thus \(Qu\) has a continuous basic representative. The
+Riesz representation theorem gives weakly continuous probabilities
+\(\sigma_b\) with
+\[
+ Qu(x)=\int u\,d\sigma_{p(x)},\qquad
+ m=\int_B \sigma_b\,d\nu(b),\qquad p_*\sigma_b=\delta_b .
+\]
+The last identity follows by testing continuous basic functions.
+
+Fix \(b,c\). Restrict \(k_t(x,y)\,dm(x)\,dm(y)\) to preimages of
+neighborhoods \(U_j,V_j\) shrinking to \(b,c\), and normalize to a
+probability. Both marginal densities are basic by symmetry and heat
+invariance. For instance the first is proportional to
+\(1_{p^{-1}U_j}K_t1_{p^{-1}V_j}\).
+Weak continuity gives convergence of the marginals to
+\(\sigma_b,\sigma_c\) for any choice of \(t=t_j>0\).
+With \(j\) fixed, product neighborhoods of a minimizing pair have
+positive volume and can be chosen at distances less than
+\(d_B(b,c)+1/(2j)\). The same uniform heat kernel estimate shows
+that the conditional mass at distances greater than \(d_B(b,c)+1/j\)
+tends to zero with \(t\). Choose it below \(1/j\) and pass to a weak
+limit. The fiber distance bound gives exact equality almost surely.
+This proves necessity, with the same argument in \(N\).
+
+For sufficiency, the coupling condition implies weak continuity by
+uniform continuity of test functions. Every fiber measure has full
+support on its fiber. Indeed, if the ball of radius \(\rho\) about
+\(y\in q^{-1}(b)\) had zero \(\sigma_b\)-mass, exact couplings would
+give zero mass to the ball of radius \(\rho/2\) there from all
+fibers at base distance less than \(\rho/2\). The other fibers miss
+this open ball by the Lipschitz condition. This contradicts full
+support of volume. Compactness and the couplings now give the ball
+property at every point of each fiber.
+
+Define \(E_B\) as the \(L^2(\nu)\) lower semicontinuous relaxation of
+\[
+ \int_B(\operatorname{lip} v)^2\,d\nu,\qquad
+ \operatorname{lip} v(b)=\limsup_{c\to b,\ c\ne b}
+                      \frac{|v(c)-v(b)|}{d_B(b,c)}
+\]
+on Lipschitz \(v\), with slope zero at isolated points. The relaxation
+is the infimum of the lower limits along all Lipschitz approximations.
+Let \(Jv=v\circ q\), \(Au(b)=\int u\,d\sigma_b\), so \(A=J^*\).
+Write \(E_N\) for the usual gradient energy, infinite off \(H^1(N)\).
+We have
+\begin{equation}\label{geometry:energies}
+            E_N(Jv)\le E_B(v),\qquad E_B(Au)\le E_N(u).
+\end{equation}
+For the first inequality use the slope bound under pullback, almost
+everywhere differentiability of Lipschitz functions on \(N\), then
+lower semicontinuity. For smooth \(u\), exact couplings make \(Au\)
+Lipschitz. Integrate its differences along minimizing segments of
+length \(d_B(b,c)\). The bound by the gradient at the initial point
+plus its uniform modulus of continuity gives
+\(\operatorname{lip}(Au)(b)\le A|\nabla u|(b)\).
+Jensen's inequality, disintegration and smooth approximation in
+\(H^1\) give the second inequality.
+
+Since \(AJ=I\), the energies agree on pullbacks and \(JA\) decreases
+energy. In minimizing
+\(\|u-Jh\|_2^2+sE_N(u)\) for \(s>0\) this projection lowers the first
+term strictly unless \(u\) is basic. The unique minimizer is therefore
+the pullback of the minimizer of the same problem on \(B\). In
+particular the resolvent on basic vectors is fixed by \(B\), both on
+the reference and the proposed total space. Its powers recover heat
+by spectral calculus. The marked words follow by iteration.
+The map is forced on every continuous word column, a uniformly dense
+span in \(C(B)\) by Lemma~\ref{geometry:density}. This proves uniqueness.
+\end{proof}
+
+When the algebra is the full smooth algebra of a manifold we can
+read the condition on the fibers differentially. The step from maps
+commuting with the Laplacian to submersions with minimal fibers is
+classical \cite{geoWatson}. Here the map itself must first be recovered
+from an operator.
+
+\begin{lemma}[The smooth case]\label{geometry:submersion}
+If a unital isometry \(J:L^2(M)\to L^2(N)\) intertwines heat and
+preserves products of smooth functions, then \(J\) is pullback by
+a unique Riemannian submersion \(q:N\to M\) with minimal fibers.
+Conversely every such submersion gives a unital isometric pullback
+intertwining heat.
+\end{lemma}
+
+\begin{proof}
+Heat intertwining sends smooth functions to smooth functions. At any
+\(y\in N\), evaluation of \(Ju\) is a unital real character on
+\(C^\infty(M)\). Its kernel has a common zero, since otherwise a
+finite sum of squares from the kernel would be everywhere positive
+and invertible. Evaluation there is the character, with uniqueness
+by separation. This defines \(q\). Smooth embedding coordinates on
+\(M\) give smoothness of \(q\). The Laplacian product rule gives
+\[
+ \Gamma_N(u\circ q,v\circ q)=\Gamma_M(u,v)\circ q,
+\]
+so \(dq\) is a coisometry. Its image is open and closed, hence all of
+\(M\). For a Riemannian submersion the horizontal trace of the Hessian
+of \(u\circ q\) is \((\Delta_Mu)\circ q\), since horizontal lifts of
+base geodesics are geodesics. This last fact follows from the Koszul
+formula on basic horizontal fields, whose bracket with a vertical
+field is vertical and whose scalar products are basic. The vertical
+trace is \(-d(u\circ q)(H)\), where
+\(H=\sum_a(\nabla_{V_a}V_a)^{\rm hor}\) for an orthonormal vertical
+frame. Generator intertwining thus means exactly \(H=0\).
+
+Conversely this equation intertwines the Laplacians. Pushing forward
+normalized volume annihilates \(\Delta_M u\) for every smooth \(u\).
+Every smooth mean-zero function is such a Laplacian by the spectral
+gap and elliptic regularity. This identifies the probability as \(m\).
+Pullback is therefore isometric, and pulling back an eigenbasis proves
+heat intertwining.
+\end{proof}
+
+\begin{corollary}[Separating observations]\label{geometry:separate}
+If the measured tuple, or its smooth gradient algebra, separates
+points on \(M\), all smooth realizations of the same ordinary table
+are exactly the minimal-fiber Riemannian submersions onto \(M\) with
+the marks pulled back. Their dimensions are every integer at least
+\(\dim M\). At equal dimension they are finite Riemannian coverings.
+If both realizations are cyclic, the comparison is a marked isometry.
+\end{corollary}
+
+\begin{proof}
+Lemmas~\ref{geometry:grad} and \ref{geometry:submersion} apply through
+Theorem~\ref{geometry:cone}. Products with closed connected factors
+give all larger dimensions. A proper local isometry is a finite
+covering here. A nontrivial covering or a positive-dimensional fiber
+leaves out functions varying between sheets or along fibers, as is
+seen on a submersion box. Thus a surjective pullback forces an isometry.
+\end{proof}
+
+\section{A metric quotient for every continuous observation}
+
+There is also a construction starting with the measured multipliers
+alone, without testing self-duality. Its crucial operation enlarges
+an open set by a metric radius. The operation must be performed
+inside \(\mathcal H\), where most functions supported in the open
+set may be missing.
+
+\begin{lemma}[Propagation of projections]\label{geometry:wave}
+Let \(D_U\) be multiplication by the indicator of an open set \(U\)
+reducing \(\mathcal H\). Use the same symbol for its restriction.
+Put \(S_s=\sin(s\sqrt L)/\sqrt L\), with value \(s\) at zero energy.
+For \(t>0\), multiplication by the indicator of
+\(U_t=\{x:d_M(x,U)<t\}\) again reduces \(\mathcal H\), and there it is
+\begin{equation}\label{geometry:waveop}
+ \mathfrak W_t(D_U)=\operatorname{proj}
+ \overline{\operatorname{span}}\{S_sD_U u:
+               u\in\mathcal H,\ 0<s<t,\ s\in\mathbb Q\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take the span on the entire manifold. Finite propagation speed
+puts it in \(L^2(U_t)\). We use interior approximate controllability
+for the wave equation on a smooth closed manifold. At time \(t>0\)
+solutions with zero initial data and smooth sources compactly supported
+in \((0,t)\times U\) are dense on the open domain \(d_M(x,U)<t\)
+in the sense of approximating all \(L^2\) functions supported there.
+This is the case \(k=0\) of the approximate controllability theorem
+of Lassas et al.~\cite[Proposition~3.1]{geoWave}, with the lower
+order terms set to zero.
+One may take the union of smaller times for the strict radius.
+Such final states are integrals of \(S_{t-s}\) applied to slices of
+the source, so belong to the full closed span by strong continuity.
+The result on the full space is therefore the projection onto
+\(L^2(U_t)\).
+
+The reached projection \(Q\) commutes with every \(S_s\) and with
+\(D_U\). Hence the full closed span is invariant under \(Q\), so \(Q\)
+commutes with its projection. Applying \(Q\) to the full span now
+gives exactly the closed span in \eqref{geometry:waveop}.
+\end{proof}
+
+\begin{theorem}[Coarsest marked submetry]\label{geometry:metric}
+The ordinary table determines a compact geodesic metric probability
+space \(Z\) and a continuous tuple \(f\) on it. Each smooth model has
+a canonical submetry \(p:M\to Z\) with \(F=f\circ p\) pushing \(m\)
+to the recovered probability. Every submetry \(b:M\to Y\) through
+which \(F\) factors continuously gives a unique submetry \(c:Y\to Z\)
+with \(p=c\circ b\). Moreover \(p^*C(Z)\) acts by known multipliers
+on \(\mathcal H\).
+\end{theorem}
+
+\begin{proof}
+Start with the unital uniformly closed algebra \(\mathcal C_0\) of
+continuous functions of the mark operators. At stage \(j\) write
+\(Z_j\) for the compact character space of \(\mathcal C_j\), and
+\(p_j\) for evaluation in a model. We use the real continuous algebra,
+or equivalently the self-adjoint part of its complexification.
+Each continuous reducing multiplier is represented isometrically on
+\(\mathcal H\). Indeed testing its powers on \(1\) gives the reverse
+bound to the supremum bound by full support of \(m\). Thus evaluation
+is onto \(Z_j\), by the compact quotient description of a uniformly
+closed unital separating algebra on its image.
+
+For each nonempty open \(O\subset Z_j\) take the corresponding spectral
+projection \(D_O\). Adjoin the bounded nonnegative operator \(R_O\)
+determined by
+\[
+         1_{[0,t)}(R_O)=\mathfrak W_t(D_O),\qquad t>0
+                                      \text{ rational}.
+\]
+In a model \(D_O=1_{p_j^{-1}O}\), and
+Lemma~\ref{geometry:wave} supplies the operator explicitly as
+multiplication by \(d_M(\,\cdot\,,p_j^{-1}O)\). Thus these operators
+exist, commute and remain continuous multipliers. Take the uniformly
+closed algebra they generate together with \(\mathcal C_j\) as
+\(\mathcal C_{j+1}\). Let \(\mathcal C\) be the norm closure of the
+union, \(Z\) its character space, \(p\) evaluation, and use the
+vector state at \(1\) for the probability. These spaces are metrizable
+by separability of \(C(M)\).
+
+On \(Z\) set
+\[
+              D(z,z')=\sup_{j,O}|R_O(z)-R_O(z')|.
+\]
+Each distance function is \(1\)-Lipschitz upstairs. Conversely,
+finite-stage open neighborhoods form a base on \(Z\) because the
+union separates its points. Use a sequence about \(z'\) with nested
+closures shrinking to \(z'\). The distance functions to their
+preimages vanish on \(p^{-1}(z')\) and increase to the distance to
+that fiber by compactness. Consequently
+\[
+                   D(p(x),z')=d_M(x,p^{-1}(z')) .
+\]
+This proves the metric, topology and geodesic assertions as in
+\eqref{geometry:heatdistance}. If the marks descend along \(b\), so
+does every stage. Indeed distance to the preimage of an open set
+under a submetry equals the pullback of distance to that set.
+Factorization follows, and the ball identities for \(p,b\) give
+the ball identity for \(c\).
+\end{proof}
+
+The cone quotient, when it exists, maps by a submetry to \(Z\).
+To know whether \(Z\) itself carries the full heat experiment one can
+test in \(\mathcal H\) whether
+\begin{equation}\label{geometry:wavefull}
+                 \overline{\mathcal C1}=\mathcal H .
+\end{equation}
+In a realization the left side is \(p^*L^2(Z,p_*m)\).
+Equality is equivalent to invariance of this basic space under
+\(K_\tau\). Indeed invariance traps every word there, and the reverse
+implication follows from reduction by the reached space. It also gives
+invariance under every \(K_t\).
+
+For completeness, a continuous function which is almost everywhere
+basic for a submetry from a Riemannian manifold is everywhere constant
+on fibers. We use the regular set theorem of Kapovitch and
+Lytchak \cite[Theorem~1.2]{geoKL}. Over a dense open part of the
+target such a submetry is
+a \(C^{1,1}\) Riemannian submersion with locally Lipschitz target
+metric. Two distinct values on one regular fiber would persist in two
+submersion boxes above a common open base set. The pushed volumes of
+both boxes there are equivalent to coordinate volume, a contradiction.
+Over an arbitrary value, lift the same approaching regular values near
+two chosen points by the ball property and use continuity. Thus
+\eqref{geometry:wavefull} gives both algebra identities of
+Theorem~\ref{geometry:fibers}. It identifies the complete heat on
+\(Z\) by \eqref{geometry:energies} and classifies all smooth competitors
+by the distance couplings, since the multipliers in \(\mathcal C\)
+are intrinsic.
+
+\begin{example}[An interval of states and a Cantor set of forecasts]\label{geometry:cosine}
+On the square torus of period \(2\pi\) in any positive dimension,
+use the likelihoods \((1\pm\epsilon\sqrt2\cos x_1)/2\), with
+\(0<\epsilon<1/\sqrt2\). The map
+\[
+        p(x)=\arccos(\cos x_1)\in[0,\pi]
+\]
+first projects to the circle and then identifies points under
+reflection. Both maps are submetries. The likelihoods separate
+the points of the interval, so Theorem~\ref{geometry:metric}
+recovers exactly this interval with uniform probability. Cosines
+span its pulled-back \(L^2\) space and heat multiplies the \(j\)th
+cosine by \(e^{-j^2t}\). Thus \eqref{geometry:wavefull} holds and
+the recovered heat has Neumann boundary conditions.
+
+The same binary table also determines the probability of the next
+plus sign given the infinite past. For \(e^{-\tau}\le 1/2\) and
+sufficiently small positive \(\epsilon\), the support of that
+probability is a Cantor set by Theorem~\ref{histories:cantor}.
+The interval parametrizes indistinguishability of current states.
+The Cantor set distinguishes pasts by the predictions they give.
+Both survive adjoining an unobserved product factor, even one that
+changes geodesic entropy as in Chapter~\ref{ch:flow}.
+\end{example}
+
+\begin{example}[Equal metric quotients with different heat]
+On a two-torus with angles \(x,y\), observe \(\cos x,\sin x\) and use
+the metric
+\[
+ g=dx^2+a(x,y)^2dy^2,\qquad a(x,y)=e^{\epsilon\sin x\cos y},
+                       \qquad\epsilon\ne0 .
+\]
+Compare it with the metric using \(\bar a(x)\), the \(y\)-average
+of \(a\), in place of \(a\). The circle projection is a submetry in
+both models, by motion at constant \(y\), and its fibers are precisely
+the mark fibers. Theorem~\ref{geometry:metric} therefore gives the
+same circle with the same probability proportional to \(\bar a(x)\,dx\).
+For the second metric all functions of \(x\) evolve within that
+space. For the first,
+\[
+        \Delta_g u(x)=u''(x)+\epsilon\cos x\cos y\,u'(x),
+\]
+which need not depend on \(x\) alone. The basic space cannot be heat
+invariant since the generator would then preserve its smooth vectors.
+The two ordinary tables differ by \eqref{geometry:wavefull}.
+\end{example}
+
+\section{When the quotient retains dimension}
+
+A Riemannian orbifold here has local charts given by open Riemannian
+balls modulo finite effective groups of isometries fixing their centers.
+Allow reflections. Smooth functions are smooth invariant functions
+in these charts. Orbifold volume in a chart is the pushed volume
+divided by the group order, and ordinary heat uses the invariant
+Laplacian. A manifold covering of such a chart consists locally of
+copies of the ball projecting by the quotient map. The sheet count
+over a regular value includes all translates in each copy.
+
+\begin{theorem}[A single coordinate patch suffices]\label{geometry:orbifold}
+For \(p:M^d\to Z\) of Theorem~\ref{geometry:metric}, the following
+are equivalent.
+\begin{enumerate}
+\item \(\dim_{\rm H} Z=d\).
+\item Every fiber of \(p\) is finite.
+\item The set of points isolated in their respective \(p\)-fibers
+has positive volume.
+\end{enumerate}
+Any of these follows if the observation is injective on some open
+patch, or if the gradient algebra of smooth observations has full
+rank at one point.
+
+In this case \(Z\) is a compact Riemannian orbifold, \(p\) a finite
+Riemannian orbifold covering, and the entire reached space and heat
+are those of \(Z\) with normalized volume. Every competing smooth
+realization has a unique map onto \(Z\) pulling back the marks and
+locally lifting in orbifold charts to Riemannian submersions with
+minimal fibers. Conversely every such map gives the table. At
+dimension \(d\) the competitors are precisely the finite manifold
+coverings with this marking. The least smooth dimension is \(d\).
+\end{theorem}
+
+\begin{proof}
+The submetry is \(1\)-Lipschitz, so \(\dim_{\rm H}Z\le d\).
+We use Lange's metric characterization of orbifold coverings
+\cite[Theorem~1.2]{geoLange}.
+A submetry from a complete Riemannian manifold of dimension \(d\)
+is a Riemannian orbifold covering if the fibers are discrete or if
+the target has dimension \(d\). In the latter case discreteness follows
+as well. Compactness turns discrete closed fibers into finite ones.
+Thus either of the first two conditions implies both and gives the
+third.
+
+Points isolated in their fibers form the union over positive integers
+\(k\) of the closed sets
+\[
+ A_k=\{x:\ d_M(x,y)<1/k\ \Longrightarrow\
+                     D(p(x),p(y))=d_M(x,y)\ \text{for every }y\}.
+\]
+Indeed a gap greater than \(2/k\) from \(x\) to the other points of
+its fiber suffices by the ball property. On a ball of diameter below
+\(1/k\) the restriction to \(A_k\) is isometric. If the third
+condition holds, some such piece has positive volume and hence
+Hausdorff dimension \(d\).
+
+Local injectivity gives isolation immediately. A smooth basic function
+\(v=\bar v\circ p\) has basic squared gradient, since
+\[
+ |\nabla v(x)|=\lim_{t\downarrow0}t^{-1}
+ \sup_{D(p(x),z)\le t}|\bar v(z)-\bar v(p(x))|.
+\]
+Polarization shows that the entire gradient algebra is basic.
+A full rank tuple gives the required patch by the inverse function
+theorem.
+
+We detail heat descent for the finite covering. At \(z\) let \(H_z\)
+be its local group. The number
+\(k=|H_z|\,\#p^{-1}(z)\) is locally constant by the chart description,
+hence constant. Integration in charts shows that normalized volume
+pushes to normalized orbifold volume and that the averaging operator
+\[
+                 Au(z)=k^{-1}\sum_{p(x)=z}|H_z|\,u(x)
+\]
+is adjoint to pullback. In a chart this is the sum, divided by \(k\),
+over the lifted balls and all translates in each ball. On smooth
+functions it is therefore smooth and commutes with the Laplacians.
+The basic projection \(p^*A\) preserves eigenspaces and commutes with
+heat. Thus \eqref{geometry:wavefull} holds, with a complete smooth
+basic eigenbasis obtained by projection.
+
+In a competitor \(N\) the same intrinsic quotient supplies
+\(q:N\to Z\). It is a submetry and the isometry of reached spaces is
+pullback on the whole basic algebra. Smooth orbifold functions have
+smooth pullback since they belong to the domains of all powers of
+\(L\). Spectral calculus and the product rule give
+\begin{equation}\label{geometry:orbchart}
+ \Delta_N q^*u=q^*\Delta_Zu,\qquad
+ \Gamma_N(q^*u,q^*v)=q^*\Gamma_Z(u,v).
+\end{equation}
+These identities localize by an invariant cutoff. The lifting lemma
+below proves the assertion even at the singular orbits.
+
+Conversely local lifts with minimal fibers give
+\eqref{geometry:orbchart} by the trace computation in
+Lemma~\ref{geometry:submersion}. Every smooth mean-zero orbifold
+function is a Laplacian by solving on \(M\) and using \(A\). Thus
+pushforward preserves probability, and the basic eigenbasis gives
+heat intertwining. Words follow and force the map on all continuous
+functions by Lemma~\ref{geometry:density}. The dimension bound holds
+for any competitor by its submetry. At equality Lange's theorem
+applies again.
+\end{proof}
+
+\begin{lemma}[Lifting at a singular orbit]\label{geometry:lift}
+A submetry \(q:N\to Z\) to a Riemannian orbifold pulling back smooth
+invariant functions smoothly and satisfying \eqref{geometry:orbchart}
+has smooth local lifts which are Riemannian submersions with minimal
+fibers.
+\end{lemma}
+
+\begin{proof}
+Fix a point \(z\) and a sufficiently small normal chart centered
+at \(o\) over \(z\), with finite group \(H\) acting orthogonally on
+\(V=T_o\) of dimension \(r\). Write the chart as
+\([\exp_o v]\). Near a point of \(F=q^{-1}(z)\), the function
+\(S=d_N(\,\cdot\,,F)^2\) is the pullback of \(|v|^2\) by the ball
+property. It is smooth with
+\[
+           |dS|^2=4S,\qquad \Delta S=2r\quad\text{on }F ,
+\]
+where the first identity holds on the neighborhood. At a zero the
+Hessian endomorphism \(A\) satisfies \(A^2=2A\) by differentiating
+twice, and has trace \(2r\). Its rank is \(r\).
+
+Here the nearest point map gives a direct smoothness argument for
+the fiber. Work within the injectivity radius. If \(p\) minimizes
+distance from \(y\) to \(F\), the smooth function \(d_N(\,\cdot\,,p)^2\)
+touches \(S\) from above at \(y\). Differentiating gives
+\[
+             p=R(y)=\exp_y(-\nabla S(y)/2).
+\]
+Thus \(R\) is a smooth retraction, and \(dR=I-A/2\) on \(F\) has rank
+\(\dim N-r\). This is a local lower bound on the rank near the
+chosen point. Differentiating \(dS(R(y))=0\) in coordinates gives
+the same upper bound, since \(R(y)\in F\). The constant rank theorem
+and the retraction identity make \(F\) locally a smooth submanifold
+of codimension \(r\).
+
+Use tubular coordinates \(\exp_p\nu\) with \(\nu\in N_pF\).
+A short radial normal segment projects by \(q\) to a minimizing
+segment from \(z\), since its distance from \(F\) is its length.
+Every such segment in the chart is radial modulo \(H\). Indeed lift
+an intermediate point and choose a representative of the endpoint
+realizing their distance. Equality in the triangle inequality puts
+the intermediate point on the unique radial geodesic to that
+representative. Hence \(q\) in these coordinates is a norm-preserving
+positively homogeneous map \(\Phi_p:N_pF\to V/H\) locally in the
+normal variable, extended to the whole normal space by scaling.
+
+For every fixed \(p\), all small target directions occur. By the ball
+property an endpoint of radius \(a\) lifts within distance \(a\) of
+\(p\). It has distance \(a\) from \(F\), so the segment from \(p\)
+is minimizing and normal. In particular some direction maps to a
+regular orbit, since finitely many proper fixed subspaces cannot
+cover \(V\). Around that direction take a smooth lift \(B(p,w)\)
+of \(\Phi_p(w)\) using the regular chart and a smooth orthonormal
+normal frame. Smoothness follows from the assumption on invariant
+functions, using local coordinates on the regular quotient.
+For small \(t>0\), a lift in normal coordinates at \(tw\) is
+\(t B(p,w)\). Its tangential derivative is \(O(t)\) and its normal
+derivative is \(\partial_w B\). On this regular patch
+\eqref{geometry:orbchart} says its differential is a coisometry.
+Sending \(t\) to zero in that identity gives
+\[
+                 (\partial_w B)(\partial_w B)^*=I_V ,
+\]
+because tubular coordinates have orthogonal tangent and normal
+blocks on \(F\). Both spaces have dimension \(r\). Thus in the
+normal variable \(B\) is a Euclidean local isometry. It is affine
+on a small ball by preservation of straight geodesics, and norm
+preservation removes the translation. Write it as \(A_p w\), with
+\(A_p\) orthogonal and smooth in \(p\).
+
+For any homogeneous invariant polynomial \(P\) of degree \(k\),
+\(P(\Phi_p(\nu))\) is smooth at zero and homogeneous of degree \(k\).
+Taylor expansion along rays identifies it with a polynomial. It
+agrees with \(P(A_p\nu)\) on the regular patch, hence everywhere.
+Homogeneous invariants separate orbits jointly, since the polynomial
+\(\prod_{h\in H}|v-hv_0|^2\) is invariant with zero set the orbit
+of \(v_0\) and has invariant homogeneous parts. We obtain the desired
+lift on the entire tube as
+\[
+                 \exp_p\nu\longmapsto \exp_o(A_p\nu).
+\]
+On the dense regular preimage it satisfies the differential and
+Laplacian identities on all local functions. Smoothness extends
+these identities throughout, and Lemma~\ref{geometry:submersion}'s
+trace formula gives minimality.
+\end{proof}
+
+\begin{example}[Two smallest smooth covers in dimension four]
+Let \(S^3\subset\mathbb C^2\) be round and let
+\(H=(\mathbb Z/5)^2\) rotate the two coordinates independently by
+fifth roots of unity. On \(S^3\times S^1\) measure the real and
+imaginary parts of \(z^5,w^5\) and of the circle coordinate.
+The quotient \(Z=(S^3/H)\times S^1\) is exactly the marked submetry
+since the tuple separates its points. Every four-dimensional smooth
+realization covers \(Z\). The degree is divisible by five from the
+local groups on the two axes, and its volume equals that degree
+times orbifold volume.
+
+For a primitive fifth root \(\zeta\) and \(j=1,2\), quotient instead
+by the free cyclic action generated by
+\((z,w)\mapsto(\zeta z,\zeta^j w)\). Both resulting products with
+\(S^1\) have degree five over \(Z\). An isometry would lift to
+\(S^3\times\mathbb R\), preserve its factors by the distinct Ricci
+eigenvalues and conjugate the finite-order deck subgroups. Each
+nonidentity element on the first sphere has two distinct complex
+eigenvalues on the complexified ambient real four-space. Each on
+the second has four. Orthogonal conjugacy is impossible. Even least
+volume among the least-dimensional realizations can leave ambiguity.
+\end{example}
+

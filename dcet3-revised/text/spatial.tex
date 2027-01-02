@@ -1,0 +1,845 @@
+\chapter{Locality on a separated set}\label{ch:spatial}
+
+A bound on edge lengths is a statement about an entire graph.
+A bound on the number of states reached from the unit is a statement
+about one starting vector. Two elementary distinctions separate them.
+A graph may have modest growth from its root and contain large
+branching trees far away. Even when all balls satisfy the same
+volume bound, a reversible realization may need room for copies
+of the same linear space around \emph{every} site.
+
+We use two estimates throughout the book. The first places a graph
+when its uniform volume exponent is strictly below the available
+dimension. The second forces strict inequality in a different
+situation, when small balls must carry common linear data.
+Both use the freedom to fold distant points close together while
+keeping all sites separated.
+
+\section{The placement of a fixed support graph}
+
+The graph may be the union of transition supports or the union of
+nonzero blocks of local operators. Give each edge of the connected,
+locally finite graph \(X\) length one. Write \(o\) for a chosen root and set
+\[
+   V_X(r)=V(r)=\sup_x |B(x,r)|,\qquad
+   \gamma=\limsup_{r\to\infty}\frac{\log V(r)}{\log r}.
+\]
+The least placement dimension \(e\) of a connected graph is the
+least positive integer admitting an injective Lipschitz map to
+\(\mathbb Z^e\), or infinity when none exists.  This is equivalent
+to separated Euclidean placement with bounded jumps by dilation and
+rounding.  No lower bound on distances of far pairs beyond separation
+is required.
+
+The size of the allowed jump matters. Krauthgamer and Lee
+\cite{locKL} require every edge to have sup length one. Bernshteyn
+and Yu \cite[Corollary~1.9]{locBY} allow bounded jumps and obtain
+injective maps preserving a lower bound of order
+\(d_X(x,y)^{1-\epsilon}\) at large distances in \(O_\epsilon(\gamma)\)
+coordinates for infinite graphs. Here we ask how few coordinates
+are possible when a distant pair may end up one lattice unit apart.
+
+\begin{theorem}[Uniform growth and placement]\label{operators:placement}
+For finite \(\gamma\),
+\[
+   \max(1,\lceil\gamma\rceil)\le e\le\lfloor\gamma\rfloor+1.
+\]
+Infinite \(\gamma\) rules out any finite placement.  For any given positive integer \(n\) the following growth
+condition on \(X\) suffices for \(e\le n\). Take a nondecreasing
+function \(\omega\ge1\) on \([1,\infty)\) such that
+\begin{equation}\label{growth:profile}
+ V_X(r)\le C\Psi(r),\qquad
+ \Psi(r)=\frac{r^n}{\omega(r)^{n+1}},\qquad
+ \sum_{j\ge0}\frac1{\omega(2^j)}<\infty .
+\end{equation}
+\end{theorem}
+
+Packing proves the lower bound. If \(\gamma<n\), take a small
+positive power of \(r\) for \(\omega\), changing \(C\) on a
+bounded interval. Thus the summable condition implies the upper
+rounding bound. We prove the sufficiency below by placing copies
+of the graph with a prescribed proximity constraint.
+
+For instance, writing \(\ell_1(r)=\log(2+r)\) and
+\(\ell_2(r)=\log(2+\ell_1(r))\), either of the bounds
+\[
+    V_X(r)\le C\frac{r^n}{\ell_1(r)^\sigma},
+    \qquad
+    V_X(r)\le C\frac{r^n}{\ell_1(r)^{n+1}\ell_2(r)^\sigma},
+                         \qquad \sigma>n+1
+\]
+suffices. Take the \((n+1)\)-st root of the respective denominator
+for \(\omega\). The two series converge by the integral test.
+
+\section{Placing copies near their cells}
+
+In the application to reversible comparisons some rows of a
+frame may vanish on the unit. To obtain a strictly positive unit
+column we will replicate a row near
+many locations, using larger cells farther from a fixed core.
+Ordinary graph placement gives no control on the distance of
+a copy from its cell. We first prove an estimate on a finite
+metric space and then apply it to the copies at successive heights.
+
+\subsection{A one-scale density estimate}
+
+Use a nonempty finite metric space \(P\), allowing infinite distances between
+components. Write \(V_x(t)=|B_P(x,t)|\). For \(H>0\) define
+\[
+ V_*=\max_{x\in P}V_x(20H),\qquad
+ \lambda_H(x)=1+\log\frac{V_x(20H)}{V_x(H/100)} .
+\]
+The local ratio in this formula is important. Its logarithm will
+sum over a range of scales by comparing the volumes at the two
+ends.
+
+Let \(K\) be the density of \(\sum_{i\ge0}2^{-i}U_i\) for independent
+uniform variables on \([0,1]\), and put
+\(\Phi(z)=\prod_{i=1}^n K(z_i)\).
+We have \(0\le K\le1\), support in \([0,2]\), bounded continuous
+second derivatives and a positive minimum on \([1/2,3/2]\).
+Indeed the first four interval densities convolve to a \(C^2\)
+piecewise cubic positive inside \([0,15/8]\), and the remaining law
+is supported in \([0,1/8]\). For \(D\subseteq P\), \(f:P\to\mathbb R^n\),
+write
+\[
+   \mathcal D_R(f,D)=
+    \sup_v R^{-n}\sum_{x\in D}\Phi((v-f(x))/R).
+\]
+A bound on this density bounds every \(R\)-cube count by
+\(C_n R^n\mathcal D_R(f,D)\), using positivity on the middle cube.
+
+\begin{lemma}[Redistribution at one scale]\label{growth:scale}
+For arbitrary \(R,H>0\) there is \(U:P\to[0,1]^n\) with
+\begin{align*}
+ \|U(x)-U(y)\|_\infty
+   &\le C_n(\lambda_H(x)+\lambda_H(y))d(x,y)/H,\\
+ \mathcal D_{R/2}(f+R U,D)&\le\mathcal D_R(f,D)+C_n V_*/R^n .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+If \(U(x)\) has a uniform cube marginal then
+\[
+ \mathbb E\Phi\big((v-f(x)-R U(x))/(R/2)\big)
+                  =2^{-n}\Phi((v-f(x))/R).
+\]
+This follows by splitting the defining series into its first
+uniform and half an independent copy. We must make one choice
+with controlled error at \emph{all} translates \(v\) and a deterministic
+bound on differences across \(P\). We describe first how to choose
+independent variables in groups, then how to build the field to
+which this selection applies.
+
+\emph{Simultaneous selection.}
+For translates on a dyadic mesh we use the representation
+\[
+  \Phi(t-\zeta)=\langle c(\zeta),h(t)\rangle,\qquad
+      \|c(\zeta)\|_1,\ \|h(t)\|_1\le C_n,\qquad
+                          t\in 2^{-m}\mathbb Z^n .
+\]
+The vectors are finite on any fixed bounded set of possible \(\zeta\),
+with bounds independent of that set and of \(m\).
+In one variable interpolate \(K(t-z)\) on the integer line, then
+successively refine to mesh \(2^{-m}\). At level zero use tents
+\((1-|t-l|)_+\) at the integers with coefficients \(K(l-z)\).
+At level \(j\ge1\) add tents \((1-|2^jt-l|)_+\) for odd \(l\)
+with coefficients equal to the value at the new midpoint minus
+the average at its two old neighbors. This is exact at the final
+mesh. At most \(C2^j\) coefficients are nonzero per translate at
+level \(j\), and each is \(O(2^{-2j})\) by the second derivative
+bound. Multiply the coefficients by \(2^{j/2}\) and the tents by
+\(2^{-j/2}\). At most two tents per level are active at a point,
+so both absolute sums are uniformly bounded. Retain the finite
+lists needed on the possible ranges and take tensor products.
+
+For independent choices giving vectors \(a_z\) with
+\(\|a_z\|_1\le B_0\), one can select actual values so that the
+sum differs from its mean in each coordinate by at most \(2B_0\)
+plus any positive tolerance. Approximate the means by finite
+convex combinations of actual values within the total tolerance.
+Keep the coefficients in each group summing to one, fixing them
+when they reach zero or one. Among \(m'\) strictly fractional
+coefficients at most \(m'/2\) groups are still active. Preserve also
+every coordinate sum for which the absolute entries of its active
+vectors total more than \(2B_0\). There are fewer than \(m'/2\)
+such coordinates by summation, the case \(B_0=0\) being trivial.
+A nonzero direction respecting all these equations allows a move
+until another coefficient reaches an endpoint. At the first loss
+of protection of a coordinate, including initial nonprotection,
+its remaining absolute load is at most \(2B_0\). This bounds the
+net change from then to the end.
+
+Suppose a random field is defined from finitely many independent
+seeds. Process them in batches, so that each vertex depends on at
+most one seed in a given batch. Use the representation above for
+\(\zeta=(f(x)+R U(x))/(R/2)\), \(t=v/(R/2)\).
+If each seed of a batch influences at most \(M'\) vertices,
+the conditional expectation of the total coefficient vector over
+\(D\), with earlier choices fixed and this batch specified, is a
+constant plus a sum of
+one vector per current seed, each depending only on that seed and
+of norm \(\le C_n M'\) in \(\ell^1\). Indeed integrate the later
+seeds at each fixed current choice, then sum over the vertices.
+Shared later seeds do not affect linearity. The preceding rounding
+and reconstruction therefore change every conditional expected
+mesh count by at most \(C_n M'\) in that batch, absorbing the
+tolerance when \(M'\ge1\). It suffices to arrange that the sum
+over batches of their largest supports \(M'\) is \(O(V_*)\).
+
+\emph{Two nets and deterministic weights.}
+Use thresholds \(j=1,2,4,\ldots\) through the first at least
+\(1+\log V_*\). Fix one \(j\), write \(B=2+j\), and partition
+\(E_j=\{x:\lambda_H(x)\le j\}\) into two classes. In the large
+class \(V_x(H)\ge V_*B^{-4}\), take \(a=H\).
+In the remaining small class take \(a=H/10\). In each class
+choose a maximal set of centers at mutual distances strictly
+greater than \(2a\). Every member is within \(2a\) of a center.
+A ball of radius \(12a\) contains at most \(B^4\) large centers
+at the large scale, by their disjoint \(a\)-balls, and at most
+\(e^j\) small centers at the small scale. For the latter, the
+union of those disjoint \(a\)-balls lies within \(25a\le20H\)
+of each of their centers. By the defining volume ratio each ball
+contains at least \(e^{-j}\) times the size of the union. A center's
+\(3a\)-ball has size at most \(V_*\) in the large class and
+\(V_*B^{-4}\) in the small class.
+
+For one net take independent exponential scores \(T_z\) at its
+centers, of rate \(\beta=512\log B\) in the large class and
+\(512B\) in the small class, truncated by conditioning on
+\([0,1/16]\). Put \(\gamma=c_0(\log B)/B\), with a small absolute
+\(c_0>0\), and define
+\[
+ s_z(x)=T_z-d(x,z)/a,\qquad
+ t_z(x)=\min\big(1,\gamma^{-1}
+       [s_z(x)-\max\{-2.7,\max_{u\ne z}s_u(x)\}]_+\big).
+\]
+A center at infinite distance has weight zero. At most one weight
+is positive at a point. Each is \(2/(a\gamma)\)-Lipschitz and
+vanishes at distance at least \(3a\).
+
+At a point within \(2.4a\) of a center, the chance of a unit weight
+is at least \(1-B^{-1/4}\) in the large class and \(1/(2B)\)
+in the small class. Indeed consider only the centers within \(3a\),
+since no others beat the floor under truncation. For unconditioned
+scores in this list a winner exists above the floor, and the
+probability of a winning margin at least \(\gamma\) is at least
+\(e^{-\beta\gamma}\). Condition on the other scores for each possible
+winner. Raising its threshold by \(\gamma\) costs at most the factor
+\(e^{\beta\gamma}\) in the exponential tail, then sum over disjoint
+winners. The probability of any truncation violation is at most
+\(B^{-28}\) or \(e^{j-32B}\), respectively. Subtract this before
+conditioning and choose \(c_0\le1/512\) with
+\(512c_0(\log B)^2/B\le B^{-1/4}/2\) for all \(B\ge3\).
+This proves the estimates.
+
+Repeat independently \(h_1=128\) times for the large net and
+\(h_2=128 B^2\) times for the small one. For each center count the
+points in its \(2.4a\)-ball with no unit weight in any repetition
+of that net. The expected count is at most \(V_* B^{-32}\) or
+\(V_*B^{-4}e^{-64B}\), respectively. We can fix the weights
+\(t_{z,h}\) so these counts at every center are bounded by
+\begin{equation}\label{growth:miss}
+                 V_*B^{-8}\qquad\text{or}\qquad
+                 V_*B^{-4}e^{-3B},
+\end{equation}
+respectively. In fact Markov's inequality bounds failure probabilities
+by \(B^{-24}\) and \(e^{-61B}\). Each event uses only scores
+within \(5.4a\) of its center, so the graph of shared scores has
+degree at most \(B^4\) and \(e^j\), respectively. The symmetric
+Lov\'asz local lemma \cite[Chapter~5]{locAS} applies separately
+in each net, since a
+dependency graph of degree at most \(\Delta\) and probabilities
+at most \(p\) suffice when \(\exp(1)p(\Delta+1)\le1\).
+Make these deterministic choices before constructing the field.
+
+\emph{A uniform field at each threshold.}
+Use fresh independent seeds for each target coordinate, threshold,
+center and repetition. On the \(H/200\)-neighborhood of \(E_j\)
+there is a center in one net within \(2.05a\) at its own scale.
+Over both nets take the maximum
+\[
+      W_{\rm sec}(x)=\max_z\{T_z-10A\, d(x,z)/a_z\},\qquad A=10B ,
+\]
+with independent rate-one exponentials truncated to \([0,A]\).
+It is at least \(-20.5A\), so only centers within \(2.4a_z\)
+can matter, at most \(B^4+e^j\le e^A-1\) of them.
+The following elementary estimate on exponential maxima
+gives a 2-Lipschitz distribution function. Indeed at a regular
+threshold each translated density where positive is its exceedance
+probability plus \(1/(e^A-1)\). In the derivative of the product
+of distribution functions the exceedance terms sum to at most
+the probability of exactly one exceedance, and the offsets sum
+to at most one. Evaluating the marginal distribution function on
+its variable gives a uniform variable \(U_{\rm sec}(x)\).
+The pathwise Lipschitz bound is \(C B/H\), since variables within
+distance \(h\) for every outcome have distribution functions
+sandwiched by translates through \(\pm h\), so a density bound
+\(C'\) gives difference at most \(2C'h\) after transformation.
+
+With \(A'=C_0\log B>4\) chosen so \(e^{A'}-1\ge h_1+h_2\),
+take new independent rate-one exponential seeds truncated to
+\([0,A']\). Form
+\[
+ W_j(x)=\max\left\{U_{\rm sec}(x)-5A'/2,\
+       \max_{z,h}\big(T'_{z,h}-4A'(1-t_{z,h}(x))\big)\right\}.
+\]
+A zero weight cannot affect this maximum, and at a unit weight
+the secondary field cannot win. At most \(h_1+h_2\) weights
+are positive, one per repetition per net. The same density estimate
+with one extra independent shifted uniform gives bound three.
+Transform to a uniform variable \(U_j(x)\). It is pathwise
+\(C B/H\)-Lipschitz, since \(A'/\gamma=O(B)\).
+
+To combine the thresholds put \(r_j=H(1-1/j)/200\). Take a function
+\(\phi_j\) equal to one up to distance \(r_j\) from \(E_j\), zero
+from \(r_{2j}\) on, and affine between, with zero function for an
+empty set. With \(\phi_{1/2}=0\) the weights \(w_j=\phi_j-\phi_{j/2}\)
+are nonnegative and sum to one. A positive \(\phi_j\) forces the
+next to equal one. Thus at most two consecutive weights are positive
+at any point, and each has \(j\le2\lambda_H(x)\) and \(U_j(x)\)
+defined there. The sum \(\sum_j w_j U_j\), omitting zero terms,
+has density at most two by independence and a weight at least
+\(1/2\). Its difference between points is bounded by the sum of
+the absolute weight differences plus the differences of \(U_j\)
+weighted by the smaller weights. The dyadic sum of the collar
+slopes \(O(j/H)\) through the last active threshold at either
+endpoint is at most \(C(\lambda_H(x)+\lambda_H(y))/H\).
+The same estimate holds for the field slopes with positive smaller
+weights. One final marginal transform gives a uniform variable
+with the required pathwise bound. Take \(n\) independent coordinates
+using the same deterministic weights.
+
+\emph{Counting the supports.}
+Keep all the marginal transforms fixed at their unconditional values.
+Group the \(n\) coordinates with the same seed indices into one
+choice. For the primary seeds use one batch per repetition per net
+at each threshold. At a given vertex at most one seed per batch
+matters, by disjoint positive weights. In the large net the largest
+support is at most \(V_*\). Process these \(h_1\) batches simultaneously
+across even values of \(\log_2 j\), then across odd values, since
+only consecutive thresholds can be active together. This costs
+\(2h_1 V_*\). The small net costs at most \(h_2 V_*B^{-4}\)
+per threshold.
+
+For secondary seeds color each net, with distances \(\le4.8a\)
+declared conflicts. Each color gives a batch. At most \(1+B^4\)
+or \(1+e^j\) colors suffice by the net counts. A seed can matter
+only in its \(2.4a\)-ball and only where its net has no unit
+weight in any repetition. Its support is therefore bounded
+by~\eqref{growth:miss}, uniformly over every other seed choice.
+The total cost of the remaining batches is at most
+\[
+      C V_* \sum_{j=1,2,4,\ldots}
+         (B^{-2}+B^{-4}+B^{-4}e^{-2B})\le C' V_* ,
+                  \qquad B=2+j.
+\]
+The simultaneous selection now gives the mean bound plus \(C_nV_*\)
+for all mesh counts. Let the mesh tend to zero through dyadic
+refinements and extract a convergent subsequence of the finitely
+many \(U(x)\). The difference bounds persist and continuity gives
+the count bound first on all dyadic translates and then everywhere.
+Dividing by \((R/2)^n\) proves the lemma.
+\end{proof}
+
+\subsection{Admission by height}
+
+\begin{lemma}[Placement with a prescribed cell]\label{growth:anchor}
+Let \(X\) obey~\eqref{growth:profile}. Use either of the following
+height functions.
+\begin{enumerate}
+\item \(h(x)=1+d_X(o,x)\) on all of \(X\).
+\item \(h(x)=d_X(x,E)\) on \(X\setminus E\), for a nonempty
+finite core \(E\).
+\end{enumerate}
+For each included \(x\) partition \(Y=\mathbb Z^n\) into aligned
+dyadic cells of side \(2^{\lfloor\log_2 h(x)\rfloor}\), using
+half-open cubes with corners in the corresponding sublattice.
+Make a vertex \((x,C)\) for each cell \(C\) at \(x\). Join such
+vertices if the types \(x,x'\) are adjacent in \(X\) and their
+cells intersect. There is a map \(y\) of the vertices into
+\(\mathbb Z^n\) with uniformly bounded occupancy and bounded edge
+displacement, satisfying
+\begin{equation}\label{growth:cell}
+       \|y(x,C)-z\|_\infty\le5h(x)\qquad(z\in C).
+\end{equation}
+At height one the singleton cells can remain at their own points.
+Occupancy and edge bounds can depend on the core. The factor five
+does not.
+\end{lemma}
+
+\begin{proof}
+Give the graph of pairs its path metric, allowing infinite distances
+between components. The height is 1-Lipschitz. Write \(l\) for the
+cell side and let \(f(x,C)\) interpolate from the center of \(C\)
+to that of its dyadic parent with parameter \((h(x)-l)/l\).
+Use centers of the lattice point sets. This seed is within \(2h(x)\)
+of every point of \(C\). It is uniformly Lipschitz. At equal sides
+intersecting cells coincide and the interpolation changes by at
+most \(1/l\) of the distance between centers. At a change of side
+the smaller cell is one height step from its parent scale and the
+other seed is the parent center.
+
+Use the profile \(\Psi\) in~\eqref{growth:profile}. In particular
+\(\Psi(C_0r)\le C_0^n\Psi(r)\) for \(C_0\ge1\). Two counts suffice.
+\begin{enumerate}
+\item A radius-\(H\) ball about height \(h\ge4H\), \(H\ge1\),
+contains \(O(\Psi(H))\) pairs. There are at most \(V_X(H)\)
+types. All cells visited have comparable sides and lie inside a
+single largest dyadic cell, by nesting along intersecting paths.
+Each type thus contributes boundedly many cells.
+\item In a seed cube of side \(r\ge1\), the number of pairs with
+\(r\le h\le C_0 r\) is \(O_{C_0,E}(\Psi(r))\) for each fixed
+\(C_0\). There are at most \(|E|V_X(C_0 r)\) types, taking
+\(E=\{o\}\) in the first case. Each contributes boundedly many
+cells since their sides are at least \(r/2\) and the seed
+displacement from them is \(O_{C_0}(r)\).
+\end{enumerate}
+
+Work on an arbitrary finite subset \(P\) with ambient pair distances.
+Write \(R_j=2^j\) and smooth the growth factors by taking
+\[
+       l_j=\min_{0\le i\le j}2^{j-i}\omega(2^i),\qquad
+       H_j=R_j l_j,\qquad M_j=400H_j .
+\]
+Then \(1\le l_j\le l_{j+1}\le2l_j\), by monotonicity of \(\omega\).
+Moreover \(\sum_j l_j^{-1}\le 2\sum_i1/\omega(2^i)<\infty\)
+by bounding the maximum of the reciprocals by their sum. In
+particular \(2\le M_j/M_{j-1}\le4\) for \(j\ge1\).
+Use the sets
+\[
+          D_j=\{x\in P:h(x)\ge M_j\},\qquad
+          P_j=\{x\in P:h(x)\ge M_j/4\}.
+\]
+Here \(x\) denotes a vertex of the pair graph. By the first count
+every \(20H_j\)-ball in \(P_j\) contains at most
+\[
+         C\Psi(20H_j)\le C' R_j^n/l_j
+\]
+points since \(\omega(20H_j)\ge\omega(R_j)\ge l_j\).
+
+Start with \(f_J=f\) when \(M_J\) exceeds twice the largest height.
+Then \(D_J\) is empty. At step \(j\ge1\) apply
+Lemma~\ref{growth:scale} on \(P_j\), with old set \(D_j\),
+map \(f_j\), and parameters \(H_j,R_j\). Descend using its output
+\(U_j\) by
+\[
+ f_{j-1}=f_j+R_j\chi_j U_j,\qquad
+ \chi_j=\min(1,\max(0,2h/M_j-1)),
+\]
+taking the increment zero outside \(P_j\), everywhere if \(P_j\)
+is empty. On \(D_j\) the whole
+increment applies. The new vertices \(D_{j-1}\setminus D_j\)
+have not moved before this step since \(M_{j+1}\ge2M_j\).
+Their displacement now lies in \([0,R_j]^n\), so those entering
+any single density test at \(R_{j-1}\) have seeds in a cube of
+side \(2R_{j-1}+R_j\le M_{j-1}\). By the second count they number
+at most
+\(C\Psi(M_{j-1})\le C' R_j^n/l_j\), since \(M_{j-1}\ge R_j\).
+Thus
+\[
+    \mathcal D_{R_{j-1}}(f_{j-1},D_{j-1})
+         \le \mathcal D_{R_j}(f_j,D_j)+C''/l_j .
+\]
+The sum gives a uniform cap at scale one. Points below \(M_0\)
+remain at their seeds, where the second count with \(r=1\) bounds
+their occupancy.
+
+We verify that the incremental Lipschitz constants at each pair
+are summable uniformly. The taper costs \(2R_j/M_j\) at every
+pair, which suffices when one endpoint is inactive. At either
+active endpoint \(x\) the balls defining the local ratio in
+Lemma~\ref{growth:scale} are exactly those of the fixed finite
+set \(P\), since \(h(x)>M_j/2\) and the height is 1-Lipschitz.
+The remaining cost at this endpoint is bounded by
+\(C_n\lambda_{H_j}(x)/l_j\).
+For \(j\le t\) the intervals \([H_j/100,20H_j]\) overlap with
+bounded multiplicity because the radii grow at least dyadically.
+The logarithmic increments of the ball volumes in \(P\) thus sum
+over the active levels through \(t\) to at most a constant times
+the log volume at the last active upper radius. This is \(O(1+t)\)
+by the first count and the bounded ratios of the \(H_j\).
+Consequently the unweighted sum of the \(\lambda_{H_j}(x)\)
+over those levels is \(O(1+t)\), uniformly in \(P,x\).
+Partial summation against the nonincreasing summable sequence
+\(1/l_j\) proves the required bound. This estimates each pair
+before taking a supremum.
+
+For height \(h\) only levels with \(M_j<2h\) have contributed,
+so the displacement from the seed is at most twice the largest
+active \(R_j\), in particular at most \(h\). Round to the nearest
+integer with a fixed tie rule. The rounding cost is at most \(1/2\),
+and at height one the result is the cell point. This proves
+\eqref{growth:cell} with room to spare and retains bounded
+occupancy and edge displacement. Exhaust the graph by finite
+subsets. Every vertex has only finitely many possible rounded
+images by~\eqref{growth:cell}, so diagonal extraction gives the
+assertion on the entire graph.
+\end{proof}
+
+For the second height, suppose a set of types lies in a fixed
+radius-\(L\) ball about an index with height greater than \(L\).
+Group their copies over each cell of the coarsest partition among
+these types. There are uniformly boundedly many copies per group,
+since the heights differ by at most \(2L\), are at least one, and
+the number of types is bounded by \(V_X(L)\). The location diameter
+of each group is bounded too. Compare a copy at a point of its cell
+to the copy of a coarsest type at that same point, following paths
+through the central index of total length at most \(2L\) outside the
+core. The latter copy is the same throughout the large cell. For
+uniformly bounded heights the diameter follows directly from
+\eqref{growth:cell}, even with a further type placed at singleton
+cells.
+
+\begin{corollary}[Placement of a graph]\label{growth:bare}
+A connected graph satisfying~\eqref{growth:profile} admits an
+injective Lipschitz map to \(\mathbb Z^n\).
+\end{corollary}
+
+\begin{proof}
+In the first case of Lemma~\ref{growth:anchor}, retain for each
+type just the cell containing the origin. Adjacent types have
+intersecting chosen cells. Their assigned integer locations
+therefore give a Lipschitz map with multiplicities bounded by
+an integer \(N\). Multiply these locations by \(N\) and assign
+distinct residues \(0,\ldots,N-1\) in the first coordinate
+within each fiber. This preserves a uniform edge bound and
+separates all vertices.
+\end{proof}
+
+\begin{corollary}[Transitive supports]\label{operators:transitive}
+An infinite connected locally finite vertex-transitive graph of
+polynomial growth has \(V(r)\asymp r^Q\) for an integer \(Q\).
+Its placement dimension is \(Q\) if it is quasi-isometric to
+\(\mathbb Z^Q\), and \(Q+1\) otherwise.
+\end{corollary}
+
+\begin{proof}
+On connected graphs of bounded degree both exponents and placement
+dimension are quasi-isometry invariants.  Indeed a quasi-isometry
+distorts distances by bounded multiplicative and additive constants
+and has uniformly bounded fibers.  Compose with a placement and
+separate the bounded multiplicities by residues as above.  Compare
+ball counts in both directions using the quasi-inverse.
+
+Trofimov's structure theorem \cite{locTrofimov} gives a quotient by
+finite blocks with a transitive virtually nilpotent group and finite
+vertex stabilizers. The blocks have uniformly bounded diameter by
+transitivity. The projection and the orbit map from the group are
+quasi-isometries, using the finite generating set moving the base
+block by at most one edge \cite[Theorem~2.1 and Remark~2.2]{locTT}.
+Passing to a finite-index
+nilpotent subgroup and quotienting its finite torsion subgroup
+preserve quasi-isometry.  Finiteness here follows since subgroups of a
+finitely generated nilpotent group are finitely generated by its
+central series, and a finitely generated subgroup generated by torsion
+elements has finite abelianization, hence finite lower central factors
+by commutator multilinearity.  Thus torsion elements form a finite
+normal subgroup.  For the resulting torsion-free nilpotent group
+\(\Gamma\), the Bass--Guivarc'h growth formula \cite{locBass,locGuivarch} gives
+\[
+             Q=\sum_{j\ge1} j\,\operatorname{rank}(\Gamma_j/\Gamma_{j+1})
+\]
+for its lower central series. If \(e=Q\), we have an injective
+Lipschitz map \(\Gamma\to\mathbb Z^Q\) between finitely generated
+torsion-free nilpotent groups of equal growth degree. By Cohen and
+Pengitore \cite[Theorem~1.2]{locCP} their asymptotic cones are
+isomorphic as Lie groups. Thus the associated graded real Lie
+algebra of \(\Gamma\) is
+abelian and generated by its first layer, so the higher factors have
+rank zero.  The commutator subgroup is finite and therefore trivial.
+Thus \(\Gamma\simeq\mathbb Z^Q\).  Conversely the lattice works at
+equality.  Theorem~\ref{operators:placement} gives the remaining
+case.
+\end{proof}
+
+For instance the integral Heisenberg group has two generators in
+its abelianization and one central commutator, so it needs five
+coordinates at growth degree four.  The ordinary four-dimensional
+grid has the same growth degree and needs four.  This theorem fixes
+the graph in advance.  Minimizing over all realizations of an
+observational record adds a different optimization.
+
+\section{How many dimensions can the same record require?}
+
+Appending zero coordinates leaves the intrinsic placement dimension
+of a support unchanged. A hidden variable can change that dimension
+while preserving even a complete observed band.
+
+\begin{theorem}[All larger intrinsic dimensions]\label{spatial:larger}
+For a fixed nonempty finite list of times, consider reversible
+comparisons with a common stationary law of full support, simple
+stationary eigenvalue and prescribed complete bands on
+\([\beta_i,1]\) with \(\beta_i>0\). Fix the required stationary words, of finite
+or arbitrary order. Allow hidden states, prescribed positive separation
+and any finite jump bound. If the least possible placement dimension
+is \(m<\infty\), then the finite values of \(e(G)\) for the union
+support \(G\) of individual realizations are precisely
+\[
+                       m,m+1,m+2,\ldots .
+\]
+This remains true if the steps must commute or be positive semidefinite.
+The steps on the unobserved subspace need not form a semigroup.
+\end{theorem}
+
+\begin{proof}
+First give any connected graph \(H\) of maximum degree \(D\ge1\)
+a reversible positive semidefinite step \(Q\) with precisely those
+nonloop edges, positive holding and arbitrarily small centered norm.
+At distance \(h\) from a root take mass proportional to \(q^h\),
+where \(0<q<1/(2D)\). The masses are summable. Choose one parent
+at the preceding height for each nonroot. For a preliminary step
+\(K\) move to the parent with probability \(1-2Dq\), and in reverse
+with \(q(1-2Dq)\). On each other edge use
+\(q\min(1,q^{h(y)-h(x)})\) from \(x\) to \(y\). Fill by holding.
+This gives detailed balance. Nonroot holding is positive and at
+most \(2Dq\), and root holding is at least \(1-Dq\).
+
+In counting coordinates each off-diagonal entry is at most
+\(\sqrt q\), so \(K\) is within \(a_q=D\sqrt q+2Dq\) of the
+root projection in operator norm by the row sum bound. The stationary
+unit vector has squared mass \(O_D(q)\) off the root. Its projection
+therefore tends in norm to the same root projection. Thus
+\(Q=(K+a_q I)/(1+a_q)\) is positive semidefinite with centered norm
+tending to zero. Choose \(q\) so this norm is below every \(\beta_i\).
+
+Take an optimal support \(G\), with steps \(P_i\). On \(G\times H\)
+use the product law, pull all marks back from \(G\) and take
+\(P_i\otimes Q\). Functions constant in \(H\) carry the old system.
+On the orthogonal complement each step has norm below its cutoff.
+All band and word assertions follow. Let \(X\) be the new support.
+An edge moves at most once in each factor. To move in \(G\) alone,
+hold in \(H\). To move in \(H\) alone, take a positive step in \(G\)
+and its reverse, holding in \(H\) on the return. Hence
+\[
+      \max(d_G,d_H)\le d_X\le d_G+2d_H .
+\]
+In particular if \(V_H(r)\asymp r^t\), then
+\(\gamma(X)=\gamma(G)+t\), by bounding balls above and below by
+products of balls of radii \(r\) and \(r/3\), respectively.
+
+Fix \(n=m+s\) with integer \(s>0\). By Theorem~\ref{operators:placement},
+\(m-1\le\gamma(G)\le m\). For \(\gamma(G)>m-1\) take
+\(H=\mathbb Z^s\). The product placement uses \(n\) coordinates
+and the growth exponent exceeds \(n-1\). At equality attach a copy
+of \(\mathbb Z^s\) by its origin at each square-numbered vertex of
+an integer ray. Any interval of length \(2r\) meets \(O(\sqrt r)\)
+squares. A ball meets at most this many attached lattices, plus
+possibly the one containing its center. From the origin, the squares
+up to \(r/2\) give a matching lower bound. Thus \(t=s+1/2\), so
+\(\gamma(X)=n-1/2\). Both bounds of Theorem~\ref{operators:placement}
+now give \(e(X)=n\).
+\end{proof}
+
+For the first complete band of the square four-torus at one fixed
+positive tick, Theorem~\ref{examples:family} gives \(m=5\) for all
+words. Even the full record is consistent with a support requiring
+six coordinates, or seven, and so on. Consider the sign experiment
+\eqref{histories:experiment} with \(f=\sqrt2\cos x_1\). Its forecast
+is determined by these same words. At a tick \(t\ge\log 2\) and
+sufficiently weak positive signal, Theorem~\ref{histories:cantor}
+gives the same Cantor set of forecasts for every one of these supports.
+
+\section{Placing copies while fixing selected positions}
+
+For the comparison of three independent futures in
+Chapter~\ref{ch:arms}, a prescribed address describes where the
+three factors of a product must meet. Some locations have no room to
+move even by one lattice unit. A simpler form of the placement
+argument accommodates those constraints with a strict exponent
+saving. We give it also because its estimate on a single fiber
+will be useful in Chapter~\ref{ch:compact}.
+
+\begin{lemma}[Placement near a prescribed map]\label{arms:anchor}
+Put $N=d+1$.  On a countable graph with graph distance $d_G$ take
+a positive integer height $h$ which is $1$-Lipschitz and a Lipschitz
+map $f$ into $\mathbb R^N$.  Suppose for some constant $A\ge2$
+and every $R\ge1$ that
+\begin{align*}
+ \#B_G(x,R)&\le A R^d\qquad(h(x)\ge AR),\\
+ \#\{x:R\le h(x)\le2R,\ f(x)\in y+[0,R]^N\}
+               &\le A R^d\qquad(y\in\mathbb R^N).
+\end{align*}
+Then there is a Lipschitz map to $\mathbb Z^N$ of bounded multiplicity
+whose distance from $f(x)$ in sup norm is at most $h(x)/2$.
+\end{lemma}
+
+\begin{proof}
+Work on any finite subset with ambient distances, allowing infinite
+distances between components.  Fix $1<b<N/d$.  At large integer levels
+$s$ put $R_s=2^s$, $H_s=R_s^b$, $M_s=8AH_s$, and
+$D_s=\{h\ge M_s\}$.  Start above the largest height with the map
+$f_s=f$.  Descend in levels by
+\[
+ f_{s-1}(x)=f_s(x)+R_s\omega_s(x)U_s(x),\qquad
+ \omega_s(x)=\min(1,(2h(x)/M_s-1)_+).
+\]
+The field $U_s$ takes values in $[0,1]^N$ and is needed only where
+$h>M_s/2$.  There all $2H_s$-balls have at most $B_s=O(H_s^d)$
+points, taking an integer bound at least one.
+
+Here is a random field with uniform cube marginals, dependence on
+independent seeds within distance $H_s$, and deterministic Lipschitz
+constant $O(\log(1+B_s)/H_s)$.  In each coordinate independently
+put $a=\log(1+B_s)$ and give each active vertex $z$ a rate-one
+exponential $T_z$ conditioned on $[0,a]$.  Take
+\[
+             W_x=\max_z\{T_z-a d_G(x,z)/H_s\}.
+\]
+The self term is nonnegative, so only the indicated seeds matter.
+This maximum is $a/H_s$-Lipschitz.  Its distribution function $F_x$
+is continuous and $2$-Lipschitz.  Indeed at a positive regular
+threshold, a shifted variable with exceedance probability $p_z$
+has density at most $p_z+1/B_s$ on its range.  Differentiating the
+product of distribution functions gives at most the probability of
+exactly one exceedance plus $B_s/B_s$.  Now $F_x(W_x)$ is uniform.
+The pathwise bound on $W_x-W_y$ bounds $\|F_x-F_y\|_\infty$ by
+$2a d_G(x,y)/H_s$.  This proves the field estimate.  Including
+the taper, each displacement increases the Lipschitz bound by at
+most $C R_s\log(1+B_s)/H_s$, summable over $s$.
+
+Suppose every translate of a closed $R=R_s$ cube contains at most
+$A_s R^N$ images of $D_s$, initially true with $A_s=1$.
+Write $r=R/2$, $\eta=s^{-2}$.  Test cubes of side $(1+\eta)r$
+based on the grid $\eta r\mathbb Z^N$.  Each translate of an $r$-cube
+is contained in one.  For a test cube $Q$ the new count $Z_Q$ of
+old vertices in $D_s$, all moving with full weight, has mean at most
+\[
+ R^{-N}\int_Q\#\{x\in D_s:f_s(x)\in y-[0,R]^N\}\,dy
+                          \le A_s(1+\eta)^N r^N=:L .
+\]
+Greedily color the old vertices with at most $B_s$ colors separating
+vertices within distance $2H_s$.  Indicators within each color are
+independent.  H\"older's inequality over colors and the exponential
+moment bound for independent indicators give
+$\mathbb E e^{t Z_Q/B_s}\le\exp((e^t-1)L/B_s)$ for $t>0$.
+Taking $t=\log(1+\eta)$ gives
+\[
+ \Pr\{Z_Q>(1+\eta)L\}\le\exp(-\eta^2L/(3B_s))
+             \le\exp(-c s^{-4} R_s^{N-bd}).
+\]
+Only finitely many tests can be nonempty.  A test has
+$O(A_s R_s^N)$ candidate vertices by the previous cube bound.
+Each can share seeds with at most $B_s$ old vertices and each such
+vertex can enter $O(\eta^{-N})$ tests.  Thus the logarithm of the
+dependency degree plus two is $O(s)$ for bounded caps.  Events on
+disjoint seed lists have the required joint independence.  The
+symmetric local lemma gives a choice avoiding all failures for
+large $s$.  Indeed for events with dependency degree $D$ and
+probability at most $x(1-x)^D$, induction on the conditioning list
+bounds each conditional probability given avoidance of other events
+by $x$. Indeed separate the nonneighbors and divide by the conditional
+avoidance probability of the at most $D$ neighbors, at least
+$(1-x)^D$.  Multiplying the resulting avoidance bounds suffices.
+Here $x=1/(D+2)$ works.
+
+New vertices in $D_{s-1}\setminus D_s$ had not moved at higher
+levels since $M_{s+1}\ge2M_s$.  Their contribution to any new
+$r$-cube comes from a seed cube of side $r+R_s\le M_{s-1}$.
+The height interval spans boundedly many dyadic ranges, so the
+second hypothesis bounds their number by $O(M_{s-1}^d)$.
+We may thus set
+\[
+ A_{s-1}=(1+\eta)^{N+1}A_s+C R_s^{bd-N}.
+\]
+Both losses are summable, giving an a priori uniform cap and justifying
+the choice of a fixed bottom level large enough for the probability
+estimates.  At that level the cap bounds unit-cube occupancy for
+admitted vertices.  Lower vertices are unmoved and satisfy the bound
+by finitely many height ranges.
+
+Increase the bottom level so that $\sum_{s:M_s<2h}R_s\le h/4$
+over active levels at every height $h$.  This follows from the
+geometric sum and $R_s/M_s\to0$.  Round to nearest integers.
+The error is at most $h/2$ for $h\ge2$, and height one never moved
+before rounding.  Occupancy and Lipschitz bounds persist.  A diagonal
+subsequence over finite exhaustions gives the result, since each
+integer image lies in a fixed finite box about its prescribed point.
+\end{proof}
+
+\section{The cost of a common local span}
+
+Reversibility will give many copies of the same subspace in local
+row spans. Even when volume growth permits a single copy at every
+scale, the copies at different scales must fit together.
+
+\begin{lemma}[Summed local dimensions]\label{selectors:sum}
+Let \(X\subset\mathbb R^n\), \(n\ge1\), be nonempty and
+\(1\)-separated in Euclidean distance. Assign arbitrary vectors
+\(u(y)\) in a common vector space to \(y\in X\). Let \(A\ge1\)
+and \(m\ge1\) be given, with \(m\) an integer. For \(1\le t\le m\)
+suppose there is a subspace of dimension \(d_t\) contained in
+\[
+   \operatorname{span}\{u(y):y\in X,\ \|y-x\|_\infty\le At\}
+       \qquad\text{for every }x\in X .
+\]
+If \(d_t\) is nondecreasing, then
+\[
+                   \sum_{t=1}^m\frac{d_t}{t^{n+1}}\le C_n A^n .
+\]
+The subspaces need not be nested. The bound is uniform in the
+configuration and in the vectors.
+\end{lemma}
+
+\begin{proof}
+Use the sup norm for the rest of the proof. Put \(t_j=8^j\),
+\(0\le j\le h\), with \(t_h\le m<8t_h\). At each level take a
+maximal \(8At_j\)-separated set of centers in \(X\). Send each site
+to a nearest level-zero center, and each center to a nearest center
+at the next level, resolving ties once. The descendant cells form
+nested partitions. Every level-\(j\) cell is contained in the ball
+of radius \(8A\sum_{i\le j}t_i<10At_j\) at its center. It contains
+all sites within \(At_j\) of that center. Indeed, starting from
+such a site, just before its level-\(j\) assignment the distance to
+the center is at most
+\[
+               At_j+8A\sum_{i<j}t_i <4At_j ,
+\]
+so the nearest center is unique. Consequently each cell has at
+most \(C_n(At_j)^n\) sites by packing, and its full span contains
+the specified common subspace at \(t_j\).
+
+Center a cube at a site and choose a radius \(R\) so that enlarging
+it by \(20Am\) at most doubles its site count \(N\). Such a radius
+exists because repeated doubling for equal increments would contradict
+polynomial volume growth. Retain the top cells meeting the inner
+cube in a site and all their descendants. Their sites lie in the
+enlarged cube by the top diameter bound. Since each level covers
+the \(N\) inner sites, the numbers \(N_j\) of retained cells satisfy
+\[
+             N_j\ge N/(C_n A^n t_j^n).
+\]
+At a parent with \(b\) children, the sum of the children's
+dimensions exceeds the dimension of their combined span by at least
+\((b-1)d_{t_j}\), because their spans all contain the same
+\(d_{t_j}\)-space. These losses telescope from the bottom cells
+to the top. Counting also the top spans, with \(d_{t_{-1}}=0\),
+gives
+\[
+  2N \ \ge\ N_h d_{t_h}+
+          \sum_{j<h}(N_j-N_{j+1})d_{t_j}
+       =\sum_{j=0}^h N_j(d_{t_j}-d_{t_{j-1}}).
+\]
+Thus \(\sum_{j=0}^h (d_{t_j}-d_{t_{j-1}})/t_j^n\le C_n A^n\).
+Summing the geometric tails gives the same bound, with a changed
+constant, for \(\sum_{j=0}^h d_{t_j}/t_j^n\). Group the original
+sum into intervals \((t_{j-1},t_j]\), using monotonicity. The last
+incomplete interval costs at most \(C_n d_m/m^n\), bounded by
+packing in one ball of radius \(Am\).
+\end{proof}
+
+\begin{corollary}[Nested cells]\label{selectors:packing}
+Suppose that for arbitrarily large \(m\) the row span in every
+ball of radius \(A(t+a_m)\) contains a common subspace of dimension
+at least \(c t^d\) for \(1\le t\le m\), with \(A,c>0\) fixed,
+\(a_m\ge1\) and \(a_m=o(m)\). Then \(n\ge d+1\).
+\end{corollary}
+
+\begin{proof}
+At \(t=m\) packing gives \(n\ge d\). For \(n=d\) apply
+Lemma~\ref{selectors:sum} with dimensions zero before
+\(\lceil a_m\rceil\) and \(\lceil c t^d\rceil\) thereafter,
+using radius \(2\max(A,1)t\). The resulting harmonic sum diverges
+along the given sequence.
+\end{proof}
+

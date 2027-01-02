@@ -1,0 +1,912 @@
+\chapter{Four observations on a line and five on a plane}
+\label{ch:finiteupper}
+
+Fix the spacing and the waiting time. How many lattice coordinates
+does one more reading cost? Four readings place a pair at each end
+of a word. A fifth puts a multiplier \emph{between} the propagated
+pairs, whose span may already be dense in the continuum Hilbert
+space. We first construct the two placements. The next two chapters
+prove their generic optimality and explain the loss of every finite
+placement at six readings, summarized in
+Corollary~\ref{six:transition}.
+
+\begin{theorem}[Placement at a prescribed tick]\label{finiteupper:placement}
+Let $M$ be any closed connected smooth Riemannian manifold with
+probability volume $m$. Fix $\tau>0$, $K=e^{-\tau L}$, a complete
+finite nonconstant band $V$ through $\Lambda$, and spacing $a>0$.
+There are reversible positive semidefinite stochastic realizations
+on the following full lattices, with arbitrary positive integer
+waits at this tick.
+\begin{itemize}
+\item On $a\mathbb Z$ all words through four observations agree.
+\item On $a\mathbb Z^2$ all words through five observations agree.
+\end{itemize}
+The steps have bounded jumps, include every loop and every
+nearest-neighbor pair, and have a common positive lower bound on
+their nonzero entries within each realization. The measured
+functions have finite image. In both cases there is an isometry
+$U:L^2(M,m)\to L^2(X,\pi)$ such that
+\begin{align}
+ U1&=1,\qquad PU=UK,\qquad
+ \|P|_{(UV)^\perp}\|<e^{-\tau\Lambda},\label{finiteupper:step}\\
+ (Uu)(Uv)-U(uv)&\in\ker P\qquad (u,v\in V).\label{finiteupper:pair}
+\end{align}
+On the plane we have in addition
+\begin{equation}\label{finiteupper:compress}
+              U^* M_{Uf} U=M_f\qquad(f\in V)
+\end{equation}
+on the whole smooth space.
+\end{theorem}
+
+These identities suffice by Proposition~\ref{orders:gram}. For
+example, writing $k_i$ for the four waits, a five-letter word pairs
+\[
+   K^{k_2}\big((K^{k_1}f_1)f_2\big)
+   \quad\text{with}\quad
+   M_{f_3}K^{k_3}\big(f_4(K^{k_4}f_5)\big).
+\]
+The outer powers keep the inputs in $V$. The two inward powers
+kill the errors in \eqref{finiteupper:pair}. This even permits
+zero outer waits. With four letters the single positive middle
+wait suffices, by self-adjointness. A sixth letter can detect an
+error perpendicular to the range of $U$ surviving a propagation,
+which \eqref{finiteupper:compress} allows.
+The planar upper bound is sharp for the generic metrics of
+Theorem~\ref{finitelower:five}.
+
+\section{One probability construction for both lattices}
+
+Choose a real orthonormal eigenbasis $1,\phi_i$ in increasing
+energy order with repetitions. Let $f_p=\phi_p$ for $1\le p\le b$
+be the nonconstant band elements. Write
+\[
+ b_i=e^{-\tau\lambda_i},\qquad M_i=\|\phi_i\|_\infty,\qquad
+ A^p_{ik}=\int_M f_p\phi_i\phi_k\,dm,\qquad
+ \beta=e^{-\tau\Lambda}.
+\]
+We use the classical eigenvalue count $O(E^{d/2})$ below energy
+$E\ge1$ on a closed $d$-manifold \cite{finHormander} and the polynomial bound
+$M_i\le C(1+\lambda_i)^C$ from elliptic estimates and Sobolev
+embedding \cite{leadChavel}. In particular $\sum_i b_i M_i^2<\infty$. Denote the
+positive minimum of the heat density at this tick by $c_*$.
+
+Choose $0<\epsilon\le1/8$ so that
+$12\epsilon\sum_i b_i M_i^2<c_*/4$. As in the proof of
+Theorem~\ref{orders:size}, put
+\begin{equation}\label{finiteupper:noise}
+ c=\frac{(1+\epsilon^2)^{3/2}-1}{3\epsilon^2},\qquad
+ \sigma=\frac{\epsilon\sqrt{1-c}}{\sqrt{1+\epsilon^2}},\qquad
+ r=\frac{1+\epsilon\sqrt c}{\sqrt{1+\epsilon^2}} .
+\end{equation}
+Here $1/2\le c<1$, so $r>1$. Choose $0<\delta<1/8$ with
+$1+10\delta<r$. Let $F=(f_1,\ldots,f_b)$ and
+$\mathcal C=\operatorname{conv}F(M)$. The origin is interior to
+$\mathcal C$ since the measured vector has mean zero and identity
+covariance. Fix $\kappa>0$ with $\pm\kappa e_p\in\mathcal C$.
+There exist finitely many vectors $g_\alpha\in(1+\delta/4)\mathcal C$
+and nonnegative continuous functions $u_l$ of positive integral
+such that, writing $v_l=\int u_l F\,dm/\int u_l\,dm$,
+\begin{equation}\label{finiteupper:hull}
+ \operatorname{conv}\{g_\alpha\}\supset\mathcal C,\qquad
+ r\operatorname{conv}\{v_l\}\supset(1+6\delta)\mathcal C .
+\end{equation}
+Indeed a finite net of evaluations approximates the support
+function uniformly on the unit sphere. Its positive minimum
+converts small absolute errors to small relative errors. For the
+first inclusion dilate the net by $1+\delta/4$, and for the second
+replace the evaluations by weighted averages over small open
+neighborhoods, using full support of $m$.
+
+\subsection{Motion between cells}
+
+Take cells $x\in\mathbb Z^n$, $n=1$ or $2$. For $0<s<1/32$
+put $\rho=s^2$, $p=(1-4s)/(1+\rho)$. On $\mathbb Z$ use masses
+$\frac{1-\rho}{1+\rho}\rho^{|j|}$. Away from zero move inward
+with probability $p$ and outward with probability $p\rho$. At
+zero move to each neighbor with probability $p\rho$. Otherwise
+hold. Detailed balance holds. The symmetric counting matrix has
+off-diagonals $ps$, diagonal $4s$ off zero and $1-2p\rho$ at
+zero. It is positive semidefinite by diagonal dominance. On
+vectors vanishing at zero the Rayleigh quotient is at most $6s$.
+If a vector perpendicular to constants had larger quotient, its
+span with the constant would contain a nonzero vector vanishing
+at zero with larger quotient, a contradiction.
+
+Take the $n$-fold product motion $B$ with product law $\gamma$,
+and write $\widehat B_{xy}=\sqrt{\gamma_x/\gamma_y}\,B_{xy}$.
+Then $B\ge0$ in quadratic form and
+$\|B|_{1^\perp}\|\le6s$ by splitting each factor into constants
+and their orthogonal complement. All pairs at sup distance at
+most one communicate, with no other jumps. Positive entries of
+both matrices have a lower bound $b_*>0$ depending on $s,n$.
+We have $\gamma_x^{-1/2}\le C_s\exp(C_s\|x\|_\infty)$ and
+$\gamma_0\to1$ as $s\downarrow0$. Choose $s$ and then a small
+$\theta_0>0$ so that $6s<\beta$, $\theta_0<\pi/2$, and
+\begin{equation}\label{finiteupper:initial}
+ \sigma^{-6}\big((\sqrt{\gamma_0}\cos\theta_0)^{-1}-1\big)^2
+                        \sum_{p=1}^b M_p^2 < 1/4 .
+\end{equation}
+All these choices precede the large finite cutoff $R$ used below.
+
+\subsection{The remaining matrix problem}
+
+Let $I=\{i\ge1:1+\lambda_i<R\}$ contain the observed indices,
+and write $H$ for the orthogonal complement of these low modes
+and the unit. For $p\le b,\ i\in I$ set
+$h_{pi}=\Pi_H(f_p\phi_i)$. At each cell allow a finite list of
+extra coordinates, called slots. Their counts will be bounded by
+a polynomial in $R$, uniformly over cells. Let $\mathcal Q$ be
+an isometry from $H$ to the counting space of all slots, and
+$\mathcal S$ a symmetric positive semidefinite operator there with
+\begin{equation}\label{finiteupper:extra}
+ \mathcal S\mathcal Q=\mathcal Q K|_H,\qquad
+ \|\mathcal S\|\le5e^{-\tau R/2},\qquad
+ \mathcal S_{xy}=0\quad(\|x-y\|_\infty>1).
+\end{equation}
+
+Use a common finite probability space of outcomes at each cell,
+of law $\nu$. We need centered jointly orthonormal real variables
+$Y_i$ for $i\in I$, common to the cells, and $C_x$ a vector of
+such variables for the slots at $x$. Require $\|C_x\|$ bounded
+pointwise by a polynomial in $R$. The $Y_i$ are to preserve all
+low triple moments and satisfy, at every outcome and one common
+point $y\in M$,
+\begin{equation}\label{finiteupper:low}
+       |Y_i-\phi_i(y)|\le4\epsilon M_i,\qquad |Y_i|\le2M_i .
+\end{equation}
+Define the vector $d_{pi}$ and the block diagonal operators $D_p$
+by
+\[
+  (d_{pi})_x=\sqrt{\gamma_x}\,\mathbb E(Y_pY_i C_x),\qquad
+  D_p(x)=\mathbb E(Y_p C_x C_x^*) .
+\]
+The pair condition and the two additional plane conditions are
+\begin{align}
+ d_{pi}&=\mathcal Q h_{pi} &&(p,i\le b),\label{finiteupper:exact}\\
+ \mathcal Q^* d_{pi}&=h_{pi} &&(p\le b,\ i\in I),\label{finiteupper:weak}\\
+ \mathcal Q^*D_p\mathcal Q&=\Pi_H M_{f_p}|_H &&(p\le b).
+                                      \label{finiteupper:middle}
+\end{align}
+
+\begin{lemma}[Assembly]\label{finiteupper:assemble}
+For all sufficiently large $R$, \eqref{finiteupper:extra} through
+\eqref{finiteupper:exact} suffice for
+\eqref{finiteupper:step}--\eqref{finiteupper:pair} and the stated
+probability and support properties. Equations
+\eqref{finiteupper:weak}--\eqref{finiteupper:middle} give
+\eqref{finiteupper:compress} as well.
+\end{lemma}
+
+\begin{proof}
+Give site $(x,z)$ mass $\gamma_x\nu(z)$. On conditional means and
+low coefficients use the cell probability norm, and on the extra
+coefficients $\sqrt{\gamma_x}\mathbb E(C_x G(x,\cdot))$ use
+counting norm. In these orthogonal coordinates take the step
+\[
+              P=B\oplus\bigoplus_{i\in I} b_i B
+                        \oplus\mathcal S\oplus0 ,
+\]
+where zero acts on unused directions. It fixes the unit. Divide
+the entry to $(x',z')$ by $B_{xx'}\nu(z')$ whenever $B_{xx'}>0$.
+The result is
+\[
+    1+\sum_{i\in I}b_iY_i(z)Y_i(z')
+      +\frac{C_x(z)^*\mathcal S_{xx'}C_{x'}(z')}{\widehat B_{xx'}} .
+\]
+As in \eqref{implementation:reversible-step}, compare the constant
+and low sum to the true heat density. Their sum is at least
+$c_*/2$, since \eqref{finiteupper:low} costs at most
+$12\epsilon\sum_i b_i M_i^2$ and the omitted tail tends to zero.
+The final quotient is bounded by $5e^{-\tau R/2}$ times a
+polynomial in $R$ divided by $b_*$. Thus the full expression is
+at least $c_*/4$ for large $R$, and all other entries vanish by
+\eqref{finiteupper:extra}. This proves stochasticity with a
+positive lower bound on nonzero entries after fixing one $R$
+and discarding null outcomes. Self-adjointness gives reversibility.
+The spectral bound follows from $6s<\beta$, $5e^{-\tau R/2}<\beta$
+and the strictly smaller multipliers of all low modes outside $V$.
+
+Send $1$ to $1$, $\phi_i$ to $Y_i$ on $I$, and $h\in H$ to
+$C_x(z)^*(\mathcal Q h)_x/\sqrt{\gamma_x}$. This gives an isometry
+intertwining the steps. The mean and low coefficients of $Y_pY_i$
+are the smooth values in each cell. Equation~\eqref{finiteupper:exact}
+puts the remaining pair error in the unused zero channel.
+The two further equations give respectively the low-high and
+high-high entries of the compression, while the low entries
+already follow by the triple moments. If there are $M_0$ outcomes,
+number them from zero and use positions
+$a(M_0 x_1+z,x_2,\ldots,x_n)$. This fills the lattice, has
+bounded jumps and retains all loops and nearest-neighbor pairs.
+\end{proof}
+
+\subsection{A common source of conditional variables}
+
+Sample $y$ by positive finite cubature exact for all products
+through degree three of the low modes, for $u_l,u_l f_p$, and
+for finitely many further modes and their products when specified.
+Such cubature follows by taking the convex hull of the joint
+values of these continuous functions on compact $M$, the compact
+case of the positive cubature argument in \cite{leadBT}. Independently
+take a fair sign $\xi$ and independent centered variables $V_i$.
+For $i\le b$ give $V_i$ values $0,\sqrt2,-\sqrt2$ with probabilities
+$1/2,1/4,1/4$. For $i>b$ use fair signs. Put
+\begin{equation}\label{finiteupper:y}
+ Y_i=\frac{1+\epsilon\sqrt c\,\xi}{\sqrt{1+\epsilon^2}}\phi_i(y)
+                       +\sigma V_i,\qquad i\in I .
+\end{equation}
+These obey \eqref{finiteupper:low}, are centered and orthonormal,
+and have the required third moments by \eqref{finiteupper:noise}.
+The cubic coefficient of the smooth term is one and all mixed
+terms have mean zero. Put
+$T_{pi}=V_p V_i-\delta_{pi}$ for $p\le b,\ i\in I$, keeping
+one copy of each unordered pair throughout. They are centered,
+orthonormal, bounded by two and orthogonal to every $V_j$. The
+diagonal case uses $\mathbb E V_p^4=2$.
+
+\begin{lemma}[Small mixed entries]\label{finiteupper:small}
+At any cell prescribe vectors $a_{pi}$ for $p\le b,\ i\in I$
+symmetric when both indices are observed. Put
+\[
+ Z=\sigma^{-2}\sum_{p,i} a_{pi} T_{pi},\qquad G=\mathbb E ZZ^* .
+\]
+Suppose $G\le\delta I$. For each slot $j$ prescribe a tuple
+$d(j)\in(1+2\delta)\mathcal C$. There are centered orthonormal
+variables $C_x$ orthogonal to all low variables, with
+\[
+   \mathbb E(Y_p Y_i C_x)=a_{pi},\qquad
+   \mathbb E(Y_p C_x C_x^*)=\operatorname{diag}_j d_p(j).
+\]
+With polynomially many slots the norm of $C_x$ is polynomially
+bounded in $R$, uniformly over cells. A single finite outcome
+law suffices for all cells.
+\end{lemma}
+
+\begin{proof}
+By \eqref{finiteupper:hull} and $(1+2\delta)/(1-\delta)\le1+6\delta$,
+choose convex coefficients with
+\[
+   d(j)/(1-\delta)=r\sum_l a_{lj}'v_l,\qquad
+                   0=r\sum_l c_l'v_l .
+\]
+The positive semidefinite matrices
+$G_l=(1-\delta)\operatorname{diag}_j(a_{lj}')+c_l'(\delta I-G)$
+sum to $I-G$ and satisfy
+$r\sum_l(v_l)_pG_l=\operatorname{diag}_j d_p(j)$.
+On $\mathcal E=\{\xi=1,\ V_1=\cdots=V_b=0\}$ the observed vector
+is $rF(y)$. With independent fair sign vectors $\omega_l$ also
+independent of all variables used so far, put
+\[
+ W_l'=\frac{\mathbf1_{\mathcal E}\,u_l(y)}
+                {\mathbb P(\mathcal E)\int_M u_l\,dm},\qquad
+ C_x=Z+\sum_l \sqrt{W_l'}\,G_l^{1/2}\omega_l .
+\]
+Cubature gives $\mathbb E W_l'=1$ and
+$\mathbb E Y_p W_l'=r(v_l)_p$. Thus the covariance is $I$ and
+orthogonality to the low variables follows from that of the
+$T_{pi}$. The two-auxiliary term in $Y_pY_i$ gives $a_{pi}$.
+In the last required identity $\mathbb E Y_p ZZ^*=0$ by centering
+the smooth part and simultaneous sign reversal of all $V_i$.
+The surviving terms give the asserted diagonal. Each $W_l'$ is
+bounded by a fixed constant. The map from the $T_{pi}$ vector to
+$Z$ has norm $\sqrt{\|G\|}$, so both terms are polynomially bounded.
+Use the same independent signs everywhere, padding to the maximum
+needed length and retaining unused signs as outcomes.
+\end{proof}
+
+\section{Four observations}
+
+In dimension one start with the span of $h_{pi}$ for $p,i\le b$.
+Let $E_j'$ be the span of $K^l h_{pi}$ for $0\le l\le j$ and
+$E_{-1}'=0$. Each difference $E_j'\ominus E_{j-1}'$ has dimension
+at most $b(b+1)/2$. In orthonormal bases of these differences,
+heat on their closed sum is block tridiagonal. Indeed $K E_j'$
+lies in $E_{j+1}'$, and by symmetry $K(E_j'\ominus E_{j-1}')$
+is orthogonal to $E_{j-2}'$ for $j\ge2$. The closed sum reduces
+$K$. Use the difference bases as slots at cells $j\ge0$ and
+put an orthonormal heat eigenbasis of the remaining part of $H$
+on negative cells, one vector per cell as needed. This is possible
+by compact self-adjointness and injectivity. The coordinate map
+$\mathcal Q$ and the matrix $\mathcal S$ of this restriction of
+heat, extended by zero, meet \eqref{finiteupper:extra} since
+$\|K|_H\|\le e^{-\tau(R-1)}$.
+
+Use Lemma~\ref{finiteupper:small} with all tuples zero. At the
+origin prescribe the vectors $\mathcal Q h_{pi}/\sqrt{\gamma_0}$
+for $p,i\le b$, supported there by construction. Set all other
+prescriptions to zero. The finitely many smooth product tails
+tend to zero in norm as $R$ increases, so $G\le\delta I$.
+Equation~\eqref{finiteupper:exact} holds, proving the line result
+by Lemma~\ref{finiteupper:assemble}. No eigenfunction in the
+infinite tail was evaluated at a lattice site.
+
+\section{A finite matrix construction for the plane}
+
+The tridiagonal representation controls heat but gives no control
+of the matrix of a middle insertion. We now give each finite group
+of energies a collection of paths in two coordinates, one for the
+row and one for the depth along a path. At depth zero we may choose
+a new basis to realize a measurement. At the opposite ends we
+arrange short couplings that realize the required heat spectrum.
+The following choice of basis is what permits both operations.
+
+\begin{lemma}[Equivariant band reduction]\label{finiteupper:band}
+Suppose $\mathcal F:O(N)\to\operatorname{Sym}_N(\mathbb R)$ is
+smooth and $\mathcal F(DU)=D\mathcal F(U)D$ for each diagonal
+sign matrix $D$. Given at most $q\ge1$ vectors, there is a $U$
+sending them into the first $q$ coordinates and making
+$\mathcal F(U)_{ij}=0$ for $|i-j|>q$.
+\end{lemma}
+
+\begin{proof}
+Assume $q<N$. Choose an orthonormal basis $v_i$ with the prescribed
+vectors in its first $q$ coordinates. Fix the first $q$ rows of
+$U$ as $v_i^*$. The free frames form $O(N-q)$, with the free
+action of the remaining row signs. The lower equations $i>j+q$
+number $(N-q)(N-q-1)/2$, the dimension of this compact manifold.
+Start with $\mathcal F_0(U)=U A_0 U^*$ for
+\[
+       A_0=\sum_{j=1}^{N-q}(v_{j+q}v_j^*+v_jv_{j+q}^*).
+\]
+At a solution, $A_0$ sends the transposed $j$th row into the
+first $j+q$ row span. Induction on $j$ forces row $j+q$ to be
+$\pm v_{j+q}^*$ by projection off the earlier rows. Thus there
+is exactly one orbit of solutions. At the positive frame a skew
+tangent matrix $X$ on the last rows gives derivative in equation
+$(i,j)$ equal to
+\[
+              X_{i,j+q}+X_{i,j-q}-X_{i-q,j}-X_{i+q,j},
+\]
+with absent entries zero. The first term is the new unknown
+in column $j+q$, and all others involve earlier columns of the
+lower triangle or vanish. This triangular derivative is invertible
+at every solution by sign symmetry.
+
+If the proposed $\mathcal F$ had no solution, interpolate by
+$(1-t)\mathcal F_0(U)+t\mathcal F(U)+t(1-t)U Z U^*$,
+$0\le t\le1$, with $Z$ an arbitrary symmetric matrix.
+On the interior differentiation in $Z$ is onto the selected entries,
+so the interior zero set in $(t,U,Z)$ is a smooth manifold. Sard's
+theorem \cite{finSard} applied to its projection onto $Z$ gives a regular value,
+for which the equations in $(t,U)$ are transverse to zero.
+The first endpoint is regular and the other empty. The resulting
+compact one-manifold with boundary, divided by the free finite
+sign action, has exactly one boundary point. This contradicts
+the classification of compact one-manifolds.
+\end{proof}
+
+\begin{lemma}[Paths and terminal measurements]\label{finiteupper:paths}
+Fix an integer $B_0\ge2$. Let $T$ be an $N$-dimensional diagonal
+heat matrix with shifted energies $1+\lambda_i\ge E\ge R$.
+Use an integer offset $s_0\ge0$ and $N\le N'\le s_0+B_0N$ with
+$\log(2+s_0+N')=o(E)$ uniformly as $R$ increases. At each row
+$1\le j\le N'$ put slots at depths
+\[
+                  0\le v\le l_j=s_0+(B_0+2)j+2 .
+\]
+Given at most $q\ge1$ prescribed vectors in $\mathbb R^N$, for
+large $R$ there is an invertible $N$-square matrix $P_0$ with
+$\|P_0\|\le1$ and $\|P_0^{-1}\|\le1+o(1)$ having this property.
+For any isometry $O:\mathbb R^N\to\mathbb R^{N'}$ with
+\begin{equation}\label{finiteupper:flag}
+                     O_{ui}=0\quad(u>s_0+B_0 i)
+\end{equation}
+there are an isometry $Q$ into the slots and a symmetric matrix $S$
+such that, with $\eta=e^{-\tau R/2}$,
+\[
+ SQ=QT,\qquad 0\le S\le5\eta I,\qquad (Qz)_{v=0}=OP_0z .
+\]
+Entries of $S$ connect slots differing in each coordinate by
+at most $(B_0+2)q$. For each prescribed $z$, write
+$Qz=\sum_{h\ge0} z_h$, with
+\begin{align}
+ \|z_h\|&\le 2e^{-\tau E h/4}\|z\|,\nonumber\\
+ \max(u,v)&\le C_{B_0}\big(1+s_0+(h+1)q\big)
+                     \quad\text{on }\operatorname{supp}z_h .
+                                      \label{finiteupper:tails}
+\end{align}
+In particular $O$ can be chosen after $P_0$ is known.
+\end{lemma}
+
+\begin{proof}
+First use the first $N$ rows. Put $D=e^{\tau E/32}$,
+$l_*=\max_{j\le N'}l_j$ and $g=l_*^{-2}$. On each path use
+the quadratic form
+\[
+             (x_1-x_0/\sqrt D)^2+\sum_{v=2}^{l_j}(x_v-x_{v-1})^2 .
+\]
+The direct sum $L_0$ has norm at most four by row sums. Its kernel
+is the range of the isometry $J_0$ placing a normalized
+$(\sqrt D,1,\ldots,1)$ on each path. The nonzero spectrum is at
+least $g$. Indeed subtract the kernel vector with the same value
+at depth zero. Every remaining entry is a telescoping sum of edge
+errors, so the squared distance to the kernel is at most $l_*^2$
+times the form.
+
+Let $J_\partial$ include the slots at depths $l_j$ and let
+$C_0=\operatorname{diag}((D+l_j)^{-1/2})$. For symmetric $A$ put
+\[
+ L(A)=L_0+J_\partial C_0^{-1} A C_0^{-1}J_\partial^*,
+ \qquad \Theta=T/\eta,\qquad
+ \chi=e^\tau e^{-\tau E/2},\qquad r_E=e^{-\tau E/6}.
+\]
+Then $\|\Theta\|\le\chi$. Complexify symmetric matrices using
+transpose in all algebraic formulas. On $\|A\|\le2r_E$ the
+perturbation has norm at most $2(D+l_*)r_E=o(g)$ since
+$\log l_*=o(E)$. The resolvent series on $|z|=g/2$ defines a
+spectral projection $\Pi(A)$ inside the circle and gives
+\[
+ \|\Pi(A)-J_0 J_0^{\mathsf T}\|\le C(D+l_*)\|A\|/g=o(1).
+\]
+Define analytic matrices
+\begin{align*}
+ W(A)&=\Pi(A)J_0(J_0^{\mathsf T}\Pi(A)J_0)^{-1/2},\\
+ F_0(A)&=W(A)^{\mathsf T}L(A)W(A).
+\end{align*}
+The inverse root uses the binomial series. The norms are at most
+two and twenty respectively for large $R$. For real symmetric
+$A$, $W(A)$ is an isometry onto the small spectral subspace.
+Since $L_0J_0=0$ and $J_\partial^*J_0=C_0$, we have
+$F_0(0)=0$ and $DF_0(0)[A]=A$.
+
+Cauchy estimates on complex lines, testing against unit vectors,
+bound $\|F_0(A)-A\|\le C\|A\|^2/r_E^2$ for $\|A\|\le r_E/2$,
+with a dimension-independent constant. Applying the derivative
+estimate to the remainder on line disks of radius $\chi$ about
+points of norm at most $2\chi$ gives
+$\|DF_0(A)-I\|\le C\chi/r_E^2=o(1)$. For real symmetric
+$\|T'\|\le\chi$, the map $A\mapsto T'-(F_0(A)-A)$ is therefore
+a strict contraction on the closed real symmetric ball of radius
+$2\chi$, mapping it into itself. Its fixed point $\Psi(T')$
+depends smoothly on $T'$ by the implicit function theorem.
+Conjugation by signs constant along individual paths and uniqueness
+give equivariance of $\Psi$ under diagonal signs.
+
+Apply Lemma~\ref{finiteupper:band} to
+$U\mapsto\Psi(U\Theta U^*)$ and the prescribed inputs. For the
+resulting $U$ the matrix $A=\Psi(U\Theta U^*)$ has bandwidth $q$.
+The selected spectral part of $L(A)$ is positive since its matrix
+is $U\Theta U^*$, and the remaining spectrum is positive by the
+gap estimate. Thus
+\[
+        \eta L(A)W(A)U=W(A)U T,\qquad 0\le L(A)\le 5I .
+\]
+Take $P_0$ to be $W(A)U$ restricted to depth zero. The least
+singular value there for $W(0)$ is at least
+$(1+l_*/D)^{-1/2}$, and $\|W(A)-W(0)\|=O(\chi/r_E)=o(1)$.
+This proves the inverse estimate.
+
+The degree-$h$ homogeneous term of $W(A)$ has norm at most
+$2(2\chi/r_E)^h\le2e^{-\tau E h/4}$ by Cauchy estimates.
+In the resolvent series each perturbation changes row by at most
+$q$. Unperturbed factors preserve rows. This bandwidth bound
+of $hq$ at degree $h$ persists in the binomial series and all
+products, since both degrees and bandwidths add. As $Uz$ for
+a prescribed input uses only the first $q$ rows, the degree-$h$
+image is supported on paths $j\le(h+1)q$.
+
+Now append the unused paths with unperturbed forms and zero
+input. Complete $O$ to an orthogonal matrix. The extra columns
+satisfy \eqref{finiteupper:flag} by $N'\le s_0+B_0N$.
+Reduce $O$ to a diagonal sign matrix by adjacent-row rotations,
+working upwards in each successive column. In column $c$ it
+suffices to eliminate rows $u>c$ with $u\le s_0+B_0c$, since
+earlier columns have touched no larger rows. Schedule the rotation
+of rows $u-1,u$ at layer
+\[
+                   t(c,u)=s_0+(B_0+2)c-u+1 .
+\]
+These positive layers respect the order in a column. A tie or
+reversal for $c<c'$ requires $u'-u\ge(B_0+2)(c'-c)$, so only
+disjoint rotations interchange. The reordered elimination is
+unchanged. By layer $l_i$ the first $i$ columns are signed
+coordinate vectors, unaffected by later rotations.
+
+Starting with $R_0=O$, let $R_v$ be the product obtained after
+performing layers through $v$ on $O$. At depth $v$ use this
+orthogonal change restricted to rows with $l_j\ge v$. Each omitted
+row is already isolated. Apply the levelwise change to the padded
+$W(A)U$ to obtain $Q$, conjugating the padded $\eta L(A)$ by the
+same transformation to obtain $S$. The prescribed terminal action
+at depth zero follows. The unperturbed diagonal at each depth is
+scalar except for any ending path, already isolated. Consecutive
+levels couple by a scalar on the continuing paths, hence after
+rotation by a restriction of one layer times this scalar. Row
+displacement there is at most one. The perturbation couples
+isolated endpoints whose rows differ by at most $q$ and whose
+depths differ by at most $(B_0+2)q$. Finally a degree-$h$ component
+from row $j\le(h+1)q$ reaches only $u\le s_0+B_0j+v$ at depth
+$v\le l_j$, by \eqref{finiteupper:flag} and the layer displacement.
+This proves \eqref{finiteupper:tails}.
+\end{proof}
+
+\section{Five observations}
+
+We now build \eqref{finiteupper:extra}--\eqref{finiteupper:middle}
+in the plane. Heat decays exponentially in energy, while matrix
+elements of a smooth multiplier between widely separated energy
+ranges decay faster than any power. These estimates have distinct
+uses. The first allows very long paths. The second controls the
+division by small stationary masses.
+
+For every $L'>0$, when the shifted energies $1+\lambda_i$ and
+$1+\lambda_k$ differ by a factor at least two we have
+\begin{equation}\label{finiteupper:rapid}
+ |A^p_{ik}|\le C_{L'}(1+\max(\lambda_i,\lambda_k))^{-L'} .
+\end{equation}
+Indeed the $l$-fold commutator of $L$ with $M_{f_p}$ has order at
+most $l$, by cancellation of the leading scalar symbols at each
+commutation. Its matrix entry is $(\lambda_i-\lambda_k)^l A^p_{ik}$
+and its norm on $\phi_k$ is $O_l((1+\lambda_k)^{l/2})$ by elliptic
+estimates. Increase $l$ to obtain the claim. Consequently a
+rectangle between shifted energies below $E/2$ and above $E$ has
+Hilbert--Schmidt norm $O_{L'}(E^{-L'})$ for every $L'$, even
+after bounded entrywise factors. Indeed dyadic shells on the
+higher side cost only a polynomial in their respective scales
+by the eigenvalue count. Constants in these estimates may depend
+on the fixed source and marks.
+
+\subsection{Separating the root from the other cells}
+
+Fix large integers $W,T_0$ such that for every $p\le b$,
+\begin{equation}\label{finiteupper:width}
+ M_p\left[\frac{(\pi/(2W))^2}{2\sin^2\theta_0}
+         +1-\cos\left(\frac{\pi}{2T_0}\right)\right]
+                 \le\frac{\kappa\delta}{16b}.
+\end{equation}
+Here $\pi$ in angles denotes the circle constant. Fix integers
+$C_*>2T_0+W+4$ and $A_*>2d+10$. Define scales
+\begin{equation}\label{finiteupper:scales}
+ E_j=R^{A_*^j}\quad(0\le j<C_*),\qquad
+ E_{j+C_*}=\exp(\sqrt{E_j})\quad(j\ge0).
+\end{equation}
+For large $R$, $E_{j+1}\ge E_j^{A_*}$ for all $j$. This holds
+at the first exponential since $\exp(\sqrt R)>R^{A_*^{C_*}}$
+eventually, and then follows by induction using
+$\sqrt{E_{j+1}}\ge A_*\sqrt{E_j}$. In particular
+$\log E_{j+C_*}=o(E_j)$ uniformly, whereas
+$\log E_{j+C_*+2}=\sqrt{E_{j+2}}$ exceeds
+$E_{j+1}^{d/2+1}$ by a factor tending uniformly to infinity.
+
+Partition $H$ into blocks $H_j$ of indices with
+$E_j\le1+\lambda_i<E_{j+1}$. Increase $\theta_j$ from $\theta_0$
+to $\pi/2$ in $W$ equal increments and then keep it constant.
+Let $U_0,V_0$ be diagonal on $H$ with respective entries
+$u_i=\cos\theta_j$, $v_i=\sin\theta_j$ on $H_j$.
+Use $U_0$ also as a map to $I_*=\{i\in H:u_i>0\}$ by deleting
+the zero rows. The indices in $I_*$ have shifted energies below
+$E_W$, polynomial in $R$. Give them slots at the root. On the
+remaining cells we must produce an isometry $Q$ on $H$ and
+diagonal slot measurements $D_p'$ compressing to
+\begin{equation}\label{finiteupper:split}
+   B^p_{ik}=\frac{1-u_i u_k}{v_i v_k} A^p_{ik},\qquad
+   U_0^* A^p_{I_*,I_*} U_0+V_0 B^p V_0=A^p_{H,H}.
+\end{equation}
+These are bounded operators since $V_0^{-1}$ is bounded. The
+factor is one within a block. On adjacent blocks its difference
+from one is $(1-\cos(\theta_{j+1}-\theta_j))/(v_i v_k)$.
+
+Prescribe the root mixed moments $r_{pi,k}$ for $p\le b,\ i\in I$,
+$k\in I_*$ by
+\[
+ r_{pi,k}=
+ \begin{cases}
+     u_k A^p_{ik}/\sqrt{\gamma_0}, & i\le b,\\
+     A^p_{ik}/(\sqrt{\gamma_0}u_k), & i>b,\ k\in H_0,\\
+     A^p_{ik}, & i>b,\ k\notin H_0 .
+ \end{cases}
+\]
+Write $r_{pi}$ for this vector, and put
+\[
+             z_{pi}=V_0^{-1}(h_{pi}-\sqrt{\gamma_0} U_0^*r_{pi}),
+                    \qquad q=b|I| .
+\]
+For $i\le b$ this gives $z_{pi}=V_0 h_{pi}$. For $i>b$ it
+vanishes on $H_0$ and the other blocks start above twice the
+shifted low energies. Thus \eqref{finiteupper:rapid} gives
+\begin{equation}\label{finiteupper:fast}
+       \|z_{pi}|_{H_j}\|=O_{L'}(E_j^{-L'})
+                 \qquad(L'>0)
+\end{equation}
+uniformly over all $q$ prescribed vectors, including the case of
+two fixed observed inputs.
+
+The root moments themselves are available by a small modification
+of \eqref{finiteupper:y}. Include products through degree three of
+all low and root modes together in the cubature. For $k\in I_*$ use
+the same formula for $Y_k$, with the following joint auxiliaries
+in place of independent $V_k$,
+\[
+ Z_k=\sigma^{-3}\sum_{p,i}(r_{pi,k}-A^p_{ik})T_{pi},\qquad
+ G=\mathbb E ZZ^*,\qquad
+ (V_k)_{k\in I_*}=Z+(I-G)^{1/2}\omega ,
+\]
+where $\omega$ is an independent vector of fair signs. In the
+covariance $G$, the terms $i>b$ are supported in $H_0$ and come
+from submatrices of $A^p$ of norm at most $M_p$, multiplied by
+$\sigma^{-3}((\sqrt{\gamma_0}\cos\theta_0)^{-1}-1)$. Their
+combined norm is below $1/4$ by \eqref{finiteupper:initial}.
+The finitely many remaining pair tails tend to zero in norm, so
+$\|G\|\le1/2$ for large $R$. The new auxiliaries are centered and
+orthonormal jointly with the low ones. With one observed auxiliary
+and two new ones the third moment is zero by simultaneous sign
+reversal of the low auxiliaries. With one observed, one low and
+one new it equals the corresponding coefficient of $T_{pi}$.
+Expanding \eqref{finiteupper:y} therefore gives, for
+$i\in I$ and $k,k'\in I_*$,
+\[
+       \mathbb E Y_p Y_i Y_k=r_{pi,k},\qquad
+       \mathbb E Y_p Y_k Y_{k'}=A^p_{kk'} .
+\]
+Take $C_0=(Y_k)_{k\in I_*}$. Its norm is polynomially bounded
+in $R$, by the bounds on $\phi_k$, the polynomial number of root
+indices, and the norm bound $\sqrt{\|G\|}$ on the map taking the
+$T_{pi}$ vector to $Z$.
+
+\subsection{Representing the remaining high matrices}
+
+We construct $Q$ by stacking applications of
+Lemma~\ref{finiteupper:paths} to finite groups of high modes,
+each preceded by diagonal input weights and extended by zero on
+other modes. The inputs prescribed in each application are the
+restrictions of all $z_{pi}$ \emph{after} those weights. Thus
+the same $q$ works throughout. Use a fixed integer
+$B_0\ge\max(2,1+\#\{g_\alpha\})$. Each application has its own
+matrix $S$ and together they act by orthogonal sum, with the
+orthogonal changes specified below. We seek
+\begin{equation}\label{finiteupper:target}
+ SQ=QK|_H,\quad 0\le S\le5\eta I,\quad
+ Q^*D_p'Q=B^p,\quad (D_p'(j))_{p=1}^b\in(1+2\delta)\mathcal C
+\end{equation}
+at every slot $j$. The diagonal measurements $D_p'$ will be zero
+except at depth zero.
+
+\paragraph{Overlapping groups.}
+On the index set of blocks put, for $j=lT_0+k$ with $0\le k<T_0$,
+\[
+ w(j)=\cos\left(\frac{\pi k}{2T_0}\right)e_l+
+                 \sin\left(\frac{\pi k}{2T_0}\right)e_{l+1}.
+\]
+For each $l$ group the indices in blocks for which $w_l(j)\ne0$,
+omitting empty groups. A group of size $N$ with first block $j$
+uses scale $E_j$, offset zero and $N'=(1+\#\{g_\alpha\})N$.
+There are at most $2T_0$ consecutive blocks involved, so
+$\log(2+N')=o(E_j)$ by \eqref{finiteupper:scales} and eigenvalue
+counting. Give an input in $H_k$ weight
+$\sqrt{1-\delta}\,w_l(k)$. Thus the groups contribute
+$(1-\delta)I$ to the Gram operator.
+
+On each group there are positive semidefinite matrices $G_\alpha$
+summing to $I$ such that $\sum_\alpha(g_\alpha)_p G_\alpha$ is
+the compression of $A^p$ to the group. Indeed take a finite
+positive cubature exact for $\phi_i\phi_k$ and $f_p\phi_i\phi_k$
+on these indices. At each sample point express $F(y)$ as a
+convex combination of the $g_\alpha$ by \eqref{finiteupper:hull}.
+Multiply the corresponding coefficients by the sample mass
+and the outer product of the vector of group evaluations.
+Summing gives the desired matrices.
+
+With $P_0$ from Lemma~\ref{finiteupper:paths}, set
+\[
+ G_\alpha'=(1-\delta/4)P_0^{-*}G_\alpha P_0^{-1},
+ \qquad G_{\rm extra}'=I-\sum_\alpha G_\alpha',
+\]
+where $P_0^{-*}=(P_0^{-1})^*$. All are positive semidefinite
+for large $R$ by the inverse estimate. Factor each as $J^*J$
+with $J$ square and column $i$ supported on the first $i$ rows.
+This follows by choosing a basis adapted to the successive column
+spans of its square root. Stack the factors, interleaving their
+first rows, then their second rows and so on. The result is an
+isometry $O$ obeying \eqref{finiteupper:flag}. Give its terminal
+rows from factor $\alpha$ the tuple
+$g_\alpha/[(1-\delta)(1-\delta/4)]$ and the extra rows zero.
+These tuples are allowed because
+\[
+       1+\delta/4\le(1+2\delta)(1-\delta)(1-\delta/4)
+                     \quad(0<\delta<1/8).
+\]
+Compressing through $OP_0$ and the input weights, the sum over
+groups yields $\langle w(j),w(k)\rangle A^p_{ii'}$ for
+$i\in H_j,\ i'\in H_k$. Denote the difference of $B^p$ and
+this answer by $Z^p$. It vanishes on diagonal blocks. Adjacent
+rectangles have norm at most $\kappa\delta/(16b)$ by
+\eqref{finiteupper:width} and \eqref{finiteupper:split}.
+Rectangles between $H_k$ and any union of blocks up to $k-2$
+have norm $O_{L'}(E_k^{-L'})$ for every $L'>0$, by
+\eqref{finiteupper:rapid}.
+
+\paragraph{Rectangles at bounded block distance.}
+For each $p$ and $j<k$ with $k-j\le C_*+1$, take a nonzero
+rectangle $Z=Z^p_{H_j,H_k}$, skipping zero ones. Use a separate
+path construction on each side at its own scale, of offset zero
+and width twice its own dimension. Each width has logarithm
+$o(E)$ in the respective scale. Give both inputs weight
+$\sqrt{\omega}$ with $\omega=2\|Z\|/\kappa$. For the two terminal
+matrices $P_j,P_k$ before input weighting, the matrix
+\[
+                 M'=P_j^{-*} Z P_k^{-1}/(\omega\kappa)
+\]
+is a contraction for large $R$. Choose terminal isometries
+$O_j,O_k$ with $O_j^*O_k=M'$ when padded with zeros. Indeed take
+a Gram representation of
+$\left(\begin{smallmatrix}I&M'\\(M')^*&I\end{smallmatrix}\right)$
+and alternate the two column lists, omitting nonexistent columns.
+A basis adapted to successive spans puts column $i$ of each
+list within its first $2i$ rows. Thus each side needs at most
+twice its own dimension and satisfies \eqref{finiteupper:flag}.
+
+At equal terminal rows where both sides have slots, rotate
+$(u,v)$ to $((u+v)/\sqrt2,(u-v)/\sqrt2)$, conjugating the
+motions as well. Give those new slots the respective tuples
+$\kappa e_p,-\kappa e_p$, all others zero. Before the change,
+the measurement for $p$ is a two-by-two matrix with diagonal zero
+and off-diagonals $\kappa$. Thus its compression gives exactly
+$\omega\kappa P_j^*M'P_k=Z$ and the transpose, with no other
+contribution. The Gram cost on each side is $\omega$ per input.
+
+\paragraph{All more distant interactions with one upper block.}
+For $k\ge C_*+2$ and each $p$, combine the lower sides into
+$\mathcal L_k=\bigoplus_{j\le k-C_*-2}H_j$. Use the rectangle
+$Z=Z^p_{\mathcal L_k,H_k}$ if nonzero. Now
+$\omega=2\|Z\|/\kappa=O_{L'}(E_k^{-L'})$ for every $L'>0$.
+The number of lower indices satisfies
+\begin{equation}\label{finiteupper:smallend}
+  N_{\rm low}\le C E_{k-C_*-1}^{d/2}\le C\log E_k
+\end{equation}
+because $\log E_k=\sqrt{E_{k-C_*}}$. Again weight every input
+by $\sqrt\omega$.
+
+On each nonempty lower block run its own construction at its own
+scale with zero offset, no padding and identity terminal rotation.
+Concatenate these row intervals, retaining the same translations
+at all depths, leaving empty positions wherever paths have ended.
+The unweighted lower terminal matrix $P_{\rm low}$ is the direct
+sum of the individual matrices. Its inverse norm is their maximum,
+at most $1+o(1)$. Neither the translations nor the number of lower
+blocks increases the path lengths used for a given lower block.
+
+On $H_k$ of size $N$ take scale $E_k$, offset $s_0=N_{\rm low}$
+and width $N'=N+N_{\rm low}$. These satisfy the size hypothesis
+by \eqref{finiteupper:scales} and \eqref{finiteupper:smallend}.
+Define $M'$ as before with $P_{\rm low}$ on the left.
+The upper isometry can be taken to be
+\[
+         O_k=\begin{pmatrix}M'\\ J\end{pmatrix},\qquad
+                      J^*J=I-(M')^*M',
+\]
+with column $i$ of $J$ supported on the first $i$ rows.
+This meets \eqref{finiteupper:flag} and the first $N_{\rm low}$
+rows match the lower terminals. Rotate and assign the same
+opposite tuples as above. This yields exactly $Z$ and its
+transpose. At any row and depth at most two slots occur, regardless
+of the number of lower blocks.
+
+\paragraph{Completing the isometry.}
+Each input incurs at most two adjacent interactions per probe,
+of combined Gram cost at most $\delta/4$ over all probes.
+Among the other bounded-distance rectangles there are at most
+$2(C_*+1)b$ incidences per input. In the combined rectangles
+a given input occurs at most once per probe as an upper input,
+and at most once per larger $k$ per probe as a lower one. Hence
+the total nonadjacent cost for an input in $H_j$ is bounded by
+\[
+          C_{L'}\big(E_j^{-L'}+\sum_{k>j} E_k^{-L'}\big),
+\]
+uniformly below $\delta/4$ for large $R$. Together with the groups
+this leaves a nonnegative diagonal deficit $(\xi_i)$. On each
+nonempty block take one last application with zero offset, no
+padding, identity terminal rotation and zero measurements,
+weighting inputs by $\sqrt{\xi_i}$. This completes $Q^*Q=I$.
+Every input weighting commutes with heat. The orthogonal sum
+of the conjugated motions and the diagonal measurements now
+satisfy \eqref{finiteupper:target}. These operator identities
+extend from finite inputs by boundedness.
+
+\subsection{Placement and the mass estimate}
+
+Assign to a group its first participating block index, to a last
+completion its own, to a bounded-distance rectangle the lower
+index, and to a combined rectangle the upper index. There are
+boundedly many summands at each index since $T_0,C_*,b$ are fixed.
+Put $a_j=\lceil\log E_j\rceil$ and $L_R=(B_0+3)(q+1)$.
+In a summand of index $j$ place slot $(u,v)$ in the cell
+\begin{equation}\label{finiteupper:layout}
+ x=\left(a_j+\left\lfloor\frac{u-1}{L_R}\right\rfloor,
+                 \left\lfloor\frac{v}{L_R}\right\rfloor\right).
+\end{equation}
+Use translated lower rows in combined rectangles. The displacement
+bound in Lemma~\ref{finiteupper:paths} gives sup distance at most
+one between coupled cells. The paired terminal rotations mix
+only coincident cells. Each summand contributes at most $2L_R^2$
+slots per cell.
+
+Every summand of index $j$ lies within
+\[
+             a_j\le\|x\|_\infty\le C E_{j+C_*+2}^{d/2+1}.
+\]
+Indeed all its input energies are below $E_{j+C_*+2}$, and the
+row and depth bounds are at most a fixed multiple of one plus
+its input count, by the path lengths and widths. The upper bound
+is strictly less than $a_{j+2C_*+3}$ for large $R$, since
+$\log E_{j+2C_*+3}=\sqrt{E_{j+C_*+3}}$ and $A_*/2>d/2+1$.
+Thus at most $2C_*+3$ indices meet a cell. The slot count is
+polynomial in $R$ uniformly in the plane, with no such slots
+at the root.
+
+For the prescribed mixed vectors we claim
+\begin{equation}\label{finiteupper:weighted}
+     \sup_{x\ne0,\ p\le b,\ i\in I}
+       \frac{\|(Qz_{pi})_x\|}{\sqrt{\gamma_x}}
+                  =O_{L'}(R^{-L'})\qquad\text{for every }L'>0 .
+\end{equation}
+In each group, completion or bounded-distance rectangle at index
+$j$, the weighted input has norm $O_{L'}(E_j^{-L'})$ by
+\eqref{finiteupper:fast}. In a combined rectangle this holds
+even on the entire lower part since the weight $\sqrt\omega$
+decays faster than every power of the upper scale and the original
+input norms are bounded. At degree $h$ of \eqref{finiteupper:tails},
+the support obeys
+$\|x\|_\infty\le C(1+\log E_j+h)$ by \eqref{finiteupper:layout}.
+Indeed $q/L_R\le1$ and the offsets and lower translations are
+$O(\log E_j)$ by \eqref{finiteupper:smallend}. For a combined
+lower part, take the direct sum at degree $h$ over the lower
+blocks. Its norm is at most $2e^{-\tau R h/4}$ times the entire
+weighted lower input norm, independently of how many blocks occur.
+The terminal pair changes preserve norms within cells.
+
+Consequently dividing by $\sqrt{\gamma_x}$ costs at most
+$C E_j^{C'} e^{C'h}$ on this support. Summing in degree gives
+the bound
+\[
+ C_{L'}E_j^{C'-L'}\sum_{h\ge0}\exp((C'-\tau R/4)h)
+\]
+per contributing summand. The series is uniformly bounded for
+large $R$, and increasing $L'$ proves \eqref{finiteupper:weighted}
+by the bounded overlap. In particular the entire construction uses
+one finite $R$, even though the number of spectral blocks is infinite.
+
+\subsection{Verification of the fifth observation}
+
+Away from the root use Lemma~\ref{finiteupper:small} with vectors
+$a_{pi}=(Qz_{pi})_x/\sqrt{\gamma_x}$ and tuples from $D_p'$.
+The required covariance is small by \eqref{finiteupper:weighted}
+and polynomial growth of the number of pairs. At the root use
+the variables already constructed there, taking all the independent
+signs and cubature on one finite probability space. Set
+\[
+ \mathcal Q h=(U_0h,QV_0h),\qquad
+ \mathcal S=\operatorname{diag}(b_k:k\in I_*)\oplus S .
+\]
+The first component is at the root. Since $U_0^*U_0+V_0^2=I$
+and these weights respect heat, \eqref{finiteupper:extra} follows
+from \eqref{finiteupper:target} and the placement. The mixed vector
+is exactly
+\[
+   d_{pi}=(\sqrt{\gamma_0}\,r_{pi},Qz_{pi}),\qquad
+   \mathcal Q^* d_{pi}=\sqrt{\gamma_0}\,U_0^* r_{pi}+V_0 z_{pi}=h_{pi}.
+\]
+For $i\le b$ the stronger equality $d_{pi}=\mathcal Q h_{pi}$
+follows from the first case of the root prescription. Finally
+the root high moments and \eqref{finiteupper:target} give
+\[
+ \mathcal Q^*D_p\mathcal Q
+    =U_0^* A^p_{I_*,I_*} U_0+V_0 B^p V_0=A^p_{H,H}.
+\]
+This verifies every condition of Lemma~\ref{finiteupper:assemble},
+completing the proof of Theorem~\ref{finiteupper:placement}.
+
+\begin{corollary}[Later finite orders]\label{finiteupper:later}
+At one prescribed tick, if $W_{j-1}$ of \eqref{orders:halves}
+is finite dimensional for $j\ge2$, one obtains a line realization
+through order $2j$ and a plane realization through order $2j+1$.
+\end{corollary}
+
+\begin{proof}
+The finite-dimensional reducing space $W_{j-1}$ lies in a larger
+complete finite band $V'$. Apply Theorem~\ref{finiteupper:placement}
+to $V'$. The error in \eqref{finiteupper:pair} is killed after
+every multiplication on $W_{j-1}$. The plane also gives the
+compression on $W_j$ by restriction of \eqref{finiteupper:compress}.
+Proposition~\ref{orders:gram} proves the claims. Completeness at
+the original threshold follows by restricting the larger band
+and retaining the smaller complementary norm bound outside it.
+\end{proof}

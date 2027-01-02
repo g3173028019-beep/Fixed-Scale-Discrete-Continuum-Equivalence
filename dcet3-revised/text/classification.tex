@@ -1,0 +1,224 @@
+\chapter{The fixed-spacing classification}\label{ch:classification}
+
+Which feature of a word law makes a local discrete realization
+possible? A single sum of block ranks suffices in dimensions one
+through four at full gradient rank. It counts the independent
+spectral directions that one multiplication can produce. In computing
+it, one time step of the smooth experiment suffices. In applying it,
+the proposed placement must support a common family of times.
+
+The regular-patch and packet arguments originate in
+\cite[Chs.~2, 4 and 7]{dcetW}. We combine them with the two
+forms of the four-dimensional criterion in
+\cite[Chs.~95 and 110]{dcetN}. The signed interpolation in
+Theorem~\ref{cuts:propagation} allows any infinite set of gaps
+inside a compact positive interval.
+
+\section{The directed minimum}
+
+Let \(M\) be closed, connected and smooth with its Riemannian
+probability volume. Take a finite smooth real list with the unit,
+or a finite smooth likelihood alphabet spanning that list. Assume
+there are \(d\) members of the gradient algebra with independent
+differentials at one point. A comparison uses common marks and a
+common stationary probability. Its jump bound is uniform over the
+specified set of steps. Write \(n_{\rm dir}(S)\) for the minimum
+positive placement dimension under concentration.
+
+\begin{theorem}[The rank criterion]\label{classification:main}
+Let \(1\le d\le4\). For any infinite set \(S\) contained in a
+compact subinterval of \((0,\infty)\) the following conditions are
+equivalent.
+\begin{enumerate}
+\item \(n_{\rm dir}(S)<\infty\) for all stationary mixed words.
+\item \(\beta<\infty\) in \eqref{question:beta}, computed from the
+ordinary heat law at any single positive tick.
+\item There is a constant \(C\) such that for every reached energy
+\[
+       \sum_{i,\mu}\operatorname{rank}(E_\mu M_iE_\lambda)
+               \le C\dim H_\lambda .
+\]
+\item Each differential word on the unit has finite spectral
+support and each original measured function has finite
+trigonometric signals on almost every unit geodesic.
+\item For every compact positive time interval and every prescribed
+spacing there is a common commuting directed placement there in
+\(d\) coordinates, with a finite jump bound, exponentially decreasing
+spatial tails, and all stationary mixed words.
+\end{enumerate}
+When the conditions hold, \(n_{\rm dir}=d\) on each nonempty
+subset of each such interval, including a single tick. The
+construction admits the complete-band requirement
+\eqref{question:band} when the measured span is that band. When the
+conditions fail no concentrated directed placement of finite
+dimension works on \emph{any} infinite set of distinct gaps with
+a common jump bound.
+\end{theorem}
+
+\begin{proof}
+From 1, packing bounds the number of sites in every fixed jump ball.
+Corollary~\ref{cuts:average} proves 3 on any infinite time set.
+Its proof first uses a translated set of gaps to obtain finite
+propagated spaces. Only then does it use one-step interpolation.
+This is why there is no spacing condition between the distinct
+\emph{times}. Summing 3 gives 2 and even a bound on the ratio for
+every window. Theorem~\ref{bridge:main} proves \(2\Rightarrow4\)
+and extends trigonometry to all gradient expressions.
+
+Assume 4. A regular patch gives the denominator of
+Proposition~\ref{regular:denominator}. On the analytic cover
+of Theorem~\ref{regular:cover} the reached space is the invariant
+space of a finite isometry group. Its heat kernel is the average of
+the ordinary kernel over that group in one argument. This proves
+strict positivity and the summability in
+\eqref{implementation:kernel}. Theorem~\ref{regular:prepare}
+controls every reached spectral window, including near collisions.
+
+The angular position chart of Theorem~\ref{actions:chart} gives
+\(1\le s\le d\) angles and \(d-s\) transverse variables.
+The leading energy is scalar. The path lifting and separation
+results~\ref{shifts:lift} and~\ref{shifts:separation} of
+Chapter~\ref{ch:shifts} lift an actual nonzero sequence of blocks
+to shifts in a fixed finite list and isolate the exceptional
+labels by joint polynomials. The following cases exhaust the chart.
+\begin{itemize}
+\item If \(s=d\) or \(s=d-1\), Theorem~\ref{grids:theorem}
+gives a real orthogonal grid in \(d\) coordinates. It handles
+collisions of leading exponents on one energy and, when \(s=d-1\),
+orders of transverse vanishing.
+\item Otherwise \(s=1\) or \(2\). Theorem~\ref{cauchy:directed}
+gives a grid with synthesis in \(d\) coordinates. In the rank-one
+case the two high branches are separated by the sign of a single
+real linear form. In the nonsingular binary case the normal
+equations on a transverse slice have coprime top symbols. Keeping
+finite Cauchy data for the whole packet avoids dividing by a
+possibly tiny gap between the two energies.
+\end{itemize}
+In either case the hypotheses of Theorem~\ref{implementation:directed}
+now hold. For example, in the second case the coefficient cost
+\(e^{O(R\log R)}\) at frequency \(R\) is \(e^{o(R^2)}\), so the
+positive-time heat decay absorbs it on the prescribed compact
+interval. The result gives 5, with genuine site evaluations even
+for probability letters having zeros. If a complete band is
+measured, all its vectors are reached by a single multiplication
+on the unit. Its reached cutoff is therefore the full ambient
+cutoff, proving the stated strengthening.
+
+Restriction of 5 gives 1. Exponential spatial tails imply concentration
+by packing. Under 4, Theorem~\ref{selectors:lower} forces \(n\ge d\)
+at each individual tick. If 4 fails then 1 implies 4 on any infinite
+schedule by the same necessity proof. This proves all assertions.
+\end{proof}
+
+\section{An observation-only use of the theorem}
+
+Given a named table at one tick, apply the smooth test in dimension
+four with smooth likelihoods. If it succeeds, form the Gram space as
+in Theorem~\ref{words:recovery}. Compute \(e\) by
+Proposition~\ref{words:algebra}. If \(e=4\), the exponent in
+Theorem~\ref{words:growth} is four and no smaller smooth realization
+exists. Evaluate \(\beta\) on whole spectral levels. Its finiteness
+decides whether the unique heat extension of this table to all mixed
+positive gaps has a concentrated placement on a given nondegenerate compact
+positive interval. The identification of that extension uses only the
+smooth side. A discrete step realizing a single tick could have a
+large invisible part. No interpolation of the powers of that step
+is used to create the family in the theorem.
+
+Two changes to the question admit immediate conclusions.
+\begin{enumerate}
+\item If \eqref{question:band} is imposed for a nonconstant complete
+band, each step has centered norm strictly below one by its action
+on the band and the complement bound. Lemma~\ref{cuts:mass}
+therefore gives concentration automatically. In this strong directed
+problem at full gradient rank in dimension four, the minimum on
+any infinite schedule in a compact positive interval is four or
+infinity, without a separate tail assumption.
+\item If the gap family is required to realize equality of all
+hidden products of equal total time, Theorem~\ref{boxes:failure}
+excludes the nonconstant interval example even modulo finite-rank
+defects under its stated hypotheses. Pairwise commutation survives.
+A product may act exactly as prescribed on every tested context
+without being the same operator on the full site space.
+\end{enumerate}
+
+The construction and the rank argument give a useful rule in
+dimensions larger than four as well. The same equivalence holds in
+any class in which condition 4 implies an orthogonal grid or a grid
+with synthesis in \(d\) coordinates. Theorems~\ref{grids:theorem}
+and~\ref{cauchy:directed} give explicit sufficient structural
+hypotheses. Chapter~\ref{ch:bounded} gives the conclusion without
+a prescribed phase rank when reached multiplicities are bounded.
+
+\section{Reversibility and the passage from finite depths}
+
+\begin{corollary}\label{classification:rev}
+Maintain full gradient rank, with real smooth measurements.
+Suppose there are reversible comparisons in \(n\) coordinates
+through arbitrarily large finite depths, with one common jump
+ratio. At each depth allow either infinitely many distinct times
+or a finite list of rational rank greater than \(n\), all compositions
+allowed. Then \(n\ge d+1\), \(\beta<\infty\), and condition 4 of
+Theorem~\ref{classification:main} holds. No bound on the representatives
+across the comparisons is required.
+
+Conversely, under condition 4, whenever
+Theorem~\ref{grids:theorem} or the bounded-multiplicity result gives
+an orthogonal grid, the reversible minimum is \(d+1\), even at a
+single tick. One common realization on any compact positive interval
+works to all orders. It gives a full cutoff for complete bands. This
+converse holds for signed lists and for prescribed strictly positive
+likelihood alphabets.
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{bounded:finite} supplies the summed ranks without
+a bound on multiplicity. The key distinction is that a basis
+extracted from a spanning frame of \(H_\lambda\) can have a
+different bounded set of outputs for each vector. Summing counts
+over the basis still bounds the sum of block ranks linearly in
+\(\dim H_\lambda\). Corollary~\ref{cuts:average} on the smooth
+side and Theorem~\ref{bridge:main} give condition 4. The reverse
+construction uses Theorem~\ref{implementation:reversible}
+and the lower bound uses Theorem~\ref{selectors:lower}. For a
+high-rank test one can choose arbitrarily many rationally independent
+times in a nondegenerate interval. For each new time only a countable
+span must be avoided.
+\end{proof}
+
+For instance, in dimension four at phase rank three or four,
+uniformly local reversible comparisons of increasing depth already
+force one realization in five coordinates, hence also in the
+original \(n\) by padding. The proof extracts constraints on the
+continuum, then constructs a new model. It does not pass the marks
+to a limit in the original atomic systems. In dimension four at
+phase rank one or two the directed grid alone gives no such
+reversible conclusion. Nor does a sequence of strictly positive
+alphabets with entries tending to zero give a single reversible
+model at the boundary. Chapter~\ref{ch:boundary} shows how sharply
+that extension can fail.
+
+\section{Examples that fail the test}
+
+Chapter~\ref{ch:products} gives a further dimension-independent
+application when the word table factors. It is useful first to see
+how easily finiteness can fail.
+
+A smooth list containing a function with infinite Laplace support
+already fails at the constant block of \eqref{question:beta}. Add
+to a coordinate-separating list on a flat four-torus the analytic
+function \(\sum_{j\ge1}e^{-j}\cos(jx_1)\). The other letters give
+full rank. The new one has infinitely many nonzero projections
+from the unit. The original trigonometric experiment admits a local
+realization in four coordinates, while the enlarged list excludes
+every finite concentrated directed dimension at mixed times.
+The perturbation may be multiplied by any nonzero constant, however
+small. Thus neither analytic regularity nor closeness to an exactly
+realizable list controls the exact answer.
+
+There is another obstruction even when every original letter has
+finite support. In the complete-band example of
+Theorem~\ref{orders:warped}, squaring a measured eigenfunction
+produces infinitely many energies. The rank test fails at the next
+multiplication. This mechanism for exclusion needs no inference
+about high-frequency visibility of unobserved coordinates.

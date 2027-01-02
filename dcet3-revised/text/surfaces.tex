@@ -1,0 +1,498 @@
+\chapter{Curvature detected by a surface factor}\label{ch:surfaces}
+
+In two dimensions the normal Jacobi equation is scalar. Its two
+solutions can be compared by differentiating observed geodesic
+signals. This comparison makes the curvature a meromorphic function
+of time. We will see that the spectral and geodesic parts of the
+rank criterion together exclude every pole.
+
+\begin{theorem}[Surface criterion]\label{surfaces:main}
+Let \(M\) be a closed connected smooth Riemannian surface, with
+probability area and ordinary heat. Measure a real spanning list
+of the complete Laplace band through a finite cutoff \(\Lambda\),
+including the unit and at least one nonconstant mode. Suppose two
+members of its gradient algebra have independent differentials at
+one point. For any infinite set of distinct gaps in a compact
+positive interval, the following are equivalent.
+\begin{enumerate}
+\item The averaged rank \(\beta\) of~\eqref{question:beta} is finite.
+\item Gaussian curvature is constant and nonnegative.
+\item There is a finite-dimensional separated directed placement with
+concentrated stationary probability, common bounded jumps and all
+stationary mixed words.
+\item There is a finite-dimensional reversible placement for these
+words with common bounded jumps.
+\end{enumerate}
+The finite minima are respectively \(2\) directed and \(3\)
+reversible. In the positive cases these are already the minima
+at each single tick. Requiring the full band identification
+and complementary cutoff~\eqref{question:band} gives the same answers
+and makes the separate concentration hypothesis unnecessary.
+\end{theorem}
+
+The conclusion needs neither orientability nor regularity of the
+observations at every point. We prove a version that also treats
+closed manifolds locally modeled on products, even when their deck
+transformations mix the factors.
+
+\begin{theorem}[Surface factors]\label{surfaces:factors}
+Let \(M\) be closed, connected, smooth and Riemannian of dimension
+\(d>0\), with a finite smooth real list including \(1\) and full
+gradient rank at one point. If \(\beta<\infty\), each two-dimensional
+factor of any Riemannian product splitting of its universal cover
+has constant nonnegative Gaussian curvature.
+
+If the splitting has only factors of dimensions one and two, then
+\(\beta<\infty\) is equivalent to that curvature condition together
+with finite Laplace spectral support of every measured function.
+Equivalently the marks have finite spectral support and the
+universal Riemannian cover is
+\begin{equation}\label{surfaces:cover}
+ \mathbb R^b\times \prod_{\alpha=1}^m S^2_{r_\alpha},
+ \qquad b+2m=d,\qquad r_\alpha>0 .
+\end{equation}
+In this class the same placement equivalences as in
+Theorem~\ref{surfaces:main} hold with finite minima \(d,d+1\),
+retaining concentration on the directed side unless a complete
+nonconstant band cutoff is imposed. The directed construction also
+works for prescribed likelihoods with zeros. The reversible
+sufficiency assertion for likelihoods assumes strict positivity.
+\end{theorem}
+
+For the product in Example~\ref{flow:hidden} the hyperbolic factor
+already violates the necessary condition once we require full
+rank. The obstruction persists if a round sphere
+replaces the two-torus, in which case the total space is no longer
+aspherical and Theorem~\ref{flat:main} alone would not decide the
+question.
+
+\section{The normal Jacobi quotient}
+
+Suppose \(\beta<\infty\). Choose \(d\) members \(u_i\) of the
+gradient algebra witnessing the rank, and set
+\[
+ u=(u_1,\ldots,u_d),\qquad
+ H=\det(\Gamma(u_i,u_j))_{i,j=1}^d .
+\]
+Theorem~\ref{bridge:main} and Chapter~\ref{ch:regular} give an
+analytic metric and analytic \(u,H\). Each has uniformly finite
+trigonometric signals on complete geodesics and finite Laplace
+support. In particular \(H\ge0\), its positivity set is dense, and
+there is a polynomial \(P\) with
+\begin{equation}\label{surfaces:mean}
+                   P(L)H=\int_M H\,dm>0 .
+\end{equation}
+Take value one at zero and value zero at every other energy of
+\(H\). We pull these identities to the universal cover.
+
+Fix a surface factor and restrict attention to initial unit velocities
+tangent to that factor. Keep the other positions \(y\) variable.
+The local product coordinates may be taken analytic by using the
+exponential map on the two complementary tangent spaces at a point.
+On a small connected patch over \(H>0\) there is a dense open set
+of these \emph{restricted} states \(w\) where, locally,
+\begin{equation}\label{surfaces:families}
+ (u,H)(\gamma_w(t))=\sum_{\nu=1}^k A_\nu(w)e^{it\omega_\nu(w)}
+\end{equation}
+with analytic amplitudes and distinct real analytic frequencies.
+
+In fact repeat the detector argument of Chapter~\ref{ch:actions}
+on this patch. Choose a scalar combination detecting all terms at
+a state of maximal joint term count there. Its leading Hankel
+determinant of that size is analytic and nonzero somewhere by
+Vandermonde factorization. Where it is nonzero the recurrence gives
+the simple roots and inversion gives the amplitudes. A dense open set
+of unrestricted states alone would not suffice. Formula
+\eqref{surfaces:families} extends the signals holomorphically to
+the whole complex time plane and a small complex parameter box.
+First variations are exponential polynomials in \(t\) with polynomial
+factors of degree at most one.
+
+Fix such a state and a parallel unit normal \(N(t)\) within the
+surface along its geodesic. Moving the initial point normally and
+parallel transporting the velocity, or rotating the velocity at
+the same point, gives the two Jacobi fields \(y_1N,y_2N\) with
+\[
+ y_i''+K y_i=0,\qquad
+ (y_1,y_1')(0)=(1,0),\qquad (y_2,y_2')(0)=(0,1).
+\]
+Here \(K\) is the Gaussian curvature along the surface geodesic
+\cite[Chapter~10]{floLee}.
+For a coordinate \(u_j\) with \(du_j(N(0))\ne0\), divide its
+rotation derivative by its displacement derivative. Near zero
+the quotient is \(q=y_2/y_1\), and~\eqref{surfaces:families}
+extends \(q\) meromorphically to \(\mathbb C\). The Wronskian is one,
+so \(q'=1/y_1^2\). Differentiating gives
+\begin{equation}\label{surfaces:schwarz}
+ 2K=\frac{q'''}{q'}-\frac32\left(\frac{q''}{q'}\right)^2 .
+\end{equation}
+The right side is unchanged by a fractional linear change of \(q\),
+as direct differentiation shows. Thus the meromorphic continuation
+of curvature can have a pole only at ramification of \(q\) as a map
+to the Riemann sphere, including at a pole of \(q\) of multiplicity greater
+than one. We exclude such ramification next.
+
+\section{A zero of the continued inverse metric}
+
+Suppose \(q\) ramifies at \(t_*\). Choose real \(c\) making
+\(q/(1+cq)\) finite there. Its derivative vanishes at \(t_*\).
+In the surface take an analytic unit-speed transverse arc with
+initial tangent \(N(0)\) and unit normal the initial geodesic
+velocity, of signed geodesic curvature \(-c\) there. Such an arc
+is obtained by solving the local Frenet equations with that
+constant curvature. Let \(b\) denote arclength and follow its
+unit normals for time \(t\). By the Jacobi initial data the
+variation along \(b=0\) is \((y_1+c y_2)N\). Normal coordinates
+and the divergence formula give, near the initial position,
+\begin{align}
+ g&=dt^2+p(t,b)^{-1}db^2+g_\perp(y),\qquad
+ p(t,0)=\left(\frac{q}{1+cq}\right)',\notag\\
+ L&=-\partial_t^2+\frac{p_t}{2p}\partial_t
+       -p\partial_b^2-\frac{p_b}{2}\partial_b+L_\perp .
+       \label{surfaces:normal}
+\end{align}
+The two first-order signs use the surface volume density \(p^{-1/2}\).
+For an empty complement take \(L_\perp=0\) and metric determinant one.
+
+Write \(J=\det(\partial u/\partial(t,b,y))\). The full Gram
+determinant satisfies
+\begin{equation}\label{surfaces:gram}
+             H=pJ^2\det(g_\perp^{-1}).
+\end{equation}
+The functions \(H,J\) are holomorphic in complex time and small
+complex parameters \(b,y\) by~\eqref{surfaces:families}. Fix the
+initial \(y=y_0\) in this formula and divide to continue \(p\)
+meromorphically in \(t,b\). This same \(p\) works for all nearby
+\(y\) by product independence on the real patch. Thus
+\eqref{surfaces:mean}, \eqref{surfaces:gram} and the differential
+identities built from~\eqref{surfaces:normal} continue by clearing
+denominators and applying uniqueness on a real open set. We have
+continued scalar functions and equations without assuming global
+existence of complex geodesics.
+
+At \(b=0\) the numerator and denominator for \(p\) have a positive
+difference of orders at \(t_*\). Take a small disk containing
+no other zero of their product, with no boundary zero. The two
+counts with multiplicities persist for nearby \(b\) by the
+argument principle. Choose a nearby complex \(b\) maximizing the
+number of distinct zeros of the product in the disk. In disjoint
+subdisks about these zeros there remains just one distinct zero
+each for all sufficiently close parameters, by maximality and
+constancy of the counts. Each location is holomorphic in \(b\)
+by the contour integral of \(t\) times the logarithmic derivative
+of the product, divided by \(2\pi i\) and the multiplicity. In some
+subdisk the difference is positive. There we have
+\begin{equation}\label{surfaces:zero}
+ x=t-\tau(b),\qquad p=x^k h(x,b),\qquad h(0,b)\ne0,\qquad k\ge1 .
+\end{equation}
+Here \(k\) denotes the zero order. The order of \(J\) along \(x=0\)
+is finite and nonnegative since \(J\) is holomorphic and initially
+nonzero. We take orders at a generic point, or equivalently use the
+first Taylor coefficient not identically zero in the other variables.
+
+For \(w=x^j(w_0(b,y)+O(x))\) with \(j\) any integer,
+\eqref{surfaces:normal} gives
+\begin{equation}\label{surfaces:indicial}
+ Lw=j(1+k/2-j)w_0 x^{j-2}+O(x^{j-1}).
+\end{equation}
+A derivative in \(b\) at fixed \(t\) can lose one order. Thus both
+terms involving \(b\) have order at least \(j+k-2\), while
+\(p_t/(2p)=k/(2x)+O(1)\).
+
+For odd \(k\), equation~\eqref{surfaces:gram} gives \(H\) odd
+positive order. Neither indicial root is an odd integer. The
+orders of \(L^lH\) strictly decrease by two forever, contradicting
+finite spectral support since distinct orders give independence.
+
+For \(k=2\), a nonzero iterate of order one is likewise impossible
+because its subsequent orders would be \(-1,-3,\ldots\).
+Starting at order at least two, \(L\) gives order at least one
+when nonzero, by the cancellation at \(j=2\). Every nonzero
+iterate of \(H\) must therefore have order at least two. This
+contradicts the constant projection~\eqref{surfaces:mean}.
+The argument uses no eigenvalue equation for an individual mark.
+
+\section{Higher even zeros and complex null directions}
+
+Suppose \(k=2m\ge4\). With \(\sigma=x^m h^{1/2}\) a local
+holomorphic square root of \(p\), solve
+\[
+ \frac{db}{dt}=i\sigma(t,b),\qquad b(\tau(b_0))=b_0,
+ \qquad y\ \text{fixed}.
+\]
+This holomorphic equation is regular at \(x=0\). In the parameter
+\(z=t-\tau(b_0)\) it gives
+\(b=b_0+O(z^{m+1})\) and \(x=z+O(z^{m+1})\), since initially
+\(x=O(z)\). Off \(z=0\) the curve is null for the complex metric.
+To use an affine parameter \(s\) locally write \(v=dt/ds\).
+The \(t\)-equation of a geodesic is
+\[
+ \frac{d^2 t}{ds^2}+\frac{\sigma_t}{\sigma^3}
+                       \left(\frac{db}{ds}\right)^2=0,
+ \qquad
+ \frac{d\log v}{dt}=\frac{\sigma_t}{\sigma}=\frac m z+O(1).
+\]
+Here \(\sigma_t\) is the partial derivative at fixed \(b\).
+The \(b\)-equation follows by differentiating the null identity,
+since \(db/ds\ne0\) and the transverse \(y\)-acceleration vanishes.
+Thus the affine derivative can be written
+\[
+             \mathfrak D=z^m V(z)\frac d{dz},\qquad V(0)\ne0 ,
+\]
+where \(V\) is holomorphic by integrating the regular remainder.
+
+Each \(u_j\) has a fixed real geodesic term bound \(K_j\).
+The Hankel determinant of its successive affine derivatives of
+size \(K_j+1\) vanishes for every real initial velocity, by
+the rank of a sum of \(K_j\) exponentials. These identities
+are polynomial in the velocities with meromorphic position
+coefficients by repeated use of the geodesic equation of
+\eqref{surfaces:normal}. Their coefficients therefore continue
+as identities and may be tested on the complex null arc. In
+particular \(B(z)=u_j(t,b(t),y)\) satisfies
+\[
+                \det(\mathfrak D^{\,i+l} B)_{0\le i,l\le K_j}=0 .
+\]
+This is the Wronskian of \(B,\mathfrak D B,\ldots,\mathfrak
+D^{K_j}B\) using \(\mathfrak D\). On the punctured disk it is
+the usual Wronskian times a nonzero factor by triangular
+differentiation. If \(B\) has first nonconstant term of degree
+\(l>0\), the positive iterates have strictly increasing orders
+\(l+j'(m-1)\), \(j'\ge1\), greater than the order of \(B\).
+The ordinary Wronskian of germs of distinct orders cannot vanish
+identically. Its leading coefficient is the product of the leading
+coefficients times the Vandermonde determinant of the orders,
+by the monic falling factorials in successive derivatives.
+Thus all \(u_j\) are constant along each such arc.
+
+The map \((z,b_0,y)\mapsto(t,b(t),y)\) has determinant one at
+\(z=0\), so the arcs fill an open set. Their nonzero tangent
+annihilates the full differential of \(u\) there, contradicting
+the initial nonvanishing of \(J\) by analytic continuation. This
+excludes the last possible order in~\eqref{surfaces:zero}.
+
+\section{Constancy and the sign}
+
+The curvature continuation in~\eqref{surfaces:schwarz} is now
+entire. Write \(q=N_1/D_1\) with exponential polynomials, and put
+\(A=N_1'D_1-N_1D_1'\). Neither \(A\) nor \(D_1\) is identically
+zero. Meromorphically,
+\[
+          2K=W'-\tfrac12W^2,\qquad
+          W=\frac{A'}A-2\frac{D_1'}{D_1}.
+\]
+
+Every complex translate of either exponential polynomial lies in
+a fixed finite-dimensional space, spanned by the exponentials
+times finitely many powers of \(t\). Along any sequence of
+translations normalize the two translates separately to have
+unit coefficient norm. On a common subsequence they converge
+with all derivatives on compact sets to nonzero entire functions.
+Choose a circle centered at zero avoiding the zeros of both limits.
+On this circle the logarithmic derivatives and their derivatives
+are uniformly bounded along the tail of the subsequence, since
+the normalizations cancel. The maximum modulus principle for the
+translated curvature gives a uniform bound at the centers.
+This rules out a sequence along which \(|K|\) tends to infinity.
+Liouville's theorem makes the continuation constant.
+
+In particular the directional derivative of the actual Gaussian
+curvature vanishes at the starting state. These states are dense
+in each of the restricted patches, and \(H>0\) is dense on the
+cover. Continuity gives zero derivative everywhere along the
+factor. Connectedness makes its curvature constant.
+
+If this constant were \(-\kappa^2<0\), the displacement Jacobi
+field would be \(\cosh(\kappa t)N(t)\). The corresponding derivative
+of \(u\) along the trajectory is \(O(1+|t|)\) by
+\eqref{surfaces:families}. Yet \(H(\gamma(t))\) is a finite
+trigonometric sum positive at time zero. Recurrence of the finite
+phase translation gives arbitrarily large times at which it exceeds
+half its initial value. At those times the least singular value of
+\(du\) is bounded below, since the product of the singular values
+is \(\sqrt H\) and their upper bounds follow from compactness
+downstairs. The displacement derivative then grows at least as
+fast as a positive multiple of \(\cosh(\kappa t)\), a contradiction.
+This proves the curvature obstruction even if the other factors
+have dimension larger than two.
+
+\section{A grid with rotational monodromy}
+
+Assume all the factors have dimension one or two. They are
+complete and simply connected. The classification of complete
+simply connected space forms \cite[Chapter~12]{floLee}
+identifies the nonnegative constant
+curvature cases with Euclidean spaces and round spheres, giving
+\eqref{surfaces:cover}. Conversely a product in~\eqref{surfaces:cover}
+has parallel curvature tensor and nonnegative sectional curvature,
+so any two-dimensional factor has constant nonnegative curvature.
+
+We construct the grid under~\eqref{surfaces:cover} when the marks
+have finite spectral support. For \(m=0\) this is the flat
+construction of Chapter~\ref{ch:flat}. Write \(S\) for the product
+of the round spheres. The deck group preserves the Euclidean
+directions, which are the common curvature kernel. Within the
+orthogonal complement the rank of \(w\mapsto R(w,v)v\) equals
+the number of nonzero sphere components of \(v\). Thus the
+individual sphere planes are the maximal linear spaces of rank
+at most one there. Isometries permute them, with the permutation
+locally constant and hence fixed. After this permutation the map
+acts separately on the factors, as seen by differentiating its
+components in the other directions. Consequently the deck group
+lies in the product of the Euclidean isometry group with a compact
+group of sphere isometries and permutations.
+
+The Euclidean projection is discrete with finite kernel, since the
+preimage of a compact set under this product projection is compact
+and meets the closed discrete deck group in finitely many elements.
+The projected action is cocompact. For \(b>0\), the first
+Bieberbach theorem \cite[Theorem~I]{floBuser} gives a full
+lattice of translations in
+this discrete cocompact Euclidean group. It has finite index,
+as representatives can be chosen with translation part in a
+compact fundamental cell. For \(b=0\) use the sphere product
+itself as a finite cover.
+
+Over the lattice take the finite-index subgroup preserving the
+sphere factors and their orientations and centralizing the finite
+kernel, using the finite permutation, sign and conjugation actions.
+Lift a basis of its translation image to elements \(g_1,\ldots,g_b\).
+Their commutators lie in the finite kernel and commute with every
+\(g_i\). Raising the generators to a common power \(p\) divisible
+by all kernel element orders makes them commute, since
+\([g_i^p,g_j^p]=[g_i,g_j]^{p^2}\). These powers generate a
+finite-index subgroup projecting isomorphically onto a lattice.
+On each sphere commuting rotations have a common oriented axis
+if one angle is neither zero nor \(\pi\), since all the others
+commute with that rotation. In the remaining case squaring the
+generators makes the action trivial there. Squaring simultaneously
+costs only a finite index.
+
+After a linear change in the Euclidean variables the resulting
+finite Riemannian cover \(Y\) is the quotient of
+\(\mathbb R^b\times S\) by
+\[
+  n\cdot(t,\xi)=(t+2\pi n,\mathcal R(n)\xi),\qquad n\in\mathbb Z^b ,
+\]
+where the angles in the fixed sphere axes are \(2\pi Bn\) for
+a real \(m\)-by-\(b\) matrix \(B\). No rationality condition on
+these angles has been imposed.
+
+On sphere \(\alpha\) use orthonormal complex spherical harmonics
+\(Y_{\ell_\alpha,j_\alpha}\), with \(\ell_\alpha\ge0\) and
+\(-\ell_\alpha\le j_\alpha\le\ell_\alpha\), normalized in probability
+area. Their azimuthal factors are \(e^{ij_\alpha\varphi_\alpha}\).
+The orthonormal eigenbasis on \(Y\) consists of
+\begin{equation}\label{surfaces:modes}
+  e^{i(k-B^t j)\cdot t}\prod_\alpha Y_{\ell_\alpha,j_\alpha}(\xi_\alpha),
+  \qquad k\in\mathbb Z^b .
+\end{equation}
+The shifts of the exponential and the azimuthal phases cancel
+under the action. On a Euclidean fundamental box expand first in
+the sphere harmonics. For fixed harmonic indices the exponentials
+are a common unitary translate of the ordinary Fourier basis,
+which proves orthonormality and completeness.
+
+For clarity, the spherical facts used here follow from homogeneous
+polynomials on \(\mathbb R^3\). In degree \(\ell\), give the
+monomials \(x^\nu\) squared norm \(\nu!\) and make them orthogonal.
+Multiplication by \(|x|^2\) is adjoint to the Euclidean Laplacian.
+Thus the degree space is the direct sum of harmonic polynomials
+and \(|x|^2\) times degree \(\ell-2\). The polar Laplacian gives
+eigenvalue \(\ell(\ell+1)/r^2\) on the sphere of radius \(r\).
+Iterating the decomposition and using polynomial density gives
+completeness. In variables \(x_1+i x_2,x_1-i x_2,x_3\), azimuthal
+weight is the difference of the first two exponents. Subtracting
+the count in degree \(\ell-2\) from the count in degree \(\ell\)
+leaves exactly one vector for each weight between \(-\ell\)
+and \(\ell\). The same decomposition bounds the degree of a
+product by the sum of degrees. By adjunction a multiplier of
+degree \(l\) can therefore change degree by at most \(l\) in
+either direction.
+
+The energy of~\eqref{surfaces:modes} is
+\[
+ Q_0(k-B^t j)+\sum_\alpha
+       \ell_\alpha(\ell_\alpha+1)/r_\alpha^2 ,
+\]
+where \(Q_0\) is the positive definite Euclidean cometric in the
+chosen coordinates. A fixed energy involves only finitely many
+labels since \(\ell\) bounds \(j\) and the first term then
+controls \(k\). Every lifted mark is a finite sum of such modes.
+Multiplication by a single mode adds its azimuthal indices, hence
+also adds its integer \(k\) in the translated Fourier basis.
+Together with the degree bound this gives bounded displacement
+on the \(d=b+2m\) coordinates
+\[
+        ( (|k_i|)_i,\ (|j_\alpha|)_\alpha,\ (\ell_\alpha)_\alpha ).
+\]
+They have bounded multiplicity. Complex conjugate pairs have
+the same address, so choosing a real basis within each pair
+preserves locality and occupancy.
+
+\section{Closing the equivalences}
+
+The finite sums of~\eqref{surfaces:modes} are closed under products
+and \(L\), hence under \(\Gamma\) by the product rule. Geodesics
+lift to straight lines and great circles of constant speeds,
+including stationary components. Each harmonic is polynomial in
+sphere coordinates, so each finite sum has a uniform finite
+geodesic term bound. These properties descend to \(M\) and verify
+the geometric hypotheses of Chapter~\ref{ch:regular}. The true
+reached kernel is strictly positive by the finite isometry average
+of Theorem~\ref{regular:cover}, pulled back from \(M\) to \(Y\)
+as in Chapter~\ref{ch:flat}.
+
+All of \(L^2(Y)\) supplies the auxiliary orthogonal grid of
+Definition~\ref{implementation:grid}. It contains the pulled-back
+reached space as a reducing subspace for heat and the measured
+multipliers, and the compact heat kernel estimate gives
+\eqref{implementation:kernel} on the appropriate bases.
+Theorems~\ref{implementation:directed}
+and~\ref{implementation:reversible} now give placements on every
+compact positive interval at the prescribed spacing. Only true
+reached low modes enter the cutoff. When the full band is measured
+all its modes are reached, so the additional requirement
+\eqref{question:band} holds. Theorem~\ref{selectors:lower} gives
+the matching minima already on a single tick.
+
+Conversely on any infinite time set,
+Corollary~\ref{cuts:average} for concentrated directed models and
+Proposition~\ref{bounded:finite} for reversible ones force
+\(\beta<\infty\). This requires finite Laplace support of each mark
+by the block from \(1\), and the Jacobi argument forces the
+curvature condition. The directed band equations with a nonconstant
+complete band imply concentration by Lemma~\ref{cuts:mass}, since
+the norm on the centered space is strictly less than one. This
+proves Theorem~\ref{surfaces:factors}. For \(d=2\) apply it to the
+whole universal cover as one factor. Finite spectral support is
+automatic for a finite band. This gives Theorem~\ref{surfaces:main}
+and identifies the metric condition behind the rank test of
+Theorem~\ref{classification:main} in this dimension.
+
+For real marks and splittings as in the second part of
+Theorem~\ref{surfaces:factors}, the same spectral and curvature
+conditions together with \(n\ge d+1\) characterize the reversible
+finite-depth tests \(\mathcal J(n)\). Indeed
+Proposition~\ref{bounded:finite} proves necessity. Restrict the
+reversible interval construction to \(n+1\) rationally independent
+times and pad by zero coordinates to obtain sufficiency. Thus in
+a negative case the obstruction for a prescribed finite list of
+rational rank \(r\) applies to \(n<r\). It does not decide the
+negative cases at one tick.
+
+\begin{example}[A complete band can miss a factor]\label{surfaces:hidden}
+Even a complete band can exhibit the loss of information in
+Example~\ref{flow:hidden}.
+On \(S^1_R\times N\) choose \(R\) so large that
+\(R^{-2}<\lambda_1(N)\), the first positive eigenvalue of the closed
+connected manifold \(N\). The complete band through \(R^{-2}\)
+consists exactly of the constant and the two first circle modes
+by separation of variables. Every gradient expression still
+depends only on the circle. All words and the entire measured
+band identification are those of the circle, with minima one
+and two by Theorem~\ref{flat:main}. For \(N\) a circle, even a
+flat surface therefore needs the rank hypothesis for the stated
+minima. For \(N\) a closed hyperbolic surface the same example
+also shows why curvature in an unseen factor cannot be excluded.
+\end{example}

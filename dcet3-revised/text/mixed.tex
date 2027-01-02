@@ -1,0 +1,924 @@
+\chapter{The cost of independent waiting times}\label{ch:mixed}
+
+The waits $t$ and $2t$ use a single clock. The waits $t$ and
+$\sqrt2\,t$ already give quadratically many distinct sums using
+at most $D$ steps. More generally a finite list of rational rank
+$r$ gives growth of order $D^r$. At four observations we need to
+move the projections of finitely many products at all these times.
+A fifth reading also probes the matrix of a multiplication between
+the projections. This distinction leads to two different placements.
+
+\begin{theorem}[Mixed upper bounds]\label{mixed:upper}
+Fix a complete nonconstant finite band on a closed connected smooth
+Riemannian probability manifold of dimension $d$, and a nonempty
+finite list of positive times of rational rank $r$. Put
+$h=\lceil d/2\rceil$. The following dimensions suffice.
+\[
+\begin{array}{c|cc}
+ &\text{through four}&\text{through five}\\ \hline
+ r=1&1&2\\
+ r\ge2&r+h-1&r+h
+\end{array}
+\]
+In particular at $d=4$ and $r\ge2$ the bounds are $r+1,r+2$.
+There is one comparison on the full lattice of any prescribed
+spacing, with common stationary masses, a unital band isometry,
+finite-image marks and all nonempty mixed gaps. Each listed step
+is reversible and positive semidefinite, with strict complementary
+norm below its band threshold. Jumps are bounded, all loops and
+nearest-neighbor pairs communicate, and nonzero probabilities
+have a common positive lower bound. The four-observation construction
+also gives commutation on the whole hidden space.
+\end{theorem}
+
+We first collect the common ingredients, then prove the two
+columns separately. The first row follows at once from
+Theorem~\ref{finiteupper:placement} by taking integer powers at
+a common positive divisor. The second column for $r\ge2$ will
+only require commutation on the smooth image.
+
+The upper bounds are uniform over the choice of band. For an
+individual band one can sometimes do better. Theorem~\ref{mixed:tails}
+gives an exact test below the time rank at four readings, and
+Theorem~\ref{mixedlower:profiles} compares two consecutive cutoffs
+on one four-manifold.
+
+\section{Positive generators and common completion}
+
+Choose positive numbers $2\sigma_1,\ldots,2\sigma_r$ such that every
+listed time is $2\sum_j k_j\sigma_j$ with nonnegative integer
+coefficients. Indeed in coordinates for a rational basis of the time
+span, the times are rational vectors $x_t$ and a real linear functional
+$l$ gives $l(x_t)=t$. Enclose the finitely many $x_t/t$ strictly
+inside a simplex in the hyperplane $l=1$ of dimension $r-1$.
+Approximate its vertices by $v_j/l(v_j)$ with rational $v_j$
+and $l(v_j)>0$, preserving strict containment. The $v_j$ are a
+rational basis, so each $x_t$ has positive rational coefficients.
+Divide the basis vectors by one common denominator and apply $l$.
+
+Construct auxiliary steps $P_j$ at the \emph{half} generator
+times $\sigma_j$. For a listed time $t$ let $D$ be any fixed
+ordered product of $k_j$ copies of each $P_j$, and use $D^*D$
+as the actual step. If the common isometry $U$ intertwines these
+auxiliary steps, then $DU=D^*U=UK_{t/2}$. The strict complementary
+norm bounds multiply to give a strict bound $e^{-t\Lambda}$ for
+$D^*D$ on the band complement. This step is stochastic since all
+factors are reversible for the same masses, and is positive
+semidefinite. Every nonempty product kills the pair errors if
+every factor does. Loops allow the use of one nearest-neighbor
+move in each product. The list is finite, so the jump and
+positive probability bounds persist.
+
+We use the notation and construction of Chapter~\ref{ch:finiteupper}.
+Here are the details of the simultaneous use of that argument.
+Use the minimum of the heat densities at the finitely many
+$\sigma_j$, the absolute heat estimate at $\sigma_*=\min_j\sigma_j$,
+and the smallest cutoff multiplier for the centered norm of the
+cell motion. The product motion there works in any fixed dimension
+$n$, by the same orthogonal decomposition into constants and
+centered factors. Its masses satisfy
+\begin{equation}\label{mixed:mass}
+                \gamma_x^{-1/2}\le C e^{C\|x\|_\infty}.
+\end{equation}
+In Lemma~\ref{finiteupper:assemble} a bound $C e^{-cR}$ on the
+norms of the extra motions suffices, since the only loss is a
+polynomial in the auxiliary cutoff $R$. The conditional variables
+and all compression conditions are independent of the time.
+Simultaneous assembly therefore requires one high isometry and
+one local high motion for each $\sigma_j$, with the common moment
+conditions. Take one sufficiently large finite $R$ at the end.
+
+At four observations the high input space may be reduced to the
+orthogonal sum of the spans of the high projections of $f_pf_i$
+at each energy, $1\le p\le i\le b$. Indeed this space and the full
+low space together reduce heat and contain every measured product.
+Let $z_p$ denote the high product vectors, using a single index
+for the $q=b(b+1)/2$ unordered pairs. For an isometry $Q$ from
+this high space into counting slots, it suffices that
+\begin{equation}\label{mixed:localized}
+              \sup_{x,p}\|(Qz_p)_x\|/\sqrt{\gamma_x}=o(1).
+\end{equation}
+Use these normalized vectors in Lemma~\ref{finiteupper:small},
+with zero other prescriptions and zero tuples. It gives
+\eqref{finiteupper:exact} simultaneously for all steps.
+
+At five observations use the full high space and retain the root
+construction of Chapter~\ref{ch:finiteupper}, including
+\eqref{finiteupper:initial}, \eqref{finiteupper:split} and the
+root variables. Write $\mathcal Z$ for the $q=b|I|$ vectors
+$z_{pi}$ there. Their norms are $O_N(R^{-N})$ for every $N>0$
+by \eqref{finiteupper:fast} and summation over the blocks.
+Outside the root we need an isometry $Q$ on the high space
+and diagonal tuples $D'_p$ in $(1+2\delta)\mathcal C$ such that
+\begin{equation}\label{mixed:need}
+ Q^*D'_p Q=B^p,\qquad
+ \sup_{x,\ z\in\mathcal Z}\|(Qz)_x\|/\sqrt{\gamma_x}
+                                 =O_N(R^{-N})\quad(N>0).
+\end{equation}
+The count of slots per cell must be polynomial in $R$ in both
+cases. Given \eqref{mixed:need}, use Lemma~\ref{finiteupper:small}
+off the root and take $\mathcal Q=(U_0,QV_0)$ as there.
+The high motions are diagonal on the primary root slots and
+intertwine heat on the other slots. The calculation after
+\eqref{finiteupper:weighted} gives exactly the measured-pair
+identity and the full compression. These suffice for arbitrary
+mixed gaps by Proposition~\ref{orders:gram}.
+
+\section{An exact four-observation test below the time rank}
+
+For each distinct energy let
+\[
+         w_\lambda^2=\sum_{p,i=1}^b
+                          \|E_\lambda(f_p f_i)\|_2^2 .
+\]
+Here the projections can be taken on the full smooth space since
+the products lie in $\mathcal H$. Write $w_j^*$ for the decreasing
+rearrangement of the positive square roots, padded by zeros.
+This weight is basis independent, being the Hilbert--Schmidt norm
+of the projected product map on the centered band tensor square.
+It is observable. At a tick $s$ put $f_p,f_i,f_i,f_p$ at outer
+gaps $s$ and middle gap $ks$. Divide by $e^{-2s\lambda_p}$ and sum
+over $p,i$. The resulting positive moments determine
+$\sum_\lambda w_\lambda^2\delta_{e^{-s\lambda}}$ away from zero
+by polynomial approximation.
+
+\begin{theorem}[Rearranged pair tails]\label{mixed:tails}
+At $n<r$, existence through four observations is equivalent to
+\begin{equation}\label{mixed:rearranged}
+                     w_j^*\le C e^{-c j^{1/n}}\qquad(j\ge1)
+\end{equation}
+for some $c,C>0$. The same criterion is exact at every $n$ for a
+nondegenerate compact positive interval of times.
+\end{theorem}
+
+\begin{proof}
+In either regime the rows of the pair isometry of
+Proposition~\ref{orders:gram} meet uniformly boundedly many energies
+by Lemma~\ref{orders:select}. A complete cutoff gives a positive
+upper gap at any one step. Making it lazy gives a strict centered
+norm bound, and the argument of Lemma~\ref{cuts:mass} gives
+exponentially small mass outside an $L$-step ball about one fixed
+site. The projection of each discrete product back by the adjoint
+isometry is its smooth product by \eqref{orders:transfer} and heat
+injectivity. Truncating the bounded discrete products to this ball
+therefore approximates all smooth products with error $O(e^{-cL})$,
+on a common set of $O((1+L)^n)$ energies by packing. This bounds
+the squared tail of the rearrangement after that many entries by
+$O(e^{-2cL})$. Taking $L$ a small multiple of $j^{1/n}$ proves
+\eqref{mixed:rearranged}.
+
+Conversely keep at most $q$ directions per high energy as above
+and use their diagonal heat actions. Order the remaining energies
+by weight. List cells in order of increasing sup radius, giving
+each $D$ energy slots of $q$ coordinates each. The $j$th energy
+uses radius at most $C_n(1+(j/D)^{1/n})$. By \eqref{mixed:mass}
+choose $D$ so large that dividing its weight by the square root
+of cell mass leaves a bound $C'e^{-c j^{1/n}/2}$. At each fixed
+$j$ the high weight also tends to zero as the cutoff increases,
+by square summability. First discard a uniform tail, then use
+this convergence on the remaining finite prefix. This proves
+\eqref{mixed:localized} since each cell contains only $D$ energies.
+The same construction works on any compact positive interval by
+using its minimum heat density, left endpoint for smoothing and
+right endpoint for the threshold in the assembly. The steps
+commute on every channel.
+\end{proof}
+
+\section{Four observations at and above the time rank}
+
+Let $r\ge2$. The argument gives $r+h-1$ whenever the number of
+retained pair directions below energy $E$ is $O(E^h)$ for an
+integer $h\ge1$. The usual eigenvalue count gives the stated
+choice of $h$. We first treat $h\ge2$.
+
+\subsection{A common initial matrix for many copies}
+
+Use dyadic shells $E\le\lambda<2E$, $E=2^j$ above a large dyadic
+cutoff, and include the entire lower spectrum in the low space.
+The harmless shift by one in the cutoff of
+Chapter~\ref{ch:finiteupper} can be absorbed into $R$.
+On each nonempty shell let $N=O(E^h)$ be the retained dimension,
+$D=\operatorname{diag}(e^{-\sigma_1\lambda_i})$, and $z_p$ the
+restrictions of the pair inputs. Smoothness and powers of $L$
+give $\|z_p\|=O_A(E^{-A})$ for all $A>0$. The following splitting
+works for any nonzero diagonal normalizers $F_i$ to be chosen
+shortly. Put $K_0=(h+4)E$. If at most $K_0$ distinct levels occur,
+use just one copy with weights one, since $N\le qK_0$. Otherwise
+take $E^{h-1}$ copies indexed by
+$c\in\{0,\ldots,E-1\}^{h-1}$. Divide the weight one of each
+index $i$ into nonnegative pieces $w_{ci}$ so every copy receives
+equal totals of the constant and of all functions
+\begin{equation}\label{mixed:split}
+       F_i^2 z_{p,i}z_{p',i}D_{ii}^u,\qquad
+                1\le p\le p'\le q,\qquad 0\le u\le2K_0+1 .
+\end{equation}
+Each copy can have at most $C E$ positive entries, with $C$
+independent of the normalizers. To see this bisect successively.
+At a node with $m$ positive weights $w_i$ and $J$ functions
+including the constant, take a vertex of the polytope
+\[
+  0\le x_i\le1,\quad
+  \sum w_i x_i f(i)=\tfrac12\sum w_i f(i),\quad \sum x_i=m/2 .
+\]
+It contains the constant half vector. At most $J+1$ coordinates
+at a vertex are fractional, since otherwise a nonzero direction
+on those coordinates preserves all equations. The children with
+weights $w_i x_i$ and $w_i(1-x_i)$ have at most $m/2+J+1$
+positive entries each. Iterating gives at most
+$N/E^{h-1}+2(J+1)=O(E)$.
+
+On the positive support in copy $c$ take $D_c$ the restriction
+of $D$, and orthonormalize the list
+\[
+             D_c^k (\sqrt{w_{ci}}F_i z_{p,i})_i
+                    \qquad(k\ge0,\ 1\le p\le q)
+\]
+in degree order, skipping dependencies. The list spans by spectral
+interpolation because the pair projections span each retained
+level even after restriction and invertible diagonal scaling.
+In these coordinates the seeds use the first $q$ rows and $D_c$
+has bandwidth at most $2q$, since one multiplication increases
+degree by one and each degree adds at most $q$ rows. With more
+than one copy all have at least $K_0+1$ rows and identical initial
+seed coordinates and $K_0$-square matrix corners. Indeed
+\eqref{mixed:split} matches the Gram matrices through degree
+$K_0$, also with a single $D_c$ inserted. Their common Gram rank
+is at least $K_0+1$ since a linear combination of the original
+seeds avoiding the finitely many proper vanishing subspaces meets
+more than $K_0$ levels, and its first $K_0+1$ powers are independent.
+
+\subsection{Changing the basis at bounded speed}
+
+Suppose $D$ is diagonal of size $N$ and $O D O^*$ has bandwidth
+$b_0\ge1$ for an orthogonal $O$. We can change $O$ into a signed
+permutation in $2N$ layers of disjoint adjacent orthogonal changes
+and signs, keeping bandwidth at most $2b_0$. Let $V_j$ be the first
+$j$ row span of $O$. Order the coordinate vectors with prefix spans
+$F_i'$ satisfying $F_i'\oplus V_{N-i}=\mathbb R^N$. At stage $i$
+choose a coordinate outside $F_{i-1}'+V_{N-i}$, of dimension
+$N-1$ by the preceding stage. At layer $p=0,\ldots,2N$ use the flag
+\[
+ a_j=\min(j,\max(0,\lfloor(p+j-N)/2\rfloor)),\qquad
+ V_j(p)=F_{a_j}'\oplus V_{j-a_j}.
+\]
+These spaces have dimension $j$ and are nested, since both indices
+are nondecreasing. They start with $V_j$ and end with $F_j'$.
+Take orthonormal rows on successive differences. In each increment
+only proper prefixes of one parity may change, giving the stated
+disjoint rotations or reflections. If $a_j=j$ the prefix is
+invariant. Otherwise $a_{j+2b_0}\le a_j+b_0$ when that index
+exists, by the floor formula. Hence $D V_j(p)\subset V_{j+2b_0}(p)$
+by $D V_i\subset V_{i+b_0}$, truncating at the full space.
+Symmetry gives the bandwidth.
+
+For each remaining generator $\sigma_a$, $2\le a\le r$, use one
+path direction of length $l=C_0 E$ with $C_0$ an integer large
+enough to allow $(h+1)E$ layers followed by twice the largest
+copy size. The preceding size bound fixed $C_0$ independently of
+the normalizers. Set $\eta=e^{-\sigma_* E/2}$ and choose
+$0<\rho<1$ close enough to one that
+$2 C_0\log(1/\rho)<\sigma_*/4$. On $0\le v\le l$ use the form
+\begin{equation}\label{mixed:path}
+     \eta\left(\sum_{v=1}^l(x_v-\rho x_{v-1})^2+d_{a,i}x_l^2\right).
+\end{equation}
+We prescribe eigenvalue $e^{-\sigma_a\lambda_i}$ with normalized
+vector $F_{a,i}\rho^v y_v$, $y_0=1$. With
+$\vartheta=e^{-\sigma_a\lambda_i}/\eta\le e^{-\sigma_*E/2}$,
+the equations up to the last one are
+\[
+       \rho^{2(v+1)}(y_v-y_{v+1})
+                          =\vartheta\sum_{j=0}^v\rho^{2j}y_j .
+\]
+While $0\le y_v\le1$ the total drop is at most
+$\vartheta l\rho^{-2l}/(1-\rho^2)\le C e^{-cE}$, verifying
+the premise by induction. Use
+$d_{a,i}=\vartheta+y_{l-1}/y_l-1\in[0,1]$ at the last entry.
+The operator is positive semidefinite of norm at most $5\eta$
+by row sums. Put $F_i=\prod_{a=2}^r F_{a,i}$ in the splitting.
+
+For each $(c,i)$ of positive weight use a cube of the $r-1$
+paths. Map input $i$ to the tensor product of its normalized
+vectors times $\sqrt{w_{ci}}$ in each such copy. This is isometric
+since $\sum_c w_{ci}=1$. The commuting motions are the scalar
+$D_{ii}$ on this cube and the path operators acting on their
+separate variables. At depth tuple $\mathbf v$ put
+$v=\max_a v_a$. Change row coordinates in each copy to its
+orthonormalized seed basis above for $v\le(h+1)E$. After that,
+change by one layer per increment of $v$ until reaching the
+signed permutation, which we retain. Conjugate all motions.
+The first motion has row displacement at most $4q$. The others
+have scalar diagonal blocks until their path endpoint, where the
+chosen basis is a signed permutation. Between neighboring depth
+tuples the block is a scalar times the identity or one layer.
+Thus every displacement is uniformly bounded.
+
+\subsection{Joining the copies and placing the shells}
+
+Write $i'$ for the new row and put $t=\max(i'-1,v)$. On the
+copy indices choose an orthogonal change sending the normalized
+constant vector to the corner $c=0$. It takes at most
+$(h-1)(E-1)$ layers of disjoint nearest-neighbor rotations, by
+eliminating from the far end along all parallel lines of one axis
+at a time. Apply this change for $t\le E$, then undo one layer
+per increment until the change is identity by $t=hE$. Denote
+these changes by $V(t)$. Use identity for a single copy or where
+copies are missing. Again conjugate all motions.
+
+If one endpoint of an interaction has a nonidentity copy change,
+both endpoints have $t\le hE+4q+1$. Thus for large $E$ their rows
+are within the common $K_0$ corner and their depth frames are
+initial. Each block on copy indices is scalar there by the common
+corners and the constant initial path coefficients. After conjugation
+it is this scalar times $V(t)V(t')^*$, with displacement at most
+$|t-t'|$. In particular no copy displacement occurs when both
+maxima are at most $E$.
+
+For every pair input in this shell the resulting image satisfies
+\begin{equation}\label{mixed:shell}
+ |(Q_E z_p)_{c,i',\mathbf v}|
+ \le C\|z_p\|\big(\mathbf1_{\{c=0,\ i'\le q,\ v\le E\}}\rho^v
+                                     +e^{-c_2 E}\big).
+\end{equation}
+Indeed on each depth slice the initial vector is the seed list
+times $\rho^{\sum v_a}$ with relative errors $O(e^{-cE})$ from
+the $y$ factors. These errors keep their norm bound under all
+orthogonal changes. When $v\le E$, the leading part has identical
+first $q$ coordinates in each copy and zero elsewhere, hence goes
+to the corner. At larger $v$ it is already exponentially small.
+
+Use integer positions
+\[
+ (\xi_c(t),c_2',\ldots,c_{h-1}',i'-1,\mathbf v),\qquad
+ \xi_c(t)=
+ \begin{cases}
+  1+j+\min(t,E),&c=0,\\
+  1+j+E+c_1',&c\ne0 ,
+ \end{cases}
+\]
+where $c=(c_1',\ldots,c_{h-1}')$ and $j=\log_2 E$.
+Displacement is bounded even across the corner because a change
+of copy requires one maximum greater than $E$ and the two maxima
+differ by a bounded amount. Multiplicity is at most two. Fixing
+the last $r$ coordinates fixes $t$, so the corner coordinate
+increases strictly with $j$. For noncorner copies the intervals
+$[1+j+E,j+2E]$ are disjoint across dyadic shells and recover
+$c_1'$ at the selected shell. The other copy indices are recorded
+directly.
+
+Divide all coordinates by one sufficiently large fixed integer
+and take floors. The motions then connect only equal or neighboring
+cells, with boundedly many slots per cell. The full raw radius
+is $O(E)$ and on the first term of \eqref{mixed:shell} it is
+$O(1+j+q+v)$. Choose the divisor so that \eqref{mixed:mass}
+uses at most half of the exponential decay in $E$ or $v$,
+respectively. The remaining cost $\exp(O(j))$ is polynomial in
+$E$ and is absorbed by the smooth pair tails. The orthogonal sum
+over shells satisfies \eqref{mixed:localized}, proving the
+four-observation bound for $h\ge2$.
+
+\subsection{Linear spectral count}
+
+For $h=1$ we can dispense with the copies and use just a row
+and $r-1$ path indices. Enumerate the retained high modes by $i$,
+in increasing energy order. Then $\lambda_i\ge c(R+i)$ at large
+$R$. Use \eqref{mixed:path} with lengths $l_i=C_0 i$ for a
+fixed integer $C_0>q+2$, and common $\eta=e^{-\sigma_*R/4}$.
+Choosing $\rho$ sufficiently close to one, the same recurrence
+gives $1-y_v=O(e^{-c'(R+i)})$ uniformly through $l_i$,
+since $\vartheta\le e^{-c''(R+i)}$. Set
+$F=\operatorname{diag}(\prod_{a=2}^r F_{a,i})$. This is invertible
+with bounded inverse. Let $D$ again denote the first heat.
+
+We describe the moving bases explicitly. In the algebraic quotient
+of the smooth source Hilbert space by finite spectral sums let the
+polynomial variable act by $K_{\sigma_1}$. Every nonzero polynomial
+acts injectively there, since its finitely many roots can suppress
+only finitely many energies. The module generated by the original
+$q$ products is therefore finitely generated and torsion free over
+the principal ideal domain $\mathbb R[X]$, hence free of rank
+$k\le q$. Take lifts of a basis by polynomial combinations of those
+products. Beyond a fixed low cutoff the projected products are
+exact polynomial combinations of the projected lifts $w_1,\ldots,w_k$,
+of fixed degrees, since the remainders have finite spectral support.
+These lifts lie in the retained high space after projection.
+If $k=0$ there is no high pair tail for large $R$.
+
+Otherwise orthonormalize the dense list of successive blocks
+\[
+       D^{i-1}Fw_1,\ldots,D^{i-1}Fw_k,\ e_i\qquad(i\ge1),
+\]
+where $e_i$ are the high coordinate vectors. The list is independent
+since applying $F^{-1}$ to a finite relation would give a polynomial
+relation modulo finite spectral support. Call the $e_i$ marked
+items. At each layer interchange each adjacent unmarked item
+followed by a marked item. Reorthonormalizing changes only these
+disjoint pairs, as every later preceding span is unchanged.
+At layer $v$ the marked item $e_i$ occupies
+$\max(i,(k+1)i-v)$, by induction on $v$. After the initial run
+of marked items their positions thus have spacing $k+1$.
+Multiplication by $D$ preserves each marked line and takes each
+ordinary item $k$ places ahead in the ordinary subsequence, hence
+at most $k+1$ positions ahead. Consequently $D$ has bandwidth
+at most $k+1$ in every orthonormalized frame.
+
+At each depth tuple use the frame at layer $v=\max_a v_a$.
+Delete rows $i$ with $l_i<v$. They are already isolated
+eigenvectors, since $v\ge ki$ suffices, so the restricted frame
+is orthogonal on the active indices. Endpoint terms are isolated
+for the same reason. Between depths the continuing block changes
+by at most one layer, and the first heat retains its bandwidth.
+This gives commuting local motions on the row and the $r-1$
+depth coordinates. For each pair vector $z$, the leading part
+$Fz$ uses a fixed initial number of rows at layer zero by the
+polynomial representations. At layer $v$ its active part therefore
+uses at most $C+v$ rows, with coefficients bounded by
+$\rho^v\|z\|$ after the path factors. Removed inputs contribute
+only to removed rows. The error at row $u$ involves only
+$i$ with $u\le(k+1)i+v$, since this holds for the moving column
+of $e_i$. By the error estimate for $y_v$ and row norm one it
+is bounded by $C e^{-c(R+u+v)}\|z\|$, using the factor $\rho^v$
+as well. Grouping positions by one fixed large divisor as before
+proves \eqref{mixed:localized}. This finishes the first column of
+Theorem~\ref{mixed:upper}.
+
+\section{A common radial coordinate for the five-observation problem}
+
+To obtain $r+h$ coordinates through five, we will represent the
+$r$ heat multipliers by the coordinate functions of a ball in
+$\mathbb R^r$. This makes only one radial variable decay slowly.
+Its interaction with a row index is the key to the dimension
+bound. Assume $r\ge2$, use the full high space with increasing
+energy enumeration, and take the $q=b|I|$ prescribed vectors of
+\eqref{mixed:need}. We have
+\begin{equation}\label{mixed:weyl}
+ \lambda_i\ge R-1,\qquad \lambda_i\ge c(R+i^{1/h}),\qquad
+                  1\le q\le C R^h .
+\end{equation}
+For a fixed integer $B_1\ge2$, chosen below independently of $R$,
+set
+\begin{align}
+ L_i&=B_1q+(B_1+1)i,\qquad \eta=e^{-\sigma_* R/64},\nonumber\\
+ x_{a,i}&=\eta^{-1}e^{-\sigma_a\lambda_i/2},\qquad
+       \rho_i=|x_i|,\qquad \omega_i=x_i/\rho_i .
+                                     \label{mixed:node}
+\end{align}
+Thus $\rho_i\le e^{-c(R+i^{1/h})}$ uniformly. We want a finite
+symmetric matrix for each coordinate with a common eigenvector
+at $x_i$. Its coefficients, except on the last radial level
+$L_i$, must be common across $i$. We will square these matrices
+after multiplication by $\eta$, giving exactly the step multipliers
+at the $\sigma_a$.
+
+\subsection{Polynomial estimates near a radial atom}
+
+Let $p_0=1$, $p_j=\epsilon_0 e^{-\alpha j^{1/h}}$ for $j\ge1$,
+where we will take $\alpha>0$ small, then $0<\epsilon_0<1$ small.
+On $\ell^2(\mathbb N_0)$ use the Jacobi matrix with form
+\[
+ \langle z,Jz\rangle
+       =\tfrac14\sum_{j\ge1}(z_j-(p_j/p_{j-1})z_{j-1})^2 .
+\]
+This is a positive contraction with kernel spanned by $p$.
+All off-diagonals are nonzero, so the first coordinate is cyclic
+by recurrence. Its spectral probability $\mu$ has infinite
+support in $[0,1]$ and mass $1/\|p\|^2$ at zero. Let $P_k^\ell$
+be the real polynomials of degree $k$, orthonormal for $t^\ell d\mu$
+with sign positive at zero. In particular $P_k^0(0)=p_k$ by the
+Jacobi recurrence at eigenvalue zero, normalized by $p_0=1$.
+
+Put $\delta_m=p_{m+1}^2/(4(m+1)^2)$. For any polynomial $P$ of
+degree at most $m$,
+\begin{equation}\label{mixed:radial}
+       \int t^{\ell+1}P^2\,d\mu\ge
+                  \delta_m\int t^\ell P^2\,d\mu .
+\end{equation}
+For $\ell=0$ the vector $P(J)e_0$ is supported through $m$.
+Telescope $z_j/p_j$ from $z_{m+1}=0$, using $p_j\le1$ and
+$p_k\ge p_{m+1}$ for $k\le m+1$. Cauchy--Schwarz bounds
+$\|z\|^2$ by $\delta_m^{-1}\langle z,Jz\rangle$. For larger
+$\ell$ the moment ratios only increase by Cauchy--Schwarz.
+The zeros of $P_k^\ell$ for $1\le k\le m+1$ therefore lie in
+$[\delta_m,1]$, since the tridiagonal determinant recurrence
+identifies them with eigenvalues of multiplication by $t$
+compressed to degrees below $k$. This also justifies the signs.
+
+Write $K_k^\ell=\sum_{j\le k}P_j^\ell(0)^2$. This is the squared
+norm of evaluation at zero up to degree $k$. Thus for $k\le m$
+\[
+  K_k^{\ell+1}\le\delta_m^{-1}K_k^\ell,\qquad
+  P_k^\ell(0)\le\|p\|\delta_m^{-\ell/2}.
+\]
+We need the ratio of consecutive angular degrees. Subtract
+the three-term recurrences in two variables, telescope through
+degree $k-1$ and take the diagonal at zero. The resulting
+Christoffel--Darboux formula \cite{finOrthogonal} expresses $K_{k-1}^\ell$ as the
+Wronskian of $P_k^\ell,P_{k-1}^\ell$ there times a recurrence
+coefficient of modulus at most one. Both logarithmic derivatives
+are bounded by $m/\delta_m$ from the roots. Since
+$P_{k-1}^\ell(0)\le\sqrt{K_{k-1}^\ell}$, this gives
+$\sqrt{K_k^\ell}\le(1+2m/\delta_m)P_k^\ell(0)$, also true at
+$k=0$. For $0\le t\le\delta_m/(2(m+1))$ the root factors
+$1-t/\xi$ give $1/2\le P_k^\ell(t)/P_k^\ell(0)\le1$.
+Consequently for $k'=k$ or $k-1$, $0\le k'\le k\le m$,
+\begin{equation}\label{mixed:ratio}
+       \frac{P_{k'}^{\ell+1}(t)}{P_k^\ell(t)}
+                 \le2\delta_m^{-1/2}(1+2m/\delta_m).
+\end{equation}
+
+\subsection{Angular coordinates and the last level}
+
+Take a real orthonormal basis of spherical harmonics for uniform
+probability on the unit sphere in $\mathbb R^r$. Index it by
+$\ell=\ell_r\ge\ell_{r-1}\ge\cdots\ge\ell_2\ge0$, with at most
+two functions per index tuple, so that multiplying by a coordinate
+changes each index by at most one. For $r=2$ take sines and cosines.
+Inductively write the sphere point as $(\sqrt{1-t^2}\,\xi,t)$.
+Multiply each lower harmonic of degree $j$ in $\xi$ by
+$(1-t^2)^{j/2}$ and the normalized orthogonal polynomial of degree
+$\ell-j$ for the weight proportional to
+$(1-t^2)^{j+(r-3)/2}$, using the normalization of the marginal.
+These functions span spherical polynomials through each degree
+by harmonic decomposition in the first $r-1$ coordinates
+\cite[Ch.~5]{geoHarmonics}.
+Orthogonal differences give the pure degrees. Each coordinate
+changes the top degree by $\pm1$ by degree, symmetry and parity.
+For the other labels apply the induction hypothesis in $\xi$
+or leave the label unchanged for multiplication by $t$.
+
+Write $Y_\ell$ for the degree-$\ell$ column of values and $C_{a,\ell}$
+for the matrix from degree $\ell$ to $\ell+1$ under multiplication
+by $\omega_a$. Its norm is at most one and
+\begin{equation}\label{mixed:angular}
+ \omega_a Y_\ell=C_{a,\ell}^*Y_{\ell+1}
+                              +C_{a,\ell-1}Y_{\ell-1},
+\end{equation}
+omitting absent terms. By rotation invariance $\|Y_\ell(\omega)\|^2$
+is the dimension of this harmonic space, polynomially bounded
+in $\ell+1$. Each solid harmonic $|x|^\ell Y_{\ell,\nu}(x/|x|)$
+has coefficient absolute sum at most $C_r^{\ell+1}$.
+Indeed polarization bounds its associated symmetric multilinear
+form on coordinate inputs by $\ell^\ell/\ell!$ times its
+supremum on the sphere. Sum over at most $r^\ell$ ordered inputs.
+
+On the ball take $|x|^2$ of law $\mu$ with independent uniform
+angle. Its orthonormal polynomial basis is
+\begin{equation}\label{mixed:ball}
+   P_k^\ell(|x|^2)|x|^\ell Y_{\ell,\nu}(x/|x|),\qquad m=k+\ell .
+\end{equation}
+This follows by separation, harmonic decomposition and density
+of polynomials on the compact ball. Coordinate multiplication
+has symmetric contraction matrices $J_a$. The only neighboring
+pairs $(k',\ell')$ are
+$(k,\ell+1),(k-1,\ell+1),(k,\ell-1),(k+1,\ell-1)$.
+Indeed $P_k^\ell$ in the weight $t^{\ell+1}$ is orthogonal to
+degrees below $k-1$ and has degree $k$. Use symmetry for the
+reverse moves. Thus $m$ changes by at most one. At the boundary
+$m=L$ the only outward block is $(k,\ell+1)$ with coefficient
+$b_{k,\ell} C_{a,\ell}^*$, where
+$b_{k,\ell}=\int P_k^\ell P_k^{\ell+1}t^{\ell+1}\,d\mu$
+has modulus at most one by Cauchy--Schwarz.
+
+For input $i$ truncate at $L=L_i$. Set $t=\rho_i^2$ and
+\[
+ A_\ell'=\rho_i^\ell P_{L-\ell}^\ell(t),\qquad
+ U_\ell'=\rho_i^{\ell+1} P_{L-\ell}^{\ell+1}(t).
+\]
+The evaluation vector of \eqref{mixed:ball} at $x_i$ satisfies
+all interior eigenvector equations, since these are polynomial
+identities. Its boundary values are $A_\ell'Y_\ell(\omega_i)$.
+The missing contribution at degree $\ell$ is
+$b_{L-\ell,\ell}U_\ell'C_{a,\ell}^*Y_{\ell+1}(\omega_i)$.
+We have $A_\ell'>0$ and
+\[
+     U_\ell'/A_\ell',\quad A_{\ell+1}'/A_\ell'
+                     \le \varepsilon_i=e^{-c'(R+i^{1/h})}
+\]
+where applicable. Indeed
+$\log\delta_L^{-1}=2\alpha(L+1)^{1/h}+O(\log(L+2))+O_{\epsilon_0}(1)$,
+and $L^{1/h}=O(R+i^{1/h})$. Choose $\alpha$ sufficiently small
+after $B_1$ and then fix $\epsilon_0$. For all large $R$,
+$t\le\delta_L/(2(L+1))$ and the right side of
+\eqref{mixed:ratio} times $\rho_i$ gives the bound.
+
+At the boundary add scalar diagonal $d_{a,\ell}$ and the blocks
+$h_\ell C_{a,\ell-1}$ and their transposes, from degree $\ell-1$
+to $\ell$ and back. Compute downwards from $L$, omitting the
+second term in the first formula at $L$,
+\begin{align*}
+ \Delta_\ell&=b_{L-\ell,\ell}U_\ell'-h_{\ell+1}A_{\ell+1}',\\
+ d_{a,\ell}&=(\omega_i)_a\Delta_\ell/A_\ell'\quad(\ell\ge0),\qquad
+ h_\ell=-\Delta_\ell/A_{\ell-1}'\quad(\ell\ge1).
+\end{align*}
+Equation~\eqref{mixed:angular} gives precisely the missing
+contribution. Downward induction gives
+$|\Delta_\ell|\le2\varepsilon_i A_\ell'$,
+$|h_\ell|\le2\varepsilon_i^2$ and $|d_{a,\ell}|\le2\varepsilon_i$.
+The two adjacent strips and the diagonal have total norm at most
+$4\varepsilon_i^2+2\varepsilon_i$. Thus the corrected symmetric
+matrices $J_{a,i}$ have norm at most two and the desired common
+evaluation eigenvector.
+
+Let $F_i$ be the inverse norm of this vector, whose constant entry
+is one. We may make all $F_i$ arbitrarily close to one by taking
+$\epsilon_0$ sufficiently small and then $R$ large. Indeed the
+$\ell=0$ part has squared norm at most
+$\sum p_j^2=1+\epsilon_0^2\sum_{j\ge1}e^{-2\alpha j^{1/h}}$.
+Each $\ell>0$ at one radial level has squared norm at most
+$C(1+\ell)^r\|p\|^2(\rho_i^2/\delta_L)^\ell$. Summing over
+$L+1=O(R^h+i)$ levels leaves an exponentially small remainder.
+
+We record the quantitative polynomial estimate needed after
+changing row coordinates. Write one entry of \eqref{mixed:ball}
+as $\sum_{\mathbf a}c_{\mathbf a} x^{\mathbf a}$. Its constant
+term is zero except at $\ell=0$, where it is $p_m$. For the
+remaining degrees $b'=|\mathbf a|\ge\max(1,\ell)$,
+\[
+        \sum_{|\mathbf a|=b'} |c_{\mathbf a}|
+                   \le [C_r(1+m)\delta_m^{-1}]^{b'} .
+\]
+Indeed the coefficient of $t^j$ in $P_k^\ell$ is bounded by
+$P_k^\ell(0)\binom{k}{j}\delta_m^{-j}$ by the roots. Use the
+solid harmonic bound, $P_k^\ell(0)\le\|p\|\delta_m^{-\ell/2}$,
+and the coefficient sum $r^j$ of $|x|^{2j}$, with
+$b'=\ell+2j$ and $\|p\|\le2$. Thus for $m\le L_i$, writing
+$s_{\mathbf a}=\frac12\sum_a a_a\sigma_a$,
+\begin{equation}\label{mixed:coeff}
+ \sum_{|\mathbf a|=b'} |c_{\mathbf a}|\eta^{-b'}
+                   e^{-s_{\mathbf a}\lambda_i/4}
+        \le e^{-c_1 b'(R+i^{1/h})}.
+\end{equation}
+Indeed $s_{\mathbf a}\ge b'\sigma_*/2$ and
+$\sigma_*\lambda_i/8-\sigma_*R/64\ge3\sigma_*\lambda_i/32$
+for large $R$. By \eqref{mixed:weyl} and the estimate on
+$\log\delta_L^{-1}$ this absorbs the logarithmic coefficient
+bound after decreasing $\alpha$ at the outset. No estimate on
+separation of the $\lambda_i$ has entered.
+
+\section{Choosing the rows and controlling their tails}
+
+Write $F=\operatorname{diag}(F_i)$ on the high inputs. We first
+specify a finite collection of positive semidefinite operators
+$H_\nu$ summing to $I$ and tuples $g_\nu'$ in
+$(1+2\delta)\mathcal C$ such that
+\begin{equation}\label{mixed:effects}
+             \sum_\nu (g_\nu')_p H_\nu=F^{-1}B^p F^{-1}.
+\end{equation}
+Here and below $A^p$ denotes its high compression. Use the
+$g_\alpha$ of \eqref{finiteupper:hull}. There are positive
+operators $G_\alpha$ summing to $I$ with
+$\sum_\alpha(g_\alpha)_p G_\alpha=A^p$. Compress multiplication
+by measurable barycentric coefficients of the measured tuple
+in this convex hull. For measurability use the first containing
+simplex from the finite list of affinely independent subsets.
+
+In \eqref{finiteupper:split} the difference $B^p-A^p$ vanishes
+on diagonal blocks. Its two neighboring strips have norm at most
+$2M_p(\pi/(2W))^2/(2\sin^2\theta_0)$ together. The remaining
+rectangles have Hilbert--Schmidt norm tending to zero in aggregate
+by \eqref{finiteupper:rapid}, summing the squared bounds at their
+higher block scales. Thus by increasing $W$ before $R$, then
+making $F$ sufficiently close to $I$, we have
+\[
+ Z_p=F^{-1} B^p F^{-1}-A^p,\qquad \|Z_p\|\le\delta\kappa/(2b).
+\]
+Use the operators $(1-\delta/2)G_\alpha$ and
+$\delta I/(4b)\pm Z_p/(2\kappa)$ paired with the tuples
+$g_\alpha/(1-\delta/2)$ and $\pm\kappa e_p$ respectively.
+They meet \eqref{mixed:effects} by direct addition, and are
+positive with the stated tuple bound. Their number $B_0$ is
+fixed independently of $R$, $F$, and the choice of $B_1$.
+
+\subsection{Preparing the terminal isometry}
+
+Let $s_j=(\sigma_*/2)2^j$ for integers $j\ge0$. Order the following
+vectors by the scores shown, breaking ties in any fixed way.
+\[
+ \begin{array}{c|c}
+ \text{vector}&\text{score}\\ \hline
+ e_i&i/q\\
+ Fz,\quad z\in\mathcal Z &1\\
+ (F_i z_i\lambda_i^k e^{-3s_j\lambda_i/2})_i,\quad
+                 z\in\mathcal Z,\ j,k\ge0 &2^{j/2}(k+1)
+ \end{array}
+\]
+The coordinate vectors ensure dense span. For $T\ge1$ at most
+$C qT$ vectors have score at most $T$, where
+$C=2+\sum_{j\ge0}2^{-j/2}$. For each $\nu$ use orthonormal
+coordinates of the closed range of $H_\nu^{1/2}$ adapted to the
+successive spans of the images of this list. Interleave equally
+numbered output rows of the resulting matrices, padding finite
+outputs by zeros. Since $\sum H_\nu=I$ this defines an isometry
+$O$ into $\ell^2(\mathbb N)$. For $B_1\ge 2+B_0\lceil C\rceil$,
+its columns $O e_i$ use rows through $B_1(i+q)$, $O Fz$ uses
+rows through $B_1q$, and the remaining scored vectors after $O$
+use rows through $B_1 q\,2^{j/2}(k+1)$. This fixes $B_1$ before
+the radial parameters. Assign tuple $g_\nu'$ to the interleaved
+rows of the corresponding factor. By \eqref{mixed:effects} the
+compression through $OF$ is exactly $B^p$.
+
+As in Lemma~\ref{finiteupper:paths}, eliminate column $i$ from
+bottom to top by adjacent rotations in rows $u-1,u$ with $u>i$,
+using only $u\le B_1(q+i)$. Schedule the rotation at
+\[
+                    t(i,u)=B_1q+(B_1+2)i-u+1 .
+\]
+Layers are finite since $t(i,u)\ge2i+1$. Ties and reversals
+between columns involve only disjoint pairs as in that lemma.
+Write $G_m$ for layer $m$ and $W_m'=G_m\cdots G_1$, $W_0'=I$.
+By time $L_i$ all eliminations through column $i$ have occurred
+and later rotations fix row $i$. Thus $W_m'O e_i$ is a signed
+coordinate at $i$ for $m\ge L_i$. This follows already by using
+a finite column list containing all operations through $L_i$.
+Undoing later rotations in that finite elimination leaves the
+first $i$ rows fixed.
+
+At level $m$ delete the first $d(m)=\#\{i:L_i<m\}$ rows, writing
+$u'=u-d(m)$ on the remaining rows. A vector supported through
+row $p$ is sent by $W_m'$ on remaining rows into
+\begin{equation}\label{mixed:recenter}
+                              u'\le C_{B_1}(p+q).
+\end{equation}
+Indeed to reach $u>p$, a sequence of entries must first cross
+each intervening pair in increasing time order. At successive
+first crossings the column indices strictly increase by the layer
+formula. Thus the final crossing uses a column numbered at least
+$u-p$, giving $m\ge B_1q+(B_1+1)u-(B_1+2)p+1$.
+Subtract the number of ended rows to get \eqref{mixed:recenter}.
+
+\subsection{Simultaneous motions}
+
+Take the direct sum of the finite $J_{a,i}$ over $i$. Embed each
+input into its own normalized evaluation vector. Add the infinite
+uncorrected $J_a$ tensored with the identity on
+$\mathcal D=(\operatorname{ran}O)^\perp$, with zero input there.
+At each radial level $m$ and each angular index the active input
+indices have $L_i\ge m$. Change their coordinates together with
+the extra copy of $\mathcal D$ by
+\[
+                   (x,w)\longmapsto W_m'(Ox+w),
+                       \qquad w\in\mathcal D .
+\]
+Here $x$ vanishes on ended indices. This map is unitary onto the
+remaining rows, because the removed columns have already been
+isolated at the deleted rows. Denote the conjugated matrices by
+$J_a'$ and the resulting common input isometry by $Q$.
+At level zero the only polynomial per input is the constant,
+so the output is $OF$. Put the assigned tuples there and zero
+elsewhere to obtain $Q^*D_p'Q=B^p$.
+
+At a fixed level the uncorrected recurrence coefficients are scalar
+on row indices, so these blocks are unchanged. Across consecutive
+levels the coefficients are scalar on continuing indices and hence
+become scalar multiples of restrictions of $G_{m+1}$, since any
+lost index was already isolated at $m$. The boundary corrections
+are confined to that same isolated index. Thus the displacement of
+$m$ and every angular label is at most one and that of $u'$ is at
+most two, allowing for the change in $d(m)$. Put
+\[
+             S_a=\eta^2(J_a')^2,\qquad
+    S_a Q=Q K_{\sigma_a}|_H,\qquad 0\le S_a\le4\eta^2 I .
+\]
+The intertwining follows from \eqref{mixed:node}, and the square
+at most doubles the displacement. No global commutation of these
+operators is used.
+
+\subsection{Exponential bounds in the moving coordinates}
+
+For each $z\in\mathcal Z$ and $y=u'/q$ we claim
+\begin{align}
+ |(Qz)_{u',m,\ell,\nu}|
+ &\le C\|z\| \exp[-c(H'+y^{2/3}(H')^{1/3}+\ell)],\nonumber\\
+ H'&=(1+m+y)^{1/h} . \label{mixed:tail}
+\end{align}
+In the row $u=u'+d(m)$ of $W_m'O$ any contributing input $i$
+has $m\le L_i$ and $u'\le C(i+q)$ by \eqref{mixed:recenter}.
+Hence $R+i^{1/h}\ge c H'$ by \eqref{mixed:weyl}.
+The constant term of the polynomial \eqref{mixed:ball} contributes
+only for $\ell=0$. There the row acting on $Fz$ vanishes unless
+$u'\le C q$, and its coefficient $p_m$ gives the stated bound.
+Ended columns vanish in this row, so cancellations on the whole
+input list apply exactly.
+
+For each remaining monomial let $b'=|\mathbf a|$ and
+$s=s_{\mathbf a}$. When $y$ is large take $s_j\le s<2s_j$ and
+$K_j=\lfloor c_2 y\,2^{-j/2}\rfloor$ for a sufficiently small
+fixed $c_2>0$. Replace $e^{-s\lambda}$ by
+\[
+ e^{-3s_j\lambda/2}
+          \sum_{k=0}^{K_j-1}\frac{(-(s-3s_j/2)\lambda)^k}{k!}.
+\]
+After multiplication by $F_i z_i$ each included term vanishes
+against this row, since its recentered support is bounded by
+$C q(1+2^{j/2} K_j)<u'$ by the score bounds and
+\eqref{mixed:recenter}. An empty sum is allowed. The error is
+bounded by
+\[
+   2^{-K_j}e^{-3s_j\lambda/2+2|s-3s_j/2|\lambda}
+                      \le 2^{-K_j} e^{-s\lambda/4}
+\]
+by the exponential series. Since $s_j$ is comparable to $b'$ we
+have $2^{-K_j}\le 2e^{-c_3 y/\sqrt{b'}}$. For bounded $y$ use the
+zero approximation and a larger constant. Sum absolute errors
+at fixed degree for each input before taking its norm. By
+\eqref{mixed:coeff}, the degree-$b'$ contribution against the
+unit-bounded row is at most
+\[
+        C\|z\|\exp[-c_4(y/\sqrt{b'}+b'H')].
+\]
+Use half the exponent in
+$y/\sqrt{b'}+b'H'\ge c\,y^{2/3}(H')^{1/3}$, obtained by
+minimizing over $b'>0$, and sum the other half geometrically
+from $b'\ge\max(1,\ell)$. This proves \eqref{mixed:tail}.
+
+\section{Putting the radial and row indices in the lattice}
+
+\begin{lemma}[Placement of two indices]\label{mixed:fold}
+For every integer $h\ge1$ there is a map
+$\Phi_h:\mathbb N_0^2\to\mathbb N_0^{h+1}$ with uniformly bounded
+fibers, uniformly bounded displacement on neighbors and
+\[
+     \|\Phi_h(u,m)\|_\infty\le C_h(s+u^{2/3}s^{1/3}),
+                     \qquad s=(1+m+u)^{1/h}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $h=1$ use the identity. For $h\ge2$ put $p=1+m+u$,
+$w=\lfloor p^{(h-1)/h}\rfloor$ and
+$a_j=\lceil j^{h/(h-1)}\rceil$. Thus $a_w\le p<a_{w+1}$.
+Use $Z(p)=p-a_w$ at even $w$ and $Z(p)=a_{w+1}-p$ at odd $w$.
+The interval length is $O_h(s)$ and successive lengths differ
+by $O_h(1)$ by the bounded second derivative of the defining power
+on $[1,\infty)$. Hence $Z$ has bounded increments. We will also
+use an injective map $\Gamma_k$ from positive integers into
+$\mathbb N_0^k$ with bounded increments and radius $O_k(p^{1/k})$.
+Start with the identity for $k=1$. The same interval construction
+with $h=k$ gives $\Gamma_k(p)=(\Gamma_{k-1}(w), Z(p))$ since
+$Z$ is injective on each interval.
+
+Let $X(t)$ be linear between successive integers, zero at even
+integers and equal to $j^2$ at odd integers $j$. On each branch
+$|X'|\asymp (1+t)^2$ and $X\le|X'|$. Take $t=u/s$ for $u\le s$
+and $t=(u/s)^{1/3}$ otherwise. Set
+\[
+        \Phi_h(u,m)=\big(\lfloor s X(t)\rfloor,\,
+              \Gamma_{h-1}(w),\,\lfloor st+Z(p)\rfloor\big).
+\]
+The radius bound follows from $s(1+t)^2\le C(s+u^{2/3}s^{1/3})$.
+Regard $p,u$ as independent variables with $0\le u\le p$.
+For $t\le1$ both $sX(t)$ and $st$ equal $u$. For $t>1$ their
+$u$-derivatives at fixed $p$ are $X'(t)/(3t^2)$ and $1/(3t^2)$,
+bounded with the first bounded away from zero in modulus on
+each branch. Their derivatives in $p$ at fixed $u$ are
+\[
+          \frac{X(t)-t X'(t)/3}{h s^{h-1}},
+          \qquad \frac{2t}{3h s^{h-1}} .
+\]
+These are bounded since $t\le s^{(h-1)/3}$. Continuity between
+branches gives bounded increments, changing $p$ before increasing
+$u$ when needed.
+
+Fix an output. The middle coordinates fix $w$, so with
+$s_*=a_w^{1/h}$ we have $s\asymp_h s_*$ and variation of $s$
+at most $O_h(s_*^{2-h})$. The last coordinate fixes $st$ up
+to $O_h(s_*)$. Thus the variation in $t$ is bounded by
+$O_h(1+s_*^{(h-1)/3+1-h})$, so only boundedly many branches
+arise. For two preimages on one branch, the first coordinate
+and $X\le|X'|$ give
+\begin{align*}
+ |t_1-t_2|&\le(1+|s_1-s_2|)/s_*,\\
+ |s_1t_1-s_2t_2|
+ &\le C_h+C_h(1+s_*^{(h-1)/3})s_*^{1-h}|p_1-p_2|.
+\end{align*}
+On the fixed interval of $Z$ we have
+$|Z(p_1)-Z(p_2)|=|p_1-p_2|$, bounded by one plus the last
+difference. The coefficient of $|p_1-p_2|$ tends to zero,
+so only boundedly many integer $p$ occur, also for bounded $w$.
+At fixed $p$ the lower derivative bound in $u$ now bounds the
+number of preimages per branch.
+\end{proof}
+
+Apply $\Phi_h$ to $(\lfloor(u'-1)/q\rfloor,m)$ and append the
+$r-1$ angular labels $\ell_r,\ldots,\ell_2$. This uses exactly
+$r+h$ integer coordinates, with multiplicity $O(q)$ including
+the possible two angular functions at a label. Displacement is
+uniformly bounded by the lemma and the bounds for $S_a$.
+The raw radius is at most a constant times
+$H'+y^{2/3}(H')^{1/3}+\ell$ in \eqref{mixed:tail}.
+Divide all coordinates by a fixed large integer $M_0$, take
+floors and translate the first coordinate by one to avoid the
+root. Then all high motions connect equal or neighboring cells
+and the cell multiplicity is $O(q M_0^{r+h})$, polynomial in $R$.
+Choose $M_0$ sufficiently large that \eqref{mixed:mass} uses at
+most half the decay exponent in \eqref{mixed:tail}. Taking cell
+norms gives a bound $C\sqrt q\,\|z\|$ after division by square
+root of the cell mass. The rapid tails of $\mathcal Z$ prove
+\eqref{mixed:need}. Simultaneous completion and the adjoint
+products at the listed times finish Theorem~\ref{mixed:upper}.
+
+Can the last coordinate in the five-reading bound be necessary
+in dimension four? For $r\ge3$ the answer is yes, even for one
+fixed metric and one band chosen before the times. The construction
+starts with a sphere. Readers interested in the dimension argument
+can take Lemma~\ref{product:sphere} as input and proceed directly
+to Chapter~\ref{ch:mixedlower}.

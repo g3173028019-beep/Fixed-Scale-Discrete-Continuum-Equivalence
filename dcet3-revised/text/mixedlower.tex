@@ -1,0 +1,940 @@
+\chapter{One more eigenline on a product of spheres}\label{ch:mixedlower}
+
+On one fixed four-manifold, two consecutive spectral bands embed
+the same points and reach the same leading fraction of the spectrum
+through pairs. Yet adding a single eigenline can increase the
+required number of coordinates at five readings and makes it
+infinite at six. Theorem~\ref{mixedlower:profiles} gives the two
+profiles side by side.
+
+The fifth reading tests a whole space of products at once. We build
+that space from actual waiting times. Its dimension, multiplied by
+the number of distinct short time sums, gives a lower bound on the
+number of sites in a ball.
+
+Use the complete band protocol of Chapter~\ref{ch:orders}. Thus
+there is a common unital band isometry, the site marks are bounded,
+and each listed time has a reversible stationary step with the full
+upper cutoff. All nonempty ordered compositions are allowed between
+readings. The hidden steps need not commute. For a finite nonempty
+list of positive times write \(r\) for the dimension of its rational
+span and \(B_D(o)\) for the ball of radius \(D\) in the union of
+the support graphs. The minimum \(n_5\) below concerns all words
+through five readings, at prescribed positive separation and with
+a common finite jump bound.
+
+\begin{theorem}[One fixed four-dimensional example]\label{mixedlower:lower}
+There is a smooth metric on \(S^2\times S^2\) with a complete
+embedding band of dimension seventeen which attains the five-reading
+upper bound of Theorem~\ref{mixed:upper} at every rank except
+possibly two. Thus \(n_5=2\) at rank one and \(n_5=r+2\) at ranks
+\(r\ge3\). At rank two, \(3\le n_5\le4\).
+For any comparison and every fixed site \(o\), the following lower
+bounds hold.
+\begin{enumerate}
+\item If \(r\ge3\), then
+      \(\limsup_{D\to\infty}|B_D(o)|/D^{r+1}=\infty\).
+\item If \(r=2\), then \(|B_D(o)|\ge cD^3\) at unbounded radii.
+\item If \(r=1\), then \(|B_D(o)|\ge cD^{5/3}\) at every sufficiently
+      large radius.
+\end{enumerate}
+With six observations the same band forces
+\(|B_D(o)|\ge 1+2^{D-1}\) for every integer \(D\ge1\), even at one positive
+time.
+\end{theorem}
+
+The rank-two entry gives bounds. It leaves open whether three
+coordinates suffice. The same smooth example serves all lists,
+with the comparison allowed to depend on the list.
+
+\section{The product and the additional eigenline}
+
+Let \(\Sigma\) be the sphere of Lemma~\ref{product:sphere}.
+Use probability volume. Write \(\mathcal E\) for the even sector
+under the antipodal involution, \(\mathcal E_+\) for its mean-zero
+part, and \(\mathcal F\) for the first odd triple. Let \(f\) be the
+normalized first odd eigenfunction and \(g\) the normalized first
+positive even eigenfunction. Denote the simple even spectrum and
+its orthonormal eigenfunctions by \((\lambda_i,\phi_i)\), starting
+at \((0,1)\). The quantitative inputs are the bounds of
+\eqref{product:gaps} on the gaps and on the coefficients of \(f^2\),
+and the high-energy tests \eqref{product:windows} for multiplication
+by \(g\).
+
+On the product take the generator
+\[
+         L=L_1\otimes I+I\otimes L_2,\qquad
+             L_1=L_\Sigma,\qquad L_2=\sigma L_\Sigma ,
+\]
+scaling the second metric by \(1/\sigma\) for
+\(1<\sigma<1.01\). We can fix \(\sigma\) so that the even-even
+energies \(\lambda_i+\sigma\lambda_j\) are distinct and any two
+of them through \(X\ge2\) differ by at least
+\begin{equation}\label{mixedlower:spacing}
+                         e^{-C\log^2(2+X)} .
+\end{equation}
+Indeed coincidences of distinct pairs exclude a countable set.
+For a dyadic \(X\), two pairs with different second indices exclude
+an interval of length at most
+\(2e^{-(A-C_0)\log^2(2+X)}\) when testing a gap threshold with
+exponent \(A\). This follows by dividing by the second eigenvalue
+difference, using \eqref{product:gaps}. Equal second indices
+require only that same sphere bound. There are \(O(X^4)\) pairs
+of pairs by the surface Weyl count. For large \(A\) the lengths
+are summable over dyadic \(X\). Almost every \(\sigma\) works for
+all high dyadic scales, and enlarging \(C\) covers the remaining
+scales and intermediate \(X\).
+
+Put \(V_0=\mathbb R1\oplus\mathcal F\). The band through energy
+five is \(V_5=V_0\otimes V_0\). The very next line is \(g\otimes1\),
+so the new complete band is
+\begin{equation}\label{mixedlower:band}
+              V_*=V_5\oplus\mathbb R(g\otimes1).
+\end{equation}
+Indeed the odd energies near two add to less than five, the next
+even cluster is near six, and the first positive even line on the
+second factor has strictly higher energy than on the first.
+The cluster bounds in Lemma~\ref{product:sphere} exclude any other
+intermediate excitation. Each triple embeds its sphere, so both
+bands embed the product.
+
+Write \(\mathcal P=W_2\) for the reached pair space in
+\eqref{orders:halves}. Already for \(V_5\) it contains
+\(\mathcal E\otimes\mathcal E\). Indeed the square
+\((f\otimes f)^2\) has nonzero coefficient on every even-even line
+by \eqref{product:gaps}. The positive powers of any one heat step
+extract each energy in closed span, and \eqref{mixedlower:spacing}
+makes the projection within this sector one-dimensional. The
+remaining pair directions for \(V_5\) lie in strips with one
+factor in a fixed finite spectral prefix, by parity and the
+definition of \(V_0\). Products involving the new letter also have
+this property, since it is constant on the second factor. The
+strips are heat invariant and have dimension \(O(X)\) through
+energy \(X\). The even-even sector is the heat space of the smooth
+quotient by both independent antipodal involutions, of Riemannian
+volume one quarter of the original volume. By the Weyl law and
+simplicity on that sector, both the dimension and the distinct-energy
+count of the pair space through \(X\) are asymptotic to one quarter
+of the ambient eigenvalue count, for either band.
+
+We use the particular input
+\[
+       z_0=(f^2-1)\otimes(f^2-1)
+          =(f\otimes f)^2-(f\otimes1)^2-(1\otimes f)^2+1 .
+\]
+It lies in \(\mathcal E_+\otimes\mathcal E_+\), avoiding constants
+in either factor. Its four summands are genuine products of band
+letters. The additional letter \(g\otimes1\) lets the fifth reading
+test multiplication on this entire input sector, because the
+output stays in \(\mathcal E\otimes\mathcal E\subseteq\mathcal P\).
+
+\section{Interpolation without a uniform mean spacing}
+
+At every large energy scale \(E\) there are \(N_E\asymp E^2\)
+positive-in-both-factors even-even energies in \([E,2E]\).
+The Weyl remainder on a closed four-dimensional manifold
+\cite{finHormander} is
+\(O(X^{3/2})\) in the energy variable. On the quotient above
+this gives at most
+\begin{equation}\label{mixedlower:localcount}
+                   C(E|I|+E^{3/2})
+\end{equation}
+energies in any interval \(I\subset[E,2E]\). Omitting the two
+constant strips removes only \(O(E)\) energies. The coefficient
+of \(z_0\) at every remaining energy has modulus at least
+\(e^{-C\log^2 E}\) by the two sphere bounds.
+
+\begin{lemma}[A conditioned exponential matrix]\label{mixedlower:interp}
+For each \(2\le k\le N_E\) one can choose \(k\) of these energies
+\(\xi_i\) such that for any \(k\) times \(s_j\in[T,2T]\) separated
+by at least \(cT/k\), with \(TE\ge c_0 k\), the matrix
+\[
+                       A=(e^{-s_j\xi_i})_{i,j=1}^k
+\]
+has \(\|A^{-1}\|\le e^{C(TE+k)}\). Here \(c,c_0>0\) are fixed
+and the constant can depend on them and the chosen metric.
+\end{lemma}
+
+\begin{proof}
+Select every \(\lfloor N_E/k\rfloor\)-th energy in order, starting
+with the first and taking \(k\). For a selected \(\xi_i\), the
+number of other selected energies within \(uE\), \(0<u\le1\),
+is at most \(C k(u+E^{-1/2})\) by \eqref{mixedlower:localcount}.
+Indeed on either side the original neighbor count is divided by
+at least the index stride. No other energy occurs for
+\(u<e^{-C'\log^2 E}\) by \eqref{mixedlower:spacing}. Integrating
+the count against \(du/u\) gives
+\begin{equation}\label{mixedlower:loggaps}
+      \sum_{j\ne i}\log\frac E{|\xi_i-\xi_j|}
+            \le C k(1+E^{-1/2}\log^2 E)\le C'k .
+\end{equation}
+This estimates the product of the gaps at a node, even if some
+individual gaps are much smaller than \(E/k\).
+
+For two lists of \(n\) distinct real numbers set
+\[
+  D_n(x,y)=\frac{\det(e^{x_i y_j})\prod_{j=0}^{n-1}j!}
+                     {\Delta(x)\Delta(y)},\qquad
+        \Delta(x)=\prod_{i<j}(x_j-x_i).
+\]
+The expression is symmetric in each list and under their exchange.
+For increasing \(y\) it satisfies the recursion
+\begin{equation}\label{mixedlower:recursion}
+ D_n(x,y)=\int e^{x_n(\sum y_i-\sum z_i)}
+       D_{n-1}(x_{<n},z)\,
+                   \frac{(n-1)!\Delta(z)}{\Delta(y)}\,dz ,
+\end{equation}
+on \(\prod_{j=1}^{n-1}[y_j,y_{j+1}]\). To see this, factor
+\(e^{x_n y_j}\) out of each column and take consecutive column
+differences from right to left. Expand in the last row. The
+differences in row \(i<n\) are integrals of
+\((x_i-x_n)e^{(x_i-x_n)z_j}\). The signs cancel those from
+\(\prod_{i<n}(x_i-x_n)\), giving \eqref{mixedlower:recursion}.
+The density integrates to one. Integrating the columns of the
+Vandermonde determinant of \(z\) gives consecutive differences
+of powers of the \(y_j\)'s divided by their degrees, with
+determinant \(\Delta(y)/(n-1)!\).
+
+In particular \(D_n>0\). As \(\sum y_i-\sum z_i\) is between
+\(y_1\) and \(y_n\), iteration bounds the change of \(\log D_n\)
+under \(x\mapsto x'\) by
+\(\max_j|y_j|\sum_i|x_i-x'_i|\). By symmetry the corresponding
+bound holds for changes of \(y\). In \eqref{mixedlower:recursion}
+place any omitted \(x\)-entry last. The interlacing \(z\) is
+within \(\ell^1\) distance at most \(y_n-y_1\) of the list omitting
+any one \(y\)-entry, by comparing the endpoints of each interval.
+For \(x_j=-s_j\), \(y_i=\xi_i\), it follows that the ratio of any
+deleted-row and deleted-column \(D_{k-1}\) to \(D_k\) is at most
+\(e^{C TE}\).
+
+Restore the Vandermonde and factorial factors. At the \(j\)-th
+ordered time the product of time gaps is at least
+\((cT/k)^{k-1}(j-1)!(k-j)!\). By \eqref{mixedlower:loggaps}
+the energy product is at least \(E^{k-1}e^{-Ck}\). Each inverse
+entry by cofactors is therefore bounded by
+\[
+       e^{C(TE+k)}
+          \binom{k-1}{j-1}\left(\frac{k}{cTE}\right)^{k-1}.
+\]
+Since \(TE\ge c_0 k\), the remaining exponential factors and the
+matrix size can be absorbed into the stated bound.
+\end{proof}
+
+\section{How many usable inputs do the time sums give?}
+
+Write \(\mathcal S\) for the nonempty sums of the listed times
+with nonnegative integer coefficients, and \(K_s=e^{-sL}\).
+The following property of a subspace \(W\) at parameter \(R\)
+will suffice. It lies in \(\mathcal E_+\otimes\mathcal E_+\) and
+each of its unit vectors has an expansion
+\begin{equation}\label{mixedlower:input}
+ \begin{aligned}
+     v&=\sum_\nu d_\nu K_{s_\nu} z_0,\qquad
+           s_\nu\in\mathcal S,\quad s_\nu\ge1,\quad
+           \sum_\nu |d_\nu|\le e^{C R},\\
+     \|\mathbf1_{(R^2,\infty)}(L)v\|&\le e^{-R^2+C'R}.
+ \end{aligned}
+\end{equation}
+The second inequality follows from the first. The constants must
+be common to the entire unit sphere and the unbounded sequence
+of parameters in use.
+
+\begin{lemma}[Combining energy scales]\label{mixedlower:scales}
+Let \(R\) be a large integer. Suppose there are \(b_R\) scales
+\(E\in[C_0\sqrt R,R]\), successive ratios at least \(B_0\).
+At each scale assume \(R\) distinct times in
+\(\mathcal S\cap[T_E,2T_E]\), \(T_E=R/E\), with gaps at least
+\(c_1 T_E/R\). For sufficiently large fixed \(C_0,B_0\)
+depending on the metric and \(c_1>0\), there is a space satisfying
+\eqref{mixedlower:input} with dimension at least \(R b_R/2\).
+\end{lemma}
+
+\begin{proof}
+At each scale choose \(R\) energies by Lemma~\ref{mixedlower:interp},
+possible by taking \(C_0\) large. The unweighted diagonal block of
+the evaluation matrix has least singular value at least \(e^{-C R}\),
+with \(C\) independent of the scales. For a coefficient vector
+at this scale impose
+\[
+          \sum_\nu d_\nu s_\nu^j=0,\qquad
+                   0\le j<h=\lfloor R/2\rfloor .
+\]
+For unit coefficient norm, the values of
+\(\sum_\nu d_\nu e^{-s_\nu\lambda}\) at energies selected on a
+smaller scale are bounded by
+\(\sqrt R(4R/B_0)^h/h!\) by Taylor's theorem. On a larger scale
+they are at most \(\sqrt R e^{-B_0R}\). Choose \(B_0>2\) so
+large that both bounds are at most \(e^{-(C+3)R}\), using
+\(h!\ge(h/e)^h\). Since \(b_R=O(\log R)\), the off-diagonal
+blocks together have norm at most \(e^{-CR}/2\) on the direct
+sum of these coefficient spaces. The unweighted lower singular
+bound is therefore at least \(e^{-CR}/2\).
+Multiplication of the output rows by the coefficients of \(z_0\)
+costs at most \(e^{C'\log^2 R}\) in the inverse estimate. The
+selected energy vectors are orthonormal, so the range of the
+actual heat combinations has the claimed dimension. Conversion
+to coefficient one-norm costs at most \(\sqrt{R b_R}\), proving
+\eqref{mixedlower:input}.
+\end{proof}
+
+For \(r\ge3\) the required number of scales can grow arbitrarily
+slowly. The next argument avoids any restriction on rational
+approximation of the given times.
+
+\begin{lemma}[Sums of three independent times]\label{mixedlower:mesh}
+Take three rationally independent positive times \(t_0,t_1,t_2\).
+Put \(\alpha=t_1/t_0\), \(\beta=t_2/t_0\) and
+\[
+ \delta(H)=\min_{1\le h\le H}
+        \max(\|h\alpha\|_{\mathbb R/\mathbb Z},
+             \|h\beta\|_{\mathbb R/\mathbb Z})
+\]
+for integral \(H\). Then \(\limsup_H H\delta(H)=\infty\).
+When \(T\delta(H)\) exceeds a sufficiently large list-dependent
+constant, every point of \([T,2T]\) is within \(C/H\) of a
+nonnegative sum of these times.
+\end{lemma}
+
+\begin{proof}
+Let \(q_j\) be the positive indices of strict improvements of the
+running minimum, and \(v_j=(q_j,p_j,s_j)\) the corresponding
+vectors using nearest integers to \(q_j\alpha,q_j\beta\).
+There are infinitely many improvements by the pigeonhole principle
+on the two-torus. Consecutive \(v_j\) are independent since their
+first coordinates increase and their errors decrease. A bound
+on \(H\delta(H)\) at \(H=q_{j+1}-1\) would bound the error at
+\(q_j\) by \(C/q_{j+1}\). Subtracting multiples of the first column
+in the determinant of three successive rows then gives
+\[
+       |\det(v_{j-1},v_j,v_{j+1})|\le 6 C^2/q_j .
+\]
+This integer would eventually be zero. Consecutive independence
+would put all late vectors in one fixed rational plane, hence also
+their normalized limit \((1,\alpha,\beta)\), a contradiction.
+
+For the covering assertion take \(H\ge10\), \(m=\lfloor H/3\rfloor\)
+and write
+\[
+   K_m(x)=\left|\sum_{j=0}^{m-1}e^{2\pi\mathrm i j x}\right|^4,
+   \qquad
+   P_H(x)=(B/m^2-1+\cos(2\pi x))K_m(x).
+\]
+For \(|x|\le1/2\), \(K_m\le C\min(m^4,|x|^{-4})\) and
+\(K_m\ge c m^4\) for \(|x|\le1/(4m)\), by the sine formula.
+Thus \(\int K_m\asymp m^3\) and
+\(\int(1-\cos(2\pi x))K_m(x)\,dx\le C m\). Choose \(B\) fixed
+and large. Then \(P_H\) has degree at most \(H\), mean at least
+\(c_B m>0\) and all Fourier coefficients bounded by \(C_B m\).
+It is nonpositive outside distance \(C_0/H\) of the integers.
+
+Average \(P_H(n_1\alpha+n_2\beta-x)\), with each \(n_i\) the sum
+of two independent uniform integers in \(0,\ldots,M-1\), all four
+independent. A frequency \(h\ne0\) is multiplied by a factor of
+modulus at most
+\[
+           \prod_{\xi=\alpha,\beta}
+                   \min\{1,(2M\|h\xi\|_{\mathbb R/\mathbb Z})^{-2}\}.
+\]
+For \(0\le h\le H\) the points \((h\alpha,h\beta)\) are
+\(\delta(H)\)-separated in the sup metric on the torus.
+Use centered representatives, subdividing each signed half-axis
+into bins of length \(\delta(H)/2\) starting at zero. Each product
+cell contains at most one point, and for positive \(h\) at least
+one bin index is positive. Summing the display over positive \(h\)
+therefore costs at most
+\[
+       4\left[\left(1+\sum_{j\ge1}(Mj\delta(H))^{-2}\right)^2-1\right].
+\]
+The same holds for negative \(h\). For \(M\delta(H)\) sufficiently
+large the mean dominates, uniformly in \(x\). Thus the residues
+with \(0\le n_i\le 2M\) cover the circle to distance \(C_0/H\).
+Take \(M=\lfloor c_t T\rfloor\) with \(c_t\) so small that
+\(n_1t_1+n_2t_2\le T/2\). Approximate the target residue in units
+of \(t_0\), then add a nonnegative integer multiple of \(t_0\).
+Enlarging constants covers bounded \(H\).
+\end{proof}
+
+\begin{proposition}[Dimension of the input space]\label{mixedlower:inputs}
+At unbounded \(R\), the space \(W\) in \eqref{mixedlower:input}
+can be chosen with dimension \(\ell\) satisfying
+\[
+ \begin{array}{c|ccc}
+     r & 1 &2 &r\ge3\\ \hline
+     \text{size of }\ell&
+       \ell\gtrsim R^{2/3}&\ell\gtrsim R&\ell/R\to\infty .
+ \end{array}
+\]
+For \(r=1\) the sequence may have bounded successive ratios.
+The same is true at \(r=2\) if the list includes two times of
+badly approximable ratio.
+\end{proposition}
+
+\begin{proof}
+For \(r\ge3\) take \(H\) from Lemma~\ref{mixedlower:mesh} along
+a sequence on which \(w=(H\delta(H))^{1/5}\to\infty\). Set
+\[
+      R=\lfloor H^2/w^4\rfloor,\qquad
+                  \sqrt R\,w^{1/4}\le E\le\sqrt R\, w .
+\]
+Since \(w\le H^{1/5}\), the scales lie in the range of
+Lemma~\ref{mixedlower:scales} eventually. We have
+\(T_E\delta(H)\gtrsim w^2\) and \(E/H\le1/w\), so the available
+mesh is \(o(1/E)=o(T_E/R)\) uniformly. In the middle half of
+\([T_E,2T_E]\) approximate \(R\) equally spaced times, obtaining
+the required separation with an absolute \(c_1>0\). Choose a
+geometric progression of scales of the fixed ratio \(B_0\).
+There are \(\gtrsim\log w\) of them, proving the last entry.
+
+For two independent times \(t_0,t_1\), take coprime approximants
+\(p/q\) to \(t_1/t_0\) with error at most \(q^{-2}\) and unbounded
+\(q\), as given by continued fractions. Put \(E=q\), \(T=c q\)
+with \(c>0\) small and fixed. Choose integer coefficients
+\[
+           T/(2t_i)\le n_i\le3T/(4t_i),\qquad i=0,1 .
+\]
+These sums lie in \([T,2T]\) and \(n_1\le q/4\). If two second
+coefficients differ, the rational residues differ by at least
+\(1/q\) modulo one and the approximation changes their difference
+by at most \(1/(4q)\). Equal second coefficients leave spacing
+at least \(t_0\). Thus there are \(\gtrsim q^2\) samples separated
+by \(\gtrsim1/q\). Use \(k=\lfloor c' q^2\rfloor\) of them and
+as many energies for small fixed \(c'>0\). With
+\(R=\lceil TE\rceil\asymp k\), Lemma~\ref{mixedlower:interp}
+and the coefficient bound for \(z_0\) give
+\eqref{mixedlower:input} on a space of dimension \(k\). Only one
+scale is needed. If the ratio is badly approximable, meaning
+\(\|n t_1/t_0\|_{\mathbb R/\mathbb Z}\ge c''/n\) for \(n\ge1\),
+the same spacing estimate works at every dyadic \(q\).
+
+Finally, for a single time \(t_0\) use dyadic \(E\),
+\(k=\lfloor c E^2\rfloor\) for small \(c>0\) and
+\(T=k\max(1,2t_0)\). Take \(k\) consecutive multiples of \(t_0\)
+inside \([T,2T]\). Lemma~\ref{mixedlower:interp} gives the required
+single-scale estimate with \(R=\lceil TE\rceil\asymp E^3\)
+and \(\ell=k\). Here \(R\) has bounded successive ratios.
+\end{proof}
+
+If the nonnegative sums cover the middle half of \([T,2T]\)
+to mesh \(O(T^{-1-\gamma})\) for some \(\gamma>0\) at all large
+\(T\), one obtains \(\ell\gtrsim R\log R\) at every large \(R\).
+Indeed choose powers of \(B_0\) between \(R^{\beta_-}\) and
+\(R^{\beta_+}\) with
+\(1/2<\beta_-<\beta_+<(1+\gamma)/(2+\gamma)\).
+Then \(R T_E^{-2-\gamma}=o(1)\), so the mesh is smaller than the
+sample spacing by a factor tending to zero.
+
+\section{A fifth multiplier and many independent translates}
+
+Let \(U:\mathcal P\to L^2(X,\pi)\) be the isometry provided by
+Proposition~\ref{orders:gram} for a comparison through five.
+For a unit \(v\) of \(W\) in \eqref{mixedlower:input} we have
+\[
+                           \|Uv\|_\infty\le e^{C_1 R}.
+\]
+Indeed, for a product of letters \(b_1 b_2\), the first step
+of an actual nonempty wait transports that product by
+\eqref{orders:transfer}. All further steps transport its image
+by \(P_t U=U K_t\). Thus \(UK_s z_0\) is an ordinary stochastic
+propagation of the corresponding four products of bounded site
+marks. Use this in \eqref{mixedlower:input}. It gives the supremum
+bound without an assumption on \(Uz_0\).
+
+Write \(b=g\otimes1\), \(\widehat b=Ub\). By the odd-order
+identity \eqref{orders:odd} and \(M_b W\subseteq\mathcal P\),
+\[
+                         U^* M_{\widehat b} U|_W=M_b|_W .
+\]
+For any fixed site \(o\), take \(D=\lceil A R\rceil\) with \(A\)
+a sufficiently large comparison-dependent constant. Put
+\begin{equation}\label{mixedlower:truncated}
+        Y=U^*\mathbf1_{B_D(o)} M_{\widehat b} U|_W,\qquad
+                         \|Y-M_b|_W\|\le e^{-cD}.
+\end{equation}
+To prove the estimate, one listed step \(P_t\) has an upper
+spectral gap off constants by the full cutoff and connectedness.
+For \(P'=(I+P_t)/2\) we have \(\rho=\|P'|_{1^\perp}\|<1\).
+Applying \(P'^D\) to \(\mathbf1_{\{o\}}/\pi_o\) shows that
+\(\pi(B_D(o)^c)\le \rho^{2D}/\pi_o\), since its support lies in
+the ball. The error norm is at most
+\(\|\widehat b\|_\infty e^{C_1R}\rho^D/\sqrt{\pi_o}\). This proves
+\eqref{mixedlower:truncated} on the entire unit sphere for large
+\(R\).
+
+\subsection{Separated output intervals}
+
+Let \(K_0>1\) denote the growth exponent of the stages in
+Lemma~\ref{product:sphere}. Choose the first stage
+\(B\ge\exp(\epsilon\sqrt R)\), with \(\epsilon>0\) fixed so small
+that \(10K_0^2\epsilon^2<c A/2\) in \eqref{mixedlower:truncated}.
+Then
+\[
+           \epsilon\sqrt R\le\log B\le K_0\epsilon\sqrt R
+\]
+eventually. With \(G_j\) and \(\delta\) from
+\eqref{product:windows}, put
+\[
+        Q_j=G_j\otimes\mathbf1_{[0,R^2]}(L_2)
+                       \quad\text{on }\mathcal E\otimes\mathcal E ,
+\]
+extended by zero on the rest of \(\mathcal P\). These contractions
+commute with the total energy projections. Their supports have
+disjoint ordered enclosing intervals in \([B^2/2,6B^2]\),
+since the original gaps are at least \(c'B^{3/2}\gg R^2\).
+
+For \(a_B=e^{-10\log^2 B}\) the maps \(Q_jY\) satisfy, on every
+unit vector \(v\in W\),
+\begin{equation}\label{mixedlower:condition}
+        c_2 a_B B^{-2-1/128}\le \|Q_jYv\|
+                         \le C_2 a_B B^{-2+1/128}.
+\end{equation}
+Indeed truncate \(v\) first to total energy through \(R^2\).
+By \eqref{mixedlower:input} its norm changes by at most
+\(e^{-R^2+C'R}\). Expand in an orthonormal eigenbasis on the
+second factor. Every first-factor coefficient lies in the
+positive even spectrum through \(R^2<B^\delta\), so
+\eqref{product:windows} applies. Orthogonality on the second
+factor gives the two bounds for the smooth multiplication of the
+truncated vector. Both the truncation error after multiplication
+and the error in \eqref{mixedlower:truncated} are negligible
+relative to the lower bound by the choice of \(\epsilon\).
+
+\subsection{Independence without a gap between time sums}
+
+\begin{lemma}[Variation of the coefficient direction]\label{mixedlower:variation}
+Let \(W\) be a finite-dimensional real space, \(Y:W\to\mathcal P\)
+linear, and let \(Q_j\) commute with the energy projections, with
+spectral supports in disjoint ordered bounded intervals. Suppose
+\(m\|v\|\le\|Q_jYv\|\le M\|v\|\) for all \(v\), \(0<m\le M\).
+For any \(J\) distinct nonnegative reals \(s_1,\ldots,s_J\)
+and any group of at least \(C J M/m\) intervals, the \(J\dim W\)
+columns of \(K_{s_i}Y\) on a basis of \(W\) are independent even
+after restriction to the union of that group. Here \(C\) is
+an absolute constant.
+\end{lemma}
+
+\begin{proof}
+A dependence gives
+\[
+              p(\lambda)=\sum_{i=1}^J e^{-s_i\lambda}v_i,
+                   \qquad E_\lambda Y p(\lambda)=0
+\]
+at each energy in the group, with some \(v_i\ne0\). A nontrivial
+real scalar combination of the \(J\) exponentials has at most
+\(J-1\) distinct real zeros. Divide by the first exponential
+and differentiate, then use Rolle's theorem and induction.
+In particular \(p\) is not identically zero and has at most \(J-1\)
+zeros, by applying a scalar functional.
+
+The directions \(p(\lambda)/\|p(\lambda)\|\) on any increasing
+finite list avoiding zeros have total angular variation at most
+\(\pi(J-1)\). A standard Gaussian linear functional has opposite
+signs on two unit vectors with probability their angle divided
+by \(\pi\), by rotation invariance in their plane, also for
+collinear vectors. Almost surely the resulting scalar combination
+is nonzero at all the sample points, so it changes sign at most
+\(J-1\) times. Taking expectations gives the bound.
+
+Discard intervals containing zeros. Sum the variations on all
+remaining intervals at their ordered spectral points. This is at
+most the variation on the combined list, so for \(C\) sufficiently
+large some interval has variation less than \(m/M\). Its support
+is nonempty by the lower estimate. Write \(\lambda_1<\cdots<\lambda_h\)
+for the energies in that interval and \(u_i\) for their unit
+directions. Since \(E_{\lambda_i}Q_jYu_i=0\), telescoping gives
+\[
+      Q_jYu_1=-\sum_{i=2}^h
+         \left(\sum_{k=i}^h E_{\lambda_k}\right)Q_jY(u_i-u_{i-1}).
+\]
+Each parenthesized orthogonal projection has norm at most one.
+The chord lengths are bounded by the angles. The right side has
+norm less than \(m\), contradicting the lower estimate.
+\end{proof}
+
+\begin{proof}[Five observations in Theorem~\ref{mixedlower:lower}]
+Take \(r\) rationally independent elements of the list. Their
+distinct nonnegative sums using at most \(D\) terms, including
+zero, number
+\[
+                           J=\binom{D+r}{r}.
+\]
+The \(Q_j\) in \eqref{mixedlower:condition} give at least
+\(c_3 B^{1/16}\) intervals with norm ratio at most \(C_3 B^{1/64}\).
+As \(J=O(R^r)\) and \(B\ge e^{\epsilon\sqrt R}\), the number
+of intervals suffices for Lemma~\ref{mixedlower:variation}. All
+\(J\ell\) columns lie in the image under \(U^*\) of the coordinate
+space of \(B_{2D}(o)\). Indeed \(K_t U^*=U^*P_t\) by reversibility
+of each listed step. Starting in the ball of radius \(D\) in
+\eqref{mixedlower:truncated}, take any one product realizing each
+sum. Each such product enlarges support by at most \(D\).
+Consequently
+\begin{equation}\label{mixedlower:rank}
+                        |B_{2D}(o)|\ge \binom{D+r}{r}\ell .
+\end{equation}
+If a ball is infinite the stated volume conclusion already holds.
+Otherwise Proposition~\ref{mixedlower:inputs} proves the three
+growth assertions. Bounded successive ratios of the chosen radii
+extend the corresponding power law to all large radii by monotonicity.
+In particular the cubic lower bound holds at all large radii for
+a badly approximable pair. Under the stronger mesh hypothesis
+following that proposition the bound is \(cD^{r+1}\log D\) at
+every large radius.
+
+Separation and bounded jumps in \(\mathbb R^n\) give
+\(|B_D(o)|\le C(1+D)^n\) by packing. Thus \(n\ge2\) at \(r=1\),
+\(n\ge3\) at \(r=2\), and \(n\ge r+2\) at \(r\ge3\).
+The upper bounds follow from Theorem~\ref{mixed:upper}.
+\end{proof}
+
+\section{What the sixth observation forces}
+
+We first record a consequence of the same multiplication tests on
+the first sphere. Write
+\(\mathcal A_0=\bigcup_{t>0} e^{-tL_1}\mathcal E\).
+Then
+\begin{equation}\label{mixedlower:heat}
+                   u,gu\in\mathcal A_0
+                         \quad\Longrightarrow\quad u\in\mathbb R1 .
+\end{equation}
+Indeed subtract the mean of \(u\), permissible since \(g\) is
+itself an even eigenfunction. If the remainder is nonzero, its
+truncation through \(B^\delta\) has norm bounded below for all
+large stages \(B\), with omitted norm \(O(e^{-cB^\delta})\).
+The lower bound in \eqref{product:windows} for the product of
+this truncation with \(g\) dominates that error multiplied by
+\(\|g\|_\infty\). Yet \(G_j(gu)\) for a heat vector \(gu\) has
+norm \(O(e^{-c'B^2})\) by the location of the support. This proves
+\eqref{mixedlower:heat}.
+
+\begin{proof}[Six observations in Theorem~\ref{mixedlower:lower}]
+Use the isometry of Proposition~\ref{orders:gram} at order six
+restricted to \(\mathcal E\otimes1\), identified with \(\mathcal E\).
+Write it as \(U_0\). This sector belongs to the pair space and
+is invariant under the letter \(b=g\otimes1\). Thus with one
+listed time \(t\) and \(K'=e^{-tL_1}\), \eqref{orders:transfer}
+gives
+\[
+        P_t U_0=U_0 K',\qquad
+        P_t M_{\widehat b} U_0=U_0 K'M_g .
+\]
+Let \(R_D\) be the image under \(U_0^*\) of the coordinate span
+of \(B_D(o)\). Taking adjoints yields
+\[
+                  K'R_D+M_g K'R_D\subseteq R_{D+1}.
+\]
+Both maps on the left are injective. For the second, the nonzero
+eigenfunction \(g\) is nonvanishing on a dense open set by unique
+continuation \cite{finAronszajn}, and heat vectors are continuous. The intersection
+has dimension at most one by \eqref{mixedlower:heat}. Hence
+\(\dim R_{D+1}\ge2\dim R_D-1\). The initial row has nonzero mean
+since \(U_0 1=1\). Its heat image and its product with \(g\)
+are independent, as otherwise \(g\) would be constant on a
+nonempty open set. Therefore \(\dim R_1\ge2\), giving
+\(|B_D(o)|\ge\dim R_D\ge1+2^{D-1}\) for every \(D\ge1\).
+\end{proof}
+
+\section{Two consecutive cutoffs}
+
+Let \(n_q(V)\) denote the least positive placement dimension for
+the complete band \(V\) through \(q\) readings. The subscript
+in \(V_5\) denotes the \emph{energy} cutoff five. It is independent
+of the number of readings.
+
+\begin{theorem}[Dimension profiles on one metric]\label{mixedlower:profiles}
+Use the metric and the two bands of \eqref{mixedlower:band}.
+For every prescribed finite nonempty time list of rational rank
+\(r\), at any fixed positive spacing, the following bounds hold.
+\[
+\begin{array}{c|cc}
+  q & V_5\ \text{(16 modes)} & V_*\ \text{(17 modes)}\\ \hline
+  4 & r\le n_4\le r+1 & r\le n_4\le r+1\\
+  5,\ r=1 & 2 & 2\\
+  5,\ r=2 & 3 & 3\le n_5\le4\\
+  5,\ r\ge3 & r+1 & r+2\\
+  6,\ 7 & 3r+1\le n_q<\infty & \infty\\
+  q\ge8 & \infty & \infty
+\end{array}
+\]
+At rank one both fourth-order minima are one. Each band reaches
+one quarter of the ambient Weyl count asymptotically through
+pairs, counting either distinct energies or dimensions.
+\end{theorem}
+
+\begin{proof}
+We combine the preceding argument with the two placement results
+of \cite[Chs.~35 and~50]{dcetV}. We detail the hypotheses behind
+the change of cutoff. The density calculation follows
+\eqref{mixedlower:band}. The \(V_*\) entries from five onward
+follow from Theorem~\ref{mixedlower:lower}. For both bands the
+single product \((f\otimes f)^2\) has coefficients of modulus
+at least \(e^{-C\log^2 E}\) at \(\gtrsim E^2\) distinct energies
+in \([E,2E]\). It violates \eqref{mixed:rearranged} for every
+\(n<r\), by taking the eigenletter \(f\otimes f\) in the
+definition of the weights. Theorems~\ref{mixed:tails}
+and~\ref{mixed:upper} give the fourth-order bounds.
+
+\emph{Five readings on the smaller band.}
+Its pair space is
+\[
+  \mathcal P_5=(\mathcal E\oplus\mathcal F)
+                 \otimes(\mathcal E\oplus\mathcal F).
+\]
+Parity gives inclusion from left to right. We already have the
+even-even sector. Products \(f^2\otimes h\), \(h\in\mathcal F\)
+an eigenletter, supply the entire strip
+\(\mathcal E\otimes\mathbb Rh\) by projection onto individual
+energies. Interchanging the factors and including the band gives
+equality. On either factor an odd letter exchanges parity, so its
+compression to \(\mathcal E\oplus\mathcal F\) has finite rank
+with smooth range. Each factor has linear spectral count.
+The tensor placement of \cite[Ch.~35, Lemma UT]{dcetV} uses
+one row coordinate per factor and \(r-1\) further coordinates
+for the independent waits. This gives \(r+1\) for \(r\ge2\).
+At rank one use Theorem~\ref{mixed:upper}.
+
+For the reverse inequality fix any integer \(k\ge1\) and one
+listed \(t\). The \(k\) inputs
+\[
+             f\otimes e^{-jtL_2} f^2,\qquad 1\le j\le k ,
+\]
+are independent by the Vandermonde determinant and
+\eqref{product:gaps}. They come from the pair
+\((f\otimes f)(1\otimes f)\) by propagation and scalar rescaling.
+Thus unit vectors of their span have bounded representatives
+with bound depending on \(k\). The middle letter \(f\otimes1\)
+takes \(f\otimes v\) to \(f^2\otimes v\) inside \(\mathcal P_5\).
+The truncation in \eqref{mixedlower:truncated} costs
+\(O_k(e^{-cD})\) on this span.
+
+Choose first-factor even energies in \([X,2X]\),
+\(X=D^{2r+6}\), separated by more than \(2D^2\).
+The surface Weyl remainder \(O(\sqrt X)\) on the antipodal
+quotient gives \(\gtrsim\sqrt X\) choices by greedy deletion.
+Combine each line with second-factor energies through \(D^2\).
+The resulting intervals are disjoint. On each, the untruncated
+map acts as a scalar times the projection of \(v\) through
+\(D^2\). The discarded tail is \(O_k(e^{-c'D^2})\) and the
+scalar has modulus at least \(e^{-C_r\log^2 D}\). Divide each
+output by that scalar, or equivalently apply the variation
+argument with a separate common scale on each interval.
+The normalized maps have singular values in \([1/2,2]\)
+for all large \(D\). Lemma~\ref{mixedlower:variation} with
+\(J=\binom{D+r}{r}\) gives
+\(\lvert B_{2D}(o)\rvert\ge kJ\) as before. Arbitrary \(k\)
+excludes growth \(O(D^r)\).
+
+\emph{Six and seven readings.}
+On each sphere the first three nonconstant letters are odd
+under an isometric involution. The parity placement
+\cite[Ch.~50, Theorem O4]{dcetV} gives a finite-dimensional
+model with full heat intertwining and full multiplier compression.
+It transports multiplication followed by a step exactly on
+\(\mathcal E\oplus\mathcal F\). This suffices for propagated
+triples and for one insertion between them. Tensor the two
+models. Each complementary block lies strictly below the
+energy-five cutoff in heat coordinates, since both factor
+cutoffs can be taken at five and the other step is contractive.
+The two first clusters add to less than five, so the complete
+band is exactly \(V_5\). Words on simple tensor letters factor
+with the same ordered waits. This proves finiteness through seven.
+
+For the lower bound we use the row growth estimate of
+\cite[Ch.~42, Theorem UC and Ch.~94, \S\S1--2]{dcetV},
+\[
+                    |B_D(o)|\gtrsim D^{3r+1/2}.
+\]
+Here \(J=\binom{D+r}{r}\) again counts nonnegative sums of
+length at most \(D\) in an independent sublist. The window
+argument of Chapter~\ref{ch:product} applies to the first odd
+letter \(f\) on inputs of either parity. Indeed \(f\) is Morse
+by closeness to a round linear coordinate, and the paired
+cutoffs are even, so the same scalar spectral windows act on
+the output parity. Thus \(u,fu\) in positive heat ranges force
+\(u\) constant, by the truncation proving \eqref{mixedlower:heat}.
+Triples span the full space since every odd function \(w\) has
+the form \(\sum_i f_i(w f_i/\sum_j f_j^2)\) with even coefficients
+for an odd embedding triple \((f_i)\). The denominator is bounded
+away from zero by separation of antipodes.
+
+In particular the six-reading isometry has full domain, with
+the multiplication identity on pair inputs. Write \(\mathcal O\)
+for the odd sector and project the site rows onto the successive
+spaces
+\[
+ \mathcal O\otimes\mathbb R f,\quad
+ \mathcal E\otimes\mathbb R f,\quad
+ \mathcal E\otimes\mathcal O,\quad
+ \mathcal E\otimes\mathcal E .
+\]
+The cited estimate starts with \(\gtrsim D^{1/2}J\) directions
+in the first projection at radius \(2D\), using the odd windows
+and the variation argument. The first and last transitions
+each multiply the count by \(J\). Indeed the maps \(K_s M_bK_t\),
+with \(s\) running over the \(J\) sums, land in the next
+projection by adjunction on that pair sector. Use \(b=f\otimes1\)
+and \(b=1\otimes f\), respectively. In a relation, cancel the
+least common heat. Its first term is then a product of \(f\)
+with an odd heat input lying after multiplication in a positive
+heat range. That input must vanish. Repeat in increasing order,
+testing on individual eigenlines of the unused factor. The
+middle transition loses no dimension since the second space is a
+projection of the third. This gives the stated growth at radius
+\(4D+2\), hence at least \(3r+1\) coordinates by packing.
+
+\emph{Eight readings.}
+Now \eqref{orders:transfer} holds on the full triple space.
+Projecting the rows onto \(L^2(\Sigma)\otimes1\), the same
+recurrence as for \(V_*\) at six applies with \(f\) in place
+of \(g\). The heat-product implication just proved bounds the
+intersection by one dimension. Thus \(|B_D(o)|\ge1+2^{D-1}\),
+excluding every finite placement.
+\end{proof}
+
+Both cutoffs already separate points. What changes at the next
+line is that multiplication by \(g\otimes1\) acts inside the
+large even-even pair sector. The sixth reading can therefore
+iterate this multiplication there, two readings earlier than
+the full triple-space argument on \(V_5\).
+
+\section{Restrictions on a possible three-dimensional model}
+
+Return to five readings at rank two. Suppose
+\(|B_D(o)|\le C(1+D)^3\) at some site. We give two consequences.
+The first rules out sparse spectral rows on the recovered pair space.
+The second restricts additional heat times obtainable by bounded
+operators of finite propagation, even with a finite-rank error.
+
+\begin{proposition}[Many energies on individual rows]\label{mixedlower:rows}
+Write \(h_x=U^*(\mathbf1_{\{x\}}/\sqrt{\pi_x})\). At unbounded
+radii \(R'\), at least \(c(R')^3\) sites of \(B_{R'}(o)\) have
+nonzero even-even row components at at least \(\exp(c\sqrt{R'})\)
+distinct energies in one common interval
+\[
+           [B^2/2,6B^2],\qquad
+             e^{c\sqrt{R'}}\le B\le e^{C'\sqrt{R'}} .
+\]
+One may restrict the sites to the annulus obtained by removing
+\(B_{\eta R'}(o)\) for sufficiently small fixed \(\eta>0\).
+\end{proposition}
+
+\begin{proof}
+Use the successful rank-two sequence of
+Proposition~\ref{mixedlower:inputs}, \(D=\lceil A R\rceil\),
+\(R'=2D\), and \(J=\binom{D+2}{2}\). Partition the ordered
+output intervals into consecutive groups of
+\(\lceil C_4 J B^{1/64}\rceil\) members, dropping any incomplete
+last group. There are \(G\gtrsim B^{3/64}/J\ge e^{c_4\sqrt D}\)
+groups. For sufficiently large \(C_4\), the \(J\ell\) translated
+columns remain independent on the even-even restrictions in every
+one of these groups by the proof of
+Lemma~\ref{mixedlower:variation}. Indeed all tests \(Q_j\) vanish
+off that sector. Hence at least \(J\ell\) different rows from the
+ball must have nonzero such restriction in each group.
+
+The total number of incidences is at least \(J\ell G\).
+There are at most \(C_5 D^3\) rows and \(J\ell\ge c_5 D^3\).
+At least \(J\ell/2\) rows must each meet at least
+\(J\ell G/(2C_5 D^3)\) groups, since the other rows can account
+for at most half the required total. Different groups have
+disjoint energies. This proves the claim, and the omitted inner
+ball has too few sites to change the order of the bound.
+\end{proof}
+
+\begin{proposition}[Additional times of finite propagation]\label{mixedlower:additional}
+Fix independent listed times \(t_1,t_2\). Let \(\mathcal T\)
+consist of all \(s\ge0\) for which a bounded operator \(A_s\) on
+the site space has finite propagation in the union graph and
+\[
+                         U^* A_s-K_s U^*
+\]
+has finite rank. Write \(l(s)\) for the least such propagation
+radius. There is an integer \(m\ge1\) such that
+\[
+ \mathbb Zt_1+\mathbb Zt_2
+     \ \subseteq\ \langle\mathcal T\rangle_{\mathbb Z}
+     \ \subseteq\ \tfrac1m(\mathbb Zt_1+\mathbb Zt_2).
+\]
+For \(s=a t_1+b t_2\in\mathcal T\) in these rational coordinates,
+\(|a|+|b|\le C l(s)\). Consequently the number of such times of
+cost at most \(D\) is comparable to \((1+D)^2\).
+\end{proposition}
+
+\begin{proof}
+Along the same rank-two sequence the space has \(\ell\ge c D\).
+For any fixed polynomial bound on \(J\), the columns of the
+translates \(K_sY\) are independent at \emph{any} \(J\) distinct
+nonnegative rates for large \(D\). This uses
+Lemma~\ref{mixedlower:variation} and \(B\ge e^{\epsilon\sqrt R}\).
+In particular no lower bound on the separation of the rates is
+required.
+
+Take a finite positive sublist \(F\subset\mathcal T\) including
+\(t_1,t_2\), and choose witnesses of minimal cost. The sum of the
+ranges of the errors \(U^* A_s-K_s U^*\), \(s\in F\), is a fixed
+finite-dimensional space \(E_F\). For any finite set \(T_D\) of
+distinct sums of cost at most \(D\), represented by words with all
+prefix sums also included, expanding the error at successive letters
+gives
+\[
+       K_s YW\subseteq U^*\ell^2(B_{2D}(o))
+                   +\sum_{u\in T_D}K_u E_F\qquad(s\in T_D).
+\]
+The initial columns before applying \(U^*\) are supported in
+\(B_D(o)\) by \eqref{mixedlower:truncated}, and the added
+propagation is at most \(D\). Thus for \(|T_D|\) polynomially
+bounded in \(D\),
+\[
+       (\ell-\dim E_F)|T_D|\le |B_{2D}(o)|,\qquad
+                             |T_D|\le C_6 D^2
+\]
+eventually along the sequence. Only the threshold depends on \(F\)
+and the polynomial bound, since eventually
+\(\ell-\dim E_F\ge cD/2\). A positive \(s\) of cost zero is
+impossible by testing its first \(\lfloor D^3\rfloor\) multiples.
+Thus we can take all sums of cost at most \(D\) in the fixed
+alphabet, numbering at most \((D+1)^{|F|}\).
+
+A third rationally independent time would already give order
+\(D^3\) sums. Hence every coordinate pair is rational. For each
+finite \(F\), the subgroup generated by its pairs contains
+\(\mathbb Z^2\) with finite index \(m_F\). In this finite quotient
+every coset has a representative given by a nonnegative sum
+from \(F\), since inverses are positive multiples. After fixing
+one representative per coset, add all nonnegative sums of
+\(t_1,t_2\) of length at most \(\lfloor D/2\rfloor\). For large
+\(D\) these have total cost at most \(D\), since the original
+operators have propagation at most one. Therefore
+\[
+                  m_F\binom{\lfloor D/2\rfloor+2}{2}\le C_6D^2 .
+\]
+This bounds \(m_F\) independently of the finite alphabet. Any
+finite set of cosets in the full group occurs in some such
+alphabet, so the full quotient is finite. Its order \(m\) gives
+the displayed lattice containment.
+
+Finally suppose \(|a|\ge|b|\) and \(s>0\). Test
+\[
+       i s+j t_2+h t_1,\qquad
+       0\le i\le D/(3l(s)),\quad 0\le j\le D/3,\quad
+       0\le h<\max(1,\lfloor |a|\rfloor)
+\]
+with integer coefficients. For large \(D\) these have cost at
+most \(D\), and are distinct since the first coordinate \(ia+h\)
+determines \(i,h\). Counting gives
+\(D^2\max(1,|a|)/l(s)\le C_7 D^2\).
+Interchanging the two axes handles \(|b|>|a|\). Counting lattice
+points in the resulting box gives the upper estimate on the
+number of times. Nonnegative sums of the original two times
+give the lower estimate.
+\end{proof}
+
+The last result restricts all additional finite-propagation
+operators simultaneously. It places no bound on their individual
+norms or error ranks. It does require an identity on the whole
+site space modulo finite rank. A compression identity only on the
+smooth image would not yield the propagation estimate in its proof.
+
+Throughout this chapter the time list was prescribed.
+Chapter~\ref{ch:closure} changes that quantifier. Its test asks
+whether some list of rank above a candidate dimension admits a
+model. The unresolved entry \(r=2,\ n_5(V_*)=3\) or \(4\) lies
+outside that regime.

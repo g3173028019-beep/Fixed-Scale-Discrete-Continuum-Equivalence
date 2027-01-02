@@ -1,0 +1,5 @@
+work/dcet2, placement P sections 1-3 and placement_transitive PT section 1. The strict exponent and critical logarithmic estimates use uniform balls. The transitive criterion treats equality separately.
+work/dcet2/placement_realizations PR sections 1-3. Hidden reversible factors force every larger intrinsic placement dimension while preserving complete bands and all observed words.
+work/dcet2/audit_placement AP section 4, recognition_placement RP sections 1-2 and work/dcet21/power_uniform PU sections 1-4. Smooth counts and two nets replace the weaker logarithmic estimates.
+work/dcet2/placement_anchored PA sections 1, 3-4, lead_spectral S section 3 and work/dcet21/power_uniform section 5. A monotone minorant of the dyadic growth factors handles irregular summable gains in the anchored argument.
+D/chain-cut sections 2, 5, 7. Simultaneous sums over local spans replace a single-scale estimate. The power-saving placement is shared by compact errors and triple products.

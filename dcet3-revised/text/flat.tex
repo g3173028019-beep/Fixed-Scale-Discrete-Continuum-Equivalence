@@ -1,0 +1,454 @@
+\chapter{Aspherical rigidity and flat attainment}\label{ch:flat}
+
+A geodesic can pass through points where the observations fail to
+supply coordinates. Its entire measured trajectory can nevertheless
+determine the state up to finitely many choices. We use this distinction
+to obtain a classification in every dimension.
+
+\begin{theorem}[Aspherical classification]\label{flat:main}
+Let \(M\) be a closed connected smooth Riemannian manifold of
+dimension \(d>0\), with a finite list of smooth real observations
+including \(1\). Suppose the gradient algebra has rank \(d\) at one
+point. If \(\beta<\infty\) in~\eqref{question:beta}, then
+\(\pi_1(M)\) contains a finite-index subgroup \(\mathbb Z^b\) for
+some \(b\le d\). If \(b=d\), the metric is flat.
+
+If \(M\) is aspherical, meaning its universal cover is contractible,
+then the following are equivalent.
+\begin{enumerate}
+\item \(\beta<\infty\).
+\item The metric is flat and every measured function has finite
+Laplace spectral support.
+\item On an infinite set of distinct gaps in a compact positive
+interval there is a finite-dimensional concentrated directed
+placement for all mixed words.
+\item On such a set there is a finite-dimensional reversible
+placement for all mixed words, without a concentration requirement.
+\end{enumerate}
+One may prescribe any such infinite set. In the finite case the
+directed minimum with concentration is \(d\) and the reversible
+minimum is \(d+1\). These minima then hold even on any nonempty
+subset of the interval. Both constructions allow the full cutoff
+for complete measured bands. For prescribed likelihoods the
+directed assertion includes zeros, while the reversible sufficiency
+assertion is for strictly positive likelihoods.
+\end{theorem}
+
+This removes the dimension restriction of
+Theorem~\ref{classification:main} in the aspherical class.
+The spectral qualification in item 2 is necessary even on a flat
+torus. The block from the constant already detects every nonzero
+energy component of each mark.
+
+Both manifolds in Example~\ref{flow:hidden} are aspherical.
+If we restore all eight first harmonics on the square four-torus,
+we recover the ordinary word minima \(4\) and \(5\) of
+Corollary~\ref{scope:torus}. On the product with the hyperbolic
+surface, \emph{any} list attaining full gradient rank somewhere
+rules out both finite-dimensional placements on an infinite
+schedule. The common one-dimensional realization used only the
+first cosine.
+
+\section{A torus of possible trajectories}
+
+Suppose \(\beta<\infty\). Theorem~\ref{bridge:main} gives spectral
+closure and finite geodesic trigonometry for every member of
+\(\mathcal A\). We use the analytic cover \(X\) and its finite group
+\(D\) from Theorem~\ref{regular:cover}. Let \(F\) be the finite
+tuple of Proposition~\ref{regular:tuple}, containing gradient
+coordinates \(u_1,\ldots,u_d\) and their Gram determinant \(a\).
+Call \(a>0\) the regular set. It is open and dense, and there each
+fiber of \(F\) is one free \(D\)-orbit.
+
+Work also on any connected finite Riemannian cover \(Y\to X\),
+including \(Y=X\), and pull back these data. Write \(SY\) for its
+unit tangent bundle, \(\pi_Y\) for projection and \(G^t\) for the
+geodesic flow. The number of states over a prescribed pair of jets
+\((F,\dot F)\) attained at a regular position is exactly
+\(N=|D|\deg(Y\to X)\). Indeed the position has this many choices
+and \(\dot u\) fixes the velocity there. The isometries on \(X\)
+and the covering maps ensure that all these choices give the same
+entire signal.
+
+Fix a regular \(x\in Y\) and a unit velocity \(v\) at \(x\), with
+\[
+ F(\pi_Y G^t(x,v))=\sum_{j=1}^k A_j e^{it\omega_j},
+ \qquad k\le K .
+\]
+Here the \(\omega_j\) are distinct, the vectors \(A_j\) nonzero,
+and \(K\) uniform. The closure of \((e^{it\omega_j})_j\) is a
+connected subtorus \(T\) of \((S^1)^k\). For \(z\in T\), consider all
+states giving the signal \(\sum_j z_j A_j e^{it\omega_j}\). There is
+at least one, by compactness and taking a limit of translates of
+\((x,v)\). Every such signal is regular at some time. Indeed its
+\(a\)-component still has a nonzero coefficient since \(a(x)>0\).
+The count at a regular time, followed by inverse geodesic flow, gives
+exactly \(N\) states at every phase.
+
+These states form a smooth covering of \(T\). Locally use the same
+regular time and invert \((u,\dot u)\) on the \(N\) sheets there,
+then flow back. Compactness prevents any other solutions from
+entering and the constant count retains every sheet. Write
+\(T=\mathbb R^r/\mathbb Z^r\) in integral coordinates, with the
+original translation represented by \(t\Omega\). Pulling back the
+cover by multiplication by \(p=N!\) gives a section through \((x,v)\),
+since the monodromy permutation of each loop raised to \(p\) is
+trivial. Denote its state map by \(\Phi_v\) and its position map
+by \(P_v=\pi_Y\Phi_v\). Uniqueness of lifted paths gives
+\begin{equation}\label{flat:lift}
+ G^t\Phi_v(\theta)=\Phi_v(\theta+t\Omega/p),\qquad
+ \Phi_v(0)=(x,v).
+\end{equation}
+The new translation is still dense. In particular every state
+starting at a regular position is recurrent in positive time.
+
+The map \(\Phi_v\) is an immersion. A vector in its differential
+kernel would annihilate the signal at every time, hence each
+coefficient by independence of distinct exponentials. As the
+\(A_j\) are nonzero, the differential of the torus inclusion after
+multiplication by \(p\) would kill this vector. Identify velocities
+with covectors. The pullback of the canonical symplectic form is
+translation invariant by~\eqref{flat:lift} and density, so constant.
+It is exact, hence zero by its periods on the coordinate two-tori.
+Consequently \(r\le d\).
+
+\section{Bounded displacement over one phase cube}
+
+Let \(\widetilde Y\) be the universal cover and fix \(o\) over
+the regular point \(x\). Lift \(P_v\) on \(\mathbb R^r\) to
+\(\widetilde P_v\) with \(\widetilde P_v(0)=o\). We need control
+of its image over one cube even as a regular coordinate inverse
+becomes singular.
+
+\begin{lemma}\label{flat:cube}
+For a dense set of unit \(v\) at \(x\) there is one bound
+\[
+ \sup_{\theta\in[0,1]^r}d_{\widetilde Y}(\widetilde P_v(\theta),o)
+       \le C_x .
+\]
+\end{lemma}
+
+\begin{proof}
+We may take \(d\ge2\), since the unit sphere at \(x\) is finite
+for \(d=1\). Only finitely many embedded phase tori \(T\) are needed
+on a dense set. In fact choose a real scalar combination detecting
+the maximal joint term count at this origin. Its leading Hankel
+determinant of that size is a nonzero polynomial in \(v\) on the
+unit sphere, by the time jets and the Vandermonde calculation in
+Lemma~\ref{regular:signals}. Its nonzero set has finitely many
+connected components by semialgebraic cell decomposition. On each,
+the ordered simple frequencies are analytic. Outside the countable
+union of zero sets of integer relations that are not identities,
+the relation lattice and therefore \(T\) are fixed. Use one integral
+parametrization per such torus.
+
+We use the uniform component theorem for the real field with
+restricted analytic functions. In a fixed family defined by
+polynomial operations, inequalities and real analytic functions
+restricted to compact boxes inside their domains, the number of
+connected components of a fiber is uniformly bounded in the real
+parameters. This follows from o-minimality of
+\(\mathbb R_{\rm an}\) \cite[Corollary~2.6]{floBays} and cell
+decomposition with the parameters first
+\cite[Theorem~3.12]{floCoste}.
+
+Cover \(SY\) by finitely many open analytic coordinate boxes with
+compact closures in larger charts. Choose them with base projections
+in small evenly covered normal balls. Let \(b_j\in\mathbb Z^r\)
+be the character of the \(j\)-th phase coordinate. In each box the
+entire compatibility condition at \(\theta\in[0,1]^r\) for a
+state \(w\) is exactly
+\begin{equation}\label{flat:jets}
+ \left.\partial_t^l F(\pi_Y G^t w)\right|_{t=0}
+  =\sum_{j=1}^k(i\omega_j)^l A_j e^{2\pi i p b_j^t\theta},
+       \qquad 0\le l<2K .
+\end{equation}
+Indeed the difference signal has at most \(2K\) frequencies.
+Its vanishing jets force every coefficient to vanish. These are
+restricted analytic equations in the box and cube, polynomial in
+the parameters \(\omega_j,\Re A_j,\Im A_j\). In particular no
+unbounded phase variable occurs. Thus the solution set in each
+box has uniformly boundedly many connected components.
+
+Over the cube the full solution set is the disjoint union of the
+\(N\) graphs of the trivialized covering. Each connected component
+in a box therefore stays on one graph. On our chosen graph its
+projection lifts into one copy of the corresponding normal ball,
+of uniformly bounded diameter. There are boundedly many such
+pieces covering the connected image of the cube. Their union has
+bounded diameter, for one may even replace them by the closures
+of their lifted balls, each meeting the image. This proves the
+lemma without a uniform derivative estimate on \(P_v\).
+\end{proof}
+
+\begin{proposition}\label{flat:group}
+The group \(\pi_1(Y,x)\) contains an abelian subgroup of finite index
+generated by at most \(d\) elements. If the group is \(\mathbb Z^d\),
+some phase torus at \(x\) has dimension \(d\).
+\end{proposition}
+
+\begin{proof}
+Use deck transformations acting on the left. For \(v\) in the
+dense set above, let \(\rho_v:\mathbb Z^r\to\pi_1(Y,x)\) satisfy
+\[
+ \widetilde P_v(\theta+m)=\rho_v(m)\widetilde P_v(\theta).
+\]
+Its image \(H_v\) ranges over finitely many subgroups. Indeed
+\(\rho_v(e_j)\) moves \(o\) by at most \(C_x\), and only finitely
+many deck transformations do so by properness.
+
+For any nonidentity deck transformation \(\gamma\), minimize from
+\(o\) to \(\gamma o\) and perturb the unit initial direction to such
+a \(v\), keeping the length fixed and the endpoint within one of
+\(\gamma o\). By~\eqref{flat:lift} this endpoint is
+\(\widetilde P_v(m+\theta)\) for some \(m\in\mathbb Z^r\) and
+\(\theta\in[0,1]^r\). Hence \(\rho_v(m)^{-1}\gamma\) moves \(o\)
+by at most \(C_x+1\). This covers the group by finitely many right
+cosets of the \(H_v\).
+
+One of the subgroups has finite index. Otherwise choose an unused
+right coset of the last subgroup in the finite list of distinct
+subgroups. It is covered by the listed cosets of the other subgroups.
+Right translating this cover replaces each listed coset of the last
+subgroup by finitely many cosets of the others. Repetition gives
+a contradiction. Since \(r\le d\), the finite-index image has the
+claimed generators, and for \(\mathbb Z^d\) it requires \(r=d\).
+\end{proof}
+
+Applying the proposition to \(X\), then passing to a finite-index
+free abelian subgroup of the finitely generated abelian image,
+gives a finite-index \(\mathbb Z^b\) in \(\pi_1(M)\), \(b\le d\).
+From now on take \(Y\) to be the corresponding finite cover of \(X\).
+If \(M\) is aspherical, \(Y\) is a \(K(\mathbb Z^b,1)\), hence
+homotopy equivalent to \(\mathbb T^b\) by uniqueness of connected
+CW models of this homotopy type. Closed \(Y\) has nonzero degree
+\(d\) homology over \(\mathbb F_2\), forcing \(b=d\)
+\cite[Theorems 1B.8 and 3.26]{floHatcher}.
+
+\section{Drift and calibrated geodesics}
+
+Assume \(b=d\), with \(d\ge2\) since every closed connected
+one-manifold is a metric circle. Write the deck action of
+\(\mathbb Z^d\) additively in its indices. At a fixed lift \(o\)
+let \(\ell(k)=d_{\widetilde Y}(o,k o)\). There are constants
+\(c,C>0\) such that
+\[
+ c|k|\le\ell(k)\le C|k|.
+\]
+The upper bound uses the generators. For the lower bound subdivide
+a minimizing segment into pieces of length at most one and replace
+the subdivision points by orbit points at a fixed bounded distance,
+possible by compactness of \(Y\). Consecutive indices differ by a
+member of a finite set by properness. This gives
+\(|k|\le C'(1+\ell(k))\), and a positive minimum on nonidentity
+displacements absorbs the additive constant.
+
+The stable norm is
+\[
+ \nu(k)=\lim_{j\to\infty}\frac{\ell(jk)}j .
+\]
+The limit exists by subadditivity. Commutativity gives the triangle
+inequality by applying it before the limit, and integer homogeneity
+follows by taking subsequences. Rational extension by scaling and
+continuity give a norm on \(\mathbb R^d\) by the two linear bounds.
+Changing the origin alters the displacements by a bounded amount
+and leaves the norm unchanged.
+
+There is an equivariant Lipschitz map \(A:\widetilde Y\to\mathbb R^d\).
+For example use coordinates
+\[
+ A_i(y)=\inf_{k\in\mathbb Z^d}\big(k_i+c^{-1}d_{\widetilde Y}(y,k o)\big).
+\]
+The lower bound on \(\ell\) gives finiteness, and reindexing proves
+\(A(k y)=k+A(y)\). For a fixed regular position \(x\), take the
+increment \(a_t(v)\) of \(A\) along the lifted geodesic of unit
+initial velocity \(v\) over \(x\), from time zero to \(t\). It is
+independent of the lift.
+
+\begin{lemma}\label{flat:drift}
+At each regular \(x\) there is a continuous map \(D_x\) on the unit
+sphere of velocities such that
+\[
+ |a_t(v)-tD_x(v)|\le C_x'\qquad(t\in\mathbb R).
+\]
+\end{lemma}
+
+\begin{proof}
+For the dense set of Lemma~\ref{flat:cube}, lift from a chosen point
+over \(x\). Then \(A\widetilde P_v(\theta)=B_v\theta+b_v(\theta)\)
+where \(B_v\) has integer columns \(\rho_v(e_j)\) and \(b_v\) is
+periodic. On the unit cube the oscillation of \(A\widetilde P_v\)
+is uniformly bounded by the lemma and the Lipschitz bound. This
+controls both \(B_v\) and the oscillation of \(b_v\). Substitution
+of \(t\Omega/p\) gives the estimate with \(D_x(v)=B_v\Omega/p\).
+The continuous functions \(a_t/t\) for \(t>0\) are thus uniformly
+Cauchy as \(t\to\infty\) on a dense set and hence on the whole
+velocity sphere. Their limit is continuous and the estimate
+extends by density for each real \(t\).
+\end{proof}
+
+For \(z\) with \(\nu(z)=1\), take a supporting functional \(h\)
+with \(h(z)=1\) and \(h\le\nu\). The function
+\[
+ u_h(y)=\inf_{k\in\mathbb Z^d}\big(h(k)+d_{\widetilde Y}(y,k o)\big)
+\]
+is finite since \(|h(k)|\le\nu(k)\le\ell(k)\). It is
+\(1\)-Lipschitz, with \(u_h(k y)=h(k)+u_h(y)\), and differs
+from \(h\circ A\) by a bounded periodic function.
+
+If \(D_x(v)=z\), the lifted unit geodesic \(\gamma\) satisfies
+\begin{equation}\label{flat:calibration}
+ u_h(\gamma(t))-u_h(\gamma(s))=t-s\qquad(t\ge s).
+\end{equation}
+Indeed the loss from equality is nonnegative and additive. It is
+bounded on all intervals by Lemma~\ref{flat:drift} and the bounded
+periodic difference. A positive loss on one interval would recur
+with at least half its size on infinitely many disjoint translates
+by~\eqref{flat:lift}, since the loss is continuous in the initial
+state and independent of its lift. This contradicts bounded total
+loss. Such a geodesic minimizes on every interval.
+
+We record two consequences of this equality. At \(y=\gamma(0)\),
+for small fixed \(\epsilon>0\), the smooth local functions
+\[
+ u_h(\gamma(\epsilon))-d_{\widetilde Y}(\gamma(\epsilon),\cdot),
+ \qquad
+ u_h(\gamma(-\epsilon))+d_{\widetilde Y}(\gamma(-\epsilon),\cdot)
+\]
+bound \(u_h\) from below and above and touch it with the same
+differential, the metric dual \(p_y\) of \(\dot\gamma(0)\). Thus
+the velocity is unique at a given point for this calibration.
+Moreover on the set of points of calibrated lines the covectors
+\(p_y\) are locally Lipschitz. Indeed take \(\epsilon\) below a
+quarter of the injectivity radius of \(Y\). On small coordinate
+boxes the two supports have uniformly bounded second derivatives
+near their contact points, since the distances to their centers
+stay between \(\epsilon/2\) and \(2\epsilon\). Hence
+\[
+ |u_h(w)-u_h(y)-p_y(w-y)|\le C|w-y|^2 .
+\]
+For two contact points \(y,y'\) put \(\delta=|y-y'|>0\). Apply
+this inequality based at \(y\) to \(y'\) and \(y'+\delta e\),
+and based at \(y'\) to \(y'+\delta e\). Subtraction gives
+\(|(p_y-p_{y'})(e)|\le C'\delta\) for every coordinate unit vector
+\(e\). This proves the claim.
+
+\section{A torus cover without conjugate points}
+
+For each regular \(x\), every \(z\) on the stable unit sphere occurs
+as a drift. Indeed take lattice vectors \(k_j\) with
+\(\ell(k_j)\to\infty\) and \(k_j/\ell(k_j)\to z\), by approximating
+\(z\) by rational directions and then taking large multiples on each
+ray. Minimize from a lift of \(x\) to its translate by \(k_j\). The
+lengths differ from \(\ell(k_j)\) by a bounded amount. The increments
+of \(A\) are \(k_j\), so by Lemma~\ref{flat:drift} any limiting
+initial velocity has drift \(z\). The velocity is unique by the
+common calibration for a fixed support \(h\) at \(z\).
+
+This gives a continuous injection from the stable unit sphere into
+the velocity sphere at \(x\). Continuity follows by compactness,
+continuity of \(D_x\) and uniqueness. Both spheres are homeomorphic
+to \(S^{d-1}\), the first by radial normalization. By invariance
+of domain the image is open, and by compactness it is closed.
+Connectedness makes it the whole sphere. Thus every lifted geodesic
+starting at a regular position minimizes every segment. Density
+and continuous dependence of the geodesic flow give the same
+property at every position. There are no conjugate points, since
+by the second variation a segment with an interior point conjugate
+to its start cannot minimize \cite[Chapter~10]{floLee}.
+
+For the last step we need a smooth torus cover. Choose the
+\(d\)-dimensional phase torus in Proposition~\ref{flat:group} on
+this \(Y\). Its initial trajectory satisfies~\eqref{flat:calibration}
+for some \(h\). Every state of \(\Phi_v(\mathbb T^d)\) satisfies
+that same calibration, since the orbit is dense and the increments
+of \(u_h\) are continuous in the state downstairs. Locally in
+cotangent coordinates the map is therefore
+\(\theta\mapsto(P_v(\theta),p_{P_v(\theta)})\), with covectors
+Lipschitz on the image by the support estimate. Any tangent vector
+killed by \(dP_v\) is then killed by \(d\Phi_v\). The immersion
+proved above excludes such a nonzero vector. Hence \(P_v\) is a
+local diffeomorphism and, by compactness and connectedness, a
+finite covering of \(Y\).
+
+The pulled-back Riemannian metric on this smooth torus has no
+conjugate points. By the Burago--Ivanov theorem
+\cite{floBuragoIvanov}, every such Riemannian torus is flat. Flatness
+descends to \(M\) by local isometry. This proves the geometric part
+of Theorem~\ref{flat:main}.
+
+\section{The flat converse}
+
+Suppose the metric on \(M\) is flat and every mark has finite
+spectral support. By the first Bieberbach theorem a compact flat
+Riemannian manifold is finitely covered by a Euclidean torus
+\(T=\mathbb R^d/\mathcal L\)
+\cite[Introduction]{floGoldmanHirsch}.
+Finite spectral support is equivalent to finite Fourier support
+on \(T\). Indeed pullback intertwines the Laplacians and is an
+isometry for probability volumes. Each torus energy contains only
+finitely many dual lattice points. Conversely a polynomial in the
+Laplacian annihilating the lift also annihilates the original mark.
+
+Multiplication now shifts torus frequencies by a fixed finite
+list. Thus differential words have finite spectral support.
+Gradient products preserve finite Fourier sums in flat
+coordinates, and restriction to a straight line gives a uniformly
+finite trigonometric signal. The hypotheses of
+Theorem~\ref{selectors:lower} hold. They give the stated lower
+bounds even at one tick.
+
+Use the pulled-back reached space in \(L^2(T)\). Its heat kernel
+is strictly positive. In fact on the analytic cover of
+Theorem~\ref{regular:cover} it is the ordinary kernel averaged
+over the finite isometry group in one argument. This is the
+pullback of the reached eigenfunction sum on \(M\), which thus
+also pulls back to a positive kernel on \(T\). The heat kernel
+estimate following~\eqref{implementation:kernel} applies to the
+reached orthonormal eigenfunctions on the compact cover, giving
+uniform absolute convergence and the required summability.
+
+For the auxiliary orthogonal grid use all of \(L^2(T)\), including
+modes outside the reached space. Choose the usual real Fourier
+basis, the unit and a sine and cosine for each nonzero pair
+\(\{k,-k\}\) of frequencies in dual lattice coordinates. Assign
+the address \((|k_1|,\ldots,|k_d|)\). Multiplicity is at most
+\(2^d\). Every multiplication entry has bounded displacement,
+since some choices of the two signs differ by a shift in the
+finite list. The reached space reduces heat and all the listed
+multipliers, and the full basis has uniformly bounded sup norms
+and summable positive-time heat weights.
+
+Theorems~\ref{implementation:directed}
+and~\ref{implementation:reversible} give common commuting steps
+on every compact positive interval at any prescribed spacing.
+Their low part uses the true reached modes, so an auxiliary torus
+eigenfunction outside the reached space imposes no extra low
+mode. When a complete band is measured, all its modes are reached,
+giving~\eqref{question:band}. Conversely a concentrated directed
+placement on an infinite set implies finite \(\beta\) by
+Corollary~\ref{cuts:average}. A reversible placement there meets
+the hypotheses of Proposition~\ref{bounded:finite} at every depth
+and also implies finite \(\beta\). Finally finite \(\beta\) forces
+finite spectral support of each letter by Corollary~\ref{cuts:average}
+at energy zero. This closes the equivalences in
+Theorem~\ref{flat:main}.
+
+\begin{corollary}[High rational rank at finite depths]\label{flat:finite}
+Under the same aspherical and full-rank hypotheses, for real
+observations the reversible finite-depth tests \(\mathcal J(n)\)
+of Chapter~\ref{ch:bounded} hold exactly when the metric is flat,
+the marks have finite spectral support and \(n\ge d+1\).
+\end{corollary}
+
+\begin{proof}
+Necessity follows from Proposition~\ref{bounded:finite} and
+Theorem~\ref{flat:main}. For sufficiency pad the reversible
+construction by zero coordinates and choose \(n+1\) rationally
+independent times in a nondegenerate compact positive interval.
+All finite depths use the same jump bound.
+\end{proof}
+
+For a prescribed finite list of rational rank \(r\), this
+obstruction to a nonflat metric applies in dimensions \(n<r\).
+It gives no such exclusion from one prescribed tick alone.

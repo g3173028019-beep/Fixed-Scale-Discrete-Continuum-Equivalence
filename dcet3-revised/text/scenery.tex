@@ -1,0 +1,927 @@
+\chapter{Recognizing a centered forecast measure}\label{ch:scenery}
+
+The mass of a single forecast cell cannot distinguish all the
+histories that reach it. We now keep the distribution of mass
+\emph{around} the reading. Translate the sampled value to zero
+and rescale until a cylinder first crosses a specified width.
+Earlier branches may still contribute on this scale, so we include
+them all. One-sided mass exponents locate the cylinder endpoints.
+Their relative masses then identify the nested cylinders and the
+individual signs at the crossing.
+
+Theorem~\ref{scenery:recognition} is a uniqueness result for
+these centered measures up to multiplication by a constant. In
+Chapter~\ref{ch:critical} the normalization will indeed be unknown
+when two candidate histories are compared.
+
+\section{The marked measure and its section}
+
+Use the weak cosine experiment of Chapter~\ref{ch:histories} at the
+critical value \(h=\chi\), with fixed sufficiently small
+\(\epsilon>0\). Write \(\Sigma=\{-,+\}^{\mathbb N_0}\).
+In a two-sided sample \((p,z)\), the past \(p\) is written backwards
+from the cut and \(z\) starts at the cut. A forward step takes the pair
+to \((z_0p,\sigma z)\). The measured signs have stationary reversible
+law \(\nu\). We use the charts \(T_q\) with hull \([0,1]\) and the
+conditional laws \(\nu_q\) of Lemma~\ref{histories:charts}. For a word \(w\)
+and its reversal \(\bar w\), their exact restriction formulas are
+\begin{align}
+ T_q(wx)&=T_q(w-^\infty)+W_w(q)T_{\bar wq}(x),\nonumber\\
+ \nu_q[w\,\cdot\,]&=\nu_q[w]\,\nu_{\bar wq}(\,\cdot\,).
+                                                    \label{scenery:restriction}
+\end{align}
+The child ratios lie in \([c_-,c_+]=[0.49,0.51]\).
+Uniformly in \(q\), \(W_w(q)\asymp A(w)\) with
+\(A(w)=N_2(w)/N_1(w)^2\), and \(\nu_q\asymp\nu\). Throughout,
+\(\asymp\) means comparison up to fixed positive constants.
+Replacing a history or input after \(l\) digits changes the chart
+value by at most \(C\beta^l\), for a fixed \(\beta<1\).
+
+Write \(p=\bar u_j q_j\) where \(u_j\) is the chronological word
+of the \(j\) preceding signs. In this chapter \(W_j,P_j\) refer to
+these \emph{backward} intervals. Put
+\[
+   W_j=W_{u_j}(q_j),\qquad P_j=\nu_{q_j}[u_j],
+             \qquad W_0=P_0=1 .
+\]
+At scale \(R\in[c_-,1]\) define
+\begin{align}
+ F_j(x)&=\frac{R}{W_j}\bigl(T_{q_j}(x)-T_{q_j}(u_jz)\bigr),
+      & \tau_j&=P_j^{-1}(F_j)_*\nu_{q_j},\nonumber\\
+ \Delta_0&=\tau_0,\quad \Delta_j=\tau_j-\tau_{j-1}\ (j\ge1),
+      & \tau&=\lim_{j\to\infty}\tau_j .
+                                                     \label{scenery:measure}
+\end{align}
+If \(u_j=s u_{j-1}\), then \(F_j(sx)=F_{j-1}(x)\), and the part
+of \(\tau_j\) from the cylinder \([s]\) is exactly \(\tau_{j-1}\)
+by \eqref{scenery:restriction}. Thus \(\Delta_j\) is positive and
+comes from the opposite child. We call it layer \(j\).
+The limit is increasing. Each finite ancestor \(\tau_j\) depends
+weakly continuously on the triple, by the continuity of the charts
+and the conditional laws.
+
+\begin{theorem}[Recognition at a strict crossing]\label{scenery:recognition}
+Let a finite law of triples \((p,z,R)\) be dominated by
+\[
+ C\Lambda(dp)\,\nu(dz)\,d\log R,\qquad
+       \Lambda[w]\le C(1+|w|)^B\nu[w]
+                                                     \tag{*}
+\]
+for a finite past measure \(\Lambda\) and \(B<\infty\).
+Suppose \(R\le1\le R/W_1\) almost surely and, for some
+\(0<\rho\le1\), almost surely
+\begin{equation}
+             \log(P_j/W_j)\ge c j^\rho
+                \quad\text{for all sufficiently large }j
+                                                    \label{scenery:growth}
+\end{equation}
+with \(c>0\) possibly depending on the sample.
+Then \(\tau\) is locally finite and the crossing is strict on a
+set of full measure. There is one such set on which
+\[
+      \tau(p,z,R)=b\,\tau(p',z',R'),\quad b>0
+         \quad\Longrightarrow\quad (p,z,R)=(p',z',R').
+\]
+In particular arbitrary dependence of the two triples is allowed,
+using the sum of their marginal laws. In place of
+\eqref{scenery:growth} it suffices to assume the bounds
+\begin{equation}
+   W_j/P_j\le C(1+j)^B,\qquad
+   \Delta_j([-M,M])\le C_M e^{-c j^\rho}
+                \quad (M=1,2,\ldots) .                 \label{scenery:tail}
+\end{equation}
+Here the positive constants and finite power can be sample dependent.
+\end{theorem}
+
+We first establish the tail bound and a separate uniqueness property
+of the center. We will then prove the recognition assertion by working
+on a common set of typical samples. All measure comparisons below can
+be applied to unnormalized laws.
+
+\section{Finite windows and the center}
+
+The projection of a law satisfying \((*)\) on the first \(l\) past
+and future digits is bounded by \(C'(1+l)^B\) times the stationary
+two-sided law on this window. This follows on rectangles from
+\(\nu_p\asymp\nu\) and then by summation. Consequently one can replace
+a test by a finite-digit upper bound, transfer it to the stationary
+law, and remove the truncation with an enlargement of its tolerance.
+We will specify the required precision of the truncations.
+
+We use two versions of the sibling estimate
+in Theorem~\ref{histories:siblings} of Chapter~\ref{ch:fluctuations}.
+For independent \(q,x,x'\) with law
+\(\nu\), the probability of
+\[
+        x_0\ne x'_0,\qquad |T_q(x)-T_q(x')|\le t
+\]
+is at most \(Ct\). The same bound holds with the two input measures
+replaced by
+\begin{equation}
+      \sum_{A(v)\asymp D}\nu[v]\delta_{vx},
+           \qquad \sum_{A(v')\asymp D}\nu[v']\delta_{v'x'}
+                                                       \label{scenery:stopped}
+\end{equation}
+for any two fixed continuations \(x,x'\), when \(D\) is small and
+\(D^{1+\gamma_1}\le t\le D\), with some fixed \(\gamma_1>0\).
+The comparisons with \(D\) use fixed lower and upper factors.
+Constants in distance tolerances can be absorbed by fixed enlargements.
+
+\begin{lemma}[Local decay]\label{scenery:decay}
+Under \((*)\), \eqref{scenery:growth} implies \eqref{scenery:tail}.
+\end{lemma}
+\begin{proof}
+Fix a positive rational lower bound \(c\) in
+\eqref{scenery:growth} and an integer \(M\). Group \(W_j\) into
+\(O(j+1)\) dyadic bins \(D\le W_j<2D\), using
+\(c_-^j\le W_j\le c_+^j\). On the growth event at \(j\) in this bin
+the opposite layer on \([-M,M]\) is at most
+\[
+    C e^{-c j^\rho}D^{-1}
+       \nu\{x:x_0\ne(u_j)_0,\
+          |T_{q_j}(x)-T_{q_j}(u_jz)|\le C_M D\}.
+\]
+Truncate \(q_j,z\) at \(L j\) digits with a fixed continuation,
+where \(\beta^L<c_-\). Enlarge the radius by a fixed factor, then
+drop the bin and growth restrictions. The resulting positive upper
+bound uses only a window of size \((L+1)j\). Transfer it as above,
+undo truncation and shift the stationary sample back by \(j\).
+There the future \(u_jz\) given \(q_j\) has law comparable to \(\nu\).
+The first sibling bound makes the mean of the ball probability at
+most \(C'_M D\). Thus the expectation on the growth event is bounded
+after summing bins by a polynomial in \(j\) times \(e^{-cj^\rho}\).
+Markov's inequality at \(e^{-cj^\rho/2}\) and Borel--Cantelli
+give the second bound in \eqref{scenery:tail} whenever the growth
+holds eventually. The first bound follows directly. Countable
+exhaustion over \(c,M\) proves the lemma, including local finiteness
+by summation.
+\end{proof}
+
+\begin{lemma}[Identifying a typical center]\label{scenery:center}
+For a past measure as in \((*)\) there exists a full
+\(\Lambda\times\nu\) measure set of two-sided samples, invariant
+under all integer shifts of the cut, on which equality of the past
+and the value \(T_p(z)\) implies equality of the future.
+\end{lemma}
+\begin{proof}
+First prove the assertion without the shifts. Let \(I_n(y)\) be
+the half-open dyadic cell of length \(2^{-n}\) containing \(y\).
+For each fixed word \(w\) consider the integral over
+\(\Lambda(dp)\nu(dz)\) of
+\[
+  {\bf1}_{[w+]}(z)\, 2^n
+       \nu\{z'\in[w-]:T_p(z')\in I_n(T_p(z))\}.
+\]
+It is at most \(C_w(1+n)^B\). Indeed replace the same-cell condition
+by distance at most \(2^{-n}\), truncate the history at \(Ln\)
+with \(\beta^L<1/2\), transfer its law to \(\nu\), and undo the
+truncation. By \eqref{scenery:restriction} drop the fixed common
+prefix \(w\), paying at most \(c_-^{-|w|}\) in tolerance. The
+resulting history \(\bar w p\) for stationary \(p\) has law dominated
+by \(C_w\nu\) by Gibbs comparison, and the two tails are likewise
+dominated. Apply the first sibling estimate. Markov's inequality
+and summability now bound the displayed random variable by
+\((1+n)^{B+2}\) eventually, simultaneously for all fixed \(w\).
+
+In contrast, the full cell mass of \(\mu_p=(T_p)_*\nu\) divided by
+its length exceeds every polynomial infinitely often at a typical
+sample. To see this, set \(Z_k=z|_k\) and
+\[
+                H_k(z)=\log\frac{\nu[Z_k]}{A(Z_k)} .
+\]
+At criticality Lemma~\ref{histories:clt} gives a centered nondegenerate
+normal limit for \(H_k/\sqrt{k}\), since the potential sum differs
+by a bounded error. In particular the event
+\(\limsup H_k/\sqrt{k}\ge1\) has positive probability, by taking
+the limsup of the events \(H_k\ge\sqrt{k}\).
+It is shift invariant because deleting a first digit and adding one
+last digit change \(H_k\) by \(O(1)\), by the Gibbs and width
+comparisons. Ergodicity gives probability one.
+
+At level \(2k\) a \(k\)-cylinder \([v]\) meets at most
+\(3\cdot 2^{2k}W_v(p)\) cells in the image, since
+\(W_v(p)\ge c_-^k\ge 2^{-2k}\). Thus the mass in this cylinder
+sampling a cell of \(\mu_p\)-mass less than
+\[
+                  2^{-2k}\nu[v]/(k^2 W_v(p))
+\]
+is at most \(3\nu[v]/k^2\). Sum over the cylinders and apply
+Borel--Cantelli. Since \(A(v)\asymp W_v(p)\), the sampled cell
+density is eventually at least \(C^{-1}e^{H_k}/k^2\) at level \(2k\).
+This proves the claim for \(\Lambda\times\nu\).
+
+If the conditional future given \(p,T_p(z)\) were nontrivial on a
+positive measure set, there would be a fixed \(w\) for which both
+\([w+]\) and \([w-]\) have positive conditional mass there. On a
+positive measure subset the sample belongs to \([w+]\) and the
+posterior of \([w-]\) exceeds a fixed positive constant. By
+martingale convergence~\cite{foreWilliams} given \(p\) and successive dyadic cells, this
+posterior stays bounded below at all sufficiently fine levels on
+almost every such sample. Multiplying it by the full cell density
+contradicts the polynomial bound. The posterior is therefore a point
+mass almost surely. Disintegrating on these compact metric
+spaces~\cite{foreKallenberg}
+gives a measurable full set where it is the point mass at the actual
+future, hence simultaneous uniqueness there.
+
+For the shift assertion, each fixed shift of \(\Lambda\times\nu\)
+is dominated by \(C_i\Lambda_i\times\nu\) with \(\Lambda_i\)
+obeying the same cylinder bound with exponent \(B\) and a constant
+depending on \(i\). For \(i>0\) the past acquires \(i\) reversed
+digits of the future, and the remaining future has a uniformly
+comparable law by Gibbs comparison. Reversal invariance and the
+product bound for concatenations give the claim on past cylinders.
+For \(i<0\) sum over the removed \(|i|\) past digits. The new past
+law is \((\sigma^{|i|})_*\Lambda\) and a fixed word prepended to a
+\(\nu\)-future costs at most a finite factor depending on \(|i|\).
+The new past bound follows by summing the old bound on extensions.
+Apply the preceding proof to a sum of all \(\Lambda_i\), including
+\(\Lambda\), with strictly positive weights decreasing fast enough
+to keep a finite cylinder constant. Intersect the resulting set
+over all shifts. This gives the required invariant set.
+\end{proof}
+
+\section{Which points are endpoints?}
+
+Write \(d_*\in(0,1)\) for the constant-sign exponent from
+Theorem~\ref{histories:cosine}. Thus with
+\(a_*=W_+(+^\infty)\), \(b_*=\nu_{+^\infty}[+]\),
+\[
+                  d_*=\frac{\log b_*}{\log a_*}.
+\]
+Indeed repeated use of \eqref{scenery:restriction} in the constant
+history gives powers of \(b_*,a_*\), whose log rates are
+\(\psi(+^\infty),\phi(+^\infty)\) by \eqref{histories:gibbs}.
+By reflection the same constants work at the minus end.
+For \(y\in\mathbb R\) define the right lower dimension by
+\[
+   \underline d_{\rm right}(y)=
+     \liminf_{r\downarrow0}\frac{\log\tau((y,y+r])}{\log r}
+\]
+and define the left one by reflection. A vanishing mass contributes
+\(+\infty\) to the quotient. Let \(B(y,r)=[y-r,y+r]\).
+
+\begin{proposition}[Intrinsic endpoint test]\label{scenery:endpoint}
+Almost surely, simultaneously for every \(y\), the conditions
+\begin{align}
+    &\liminf_{r\downarrow0}r^{-d_*}\tau(B(y,r))>0,\nonumber\\
+    &\max\{\underline d_{\rm right}(y),\underline d_{\rm left}(y)\}>d_*
+                                                    \label{scenery:test}
+\end{align}
+hold exactly at \(F_j(x)\) for some finite \(j\) and some eventually
+constant \(x\). Such addresses are unique up to prepending the
+connecting past in an older ancestor. The side of larger dimension
+is the right for an eventual plus, the left for an eventual minus.
+
+Fix any such address and any of its cylinders after which the tail is
+constant. Its contribution to \(\tau(B(y,r))\) gives the entire mass
+up to an additive \(O_y(r^{d_*+\delta})\) for some \(\delta>0\),
+with constants allowed to depend on the chosen cylinder.
+\end{proposition}
+
+Here and below the contribution of a cylinder is its pushforward
+mass from that ancestor with the factor \(P_j^{-1}\), even when
+the images overlap. We prove the proposition in several steps.
+
+\subsection{Sparse lists and the angular estimate}
+
+Let \(n\) be a positive integer and probe at radius \(e^{-n}\).
+We use two inputs from Chapter~\ref{ch:histories}.
+The mass estimate in \ref{histories:penalty} bounds the total mass
+of cylinders stopped at first relative width \(\le t\) and meeting
+an interval of length \(C t\) by \(C_\eta t^{d_*-\eta}\), for
+arbitrarily small fixed \(\eta>0\). For the subcollection with at
+least a fraction \(\theta>0\) of internal sign changes, the bound
+improves to \(C_\theta t^{d_*+\delta(\theta)}\), for
+\(\delta(\theta)>0\). These estimates are uniform over initial
+charts and also hold for their conditional laws. We use sufficiently
+small fixed values of \(\theta\). The angular estimate of
+Lemma~\ref{histories:angle} gives for two fixed inputs first differing after
+\(l\) digits
+\begin{equation}
+      \nu\{q:|T_q(x)-T_q(x')|\le t\}
+             \le C(t e^{D_0l})^{c_0}
+                                                    \label{scenery:angle}
+\end{equation}
+with \(c_0,D_0>0\).
+
+For any fixed large \(K_0\), choose \(a>0\) with \(D_0a<1/4\).
+It can also be taken less than half the lower length coefficient
+for words stopped at width \(e^{-n}\), since their lengths lie
+between two fixed positive multiples of \(n\).
+There is \(\theta_*>0\) such that the following holds almost surely
+for all large \(n\) in every ancestor \(j\le n\).
+Consider eventually constant inputs with at most \(\theta_* n\)
+changes, all within their first \(K_0 n\) digits. Whenever
+\[
+              |T_{q_j}(x)-T_{q_j}(x')|\le e^{-n/2},
+\]
+they agree through at least \(\lfloor an\rfloor\) digits.
+Indeed the list has at most
+\(2\sum_{l\le\theta_*n}\binom{\lceil K_0 n\rceil}{l}\) entries,
+of exponential rate tending to zero as \(\theta_*\downarrow0\).
+Pad each tested \(q_j\) after \(Ln\) digits with
+\(\beta^L<e^{-1}\), transfer the resulting window by \((*)\),
+and undo padding at bounded cost in tolerance. The stationary
+probability for a pair with \(l<an\) is \(O(e^{-c_0n/4})\) by
+\eqref{scenery:angle}. The polynomial window loss and the \(n+1\)
+ancestors leave a summable bound after the pair union for small
+\(\theta_*\). This proves the assertion by Borel--Cantelli.
+In particular all distinct eventual addresses in any single
+ancestor have distinct values.
+
+\subsection{Subdivision before the mass test}
+
+Fix the window \(|y|\le M\). Work first on sets where the constants
+in \eqref{scenery:tail} on the necessary bounded windows have fixed
+bounds, including a positive lower bound on \(c\). Countable exhaustion
+will remove this restriction. Choose \(C_1\) so large that
+\[
+ J(n)=\lceil C_1 n^{1/\rho}\rceil,\qquad
+ \sum_{j>J(n)}\Delta_j([-M-2,M+2])=O(e^{-2n}).
+\]
+For example, bound each summand by \(C_M e^{-c j^\rho/2}\)
+times \(e^{-c J(n)^\rho/2}\) and sum the first factors.
+
+Within each layer \(j\ge1\) subdivide its opposite child at the first
+width \(W_v(q_j)\le W_j\), keeping the child itself when it already
+meets the threshold. For \(j=0\) take the empty word. These pieces
+have widths in the centered coordinate between \(c_-^2\) and \(1\),
+and masses
+\[
+          b_{j,v}=\nu_{q_j}[v]/P_j\asymp \nu[v]/P_j .
+\]
+Each \(v\) has length at most \(C_2(j+1)\) by the width ratios.
+Pieces meeting \([-M-1,M+1]\) lie entirely in the window enlarged
+by another unit, so their total mass is summable over \(j\).
+
+Inside each piece stop again, at first relative width \(\le e^{-n}\)
+in its own chart. A stopped word is called sparse if fewer than
+\(\theta\) times its length are internal changes. Continue the last
+sign forever as a representative. The list \(\mathcal L_n\) of
+all such representatives over all possible lengths is independent
+of the piece. It has size \(O(e^{\sigma n})\) with \(\sigma\) as
+small as desired by choosing \(\theta\) small. This follows from
+the same binomial estimate and the uniform length bounds. Constant
+tails belong to the list.
+
+For each \(j,n\) put
+\[
+   S^0_{j,n}(y)=
+     \sum_v b_{j,v}\,
+       {\bf1}_{\{\exists x\in\mathcal L_n:
+                            |F_j(vx)-y|\le 2e^{-n}\}} .
+\]
+Let \(S_{j,n}\) denote the same sum using
+\(\mathcal L_n\cup\mathcal L_{n+1}\), so it dominates both
+\(S^0_{j,n}\) and \(S^0_{j,n+1}\). A sparse stopped word hitting
+the ball has its representative in the test. On the corresponding
+unit piece the unrestricted mass estimate applies. On each piece
+the estimate with a strict gain applies to all the nonsparse words
+that hit the ball. Hence
+\begin{align}
+ \Delta_j(B(y,e^{-n}))
+   &\le C_\eta e^{-(d_*-\eta)n} S^0_{j,n}(y)\nonumber\\
+   &\quad + C_\theta e^{-(d_*+\delta(\theta))n}
+                                 \Delta_j([-M-2,M+2]).
+                                                    \label{scenery:pieces}
+\end{align}
+The bounded change of radii follows from the lower width of the
+pieces. The subdivision is crucial here. The strictly smaller term
+is charged against a summable local mass even for very old ancestors.
+
+\subsection{Two large contributions cannot coexist}
+
+We claim that for suitable choices of the small constants and some
+\(\eta_1>0\), almost surely for all sufficiently large \(n\), no two
+indices \(j<m\le J(n+1)\) satisfy
+\begin{equation}
+            S_{j,n}(y),\ S_{m,n}(y)\ \ge e^{-\eta_1 n}
+                 \quad\text{at any } |y|\le M .
+                                                      \label{scenery:two}
+\end{equation}
+Here is the order of the choices. In the angular test take \(K_0\)
+large enough for the lengths of a connecting prefix of up to \(n\)
+digits, one piece word at an index at most \(n\), and a stopped
+continuation at either of the two probe scales, with extra room.
+Also include the lengths for stopping at width \(W_j e^{-n}\)
+with \(j\le n\), possible by the same ratios.
+Choose \(0<\lambda<1/4\) so small that after lifting any piece
+from \(j\le\lfloor2\lambda n\rfloor\) to that last ancestor, the
+number of digits before its continuation is less than
+\(\min(a,\theta_*)n/4\) for large \(n\). Next choose
+\(0<\gamma<\min(1,\gamma_1\lambda|\log c_+|)\) with
+\[
+          D e^{-\gamma n}\ge D^{1+\gamma_1}
+        \quad (D\asymp W_m,\ m\ge\lambda n)
+\]
+for large \(n\), using \(W_m\le c_+^m\).
+Choose \(\theta\) so small that \(\sigma<\gamma/10\) and the
+representatives have fewer than \(\theta_* n/4\) changes. Finally
+take \(0<\eta_1<\gamma/8\).
+
+If \(m<\lambda n\), any two representatives from the two layers
+can be lifted to the common ancestor \(\lfloor2\lambda n\rfloor\).
+They split within the connecting digits, since at layer \(m\)
+one starts with the true sign and the other with its opposite.
+Their normalized distance there is \(O(e^{-n})\), since the inverse
+scale is at most \(1/c_-\). They pass the length and change tests,
+contradicting angular separation. This excludes even two nonempty
+lists at these indices.
+
+Suppose now \(m\ge\lambda n\). Lift both families of pieces to
+ancestor \(m\). The words from layer \(j\) acquire a fixed prefix.
+Within each family the words remain distinct. Their new masses and
+physical widths are unchanged by \eqref{scenery:restriction}.
+Group \(W_m,P_m\) into dyadic bins
+\[
+ D\le W_m<2D,\qquad P\le P_m<2P .
+\]
+There are only polynomially many bins, since width and conditional
+child probability have uniform positive lower bounds.
+By \eqref{scenery:tail} we may retain only bins with
+\(D/P\le C(1+m)^B\). All lifted words \(v,v'\) have
+\(A(v),A(v')\asymp D\) and respective masses bounded by constant
+multiples of \(\nu[v]/P,\nu[v']/P\). The first signs are opposite.
+Write \(u=u_m,\ q=q_m\). In particular \(A(u)\asymp D\).
+If two pieces are counted at the same \(y\), there are list tails
+\(x,x'\) such that
+\begin{align}
+ |T_q(vx)-T_q(v'x')|&\le C D e^{-\gamma n},\nonumber\\
+ |T_q(vx)-T_q(u-^\infty)|&\le C_M D .             \label{scenery:pair}
+\end{align}
+The second inequality uses \(|y|\le M\) and the diameter of the
+sampled \(u\)-cylinder. There is also an upper mass test
+\begin{equation}
+   \nu\{t:|T_q(t)-T_q(u-^\infty)|\le H D\}\le C'_M P
+                                                      \label{scenery:budget}
+\end{equation}
+for any sufficiently large fixed \(H\) chosen below.
+Indeed this interval is sent into a fixed compact window by the
+centering affine map, and \(\tau_m\le\tau\), \(\nu_q\asymp\nu\).
+We include the finite bound on that larger window in the countable
+exhaustion. The required \(H\) only depends on \(M\) and the
+uniform comparison constants.
+
+To bound the product of the two sums in \eqref{scenery:two}, replace
+\(q\) by its first \(L(m+n)\) signs followed by fixed padding.
+Take \(L\) so large that the uniform error is \(o(D e^{-\gamma n})\),
+using \(D\ge c_-^m/2\). Double the constants in
+\eqref{scenery:pair} and halve the radius in
+\eqref{scenery:budget}, so all three tests still hold in this
+padded chart. Sum
+\[
+                     C P^{-2}\nu[v]\nu[v']
+\]
+over \emph{all} opposite-first-sign word pairs with
+\(A(v),A(v')\asymp D\), and over both enlarged lists of continuations,
+subject to the padded tests and \(A(u)\asymp D\).
+This is a nonnegative upper bound for the product on the specified
+bin and bounded-constant event. It no longer involves \(y\).
+The tests depend only on a finite past window, since even the
+probability on the left of \eqref{scenery:budget} is a deterministic
+function of the padded chart and \(u\).
+
+Transfer its integral using \((*)\), with a polynomial cost in \(n\)
+since \(m\le J(n+1)\). In the stationary law \(q\) and \(u\) are
+jointly dominated by \(C\nu(dq)\nu[u]\). For fixed padded chart,
+\(v,x\), the union of all admissible \([u]\) has \(\nu\)-mass at
+most \(C'_M P\). In fact their images are within \(O_M(D)\) of
+the padded value of \(vx\), including the diameter of each cylinder
+by \(A(u)\asymp D\). If any \(u\) is admissible, take that one in
+the padded mass test with \(H/2\) larger than twice this last distance
+constant. This covers the whole union. All the \(u\)'s have length
+\(m\), so the sum of their weights obeys the same bound.
+
+Having gained this factor \(P\), remove the padding in the first
+test of \eqref{scenery:pair}. For each pair of fixed continuations
+apply \eqref{scenery:stopped} at tolerance \(C D e^{-\gamma n}\).
+By the choice of \(\gamma\) it is in the allowed range for large
+\(n\). The expectation of the product majorant is therefore at most
+\[
+            C(1+n)^{C'} e^{2\sigma n}P^{-2}\,P\,D e^{-\gamma n}.
+\]
+The ratio \(D/P\) is polynomially bounded. Markov's inequality at
+\(e^{-2\eta_1 n}\) leaves an exponentially summable estimate even
+after the polynomial number of index and bin choices. This proves
+\eqref{scenery:two} almost surely, uniformly in the center.
+
+\subsection{Stabilization and the two sides}
+
+Assume the first condition of \eqref{scenery:test}. Take
+\(0<\eta<\eta_1/4\) in \eqref{scenery:pieces}. For each sufficiently
+large \(n\), at least one \(j_n\le J(n)\) satisfies
+\[
+                S^0_{j_n,n}(y)\ge e^{-\eta_1 n/2}.
+\]
+Otherwise summing \eqref{scenery:pieces} and adding the old tail
+\(O(e^{-2n})\) would give \(o(e^{-d_*n})\). By the enlarged lists
+the indices at \(n,n+1\) would violate \eqref{scenery:two} if they
+differed. They are eventually one fixed finite \(j\).
+
+Choose any counted representative, including its piece prefix, at
+each of these scales in ancestor \(j\). The angular test gives
+agreement of successive representatives through \(\lfloor an\rfloor\)
+digits for all large \(n\). Their limit \(x\) satisfies \(F_j(x)=y\).
+Its upper density of sign changes is at most \(C\theta\), with \(C\)
+independent of \(\theta\). Indeed for the first \(l\) digits use
+the representative at \(n=\lceil 2(l+1)/a\rceil\), whose initial
+piece has bounded length and whose remaining part has \(O(\theta n)\)
+changes.
+
+Two addresses of sufficiently small upper change density giving the
+same \(y\) agree when lifted to a common finite ancestor. Adding
+finitely many digits preserves the upper density. In the common
+ancestor \(i\), truncate each at first width \(W_i e^{-n}\) and
+continue its last sign. If the density bound is below
+\(\theta_* /(2K_0)\), the two representatives pass the angular
+test for every large \(n\) and agree to growing depth, forcing
+equality of the addresses. Running the preceding construction for
+a countable sequence \(\theta\downarrow0\) gives a single address,
+up to the connecting past, of zero change density.
+
+For a zero-density address the log mass and log width of its first
+\(l\) signs in any fixed ancestor are
+\[
+                   l\log b_*+o(l),\qquad l\log a_*+o(l).
+\]
+To see this, split at changes into constant runs. From any past, a
+constant run has bounded total log error against its fixed history
+by exponential forgetting of both the conditional probability and
+the child width. There are \(o(l)\) runs. The ancestor normalization
+only contributes a constant. If both signs occur infinitely often,
+at each next plus digit the triple-minus sibling cylinder in the
+parent lies strictly to the left of the sampled point. Indeed in
+parent coordinates it ends by \(0.51^3\), while the plus child starts
+at or above \(0.49\). Its mass is at least a fixed fraction of the
+parent mass. At a next minus digit use the triple-plus sibling to
+the right. With the parent width as radius this gives both one-sided
+lower dimensions at most \(d_*\). Hence the second condition of
+\eqref{scenery:test} forces eventual constancy.
+
+Conversely take an eventual endpoint, represented in its first layer
+\(j\) by \(x\). For large \(n\) its unit piece supplies a sparse
+representative of fixed positive weight because the stopped continuation
+has already passed its last change. Thus every other layer through
+\(J(n)\) has \(S^0_{i,n}(y)<e^{-\eta_1 n}\) by
+\eqref{scenery:two}. Using \eqref{scenery:pieces}, the sum of these
+contributions and the omitted tail is \(O(e^{-(d_*+\delta)n})\)
+for some \(\delta>0\). In layer \(j\), every sparse stopped word
+hitting the ball has a representative agreeing with \(x\) to depth
+\(\lfloor an\rfloor\) by the angular test. Its actual stopped length
+exceeds that depth. Hence for large \(n\) it lies in any fixed
+cylinder of \(x\). The nonsparse error already has a strict gain in
+\eqref{scenery:pieces}. These bounds also hold for a cylinder of
+the endpoint in a larger ancestor, by prepending the connecting
+past and taking a sufficiently long subcylinder in the first layer.
+Monotonicity between consecutive radii \(e^{-n}\) gives the asserted
+power error at every sufficiently small radius.
+
+The successive constant-tail cylinders have mass comparable to width
+to the power \(d_*\), by the bounded log error for a single run, and
+successive widths have bounded ratios. At every small radius one
+such cylinder lies in the ball with width comparable to the radius.
+Its mass gives the first condition in \eqref{scenery:test}. The
+chosen cylinder after the last change lies entirely on one side of
+the endpoint. The projected laws have no atoms by the unrestricted
+mass estimate, so the power error gives strictly larger lower
+dimension on the other side. This proves
+Proposition~\ref{scenery:endpoint}. All exceptional sets used only
+countable choices of the bounded windows, constants, lists and tests.
+
+\section{Relative masses distinguish single changes}
+
+Call the points of \eqref{scenery:test} marks, with sign determined
+by the side of larger dimension. Define their charge by
+\[
+             C_\tau(y)=\limsup_{r\downarrow0}
+                              r^{-d_*}\tau(B(y,r)).
+\]
+Multiplying \(\tau\) by a positive scalar leaves the marked points,
+signs and charge ratios unchanged.
+
+For a past \(q\) and next sign \(s\) put
+\[
+         g(q,s)=\log\nu_q[s]-d_*\log W_s(q).
+\]
+This is H\"older in \(q\) and vanishes at the two constant fixed
+histories with the matching sign. For any eventually constant \(x\)
+let \(p_0=q,\ p_{i+1}=x_i p_i\) and set
+\begin{equation}
+      J(q,x)=\exp\sum_{i\ge0}g(p_i,x_i)
+            =\lim_{l\to\infty}
+                 \frac{\nu_q[x|_l]}{W_{x|_l}(q)^{d_*}} .
+                                                    \label{scenery:chargefactor}
+\end{equation}
+The series converges by exponential forgetting after the final
+change. We use \(J(q,x)\) only for this scalar, distinct from the
+exterior vector \(J=e_0\wedge e_2\) in Chapter~\ref{ch:histories}.
+
+\begin{lemma}[Cost of a finite pattern]\label{scenery:defect}
+Uniformly over \(q\) and eventually constant \(x\) with \(K(x)\)
+internal sign changes,
+\[
+             \log J(q,x)\le C_\epsilon-c\epsilon^2K(x).
+\]
+For a two-sided sign pattern constant at both ends let
+\(\mathcal J\) be the sum of \(g\) over all times with the actual
+preceding histories. Let \(\mathcal J_1\) be its value for one
+change. If the end signs are opposite and there are \(K>1\)
+changes, then
+\[
+              \mathcal J\le\mathcal J_1-c\epsilon^2(K-1) .
+\]
+\end{lemma}
+\begin{proof}
+For a two-sided pattern \(x\) with finitely many changes put
+\[
+     D_l(x)=\#\{i\in\mathbb Z:x_i\ne x_{i+l}\},\qquad
+     c_l=(1+2d_*)r^l-\tfrac12 d_*r^{3l}>0 ,
+\]
+where \(r\) is the heat multiplier of the experiment.
+In particular \(D_1=K\), \(D_l\le lK\). We claim
+\begin{equation}
+     \mathcal J=-2\epsilon^2\sum_{l\ge1}c_lD_l(x)
+                                 +O(\epsilon^4 K) .
+                                                    \label{scenery:action}
+\end{equation}
+
+First use periodic patterns, counting changes and mismatches per
+period. Over one period the sum of \(g\) is the sum of
+\(\psi-d_*\phi\) in the ordinary forward order. Indeed the two
+sums over arbitrarily many periods differ by a bounded error by
+\eqref{histories:gibbs} and \eqref{scenery:restriction}, so division
+by the number of periods proves equality. The potential on the
+forward side is
+\((1+2d_*)\varphi_1-d_*\varphi_2-\log2\).
+Subtracting its zero value at the constant continuation of the
+initial sign, \eqref{histories:lag} gives
+\[
+          \epsilon^2\sum_{l\ge1}c_l(x_0x_l-1)+E(x).
+\]
+The remainder has H\"older norm \(O(\epsilon^4)\) and vanishes on
+both constant sequences. On a run of equal digits the error at a
+position with \(j\) remaining equal digits is at most
+\(C\epsilon^4\beta_0^j\) for some \(\beta_0<1\). Summing over runs
+proves \eqref{scenery:action} in the periodic convention.
+
+For equal end signs, make a period from the finite changing part
+and arbitrarily long buffers of the common sign. For opposite ends
+use the changing part and a sign-reversed copy, separated at both
+junctions by long constant buffers of the matching signs. There
+are respectively \(K\) and \(2K\) changes per period. The sums of
+\(g\) converge to \(\mathcal J\) and \(2\mathcal J\) by exponential
+forgetting and simultaneous sign symmetry. More explicitly, beyond
+distance \(l\) from the last change the total error per run is
+\(O(\beta_0^l)\), and on the first \(l\) digits of each run the
+past converges. Each fixed lag count converges to the corresponding
+count or twice that count, with majorant \(2lK\). Summing against
+\(c_l\) proves \eqref{scenery:action} uniformly in the lengths
+between changes.
+
+For the first inequality replace the past \(q\) by the constant past
+of \(x_0\), which changes the sum by a bounded amount by H\"older
+variation. Use \eqref{scenery:action} and retain lag one. For the
+second inequality opposite ends force \(D_l\ge l\), since each
+residue class modulo \(l\) must change at least once. One change
+gives equality at every \(l\). The lag-one excess \(K-1\) alone
+absorbs the combined \(O(\epsilon^4(K+1))\) errors, since \(K\ge3\).
+\end{proof}
+
+\begin{lemma}[Charge formula]\label{scenery:charge}
+There is a constant \(0<C_*<\infty\), common to both signs, such
+that at each eventual endpoint
+\[
+       C_\tau(F_j(x))=
+              C_* P_j^{-1}(R/W_j)^{-d_*} J(q_j,x).
+\]
+On a compact interval, marks above any fixed positive charge
+threshold can all be represented in a single finite ancestor where
+their addresses have a bounded number of changes.
+\end{lemma}
+\begin{proof}
+First consider the right endpoint \(1\) of a bare chart \(T_q\)
+under \(\nu_q\). Pick \(0<d<1/4\). A right-end ball of radius
+below \(d\) misses the minus child. Divide its radius successively
+by the plus widths until the new radius \(t\) first reaches \(d\).
+If \(l\) steps were used, \eqref{scenery:restriction} gives the
+original mass divided by the original radius to power \(d_*\) as
+\[
+       \frac{\nu_q[+^l]}{W_{+^l}(q)^{d_*}}\,
+       \frac{(T_{+^l q})_*\nu_{+^l q}([1-t,1])}{t^{d_*}} .
+\]
+The first factor tends to \(J(q,+^\infty)\). The projected laws in
+the second factor converge weakly to the one for \(+^\infty\).
+Their distribution functions converge uniformly since the limit
+has no atoms. The possible limiting radii lie in \([d,d/a_*]\) and
+every interior value \(t\) occurs by taking original radius
+\(t W_{+^l}(q)\) for large \(l\). The limsup of the second factor
+is therefore the maximum of the limiting continuous ratio on that
+interval, finite and positive. This is \(C_*\). Reflection gives
+the same constant at the left end, since negating the signs
+conjugates the cosine letters by \(e_j\mapsto(-1)^j e_j\) and
+reflects normalized values about \(1/2\).
+
+For an arbitrary endpoint restrict to a cylinder after the last
+change. Its contribution includes the mass and width factors of
+this prefix, which combine with the constant tail by
+\eqref{scenery:chargefactor}. The remainder has strictly higher
+power by Proposition~\ref{scenery:endpoint}. The ancestor scale
+and mass divisor give the displayed formula.
+
+Suppose a mark in \([-M,M]\) first occurs in layer \(j\). Its
+piece of width between \(c_-^2\) and \(1\) has total mass at most
+\(\Delta_j([-M-1,M+1])\). Applying the charge formula inside the
+piece and Lemma~\ref{scenery:defect} to the remaining tail bounds
+the charge by \(C_\epsilon\Delta_j([-M-1,M+1])\). By
+\eqref{scenery:tail} this tends to zero. Therefore only bounded
+ancestor depths are needed for marks above the threshold, and nesting
+places all of them in a single ancestor. In it the charge formula
+and the first bound of Lemma~\ref{scenery:defect} bound their
+numbers of changes. The set of codes with this bound is compact,
+though it need not be finite.
+\end{proof}
+
+\begin{proposition}[A sequence selected by the measure]\label{scenery:landmarks}
+Let \(y=F_j(w+^\infty)\) be a plus mark. For a fixed sufficiently
+small \(c_2>0\), the minus marks \(y'\) sufficiently close to \(y\)
+with
+\[
+                 C_\tau(y')/C_\tau(y)>
+                         \exp(\mathcal J_1-c_2\epsilon^2)
+\]
+are precisely the consecutive points
+\[
+                         F_j(w+^n-^\infty)
+\]
+for all sufficiently large \(n\). Their distances from \(y\) are
+strictly decreasing.
+\end{proposition}
+\begin{proof}
+For these points the common prefix cancels from the charge ratio.
+The past at the switch tends to \(+^\infty\), so the log ratio
+tends to \(\mathcal J_1\) by \eqref{scenery:chargefactor}.
+Their distances are exactly the widths of the successive nested
+cylinders in the given placement.
+
+Conversely, take any sequence of qualifying minus marks tending to
+\(y\). Their charges are bounded below. By
+Lemma~\ref{scenery:charge} they have representatives with bounded
+numbers of changes in a single ancestor, enlarged if necessary to
+include the chosen representation of \(y\). A subsequential limit
+of representatives is an eventually constant address of \(y\).
+Uniqueness in the common ancestor forces the whole sequence to
+converge to the specified plus address there. After the fixed
+connecting prefix and \(w\), the first minus thus occurs after
+\(n\to\infty\) plus signs. Cancel this common prefix in the ratio.
+Replacing its final past by \(+^\infty\) costs \(O(\beta_0^n)\)
+in both log factors, uniformly in all remaining signs by summable
+variation. The denominator now has log zero. The numerator has the
+action of a finite changing pattern with opposite ends. If there
+is even one additional change after the first, the second bound
+of Lemma~\ref{scenery:defect} contradicts the threshold for \(c_2\)
+smaller than its gap constant and \(n\) large. This proves the
+assertion in a neighborhood, since any failures arbitrarily close
+would give such a sequence.
+\end{proof}
+
+\section{Four readings identify a restriction}
+
+\begin{lemma}[Projective identification]\label{scenery:four}
+For any two infinite histories, equality of the four values of their
+charts in increasing affine placements at the respective tails
+\[
+              -^\infty,\quad +-^\infty,\quad
+                          ++-^\infty,\quad +^\infty
+\]
+forces equality of the histories and of the placements.
+\end{lemma}
+\begin{proof}
+By sign symmetry it suffices to use the reflected list ordered as
+\[
+             x_0=-^\infty,\quad x_L=--+^\infty,\quad
+                        x_M=-+^\infty,\quad x_1=+^\infty .
+\]
+For their ordered readings \(X=(X_0,X_L,X_M,X_1)\) form
+\[
+        \mathcal R(X)=
+          \log\frac{(X_L-X_0)(X_1-X_M)}
+                        {(X_M-X_0)(X_1-X_L)}.
+\]
+The statistic is invariant under fractional linear transformations
+preserving order on the interval, by cancellation in each difference.
+Use the vectors \(V_1(x)=e_0+u_x\),
+\(V_2(p)=(e_0+a_p)\wedge(e_1+b_p)\) of
+Chapter~\ref{ch:histories}. We can compute the statistic using
+\[
+    \widetilde G_p(x)=\frac{\sqrt r}{\epsilon}\,
+            \frac{\langle e_1+b_p,u_x\rangle}
+                 {1+\langle a_p,u_x\rangle}
+\]
+since this is the scaled fractional linear correction of \(T_p\)
+in Lemma~\ref{histories:charts}. Removing the varying component
+of the denominator before comparing histories is essential.
+
+Define \(A_0(x)=\sum_{j\ge0}2^{-j-1}x_j\) for digits viewed as
+signs, and the bounded function \(B_0\) by
+\[
+               B_0(sx)=\frac{B_0(x)+s A_0(x)/\sqrt2}{16}.
+\]
+Uniformly in \(x\) on the critical curve,
+\begin{align*}
+       \sqrt r\,u_{x,1}/\epsilon&=A_0(x)+O(\epsilon^2),\\
+       u_{x,2}&=4\epsilon^2 B_0(x)+O(\epsilon^4),\qquad
+       \|u_{x,\ge3}\|=O(\epsilon^3).
+\end{align*}
+Indeed the normalized letter recursion at mode two has numerator
+\(r^4 u_{x,2}+s\epsilon r^{5/2}u_{x,1}/\sqrt2+
+ s\epsilon r^{13/2}u_{x,3}/\sqrt2\) and denominator
+\(1+s\epsilon\sqrt r\,u_{x,1}\). Use \(r=1/2+O(\epsilon^2)\),
+the mode orders and parity from Theorem~\ref{histories:cosine}
+and \eqref{histories:linear}. Dividing by \(4\epsilon^2\) yields
+the stated contracting recursion up to \(O(\epsilon^2)\).
+
+If \(p\ne q\), \eqref{histories:cone} gives
+\(t=b_{p,2}-b_{q,2}\ne0\) and
+\[
+          \|a_p-a_q\|+\|b_{p,\ge3}-b_{q,\ge3}\|
+                                         \le C\epsilon|t|.
+\]
+Since \(a_p,a_q\) have no modes below two, the corresponding
+denominators differ by \(O(\epsilon^3 |t|)\). The numerator
+difference before the prefactor is
+\(4\epsilon^2 t B_0(x)+O(\epsilon^4|t|)\).
+Thus
+\[
+    \widetilde G_p(x)=A_0(x)+O(\epsilon^2),\qquad
+    \widetilde G_p(x)-\widetilde G_q(x)
+          =4\sqrt r\,\epsilon t\bigl(B_0(x)+O(\epsilon^2)\bigr).
+\]
+These errors are uniform even for an arbitrarily late split.
+
+At the four tails \(A_0\) gives \((-1,-1/2,0,1)\).
+Writing \(\mathfrak b_i=B_0(x_i)\), the recursion gives
+\[
+  \mathfrak b_1=\mathfrak b_0=1/(15\sqrt2),\quad
+  \mathfrak b_M-\mathfrak b_1=-1/(8\sqrt2),\quad
+  \mathfrak b_L-\mathfrak b_1=-9/(128\sqrt2).
+\]
+The derivative of \(\mathcal R\) at the four limiting values
+on this vector is
+\[
+       \tfrac83(\mathfrak b_L-\mathfrak b_1)
+                       -2(\mathfrak b_M-\mathfrak b_1)=1/(16\sqrt2).
+\]
+Integrating the derivative on the segment between the two
+quadruples, the difference of statistics equals
+\(4\sqrt r\,\epsilon t(1/(16\sqrt2)+O(\epsilon^2))\), which is
+nonzero. This proves injectivity. With a common normalized chart,
+the readings at its two extreme tails determine the affine map.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{scenery:recognition}]
+Use Lemma~\ref{scenery:decay} when growth is the hypothesis.
+Take the full sets of Lemma~\ref{scenery:center} and
+Proposition~\ref{scenery:endpoint}, with all the preceding
+simultaneous conclusions. Equality at either boundary of the
+crossing has measure zero by the \(d\log R\) factor in \((*)\).
+
+Suppose two measures on this set are proportional. Choose a plus
+mark in the first, for instance the value of \(+^\infty\) in
+ancestor zero. It is a plus mark in the second as well. Pick
+representations in finite ancestors of depths \(a,b\) on the two
+sides. Proposition~\ref{scenery:landmarks} gives the same minus
+marks sufficiently near it, in the same order by decreasing
+distance. The two indexings therefore differ only by an integer
+shift on their tails. Take three consecutive such points and the
+plus mark. They are precisely the four readings in
+Lemma~\ref{scenery:four} after restriction in each ancestor to
+the chosen prefix and enough plus signs.
+
+Write \((q,x)=(q_a,u_a z)\), \((q',x')=(q'_b,u'_b z')\) for the
+two ancestor states and let \(A_1,A_2\) denote their increasing
+centering affine maps, so \(A_1 T_q(x)=A_2 T_{q'}(x')=0\).
+Let \(w,w'\) be the restriction words just found. The four readings
+give equal restricted histories and placements, hence
+\(\bar wq=\overline{w'}q'\). Interchange the sides if necessary so
+that \(|w|\ge |w'|\). Then \(w=vw'\) and \(q'=\bar v q\).
+The two affine placements of the chart \(T_{q'}\), one from \(A_2\)
+and the other obtained by restricting \(A_1T_q\) to \(v\), agree
+at the distinct endpoints of the \(w'\)-cylinder. Consequently
+\[
+                  A_2 T_{q'}(t)=A_1T_q(vt)
+                                  \qquad(t\in\Sigma).
+\]
+Taking \(t=x'\) shows that \((q,x)\) and \((q,vx')\) have the same
+history and normalized value. The second is the shift backwards
+by \(|v|\) of \((q',x')\). Shift-invariant center uniqueness gives
+\(x=vx'\).
+
+The two cuts now lie on the same two-sided sequence with the same
+width evolution, since the affine identity includes its scale.
+Each forward step strictly decreases the physical width. From the
+first ancestor the two strict crossings therefore occur at the
+same step, so \(a=|v|+b\). This also covers a crossing at step zero
+by considering the immediately preceding width. Both present states
+and their widths coincide, proving the theorem.
+\end{proof}

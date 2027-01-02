@@ -1,0 +1,919 @@
+\chapter{When a common record leaves two geometries}\label{ch:ambiguity}
+
+The two smallest covers at the end of Chapter~\ref{ch:geometry}
+agree because observations miss the functions that distinguish
+their sheets. Can two manifolds still agree when every vector is
+reached? We construct a binary table with precisely two cyclic
+smooth realizations. Their word isometry reverses the sign of a
+cubic integral. Three independent futures detect the sign.
+
+We keep the one-tick heat setting and the future columns of
+Chapter~\ref{ch:geometry}. Write \(Q\) for orthogonal projection
+to the reached space \(\mathcal H\). Cyclicity means
+\(\mathcal H=L^2\).
+
+\section{A cyclic ambiguity on the projective plane}
+
+The sign change will act on harmonics in a projective plane over
+each point of a three-torus. It must preserve the heat evolution
+after a change of metric and commute with the measured multiplier.
+The choice of the base metric rules out an isometry that would
+undo the change geometrically.
+
+\begin{theorem}[An analytic binary experiment]\label{geometry:projective}
+Two nonisometric closed connected real analytic five-manifolds admit
+the same stationary word law at all positive schedules for a single
+analytic binary observation. Each is cyclic at every positive tick.
+The gradient rank is three and the metric quotient has dimension
+three. The unique unital word isometry fails positivity and changes
+a cubic integral. Both models have least possible smooth dimension
+for this law.
+\end{theorem}
+
+\begin{proof}
+\emph{The vertical operators.}
+Take the round \(Y=\mathbb{RP}^2\) of curvature one, writing \(z\)
+for a representative on the unit sphere. For a real symmetric
+trace-free \(3\times3\) matrix \(S\) put
+\[
+ q_S=z^{\mathsf T}Sz,\qquad Y_S=Sz-q_S z,\qquad
+ D_S=Y_S+\tfrac12\operatorname{div}Y_S
+        =\tfrac14[\Delta_Y,M_{q_S}].
+\]
+Here \(Y_S\) acts by differentiation. The formulas follow from
+\(\nabla q_S=2Y_S\), \(\Delta_Y q_S=-6q_S\).
+Act on spherical harmonics of degree \(2j\) by \((-1)^j\), defining
+a real unital orthogonal involution \(U\) on \(L^2(Y)\). Multiplying
+a harmonic of degree \(l\) by \(q_S\) gives only degrees
+\(l-2,l,l+2\). The upper bound and parity follow from harmonic
+decomposition of homogeneous polynomials
+\cite[Theorem~5.7]{geoHarmonics}, the lower bound by
+self-adjointness of multiplication. The commutator removes degree
+\(l\), whence
+\begin{equation}\label{geometry:sign}
+              U\Delta_Y=\Delta_Y U,\qquad UD_S=-D_SU .
+\end{equation}
+The identities extend to smooth functions by spectral approximation.
+Already \(U(z_3^2)=2/3-z_3^2\) takes negative values.
+
+Use the matrix units \(E_{ij}\) to choose
+\[
+ \begin{split}
+ S_1&=\tfrac{\sqrt3}{2}(E_{13}+E_{31}),\qquad
+ S_2=\tfrac{\sqrt3}{2}(E_{23}+E_{32}),\\
+ S_3&=\tfrac1{\sqrt3}\operatorname{diag}(1,1,-2).
+ \end{split}
+\]
+Write \(q_i,Y_i,D_i\) for their associated objects. Direct substitution
+gives
+\[
+ \sum_i q_i^2=\tfrac13+z_3^2,\qquad
+ \sum_i |S_i z|^2=\tfrac{13}{12}+\tfrac74 z_3^2,\qquad
+ \sum_i D_i^2 1=-\tfrac32 .
+\]
+For the last equality use \(D_i=Y_i-3q_i/2\) and
+\(Y_i q_i=2(|S_i z|^2-q_i^2)\).
+
+\emph{Two ordinary metrics.}
+Let \(X\) be a three-torus with an analytic divergence-free
+orthonormal frame \(X_1,X_2,X_3\) to be specified below. On
+\(X\times Y\) use the two cometrics
+\[
+          g_\pm^{-1}=g_Y^{-1}
+             +\sum_{i=1}^3(X_i\pm\epsilon Y_i)
+                              \otimes(X_i\pm\epsilon Y_i).
+\]
+The change from the product frame is triangular with determinant one,
+so the volumes are product volumes. The projection to \(X\) is a
+Riemannian submersion. Direct divergence in product volume gives
+\begin{equation}\label{geometry:dualheat}
+ \Delta_\pm=\Delta_X+\Delta_Y\ \pm 2\epsilon\sum_i X_iD_i
+                  +\epsilon^2\left(\sum_iD_i^2+\tfrac32\right).
+\end{equation}
+Indeed the mixed terms use \(\operatorname{div}X_i=0\). The last
+parenthesis is formally self-adjoint since the \(D_i\) are
+skew-adjoint on smooth functions. It kills constants and has the
+vertical symbol \(\sum_iY_i\otimes Y_i\). This determines the real
+divergence-form operator, as a real symmetric operator of order at
+most one killing constants is zero. By \eqref{geometry:sign} the
+extension of \(U\) acting in the second variable intertwines the two
+Laplacians, hence all heat operators by their smooth eigenbases.
+It commutes with all multipliers from \(X\), so all positive schedules
+with the same base observations give identical words.
+
+\emph{One binary observation.}
+For the chosen metric on \(X\) there is a real trigonometric polynomial
+\(b\) for which
+\[
+ b_0=b,\qquad b_{j+1}=\Gamma_X(b,b_j),\qquad 0\le j<6
+\]
+give seven functions separating the torus. To see this, use all
+polynomials of degree at most \(13\) in each angle. They prescribe
+independent \(6\)-jets at two distinct points. To isolate one point
+multiply by the seventh power of a degree-one function zero at the
+other and nonzero at this point. The factor is a unit in the
+\(6\)-jet ring at the chosen point, and polynomials of degree at
+most six in shifted sines
+supply the desired jets.
+
+Where \(db\ne0\), the map from the jet to the seven entries is a
+submersion. The first two use the value and squared gradient norm.
+For \(j\ge2\) the highest order term is
+\(2\nabla^j b(\nabla b,\ldots,\nabla b)\), as follows by induction,
+so each adds an independent scalar derivative. In coefficient space
+times the space of distinct pairs, coincidence with at least one
+noncritical point has codimension seven. If both are critical,
+coincidence means equality of the values and vanishing of both
+gradients, again codimension seven. Each smooth locus projects to
+a null set in coefficient space since pairs have dimension six.
+This proves existence. An affine rescaling into \((0,1)\) and its
+complement give the two probabilities.
+
+The gradient pairings on base pullbacks are precisely the base
+pairings. The measured gradient algebra thus separates \(X\) and
+consists entirely of base functions. Its maximum differential rank
+is three, since a smaller maximal independent tuple would on a
+coordinate box make every member constant along the same
+positive-dimensional plaques. The metric quotient is \(X\). Indeed,
+the projection is a submetry by horizontal lifting of minimizing
+segments, and the gradient algebra is basic for every marked submetry
+by the ball formula in Theorem~\ref{geometry:orbifold}. Hence each
+canonical fiber is exactly a fiber of the projection.
+
+\emph{Cyclicity.}
+All smooth base multipliers preserve \(\mathcal H\), by the double
+commutator \([[\Delta,M_u],M_v]=2M_{\Gamma(u,v)}\) on smooth reached
+vectors, followed by uniform approximation. If a smooth function
+\(v(z)\) belongs to the reached space, apply \eqref{geometry:dualheat}
+to \(h(x)v(z)\) and subtract \((\Delta_Xh)v+h\Delta_\pm v\).
+This reaches
+\[
+                       \pm2\epsilon\sum_i(X_i h)D_i v .
+\]
+The six sines and cosines of the base angles have spanning
+differentials. Their coefficient matrix has a smooth left inverse,
+so every \(D_i v\) is reached for \(\epsilon\ne0\).
+
+For any trace-free matrix \(A\), set
+\(Y_A=Az-(z^{\mathsf T}Az)z\) and
+\(D_A=Y_A+\operatorname{div}(Y_A)/2\).
+Differentiating the action \(z\mapsto e^{tA}z/|e^{tA}z|\) and using
+the divergence rule for brackets gives
+\([D_A,D_B]=D_{BA-AB}\). The three pairwise matrix commutators of the
+\(S_i\) span the skew matrices. Their adjoint actions generate all
+rotations of \(S_3\), which span the symmetric trace-free matrices
+by the spectral theorem. Thus every \(D_S\) above preserves the smooth
+reached vertical functions.
+
+Starting with constants this reaches every even harmonic. For a
+degree \(l\) harmonic the degree \(l+2\) part of \(D_Sv\) is a
+nonzero fixed multiple of the top part of \(q_Sv\), by the
+commutator formula. The lower part has already been reached.
+These top parts span degree \(l+2\), since homogeneous polynomials
+of that degree are sums of quadratics times degree \(l\) polynomials,
+and terms divisible by \(|z|^2\) do not contribute to the top
+harmonic. Together with base multiplication this proves cyclicity.
+
+Consequently \(U\) is the unique word isometry. The cone test must
+fail, since self-duality in Theorem~\ref{geometry:cone} would make
+this isometry positive on the whole space. Since
+\(q_3=(1-3z_3^2)/\sqrt3\), the uniform distribution of \(z_3\)
+on \([-1,1]\) on the sphere gives
+\[
+          \int_Y q_3^3\,dm_Y=-\frac{16}{105\sqrt3},
+                \qquad Uq_3=-q_3 .
+\]
+Thus cubic integrals change. Already this rules out any isometry
+preserving the marks. The reached eigenvalue count is the full
+five-dimensional count. Thus the number of reached eigenvalues
+through \(\lambda\), with multiplicities, grows as
+\(\lambda^{5/2}\). Weyl's law \cite{finHormander} precludes a
+smooth realization of smaller dimension.
+
+\emph{Removing unmarked isometries.}
+We give the metric choice and the argument because a flat torus with
+constant frame would allow base inversion to exchange the two signs.
+Let \(x_i\) have period \(2\pi\) and let the positive \(\ell_i\) be
+distinct. With cyclic indices put
+\[
+ \begin{split}
+ w(s)&=\cos s+\cos(2s+\pi/4),\qquad a_i=w(x_{i+1}),\\
+ H_i&=\sum_j a_j-2a_i,\qquad
+ g_X(\delta)=\sum_i\ell_i^2 e^{\delta H_i}\,dx_i^2,\qquad
+ X_i=\ell_i^{-1}e^{-\delta H_i/2}\partial_{x_i}.
+ \end{split}
+\]
+The product of the volume density and the \(i\)-th frame coefficient
+is proportional to \(e^{\delta a_i}\), independent of \(x_i\), as
+required.
+
+For all small positive \(\delta\), this metric has trivial isometry
+group. In the parallel unit frame \(e_i\) of the flat metric the
+Ricci derivative \(R\) at zero is the sum of
+\[
+ R_i=\tfrac12\left(\operatorname{Hess}a_i-
+                  (\Delta a_i)(I-2e_i\otimes e_i)\right).
+\]
+Indeed the metric variation for this summand is
+\(h=a_i(I-2e_i\otimes e_i)\), with trace \(a_i\) and divergence
+\(da_i\). Differentiating the Christoffel formula at the flat metric
+gives twice the Ricci variation as
+\(\partial_j(\operatorname{div}h)_k+\partial_k(\operatorname{div}h)_j
+-\partial_j\partial_k\operatorname{tr}h-\Delta h_{jk}\) in this
+frame. Each \(R_i\) is a nonzero constant diagonal tensor times
+\(w''(x_{i+1})\). A rectangular torus isometry is a translation
+with individual axis signs, by successively preserving the shortest
+lattice axis and its orthogonal lattice complement. To preserve \(R\)
+it must preserve each \(w''\), by averaging in the other variables.
+The first harmonic forces zero translation and the second forbids
+reflection.
+
+Here and below we use the following compactness calculation.
+Isometries \(F_j\) between smooth metrics converging smoothly on a
+compact manifold have a smoothly converging subsequence with
+isometric limit. The first derivatives of both maps and inverses are
+bounded. After uniform convergence, the coordinate identity
+\begin{equation}\label{geometry:chart}
+ \partial_a\partial_b F^k
+ =\Gamma^c_{ab}(g)\partial_c F^k
+   -\Gamma^k_{lm}(\widehat g)(F)\partial_aF^l\partial_bF^m
+ \qquad(F^*\widehat g=g)
+\end{equation}
+bounds successive derivatives in finitely many smaller charts.
+If nonidentity isometries existed for \(\delta\downarrow0\),
+the limit would preserve \(R\) by invariance of
+\(\operatorname{Ric}(g_X(\delta))/\delta\), hence would be the identity.
+In flat coordinates divide the periodic displacement by its \(C^1\)
+norm. Subtracting the identity equation in \eqref{geometry:chart}
+bounds the normalized \(C^2\) norms. A subsequential \(C^1\) limit
+is therefore a nonzero flat Killing field, by dividing the isometry
+equation by the same norm. Such a field is parallel by the flat
+Killing equation and periodicity. Dividing the tensor invariance
+equation for \(\operatorname{Ric}(g_X(\delta))/\delta\) gives
+\(\mathcal L_VR=0\) for this field \(V\), impossible by the three
+independent nonconstant angle terms.
+
+Fix such a \(\delta\) small enough that all base Ricci eigenvalues
+are below one. Suppose \(g_+(\epsilon)\) and \(g_-(\epsilon)\) were
+isometric along \(\epsilon\downarrow0\). At zero the common metric is
+the product \(g_0\). By \eqref{geometry:chart} a subsequential limit
+\(A\) is a product isometry, since the Ricci eigenspace for one
+distinguishes the vertical factor. Thus \(A=(\mathrm{id},B)\), where
+\(B\) is induced by an orthogonal \(3\times3\) matrix, by lifting to
+the round sphere.
+
+Write \(h_\pm=g_\pm'(0)\). We claim that
+\begin{equation}\label{geometry:variation}
+                   h_+-A^*h_-=\mathcal L_Vg_0
+\end{equation}
+for some vector field \(V\). For each isometry \(F_\epsilon\) in the
+sequence choose a \(g_0\)-isometry \(A_\epsilon\) minimizing its
+integrated squared \(g_0\)-distance from \(F_\epsilon\). The product
+isometry group is compact, and \(A_\epsilon\to A\). Put
+\(A_\epsilon^{-1}F_\epsilon(y)=\exp_y W_\epsilon(y)\) in \(g_0\).
+Varying \(A_\epsilon\) on the right along any Killing flow shows
+\(W_\epsilon\) is \(L^2\)-orthogonal to every Killing field.
+With \(r_\epsilon=\|W_\epsilon\|_{C^1}\), subtract the identity
+equation for \(g_0\) in \eqref{geometry:chart}, now for the metrics
+\(g_+(\epsilon), A_\epsilon^*g_-(\epsilon)\). Both differ from
+\(g_0\) by \(O(\epsilon)\) in every fixed smooth norm. Smoothness of
+the exponential coordinates then gives
+\(\|W_\epsilon\|_{C^2}\le C(r_\epsilon+\epsilon)\).
+If \(r_\epsilon/\epsilon\) were unbounded, a subsequence of
+\(W_\epsilon/r_\epsilon\) would converge in \(C^1\) to a nonzero
+Killing field orthogonal to every Killing field, by the divided
+isometry equation. A \(C^1\) Killing field is smooth, for example by
+taking the divergence of its equation and using elliptic regularity.
+Thus \(r_\epsilon=O(\epsilon)\), and taking a \(C^1\) limit of
+\(W_\epsilon/\epsilon\) in the first variation gives
+\eqref{geometry:variation}.
+
+The left side is purely mixed. Its vanishing base block makes the
+base component of \(V\) a Killing field for each fixed \(z\), hence
+zero. Its vanishing vertical block makes the vertical component
+Killing for each fixed \(x\). Its base derivatives are then
+orthogonal on \(Y\) to all gradients by integration by parts.
+But the mixed entry of the left side at \(X_i\) is the covector
+\(-d(q_{S_i}+q_{B^{\mathsf T}S_iB})/2\), by differentiating the
+inverse metric. It must vanish. Since the matrices are trace-free,
+this requires \(B^{\mathsf T}S_iB=-S_i\) for all \(i\), impossible
+for \(S_3\) by its eigenvalues. Hence the metrics are nonisometric
+for all sufficiently small positive \(\epsilon\).
+\end{proof}
+
+\section{Why the projective ambiguity has exactly two choices}
+
+The example has a stronger property. Any competitor must first map
+to the same three-torus. Transport in the three base directions then
+constrains what it can do on a fiber. The decisive estimate uses the
+norm of the image of a rank-one projector.
+
+\begin{lemma}[Projective transport]\label{geometry:transport}
+On a closed smooth manifold \(D\), possibly disconnected, with
+smooth positive probability density, put
+\(\mathcal D_Z=Z+\tfrac12\operatorname{div}Z\) for a vector field \(Z\).
+Let \(J:L^2(Y)\to L^2(D)\) be a real unital isometry carrying smooth
+functions to smooth functions. Suppose that for every trace-free
+matrix \(A\) there is a smooth real field \(Z_A\), linear in \(A\),
+such that
+\begin{equation}\label{geometry:transportid}
+                  \mathcal D_{Z_A}Jv=JD_Av
+                      \qquad(v\in C^\infty(Y)).
+\end{equation}
+There is a smooth map \(p:D\to Y\) such that on each connected
+component either \(Jv=v\circ p\) or \(Jv=(Uv)\circ p\)
+for every smooth \(v\). No bracket relations are required of the
+fields on the whole target space.
+\end{lemma}
+
+\begin{proof}
+Apply \(J\) entrywise to \(P(z)=zz^{\mathsf T}\) and put
+\[
+        Q=JP,\qquad C=Q-I/3,\qquad F=|C|^2 .
+\]
+Here the matrix inner product is the trace inner product. We have
+\(\operatorname{tr}Q=1\) and \(\int_D F=2/3\) by isometry. For skew
+\(K\), \eqref{geometry:transportid} on \(1,P\) gives
+\(\operatorname{div}Z_K=0\), \(Z_KQ=[K,Q]\) and \(Z_K F=0\).
+For symmetric trace-free \(S\) it gives
+\[
+ \begin{split}
+ \tfrac12\operatorname{div}Z_S&=-\tfrac32\langle S,Q\rangle,\\
+ B(S):=Z_SQ&=SQ+QS-\tfrac72 J(\langle S,P\rangle P)
+                          +\tfrac32\langle S,Q\rangle Q .
+ \end{split}
+\]
+Extending the displayed expression for \(B\) to all symmetric
+matrices gives a self-adjoint operator with \(B(I)=0\).
+
+Take a trace-orthonormal basis \(T_a\) of the five-dimensional space
+of symmetric trace-free matrices and the three skew coordinate generators \(K_j\)
+with nonzero entries \(1,-1\). On \(Y\) we have
+\[
+             \sum_a D_{T_a}^2-\tfrac12\sum_j D_{K_j}^2
+                                            =-\tfrac32 I .
+\]
+For \(w\perp z\), the symmetric trace-free part of \(wz^{\mathsf T}\)
+has squared norm \(|w|^2/2\), and \(\sum_j(w^{\mathsf T}K_jz)^2=|w|^2\),
+so the symbols cancel. The difference is real symmetric, hence of
+order zero. Its value on \(1\) follows as in
+Theorem~\ref{geometry:projective} using
+\(\sum_a q_{T_a}^2=2/3\) and \(\sum_a|T_a z|^2=5/3\), the latter
+by adding the two tangent contributions to the radial one.
+
+Transfer this identity to \(Jv\) and subtract its zeroth order part
+by testing on \(1\). The operator
+\[
+ \mathscr L=\sum_a\big(Z_{T_a}^2
+              -3\langle T_a,Q\rangle Z_{T_a}\big)
+                 -\tfrac12\sum_j Z_{K_j}^2
+\]
+annihilates \(C\) entrywise. At a maximum of \(F\) the skew terms
+vanish, so \(\mathscr L F\le0\). The product rule and diagonalization
+of \(Q\) give
+\begin{equation}\label{geometry:matrixmax}
+       \|B\|_{\rm HS}^2\le\tfrac12\sum_j|[K_j,Q]|^2=3F .
+\end{equation}
+Also \(F\ge2/3\) there and \(B(C)=0\), by differentiating \(F\)
+and using self-adjointness.
+
+Write the eigenvalues as \(q_i=1/3+z_i\), with
+\(\sum_i z_i=0\) and \(\sum_i z_i^2=F\). Here \(z_i\) denote
+centered eigenvalues. In this eigenbasis
+the compression of \(B\) to diagonal matrices kills both
+\((1,1,1)\) and \(z\), so equals \(\delta ee^{\mathsf T}\) for a
+unit vector \(e\) perpendicular to both. With \(\xi\) the sphere
+variable, its \(ij\) entry for \(i\ne j\) is
+\[
+         \delta e_i e_j=-\tfrac72 J(\xi_i^2\xi_j^2)
+                                      +\tfrac32 q_iq_j .
+\]
+For \(E=(E_{ij}+E_{ji})/\sqrt2\), substitution eliminates this
+unknown fourth moment and yields
+\[
+ \begin{split}
+ \langle E,B(E)\rangle
+     &= q_i+q_j-3q_iq_j+2\delta e_i e_j\\
+     &=\tfrac{1-2\delta}{3}-(3F+2\delta)z_i z_j/F .
+ \end{split}
+\]
+We used \(e_i e_j=-1/3-z_i z_j/F\). The three ratios
+\(z_i z_j/F\) for \(i<j\) sum to \(-1/2\) and their squares sum
+to \(1/4\), by squaring the sum and using \(\sum_i z_i=0\).
+Keeping only the diagonal compression and these three entries in
+the squared Hilbert--Schmidt norm gives
+\[
+ \begin{split}
+ \|B\|_{\rm HS}^2-3F
+ &\ge (F-2/3)(9F/4-1/2)+\delta(F-2/3)+2\delta^2\\
+ &\ge (F-2/3)(17F/8-5/12).
+ \end{split}
+\]
+In view of \eqref{geometry:matrixmax}, the maximum cannot exceed
+\(2/3\). The mean is \(2/3\), so equality holds everywhere.
+At every point \(\delta=0\) and all discarded entries vanish.
+In an eigenbasis \(B\) kills diagonal matrices and acts on symmetric
+\(ij\) entries by \(a_{ij}=1/3-3z_i z_j\).
+
+Suppose \(Q\) has simple spectrum on a neighborhood. There \(B\)
+is now a smooth orthogonally equivariant function of \(Q\), by
+the smooth spectral projections. At a diagonal point take trace-free
+diagonal \(S\) with \(S_{ii}\ne S_{jj}\), and \(E=E_{ij}+E_{ji}\).
+Then \(Z_SQ=0\), while \(Z_EQ=[K,Q]\) with skew \(K\) supported
+in the \(ij\) block and \(K_{ij}=a_{ij}/(q_j-q_i)\).
+Differentiating the equivariance formula gives
+\[
+             Z_S(B(E))=0,\qquad Z_E(B(S))=B([S,K]).
+\]
+The bracket of \eqref{geometry:transportid} applied to \(1,P\)
+gives \([Z_S,Z_E]Q=[ES-SE,Q]\), since
+\([\mathcal D_V,\mathcal D_W]=\mathcal D_{[V,W]}\).
+Its \(ij\) entry thus forces \(a_{ij}^2=(q_i-q_j)^2\).
+Consequently \((1-9z_i^2)(1-9z_j^2)=0\) for each pair.
+Two centered eigenvalues must have absolute value \(1/3\).
+Distinctness would give \(1/3,-1/3,0\), contradicting \(F=2/3\).
+
+A repeated eigenvalue, the trace and the squared norm now leave just
+\[
+                      Q=P_0\quad\text{or}\quad Q=2I/3-P_0
+\]
+for a rank-one orthogonal projector \(P_0\). The alternatives are
+disjoint compact sets, so the choice is constant on each component.
+The projector defines a smooth map \(p\) to \(Y\). In the second
+case replace \(J\) by \(JU\) and \(Z_S\) by \(-Z_S\) for symmetric
+trace-free \(S\). Equation~\eqref{geometry:sign} preserves the
+transport identities since \(U\) also commutes with rotations.
+Then \(JP=P_0\) on this component as well.
+
+In the first form, the formula for \(B\) in an eigenbasis gives
+\[
+    Z_S P_0=SP_0+P_0 S-2\langle S,P_0\rangle P_0 .
+\]
+This is the derivative of the projector along \(Y_S\). Together
+with the divergence identity it gives
+\(\mathcal D_{Z_S}(v\circ p)=(D_Sv)\circ p\).
+The raising argument of Theorem~\ref{geometry:projective} starting
+at \(1\) now identifies \(Jv\) with \(v\circ p\) on all even
+harmonics. Uniform and \(L^2\) convergence of smooth harmonic sums
+extends the identity, since the two smooth limits agree almost
+everywhere. Undoing the sign change proves the lemma.
+\end{proof}
+
+\begin{theorem}[The two possible bases]\label{geometry:dichotomy}
+For sufficiently small positive \(\epsilon\) in
+Theorem~\ref{geometry:projective}, every smooth realization of the
+ordinary binary table is a minimal-fiber Riemannian submersion onto
+exactly one of \(M_\pm=(X\times Y,g_\pm)\) with the mark pulled back.
+The map is unique for that choice. In particular the pair exhausts
+the cyclic realizations up to marked isometry.
+\end{theorem}
+
+\begin{proof}
+In a competitor \(N\), let \(J:L^2(M_+)\to L^2(N)\) be the canonical
+isometry. The recovered submetry \(\pi:N\to X\) satisfies
+\(J(hv)=(h\circ\pi)Jv\) for continuous base functions \(h\), by
+Theorem~\ref{geometry:metric}. Smooth base embedding coordinates
+pull back smoothly by heat intertwining, so \(\pi\) is smooth.
+The double commutator for base functions identifies their gradient
+pairings on \(N\) and \(X\), making \(\pi\) a Riemannian submersion.
+It pushes probability volume to probability volume on \(X\).
+Coarea gives constant fiber volume, first almost everywhere and
+then everywhere by continuity of fiber integrals in submersion
+boxes with a partition of unity. Testing \(|Jv|^2\) against arbitrary
+smooth base weights for \(v=v(z)\) similarly makes restriction
+\(J_xv=(Jv)|_{\pi^{-1}(x)}\) a unital isometry in normalized fiber
+volume for every \(x\), initially on smooth functions.
+
+For a vector field \(W\) on \(X\), denote the two horizontal lifts
+by \(\widetilde W\) on \(M_+\) and \(\widehat W\) on \(N\). Then
+\[
+                \mathcal D_{\widehat W}J=J\mathcal D_{\widetilde W}.
+\]
+For \(W=\nabla h\) use \([\Delta,M_h]/2\) on each space.
+Smooth base coefficients extend the assertion to every \(W\) by
+\(\mathcal D_{aV}=a\mathcal D_V+(Va)/2\).
+It persists under brackets. Vertical fields so obtained have
+divergences restricting to fiber divergences, by the volume formula
+in coarea coordinates. Thus vertical bracket identities restrict
+to the \(J_x\)'s.
+
+Write \([X_i,X_j]=\sum_k c_{ij}^k X_k\).
+Since \(\widetilde X_i=X_i+\epsilon Y_{S_i}\), the vertical fields
+\[
+  [\widetilde X_i,\widetilde X_j]-\widetilde{[X_i,X_j]}
+     =\epsilon^2 Y_{S_jS_i-S_iS_j}
+                       -\epsilon\sum_k c_{ij}^kY_{S_k}
+\]
+give all skew directions at a point \(x_*\) where each \(w'(x_i)=0\).
+Indeed the coefficients \(c_{ij}^k\) vanish there. Moreover
+\(c_{ij}^i=(\delta/2)X_j H_i\) for \(i\ne j\), and \(X_j^2 H_i\ne0\)
+at that point. The equations \(w'=w''=0\) would give
+\(\sin^2 s+\cos^2 s=4\sin^2(2s+\pi/4)+16\cos^2(2s+\pi/4)\),
+which is impossible. Bracketing the displayed vertical field with
+\(\widetilde X_j\) therefore gives a nonzero symmetric trace-free
+direction at \(x_*\) for small \(\epsilon>0\). The leading coefficient
+has order \(\epsilon\) and the additional matrix commutator has order
+\(\epsilon^3\). Further vertical brackets with skew directions
+generate every symmetric trace-free matrix, since the rotation
+orbit of any nonzero such matrix spans that space. Indeed diagonalize
+it, permute eigenvectors to span the trace-free diagonals and rotate
+in coordinate planes to obtain the off-diagonal entries.
+
+Choose eight resulting fields independent in matrix coefficients
+at \(x_*\). The coefficient determinant is analytic on the connected
+base, hence nonzero on a dense open set. At each such \(x\), take
+constant linear combinations on that fiber and on the competing
+fiber. They supply \eqref{geometry:transportid} for \(J_x\).
+
+Now \(JP\) on the total space takes values in the two compact sets
+of Lemma~\ref{geometry:transport} over this dense open part.
+The preimage is dense since \(\pi\) is open. Continuity and
+connectedness of \(N\) force a single choice everywhere and give a
+smooth \(p:N\to Y\) by the projector. On smooth separated functions
+either \(J\) or \(JU\) is pullback by \((\pi,p)\), first there and
+then everywhere. The identity extends to all smooth functions by
+smooth spectral expansion in the product metric on \(X\times Y\)
+and continuity of the intertwiners on smooth functions.
+Lemma~\ref{geometry:submersion} proves the assertion and its converse.
+The word isometries for the two sources differ by \(U\). Both cannot
+be pullbacks, since the two projector spectra are incompatible.
+Cyclicity of each source fixes a pullback on a dense span, giving
+uniqueness. A cyclic competitor forces this pullback to be onto
+and hence a marked isometry.
+\end{proof}
+
+
+\section{Three independent futures}
+
+Sample a root from stationary probability. Given its state, run
+\(k\) independent futures, each starting with a positive wait.
+For columns \(u_1,\ldots,u_k\) the resulting \emph{star} entry is
+\(\int u_1\cdots u_k\,dm\). Blank futures include every lower order.
+For a reversible source two futures are just one word, by reversing
+the first arm and adding the two waits at the root. Thus no two-arm
+test can distinguish the pair of Theorem~\ref{geometry:projective}.
+
+Conditioning on a longer and longer past also leaves the pair
+indistinguishable. Each finite-past forecast is a ratio of word
+probabilities, so its law and the law of its almost sure limit
+agree in both models. The extra information comes from sampling
+several futures at the \emph{same hidden state}.
+
+Write \(\mathcal H^\infty=\bigcap_{j\ge1}\operatorname{Dom}L^j\).
+Three arms determine, for \(u,v,w\) in this smooth reached space,
+\[
+       \langle T(u,v),w\rangle=\int_M uvw\,dm,\qquad
+       T(u,v)=Q(uv)
+\]
+in every realization. To justify determination beyond the tested
+columns, first apply one additional tick to approximating column
+combinations. This gives uniform convergence in every smooth model
+by \(L^2\)-to-uniform boundedness. Every finite spectral sum is in
+this smoothed range, and spectral truncation then gives the result
+for smooth arguments. The projection \(Q\) preserves smoothness by
+commutation with the generator, so \(T\) takes smooth inputs into
+\(\mathcal H^\infty\).
+
+\begin{theorem}[When three arms determine multiplication]\label{geometry:three}
+Put \(\mathcal E(v)=\langle v,Lv\rangle\) and form the scalar
+\[
+  S(u)=3\mathcal E(T(u,u))
+               -4\langle T(u,u),T(u,Lu)\rangle,\qquad
+                        u\in\mathcal H^\infty .
+\]
+The following are equivalent for a three-arm table admitting a smooth
+heat realization.
+\begin{enumerate}
+\item \(S(u)\ge0\) for all real smooth reached \(u\).
+\item \(S(u)=0\) for every such \(u\).
+\item In one realization the bounded reached functions form a
+multiplication algebra.
+\item In every realization they form a multiplication algebra.
+\end{enumerate}
+When these hold, three arms determine every finite rooted tree of
+observations with positive lengths on the edges.
+\end{theorem}
+
+\begin{proof}
+Take any realization. For a bounded reached \(u\), set
+\(u_t=K_tu\) and \(A_t=(I-Q)u_t^2\). Orthogonality gives
+\(\|A_t\|_2^2=\int u_t^4\,dm-\|T(u_t,u_t)\|_2^2\).
+Integration by parts gives
+\[
+ \frac{d}{dt}\int u_t^4\,dm
+       =-12\int u_t^2|\nabla u_t|^2\,dm=-3\mathcal E_M(u_t^2),
+\]
+where \(\mathcal E_M\) denotes the ambient gradient energy. As \(Q\)
+reduces heat, the energy splits orthogonally. Differentiating the
+projected term yields the exact identity
+\begin{equation}\label{geometry:defect}
+ \frac{d}{dt}\|A_t\|_2^2=-3\mathcal E_M(A_t)-S(u_t).
+\end{equation}
+In particular the first condition implies that if \(u^2\) is reached,
+then every \((K_tu)^2\) is reached. Continuity at zero holds in
+\(L^4\) by boundedness and strong \(L^2\) convergence.
+
+It matters here that different summands may use different words.
+Arrange a common last operation by setting
+\[
+      V_0=\mathbb R1,\qquad
+      V_{j+1}=K_\tau\left(\sum_i M_{f_i}V_j\right).
+\]
+The spaces are nested by blank padding at \(1\), and their union is
+the span of future columns. Suppose all products from \(V_j\) are
+reached, true at \(j=0\). Then every element of
+\(\sum_i M_{f_i}V_j\) has reached square, since each measured
+multiplier preserves \(\mathcal H\). Equation~\eqref{geometry:defect}
+gives the same property in \(V_{j+1}\), and polarization completes
+the induction.
+
+Approximate any bounded reached \(u\) in \(L^2\) by this union. By
+the same identity its approximants have reached squares after any
+fixed positive smoothing time. Pass to the limit uniformly after
+smoothing, then send the smoothing time to zero in \(L^4\).
+Thus every bounded reached square belongs to \(\mathcal H\).
+This proves the fourth condition. Conversely in one algebra
+realization \(A_t\) vanishes throughout, so \eqref{geometry:defect}
+gives the second condition by continuity for smooth initial \(u\).
+The remaining implications are immediate.
+
+In the algebra case \(T\) is actual multiplication on smooth reached
+vectors. A word isometry between realizations agreeing on triples
+preserves all smooth products. It preserves the uniform norm on
+these vectors by taking \(2k\)-th roots of their even moments as
+\(k\to\infty\). Every bounded reached vector is the \(L^2\) limit of
+its heat smoothings with the same uniform bound, so its image has
+the same bound. Passing products to the limit in \(L^2\) extends
+multiplicativity to bounded vectors. Compute a tree from the leaves
+by heat along each edge, products at each joint and measured
+multiplication at each reading. All these operations and the final
+integral are therefore determined.
+\end{proof}
+
+For comparison, Schaefer's spectral criterion
+\cite[Theorem~1]{geoSchaefer} uses eigenvalues and triple products
+in a full orthonormal eigenbasis to recover a closed manifold up
+to isometry. Here we start with triples of observable columns.
+The dissipation test handles the possibility that their span is
+proper in a competing realization.
+
+\begin{corollary}[Cyclic rigidity]\label{geometry:triple}
+If \(M\) is cyclic, a smooth heat model \(N\) has the same three-arm
+table exactly when it admits a minimal-fiber Riemannian submersion
+\(N\to M\) pulling back the marks. The map is unique. In particular
+two cyclic smooth realizations agreeing on three arms are marked
+isometric. Three is the least universal number of arms for this
+conclusion.
+\end{corollary}
+
+\begin{proof}
+Cyclicity gives the third condition of
+Theorem~\ref{geometry:three}. The resulting isometry on the whole
+source preserves products, so Lemma~\ref{geometry:submersion} applies
+in both directions of the assertion. If the target is also cyclic,
+the pullback is onto, which precludes multiple points in a fiber.
+The binary experiment in Theorem~\ref{geometry:projective} has all
+two-arm entries equal while the cubic integral of \(q_3\) changes
+sign. By the smoothing argument above some actual triple of futures
+must differ.
+\end{proof}
+
+The dissipation in \eqref{geometry:defect} uses the local product rule
+of the heat generator. Without that rule a countable Markov model
+can agree on the cubic form even when a smooth competitor would
+already have to contain a copy of the entire smooth algebra.
+
+\section{What countable roots can reproduce}
+
+We now require a finite alphabet of likelihoods, nonnegative and
+summing to one. Distinguish a countable root, whose possible states
+can be put at positive separation, from a placement with bounded
+jumps. The latter also requires each transition row to have finite
+support.
+
+\begin{lemma}[A countable cubic formula]\label{geometry:cubic}
+Let \(X\) be a compact metric probability space with full support
+\(\mu\), and let \(\mathcal F\) be compact in \(C(X,\mathbb R)\).
+Given \(\eta>0\) and an initial finite Borel partition, there is a
+countable probability space \((A,\pi)\) and a unital real isometry
+\(J_0:L^2(\mu)\to L^2(\pi)\) with these properties.
+\begin{enumerate}
+\item Each row is integration against a bounded signed density of
+integral one supported, up to null sets, on a single initial cell.
+For a point \(x_a\) of that cell,
+\(\sup_{f\in\mathcal F}|J_0f(a)-f(x_a)|<\eta\).
+\item If \(u,J_0u\) are bounded and \(v,w\in L^2(\mu)\), then
+\[
+          \int (J_0u)(J_0v)(J_0w)\,d\pi=\int uvw\,d\mu .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Refine the initial partition first as finely as needed to get
+\(\mathcal P_0\), then choose nested finite refinements
+\(\mathcal P_j\) with meshes tending to zero. Ignore zero-mass cells.
+Let \(E_j\) be conditional averaging there and
+\(D_j=E_j-E_{j-1}\) for \(j\ge1\). Independently of \(x\sim\mu\),
+choose \(N\ge1\) with \(p_j=\Pr(N=j)=2^{-j}\). Given \(N=j\),
+let \(Z_j\) take the two roots of
+\[
+                z^2-z=R_j,\qquad R_j=\Pr(N\le j)/p_j
+\]
+with probabilities making the mean zero, possible since the roots
+have opposite signs. Both the second and third moments equal \(R_j\).
+Retain only \(N\), the chosen root and the cell of \(x\) at level
+\(N\). This is a countable experiment. Set
+\[
+ J_0u=E_{N-1}u+Z_N D_Nu
+       =E_0u+\sum_{j\ge1} A_jD_ju,\qquad
+ A_j=\begin{cases}
+       1&N>j,\\ Z_j&N=j,\\0&N<j.
+     \end{cases}
+\]
+Each row is the stated signed average. Choose the level \(j-1\)
+mesh small enough that every \(f\in\mathcal F\) oscillates on a
+cell by less than \(\eta/(2+2\max|Z_j|)\), with the maximum over
+the two roots. This is possible by equicontinuity. Comparing both
+averages to any representative in the retained cell gives the
+uniform estimate.
+
+For triples of finite-level step functions expand in increments.
+A term with a unique highest positive level integrates to zero by
+conditioning on the preceding level in \(x\). If the highest level
+\(j\) appears twice or three times, all earlier coefficients are
+one whenever \(A_j\ne0\), and
+\[
+                \mathbb E A_j^2=\mathbb E A_j^3
+                         =\Pr(N>j)+p_jR_j=1 .
+\]
+Level zero always has coefficient one. Thus triple integrals agree.
+Taking the third argument to be \(1\) proves isometry and gives its
+extension by density. Evaluation at each positive-mass atom is
+continuous in \(L^2(\pi)\), so the row formulas persist. To extend
+the triple identity, hold \(v,w\) at finite levels, where their
+images are bounded, and approximate \(u\) in \(L^2\) first.
+Then boundedness of \(u,J_0u\) permits arbitrary \(v,w\) by
+\(L^2\) continuity. This last step avoids assuming that arbitrary
+triples are integrable on \(L^2\).
+\end{proof}
+
+\begin{theorem}[Three arms on countably many sites]\label{geometry:countable}
+For every \(t_0>0\) a single countable stationary reversible model
+matches all three-arm experiments with every gap at least \(t_0\).
+It can have deterministic site labels, even for measurable
+likelihoods with zeros. Its steps satisfy \(P_sP_t=P_{s+t}\) in this
+range and have kernels uniformly bounded above and away from zero
+relative to the stationary probability. It also matches every finite
+tree of maximum undirected degree three with readings at the vertices.
+\end{theorem}
+
+\begin{proof}
+Split the continuum into a disjoint union of compact sheets
+\[
+ \widetilde M=\coprod_i\operatorname{supp}(f_i m)\times\{i\},
+ \qquad d\widetilde m(x,i)=f_i(x)\,dm(x),
+\]
+omitting empty sheets. Pullback \(U\) by the first projection is a
+unital isometry. The indicator \(D_i\) of sheet \(i\) satisfies
+\(U^*M_{D_i}U=M_{f_i}\). Use the sheet partition in
+Lemma~\ref{geometry:cubic} and take the compact family of pullbacks
+of \(k_{t_0/2}(\,\cdot\,,y)\), \(y\in M\). Let \(\eta\) be less than
+half the positive minimum of this continuous heat kernel. With
+\(J=J_0U\), let \(d_i\) be the indicator on the atoms of that sheet.
+The row support gives \(M_{d_i}J_0=J_0M_{D_i}\), so
+\begin{equation}\label{geometry:compression}
+             J^*J=I,\qquad J^*M_{d_i}J=M_{f_i}.
+\end{equation}
+
+For each row write \(Ju(a)=\langle h_a,u\rangle\) with \(h_a\in L^2(m)\).
+Use \(P_t=JK_tJ^*\) on \(L^2(\pi)\). Its kernel with respect to
+\(\pi\) is
+\[
+       p_t(a,b)=\langle K_{t_0/2}h_a,
+                   K_{t-t_0}K_{t_0/2}h_b\rangle ,\qquad t\ge t_0 .
+\]
+The smoothed densities are within \(\eta\) uniformly of genuine
+heat kernel sections by the choice of family. They are bounded
+above and below by common positive constants. The middle heat
+operator preserves these bounds, also when \(t=t_0\).
+This gives uniform bounds for \(p_t\). The step is unital and
+self-adjoint, hence stochastic and reversible with row probabilities
+\(p_t(a,b)\pi_b\). Equation~\eqref{geometry:compression} gives
+addition of times and
+\(P_t M_{d_i}J=JK_tM_{f_i}\). Thus every future column is \(Ju\)
+for its original column \(u\), with both bounded between zero and
+one. The cubic formula on the sheets gives the claimed stars.
+
+For the tree assertion first re-root at a leaf, permissible by
+detailed balance of the edge kernels. Every remaining vertex has at
+most two children. At a binary joint the same cubic formula gives
+\[
+           J^*\big(d_i(Ju)(Jv)\big)=f_iuv .
+\]
+Indeed test against \(w\) using the three arguments
+\(D_iUu,Uv,Uw\) upstairs. The first has bounded image \(d_i Ju\).
+Consequently applying the next step toward the root yields exactly
+\(JK_t(f_iuv)\). Induction and the stationary integral at the root
+finish the proof, using a blank at unmeasured vertices.
+\end{proof}
+
+There is no requirement of strong continuity at time zero on the
+orthogonal complement of the image of \(J\). Also, for infinitely
+many positive-mass sites every transition in this construction has
+infinite support. The next theorem explains the two different ways
+the construction reaches a boundary.
+
+\begin{theorem}[Four leaves]\label{geometry:four}
+Assume the observation tuple is continuous and nonconstant.
+\begin{enumerate}
+\item A four-arm star with all positive-tick future columns cannot
+be matched by any countable root with conditional independence,
+even with unrestricted conditional laws on the arms using the same
+law for repetitions of a program.
+\item Consider a root with two independent one-tick children, each
+of which starts two independent future columns. In any stationary
+countable Markov model matching every such balanced quartet, every
+positive-mass root has infinitely many successors. In particular
+there is no bounded-jump placement at positive separation in any
+finite Euclidean dimension for this protocol.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let \(p:M\to Z\) be the submetry of Theorem~\ref{geometry:metric}.
+The space \(Z\) has at least two points and \(\nu=p_*m\) has no
+atoms. To see this, for any \(x\) in a fixed fiber and all small
+\(r>0\), choose a base point at distance \(r\) from \(p(x)\) along
+a minimizing path. Lift it at distance \(r\) from \(x\).
+A ball of radius \(r/2\) about the lift lies in \(B(x,2r)\) and
+misses the fiber. Its volume is a uniformly positive fraction of
+the larger ball for small \(r\), by compact smoothness. No point of
+the fiber can be a density point of positive volume.
+
+For a four-arm star, two arms give a unital isometry \(J\) from
+\(\mathcal H\) to \(L^2\) of the countable root by mapping each
+column to its conditional version. If \(u,v,uv\) are continuous
+reached functions, approximate them uniformly by column
+combinations \(a_j,b_j,c_j\) using Lemma~\ref{geometry:density}.
+The four-arm identity and its lower orders give
+\[
+           \|(Ja_j)(Jb_j)-Jc_j\|_2^2
+                            =\|a_jb_j-c_j\|_2^2\longrightarrow0.
+\]
+Evaluation at a positive-mass atom is continuous on the target
+\(L^2\), so \(J(uv)=(Ju)(Jv)\) at every such atom. Apply this to
+\(p^*C(Z)\). Each atom acts by a unital character, hence by evaluation
+on \(Z\). Preservation of the integral would express \(\nu\) as
+a countable mixture of point masses, a contradiction.
+
+For the balanced quartet write \(K=K_\tau\) and let \(P\) be the
+one-tick transition of the proposed chain. Given two column
+combinations \(u,v\), denote the corresponding combinations on the
+sites by \(\tilde u,\tilde v\). Put
+\[
+ B(u,v)=K(uv),\qquad
+ A_z(u,v)=\sum_yP(z,y)\tilde u(y)\tilde v(y).
+\]
+The balanced quartet gives all Gram entries for the correspondence
+\(B(u,v)\mapsto A_\bullet(u,v)\) in the two root \(L^2\) spaces.
+For an atom of mass \(\pi_z>0\) the resulting functional on the
+linear span of the \(B(u,v)\) has norm at most \(\pi_z^{-1/2}\).
+By Riesz representation there is an \(h_z\in L^2(m)\) such that
+\[
+             A_z(u,v)=\int_M (Kh_z)\,uv\,dm .
+\]
+The blank gives \(\int Kh_z\,dm=1\). No sign of \(h_z\) has been
+assumed.
+
+Suppose the row at \(z\) were finite. The form on the left has
+rank at most the row size and is positive semidefinite. On the
+right both properties pass to \(u,v\in p^*C(Z)\) by uniform
+column approximation, since they are closed conditions on each
+finite matrix of values. Thus the measure \(p_*((Kh_z)m)\) is
+nonnegative by testing squares of continuous functions, with
+mass one. It is absolutely continuous with respect to \(\nu\),
+so atomless. Its product pairing has infinite rank, as seen by
+taking continuous bumps in arbitrarily many disjoint open sets of
+positive measure. This contradicts the finite rank bound. A bounded
+ball contains only finitely many sites of a positively separated
+Euclidean set, proving the last assertion.
+\end{proof}
+
+The balanced quartet is among the trees reproduced in
+Theorem~\ref{geometry:countable}. Thus the two restrictions in
+Theorem~\ref{geometry:four} differ even for the same number of
+terminal records. In one case countability itself is excluded.
+In the other it is possible, but every positive-mass row must
+reach arbitrarily far in any separated placement. For constant
+marks a single site with the prescribed likelihoods suffices
+at every order. Chapter~\ref{ch:arms} returns to three arms and
+determines the cost of imposing bounded jumps for a class of
+torus experiments.
+
+
+
+
+
+
+

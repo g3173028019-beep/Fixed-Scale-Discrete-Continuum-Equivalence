@@ -4,4 +4,6 @@ Start with [Dynamics and fractal functions](dcet-dynamics-20270101/synthesis.pdf
 
 The preceding edition includes [Fractals, prediction and discrete dimension](dcet-fractals-chaos/synthesis.pdf) and [51 chapters](dcet-fractals-chaos/README.md).
 
+The [DCET 3.0 revised monograph](dcet3-revised/README.md) is available separately as a [supplement](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/v3.0-revised-supplement).
+
 For the underlying theory, see [the DCET 2.2 report](dcet22/report.pdf) and [the addendum](dcet22_delta/proofs.pdf).

@@ -1,0 +1,829 @@
+\chapter{Spatial cuts and spectral ranks}\label{ch:cuts}
+
+A stationary word can start at any one of infinitely many sites. We
+put many tests in a single word and make alternate pieces depend on
+opposite matrix indices. In the resulting rank bound the number of
+starting sites enters only once. At each subsequent cut the number of
+possibilities is bounded by the volume of a jump ball.
+
+This argument applies to directed comparisons. In
+Chapter~\ref{ch:orders} reversibility allowed a word to be split into
+two vectors with a common Gram matrix. Here the two pieces need only
+pair to a matrix of high rank. A formal reversal on the smooth side
+will therefore suffice.
+
+Throughout, the smooth source is a closed connected Riemannian
+$d$-manifold with probability volume, $L=-\Delta$, heat $K_t=e^{-tL}$,
+and finitely many bounded real marks $f_i$, including $f_0=1$. Write
+$M_i=M_{f_i}$. Smoothness of the marks is needed for the differential
+conclusions. All spectra below are on the reached space $\mathcal H$.
+An energy $\lambda$ has projector $E_\lambda$, space $H_\lambda$ and
+multiplicity $b_\lambda=\dim H_\lambda$.
+
+Let $S\subset(0,\infty)$ be the set of measured gaps. We require agreement
+of all stationary words with gaps from $S$, including words with blanks.
+The site marks are bounded, with multiplication operators $D_i$ and
+$D_0=I$. Every row kernel $P_t$ preserves the same probability $\pi$.
+Delete sites of
+zero mass. A list is an ordered product of multiplications and transitions,
+or a finite linear combination of such products. Length counts transitions,
+using the maximum over summands. Two consecutive transitions are allowed
+by inserting the blank. A list used as an observation must have a transition
+between any two occupied times. End transitions are harmless under stationary
+expectation. A formal adjoint reverses each list and conjugates coefficients
+and marks. This gives the adjoint on the continuum. Its evaluation on sites
+uses the forward kernels in the reversed order.
+
+\section{The cost of the initial site}
+
+Use the undirected union of the supports of the $P_t$ and let $B_l(x)$ be
+the ball of radius $l$ in this graph. Write $V(l)=\sup_x |B_l(x)|$.
+At separation $a>0$ in $\mathbb R^n$ with jumps at most $Ja$, disjoint
+open balls of radius $a/2$ about the accessible sites give
+\begin{equation}\label{cuts:packing}
+                    V(l)\le (1+2Jl)^n .
+\end{equation}
+All the cut estimates use the actual $V$ before this substitution.
+
+\begin{lemma}[Concentration and summability]\label{cuts:mass}
+Put
+\[
+ N_\pi(\eta)=\min\{|F|:\pi(F^c)\le\eta\},\qquad
+ p_*=\inf\{p>0:\textstyle\sum_x\pi_x^p<\infty\}.
+\]
+Then
+\[
+  \limsup_{u\to\infty}\frac{\log N_\pi(e^{-u})}{u}
+                  =\frac{p_*}{1-p_*},
+\]
+with value $+\infty$ at $p_*=1$. In particular concentration,
+$\log N_\pi(e^{-u})=o(u)$, is equivalent to summability at every
+positive power. In a separated placement of finite dimension it follows
+from a strict centered $L^2(\pi)$ norm bound on any one transition.
+\end{lemma}
+
+\begin{proof}
+Order the masses $p_j$ decreasingly, appending zeros if needed. If
+$p_*<p<1$, then $p_j\le (\sum_x\pi_x^p/j)^{1/p}$. The sum after the
+first $N$ masses is at most $C_p N^{1-1/p}$. This gives the upper
+bound by letting $p\downarrow p_*$. Conversely, if the limsup is
+less than $c<\infty$, then $N_\pi(e^{-u})\le e^{cu}$ for all large $u$.
+Use $u=c^{-1}\log(j/2)$ to bound the tail after $\lfloor j/2\rfloor$
+by $(j/2)^{-1/c}$. It contains at least $j/2$ terms of size at least
+$p_j$. Hence $p_j\le C_c j^{-1-1/c}$ and $p_*\le c/(1+c)$.
+These two implications include both endpoints.
+
+Suppose the centered norm is at most $\theta<1$, increasing $\theta$
+to a positive value if necessary. Starting at $o$, the density after
+$k$ steps is obtained by applying the stationary adjoint $k$ times to
+$\mathbf 1_{\{o\}}/\pi_o$. The centered adjoint has the same norm.
+Outside $B_k(o)$ the density is zero, so
+\[
+               \pi(B_k(o)^c)\le \theta^{2k}/\pi_o .
+\]
+Equation~\eqref{cuts:packing} gives $N_\pi(e^{-u})=O((1+u)^n)$.
+This applies, in particular, to a reducing complete band with heat
+action and a strict complementary norm cutoff. All nonconstant band
+eigenvalues of the step are strictly below one.
+\end{proof}
+
+\begin{lemma}[Alternating cuts]\label{cuts:cuts}
+Let $H_k$ be a matrix of stationary expectations of admissible lists.
+In the site expansion put $r$ cuts between factors. Suppose the $r+1$
+pieces each depend only on the row index or only on the column index.
+Allow sums within each piece. Suppose every interior piece uses at most
+$l$ transitions. Keeping the first cut in a finite set $F$ gives a
+matrix $H_k^F$ of rank at most $|F|V(l)^{r-1}$.
+
+If both matrix dimensions are at most $C^k$ and the absolute cost of
+each entry is at most $C^k$, then
+\begin{equation}\label{cuts:tailerror}
+                \|H_k-H_k^F\|\le C^{2k}\pi(F^c).
+\end{equation}
+Here the absolute cost sums, over expanded terms, the absolute
+coefficient times the product of the site sup norms of their marks.
+\end{lemma}
+
+\begin{proof}
+For fixed cut sites $x_1,\ldots,x_r$, take the matrix elements of the
+interior pieces between successive sites. The first piece starts in
+$\pi$ and ends at $x_1$, and the last starts at $x_r$ and ends against
+the constant. Their scalar product factors into a function of the row
+and a function of the column. Each subsequent cut has at most $V(l)$
+choices once the preceding site is given. This proves the rank bound.
+The times and lengths may differ between prepared vectors and even
+between summands of one vector. In each fully expanded term, replace
+marks by their bounds. If the successive waits before its first cut
+are $s_1,\ldots,s_b$, the remaining stochastic weight of paths with
+$x_1\notin F$ is
+\[
+             \pi P_{s_1}\cdots P_{s_b}\mathbf 1_{F^c}
+                    =\pi(F^c),
+\]
+since the suffix sums to one. This includes the empty prefix.
+The same $F$ therefore works for every term without a union bound
+over schedules. Summing with absolute coefficients proves the
+entrywise error bound.
+This also proves absolute convergence. The entry bound times the
+geometric mean of the two matrix dimensions gives
+\eqref{cuts:tailerror}.
+\end{proof}
+
+For concentrated $\pi$, the choice $\pi(F^c)\le e^{-Ak}$ costs
+$|F|=\exp(o(k))$ for every fixed $A>0$. Thus an exponentially small
+singular-value threshold suffices. The constant $A$ can be chosen
+\emph{after} fixing the lists and their coefficients.
+
+\section{Propagated spaces at bounded depth}
+
+Define the continuum spaces
+\[
+ W_j=\overline{\operatorname{span}}\{
+     K_{t_1}M_{i_1}\cdots K_{t_h}M_{i_h}1:
+                  0\le h\le j,\ t_\nu>0\}.
+\]
+Here $W_0=\mathbb R1$. We work over the reals except where complex
+coefficients are useful. These spaces reduce heat, since a left heat
+step can be absorbed into the first time, and heat is self-adjoint.
+Also $M_iW_j\subset W_{j+1}$ by strong continuity at zero. The closure
+of their union is $\mathcal H$. These are the same spaces as in
+\eqref{orders:halves} when the marks span the complete band. Passing
+from powers at one time to arbitrary positive times on the smooth
+side follows from spectral reduction. Whether the site model works
+at all those times is a separate question.
+
+\begin{theorem}[Propagation from infinitely many gaps]\label{cuts:propagation}
+Suppose $S$ is infinite, $V(1)<\infty$, and the directed realization
+has concentrated stationary probability. Then for every $j\ge0$
+\begin{equation}\label{cuts:dim}
+                        \dim W_j\le V(2j+1).
+\end{equation}
+Each $W_j$ consists of finite spectral sums on a common finite set of
+energies. It is spanned algebraically by the defining lists with the
+times restricted to $S$. Every $H_\lambda$ lies in some $W_j$.
+\end{theorem}
+
+The bound concerns a common jump graph even when $S$ is unbounded.
+If $\inf S=0$, Proposition~\ref{boxes:tiny} already excludes nonconstant
+smooth likelihoods. The propagation proof itself also handles this
+case for general bounded marks. We first establish finiteness using
+one extra blank per gap, then remove that cost by local interpolation.
+
+\begin{lemma}[A repeated join]\label{cuts:join}
+Suppose $U_1,\ldots,U_D$ are fixed real lists and the vectors $U_i1$
+are orthonormal on the continuum. Write $U_i^\dagger$ for the formal
+adjoint. Form $D^k$-square matrices with entries
+\begin{align*}
+ H_k(\mathbf i,\mathbf j)
+     &=\langle 1,C_1 J_0 C_2 J_0\cdots J_0 C_k1\rangle,\\
+ C_\nu&=
+ \begin{cases}
+   U_{i_\nu}^\dagger U_{j_\nu},&\nu\ \text{odd},\\
+   U_{j_\nu}^\dagger U_{i_\nu},&\nu\ \text{even}.
+ \end{cases}
+\end{align*}
+Let $\Pi$ project onto the constant, and put
+$M=D\max_i\|U_i\|^2\ge1$ in continuum operator norm.
+If $\|J_0-\Pi\|\le (8M^2)^{-1}$, the least singular value of $H_k$
+is at least $2^{-k}$ for every $k$.
+\end{lemma}
+
+\begin{proof}
+Write $R=J_0-\Pi$. Denote the matrix for $k$ consecutive pairs
+starting at position $p$ by $H_{p,k}$, retaining parity, and let
+$H_{p,0}=1$. Let $A_{p,h}$ denote the corresponding $h$-pair matrix
+with every join replaced by $R$. Then
+\[
+ A_{p,1}=I_D,\qquad \|A_{p,h}\|\le M^h\|R\|^{h-1}.
+\]
+The norm estimate follows by multiplying the maximum absolute entry
+by $D^h$. Partition the expansion at the first $\Pi$, including the
+case with none. Since $\Pi$ factors the scalar expectation,
+\[
+ H_{p,k}=\sum_{h=1}^k A_{p,h}\otimes H_{p+h,k-h}.
+\]
+We prove inductively that
+$H_{p,k}(I_D\otimes H_{p+1,k-1})^{-1}$ has inverse norm at most two.
+The assertion holds at $k=1$. Right multiplication of the displayed
+sum by $(I_D\otimes H_{p+1,k-1})^{-1}$ gives the identity from $h=1$.
+For $h\ge2$ the factor
+\[
+       (I_{D^{h-1}}\otimes H_{p+h,k-h})H_{p+1,k-1}^{-1}
+\]
+is a product of $h-1$ earlier inverse ratios with identity factors,
+by successive cancellation. Its norm is at most $2^{h-1}$. The
+distance from the identity is therefore at most
+\[
+       \sum_{h\ge2} M^h(2\|R\|)^{h-1}\le 1/2.
+\]
+The inverse bound follows by the geometric series. Multiplying the
+inverse ratios down to length zero gives $\|H_{p,k}^{-1}\|\le2^k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cuts:propagation}]
+Fix $s_0\in S$ and set $S'=s_0+S$. Expand each auxiliary $K_{s_0+s}$
+as $K_{s_0}M_0K_s$ before transferring or reversing lists. The site
+factors are $P_{s_0}P_s$ in forward order and $P_sP_{s_0}$ in formal
+reversal. Both are measured compositions. No equality between them
+or with a single $P_{s_0+s}$, even when $s_0+s\in S$, is required.
+
+On the continuum every $K_t$, $t>0$, and
+$\Pi$ belong to the operator-norm closed real span of the $K_u$ for
+$u\in S'$. Indeed if $S'$ is bounded it is infinite and bounded below
+by $s_0>0$, so it has an accumulation point in $(0,\infty)$ even
+when the only accumulation point of $S$ is zero.
+The spectral expansion of $K_z$ is norm holomorphic on
+$\Re z>0$, by uniform convergence on compact subsets. Apply any
+annihilating real functional, extended complex linearly, and use the
+identity theorem and Hahn--Banach. Letting $t\to\infty$ gives $\Pi$.
+If $S'$ is unbounded, this last limit gives $\Pi$ directly. Extract
+each successive projector by subtracting the lower spectral terms from
+$K_u$, multiplying by $e^{u\lambda}$ and taking $u\to\infty$ in $S'$.
+The error is bounded by the exponential of minus $u$ times the gap to
+the next distinct energy. Norm convergence of the heat expansion now
+gives every $K_t$.
+
+Multilinearity and continuity show that $S'$ suffices in the closed
+span defining $W_j$. These norm approximations serve only to identify
+the continuum span. Choose any $D$ independent vectors in the
+algebraic span using $S'$, and orthonormalize to obtain $U_i1$.
+Choose a fixed finite signed combination $J_0$ of $K_u$, $u\in S'$,
+as in Lemma~\ref{cuts:join}. Every nonempty summand of $U_i$ begins
+on the left with heat. Consequently the two halves of each pair
+meet across positive steps whenever needed. The extra $J_0$ supplies
+a positive gap between pairs. Cut between the two halves of each pair.
+The intervening pieces alternate between
+$U_{j_\nu}J_0 U_{j_{\nu+1}}^\dagger$ and
+$U_{i_\nu}J_0 U_{i_{\nu+1}}^\dagger$.
+There are $k$ cuts and at most $4j+2$ actual transitions between cuts.
+The vectors and join use one fixed finite collection of lists for all
+$k$. Matrix dimensions and absolute costs are thus at most $C^k$ for
+a constant independent of $k$. The number of occupied times in the
+test may grow with $k$, so agreement only to fixed order would not
+justify the argument.
+
+Take $F$ of size $\exp(o(k))$ with $\pi(F^c)\le e^{-Ak}$ for fixed
+$A>2\log C+\log 2$. The error in Lemma~\ref{cuts:cuts} is below
+$2^{-k}$, so the retained matrix is invertible. Hence
+\[
+                   D^k\le \exp(o(k)) V(4j+2)^{k-1}.
+\]
+Taking $k$th roots proves $D\le V(4j+2)$. This bounds the dimension
+of the algebraic span and of its closure. The preliminary bound holds
+at every finite depth, in particular at $2j$, before any interpolation.
+
+Each finite-dimensional $W_j$ reduces a positive heat step, which
+is injective. Diagonalization on $W_j$ proves the finite spectral
+support assertion, since $e^{-t\lambda}$ distinguishes the energies.
+For each $\lambda$, the increasing spaces $E_\lambda W_j\subset W_j$
+have dense union in the finite-dimensional $H_\lambda$ and so
+eventually equal it.
+
+We record the interpolation used from now on. On any $h$ distinct
+energies every real spectral multiplier agrees with a real combination
+of $h$ single heat steps at any $h$ distinct times in $S$. A nonzero
+linear combination of $h$ exponentials with distinct real exponents
+has at most $h-1$ distinct real zeros. Divide by its first exponential,
+differentiate, and use Rolle's theorem inductively, treating a constant
+separately. Thus the square evaluation matrix is invertible. This is
+exact only on the specified energies. It costs one transition, with
+no uniform bound on the coefficients as the energy set changes.
+
+Apply this interpolation on $W_j$ to the steps of its defining lists
+from right to left. The intervening vectors stay in $W_j$. This proves
+the asserted algebraic spanning using $S$, since a subspace of a
+finite-dimensional space is closed. Repeat the cut construction with
+an orthonormal basis so prepared, now using a single signed step equal
+to $\Pi$ on $W_{2j}$. Indeed $C_\nu 1\in W_{2j}$, because heat preserves
+depth and a multiplication adds at most one. Reading from the right,
+every join thus returns the constant times the preceding scalar product.
+The matrix is exactly $I_{D^k}$. There are at most $2j+1$ transitions
+between cuts. The same rank argument gives \eqref{cuts:dim}.
+\end{proof}
+
+\begin{corollary}[Dimension from the gradient algebra]\label{cuts:lower}
+Give constants cost zero, an original nonconstant mark cost one, a sum
+the larger cost and a product or $\Gamma$ the sum of the costs.
+Under Theorem~\ref{cuts:propagation}, every expression $f$ of cost $h$
+in the smooth gradient algebra satisfies $M_fW_j\subset W_{j+h}$.
+For $r$ algebraically independent expressions of maximum cost $c$,
+\[
+                    \binom{j+r}{r}\le V(2cj+1).
+\]
+Consequently $n\ge r$. In particular $n\ge d$ if the gradient algebra
+has differential rank $d$ at one point.
+\end{corollary}
+
+\begin{proof}
+Each $W_j$ is invariant under $L$, by finite spectral support and
+reduction. The product rule for $L=-\Delta$ gives
+\[
+                     2M_{\Gamma(f,g)}=[M_f,[L,M_g]] .
+\]
+On smooth finite sums the two terms with derivatives on the test
+function cancel in the outer commutator. This identity proves the
+depth estimate by induction. Apply the resulting multipliers to the
+unit. The monomials of degree at most $j$ in the selected functions
+are independent in $W_{cj}$, since smooth functions equal almost
+everywhere agree everywhere. Use \eqref{cuts:dim} and
+\eqref{cuts:packing}. Finally a $d$-tuple of full differential rank
+has an image containing an open set by the inverse function theorem,
+which implies algebraic independence.
+\end{proof}
+
+Already the finiteness of $W_1$ excludes a measured function with
+infinite spectral support, even if no rank hypothesis holds. For example, on
+the circle the uniformly convergent smooth series
+$\sum_{l\ge1}2^{-l}\cos(lx)$ has that property. Affine rescaling into
+$(0,1)$ and adjoining the complementary probability keeps the
+obstruction.
+
+\section{How many spectral directions can propagate?}
+
+For $j\ge0$ define $\mathscr L_j$ as the algebraic real span of the
+spectral lists
+\[
+       E_{\lambda_h} M_{i_h} E_{\lambda_{h-1}}\cdots
+                        M_{i_1} E_{\lambda_0},\qquad 0\le h\le j .
+\]
+At $h=0$ this means a single projector. Let
+\[
+ r_{\mu\lambda}(j)
+       =\max_{T\in\mathscr L_j}\operatorname{rank}(E_\mu T E_\lambda).
+\]
+The maximum may use different combinations at different pairs of
+energies. Complexifying the lists gives the same number, since a minor
+nonzero at complex coefficients is a nonzero real polynomial and hence
+nonzero at some real coefficients. The matrix of these integers is
+symmetric by reversal. By Theorem~\ref{cuts:propagation}, each column has
+finite support. Indeed $H_\lambda\subset W_a$ for some $a$ and all
+outputs lie in $W_{a+j}$.
+
+\begin{theorem}[Rank sums at a fixed input]\label{cuts:rank}
+Under Theorem~\ref{cuts:propagation}, for every $\lambda$ and $j$,
+\begin{equation}\label{cuts:sr}
+               \sum_\mu r_{\mu\lambda}(j)
+                            \le b_\lambda V(2j+2).
+\end{equation}
+In particular for any gradient expression $f$ of cost $j$,
+\[
+          \sum_\mu\operatorname{rank}(E_\mu M_f E_\lambda)
+                            \le b_\lambda V(2j+2).
+\]
+More generally, for $A\in\mathscr L_h$ one has
+\begin{equation}\label{cuts:restricted}
+  \sum_\mu \max_{T\in\mathscr L_j}\operatorname{rank}(E_\mu T A)
+              \le \operatorname{rank}(A)\, V(2j+2h+2).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Symmetric rank bound]\label{cuts:symmetric}
+Under the same hypotheses the matrix
+\[
+      R_j(\mu,\lambda)=r_{\mu\lambda}(j)/\sqrt{b_\mu b_\lambda}
+\]
+has norm at most $V(j+1)$ on the counting $\ell^2$ space of reached
+energies. In particular every finite window $I$ satisfies
+\begin{equation}\label{cuts:rm}
+       \sum_{\lambda,\mu\in I}r_{\mu\lambda}(j)
+                    \le V(j+1)\sum_{\lambda\in I} b_\lambda .
+\end{equation}
+\end{theorem}
+
+The first theorem allows arbitrary output energies for each fixed
+input. The second saves a factor of two in the jump radius by counting
+both ends together. Both use the following finite-dimensional estimate.
+
+\begin{lemma}[Ranks from small powers of products]\label{cuts:gauge}
+Consider a finite directed graph allowing loops and parallel edges, with
+a nonzero real Euclidean space $F_v$ of dimension $b_v$ at each vertex.
+Each edge $e:v\to w$ has a linear map $T_e:F_v\to F_w$.
+Suppose an involution $e\mapsto\bar e$ reverses the edges and satisfies
+$T_{\bar e}=T_e^*$. A self-adjoint loop may be fixed. Write $T_\omega$
+for the composite along a path of $k$ edges and set
+\[
+ \rho_q=\limsup_{k\to\infty}
+       \left(\sum_{|\omega|=k}\|T_\omega\|^q\right)^{1/k}
+       \qquad(q>0).
+\]
+Then for all $z_v\ge0$,
+\begin{equation}\label{cuts:gaugeeq}
+  \sum_{e:v\to w}\operatorname{rank}(T_e)z_v z_w
+       \le \big(\liminf_{q\downarrow0}\rho_q\big)
+                       \sum_v b_v z_v^2 .
+\end{equation}
+The left sum includes all directed edges. If for every $a>0$
+\begin{equation}\label{cuts:counts}
+  \#\{\omega:|\omega|=k,\ \|T_\omega\|> e^{-ak}\}
+                     \le \exp(o(k))\,V_*^k ,
+\end{equation}
+then $\limsup_{q\downarrow0}\rho_q\le V_*$.
+\end{lemma}
+
+\begin{proof}
+For fixed $q>0$ choose $t>\rho_q$. On each $F_v$ put
+\[
+ g_v(x)=\sum_{k\ge0}t^{-k}
+      \sum_{\substack{|\omega|=k\\ \omega\ \mathrm{starts\ at}\ v}}
+                                      \|T_\omega x\|^q .
+\]
+The empty path contributes $\|x\|^q$. The root test gives uniform
+convergence on bounded sets and continuity. These functions are
+homogeneous of degree $q$ under positive dilations, and
+\[
+           \sum_{e:v\to w}g_w(T_e x)
+                 =t(g_v(x)-\|x\|^q)\le t g_v(x)
+\]
+for each fixed starting vertex $v$. Choose columns $x_{v,l}$ maximizing
+the absolute determinant in $g_v\le1$ and let $S_v$ be their matrix in
+orthonormal coordinates. The set is compact and contains a neighborhood
+of zero, so these are bases with $g_v(x_{v,l})=1$. Replacing any one
+column by $y/g_v(y)^{1/q}$ shows that
+\[
+                   g_v(y)\ge\|S_v^{-1}y\|_\infty^q .
+\]
+No convexity or bound on the condition number of $S_v$ is needed.
+
+For $e:v\to w$ set $d_e=\sum_l g_w(T_e x_{v,l})$. Thus
+$\sum_{e\ \mathrm{from}\ v}d_e\le t b_v$. Suppose $r=\operatorname{rank}T_e>0$
+and put
+\[
+       A=S_w^{-1}T_e S_v,\qquad B=S_v^{-1}T_e^* S_w .
+\]
+The sum of the principal $r$-minors of $BA$ equals the product of
+the $r$ positive eigenvalues of $T_e^*T_e$, by the characteristic
+polynomial. Cauchy--Binet expands it as a sum of products of reciprocal
+minors $\det B_{I,J}\det A_{J,I}$ over $r$-element index sets.
+One such product has absolute value at least $c_e>0$, where one can
+take that eigenvalue product divided by
+$\binom{b_v}{r}\binom{b_w}{r}$. This constant is independent of $q,t$
+and the bases. Each minor is bounded by $r!$ times the product of its
+selected column sup norms. The column replacement estimate and
+arithmetic--geometric mean on each set of $r$ columns give
+\[
+          d_e d_{\bar e}\ge r^2
+                   \big(c_e/(r!)^2\big)^{q/r}.
+\]
+The use of the \emph{same} pair $I,J$ in both directions is essential.
+Pairing edges, including fixed loops, gives
+\[
+ t\sum_v b_v z_v^2
+  \ge \sum_{e:v\to w} d_e z_v^2
+  \ge \sum_{e:v\to w} \sqrt{d_e d_{\bar e}}\,z_v z_w .
+\]
+Take $t=\rho_q+q$ and let $q\downarrow0$ along a sequence realizing
+the lower limit. Zero maps contribute zero. This proves
+\eqref{cuts:gaugeeq}.
+
+Finally choose $C\ge1$ bounding all edge norms and $N\ge1$ bounding
+the number of outgoing edges at any vertex. Splitting paths at the
+threshold in \eqref{cuts:counts} gives
+\[
+                 \rho_q\le \max\{V_* C^q,N e^{-aq}\}.
+\]
+Take $a$ arbitrarily large for fixed $q$ before sending $q$ to zero.
+\end{proof}
+
+\paragraph{Exact implementation on a finite spectral input.}
+Given $W_a$ and a finite collection of lists of depth at most $j$,
+every projection can be replaced by a signed single step interpolated
+on $W_{a+2j}$. The lists then act exactly on $W_a$, and their formal
+adjoints act exactly on $W_{a+j}$. Indeed each mark increases depth
+by at most one, and an interpolated step preserves each depth space.
+The lists begin and end with a step and use at most $j+1$ transitions,
+after merging adjacent projections. Every vector in $W_a$ can also be
+prepared from $1$ by a fixed signed measured list by
+Theorem~\ref{cuts:propagation}. No uniform interpolation on the whole
+reached space is being asserted.
+
+\begin{proof}[Proof of Theorem~\ref{cuts:rank}]
+It suffices to prove \eqref{cuts:restricted} and then take $A=E_\lambda$.
+We may assume $A\ne0$. Put $F=\operatorname{ran} A^*$, of dimension
+$b=\operatorname{rank}A$. It lies in some $W_a$ since $A$ is a finite
+sum of spectral lists. Choose maximizing maps
+$A_i=E_{\mu_i}T_i A$ for the distinct outputs with positive maximum.
+There are finitely many since all maps vanish on $F^\perp$ and send
+$F$ into $W_{a+j+h}$. Each $A_i$ belongs to $\mathscr L_{j+h}$.
+Use the preceding implementation with depth $j+h$, writing $U_i$ for
+the realized lists. On $F$,
+\[
+                 U_i^\dagger U_l=\delta_{il} B_i,\qquad
+                      B_i=A_i^*A_i|_F .
+\]
+The orthogonality is that of the distinct output energies, and the
+image returns to $F$. Thus the same lists remain exact for arbitrarily
+many repetitions.
+
+Take one vertex with space $F$ and one self-adjoint loop $B_i$ per
+output. Prepare an orthonormal basis of $F$. For two basis vectors
+$u,v$ use the alternating matrix of Lemma~\ref{cuts:join} with $u,v$
+as left and right vectors and \emph{no} joining steps. This is
+admissible since every $U_i$ begins and ends with a step, and the
+endpoint preparations are evaluated by formal reversal on the left
+and directly on the right. The continuum matrix is diagonal with
+entries
+\[
+                  \langle u,B_{i_1}\cdots B_{i_k}v\rangle .
+\]
+Cut at the middle of each pair on sites. The endpoint preparations
+are fixed, and the interior pieces have at most $2(j+h+1)$ transitions.
+For any $a'>0$ choose the first-cut set with omitted mass $e^{-Ak}$
+or smaller, taking $A$ large enough that the operator norm error is
+less than $e^{-a'k}/b$ for all large $k$. The absolute costs grow at
+most exponentially since the signed lists stay fixed. The approximating
+rank is at most $\exp(o(k))V(2j+2h+2)^{k-1}$.
+
+A diagonal matrix has at most that many entries larger in modulus than
+the error. Otherwise on the subspace of those coordinates the
+approximant has a nonzero kernel vector contradicting the error bound.
+Some basis entry of every product is at least its norm divided by $b$.
+Taking the union over the $b^2$ pairs proves \eqref{cuts:counts} with
+$V_*=V(2j+2h+2)$, reversing the indexing of paths if necessary.
+Lemma~\ref{cuts:gauge} with one vertex and
+$\operatorname{rank} B_i=\operatorname{rank} A_i$ proves the claim.
+
+For $M_f$ expand the products and double commutators in the proof of
+Corollary~\ref{cuts:lower}. The result on smooth vectors is a sum of
+lists with at most $j$ original marks and powers of $L$ between them.
+On $H_\lambda\subset W_a$ all intermediate vectors lie in $W_{a+j}$.
+Replace powers of $L$, including identity factors, by their finite
+spectral expansions there. After specifying the input and output
+energies the resulting block belongs to $E_\mu\mathscr L_j E_\lambda$.
+This proves the gradient assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cuts:symmetric}]
+Fix a finite window $I$. Use the spaces $H_\lambda$ for $\lambda\in I$
+as vertices. For each ordered pair choose a maximizing block
+$T_{\mu\lambda}:H_\lambda\to H_\mu$, taking the adjoint in the reverse
+direction and the identity on the diagonal. Extend each by zero on
+other energies. Implement these blocks on a common $W_a$ containing
+all the selected spaces. In particular each implemented list kills
+wrong inputs in the window and maps right inputs back into the window.
+
+Index rows and columns by strings $(\lambda_0,\ldots,\lambda_k)$ in
+$I^{k+1}$. Form the ordered product of transitions from position zero
+to position $k$, with the first transition on the right. For odd
+transition numbers take \emph{both} labels of the transition from the
+row string and for even ones from the column string. At either end
+prepare a basis vector in the endpoint energy from the string opposite
+the adjacent transition, reversing the preparation at the left.
+Use fixed basis indices for the two ends and zero if an index is
+missing. Every vertex is tested once from each string. A mismatch at
+an interior vertex kills the product, and a mismatch at an endpoint
+kills the pairing. Thus the matrix is diagonal, with the specified
+entries of $T_{\lambda_k\lambda_{k-1}}\cdots T_{\lambda_1\lambda_0}$.
+
+Use $k+1$ cuts, one at each seam between the $k$ transitions and
+the two endpoint preparations. Every transition list costs at most
+$j+1$ jumps. The same singular-value count, now with
+$b=\max_{\lambda\in I}b_\lambda$, proves \eqref{cuts:counts} with
+$V_*=V(j+1)$. Lemma~\ref{cuts:gauge} yields
+\[
+        \sum_{\mu,\lambda\in I} r_{\mu\lambda}(j)z_\mu z_\lambda
+                   \le V(j+1)\sum_{\lambda\in I}b_\lambda z_\lambda^2
+\]
+for nonnegative $z_\lambda$. Taking all $z_\lambda=1$ gives
+\eqref{cuts:rm}. Substitute $z_\lambda=|x_\lambda|/\sqrt{b_\lambda}$.
+Nonnegative entries bound the absolute quadratic form by its value
+on absolute values. The symmetric finite compressions therefore have
+the claimed uniform norm bound. Passing to finitely supported vectors
+and completing gives the assertion on $\ell^2$.
+\end{proof}
+
+\section{A statistic of the observed table}
+
+Use the energy scale fixed by any one measured tick and define
+\begin{align*}
+ D(R)&=\sum_{\lambda\le R^2} b_\lambda,\\
+ B(R)&=\sum_{\lambda\le R^2}\sum_i\sum_\mu
+                           \operatorname{rank}(E_\mu M_i E_\lambda),
+ & \beta&=\liminf_{R\to\infty}\frac{B(R)}{D(R)} .
+\end{align*}
+An infinite sum is allowed. The blank contributes exactly $D(R)$.
+By Theorem~\ref{words:recovery} these are statistics of the one-tick table
+at all lengths, with a common rescaling of $R$ if the tick changes
+units. Changing a finite spanning list to another leaves $B$ comparable
+by rank subadditivity in both directions.
+
+\begin{corollary}[Averaged necessity and finite spectral support]\label{cuts:average}
+In the setting of Theorem~\ref{cuts:propagation}, if the list has $p$
+members counting the blank, then
+\[
+ \sum_i\sum_\mu\operatorname{rank}(E_\mu M_i E_\lambda)
+       \le p V(4)b_\lambda,\qquad B(R)\le p V(4)D(R).
+\]
+For a smooth source alone, $\beta<\infty$ implies that each measured
+multiplication sends every reached eigenspace into a finite spectral
+sum. All the $W_j$ are then finite-dimensional and the depth estimate
+for the gradient algebra holds. Under full differential rank at a point,
+$\beta<\infty$ is equivalent to $\liminf_{R\to\infty} B(R)/R^d<\infty$.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{cuts:sr} at $j=1$ to each letter. Conversely, finite
+$\beta$ implies finite $B(R)$ on arbitrarily large windows, hence on
+all bounded windows by monotonicity. Each nonzero block contributes
+at least one, so a fixed input energy has finitely many outputs. Starting
+with the constant, take the finite union of these output energies over
+the finitely many letters at each successive depth. Heat preserves the
+resulting spectral sums. This proves the assertion about $W_j$ and
+allows the same double commutator calculation. The last equivalence
+uses $D(R)\asymp R^d$ from Chapter~\ref{ch:words}.
+\end{proof}
+
+The statistic can be \emph{read} at one tick. The necessity just proved
+uses a comparison that \emph{works} at infinitely many gaps. A
+one-tick comparison alone does not supply the signed interpolation
+used in that proof. Chapter~\ref{ch:bridge} follows the same statistic
+in the other direction, from finite averaged rank to restrictions on
+the geodesics of the smooth source.
+
+\section{Exact selectors at one tick}
+
+A single measured step sometimes admits a different way to isolate the
+constant. It need only work on the particular vectors prepared in the
+test.
+
+\begin{proposition}[Local selectors]\label{cuts:selector}
+At one tick suppose there are $D$ pairs of lists $T_i,U_i$, each of
+length at most $l$, satisfying on the continuum
+\begin{equation}\label{cuts:delta}
+                        T_iU_j1=\delta_{ij}1 .
+\end{equation}
+Assume all such pairs and their concatenations with one blank
+transition between pairs are admissible after expansion. Then every
+concentrated directed comparison satisfies
+\[
+                              D\le V(2l+1).
+\]
+Thus $D\ge c m^r$ with $l=O(m)$ along an unbounded sequence implies
+$n\ge r$. Complex lists are allowed for real data by linearity.
+\end{proposition}
+
+\begin{proof}
+In the matrix of Lemma~\ref{cuts:join} replace $U_i^\dagger$ by $T_i$
+and use the actual measured transition at every join. From the right,
+\eqref{cuts:delta} gives the identity matrix at every repetition depth.
+The cuts of Lemma~\ref{cuts:cuts} cost at most $2l+1$ jumps each after
+the first. For fixed lists choose the omitted mass exponentially small
+enough that the operator norm error is below one. Taking $k$th roots
+proves the bound. In the growing family the repetition argument is
+applied separately at each $m$. No uniform bound on coefficients as
+$m$ grows is needed.
+\end{proof}
+
+For instance, if the $U_i1$ are orthonormal, it suffices to implement
+a list $Q$ equal to the constant projector just on the span of
+$U_i^\dagger U_j1$ and use $T_i=Q U_i^\dagger$, provided the indicated
+length and admissibility conditions hold. An invertible Gram matrix
+also suffices, by taking linear combinations of the rows.
+
+\begin{example}[The visible lattice at one tick]\label{cuts:torus}
+On a flat torus suppose the complex span of the measured marks contains
+characters in a finite symmetric set of frequencies generating a
+sublattice of rank $r\ge1$. This gives $n\ge r$ under concentration
+for any positive definite flat metric. The lists have $O(m)$ steps
+per half and absolute costs at most $\exp(Cm^3)$ for fixed marks.
+
+Choose a lattice basis on this subgroup. Write $e_v$ for its characters,
+$v\in\mathbb Z^r$, and $K e_v=e^{-Q(v)}e_v$ for the single heat step.
+Here $Q$ is positive definite, includes the tick, and has polar form
+$B_Q$ with $B_Q(v,v)=Q(v)$. An available increment $s$ is implemented
+by $KM_{e_s}$, allowing $s=0$ by the blank. Each basis element and
+its negative are fixed finite sums of available increments. Thus a
+frequency $p$ in the integer box $[-m,m]^r$ is reached in $O(m)$
+steps from zero. Normalize by the product of the heat factors to get
+$U_p1=e_p$. All partial frequencies have size $O(m)$, so this costs
+at most $\exp(Cm^3)$ including the expansion of the characters in the
+original alphabet.
+
+For label $q$, first shift by $-q$ and normalize so that $e_q$ goes to
+$1$. On input $e_p$ the result is a scalar times $e_v$, $v=p-q$.
+We must remove all $v\ne0$ in the integer box $I_m=[-2m,2m]^r\cap
+\mathbb Z^r$. For each $a\in I_m$, choose a loop of increments with
+net sum zero and partial sums $v_j$ satisfying $\sum_j v_j=-a$.
+Indeed express $-a$ by $O(m)$ increments and follow each individual
+increment immediately by its negative. Pad by blanks to common length
+$L_0=O(m)$. The loop divided by its multiplier at zero acts on $e_v$
+by the scalar
+\[
+         \exp\big(-L_0 Q(v)+2B_Q(v,a)\big).
+\]
+To get the desired projection take the column at zero of the inverse
+of the matrix $A_{va}=\exp(2B_Q(v,a))$. The additional row factor
+$e^{-L_0Q(v)}$ has no effect on the target column.
+
+For completeness, $A=DGD$ where $D_{vv}=e^{Q(v)}$ and
+$G_{va}=e^{-Q(v-a)}$. A positive Gaussian density on $\mathbb R^r$
+has Fourier transform $e^{-Q}$, by diagonalizing $Q$ and using the
+one-dimensional Gaussian integral. Integrating the absolute square
+of $\sum_{v\in I_m} z_v e^{i v\cdot x}$ against that density gives
+$z^*Gz$. Restricting to $[-\pi,\pi]^r$ and using the positive minimum
+of the density there gives $G\ge cI$ uniformly in $m$. Hence
+\[
+        \|A^{-1}\mathbf 1_{\{0\}}\|_1
+             \le c^{-1}\Big(\sum_{v\in\mathbb Z^r}e^{-2Q(v)}\Big)^{1/2}.
+\]
+All loop normalizations and the backward shifts have the same
+$\exp(Cm^3)$ bound as the preparations. The combination of loops
+after the backward shift is $T_q$. It satisfies \eqref{cuts:delta}
+with $D=(2m+1)^r$, and the steps after individual increments ensure
+admissibility. Proposition~\ref{cuts:selector} proves the claim.
+In particular marks pulled back from a subtorus of frequencies test
+the rank of that lattice. Extra unobserved factors leave these word
+identities unchanged.
+\end{example}
+
+\begin{remark}[A necessary tail when a cut bound fails]\label{cuts:tail}
+Even without concentration, a fixed selector test with $D>V(2l+1)$
+forces $\pi(F^c)\ge c(2+|F|)^{-b}$ for every finite $F$ and some
+$c,b>0$. Indeed set $V_*=V(2l+1)$ and choose
+$k=\lceil C_1\log(2+|F|)\rceil$ so that $|F|V_*^{k-1}<D^k$, possible
+since $D/V_*>1$. The retained matrix has a kernel, so its distance
+from the identity is at least one. Use \eqref{cuts:tailerror} with
+fixed list cost. The same proof works for a repeated join with least
+singular value $2^{-k}$ in place of one.
+
+In particular for infinite $S$ the same polynomial lower tail follows
+if \eqref{cuts:dim} fails. If any $W_j$ is infinite-dimensional, use the
+preliminary joined lists with $D>V(4j+2)$. If all $W_j$ are finite,
+the exact interpolation proof applies without a tail assumption and
+one uses the violating $D>V(2j+1)$. This conclusion leaves open the
+existence of directed witnesses with sufficiently heavy tails.
+\end{remark}
+
+\section{What reversibility adds}
+
+With detailed balance one can start the spatial argument at each
+individual site. The next result also explains why replacing a formal
+reversal by a site adjoint in the directed argument would change its
+scope.
+
+\begin{proposition}[Propagation from a specified site]\label{cuts:local}
+Suppose the measured steps are reversible in the same probability
+$\pi$. For any nonempty $S$ there are vectors $v_x\in\mathcal H$ of
+mean one, with dense linear span, satisfying
+\begin{align}
+      K_s v_x&=\sum_y P_s(x,y)v_y,\nonumber\\
+      M_i K_s v_x&=\sum_y P_s(x,y)a_i(y)v_y,\label{cuts:row}
+\end{align}
+where $a_i(y)$ is the site mark. Assume each site has only finitely
+many successors in the union of supports. If $S$ is infinite, every
+$v_x$ has finite spectral support and
+\begin{equation}\label{cuts:siteball}
+       W_j\subset\operatorname{span}\{v_y:y\in B_{j+1}(x)\}
+                        \quad\text{for every }x .
+\end{equation}
+In particular no concentration is needed. With a uniform ball bound,
+\[
+      \sum_\mu r_{\mu\lambda}(j)
+               \le\dim(\mathscr L_j H_\lambda)
+               \le b_\lambda V(j+1),
+\]
+where $\mathscr L_j H_\lambda$ denotes the span of the images.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{words:strict} at infinite order. Its unital isometry
+$U:\mathcal H\to\ell^2(\pi)$ satisfies $UK_s M_i=P_s D_i U$.
+Point evaluation at $x$ after $U$
+is continuous of norm at most $\pi_x^{-1/2}$, so write
+$(Uu)(x)=\langle v_x,u\rangle$ on the real space. Unitality gives
+mean one, and isometry gives dense span of the representing vectors.
+Evaluating the prefix relation gives \eqref{cuts:row}, including
+the blank. For infinite successor sets these sums are understood via
+the bounded evaluation functionals, or as norm limits by applying
+$U^*$ to truncated representing rows in $\ell^2(\pi)$.
+
+Now assume the local finiteness and infinite schedule in the statement.
+The $K_s v_x$ lie in the finite span of successor vectors. If this
+span has dimension $b$ and $v_x$ has at least $b+1$ active energies,
+choose $b+1$ such energies and $b+1$ distinct times in $S$.
+Projection onto those components and exponential interpolation as
+in Theorem~\ref{cuts:propagation} make the chosen translates linearly
+independent, a contradiction. Thus each $v_x$ is a finite spectral
+sum. Interpolation on its energies in \eqref{cuts:row} shows that for
+every spectral multiplier $A$ both $Av_x$ and $M_iAv_x$ are in
+the successor span.
+
+Select the constant component of $v_x$ in the first such operation,
+obtaining $M_i1$ if a mark is desired. Iterate on the resulting
+linear combinations, using a last blank for a final spectral
+multiplier. This gives \eqref{cuts:siteball}, since the ball is finite
+and its span closed. For an input energy choose $b_\lambda$ sites
+whose projected vectors form a basis of $H_\lambda$, possible by dense
+span. Select $E_\lambda$ in the first operation and propagate from
+each of those sites. The resulting union of balls gives the dimension
+bound. Finally $\mathscr L_j H_\lambda$ splits into its output energies
+because each defining list already has a specified output projector.
+The maximum rank at an output is bounded by the dimension of that
+summand. Summing proves the last assertion.
+\end{proof}
+
+The directed and reversible proofs both recover spectral locality from
+site locality. The reversible proof locates the required vectors near
+every site. The directed proof controls how many independent tests can
+pass through a succession of cuts in stationary expectation. This
+distinction matters when a dimension bound must hold simultaneously
+in many different spatial regions.

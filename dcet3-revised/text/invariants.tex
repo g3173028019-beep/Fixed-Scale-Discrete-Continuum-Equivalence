@@ -1,0 +1,190 @@
+\chapter{Removing the choice of measured basis}\label{ch:invariants}
+
+A comparison usually begins with different names for the measurements.
+One may have the matrices of a band in an arbitrary eigenbasis and
+a second list of forms on another band of the same dimension.
+Comparing their spectra one tensor at a time is too weak. We give
+a criterion involving scalar data only, then use it to remove even
+the choice of a probability alphabet from the two-sided question.
+
+\section{All slots must use the same identification}
+
+Let \(V=\mathbb R1\oplus V_0\), with \(\|1\|=1\) and \(V_0\)
+the orthogonal complement. Fix \(b=\dim V_0<\infty\). A recording
+consists of real multilinear forms \(T_\alpha\) on \(V\), with any
+index set and finite arities. Include bilinear forms
+\(\langle v,K_sw\rangle\) when the action on an invariant band is
+part of the specification. For each form allow any subset of its
+arguments to be set equal to \(1\), and restrict every remaining
+slot to \(V_0\). Identify the resulting forms with covariant tensors
+using the Euclidean metric.
+
+A complete contraction takes a finite list of these tensors, allowing
+repetitions, and partitions all their remaining slots into pairs.
+In an orthonormal basis of \(V_0\) put the same index on both slots
+of each pair, multiply the entries, and sum independently over the
+index of every pair. Include a tensor with no remaining slots by its
+scalar value. No ordering of basis vectors is part of a contraction. The
+pairings are the basic orthogonal invariants of tensor powers
+\cite{leadLZ}. The following orbit argument proves exactly the
+separation statement we require.
+
+\begin{theorem}[A scalar criterion for a common isometry]
+\label{invariants:orthogonal}
+Two such recordings with the same \(b\) agree by a single unital
+orthogonal identification if and only if all their complete
+contractions agree. For a finite list of arities with finitely
+many named tensors, a finite sublist of the contraction equalities
+suffices, depending on the format. There is no bound here on the
+number of record lengths that suffice for an infinite experiment.
+\end{theorem}
+
+\begin{proof}
+Necessity is orthogonality at each contraction. For sufficiency
+first restrict to a finite recording and identify both centered
+spaces provisionally with \(\mathbb R^b\). The case \(b=0\)
+uses only scalar values. Otherwise take a random orthonormal basis
+\(e_1,\ldots,e_b\) by choosing successively a uniform unit vector
+in the orthogonal complement of its predecessors. Its distribution
+is invariant under \(O(b)\) and has full support, by transitivity
+and compactness. Record all tensor coordinates in this random basis.
+Their joint moments are linear combinations of the contractions with
+coefficients independent of the input tensors.
+
+Indeed, in the product of entries to be averaged, integrate the last
+basis vector first. Conditional on its predecessors it is uniform
+on the unit sphere of an \(h\)-dimensional space with projection
+\(P=I-\sum_{i<j} e_i e_i^t\) at the \(j\)-th step. Odd products
+vanish, and for \(2l\) occurrences its conditional component moment is
+\[
+  \frac{1}{h(h+2)\cdots(h+2l-2)}
+   \sum_{\mathcal P}\prod_{\{i,k\}\in\mathcal P} P_{a_i a_k}.
+\]
+To check the formula, take a projected standard Gaussian. Expanding
+its generating function \(e^{v^tPv/2}\) gives the pairing numerator.
+Independence of its direction and radius, and integration by parts
+in the radial density \(r^{h-1}e^{-r^2/2}\), give the denominator.
+This includes \(h=1\). Expanding each \(P\) either pairs two
+indices or sends both occurrences to an earlier basis vector.
+Descending to the first vector leaves only complete pairings.
+
+Equality of all moments implies equality of the laws of these
+random coordinate arrays, by polynomial approximation on a compact
+box. The support of each law is its entire orthogonal orbit.
+The two orbits therefore meet. Matching the restrictions matches the
+original forms by expanding each slot along the unit and its
+orthogonal complement. For infinitely many named forms use the
+finite intersection property in \(O(b)\) on the sets of matching
+matrices, as in Definition~\ref{question:exact}.
+
+For a fixed finite format, take the polynomial ring in the entries
+of two unknown arrays. The differences of contraction values generate
+an ideal. The ascending chain condition for polynomial ideals gives a
+finite generating sublist of the differences. Its simultaneous zero
+set is that of all the differences, proving the final assertion.
+\end{proof}
+
+A simple mixed contraction illustrates the point. In two centered
+dimensions take two rank-one orthogonal projections. For a pair
+with the same range and for a pair with perpendicular ranges the
+individual spectra are identical. The contraction
+\(\operatorname{tr}(PQ)\) is one for the former and zero for the
+latter. It uses the same index pairing on two different recorded
+operations.
+
+\section{From scalar invariants to existence on each side}
+
+Suppose the given data are tensors of \emph{all} positive-gap
+words of a finite-dimensional real measured space with its unit
+and inner product. The pairing \(\langle f,g\rangle\) specifies an
+instantaneous second moment. We allow two versions of the problem.
+It may specify the smooth measured norm only, or it may be imposed
+on the site marks as well. We first explain the distinction at a
+single tick. Use \(b\ge1\), since with \(b=0\) only the unit is
+tested. Pick any orthonormal basis \(1,v_1,\ldots,v_b\) and for a
+positive integer \(B\) set
+\[
+             q_{i,\pm}=\frac{1\pm v_i/B}{2b}
+                  \qquad (1\le i\le b).
+\]
+Form the candidate probability table \(W_B\) by multilinear
+substitution. Test the unit, blank, omission and stationarity
+identities, and nonnegativity and normalization at all lengths.
+
+\begin{theorem}[An unnamed real experiment]\label{invariants:real}
+For the smooth-norm version, the necessary and sufficient tests
+for dimensions \((d,n)\) are the following, for some common integer
+\(B\) and one choice of the auxiliary basis.
+\begin{enumerate}
+\item The smooth test of Chapter~\ref{ch:atlas} holds for \(W_B\),
+with the prescribed regularity. The recovered instantaneous Gram
+matrix of \(1,bB(q_{i,+}-q_{i,-})\) is the given one.
+\item The placement test of Chapter~\ref{ch:boxes} holds for \(W_B\)
+in the required symmetry class. In its finite boxes impose also
+\begin{equation}\label{invariants:affine}
+             \ell_x(i,+)+\ell_x(i,-)=1/b
+                     \qquad\text{for every }i .
+\end{equation}
+\end{enumerate}
+For the isometric version with the second moment also imposed on
+sites, replace the mass anchor alone by the anchor \emph{and}
+the tightness and Gram tests below. Both criteria are independent
+of the initial basis. They work for mixed schedules with the
+continuity and consistency tests of Theorem~\ref{question:recognition}.
+\end{theorem}
+
+For the isometric version set \(g_0(x)=1\),
+\(g_i(x)=bB(\ell_x(i,+)-\ell_x(i,-))\). Use a common increasing
+sequence of integer radii \(r_j\to\infty\). In each tested box of
+radius \(R\), for \(r_j\le R\) require
+\begin{align*}
+ \sum_{x\in\Lambda_{r_j}}p_x&\ge1-1/j,\\
+ \left|\sum_{x\in\Lambda_{r_j}}p_xg_i(x)g_l(x)
+                  -\delta_{il}\right|&\le B^2/j\qquad(0\le i,l\le b).
+\end{align*}
+
+\begin{proof}
+Given realizations, choose \(B\) larger than all the finitely many
+supremum norms of the coordinate representatives on both sides,
+using essential suprema where necessary. Encoding yields the
+required tables and affine constraints. In the isometric version
+choose radii retaining mass at least \(1-1/j\) after the lattice
+rounding. The omitted Gram entries cost at most \(B^2/j\).
+Necessity follows.
+
+Conversely the smooth realization from the first test has
+\(q_{i,+}+q_{i,-}=1/b\) almost everywhere. Indeed the formal
+difference from \(1/b\) has lag-one correlation with itself equal
+to zero by the original tensor identities. Injectivity of the
+positive heat operator kills the difference. Thus the recovered
+\(bB(q_{i,+}-q_{i,-})\) give a realization of the measured space
+by functions, with its required Gram matrix. Substitution recovers
+the original forms since the \(q_{i,\pm}\) span \(V\).
+
+On the site side \eqref{invariants:affine} passes to limits by
+closedness. It ensures that the \(g_i\) are bounded by \(B\) and
+that their affine encodings are exactly the tested likelihoods.
+For the smooth-norm version the normalization of any retained
+positive mass in Theorem~\ref{boxes:test} does not affect these
+pointwise identities. In the isometric version the common radii
+give total mass one, and on each fixed inner box its Gram bounds
+pass to the limit. Send \(j\) to infinity using boundedness to
+obtain the full site Gram matrix. Subsequent selection of step
+matrices leaves these quantities unchanged. The conclusion follows
+for every auxiliary basis by applying the necessary direction to
+the same pair of realizations in that basis with a possibly larger
+integer \(B\).
+\end{proof}
+
+This procedure imposes no complete cutoff or additional band
+equations. Those requirements are handled in Chapters~\ref{ch:orders}
+and~\ref{ch:endpoint}. If only contractions of the original
+experiment are supplied, one can demand real tensor entries
+realizing them simultaneously. For consistent finite coordinates
+bounded by common boxes, compactness converts all finite lists of
+these polynomial equalities into one full recording. For example a
+common amplitude bound \(C\ge1\) gives the entry bound \(C^l\) at
+order \(l\). Theorem~\ref{invariants:orthogonal} then gives the
+same answer for any such recording. The information lost by
+forgetting basis names is entirely accounted for by one compact
+group action.

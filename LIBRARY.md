@@ -19,6 +19,14 @@ The **2.2 addendum** strengthens the finite-depth criterion of the **2.2 base ed
 
 The [128-page product selection](equivalence_20261227b/product.pdf) collects 26 chapters from the December 28 volume. Its original chapter numbers are retained. Source files for each report and article share their PDF stem. The proof library contains mathematical arguments, extensions and internal reviews. Repeated statements across volumes are not counted as separate discoveries.
 
+## Supplementary monograph
+
+[DCET 3.0 · Revised edition](dcet3-revised/README.md) · [564-page PDF](dcet3-revised/DCET-3.0-revised.pdf) · [Separate index](dcet3-revised/INDEX.md) · [Source concordance](dcet3-revised/CONCORDANCE.md) · [Release](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/v3.0-revised-supplement)
+
+The monograph has its own chapter numbering and bibliography. The 1,002-entry historical chapter list above remains unchanged.
+
+**中文**　[3.0 修订版](dcet3-revised/README.md)作为补充专著独立收录，书中章号与各历史卷分别编号。
+
 ## Using the sources
 
 Download [the tagged source edition](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/dynamics-2027-01-01) and extract it with the dated directories together. For large proofs use a local PDF reader. [chapters.tsv](chapters.tsv) lists the volume directory, chapter number, source stem, title and first PDF page. Each volume has a Markdown reading index with direct links to the typeset page, the Markdown text and the corresponding TeX source.

@@ -1,0 +1,842 @@
+\chapter{How many smooth dimensions can a quotient cost?}\label{ch:excess}
+
+A regular point of an \(r\)-dimensional quotient gives a lower bound
+of \(r\) on the smooth dimension. At a singular point the stabilizer
+must act freely on a fiber in a local lift of any smooth model.
+The topology of the regular part can impose a further condition on
+that action. Together these two requirements can force as many extra
+dimensions as there are independent rotations of a frame.
+
+Let \(Z\) be a compact connected effective Riemannian orbifold of
+dimension \(r\). Allow reflection charts. Write \(dv_Z\) for its
+orbifold volume and give it probability \(\rho\,dv_Z\), with
+\(\rho\) smooth and strictly positive. Take a finite continuous
+tuple of likelihoods separating the points of \(Z\). Its stationary
+table uses the heat of
+\[
+       \Delta_\rho u=\Delta_Z u+
+                      \langle d\log\rho,du\rangle .
+\]
+Let \(d_{\min}\) be the least dimension of a closed connected smooth
+manifold with \emph{ordinary} heat and continuous marks giving the
+same words at a fixed positive tick. No complete spectral cutoff is
+imposed.
+
+\begin{theorem}[Sharp smooth dimension bound]\label{excess:sharp}
+For \(r\ge2\),
+\[
+               r\le d_{\min}\le r+\binom r2=\frac{r(r+1)}2 .
+\]
+For each \(r\) one orbifold attains the upper bound for every
+positive smooth density and every separating tuple as above.
+Smooth strictly positive finite likelihoods suffice. For each table
+the feasible smooth dimensions are all integers from \(d_{\min}\)
+upward. In particular a four-dimensional quotient can require
+ten smooth dimensions.
+\end{theorem}
+
+The two bounds call for quite different arguments. Frames give a
+smooth model for every quotient. To show that all frame directions
+can be necessary, we choose one stabilizer, make certain loops in
+the regular set contractible, then bound the dimension of a fiber
+on which the stabilizer can act. The chapter ends with a different
+four-dimensional quotient for which the directed, reversible and
+smooth minima are \(4,5,7\), respectively.
+
+\section{The frame manifold and the local fiber}
+
+Put \(b_r=\binom r2\). We use the frame presentation of an effective
+orbifold \cite[Theorem~1.23]{geoAdem}, choosing the vertical metric
+to realize the specified density. In each finite chart \(V/H\) take the
+orthonormal frame manifold of \(V\) and divide it by \(H\).
+An isometry fixing a frame has fixed point and identity differential,
+so is the identity by normal coordinates and connectedness.
+The action on frames is free. Chart transitions lift to frames by
+differentiation and the ambiguity of a lift is absorbed by the chart
+group. The resulting frame space is a smooth compact manifold with
+locally free right \(O(r)\) action and quotient \(Z\). Give it the
+Levi-Civita horizontal distribution with the base metric. Make the
+vertical space orthogonal and give it a bi-invariant group metric
+multiplied by \(\rho^{2/b_r}\). This is compatible on overlaps by
+adjoint invariance. The vertical volume factor is exactly \(\rho\).
+
+Use any connected component. It still maps onto \(Z\), since its
+projection is open and closed. The subgroup preserving the component
+acts transitively on each of its fibers, since a group element
+sending a frame in this component to another there preserves the
+component. Locally the preimage on the covering frame chart consists
+of one or both orientation sheets. Thus the normalized pushforward is
+\(\rho\,dv_Z\), with the same constant of proportionality before
+normalization in every chart. Indeed each sheet contributes its
+group volume times \(\rho\), and division by \(|H|\) is already part
+of \(dv_Z\). The number of sheets used in the lifted chart is locally
+constant by restriction to overlaps.
+
+The projection is a submetry. One way to see the metric identity
+is that the action is isometric and its quotient has exactly the
+chart length metric, by horizontal lifting in each chart. Distances
+to orbits for a compact isometric action give the ball identity.
+Basic functions are the invariant functions and reduce heat by
+group averaging. Their energy is
+\[
+                 \int_Z |du|^2\,\rho\,dv_Z .
+\]
+Indeed horizontal gradients are isometric lifts and the pushforward
+is the prescribed measure. Smooth basic functions are exactly the
+pullbacks of smooth orbifold functions by local frame sections.
+Integration by parts in charts therefore identifies the restricted
+generator with \(\Delta_\rho\). Equivalently the closed basic form
+is the closure of the displayed form on smooth functions, since
+averaging smooth approximations gives smooth invariant approximations.
+Products of the separating marks are uniformly dense on \(Z\), so
+the whole basic space is reached by Chapter~\ref{ch:words}.
+
+Consequently Theorem~\ref{geometry:metric} recovers \(Z\) itself.
+The marks factor through the frame projection and separate its
+fibers from one another. In any competing model \(N\) the recovered
+submetry \(q:N\to Z\) pulls back all continuous base multipliers.
+For smooth orbifold functions the pullbacks are smooth, because
+every iterated weighted Laplacian is smooth and the word isometry
+intertwines all generator powers. In particular
+\begin{equation}\label{excess:basic}
+ \Delta_N q^*u=q^*\Delta_\rho u,\qquad
+ \Gamma_N(q^*u,q^*v)=q^*\Gamma_Z(u,v).
+\end{equation}
+The first order drift cancels from the product rule. The rank on a
+regular chart gives \(\dim N\ge r\), and the frame space proves the
+upper bound. A product with any closed connected manifold, with the
+same marks from the first factor, leaves the law unchanged.
+
+\begin{lemma}[What a stabilizer must do]\label{excess:local}
+At a chart \(V/H\) centered at a point with stabilizer \(H\), take
+\(V\) a small normal ball with linear \(H\)-action. Over that chart
+a competitor of dimension \(r+m\) has the form
+\[
+               (V\times F)/H\longrightarrow V/H
+\]
+as a smooth local presentation, where \(F\) is a closed smooth
+\(m\)-manifold, possibly disconnected, with a free \(H\)-action.
+Suppose paths in the free part of \(V\) from \(v\) to \(hv\) project
+to loops contracting in the global regular part of \(Z\), for
+elements generating \(H\). Then each connected component of \(F\)
+is invariant, and every group element acts there by a diffeomorphism
+isotopic to the identity.
+\end{lemma}
+
+\begin{proof}
+The proof of Lemma~\ref{geometry:lift} applies to
+\eqref{excess:basic} up to and including the Riemannian submersion
+conclusion. In the Hessian trace at the zero of the squared radius
+the drift term vanishes. All other lifting steps use the metric
+identity and gradient pairings. The fibers need not be minimal in
+this weighted case.
+
+Any two local lifts to \(V\) differ as germs by exactly one element
+of \(H\). Over the regular part this holds by the ordinary covering
+charts. At any point take a sequence from that dense open part and
+a subsequence with the same group element. It matches both value
+and differential at the limiting point. A second such element would
+give an isometry with fixed point and identity differential since
+the lift is a submersion. Finiteness now excludes all other elements
+on a neighborhood by continuity of the differentials. The lifts
+therefore agree up to this one element on the neighborhood.
+
+The space of germs of lifts is thus a principal finite \(H\)-cover
+of \(q^{-1}(V/H)\), with a smooth equivariant submersion to \(V\)
+given by evaluation. It is proper over compact subsets of \(V\),
+since their projected images are compact and the cover is finite.
+An invariant horizontal distribution obtained by averaging a metric
+transports the fiber \(F\) over zero along the radial segments,
+with reversed segments giving the inverse trivialization. Properness
+gives existence along each segment. Radial transport commutes with
+\(H\), proving the local presentation. The action on \(F\) is free
+because the action on germs is free.
+
+Over the regular part the map is a proper smooth submersion, hence
+a bundle by the same local transport argument. A projected path
+as in the statement has endpoint identification on the fiber given
+by \(h\) or \(h^{-1}\) in the local trivialization. Changing the
+trivialization changes the mapping class by conjugacy. The bundle
+over a contracting disk is trivial, so this identification is
+isotopic to the identity. The conclusion passes to the generated
+group and prohibits permutation of components.
+\end{proof}
+
+\section{An orbifold that imposes the isotopies}
+
+For \(r=2\) use a sphere with one cone point of order \(p>1\).
+Construct it by gluing a disk modulo rotation of order \(p\)
+to an ordinary disk along regular collars, and choose a smooth
+orbifold metric by invariant partitions of unity. The regular part
+is simply connected. Lemma~\ref{excess:local} excludes \(m=0\),
+since a nontrivial group cannot act freely and fix every point of
+a discrete fiber. This attains the bound.
+
+Let \(r\ge3\), \(k=\lfloor r/2\rfloor\), and take an odd prime
+\(p>k b_r+2\). Rotate the \(k\) complex coordinate planes of
+\(\mathbb R^r\) independently by multiples of \(2\pi/p\), giving
+\(A=(\mathbb Z/p)^k\). Let \(W\) permute the planes and change signs
+by complex conjugation. In even dimension allow only even numbers
+of sign changes. In odd dimension allow all signs and let their
+product act on the extra real coordinate. This gives
+\[
+                 G=A\rtimes W\ \subset SO(r),\qquad p\nmid |W|.
+\]
+Write \(\chi\) for the determinant of \(W\) on the \(k\) signed
+coordinates of \(A\). The determinant on the real \(r\)-space is
+always one.
+
+Start with \(S^r/G\) where \(G\) acts trivially on the additional
+axis of \(\mathbb R^{r+1}\). At a pole the local group is \(G\).
+The free part of its link upstairs is connected, since every
+nonidentity element fixes a subspace of codimension at least two.
+The covering of the regular quotient link therefore has monodromy
+onto \(G\).
+
+We alter the regular part away from a smaller pole chart. For
+\(r\ge4\) represent generators by loops on the regular quotient link.
+General position makes a finite collection of such circles embedded
+and disjoint since the link has dimension at least three. We may
+use free homotopies because the kernel of bundle monodromy on
+mapping classes is normal. For \(r=3\) the group is rotational
+dihedral of order \(2p\). Use disjoint small meridians in the link
+about the orbit of the main rotation axis and an orbit of a half-turn
+axis. They have monodromies of orders \(p\) and two, which generate
+the group.
+
+Move the circles radially outward along disjoint annuli to a common
+radius outside the smaller chart. Their normal bundles in the
+oriented link are oriented and hence trivial over a circle. Append
+the inward radial normal to these framings. In the regular
+\(r\)-manifold remove disjoint tubes \(S^1\times\operatorname{int}
+D^{r-1}\) at the outer circles and glue in \(D^2\times S^{r-2}\)
+along the framed boundaries. The parallel circle met by an inward
+annulus is \(S^1\times\{\mathrm{point}\}\), so bounds a disk in the
+inserted piece. This framing also specifies the required longitude
+when \(r=3\). The inner projected loops now contract in the regular
+part. The surgery leaves the pole chart intact and preserves
+compactness and connectedness. Choose a smooth metric retaining
+the original metric near the singular set.
+
+There are smooth separating finite marks. In a finite chart the
+coefficients in \(w\) of
+\(\prod_{h\in H}|w-hv|^2\) are invariant polynomials of \(v\)
+separating orbits by the zero set. Multiply these by an invariant
+cutoff supported in the chart and include the cutoff itself.
+Finitely many smaller charts where these cutoffs are positive
+cover the space. Pairing small positive and negative affine
+perturbations of constants gives a strictly positive probability
+alphabet.
+
+By Lemma~\ref{excess:local} each competing smooth dimension \(r+m\)
+now supplies a free action of \(G\) on a connected closed
+\(m\)-manifold \(F\) with each element isotopic to the identity.
+We next prove that this forces \(m\ge b_r\).
+
+\section{The two degrees of the determinant character}
+
+The obstruction will be a class in \(H^*(F/A;\mathbb F_p)\) of
+type \(\chi\) in degree \(b_r-k\). Poincar\'e duality places
+\(\chi\) also in degree \(m-(b_r-k)\), and we will show that
+\(\chi\) cannot occur below degree \(k\). The desired bound
+\(m\ge b_r\) follows. The delicate point is to show that the first
+class survives in cohomology. A calculation on cochains will
+control which classes can become boundaries.
+
+\begin{lemma}[A cochain model in a bounded range]\label{excess:transfer}
+Let \(A=(\mathbb Z/p)^k\), with \(p\) odd, and \(W\) a signed
+permutation group with \(p\nmid|W|\). Suppose \(A\rtimes W\)
+acts freely and smoothly on a closed connected \(m\)-manifold \(F\)
+and trivially on \(H=H^*(F;\mathbb F_p)\). If \(p>k(m+1)\), then,
+as graded \(W\)-modules,
+\[
+ H^*(F/A;\mathbb F_p)\cong H^*(C\otimes H,D),\qquad
+ C=\mathbb F_p[t_1,\ldots,t_k]\otimes\Lambda(e_1,\ldots,e_k),
+\]
+where \(|t_i|=2,\ |e_i|=1\) and \(W\) acts by signed permutations on
+both lists. The differential strictly lowers the \(H\)-degree.
+It acts by a matrix of multiplications by \(W\)-invariant elements
+of \(C\) of degree at least two, with the graded tensor signs.
+\end{lemma}
+
+\begin{proof}
+We give the construction, using a single internal weight and the
+freedom to choose a large prime. All tensor products in this proof
+use \(\mathbb F_p\) and the cohomological sign rule.
+
+\emph{A graded resolution.}
+Let \(g_i\) be the coordinate generators of \(A\). For
+\(x_i=g_i-g_i^{-1}\) the group algebra is
+\[
+        R=\mathbb F_p[A]
+          =\mathbb F_p[x_1,\ldots,x_k]/(x_1^p,\ldots,x_k^p).
+\]
+Indeed \(g_i-1\) is truncated at degree \(p\) and the linear
+coefficient of \(x_i\) in it is two. Each \(x_i\) has weight one
+and inversion negates it. In one variable use the free resolution
+with generator \(v_j\) in degree \(-j\), \(j\ge0\), augmented at zero.
+For odd \(j\) the differential sends \(v_j\) to \(xv_{j-1}\),
+for positive even \(j\) to \(x^{p-1}v_{j-1}\). Exactness follows
+from the annihilator ideals of these two powers. Give the generators
+weights
+\[
+                   w(2a)=pa,\qquad w(2a+1)=pa+1 .
+\]
+The differential has weight zero. Inversion acts on \(v_j\) by
+\((-1)^{w(j)}\) together with inversion on the ring. Tensor the
+\(k\) resolutions to obtain \(P\), using graded permutation of
+tensor factors for permutations. Its terms are projective also
+as \(A\rtimes W\)-modules, since any \(R\)-linear lift through a
+surjection can be averaged over \(W\).
+
+Write \(\mathcal E=\operatorname{Hom}_R^\bullet(P,P)\), with
+composition and differential \(\partial\) the graded commutator
+with \(d_P\). The weight of a map is the weight it subtracts.
+Both cochain degrees and weights add in products, and \(\partial\)
+preserves weight. At fixed map degree only finitely many weights
+occur, even though maps are products over all source degrees.
+Indeed each tensor generator in degree \(-j\) has weight within
+\(kp\) of \(pj/2\), and ring coefficients have weight at most
+\(k(p-1)\).
+
+Augmentation induces a quasi-isomorphism of complexes from
+\(\mathcal E\) to \(\operatorname{Hom}_R^\bullet(P,\mathbb F_p)\).
+Here and below we use that maps out of a bounded-above complex
+of projectives preserve quasi-isomorphisms under
+\(\operatorname{Hom}^\bullet\). A closed map into an acyclic complex
+is null homotopic by solving the homotopy equation successively
+from the top source degree down, lifting cycles through the
+surjection onto boundaries at each stage. Apply this to the cone
+of the quasi-isomorphism.
+
+The augmented Hom complex has zero differential. In one variable
+represent \(t\) by \(v_j\mapsto v_{j-2}\) and \(e\) by
+\[
+              v_j\longmapsto
+       \begin{cases}
+            v_{j-1}& j\ \text{odd},\\
+            -x^{p-2}v_{j-1}&j>0\ \text{even},
+       \end{cases}
+\]
+with absent indices zero. Alternating the differential powers
+checks that both are cocycles. The two shifts commute and the square
+of the odd shift vanishes upon augmentation. Their tensor monomials
+with distinct exterior indices give the entire dual basis after
+augmentation. This proves \(H^*(\mathcal E)=C\) with the stated
+\(W\)-action. In particular a monomial with polynomial degree \(a\)
+and exterior degree \(b\) has the two gradings
+\begin{equation}\label{excess:weights}
+          \text{cochain degree }2a+b,\qquad
+          \text{weight }pa+b,\qquad 0\le b\le k .
+\end{equation}
+
+\emph{Encoding the attaching maps.}
+Lift a finite triangulation of \(F/(A\rtimes W)\) and let \(D_F\)
+be the resulting cellular cochain complex on \(F\).
+Its terms are finite free \(R\)-modules, hence injective. Indeed
+\(R\) is isomorphic to its vector space dual as a module by pairing
+the identity coefficient of a product, and the dual of a free
+rank-one module is injective by exactness of vector space duality.
+Thus the augmentation comparison
+\[
+       D_F^A\longrightarrow\operatorname{Hom}_R^\bullet(P,D_F)
+\]
+is a quasi-isomorphism, by filtering by the finitely many cellular
+degrees and using injectivity in each. Invariant cochains are exactly
+the lifted cochains on \(F/A\).
+
+We replace \(D_F\), equivariantly for \(A\rtimes W\), by
+\[
+  T=P\otimes H,\qquad d_T=d_P+\alpha,\qquad
+  \partial\alpha+\alpha^2=0,\qquad
+  \alpha\in(\mathcal E\otimes\operatorname{End}H)^W ,
+\]
+with \(\alpha\) of total degree one, strictly lowering coefficient
+degree in \(H\). Here the displayed module uses the trivial action
+on \(H\). To construct it, take the truncations \(D_{\le j}\) of
+\(D_F\) with cycles in their top degree \(j\). The quotient by
+\(D_{\le j-1}\) projects quasi-isomorphically onto \(H^j\) placed
+in degree \(j\). Lift the augmentation from \(P\otimes H^j\)
+to a quasi-isomorphism to this quotient, using the projective Hom
+argument above. Suppose the preceding stages already give a
+quasi-isomorphism \(\phi:T_{j-1}\to D_{\le j-1}\). Lift the new
+quotient map as a graded equivariant map \(b\) into \(D_{\le j}\).
+Its defect \(d b-b d_P\) is a closed degree-one map into the lower
+truncation. Since applying
+\(\operatorname{Hom}_{A\rtimes W}^\bullet(P\otimes H^j,-)\)
+to \(\phi\) preserves quasi-isomorphisms, this defect is homologous
+to \(\phi\alpha_j\) for a closed degree-one map \(\alpha_j\) into
+\(T_{j-1}\). Changing \(b\) by a map into \(D_{\le j-1}\) makes the
+equality exact. Attach this column with the off-diagonal differential
+\(\alpha_j\). The new map \((\phi,b)\) is a chain map and is a
+quasi-isomorphism by the two short exact sequences. Starting at
+degree zero this proves the replacement in finitely many stages.
+Applying \(\operatorname{Hom}_R^\bullet(P,-)\) now gives the complex
+\[
+                 (\mathcal E\otimes H,\ \partial+\alpha\cdot),
+\]
+where \(\alpha\) acts by graded left multiplication.
+
+\emph{Removing higher terms.}
+Choose representatives \(i:C\to\mathcal E\), a projection
+\(\pi:\mathcal E\to C\) and a degree-minus-one homotopy \(h\) with
+\[
+ \pi i=1,\quad \partial i=\pi\partial=0,\quad
+ \partial h+h\partial=1-i\pi,\quad \pi h=0 .
+\]
+Split each weight space into representatives, boundaries and a
+complement mapped isomorphically onto the next boundaries. These
+splittings can be made \(W\)-equivariant by averaging since
+\(p\nmid |W|\). All three maps preserve weight. Extend them on
+the first factor when coefficients are present.
+
+First normalize the differential on \(T\). For increasing positive
+amounts \(g\) of coefficient degree drop, conjugate by
+\(1-h\alpha_g\), where \(\alpha_g\) is the current component of
+that drop. In the convention \(U^{-1}d_T U\) this replaces that
+component by
+\[
+        \alpha_g-\partial h\alpha_g
+                   =i\pi\alpha_g-h(\alpha^2)_g .
+\]
+Only smaller drops enter \((\alpha^2)_g\) and they are unchanged.
+These are actual triangular automorphisms with finite inverses.
+Thus for the final differential we have
+\[
+                     \alpha=i a-h(\alpha^2),\qquad a=\pi\alpha .
+\]
+In particular all entries of \(a\) are invariant, and a drop \(g\)
+has entry degree \(g+1\).
+
+Now write \(B=\partial+\alpha\cdot\) on \(\mathcal E\otimes H\).
+Define \(I=i-h\alpha I\) and \(D=\pi\alpha I\) on \(C\otimes H\).
+The recursion terminates by strict coefficient drop. Using
+\(\partial\alpha+\alpha^2=0\) in the endomorphism algebra gives
+\(BI=iD-h\alpha BI\), hence \(BI=ID\) and \(D^2=0\) since
+\(\pi I=1\). The map \(I\) is a quasi-isomorphism by the finite
+filtration by coefficient degree, since on successive quotients it
+is the inclusion of representatives.
+
+A term of \(D\) expanded in the two recursions with \(\ell\)
+entries of \(a\) has exactly \(\ell-1\) homotopies. Also
+\(1\le\ell\le m\) since each entry strictly lowers the coefficient
+degree. Expand the input and the entries into monomials with
+bidegrees \((a_i,b_i)\) as in \eqref{excess:weights}, using
+\(i=0\) for the input. For a nonzero output monomial of bidegree
+\((A',B')\), weight conservation and the cohomological degree
+of the homotopies require
+\[
+ \begin{split}
+ pA'+B'&=p\sum_{i=0}^\ell a_i+\sum_{i=0}^\ell b_i,\\
+ 2A'+B'&=\sum_{i=0}^\ell(2a_i+b_i)-(\ell-1).
+ \end{split}
+\]
+Both \(B'\) and \(\sum_i b_i\) are below \(p\) by the assumed
+range. The first line therefore gives equality separately of the
+polynomial and exterior degrees with the corresponding sums.
+The second line forces \(\ell=1\). The only remaining term
+\(\pi((ia)\cdot i)\) is ordinary multiplication in cohomology
+by the invariant matrix \(a\), as asserted.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{excess:sharp}]
+Suppose \(m<b_r\). If \(F\) is nonorientable take its connected
+orientation double cover. The canonical action on local orientations
+respects composition, is still free, and the isotopies lift from
+the identity to the canonical lifts. We may therefore assume the
+action preserves orientation and acts trivially on cohomology.
+Our prime satisfies \(p>k(m+1)\), so
+Lemma~\ref{excess:transfer} applies.
+
+The determinant polynomial for the signed coordinates is
+\[
+ P(t)=\prod_{i<j}(t_i^2-t_j^2)
+       \begin{cases}
+             \prod_i t_i &r=2k+1,\\
+             1&r=2k .
+       \end{cases}
+\]
+It transforms by \(\chi\) and has cochain degree \(q=b_r-k\).
+It has the smallest possible degree among nonzero polynomials of
+this character. Indeed a polynomial changing sign under a reflection
+vanishes on the fixed hyperplane since \(p\ne2\). Transpositions
+and signed transpositions give all factors \(t_i-t_j,t_i+t_j\).
+For odd \(r\), individual sign changes give all \(t_i\) as well.
+These distinct linear forms are pairwise nonassociate, so their
+product divides the polynomial.
+
+The class \(P\otimes1\) is closed by coefficient degree and is
+not a boundary. A purely polynomial term of a boundary in
+coefficient degree zero would be a sum of products with positive
+degree invariant polynomials. Indeed multiplication cannot remove
+exterior generators. Projecting such a sum onto character \(\chi\)
+by the signed group average projects the other factor to a
+polynomial of character \(\chi\) in smaller degree. This is zero.
+Thus \(H^q(F/A;\mathbb F_p)\) contains \(\chi\).
+
+In the entire complex no copy of \(\chi\) can occur in degrees
+below \(k\). For odd \(r\), every sign change requires an odd total
+exponent in its coordinate, counting \(t_i,e_i\) together. This
+costs at least \(k\) degrees. In even dimension all parities must
+coincide by the even sign changes. If all are odd the same bound
+holds. If all are even, a monomial with two unused coordinates
+cannot occur in a determinant vector because the transposition
+fixes the monomial and negates the vector. Each of at least \(k-1\)
+used coordinates costs at least three degrees, the cheapest choice
+being \(t_i e_i\). Here \(k\ge2\), so \(3(k-1)\ge k\).
+The coefficients are trivial \(W\)-modules of nonnegative degree.
+The character projection commutes with the differential and is exact
+on \(W\)-modules by averaging, so the same lower bound holds in
+cohomology.
+
+Now \(F/A\) is a closed oriented \(m\)-manifold on which \(W\)
+preserves orientation. The perfect Poincar\'e pairing between
+degrees \(q\) and \(m-q\) is \(W\)-invariant. Since \(\chi\) is
+self-dual, it also occurs in degree \(m-q\). Hence
+\(m\ge q+k=b_r\), a contradiction. This proves sharpness.
+\end{proof}
+
+\section{A four-dimensional quotient with three different minima}
+
+For \(r=4\) the preceding argument forces six extra smooth
+dimensions in the worst case. The next example requires three.
+Its stabilizers are small cyclic groups, and the obstruction
+comes from the topology of the global presentation. Comparing
+with Theorem~\ref{examples:family} also shows how a different
+smooth minimum can accompany the same pair of placement dimensions.
+
+\begin{theorem}[The binary cubic representation]\label{excess:cubic}
+Let \(K=SU(2)\) act on the unit sphere \(S^7\) in
+\(\operatorname{Sym}^3\mathbb C^2\) with its invariant Hermitian
+metric. There is a finite strictly positive alphabet of invariant
+polynomials for ordinary round heat with the following values at
+every fixed positive tick.
+\[
+\begin{array}{lc}
+\toprule
+\text{Invariant}&\text{Dimension}\\
+\midrule
+\text{Recovered measured metric quotient}&4\\
+\text{Least directed placement with concentration}&4\\
+\text{Least reversible placement, with no tail restriction}&5\\
+\text{Least ordinary smooth realization}&7\\
+\bottomrule
+\end{array}
+\]
+Both placements have fixed positive separation and bounded jumps.
+Each upper bound works on any prescribed compact positive interval
+of gaps, with a common placement for mixed words in that interval.
+\end{theorem}
+
+\subsection{The quotient and the smooth obstruction}
+
+Use the orthonormal cubic basis
+\[
+               x^3,\quad \sqrt3\,x^2y,\quad
+               \sqrt3\,xy^2,\quad y^3 .
+\]
+The diagonal torus has weights \(3,1,-1,-3\). Every group element
+is conjugate into this torus, so all stabilizers are finite and any
+nonidentity stabilizer element has order three. At \(x^3\) the
+stabilizer is exactly the three diagonal rotations preserving
+that vector. Points with nontrivial stabilizer lie in the saturation
+of the unit three-sphere in the complex span of \(x^3,y^3\).
+The family has dimension at most five, since the diagonal circle
+preserves the subspace, leaving two group parameters. More precisely
+it is the smooth image of the bundle over \(K/S^1\) with this
+three-sphere fiber. Thus the free locus is dense.
+
+It follows that \(Z=S^7/K\) is a compact effective four-dimensional
+Riemannian orbifold. Indeed a normal slice \(V\) of an orbit with
+stabilizer \(H\) gives a neighborhood \(K\times_H V\) by the
+equivariant tubular neighborhood theorem for a compact isometric
+action. Its quotient chart is \(V/H\), with metric given by
+orthogonal projection transverse to the orbits. This metric is
+smooth upstairs since the fundamental fields are independent.
+Likewise the pushed volume has smooth positive density on the chart,
+proportional to the square root of the Gram determinant of the three
+fundamental fields in a fixed Lie algebra basis. This follows from
+coarea on the free part. The determinant is invariant by the adjoint
+action and positive everywhere. As with the frame construction,
+the projection is a submetry and heat on invariant functions is the
+corresponding weighted heat.
+
+Invariant real polynomials separate orbits. Approximate a separating
+continuous invariant function on the sphere by polynomials and
+average over the compact group. Finitely many suffice by the
+Noetherian property of the polynomial ring in two sets of coordinates,
+applied to the ideal generated by all invariant differences
+\(P(z)-P(z')\). Include one particular invariant harmonic \(h\) of
+degree four. For
+\(A x^3+B x^2y+Cxy^2+D y^3\) take the real part of
+\[
+          B^2 C^2-4AC^3-4B^3D-27A^2D^2+18ABCD .
+\]
+This nonzero holomorphic discriminant is invariant, since for a
+product of three linear forms it equals the product of the three
+squared pairwise coefficient determinants. Its real part is harmonic
+in the real eight-space by holomorphicity. Encode the resulting
+\(s\) real functions \(u_i\) by letters \((1\pm c u_i)/(2s)\)
+with \(c>0\) small enough for strict positivity. Separation and
+Theorem~\ref{geometry:metric} give exactly the stated quotient.
+The reached space is the whole invariant subspace by polynomial
+approximation in the separating functions.
+
+Let \(N\) be any competing smooth model, \(m=\dim N-4\).
+The recovered map \(N\to Z\) has the local submersion lifts of
+Lemma~\ref{excess:local}. They give a principal \(K\)-bundle
+\(B\to N\) with a \(K\)-equivariant submersion \(B\to S^7\).
+Here are the gluing details. On each open set with a lift \(s\)
+into a slice, use the local bundle with points \((u,k)\) mapped
+to \(ks(u)\). On overlaps two such sphere-valued lifts differ
+locally by a smooth \(K\)-valued function. Indeed express both near a
+common orbit in \(K\times_H V\) and lift through the finite covering
+\(K\times V\to K\times_H V\). Their \(V\)-parts differ by a single
+element of \(H\) by local uniqueness of the germs. Combining with
+the two \(K\)-parts gives the asserted smooth function. It is unique
+over the dense preimage of free orbits, hence unique everywhere.
+The cocycle condition follows in the same way. This glues the
+bundle, and the differential is onto because the slice derivative
+supplies transverse directions and \(K\) the orbit directions.
+
+The total space \(B\) is compact and connected. Its submersion to
+\(S^7\) is onto and a bundle by horizontal transport. Take its fiber
+\(F\) over \(x^3\). It is a closed \(m\)-manifold. The homotopy exact
+sequences of the two bundles
+\cite[Theorem~4.41 and Proposition~4.48]{floHatcher}, using
+\(\pi_1(S^7)=\pi_2(S^7)=0\) and \(K\simeq S^3\), show
+\[
+             F\ \text{connected},\qquad
+      \pi_1(F)\xrightarrow{\ \cong\ }\pi_1(B)
+                         \xrightarrow{\ \cong\ }\pi_1(N).
+\]
+The stabilizer \(C_3\) acts freely on \(F\) by the principal action
+on \(B\). The map \(F\to N\) factors through \(F/C_3\), so
+\(\pi_1(F)\) is a retract of \(\pi_1(F/C_3)\). The kernel of this
+retraction maps isomorphically to the covering group \(C_3\).
+It intersects \(\pi_1(F)\) trivially, and every element can be
+multiplied by the inverse of its retract without changing its image
+in \(C_3\). Thus \(\pi_1(F/C_3)\) contains an element of order three.
+No closed connected manifold of dimension at most two has such a
+fundamental group. For surfaces this follows from the classification,
+since only the real projective plane has nontrivial torsion in its
+fundamental group. Hence \(m\ge3\), with equality supplied by \(S^7\).
+
+\subsection{A grid from harmonic jets at one orbit}
+
+To apply Chapter~\ref{ch:implementation} we need a basis with four
+integer labels, bounded multiplicities and bounded changes under the
+measured polynomials. One label comes from a vanishing order.
+
+The antilinear map \((x,y)\mapsto(-\bar y,\bar x)\) commutes with
+\(K\) and squares to \(-1\). Its induced antiunitary map on cubics
+again squares to \(-1\). Thus the cubic space is a quaternionic
+two-space with a commuting \(R=Sp(1)\) action by right unit scalars.
+Consider the \(K\times R\) orbit \(Y\) of \(x^3\). Its tangent space
+is the real span of
+\[
+             ix^3,\quad x^2y,\quad ix^2y,\quad y^3,\quad iy^3 .
+\]
+Indeed the first three directions are supplied by \(K\) and the
+first and last two by \(R\). The orbit has codimension two in the
+sphere. Its connected stabilizer is a circle projecting nontrivially
+to \(R\), since the phase \(e^{3it}\) from the first diagonal torus
+can be canceled by a right phase.
+
+For the construction use complex spherical harmonics of degree
+\(l\) and energy \(E_l=l(l+6)\). Within their \(K\)-invariant part
+split by \(R\)-type \(a\). We use the Clebsch--Gordan rule
+for \(Sp(1)\simeq SU(2)\) \cite[Lecture~11]{geoFulton}.
+Its irreducible \(V_a\) has weights
+\(-a,-a+2,\ldots,a\) on a maximal circle, each once, and
+\(V_a\otimes V_c\) consists of the types from \(|a-c|\) through
+\(a+c\) in steps of two. This follows from the homogeneous polynomial
+models of the irreducibles and multiplication of their weight
+characters. The complexification of the real ambient space under
+\(R\) is a sum of standard representations, so \(a\le l\).
+
+In each \((l,a)\) block take the nested spaces of functions vanishing
+to order at least \(j\) normally along \(Y\). Split by orthogonal
+differences of consecutive spaces, preserving the \(R\)-action.
+No nonzero difference has \(j>2l\). Indeed vanishing of normal
+jets through order \(2l\) along the entire orbit kills the full
+\(2l\)-jet at \(x^3\), by tangential differentiation. On each great
+circle through that point the restriction is a trigonometric
+polynomial of degree at most \(l\), forced to vanish by this jet
+after multiplication by \(e^{ilt}\).
+
+On the difference of order \(j\) the leading jet is injective as a
+section along \(Y\) and is a homogeneous harmonic polynomial in the
+two normal variables. For \(j\ge2\) take the normal order \(j-2\)
+term of the Laplace eigen-equation in tubular coordinates. Only the
+normal Laplacian at the orbit contributes there. For \(j=0,1\)
+the assertion is automatic. The multiplicity of \(V_a\) in this
+difference is at most two. In fact evaluation of the leading jet
+at \(x^3\) is injective on the space of intertwining maps from
+\(V_a\) into the difference. Equivariance and \(K\)-invariance
+recover the section everywhere on the orbit. This evaluation lands
+in maps equivariant under the stabilizer circle. The input weights
+there remain distinct, since its projection to \(R\) is nontrivial.
+The normal harmonic output has dimension at most two.
+
+Add the right circle weight \(b\). Real conjugation pairs \(b\)
+with \(-b\) and preserves the other three spaces. Taking a real
+orthonormal basis at each folded weight therefore gives bounded
+multiplicity at the addresses
+\begin{equation}\label{excess:grid}
+                             (l,a,|b|,j).
+\end{equation}
+A polynomial multiplier of degree \(D\) changes \(l\) by at most
+\(D\) by degree and adjunction, \(a\) by at most \(D\) by the
+tensor rule, and \(b\) by at most \(D\) by the circle weights.
+Multiplication itself preserves vanishing to order at least \(j\).
+To project the product onto a target \((l',a')\), interpolate in
+the sphere Laplacian and the right Casimir, with eigenvalues
+\(-l'(l'+6)\) and \(-a'(a'+2)\) in the usual unit normalization.
+These commuting differential operators have order two, and on the
+product at most \(2D+1\) possible labels for each. The projection
+therefore costs differential order at most \(8D\). It can lower
+the vanishing order by at most \(8D\). Circle projection preserves
+the order since the orbit is invariant. Orthogonality thus excludes
+\(j'<j-8D\), and adjunction excludes \(j'>j+8D\).
+
+This proves the orthogonal grid property. The reached kernel is the
+round heat kernel averaged over \(K\) in one argument, continuous
+and strictly positive. The required spectral summability follows
+from the round kernel bound as in \eqref{implementation:kernel}.
+Theorems~\ref{implementation:directed} and
+\ref{implementation:reversible} now give the upper dimensions four
+and five with the stated likelihoods and schedules.
+
+\subsection{A short selector for the cubic law}
+
+It remains to prove sharpness using just one tick. We verify the
+three hypotheses of Proposition~\ref{selectors:transfer}, with
+growth exponent four. They concern only the reached space.
+
+Let \(P\) be round heat at the given tick and \(\mathcal C_j\) the
+span of columns from padded lists of cost at most \(j\) in
+Chapter~\ref{ch:selectors}. Write \(w_j=\dim\mathcal C_j\).
+A padded list has a positive wait at both ends and between readings.
+Its cost is the largest number of ticks in a term of the list.
+All columns are invariant spherical polynomials. The bounded changes
+of \(l\) put every \(A^*B1\), for lists of cost at most \(j\),
+in degrees \(O(j)\) and hence frequencies \(O(j)\).
+
+There are four measured real linear combinations with independent
+differentials on a regular patch of \(Z\). Otherwise the constant
+rank theorem near a point of maximal rank would contradict
+separation. After subtracting constants use these functions as
+coordinates \(u_1,\ldots,u_4\) centered there. Invariant polynomial
+functions have analytic germs in these coordinates. Indeed use a
+local analytic transverse disk in the sphere and the analytic inverse
+function theorem on the disk. A zero germ gives zero on the saturation
+of an open transverse patch and hence on the connected sphere.
+
+Order Taylor exponents by increasing total degree and then
+lexicographically. Echelon reduction in the finite-dimensional
+space \(\mathcal C_j\) gives \(w_j\) distinct initial exponents
+\(S\subset\mathbb N_0^4\). The space
+\(\mathcal C_j+\sum_i u_i\mathcal C_j\) has at least
+\(|S\cup\bigcup_i(S+e_i)|\) independent germs. By the discrete
+Loomis--Whitney inequality \cite{geoLW}, some projection deleting
+one coordinate has at least \(w_j^{3/4}\) distinct points.
+For a direct proof take a uniform random member of \(S\)
+and use the entropy chain rule on the four projections in the same
+coordinate order. Each full conditional entropy occurs three times
+with at most its original conditioning, so the sum of the four
+entropies is at least \(3\log w_j\). Each is at most the logarithm
+of the corresponding projection size. On each line of the chosen
+projection, the last exponent gives a new point under the unit
+shift. Since \(P\) is injective and taking the next padded step
+allows all these products,
+\[
+                  w_{j+1}\ge w_j+w_j^{3/4},\qquad
+                  w_j\ge c j^4 \quad(j\ge1).
+\]
+The last bound follows by taking fourth roots and using
+\((1+t)^{1/4}-1\ge 2^{-3/4}t/4\) for \(0\le t\le1\).
+
+We construct a padded list of cost \(O(\sqrt M)\) equal to the
+constant projector on degrees \(l\le M\) for all large integers \(M\).
+The real discriminant harmonic \(h\) shifts degree by one of
+\(-4,-2,0,2,4\), by parity, degree and adjunction. Its upward
+projection by four is injective on each harmonic space. Indeed
+the highest harmonic of the product of two nonzero homogeneous
+harmonics is nonzero. Otherwise the product would be divisible by
+the irreducible quadratic \(|x|^2\) in eight real variables, whereas
+harmonic decomposition forbids that divisibility for either factor.
+
+Put \(q=e^{-\tau}\) and \(b=\lceil\sqrt{2M}\rceil\).
+Use \(b\) successive multiplications by \(h\). For a degree path
+\(l_0,\ldots,l_b\) write
+\[
+              D_i=q^{E_{l_i}},\qquad R_i=D_i/D_{i-1}\quad(i\ge1).
+\]
+A positive power of \(D_i\) means that many real waits at vertex
+\(i\). We first specify a Laurent polynomial in these factors and
+then clear all denominators.
+
+Use the factors \(R_i-1\) for all \(1\le i\le b\).
+For each \(2\le i\le b\) use also the factors
+\begin{equation}\label{excess:filter}
+              R_i^a R_{i-1}^{-c}-q^{ac(a+c)}
+\end{equation}
+for every ordered pair \(a,c\in\{-4,-2,2,4\}\) except
+\((4,4),(-4,-4)\). When the actual consecutive shifts are \(a,c\),
+the exponent identity
+\[
+ a(E_{l+a+c}-E_{l+a})-c(E_{l+a}-E_l)=ac(a+c)
+\]
+kills the term. Thus only pure paths \(l_i=l_0+4\sigma i\),
+\(\sigma=\pm1\), can remain.
+
+The pure ascent from zero survives every factor. There
+\(R_i=q^{32i+8}\). For opposite signs the absolute value of
+\(a(32i+8)-c(32i-24)\) is at least \(40(|a|+|c|)\), larger than
+\(|ac(a+c)|\). For equal signs reverse both if necessary. For
+\((2,2)\) the exponents are \(64\) and \(16\), for \((4,2)\)
+they are \(64i+80\) and \(48\), and for \((2,4)\) they are
+\(112-64i\) and \(48\). None agree for integers \(i\ge2\).
+
+Each \(D_i\) appears in only a bounded number of factors of bounded
+Laurent degree. Multiply by \((\prod_{i=0}^b D_i)^C\) with fixed
+large \(C\) to leave every exponent at least one. Every monomial
+then costs the same \(C(b+1)\) ticks, since ratios have degree zero.
+Distribute another \(b\) waits among the vertices so that the sum
+of their indices is \(u\), for any \(0\le u\le b^2\), allowing
+repetitions. This is possible by division by \(b\). For inserted
+indices \(i_1,\ldots,i_b\) divide by the known scalar
+\(q^{16\sum_j i_j^2}\). On a surviving path the extra factor becomes
+\[
+                   q^{bE_{l_0}}\big(q^{8\sigma(l_0+3)}\big)^u .
+\]
+Combine these choices with the coefficients of the polynomial
+\[
+                  \prod_{l=1}^M(z-q^{8(l+3)})(z-q^{-8(l+3)}).
+\]
+Its degree is at most \(b^2\). The resulting padded list \(U_M\)
+annihilates every positive input degree through \(M\). At zero
+only the pure ascent can occur, its interpolation factor is nonzero,
+and the successive upward projections are injective.
+Thus \(U_M1\ne0\), and
+\[
+                 S_M=\frac{U_M^*U_M}{\|U_M1\|_2^2}
+\]
+is the desired list. In fact \(S_M1\) has degrees at most
+\(8b\le M\) for large \(M\), and by adjunction it is orthogonal to
+all nonconstant degrees in that window and has mean one.
+The cost is \(O(\sqrt M)\), with only positive waits.
+
+A frequency window through \(R\) is contained in degrees through
+\(\lceil R\rceil\). Proposition~\ref{selectors:transfer} therefore
+gives \(n\ge4\) under concentration and \(n\ge5\) under detailed
+balance alone. This completes Theorem~\ref{excess:cubic}. In this
+example the four grid coordinates come from harmonic degrees,
+weights and an order of vanishing. The smooth obstruction uses the
+fundamental group of a proposed fiber quotient. The two counts
+answer different realization questions.
+
+
+
+

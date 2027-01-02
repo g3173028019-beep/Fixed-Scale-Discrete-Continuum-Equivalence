@@ -1,0 +1,525 @@
+\chapter{The complexity of the geodesic flow}\label{ch:flow}
+
+Frequency data constrain the motion of actual states, even at
+positions where all measured gradients vanish. The distinction
+between the number of phases and the number of independently
+varying velocities is decisive here. Rotating the starting phase
+costs a bounded number of choices at fixed accuracy. A velocity
+which varies across an interval needs resolution of order $1/T$
+to predict motion for time $T$.
+
+\section{A count on the entire unit bundle}
+
+Assume the hypotheses of Theorem~\ref{actions:chart}. In particular
+these hold under full gradient rank at one point and finite $\beta$
+by Theorem~\ref{bridge:main}. Write $Y$ for the compact cover,
+$\mathcal G$ for the finite group and $SY$ for the unit cotangent
+bundle, identified with the unit tangent bundle by the metric.
+Use $SM$ downstairs. For either bundle take a compatible distance
+$d_0$, and let $N(T,\epsilon)$ be the least number of sets of
+diameter at most $\epsilon$ for
+\[
+ d_T(w,w')=\max_{0\le t\le T} d_0(G^t w,G^t w')
+\]
+needed to cover the bundle. Fixed changes of compatible distance
+only change the accuracy in these comparisons by uniform continuity.
+
+\begin{theorem}[Polynomial orbit count]\label{flow:main}
+On both $SY$ and $SM$, for each sufficiently small fixed
+$\epsilon>0$,
+\begin{equation}\label{flow:count}
+ N(T,\epsilon)\asymp_\epsilon (1+T)^r,\qquad
+             r=\operatorname{rank} S-1 .
+\end{equation}
+The matrix $S$ is from Theorem~\ref{actions:chart}. The same
+$r$ is the generic differential rank of the distinct active
+frequencies of the original measured tuple at unit speed.
+In particular the geodesic flow has zero topological entropy.
+Every orbit closure, including one lying entirely over singular
+positions, is topologically conjugate to a translation flow on
+a torus with dense orbits.
+\end{theorem}
+
+The proof needs uniform control as the regular formulas approach
+singularities. First we control the derivatives of the frequencies
+at simple roots, with no lower bound on their gaps. Then one
+bounded angular direction will control all the phases.
+
+\section{Uniform control through collisions}
+
+Retain $U,b,A,k,\lambda,C_\ell$ and the detecting scalar $f$ of
+\eqref{actions:signal}. In this chapter put $a=\det A$.
+Call a state regular when $a>0$ at its position and the leading
+$k$-row Hankel determinant for $f$ is nonzero. These conditions
+hold on a dense open subset of $SY$, since they do on the
+cotangent bundle and are preserved by positive dilation.
+
+\begin{lemma}\label{flow:root}
+The monic polynomial with the $k$ frequency labels as roots on
+the regular set has analytic coefficients on the entire
+cotangent bundle. Its roots are real. On the regular unit states
+the $\lambda_\ell$ and their full cotangent differentials are
+uniformly bounded in smooth norms.
+\end{lemma}
+
+\begin{proof}
+Put $s_j=i^{-j}X_H^j f$. Apply the shift-module argument of
+Lemma~\ref{actions:pencil} to the analytic germs of the $s_j$ at
+an arbitrary state, now using the ring of complex convergent power
+series in the local real coordinates. The leading minor is nonzero
+as a germ by connected analytic continuation, even at a zero of
+that minor. Every larger minor is identically zero. Thus the
+first $k$ entries embed the module of shifted columns into a
+free module of rank $k$. The germ ring is Noetherian and
+integrally closed. For the first fact, Weierstrass division by
+one nonzero element of an ideal, regular in the last coordinate,
+reduces generation modulo that element to a submodule of a
+finite free module in one fewer variable. Induct on the number
+of variables. For the second, an integral fraction is locally
+bounded off its denominator by the monic root bound. Complexify
+the coordinates and take a small circle in the last variable
+avoiding the denominator zeros, first at the center of the other
+variables and then nearby. The removable singularity theorem
+on the slices and Cauchy's integral on that circle give a
+holomorphic extension.
+
+As in the pencil proof, the shift preserves the finitely generated
+module, so its characteristic coefficients on the fraction-field
+span are integral and hence analytic. They agree on the dense
+simple locus with the coefficients of $\prod_\ell(X-\lambda_\ell)$.
+This gives one polynomial everywhere. Its roots stay real by
+continuity and are bounded on compact speed shells.
+
+Here is the derivative estimate used at a collision. Consider a
+monic real-rooted polynomial of degree $n$ with coefficients of
+bounded $C^n$ norm on a fixed real interval about zero. We show
+by induction that each simple root at zero has bounded derivative
+there, with the bound depending only on $n$, the interval and the
+norm bound. Degree one is immediate. Subtract the mean root,
+whose derivative is bounded. For the centered roots $\rho_j(t)$
+write $a_l(t)$ for the coefficient of degree $n-l$. Then
+\[
+           B(t)=-2a_2(t)=\sum_j \rho_j(t)^2\ge0 .
+\]
+Set $b_0=\sqrt{B(0)}$. We can suppose $b_0>0$ since otherwise
+there is no simple root. It is bounded above. Taylor's inequality
+at $\pm c b_0$, with fixed small $c>0$ inside the interval,
+gives $|B'(0)|\le C b_0$ by nonnegativity and the bound on $B''$.
+Consequently $B(t)\le C' b_0^2$ for $|t|\le c b_0$.
+
+Scale $t=b_0 u$ and the root variable by $b_0$. The coefficients
+$a_l(b_0u)/b_0^l$ are bounded on $[-c,c]$ by the root estimate.
+Their $n$-th derivatives are bounded as well, by the factor
+$b_0^{n-l}$. The intermediate derivatives are uniformly bounded
+by Taylor expansion at zero to order $n-1$ and interpolation at
+$n$ fixed distinct nodes, followed by Taylor's formula for each
+derivative. The scaled polynomials at zero range in a compact
+family of centered real-rooted polynomials with sum of squared
+roots one. Each splits into two coprime monic factors of smaller
+positive degrees. This splitting is analytic on a coefficient
+neighborhood by the inverse function theorem. Indeed the
+differential of multiplication sends $(U,V)$ to $UQ+PV$ at
+$(P,Q)$ and is invertible by coprimality and the degree bounds.
+By a finite covering with smaller such neighborhoods and the
+uniform first derivative bound, each scaled curve stays in one
+splitting chart on an interval of common positive size about zero.
+The factor coefficients there have uniformly bounded $C^n$ norms
+and the factors remain real-rooted. Induction bounds the simple
+root derivatives. Undoing both scales leaves the derivative
+unchanged.
+
+Apply this estimate on coordinate lines in finitely many charts
+with a fixed interior margin covering the unit bundle. Analyticity
+provides the coefficient bounds throughout a compact annulus.
+This controls the derivatives in all directions, including speed.
+\end{proof}
+
+\section{One velocity space for the regular states}
+
+Use the ambient phase space $E\subset\mathbb R^k$ and moments
+$\mathcal I$ of Lemma~\ref{actions:lift}. Fix one regular patch.
+By Proposition~\ref{actions:quadratic} and
+\eqref{actions:moment}, there is a real symmetric matrix $S_E$,
+extended by zero on $E^\perp$, with
+\[
+               \lambda=S_E\mathcal I,\qquad
+               2H=\mathcal I^t S_E\mathcal I .
+\]
+It has the same rank as $S$ by the change of lattice basis in
+\eqref{actions:lattice}.
+
+\begin{lemma}\label{flow:common}
+On every regular patch the labels can be permuted so the same
+$E,S_E$ work. Along the geodesic of a regular start this choice
+continues to work at every regular return, using the original
+labels. For every fixed $b'\in W=\operatorname{ran} S_E$, the
+local infinitesimal phase field $U_{b'}$ with these labels is
+uniformly bounded at the regular unit states.
+\end{lemma}
+
+\begin{proof}
+Write $\dot b=X_H b$ and define the real array
+\[
+ d_\ell=\operatorname{Re}
+     \left(i\,\dot b^t\operatorname{adj}(A) C_\ell^b\right).
+\]
+The moment formula of Chapter~\ref{ch:actions} gives
+$a\mathcal I=\Pi_E d$, where $\Pi_E$ denotes orthogonal projection.
+In particular $a\lambda=S_E d$ on the chosen patch. The entries
+of $d$ are rational in the real root labels with analytic jet
+coefficients, by Vandermonde inversion. Permuting the labels
+permutes these entries. Form the symmetric expression
+\[
+         \prod_{\sigma\in\mathfrak S_k}
+                   |a\,\sigma\lambda-S_E\sigma d|^2 .
+\]
+Multiplication by a sufficiently high power of the squared
+Vandermonde clears all denominators. The resulting symmetric
+polynomial extends analytically by Lemma~\ref{flow:root}. It
+vanishes on one patch, hence everywhere. On any connected
+regular patch one factor therefore vanishes identically. With
+that labeling the velocities lie in $E$, a rational subspace.
+Their smallest rational subspace has dimension $s$ by the
+relation argument in Chapter~\ref{ch:actions}, hence is $E$.
+Thus the moment formula there gives $\lambda=S_E\mathcal I$,
+and $2H=\mathcal I^t\lambda$ follows from
+$\alpha(X_H)=2H$.
+
+Under geodesic time the labels are fixed and the amplitudes
+acquire the factors $e^{it\lambda_\ell}$. The cleared identity
+$a\lambda=S_E d$ is analytic in time and holds for small time,
+so it persists for every time. This applies to all nearby starts
+as well. At a regular return it therefore holds as a local identity
+with the transported labels. Finally write $b'=S_E v$. The
+Hamiltonian of its local phase field is
+\[
+                  (b')^t\mathcal I=v^t\lambda .
+\]
+The bound follows from Lemma~\ref{flow:root} and smoothness of
+the inverse symplectic form on the compact shell.
+\end{proof}
+
+Let $S_E^\dagger$ be the inverse on $W$ extended by zero on
+$W^\perp$. All regular unit velocities belong to a bounded part
+of the quadric
+\begin{equation}\label{flow:quadric}
+              \lambda\in W,\qquad
+              \lambda^t S_E^\dagger\lambda=1 .
+\end{equation}
+It is smooth of dimension $r$, since its gradient never vanishes
+there. A bounded part can be covered by $O(\delta^{-r})$ balls of
+radius $\delta$ for $0<\delta\le1$, by finitely many graph charts
+on a compact part. Conversely the differential of $\lambda$ on
+the unit shell has rank $r$. Indeed $d\mathcal I$ is onto $E$,
+and on that shell its image is $E\cap\lambda^\perp$ by
+\eqref{actions:moment}. This hyperplane contains the kernel of
+$S_E$ in $E$, giving the asserted rank.
+
+On a common regular patch the measured frequency list is a
+sublist of $\lambda$. Each $\lambda_\ell$ in turn belongs to a
+fixed finite list of integer combinations of measured frequencies,
+by the gradient bracket calculation in Chapter~\ref{ch:actions}.
+On a connected simple patch one such combination agrees identically
+with the given label, by analyticity and the finite product of
+the differences. The two lists thus have the same differential
+rank at unit speed.
+
+\section{Phase maps at a common accuracy}
+
+Put $\mathbb T_E=E/(2\pi(E\cap\mathbb Z^k))$. Call a regular
+start generic if $t\lambda(w)$ is dense in this torus with the
+labeling of Lemma~\ref{flow:common}. Such starts are dense on the
+unit bundle, by the analytic relation test of
+Chapter~\ref{ch:actions} and homogeneity. A relation valid on a
+relatively open unit patch would be valid on its open speed cone.
+
+\begin{lemma}[A fixed finite lift]\label{flow:lift}
+For $m=|\mathcal G|!$ and every generic $w\in SY$ there is an
+analytic map $R_w:\mathbb T_E\to SY$ satisfying
+\begin{align}
+ R_w(0)&=w,\qquad
+ G^t R_w(\varphi)=R_w(\varphi+t\lambda(w)/m),\label{flow:rotation}\\
+ U(\pi_Y R_w(\varphi))
+     &=\sum_\ell C_\ell(w)e^{im\varphi_\ell}.\label{flow:lifted}
+\end{align}
+For each fixed $b'\in W$ the derivatives of $R_w$ in direction
+$b'$ are bounded uniformly over all these starts and angles.
+\end{lemma}
+
+\begin{proof}
+For each phase $\psi\in\mathbb T_E$, compactness and the dense
+line give a limiting state whose entire $U$-signal is
+\[
+             \sum_\ell C_\ell(w)e^{i\psi_\ell+it\lambda_\ell(w)} .
+\]
+Its $a$ component is nonzero at some time. Indeed this component
+is nonzero at the initial phase of $w$ and the shifted line is
+dense too. At such a time the signal determines the position
+orbit by Proposition~\ref{regular:tuple}, and $\dot b$ determines
+the momentum after identifying the positions. Thus all states
+with the displayed signal form one $\mathcal G$-orbit. Its
+stabilizers are trivial at that time by
+Theorem~\ref{regular:cover}, hence also at the initial time by
+equivariance. The resulting map of $\psi$ to $SY/\mathcal G$
+is continuous by compactness and uniqueness of the orbit.
+
+Over this free locus the quotient projection is a finite covering.
+Precomposing the phase map by $\varphi\mapsto m\varphi$ gives
+a lift $R_w$ taking zero to $w$. Indeed every loop in the
+phase torus now induces the $m$-th power of its permutation of
+the sheets, hence the identity. Path lifting thus gives a
+well-defined continuous lift. Locally at any phase choose a
+time when $a>0$ there, invert $(b,\dot b)$ on the sheet selected
+by continuity at that time, then flow back. This formula proves
+analyticity. It also proves \eqref{flow:lifted}. Both sides of
+\eqref{flow:rotation} project onto the same orbit and agree at
+time zero, so equality follows by path lifting.
+
+At a phase $t\lambda(w)/m$ where $a>0$, the state is regular
+since time translation preserves the full detected frequency list.
+The local derivative of the lift along $b'$ is $m U_{b'}$ there,
+by the $(b,\dot b)$ inversion of Lemma~\ref{actions:lift}.
+Use Lemma~\ref{flow:common} at these returns. Their phases are
+dense, since $a$ is analytic in time and positive at time zero.
+Continuity of the derivative for each map extends the same
+uniform bound to every angle.
+\end{proof}
+
+\begin{lemma}[Equicontinuity]\label{flow:uniform}
+The maps $R_w$ of Lemma~\ref{flow:lift} are equicontinuous in
+all angular directions.
+\end{lemma}
+
+\begin{proof}
+Fix one $b'\in W$ generating a dense line in $\mathbb T_E$, for
+instance the velocity of one generic start. It is held fixed
+while $w$ varies. Let $h$ be any real finite invariant spectral
+sum on $Y$. By Proposition~\ref{regular:denominator} and
+Theorem~\ref{regular:cover} there are an integer $j\ge0$ and
+$P\in\mathcal A$ with $a^j h=P$. The identity holds everywhere
+by continuity. After pullback by $\pi_Y R_w$ both $a^j$ and $P$
+are trigonometric polynomials on $\mathbb T_E$ with support in
+fixed finite character lists independent of $w$. This follows for
+$a^j$ from \eqref{flow:lifted}. For $P$, the gradient calculation
+gives a finite sum of integer combinations of the labels along
+the dense time line, with combinations taken from a fixed list
+for the expression $P$. Its time polynomial factors disappear
+by boundedness. Substitute the characters with the same
+combinations of $m\varphi_\ell$ and extend by continuity.
+
+Divide both polynomials by the coefficient norm of the first,
+which is nonzero since $a(w)>0$ at the starting position. After
+identifying equal characters, use the Euclidean coefficient norm,
+equal to the $L^2$ norm for Haar probability. Denote the normalized
+polynomials by $B_w,P_w$, and put $h_w=h\circ\pi_Y R_w$. Then
+\[
+       P_w=B_w h_w,\qquad
+       \|B_w\|_2=1,\qquad \|P_w\|_2\le\|h\|_\infty .
+\]
+Both polynomial families have uniformly bounded first derivatives
+by their fixed supports. For each $\delta>0$ we claim
+\begin{equation}\label{flow:den}
+     \inf_{w,\varphi}\ \max_{|t|\le\delta}
+             |B_w(\varphi+t b')|>0 .
+\end{equation}
+Otherwise compactness of the coefficient sphere and of the torus
+gives a limiting polynomial of norm one vanishing on a line
+segment. Analyticity on the line and density would make it zero
+everywhere.
+
+For nearby angles $\varphi,\psi$ translate both by the same
+$t b'$ supplied by \eqref{flow:den} for $\varphi$. Subtraction
+of the two identities $P_w=B_w h_w$ at the translated angles
+bounds the difference of the translated readings by
+$C_{h,\delta}\operatorname{dist}(\varphi,\psi)$. Only the
+denominator at the first angle is needed. Undo the translations
+using the directional derivative bound of Lemma~\ref{flow:lift}
+and smoothness of $h$. This gives
+\[
+ |h_w(\varphi)-h_w(\psi)|\le
+       C_h\delta+C_{h,\delta}\operatorname{dist}(\varphi,\psi) .
+\]
+First choose $\delta$, then the angular tolerance. Thus the entire
+family of readings for each $h$ is equicontinuous.
+
+The $h$ separate all position orbits, including singular ones,
+by Chapter~\ref{ch:regular}. Consequently the position maps are
+equicontinuous modulo $\mathcal G$. Otherwise take two sequences
+of increasingly close angles with quotient positions a fixed
+distance apart. Compactness gives distinct limiting orbits which
+agree on every $h$. To pass to actual positions, join two close
+angles by a short arc. Its image in the quotient stays within
+any prescribed $\eta>0$ of the initial quotient position if the
+arc is sufficiently short. Here the quotient distance is the
+minimum distance over the finite group. The connected position
+image upstairs lies in a union of at most $|\mathcal G|$ balls
+of radius $\eta$ about the translates of the initial position.
+It thus has diameter at most $2|\mathcal G|\eta$ by chaining
+intersecting balls.
+
+Apply this result also at phases translated by $\tau\lambda(w)/m$
+for one fixed $0<\tau<\operatorname{inj}(Y)$. The two positions
+at times zero and $\tau$ determine the state by the unique short
+geodesic, with uniformly continuous inverse on the compact image.
+This proves equicontinuity on $SY$.
+\end{proof}
+
+\section{Counting and taking singular limits}
+
+\begin{proof}[Proof of Theorem~\ref{flow:main}]
+By Lemma~\ref{flow:uniform} and compactness of $SY$, the family
+$R_w$ has a finite uniform net at each fixed tolerance, by
+Arzel\`a--Ascoli. Use a net of radius $\epsilon/8$ and choose
+an angular tolerance $\delta>0$ giving image distances less than
+$\epsilon/4$ for every map. Cover the velocities by balls of
+radius $m\delta/(4(1+T))$ on \eqref{flow:quadric}. If two
+generic states are assigned to the same map and velocity cells,
+their phases in \eqref{flow:rotation} remain within $\delta$
+for $0\le t\le T$. Their $d_T$ distance is thus at most
+$\epsilon/2$. The number of cells is $O_\epsilon((1+T)^r)$.
+At this fixed finite horizon $d_T$ is continuous in both states.
+The closures of the finitely many cells cover all of $SY$ by
+density, giving the same upper bound without any regularity
+restriction on a trajectory. Projection and uniform continuity
+give the upper bound on $SM$.
+
+For the lower bound choose a small regular unit patch downstairs
+with a common simple measured frequency list $\mu_1,\ldots,\mu_l$.
+If $r>0$, some $r$ of these frequencies have image containing
+an $r$-dimensional box, by the rank calculation. Shrink around
+a rank witness and choose a scalar combination of the measured
+functions detecting all $l$ frequencies there. On the smaller
+patch the frequencies stay in disjoint separated intervals and
+the amplitudes have absolute values between $c_0>0$ and $C_0$.
+The image can still be taken to contain a box.
+
+For a signal $F_w$ of this scalar combination test the difference
+of two signals against $e^{-it\mu_j(w)}$ on $[0,T]$, dividing
+the integral by $T$. The $j$-th term of $F_w$ contributes its
+amplitude, and all terms with other indices contribute in total
+$O(1/T)$ by separation. The $j$-th term of $F_{w'}$ contributes
+at most
+\[
+           \frac{2C_0}{T|\mu_j(w)-\mu_j(w')|}
+\]
+when the two frequencies differ. For small fixed $\epsilon$ a
+$d_T$-diameter of $\epsilon$ forces the two signals to differ
+uniformly by less than $c_0/3$. Thus for all sufficiently large
+$T$ the frequency differences are at most $C/T$ for every
+index. Covering the box requires at least $c T^r$ sets by
+volume. The argument applies also on a lift of the patch. For
+$r=0$ the lower bound is immediate. This proves
+\eqref{flow:count} and gives zero entropy by taking
+$T^{-1}\log N(T,\epsilon)$ and then decreasing $\epsilon$.
+
+Finally approximate any state by generic $w_n$. Pass to a
+subsequence with $R_{w_n}$ converging uniformly to a continuous
+map $R$ and $\lambda(w_n)/m$ converging to $\omega$. For every
+real $t$, \eqref{flow:rotation} gives
+\[
+             G^t R(\varphi)=R(\varphi+t\omega) .
+\]
+The closure $K$ of the line $t\omega$ is a subtorus. The image
+$R(K)$ is the entire orbit closure of $R(0)$. If two points of
+$K$ have the same image, their translates by every $t\omega$
+do too, hence so do their translates by every element of $K$.
+The fibers are exactly the cosets of the closed subgroup of
+periods of $R|_K$. The quotient of a torus by a closed subgroup
+is a torus, and the induced continuous bijection onto the orbit
+closure is a homeomorphism by compactness. Composing $R$ with
+projection to $SM$ gives the same conclusion there.
+\end{proof}
+
+In particular each state is recurrent. Two distinct states cannot
+even approach each other along a sequence of common times. Indeed
+represent both orbits by torus translations as above. If their
+images approach each other, take a convergent subsequence of the
+pairs of phases. The two limiting images agree. They still agree
+after any common time translation, including the negatives of
+the selected times. Those translations of the limiting phases
+converge to the two initial phases, forcing equal initial states.
+
+\begin{remark}[Variable horizons]
+The same power $r$ holds if covers may use different horizons.
+More precisely, for fixed small $\epsilon$ give each member of a
+countable cover a horizon $T_i\ge T_0$ and require its
+$d_{T_i}$-diameter to be at most $\epsilon$. The critical
+nonnegative exponent for the infimum of $\sum_i T_i^{-p}$ to
+vanish as $T_0\to\infty$ is $r$. For $p>r$ use the fixed-horizon
+upper bound. The measured frequency box gives
+$\sum_i T_i^{-r}\ge c>0$ by the same volume estimate, with
+outer volume if necessary. This also shows why a singular subset
+cannot increase the fixed-horizon exponent obtained on regular
+patches.
+\end{remark}
+
+\section{What an unobserved factor can contain}
+
+The round sphere with ambient coordinates has one phase and one
+speed at unit energy. Its orbit count is bounded at fixed accuracy.
+On a flat $d$-torus with the sine and cosine of every coordinate,
+the measured frequencies include all components of velocity, up
+to local choices of sign. The unit velocity ellipsoid has
+dimension $d-1$, so the exponent is $d-1$. These examples have
+full gradient rank. In the flat case the growth comes from the
+choice of velocity although each individual orbit is a translation.
+
+\begin{example}[One heat record, two geodesic entropies]\label{flow:hidden}
+Take the square four-torus of Corollary~\ref{scope:torus}, with
+period $2\pi$ in each coordinate. Its full first band gives
+$N(T,\epsilon)\asymp_\epsilon(1+T)^3$. Now retain only the unit
+and $f=\sqrt{2}\cos x_1$. Replace the last two circles by a closed
+hyperbolic surface $\Sigma$ of curvature $-1$. The two spaces are
+\[
+                   M_0=\mathbb T^4,\qquad
+                   M_1=\mathbb T^2\times\Sigma .
+\]
+For instance, identify opposite sides of a regular hyperbolic
+octagon of angles $\pi/4$ to obtain a genus two surface.
+Use the product metrics and probability volumes. In either space
+multiplication by $f$ preserves functions of $x_1$ and heat acts
+on them as circle heat. Starting at the unit, every stationary
+heat word therefore equals the same word on the first circle.
+There the gradient rank is full somewhere, differential words
+have finite Fourier support and measured geodesic signals are
+trigonometric. By Theorem~\ref{classification:main} the two
+tables share a directed placement on a line at prescribed positive
+spacing, throughout any compact positive time interval. On $M_0$
+and $M_1$ the observed gradient rank is only one.
+
+The flat geodesic flow has zero entropy as just seen, regardless
+of which functions are measured. The product contains the unit
+geodesic flow of $\Sigma$ at a fixed torus position. For a direct
+lower bound start geodesics at a single point of $\Sigma$ with
+directions spaced by at least $C e^{-T}$ in angle, taking
+$\gtrsim_C e^T$ directions for large $T$. If two trajectories
+stay within a fixed $\epsilon<\operatorname{inj}(\Sigma)$ in
+position for the entire interval, their lifts to the hyperbolic
+plane from the same initial lift also stay within $\epsilon$.
+Indeed the unique close lift varies continuously from time zero.
+For the angle $\gamma\in[0,\pi]$ between the initial directions,
+the hyperbolic cosine law gives the final lifted distance $D_T$
+by
+\[
+              \sinh(D_T/2)=\sinh T\,\sin(\gamma/2) .
+\]
+For $C$ sufficiently large this contradicts $D_T\le\epsilon$.
+Thus the second flow has positive entropy.
+
+What dynamics can the common table still determine? At a fixed
+heat tick $t$ form the binary experiment~\eqref{histories:experiment}
+with this $f$. Every probability of a finite sign record agrees
+on $M_0$ and $M_1$, by expanding the product. Hence all finite-past
+forecasts agree. The reached space on each side consists of cosine
+series in $x_1$, since multiplying by $\cos x_1$ generates successive
+cosines and heat preserves them. The first two nonconstant heat
+eigenvalues there are $e^{-t}$ and $e^{-4t}$.
+For $t\ge\log 2$ and sufficiently small positive signal strength,
+Theorems~\ref{histories:cantor} and~\ref{histories:dim} give both
+spaces the same Cantor set of limiting forecasts and the same law
+of strictly smaller dimension on it. Deleting the newest sign has
+topological entropy $\log 2$ in either case.
+This entropy belongs to a map on predictions. The geodesic
+entropy distinguishes the two underlying manifolds even though
+the predictions coincide.
+\end{example}

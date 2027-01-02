@@ -1,0 +1,304 @@
+\chapter{From a rank count to signals on geodesics}\label{ch:bridge}
+
+On a flat torus a character restricted to a geodesic has one
+frequency. Multiplying by that character shifts each Fourier
+index by one fixed vector. What survives of this connection on a
+closed manifold with no given Fourier coordinates?
+
+The rank bound from a spatial cut gives \(\beta<\infty\) in
+\eqref{question:beta}. With full gradient rank at one point, this
+forces every measured geodesic signal to have finitely many frequencies.
+Chapters~\ref{ch:regular}--\ref{ch:shifts} then reconstruct coordinates
+in which multiplication again has finitely many shifts.
+
+\section{Three forms of a finite-frequency condition}
+
+Use the notation of Chapter~\ref{ch:words} with a smooth list.
+A \emph{differential word} is a finite product of \(L\) and the
+measured multiplications, applied to \(1\). Spectral closure means
+that each such word belongs to a finite sum of energy spaces.
+Finiteness is individual, with no prescribed uniform cutoff.
+
+\begin{lemma}\label{bridge:closure}
+Spectral closure holds precisely when each \(M_iH_\lambda\) uses
+finitely many energies. In that case the linear span of the
+differential words is the algebraic sum of the reached energy spaces.
+Each member of \(\mathcal A\) preserves this sum by multiplication.
+\end{lemma}
+\begin{proof}
+Under closure the projection of a word onto an energy is given by
+polynomial interpolation in \(L\) on its support. The word span
+is thus invariant under spectral projections and heat on each
+individual vector. Its closure is the reached space, since it
+contains the unit and is invariant under measured multiplications
+and heat, while \(L\) preserves smooth reached vectors. Projection
+onto a finite-dimensional \(H_\lambda\) gives a dense subspace
+there, hence the whole space. Finitely many basis vectors suffice
+for each image. The converse follows by induction starting at the
+constant. Formula~\eqref{words:double} proves the final assertion.
+\end{proof}
+
+Let \(G^t\) denote geodesic flow on the cotangent bundle with
+Hamiltonian \(H(x,\xi)=|\xi|_x^2/2\), and \(p\) its base
+projection. Write \(Z\) for its vector field. A geodesic signal is
+\(t\mapsto f(pG^t(x,\xi))\). At each point of the bundle define
+\[
+   \mathcal W_j(f)=\det\big[Z^{r+l}(f\circ p)\big]_{0\le r,l<j}.
+\]
+The entries are homogeneous polynomials of degree \(r+l\) in
+the fiber variable. This follows by applying the geodesic vector
+field, which is linear in velocity on the base derivatives and
+quadratic on the fiber derivatives.
+
+\begin{theorem}[Spectral sparsity implies geodesic trigonometry]
+\label{bridge:main}
+Assume full gradient rank at one point. If \(\beta<\infty\), then
+spectral closure holds and each measured signal is a finite
+trigonometric sum on almost every unit geodesic for Liouville
+measure. For any smooth function \(f\) on \(M\), the following
+three conditions are equivalent.
+\begin{enumerate}
+\item Its signals are finite trigonometric sums on almost every unit
+geodesic.
+\item There is a common bound \(k\) on the number of terms, valid on
+every affinely parametrized geodesic.
+\item For some \(k\ge1\) the polynomial identity
+\(\mathcal W_{k+1}(f)=0\) holds everywhere on the cotangent bundle.
+\end{enumerate}
+If these hold for the original list, they hold for every member
+of \(\mathcal A\), with the bound allowed to depend on the member.
+\end{theorem}
+
+There are two different finiteness assertions here. Spectral closure
+is about repeated operations of a Laplacian and multiplications.
+Signal rank concerns all translates of a function on an individual
+trajectory. A bound on the ranks of blocks between whole eigenspaces
+will connect them, without choosing a basis within an eigenspace.
+
+\section{A matrix with arbitrarily many times}
+
+Corollary~\ref{cuts:average} and Lemma~\ref{bridge:closure} give
+spectral closure. By the Weyl upper bound in Theorem~\ref{words:growth}
+there are \(R_l\to\infty\) with \(B(R_l)\le C R_l^d\).
+Suppress the letter index of one \(f=f_i\). On the complexification
+choose any real list \(t_1,\ldots,t_m\) and set
+\[
+ T_s(h)=e^{ishL/2}M_f e^{-ishL/2},\quad
+ Q_h=[T_{t_j+t_k}(h)]_{j,k=1}^m,\quad
+ F_h=\mathbf1_{[0,E/h^2]}(L)|_{\mathcal H}.
+\]
+For a fixed pair of energies \((\mu,\lambda)\) the corresponding
+block of \(Q_h\) is \(E_\mu M_fE_\lambda\) tensored with the matrix
+\([w_j w_k]\), \(w_j=e^{it_j h(\mu-\lambda)/2}\). The scalar
+matrix has rank one, regardless of \(m\). Consequently
+\begin{equation}\label{bridge:rank}
+ \operatorname{rank}(Q_h F_h^{\oplus m})\le B(\sqrt E/h)
+       \le C E^{d/2}h^{-d}\qquad(h=\sqrt E/R_l).
+\end{equation}
+The list costs no factor of \(m\). The auxiliary oscillatory
+operators are tools on the reconstructed continuum. No complex
+times are used as observation settings.
+
+\section{Packets in a coordinate patch}
+
+Choose the \(d\) expressions \(u\) of Theorem~\ref{words:growth},
+with determinant \(A\). On a selected inverse sheet \(x=x(y)\),
+\(y=u(x)\), take a box \(U\) with closure in the sheet and a smooth
+cutoff \(\chi(u,A)\) equal to one there and supported where
+\(A\ge\eta>0\). There are finitely many inverse charts covering the
+support. For any bounded frequency box \(V\) choose \(E\) larger
+by at least one than \(|\sum_r\xi_r\,du_r|^2\) on \emph{every}
+active sheet for \(\xi\in\overline V\).
+
+Set \(b=\sqrt h\). Use disjoint \(y\)-cubes with lower corners
+\(y_\nu\) from the mesh of side \(b\) inside \(U\), and all
+\(\xi_k=2\pi b k\) in \(V\), \(k\in\mathbb Z^d\). For a fixed
+nonzero smooth bump \(\psi\) supported in the open unit cube take
+\[
+ w_{\nu k}=\chi(u,A)b^{-d/2}
+     \psi\big((u-y_\nu)/b\big)\exp\big(i\xi_k\cdot(u-y_\nu)/h\big).
+\]
+They belong to \(\mathcal H\) by Proposition~\ref{words:algebra}.
+Their norms on the chosen sheet have a common positive lower bound.
+The family is Bessel, meaning
+\(\sum_{\nu,k}|\langle w_{\nu k},v\rangle|^2\le C\|v\|^2\).
+In one chart this follows by disjointness in \(\nu\) and Parseval
+on the scaled cube, since the oscillations become \(e^{2\pi i k\cdot z}\)
+there. Bounded Jacobians and a finite partition of unity suffice
+for the whole family.
+
+Write \(R_U\) for restriction to the selected sheet over a slightly
+larger box. Define the numerical matrix
+\[
+ C(y,\xi)_{jl}=
+ f\left(pG^{t_j+t_l}\left(x(y),\sum_r\xi_r\,du_r(x(y))\right)\right).
+\]
+For the fixed list of times and every unit vector \(v\in\mathbb C^m\),
+uniformly over the mesh, one has
+\begin{equation}\label{bridge:test}
+ \left\|R_UQ_h F_h^{\oplus m}(w_{\nu k}\otimes v)
+      -R_U w_{\nu k}\otimes C(y_\nu,\xi_k)v\right\|=o(1).
+\end{equation}
+
+Here are the analytic details. On each partition piece
+\((hD_{y_r}-\xi_{k,r})w_{\nu k}=O(b)\) in norm, \(D=-i\partial\),
+and multiplication by \(y_r-y_{\nu,r}\) has the same bound.
+The statements persist with any fixed number of scaled derivatives.
+In coordinates \(h^2 L\) therefore acts on that piece to \(O(b)\)
+like its scalar principal symbol at the corresponding center.
+The spectral theorem and the fixed gap to \(E\) bound the norm of
+the discarded frequencies by \(O(b)\) there. Sum over the pieces
+before restricting to \(\mathcal H\). The whole packet is reached,
+although the individual pieces need not be.
+
+We use the fixed-time Egorov formula for the Laplacian on a closed
+manifold \cite[Theorem~4.2.3(iv), with \(\kappa=0\)]{spAnantharaman}.
+For a smooth symbol \(a\) with compact momentum support,
+conjugation of its quantization by
+\(e^{ishL/2}\) on the left and its inverse on the right has principal
+symbol \(a\circ G^s\), with \(O_s(h)\) operator-norm remainder.
+This form follows by differentiating the
+conjugation with the reverse transported symbol, using the first
+commutator formula with \(h^2 L/2\) and integrating the \(O(h)\)
+error on a bounded time interval. Insert smooth spectral cutoffs of
+\(h^2L\) equal to one around the chosen energies and supported
+slightly farther out. Their principal symbols are the same cutoffs
+of \(|\xi|_g^2\) by functional calculus
+\cite[Theorem~14.9]{spZworski}. They commute with the evolution, and removing
+the outer cutoff after multiplication by \(f\) costs \(o(1)\) by
+the disjoint symbol supports of the inner and discarded regions.
+For a compact smooth symbol its quantization on a packet differs
+from its central value times the packet by \(O(b)\). Taylor expand
+in position and momentum, commuting each linear factor to the right
+at cost \(O(h)\), and use the norm bounds just proved. A larger
+momentum cutoff can be removed by the same localization estimate.
+This gives \eqref{bridge:test} on summing the pieces. Centers on
+other active sheets stay away from the restricted patch by compactness
+and local invertibility, after shrinking \(U\) if necessary.
+
+\section{The integral of the numerical rank}
+
+Let \(\Pi_h\) project onto the range after restriction in
+\eqref{bridge:test}. For each mesh point choose orthonormal left
+singular vectors for the singular values of \(C\) greater than
+\(\delta>0\). Tensor each with \(R_Uw_{\nu k}\). By applying
+\eqref{bridge:test} to the corresponding right singular vector and
+dividing by its singular value, the distance of each tensor to the
+range is \(o(1)/\delta\). These tensors have a Bessel bound independent
+of \(m\). Sum over the orthonormal vectors at a given mesh point first
+and then use the scalar Bessel bound for each component.
+Thus the sum of squared norms after projection by \(\Pi_h\) is at
+most a fixed constant times \(\operatorname{rank}\Pi_h\).
+Each retained tensor contributes at least a fixed positive constant
+for small \(h\).
+
+Multiply by \(h^d\) and use \eqref{bridge:rank}. The volume of one
+mesh box in \(U\times V\) is \((2\pi)^d h^d\). The strict-threshold
+count of singular values is lower semicontinuous, so a lower limit
+of the mesh sums suffices, by continuous approximation from below.
+Now let \(\delta\downarrow0\). We obtain
+\begin{equation}\label{bridge:integral}
+     \int_{U\times V}\operatorname{rank}C(y,\xi)\,dy\,d\xi
+          \le C_{U,V},
+\end{equation}
+independent of the list. The order of the limits is important.
+At no point did we need a propagation estimate uniform in the length
+of the time list or in the size of its entries.
+
+Take nested lists exhausting the rational times. Monotone convergence
+gives finite rank of the infinite matrix almost everywhere on the box.
+By continuity of the minors, real times give the same rank. Independent
+functions can be distinguished by evaluations at finitely many
+arguments, since the evaluation vectors must span. Thus this rank is
+the dimension of the span of translates of the signal. Translations
+act isometrically in the supremum norm on this finite-dimensional
+space of bounded continuous functions. Their action is continuous
+because finitely many evaluations determine the topology there.
+Average an inner product over the compact group closure and diagonalize
+the commuting unitary matrices. Each continuous character of the line
+is \(e^{i\omega t}\) for a real \(\omega\). Hence the signal is a
+finite trigonometric sum.
+
+\section{Extending one box to the whole manifold}
+
+We need no prior assertion about the volume of the singular set.
+
+\begin{lemma}\label{bridge:ode}
+For a smooth bounded function \(g\) on the line, if the leading
+derivative Hankel determinant of size \(k+1\) vanishes identically
+then \(g\) is a trigonometric sum of at most \(k\) terms.
+\end{lemma}
+\begin{proof}
+Ignore the zero function. Let \(j\le k\) be largest with the leading
+determinant of size \(j\) nonzero somewhere. On any component where
+it is nonzero solve
+\[
+      g^{(j+r)}=\sum_{l<j} c_l(t)g^{(l+r)},\qquad 0\le r<j .
+\]
+The next determinant vanishes, so the equation holds at \(r=j\).
+Differentiate and subtract the shifted equations to obtain \(c_l'=0\)
+by invertibility. The determinant is the Wronskian of
+\(g,\ldots,g^{(j-1)}\) for this constant-coefficient equation.
+Its derivative equals \(c_{j-1}\) times itself. It cannot vanish
+at a finite endpoint. The component is therefore the whole line.
+Boundedness in both directions eliminates exponential growth and
+all nonconstant polynomial factors from the solution.
+\end{proof}
+
+It suffices that finite trigonometry hold for almost every velocity
+above almost all points of a single open patch. This follows from
+the almost-everywhere unit-speed hypothesis by radial rescaling.
+For the packet argument take a countable exhaustion by all velocity
+boxes above the same \(U\), with a separate fixed \(E\) in each.
+
+For some \(k\), a positive-volume set \(A_0\) of these base points
+has a positive-measure subset of velocities at each point giving at
+most \(k\) terms. Use Fubini and a countable union, with evaluation
+minors on rational times for measurability. For each such point
+all derivative Hankel minors of size \(k+1\) vanish for \emph{all}
+velocities by polynomiality. A sum with \(l\) distinct nonzero
+terms has derivative Hankel rank \(l\) at every time by Vandermonde
+factorization. Thus at those points the bound holds for almost all
+velocities and then for all velocities by closedness of the condition
+on translate rank.
+
+At any other base point \(x\), the velocities whose time-one endpoint
+belongs to \(A_0\) have positive measure. The exponential map on a
+sufficiently large compact ball is onto by geodesic connectivity
+and sends null sets to null sets. Those velocities give the same bound
+by time translation. Polynomiality at \(x\) gives
+\(\mathcal W_{k+1}(f)=0\) on the whole fiber. Apply
+Lemma~\ref{bridge:ode} along each complete geodesic. Conversely a
+uniform finite signal has vanishing Hankel determinant by factorization.
+
+It remains to prove closure under gradient pairings. Bounds on translate
+rank add under sums and multiply under products by separated-variable
+expansions. They persist under pointwise limits with a fixed bound,
+by minors. A first derivative of a family in initial conditions thus
+costs at most a doubling by difference quotients. The same holds for
+a time derivative. Use canonical coordinates with
+\(\{F,H\}=\partial_\xi H\cdot\partial_x F-
+\partial_x H\cdot\partial_\xi F\).
+Since the flow preserves the bracket,
+\[
+ \Gamma(f,g)\circ pG^t=
+ \{ f\circ pG^t,\ \partial_t(g\circ pG^t)\}.
+\]
+At any fixed start this is a fixed finite sum of products of just
+such derivatives. Those factors may be unbounded in time, but the
+result is bounded. Its translate rank is uniformly bounded and
+therefore so is its trigonometric term count by the translation
+argument above. This finishes Theorem~\ref{bridge:main}.
+
+\section{What the converse must construct}
+
+In the following chapters assume full gradient rank at one point,
+spectral closure and condition 1 of Theorem~\ref{bridge:main} for
+the measured list. We now have the uniform version for the whole
+gradient algebra. The converse will use these hypotheses in a
+different order. First the regular sheets furnish coordinates and
+the reached spectrum can be prepared by short words. Then angular
+variables organize the principal part of the Laplacian. Finally we
+must convert that organization into the local matrices of
+Definition~\ref{implementation:grid}. Orthogonality of those
+coordinates is a separate matter, with consequences for reversibility.

@@ -1,0 +1,260 @@
+\chapter{Prescribed steps and the endpoint of a band}\label{ch:endpoint}
+
+The finite boxes of Chapter~\ref{ch:boxes} test ordinary words.
+On the standard square four-torus, for example, a tick \(\tau>0\)
+gives the eight coordinate sines and cosines the multiplier
+\(e^{-\tau}\). A complete first band requires that every spectral
+direction at or above that threshold belong to their span together
+with the unit. An extra eigenvector orthogonal to the reached space
+of Chapter~\ref{ch:words} can violate this requirement without
+changing a single observed word.
+
+Adding a closed spectral cutoff changes the compactness argument.
+For a self-adjoint operator the inequality \(P|_{V^\perp}\le\beta I\)
+can hold while an extra vector has eigenvalue \(\beta\). Replacing
+\(\beta\) by a smaller fixed bound would discard legitimate spectra
+accumulating at \(\beta\) from below. We first solve this endpoint
+problem for any prescribed countable experiment, then exhibit the
+obstruction to using only a countable choice of uniform margins.
+
+\section{A countable family of finite matrices}
+
+Let \(V\) have dimension \(b\) with an orthonormal basis beginning
+with \(1\). Each member \(s\) of a nonempty finite or countable list
+specifies a real symmetric matrix \(T_s\) fixing \(1\) with spectrum
+in \([\beta_s,1)\) off the unit, \(0<\beta_s<1\). The data give
+finitely or countably many scalar words in the basis and these step
+names, with any finite prescribed strings between readings. In this
+chapter even empty strings can be specified. Seek a common unital
+isometry, bounded representatives and reversible steps whose
+spectral projections on \([\beta_s,1]\) have exactly the prescribed
+image, with \(T_s\) the restricted action. Use fixed dimension \(n\),
+spacing \(a>0\) and jump bound \(Ja\). We may require positive
+semidefiniteness for any of the listed steps.
+
+For one reference step let \(r<1\) be the larger of its threshold
+and its largest eigenvalue off the unit, taking just the threshold
+if \(b=1\). Set
+\[
+ \theta=(1+r)/2,\quad D_k=\lceil(1+2kJ)^n\rceil,\quad
+ D_{k_0}\theta^{2k_0}\le\tfrac12,\quad
+ \alpha=(2D_{k_0})^{-1},\qquad h_k=\min(1,\theta^{2k}/\alpha).
+\]
+The choice of \(k_0\) is possible by exponential decay.
+
+\begin{lemma}[Tightness from one step]\label{endpoint:tight}
+Writing the stationary masses \(w_i\) in decreasing order, with zero
+padding, gives \(w_1\ge\alpha\) and
+\(\sum_{i>D_k} w_i\le h_k\) for every \(k\).
+\end{lemma}
+\begin{proof}
+The lazy reference step \(Q=(I+P)/2\) has centered norm at most
+\(\theta\). Each row of \(Q^k\) is supported on at most \(D_k\)
+points. With \(\chi_j\) the singleton indicators,
+\[
+ D_k^{-1}\le\sum_i w_i\sum_j Q^k(i,j)^2
+   =\sum_j\|Q^k\chi_j\|^2
+   \le \sum_j w_j^2+\theta^{2k}(1-\sum_j w_j^2).
+\]
+Use \(k=k_0\) and \(\sum w_j^2\le w_1\). For the complement of the
+radius-\(k\) ball around the largest atom, of mass \(p\), evaluation
+of the centered indicator after \(k\) steps gives
+\(p\le\theta^k\sqrt{p(1-p)/w_1}\). The largest \(D_k\) atoms retain
+at least the mass of that ball.
+\end{proof}
+
+Fix a positive integer \(B\) bounding the marks. Enumerate words
+and pairs \((s,j)\), \(j\ge1\), and choose a positive integer
+\(m(s,j)\) for each pair. At level \(R\) use the first \(R\)
+words, pairs and step names, or all available if fewer, including
+also all names occurring in those words and pairs. Use \(D_R\)
+slots and the following tests.
+
+\begin{enumerate}
+\item Take decreasing nonnegative \(u_i\) with \(u_1^2\ge\alpha\),
+\(\sum_i u_i^2\le1\), and
+\(\sum_{i\le D_k}u_i^2\ge1-h_k\) for \(0\le k\le R\).
+Use real values \(g_p(i)\) bounded by \(B\), \(g_0=1\), put
+\(V_{ip}=u_i g_p(i)\) in matrix notation, and require the entries
+of \(V^t V-I\) to have absolute value at most \(B^2h_R\).
+\item For each step take a symmetric entrywise nonnegative
+contraction \(A_s\) with \(A_su\le u\) entrywise. Add the requested
+semidefinite conditions. Require
+\[
+  \|A_s V-VT_s\|_{\rm F}^2\le b B^2 h_R,\qquad
+  A_s\preceq \beta_s I+ V(T_s-\beta_s I)V^t .
+\]
+Place the positive slots in \(\mathbb R^n\) at separation \(a\)
+with distance at most \(Ja\) on each nonzero off-diagonal entry
+of any listed \(A_s\). This is a finite test by polynomial
+inequalities and disjunctions. Equivalently multiply the separated
+distance inequality by \(u_i u_l\) and the squared jump inequality
+by \(u_i u_l A_s(i,l)\). Each component of the positive graph can
+be translated into a common box of side \(4D_R(J+1)a\) by putting
+components side by side with gaps of at least \(a\).
+\item Evaluate each word using \(u\) at the ends, diagonal \(g_p\)
+and the \(A_s\) in order. For \(l\) readings and \(k\) individual
+steps allow error at most \((k+1)B^l h_R\).
+\item For each included pair use \(p_m(z)=((1+z)/(1+\beta_s))^m\)
+with its chosen integer \(m=m(s,j)\). Require only the upper test
+\begin{equation}\label{endpoint:witness}
+ \sum_i u_i^2\big[p_m(A_s)-V p_m(T_s)V^t\big]_{ii}
+                                      \le 2^{-j}.
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}[Endpoint witnesses]\label{endpoint:main}
+A realization exists exactly when there are \(B\) and a single
+choice of all \(m(s,j)\) for which every level is feasible. The
+finite arrays may vary freely. If the jump bound is free, take an
+additional union over integral \(J\).
+\end{theorem}
+\begin{proof}
+In a realization use counting coordinates,
+\(u_i=\sqrt{w_i}\), \(A_s(i,l)=u_iP_s(i,l)/u_l\). Compress to
+the largest \(D_R\) masses. Lemma~\ref{endpoint:tight} and
+contractivity give the truncated Gram and action bounds. The
+operator inequality is the compression of the full spectral upper
+bound. The omitted paths meet a discarded site at one of the
+\(k+1\) instants, with probability at most \((k+1)h_R\) by
+stationarity, proving the word estimate.
+
+In the full space \(p_m(A_s)-V p_m(T_s)V^t\) vanishes on the band.
+On the complement it decreases in positive operator order and
+converges strongly to the complementary endpoint projection by
+spectral calculus. This projection is zero. The weighted diagonal
+sum tends to zero by dominated convergence. Fix a sufficiently
+large \(m\) for each pair. All coefficients of \(p_m\) are
+nonnegative, so compressing the entrywise nonnegative matrix before
+taking powers can only decrease the retained diagonal entries.
+The retained entries of the subtracted matrix are unchanged and
+all omitted true differences are nonnegative. This proves
+\eqref{endpoint:witness} at every level using that pair.
+
+Conversely pad with zeros and extract a diagonal subsequence of
+amplitudes, marks and matrix entries. The common tail bounds
+give norm convergence of \(u\) and the finitely many columns of
+\(V\), with \(\|u\|=1\) and \(V^tV=I\). On the positive limiting
+slots, symmetry, nonnegativity and the contraction bound persist
+by finite tests. No zero slot couples to a positive one by
+\(A_su\le u\) and symmetry. For a fixed positive limiting slot
+\(i\), the same inequality gives in every sufficiently large
+array
+\[
+     \sum_{l>D_k} A_s(i,l)^2 \le h_k/u_i^2\qquad(k\le R).
+\]
+Thus the columns converge in norm. By uniform boundedness the
+matrices converge strongly on the subspace supported on the
+positive limiting slots. The same holds for the diagonal marks
+and all fixed finite products on converging vectors with limits
+there. In particular \(A_sV=VT_s\) and \(A_su=u\). Conjugating
+by the positive amplitudes gives the stationary stochastic steps,
+with exact word data.
+
+The upper spectral inequality passes by finite sections. The
+polynomial degree at a fixed pair is fixed throughout the tail
+of the sequence. Its diagonal test passes by strong convergence
+on positive slots and uniform summability with weights \(u_i^2\).
+The projection onto the complementary endpoint is bounded above
+by the true positive difference for \emph{each} chosen degree.
+Its weighted diagonal sum is at most \(2^{-j}\) for every \(j\).
+All occupied weights are positive. A positive projection with
+every diagonal entry zero is zero, as required.
+
+The limiting reference step has simple stationary eigenvalue, so
+its undirected support connects all occupied sites. Otherwise a
+component indicator would give another fixed vector. Anchor a
+positive root. For each fixed vertex choose a finite path to it
+from the root in this support. Its edges are eventually positive,
+so the finite placements translated to this root are bounded at
+that vertex. A diagonal subsequence gives positions for all vertices.
+Each limiting positive edge of every step has the jump bound, and
+separation survives. This completes the construction.
+\end{proof}
+
+One may equivalently form the countable tree of finite choices of
+degrees for which every prefix test succeeds. The required infinite
+branch exists exactly when the root survives repeated removal of
+leaves, intersecting at limit ordinals. A countable tree stabilizes
+by a countable stage since distinct strict decreases remove distinct
+nodes. At stabilization each surviving node has a surviving child.
+The tree description makes no finite stopping claim.
+
+\section{Why one common sequence of degrees matters}
+
+\begin{proposition}\label{endpoint:borelexample}
+Even for data through four readings at one prescribed step with
+arbitrary positive integer waits and one centered mark, existence with a prescribed complete upper cutoff need not be
+a countable union of closed sets of tables. This holds for the
+unrestricted reversible question and for a positive semidefinite
+model on a line with jump bound \(2a\).
+\end{proposition}
+\begin{proof}
+Fix \(0<h<\beta<b_0<c<1\). For any probability \(\rho\) on
+\([h,\beta]\) let \(\mu=c\delta_1+(1-c)\rho\).
+In the real orthonormal polynomial basis of \(L^2(\mu)\), with
+positive leading coefficients, multiplication by the variable has
+the usual tridiagonal Jacobi matrix \cite[\S18.2(iv)]{finOrthogonal}. Indeed
+degree can increase by at most one and symmetry gives the bound
+in the other direction. Stop at the dimension of the support if finite.
+The first off-diagonal is positive by leading coefficients, the
+diagonal positive by the support, and the operator is a positive
+semidefinite contraction. Polynomials are dense by uniform
+approximation. Its unit eigenvector \(u_j=\sqrt c\,p_j(1)\)
+for eigenvalue one has \(u_0=\sqrt c\). Entrywise absolute value
+cannot lower its Rayleigh quotient, so simplicity makes it
+nonnegative. A zero would propagate along the positive edges.
+Conjugation by \(u\) gives a reversible walk on a ray or an initial
+interval of the ray, with root mass \(c\) and returns
+\[
+          R_k=c+(1-c)\int z^k\,d\rho(z).
+\]
+
+Split the root into equal masses at \(-a,0\), and place the
+remaining sites at successive positive multiples of \(a\). Split
+external arrivals equally and retain both exterior departure rows.
+Use \((R_1+b_0)/2\) on the two new diagonal entries and
+\((R_1-b_0)/2\) between the signs. These are positive since
+\(R_1\ge c>b_0\). The symmetric subspace is the old walk.
+The additional unit eigenvector \(f\) has values \(\pm c^{-1/2}\)
+on the pair, zero elsewhere, and multiplier \(b_0\). Prescribe the
+band \(\langle 1,f\rangle\) through threshold \(\beta\).
+
+The data vary continuously in the weak topology of probabilities.
+Odd words in \(f\) vanish by symmetry, and a word of \(2l\) copies
+with successive waits \(k_i\) equals
+\[
+         c^{1-l}\prod_{i=1}^l b_0^{k_{2i-1}}
+                    \prod_{i=1}^{l-1}R_{k_{2i}}.
+\]
+This follows by alternating \(f\) with the indicator of the pair.
+If \(\rho(\{\beta\})=0\), the walk has the required complete
+cutoff even if the spectrum accumulates there. Conversely in
+any realization the three-letter test gives \(\int f^3=0\).
+Thus \(f^2-1\) is orthogonal to the band. For every \(k\ge1\)
+the four-letter test at waits \(1,k,1\), divided by \(b_0^2\)
+and decreased by one, gives
+\[
+  \langle f^2-1,P^k(f^2-1)\rangle
+                     =\frac{1-c}{c}\int z^k\,d\rho(z).
+\]
+Positive moments determine this spectral measure on \([-1,1]\)
+away from zero by polynomial approximation. An atom of \(\rho\)
+at \(\beta\) forces an extra endpoint eigenvector.
+
+In the compact metrizable space of probabilities on \([h,\beta]\)
+the set with no atom at \(\beta\) is a dense countable intersection
+of open sets. Indeed the sets with mass at least \(1/j\) there are
+closed and have empty interior, moving the mass slightly left.
+Their union is dense too, by adding a small atom. If the no-atom
+set were a countable union of closed sets, each of those sets
+would also have empty interior. This contradicts Baire's theorem.
+Take the continuous preimage under the data construction above.
+\end{proof}
+
+This example concerns a general prescribed record. It makes no
+smooth-source promise. The node tests for each fixed choice of
+indices are compact finite feasibility problems, but the degrees
+chosen for all accuracies together need not reduce to a countable
+menu of profiles. An ordinary probability-word question with no
+closed cutoff, as in Chapter~\ref{ch:boxes}, avoids this obstruction.

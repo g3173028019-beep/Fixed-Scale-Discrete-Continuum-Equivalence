@@ -1,0 +1,492 @@
+\chapter{Locally homogeneous metrics in dimensions three and four}\label{ch:homogeneous}
+
+In low dimensions local homogeneity turns the rank criterion into a
+list of metrics. The list belongs to the universal Riemannian cover.
+A compact quotient can twist a spherical factor by an irrational
+rotation on going once around a line direction. That rotation
+changes the frequencies of the basis functions, but the number of
+integer coordinates needed to place them stays the same.
+
+\begin{theorem}[Locally homogeneous classification]\label{homogeneous:main}
+Let \(M\) be a closed connected locally homogeneous Riemannian
+manifold of dimension \(d=3\) or \(4\). Measure a complete real
+Laplace band \(V\) through a nonconstant cutoff, with the unit.
+Assume its gradient algebra has rank \(d\) at one point. For any
+infinite set of distinct gaps in a compact positive interval, require
+all mixed words and \eqref{question:band}, at prescribed positive
+spacing with a common jump bound.
+
+A finite-dimensional placement exists exactly for the following
+universal Riemannian covers. Each displayed sphere is round except
+that \(B^3\) denotes any Berger sphere including the round one.
+The complex projective plane has its Fubini--Study metric.
+Each factor allows its own positive constant rescaling.
+\[
+\begin{array}{cl}
+\toprule
+d & \text{Universal Riemannian cover}\\
+\midrule
+3 & \mathbb R^3,\quad S^2\times\mathbb R,\quad B^3\\[2pt]
+4 & \mathbb R^4,\quad S^2\times\mathbb R^2,\quad
+    S^2\times S^2,\quad S^4,\quad \mathbb{CP}^2,\quad
+    B^3\times\mathbb R\\
+\bottomrule
+\end{array}
+\]
+In every finite case the directed minimum is \(d\) and the
+reversible minimum is \(d+1\). One common construction of each kind
+works throughout the chosen compact interval. The same minima then
+hold on every nonempty subset, even one tick.
+
+The reversible classification also holds at arbitrary finite depths
+in the sense of \(\mathcal J(n)\) of Chapter~\ref{ch:bounded}.
+In particular if a finite list may be chosen with rational rank
+greater than the proposed \(n\), the reversible minimum with the
+full band is \(d+1\) on the list of covers and infinite elsewhere.
+For a prescribed finite list of rational rank \(r\), this last
+obstruction outside the table applies only in dimensions \(n<r\).
+\end{theorem}
+
+A Berger sphere has the round metric on \(S^3\subset\mathbb C^2\)
+scaled separately along the Hopf circles and on their orthogonal
+planes. Both scales can be arbitrary positive constants. The proof
+will give a test for the product case even when the given metric
+has mixed terms between the sphere and the line.
+
+The first four-dimensional entry includes the square four-torus.
+The last includes the aligned metrics of Chapter~\ref{ch:axes}.
+These examples have identical minimum dimensions under the
+hypotheses above despite their different universal covers. The
+single-tick obstruction for tilted axes in
+Theorem~\ref{axes:alternative} is stronger in its time requirement
+than the exclusion proved here for general metrics.
+
+\section{What the geodesic flow rules out}
+
+A placement satisfying \eqref{question:band} has centered norm
+strictly below one for each step, by the action on the measured band
+and the strict bound on its complement. It has concentration by
+Lemma~\ref{cuts:mass}. Thus finite-dimensional agreement on the
+infinite schedule implies \(\beta<\infty\) by
+Theorem~\ref{classification:main}. The reversible tests
+\(\mathcal J(n)\) imply the same conclusion by
+Proposition~\ref{bounded:finite}. We first draw consequences from
+this single hypothesis.
+
+\begin{lemma}[No asymptotic pair]\label{homogeneous:pair}
+Under full rank at one point and finite \(\beta\), let
+\(\gamma_1,\gamma_2\) be complete geodesics of equal speed on any
+Riemannian cover of \(M\). If
+\(d(\gamma_1(t),\gamma_2(t))\to0\) as \(t\to+\infty\), the geodesics
+coincide.
+\end{lemma}
+
+\begin{proof}
+For nonzero speed use a common rescaling to unit speed. The projected
+states in \(SM\) approach each other. Otherwise a sequence of times
+tending to infinity has a subsequence with distinct limiting states
+by compactness. Flowing those limits by each fixed real time gives
+equal projected positions, so differentiation gives equal velocities
+as well.
+
+As shown after the proof of Theorem~\ref{flow:main}, distinct
+states of \(SM\) cannot approach one another even along a sequence
+of common times. The initial projected states therefore agree.
+On the cover, distinct points over
+one base point have distance bounded below uniformly by the
+injectivity radius of the compact base. Hence the lifts agree at
+large times and then everywhere by geodesic uniqueness. The constant
+case is immediate.
+\end{proof}
+
+We specify the geometric classification inputs. The lifted
+local-isometry pseudogroup is transitive, by lifting local
+isometries between evenly covered neighborhoods. On a complete
+simply connected smooth Riemannian manifold a dense orbit of that
+pseudogroup already implies global homogeneity, by Singer's
+criterion in the form proved in \cite[Theorem~2.3]{floQuiroga}.
+Thus the universal cover is homogeneous even when the deck group
+breaks transitivity downstairs.
+
+Isenberg, Jackson and Lu list the transitive models admitting
+compact quotients in both dimensions
+\cite[\S1.1 of the preprint]{floIJL}. We use only the covering
+list, before any restriction on the metric evolution. In dimension
+four the B\'erard-Bergery alternative gives an additional check on
+the range of metrics \cite[p.~415]{floCalvino}. Every complete
+simply connected homogeneous Riemannian four-manifold is symmetric
+or admits a description by a Lie group with a left-invariant metric.
+Three cases suffice.
+
+\begin{enumerate}
+\item A contractible universal cover forces flatness by
+Theorem~\ref{flat:main}. This treats the simply connected solvable
+groups, the lifted \(SL(2,\mathbb R)\) group and its product with a
+line, and the noncompact symmetric models with no compact factor.
+For solvable groups one can integrate a nonzero character of the
+Lie algebra to a homomorphism onto \(\mathbb R\). A one-parameter
+section gives a diffeomorphism with the product of the kernel and
+the line. The kernel is connected and simply connected, so induction
+proves contractibility. In \(SL(2,\mathbb R)\) lift the circle in
+the rotation and upper triangular decomposition.
+\item The noncontractible symmetric models, apart from the round
+three-sphere and its product with a line, are the sphere products
+and the two irreducible four-dimensional models in the table,
+together with \(S^2\times\mathbb H^2\). In the product models the
+sphere isotropy rotates its tangent plane and fixes the other
+directions, excluding mixed terms. On \(S^4\) and
+\(\mathbb{CP}^2\) the isotropy is transitive on unit tangent
+vectors, fixing the metric up to scale. The hyperbolic product is
+excluded by Lemma~\ref{homogeneous:pair}. Hold the sphere coordinate
+fixed and take two distinct vertical lines in the upper half-plane
+at equal height \(e^t\). The horizontal segment between them has
+length tending to zero.
+\item The remaining noncontractible Lie group models are \(SU(2)\)
+and \(SU(2)\times\mathbb R\) with arbitrary left-invariant metrics.
+Indeed a nonsolvable four-dimensional Lie algebra has a
+three-dimensional simple Levi factor and a one-dimensional radical.
+The simple factor acts trivially on that line, giving a direct sum.
+The two three-dimensional simple possibilities are
+\(\mathfrak{su}(2)\) and \(\mathfrak{sl}(2,\mathbb R)\), the latter
+already treated above. A direct sum of algebras need not be
+orthogonal for the given metric.
+\end{enumerate}
+
+\section{The central line and the Berger condition}
+
+Use coordinates on \(\mathfrak{su}(2)\simeq\mathbb R^3\) with bracket
+twice the cross product. Identify its dual by the Euclidean metric.
+On \(SU(2)\times\mathbb R\) write the left-invariant cometric at the
+identity as
+\begin{equation}\label{homogeneous:form}
+          \begin{pmatrix}A&v\\ v^{\mathsf T}&c\end{pmatrix},
+    \qquad c>0,\qquad A'=A-vv^{\mathsf T}/c>0 .
+\end{equation}
+On \(SU(2)\) use just \(A\), setting the central momentum and \(v\)
+to zero in the dynamical calculation.
+
+\begin{proposition}[A test in the Lie algebra]\label{homogeneous:berger}
+Finite \(\beta\) permits exactly the following positive forms in
+\eqref{homogeneous:form}.
+\begin{enumerate}
+\item \(A\) is scalar, with arbitrary \(v\) allowed by positivity.
+\item \(A=aI+\delta ee^{\mathsf T}\) with \(|e|=1\), \(\delta\ne0\)
+and \(v\) parallel to \(e\), allowing \(v=0\).
+\end{enumerate}
+These metrics are isometric to Berger products. Without the central
+line the condition is that \(A\) have a repeated eigenvalue.
+\end{proposition}
+
+\begin{proof}
+Write \(p,\nu\) for body momentum, meaning momentum translated to
+the identity by left multiplication. The Hamiltonian and the
+equations are
+\[
+ \begin{split}
+ 2H&=p^{\mathsf T}Ap+2\nu v^{\mathsf T}p+c\nu^2,\\
+ \dot p&=2p\times(Ap+\nu v),\qquad \dot\nu=0 .
+ \end{split}
+\]
+Indeed the left velocity is \(U=(Ap+\nu v,v^{\mathsf T}p+c\nu)\).
+A variation with left variation field \(w\) changes the velocity by
+\(\dot w+[U,w]\). Pairing with momentum and integrating by parts
+gives the displayed equations. The norm of \(p\) is conserved.
+On \(|p|=1\) the equation is the Hamiltonian field, up to a constant
+factor and choice of orientation, of
+\[
+                     h_\nu(p)=\tfrac12p^{\mathsf T}Ap+\nu v^{\mathsf T}p
+\]
+for the usual area form.
+
+A nondegenerate saddle produces a nonconstant solution converging
+exponentially to the saddle \(p_0\) as \(t\to+\infty\). Indeed in
+Morse coordinates with \(h_\nu-h_\nu(p_0)=xy\) the area form is a
+smooth positive multiple of \(dx\wedge dy\), after choosing signs.
+The two axes are invariant and on one the nonzero coordinate
+satisfies \(\dot u=-a(u)u\) with \(a\) bounded below by a positive
+constant near zero. The flow continues for all time by compactness.
+
+For the reconstructed geodesic \(g(t)\), the velocity \(U(t)\)
+therefore approaches its equilibrium value \(U_0\) exponentially.
+In the auxiliary bi-invariant round product metric the speed of
+\(g(t)\exp(-tU_0)\) equals \(|U(t)-U_0|\) by adjoint invariance.
+This is integrable at infinity, so that curve converges to a point
+\(g_\infty\). The two curves \(g(t)\) and \(g_\infty\exp(tU_0)\)
+approach each other also in the original metric, since two
+left-invariant metrics are uniformly equivalent. The second is a
+geodesic by the equilibrium equation and has the same speed by
+conservation of energy. Their different body velocities contradict
+Lemma~\ref{homogeneous:pair}.
+
+If \(A\) has three distinct eigenvalues, the middle eigendirection
+is a saddle at \(\nu=0\). If \(A=aI+\delta ee^{\mathsf T}\)
+and \(v\) has a nonzero component normal to \(e\), take
+\(e=e_3,\ v=(b,0,f)\) with \(b>0\). In height \(z\) and azimuth
+\(\phi\), up to a constant,
+\[
+      h_\nu=\tfrac12\delta z^2+
+             \nu\big(b\sqrt{1-z^2}\cos\phi+fz\big).
+\]
+At \(\phi=0\), for small \(\nu\) of the sign of \(\delta\), the
+height equation has a solution near zero by the implicit function
+theorem. There the mixed derivative vanishes, the height second
+derivative has sign \(\delta\), and the azimuthal second derivative
+has opposite sign. This excludes precisely the unwanted couplings.
+
+In the remaining cases \(A'\) has a repeated eigenvalue and is
+invariant under rotations about \(v\) when \(v\ne0\). Start with
+the product cometric \(A'\oplus c\) and use the diffeomorphism
+\[
+                 (q,t)\longmapsto(q\exp(tv/c),t).
+\]
+On the group slices the adjoint rotation preserves \(A'\), and the
+line field is sent to the line field plus the left-invariant field
+\(v/c\). The resulting quadratic form is
+\(p^{\mathsf T}A'p+c(\nu+v^{\mathsf T}p/c)^2=2H\).
+A rotation of the Lie algebra is a group automorphism here.
+It carries the distinguished axis to the generator of a Hopf
+circle, giving precisely a Berger sphere with a Euclidean line.
+The same choice of axis works for the three-dimensional case.
+The constructions below establish sufficiency on all compact
+quotients.
+\end{proof}
+
+For instance the two distinguished axes in \eqref{axes:metric}
+must be parallel for finite \(\beta\). The bracket normalization
+in Chapter~\ref{ch:axes} rescales the three group coordinates
+together, preserving this condition. That chapter detects the
+relative angle from a small part of the measured table.
+
+\section{Orthogonal grids on the compact factors}
+
+The Euclidean cases are covered by Theorem~\ref{flat:main}.
+For all products of two-spheres and Euclidean spaces, including
+twists by the deck group, Theorem~\ref{surfaces:factors} gives
+the full result. The remaining compact factors require a
+different angular decomposition.
+
+We construct auxiliary grids in the sense of
+Definition~\ref{implementation:grid}. A finite cover may have low
+eigenfunctions missing from the experiment on \(M\). These can be
+used to produce the grid without adding any observation to the band.
+
+\begin{lemma}[Two blocks of spherical coordinates]\label{homogeneous:blocks}
+In the complex spherical harmonics of degree \(l\) on the unit sphere
+in \(\mathbb R^p\oplus\mathbb R^q\), the two angular harmonic degrees
+\(a,b\) occur exactly when
+\[
+                    l-a-b\in 2\mathbb N_0 .
+\]
+Allow for a one-dimensional block only degrees zero and one, its
+two parities. For each permitted pair there is one copy of the
+tensor product of the degree \(a,b\) harmonic spaces. Multiplication
+by a polynomial of degree \(D\) moves each of \(l,a,b\) by at most
+\(D\) on nonzero entries. One may repeat the angular splitting inside
+either block with the same bound on every new degree.
+\end{lemma}
+
+\begin{proof}
+Represent spherical harmonics by homogeneous polynomials modulo the
+total squared radius \cite[Chapter~5]{geoHarmonics}.
+Orthogonal harmonic decomposition in the two
+blocks expresses the homogeneous polynomials at given angular
+degrees as the angular harmonic tensor times homogeneous polynomials
+in the two squared radii of degree \((l-a-b)/2\). Quotienting by the
+sum of the squared radii leaves one radial dimension in each
+permitted case. The sphere integral separates the angular variables
+at fixed radii, giving orthogonality. For one block of dimension one
+this argument uses the constant and sign functions on its unit
+zero-sphere.
+
+Multiplication changes the total degree upwards by at most \(D\)
+by polynomial degree, and downwards by at most \(D\) by taking the
+adjoint with the conjugate polynomial. At fixed radii apply the
+same argument in each angular variable. The angular product
+integral vanishes before radial integration whenever the corresponding
+degrees differ by more than \(D\). The argument repeats at every
+nested split.
+\end{proof}
+
+In a real two-plane the complex harmonics are the signed angular
+characters of weight \(u\in\mathbb Z\) with degree \(|u|\).
+We record the following basis choices, using signed weights until
+conversion to real functions.
+
+\begin{enumerate}
+\item For \(S^3\subset\mathbb C^2\) take \((l,u,v)\).
+By Lemma~\ref{homogeneous:blocks} the corresponding space is
+one-dimensional if \(|u|+|v|\le l\) and the difference is even.
+For a Berger metric the cometric is the round cometric times
+\(a>0\) plus \(\delta\) times the square of the round unit Hopf
+field, with \(a+\delta>0\). Normalized volume stays round, and
+the Hopf field is divergence-free and acts by \(i(u+v)\).
+The very same basis is an orthogonal heat basis, now with energies
+\begin{equation}\label{homogeneous:energy}
+                  a\,l(l+2)+\delta (u+v)^2 .
+\end{equation}
+These are bounded below by \(\min(a,a+\delta)l^2\), also for a
+stretched Hopf fiber.
+\item For \(S^4\subset\mathbb C^2\oplus\mathbb R\) take
+\((l,a,u,v)\) with \(a\) the harmonic degree in the first four
+coordinates. Apply the lemma first to the two displayed blocks,
+then to the two complex planes.
+\item For \(\mathbb{CP}^2\) use the Hopf quotient of the unit
+\(S^5\subset\mathbb C^2\oplus\mathbb C\). Its horizontal metric
+is the Fubini--Study metric in one normalization, and its fibers
+are great circles. By Lemma~\ref{geometry:submersion} the quotient
+heat basis is exactly the invariant basis upstairs. Use the same
+four labels \((l,a,u,v)\). The remaining signed circle weight
+\(w\) is fixed by \(u+v+w=0\), and its degree is \(|w|\).
+Thus multiplicities are still bounded. In this normalization the
+energies are \(l(l+4)\).
+\end{enumerate}
+
+All compact factors therefore have as many integer coordinates as
+their dimension. On products concatenate the addresses and take
+tensor products of functions. In a multiplication entry the signed
+circle weights add before taking a real basis. For fixed polynomial
+multipliers every signed shift is bounded and all harmonic degrees
+have bounded displacement by Lemma~\ref{homogeneous:blocks}.
+Taking absolute values of signed weights preserves these bounds.
+Conjugate characters pair to give orthonormal real and imaginary
+parts after normalization, and zero-weight lines admit real unit
+vectors. At each folded address there are at most a fixed number
+of sign choices. Finite spectral sums are finite polynomial sums
+in these bases, using lifts for projective space. Independent
+constant rescalings change only the energy of each factor by its
+corresponding constant.
+
+\section{A Berger sphere with arbitrary monodromy}
+
+If the universal cover is compact, the deck group is finite, and
+the preceding basis is already a grid on a finite cover.
+It remains to treat \(B\times\mathbb R\) with \(B\) a Berger
+three-sphere.
+
+Every isometry of the product preserves the factors. Indeed \(B\)
+is compact and simply connected, so any parallel one-form there is
+exact and vanishes by taking a maximum of its potential. The parallel
+directions of the product thus specify the line factor and
+their orthogonal complement specifies \(B\). Preservation of these
+two distributions gives a product isometry. The deck group
+\(\Gamma\) projects to a discrete cocompact group of line isometries
+with finite kernel. For discreteness and finiteness, a compact set
+of line isometries together with the compact isometry group of
+\(B\) meets the properly discontinuous group in only finitely many
+elements. Cocompactness follows by projection.
+
+The translations form a cyclic subgroup of finite index in the
+image. Lift its positive generator and take a positive power so that
+the accompanying isometry of \(B\) belongs to the identity component,
+possible since the isometry group is a compact Lie group. The
+resulting element generates a finite-index subgroup of \(\Gamma\)
+since the kernel is finite. On round \(S^3\) an orientation-preserving
+isometry preserves a splitting into two rotation planes by the
+orthogonal normal form. In the
+nonround Berger case the connected isometry group is \(U(2)\), as
+we now check.
+
+Normalize the horizontal metric to the unit round one, with vertical
+length \(s\ne1\). A left-invariant orthonormal frame has cyclic
+brackets \([E_j,E_k]=a_i E_i\) with
+\((a_1,a_2,a_3)=(2/s,2/s,2s)\). For cyclic indices the Koszul
+formula gives
+\[
+ \nabla_{E_i}E_i=0,\qquad
+ \nabla_{E_i}E_j=\tfrac12(a_k-a_i+a_j)E_k .
+\]
+The other orders follow by torsion freeness. Substitution into
+\(R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z\)
+gives diagonal Ricci entries
+\(\tfrac12(a_i^2-(a_j-a_k)^2)\), hence
+\(4-2s^2,4-2s^2,2s^2\).
+The single axial eigenspace forces the isotropy dimension to be at
+most one, since the derivative at a fixed point is faithful.
+The connected group has dimension at most four. The transitive
+unitary group acts effectively, preserves the Hopf direction and
+already has dimension four. This establishes the claim, and
+simultaneous unitary diagonalization gives the required rotations.
+
+Use arclength \(t\) and write the generator as
+\((q,t)\mapsto(Rq,t+T)\) with \(T>0\) and angles
+\(2\pi(\alpha_1,\alpha_2)\) for \(R\). If \(Y_{l,u,v}\) is a
+compact basis function as above, a basis on the resulting finite
+cover of \(M\) is
+\begin{equation}\label{homogeneous:twist}
+     Y_{l,u,v}(q)
+     \exp\!\left(\frac{2\pi i}{T}(j-\alpha_1 u-\alpha_2 v)t\right),
+                              \qquad j\in\mathbb Z .
+\end{equation}
+The phase cancels the rotation under every lattice shift.
+Expanding first in the compact factor and then in the shifted
+Fourier basis on the interval \([0,T]\) proves orthonormality and
+completeness for probability volume. The energy is
+\eqref{homogeneous:energy} plus
+\(4\pi^2(j-\alpha_1u-\alpha_2v)^2/T^2\).
+Since \(|u|+|v|\le l\), one plus this total energy is
+comparable to \((1+l+|j|)^2\). In particular a bounded spectral
+interval involves only finitely many labels, even for irrational
+angles.
+
+The indices \(u,v,j\) add for any nonzero product coefficient, by
+angular orthogonality and then integration in \(t\). Thus the
+previous displacement estimates extend to the additional integer
+label. Folding signs and taking real combinations gives bounded
+multiplicity at \((l,|u|,|v|,|j|)\).
+
+\begin{proof}[Conclusion of Theorem~\ref{homogeneous:main}]
+For cases other than the products already treated in
+Theorems~\ref{flat:main} and~\ref{surfaces:factors},
+let \(Y\to M\) be the finite Riemannian cover just constructed,
+or the compact universal cover in the compact case. Pullback is
+isometric in probability volume and intertwines heat. The lifted
+band consists of finite spectral sums. Use \(L^2(Y)\) as auxiliary
+space for Definition~\ref{implementation:grid}, with multiplication
+by the lifted marks. The reached space reduces these operators and
+the auxiliary heat. Spectral summability on the full basis follows
+from the ordinary smooth heat bound in
+\eqref{implementation:kernel}.
+
+For the reached kernel one must also check strict positivity.
+By Theorem~\ref{geometry:orbifold} the full-rank patch gives a
+finite orbifold covering \(p:M\to Z\), and the reached projection
+is averaging over its finite fibers. Applying it to one variable
+of the ordinary heat kernel gives a strictly positive continuous
+kernel, by the local finite averaging formula in that theorem.
+It pulls back to the reached kernel on \(Y\). This argument needs
+neither normality of \(Y\to M\) nor separation by the original
+band.
+
+Theorems~\ref{implementation:directed} and
+\ref{implementation:reversible} give both upper bounds, with
+commuting steps on each prescribed compact positive interval.
+Every band vector is reached by multiplication on \(1\), so the
+reached cutoff is exactly \(V\) on \(M\). The implementation keeps
+that cutoff even in the presence of redundant low eigenvectors on
+\(Y\). It also allows any prescribed strictly positive likelihood
+alphabet spanning \(V\).
+
+The resulting directed placement on an interval gives finite
+\(\beta\) by Theorem~\ref{classification:main}. Thus the geometric
+hypotheses of Theorem~\ref{selectors:lower} hold in each listed
+case, and both lower bounds follow even on a single tick.
+In a missing case finite \(\beta\) has already been ruled out by
+the aspherical theorem or an asymptotic pair. This excludes the
+infinite schedules and, by Proposition~\ref{bounded:finite}, the
+reversible tests \(\mathcal J(n)\). Conversely for \(n\ge d+1\)
+the reversible construction can be embedded in \(n\) dimensions
+and restricted to \(n+1\) rationally independent times in a
+nondegenerate compact interval. This also supplies the finite-list
+claim with the full cutoff.
+\end{proof}
+
+The classification is independent of where the complete cutoff ends
+once the rank hypothesis holds. For ordinary words without the extra
+cutoff, the proof also applies to any smooth real list of full
+gradient rank and finite spectral support, assuming concentration
+for the directed lower bound. On an infinite schedule, omitting
+finite spectral support cannot add another finite case, since
+finite \(\beta\) forces that support already at the constant input
+by Corollary~\ref{cuts:average}.
+
+

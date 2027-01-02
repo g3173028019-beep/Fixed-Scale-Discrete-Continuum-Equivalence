@@ -1,0 +1,1083 @@
+\chapter{Locality and mass for three independent futures}\label{ch:arms}
+
+The countable cubic formula of Theorem~\ref{geometry:countable}
+uses transitions of infinite support.  Imposing a jump bound makes
+the number of Fourier modes accessible at one site a geometric
+question.  Once this number is bounded, a site can account for only
+boundedly many frequency additions.  Three independent futures test
+all the additions in a box, so the power of the precision parameter
+doubles.
+
+Write $e_p(x)=\exp({\rm i}p\cdot x)$ on the torus of angles
+$x\in(\mathbb R/2\pi\mathbb Z)^d$, with Haar probability and
+$K_t e_p=e^{-tQ(p)}e_p$ for a positive definite quadratic form
+$Q(p)=p^\top Gp$.  Let $B$ be its symmetric polarization, with
+$B(p,p)=Q(p)$.  We use the maximum norm $|p|$ on lattice coordinates.
+A branch starts with a positive gap and then reads any finite sequence
+of letters with positive intervening gaps.  Its conditional probability
+column is a product of operators $K_t M_{f_i}$ applied to $1$.
+The site version uses $P_t M_{g_i}$.  A comparison of $r$ branches
+equates stationary integrals of products of up to $r$ such columns,
+using arbitrary allowed schedules independently on the branches.
+There is no reading at their common root.  We say the alphabet supplies
+the coordinate quadratures if its real span contains $\cos x_j$ and
+$\sin x_j$ for $1\le j\le d$.  The blank is the sum of the likelihoods.
+
+\begin{theorem}[Simultaneous optima]\label{arms:main}
+Suppose that the likelihood alphabet is finite, trigonometric, strictly
+positive and supplies the coordinate quadratures.  For every $t_0>0$
+and prescribed positive separation there is one countable stationary
+realization of three branches on the entire ray $t\ge t_0$, with
+\[
+ n=d+1,\qquad N_\pi(e^{-u})\asymp u^{2d/3}\quad(u\to\infty).
+\]
+The steps are commuting, reversible, positive semidefinite, irreducible
+and aperiodic, with a common finite jump bound.  The likelihoods are
+strictly positive.  The upper construction needs no span assumption.
+
+The following lower bounds allow directed steps and make no
+concentration assumption.
+\begin{enumerate}
+\item At any one positive tick, two branches require $n\ge d+1$ on
+separated sites with bounded jumps.  At $n=d+1$, three branches
+already require $N_\pi(e^{-u})\ge c u^{2d/3}$ for large $u$ at
+that tick.
+\item In any dimension the same three-branch mass bound holds if the union of
+allowed successors at each site has size at most $D$ and the
+comparison allows mixed schedules on at least $D$ distinct gaps.
+\end{enumerate}
+The lower bounds only require that the alphabet supply the quadratures.
+\end{theorem}
+
+\begin{example}[One four-torus, three kinds of information]\label{arms:fourtorus}
+Use the sixteen coordinate letters of Example~\ref{precision:example}
+at fixed contrast $0<\rho<1$ on the square four-torus, with
+$Q(p)=|p|_2^2$. Ordinary words at one tick admit an exact reversible
+realization in five coordinates with $N_\pi(e^{-u})\asymp u^{4/3}$
+by Proposition~\ref{precision:revexact}. Three independent futures
+still need only five coordinates. In that minimum dimension their
+optimal mass count has power $8/3$. A fourth independent future
+excludes every countable root by Theorem~\ref{geometry:four}.
+
+There is also a scalar question about the very same words. Report
+the sign of the first cosine letter when either such letter occurs,
+and toss a fair coin otherwise. The resulting sign probabilities are
+\[
+ \tfrac12(1\pm(\rho/8)\cos x_1).
+\]
+Thus \eqref{histories:experiment} has $f=\sqrt2\cos x_1$,
+$\epsilon=\rho/(8\sqrt2)$ and $r=e^{-\tau}$. At each fixed tick
+and sufficiently small positive $\rho$, the forecast support is a
+Cantor set for $\tau\ge\log2$ and an interval for $\tau<\log2$
+by Theorem~\ref{histories:cantor}. The scalar forecast uses one
+randomized observation of the ordinary record. It requires no
+independent restarts. Its change of support leaves both placement
+and mass exponents of the original experiment unchanged.
+\end{example}
+
+\section{Local spans of the evaluation rows}
+
+Two branches give a unital isometry $U$ from the closed span of future
+columns to the site space, by equality of Gram matrices.  Work over
+the complex numbers by extension of the real isometry.  In fact every
+character belongs to the algebraic span of these columns.  Starting
+at the unit, multiply by a coordinate character and apply one heat
+step, dividing out the nonzero heat factor.  Iteration reaches any
+frequency.  Thus $U$ is defined on all of $L^2(m)$ and satisfies
+\begin{equation}\label{arms:forward}
+ P_tU=UK_t,\qquad P_t M_{g_i} U=U K_t M_{f_i}
+\end{equation}
+by prefixing a letter or a blank and using continuity.
+Discard zero-mass sites.  Evaluation at $x$ has norm at most
+$\pi_x^{-1/2}$, so write $Uf(x)=\langle v_x,f\rangle$, with
+the first argument conjugated.  Each $v_x$ has constant coefficient
+one.  Write $\mathbf e_j$ for the $j$th coordinate vector.
+By \eqref{arms:forward} each of
+\[
+ K_t v_x,\qquad M_{e_{\pm\mathbf e_j}}K_t v_x\quad(1\le j\le d)
+\]
+belongs to the span of the rows at successors of $x$.
+Indeed the marked rows are linear combinations of successor rows
+weighted by the destination readings.  Repeating the operations
+uses only rows reached within the corresponding number of jumps.
+
+Suppose the successor cap is $D$ and $D$ distinct gaps are
+available. If $v_x$ has support on at least $D$ energies, then the
+$D$ vectors $K_t v_x$ for those gaps are independent. Indeed restrict
+to one nonzero Fourier coefficient per energy on $D$ such levels.
+The exponential matrix is invertible, since a nonzero combination
+of $D$ real exponentials with distinct rates has at most $D-1$
+zeros by division by one exponential and Rolle induction. The $D$
+heated vectors therefore span the entire successor-row space.
+By the marked equation this nonzero finite-dimensional space is
+invariant under multiplication by $e_{\mathbf e_1}$. Over the
+complex numbers the restriction would have an eigenvector, supported
+on a level set of that character. All these level sets have Haar
+measure zero. Thus every row uses fewer than $D$ energies. Each shifted heated row thus has
+at most $D^2$ energies, since it is a combination of at most $D$
+successor rows.  The tuple
+\[
+                 Q(p),\ Q(p+\mathbf e_1),\ldots,Q(p+\mathbf e_d)
+\]
+determines $p$ by subtraction and nonsingularity of $G$.  Therefore
+each row has at most $D^{2d+1}$ nonzero Fourier entries.
+
+At a single tick the same conclusion of uniformly finite support
+in the minimum dimension takes a different argument.  We give the
+details because large energy multiplicities are allowed.
+
+\begin{lemma}[Growth from unbounded supports]\label{arms:growth}
+At one fixed tick $\tau>0$, if the Fourier support sizes of the
+rows $v_x$ are unbounded, then for every integer $m\ge1$ some
+forward ball of radius $Cm$ jumps has row span of dimension at
+least $m^{d+2}$.  The constant $C$ is independent of $m$.
+\end{lemma}
+
+We need an elementary uniform bound for algebraic tests on the heat
+multiplier.  It prevents that multiplier from being algebraically
+determined by one variable when the other frequency coordinates are
+already so determined.
+
+\begin{lemma}[Algebraic curves and the heat graph]\label{arms:zeros}
+Let $C$ be a real symmetric positive definite $d$ by $d$ matrix.
+On the positive real graph
+\[
+ z_0=\exp\{-(\log z)^\top C(\log z)\},\qquad
+ z=(z_1,\ldots,z_d),
+\]
+impose a nonzero polynomial relation $P_j(z_1,z_j)=0$ of degree
+at most $D$ for each $j=0,2,\ldots,d$.  The number of distinct
+possible values of $z_1$ is bounded in terms of $D,d$ alone.
+\end{lemma}
+
+\begin{proof}
+Put $t=z_1$.  A relation in $t$ alone proves the assertion at once.
+Otherwise discard zeros of contents and leading coefficients, remove
+powers of $z_j$, and take square-free parts in $\mathbb R(t)[z_j]$.
+Discard zeros and poles of the resulting nonzero leading and constant
+coefficients and discriminants and all coefficient poles.  These
+operations exclude only boundedly many values of $t$.  Indeed
+polynomial division and the Euclidean algorithm in bounded degree use
+a bounded number of rational operations on the original coefficients,
+so all resulting rational degrees are bounded.  A remaining equation
+of degree zero has no roots on these intervals.  Otherwise the positive
+roots are simple analytic branches, with boundedly many simultaneous
+choices on each interval.
+
+On one choice of branches consider
+\[
+ F(t)=\log z_0(t)+\sum_{i,j=1}^d C_{ij}
+                              \log z_i(t)\log z_j(t).
+\]
+Its derivative is linear in the logarithms with algebraic coefficients.
+The coefficients here and in the bounded number of differentiations
+below are rational expressions of bounded complexity in $t$ and the
+roots, by implicit differentiation.  A nonzero such function has
+boundedly many zeros away from poles.  To see this, clear denominators
+and work in the algebra over $\mathbb R(t)$ formed by adjoining
+separate root variables modulo their monic equations.  Its dimension
+is at most the product of the degrees.  The multiplication matrix of
+the numerator has rational entries of bounded degrees by monic
+reduction.  Its characteristic polynomial annihilates the numerator
+on every branch.  Remove the highest common power of the characteristic
+variable.  On any branch where the numerator is not identically zero,
+the reduced equation still holds by continuation, and its nonzero
+constant coefficient bounds the possible zeros after clearing poles.
+Apply the same argument to denominators.
+
+For an expression linear in logarithms divide by a nonzero logarithmic
+coefficient away from its zeros and poles, then differentiate.  This
+removes one logarithm since its derivative is algebraic.  Repeating
+at most $d$ times and applying Rolle's theorem on each interval bounds
+the zeros of $F$ unless it vanishes identically.  If an intermediate
+derivative is identically zero the preceding quotient is constant,
+so one stops the induction at that step.
+
+An identity is impossible.  Continue the algebraic germs from a regular
+positive base point around a complex loop winding once about zero
+and avoiding the finite exceptional sets of singularities, zeros and
+poles.  A positive power of the loop returns every root to its germ,
+because continuation permutes finitely many simple roots.  The
+logarithms change by $2\pi{\rm i}m_j$ for integers $m_j$, with
+$m_1\ne0$ since $z_1=t$.  Repeating the powered loop $k$ times
+would preserve the identity, yet its value at the base point is
+a polynomial in $k$ with quadratic coefficient
+$-4\pi^2 m^\top C m\ne0$, where $m=(m_1,\ldots,m_d)$.  This proves
+the bound.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{arms:growth}]
+For lattice points $p$ define
+\[
+ Z(p)=e^{-\tau Q(p)},\qquad X_i(p)=e^{2\tau B(p,\mathbf e_i)},\qquad
+ X^v=\prod_i X_i^{v_i}.
+\]
+A walk of coordinate or zero increments with positions
+$h_0=0,h_1,\ldots,h_l$ sends the character at $p$ to that at
+$p+h_l$ times
+\[
+          Z(p)^l X(p)^{-\sum_{j<l}h_j}
+                         \exp\left(-\tau\sum_{j<l}Q(h_j)\right).
+\]
+At a common length $O_d(M)$ the closed walks can prescribe any
+exponent $v$ with $|v|\le M^2$.  In one coordinate, walking to
+$a\ge1$ and back gives intermediate sum $a^2$.  For magnitude
+$j\le M^2$ take $a=\lfloor\sqrt j\rfloor$ and add $j-a^2\le2a$
+waits at height one when $j>0$.  Choose the sign, concatenate
+coordinate loops and pad with waits at zero.
+
+Choose finite subsets $S_j$ of individual row supports of cardinalities
+tending to infinity.  Since $X$ is injective, after taking a subsequence,
+reordering coordinates and thinning the sets we can arrange that
+$X_1$ takes distinct values on each $S_j$ and $|S_j|\to\infty$
+in cardinality.  We use a field to make a simultaneous choice of
+translations independent of the test size $m$.
+
+On pairs $(j,p)$ with $p\in S_j$, take an ultrafilter containing the
+complements of all sets with uniformly bounded cardinality per row.
+Such complements have the finite intersection property.  Real functions
+modulo equality on an ultrafilter set form a field, since a nonzero
+class can be inverted on its nonzero set.  Write $K$ for the subfield
+of classes depending only on $j$.  The class $X_1$ is transcendental
+over $K$ by the distinct-value condition.  Moreover $X_1,\ldots,X_d,Z$
+have transcendence degree at least two.  If all the remaining classes
+were algebraic over $K(X_1)$, clearing denominators would give
+relations of fixed degrees as in Lemma~\ref{arms:zeros}.  Choose
+representatives of their finitely many coefficients.  On a common
+ultrafilter set the specialized polynomials are nonzero and the
+relations hold, with $C=G^{-1}/(4\tau)$ in that lemma.  This set
+would have uniformly bounded size per row, a contradiction.
+
+Choose a maximal algebraically independent subset of the $X_i$
+starting with $X_1$, of size $q$, and reorder it first.  For $q=1$
+include also $Z$ as an independent variable.  For $q\ge2$ only the
+$X_i$ will be used.  On the rational function field of the independent
+variables take the monomial valuation, the least exponent vector
+in lexicographic order on polynomials and the difference of such
+values on quotients.  It is trivial on $K$.  Extend it to the field
+obtained by adjoining all remaining $X_i$.
+
+A valuation ring in a field is a subring containing
+at least one of $x,x^{-1}$ for every nonzero $x$.  Its value group
+is the multiplicative group modulo units, written additively and
+ordered by divisibility in the ring.  Elements of positive value
+form its maximal ideal together with zero. For the extension we use
+the domination argument of \cite[Tag 00IA]{prStacks}. In detail,
+take a maximal local subring $A$ in the larger field dominating the
+original valuation ring, using unions of chains of local rings whose
+maximal ideals contract to the preceding ones.  If $x\notin A$, then
+$\mathfrak m A[x]=A[x]$ for the maximal ideal $\mathfrak m$ of $A$,
+since otherwise localization at a maximal ideal over it enlarges $A$.
+Writing $1=\sum_{j=0}^r a_j x^j$ with $a_j\in\mathfrak m$ and dividing
+by $x^r(1-a_0)$ gives a monic equation for $x^{-1}$.  Hence
+$A[x^{-1}]$ is a nonzero finite $A$-module.  Its $\mathfrak m$-multiple
+is proper by Nakayama's lemma \cite[Tag 00DV]{prStacks}, so
+maximality puts $x^{-1}$ in $A$.
+This proves the valuation property.  Domination ensures that an
+original element outside the initial ring stays outside, since its
+inverse lies in the original maximal ideal.
+
+Each remaining $X_i$ is algebraic over $K(X_1,\ldots,X_q)$ alone,
+so its value is a rational combination of the first $q$ values.
+Indeed at least two terms of a vanishing polynomial have equal least
+value.  Consequently
+\[
+ \mathcal L=\{v\in\mathbb Z^d:\operatorname{val}(X^v)=0\}
+\]
+has rank $d-q$.  Let $D_m$ be the coefficient box
+$\{0,\ldots,m-1\}^{d-q}$ in a fixed integer basis of $\mathcal L$.
+Its vectors have size $O(m)$.  Consider the monomials
+\begin{equation}\label{arms:test}
+ \begin{gathered}
+   Z^a X^{b+v},\qquad v\in D_m,\quad
+   b\in\{0,\ldots,m^2-1\}^q\times\{0\}^{d-q},\\
+   0\le a<m\quad(q=1),\qquad a=0\quad(q\ge2).
+ \end{gathered}
+\end{equation}
+There are at least $m^{d+2}$ of them.
+
+For each $m$ these functions are independent on $S_j+D_m$ for
+some $j$.  Otherwise choose a nonzero real dependence on each such
+set.  Its coefficients determine elements of $K$, at least one
+nonzero since the list is finite.  For each $u\in D_m$ translate
+the dependence by substituting $p+u$ at $p\in S_j$.  This multiplies
+$X^v$ by $e^{2\tau B(u,v)}$ and $Z$ by $e^{-\tau Q(u)} X^{-u}$.
+All these multipliers have value zero.  The unique pair $(a,b)$
+of least value among nonzero coefficient groups is unchanged under
+every translation, by independence of the chosen values.  Divide
+by the translated factor $Z^a X^b$ and pass to the residue field,
+the quotient by the maximal ideal.  For all $u\in D_m$ this gives
+\[
+       \sum_{v\in D_m} c_{a,b,v}\operatorname{res}(X^v)
+                                   e^{2\tau B(u,v)}=0 .
+\]
+The matrix is invertible.  Multiplying rows and columns by
+$e^{-\tau Q(u)},e^{-\tau Q(v)}$ gives the Gaussian Gram matrix
+$e^{-\tau Q(u-v)}$, strictly positive definite by the Fourier
+integral with everywhere positive Gaussian density and independence
+of distinct characters.  Its real determinant remains nonzero since
+$K$ embeds in the residue field.  All residues of $X^v$ are nonzero,
+contradicting selection of the pair.
+
+For this $j$ apply a generic linear combination of open walks of
+length $O(m)$ to the selected row to obtain a vector nonzero at every
+point of $S_j+D_m$.  Each tested point can be reached by translating
+a nonzero coefficient, so only finitely many proper hyperplanes must
+be avoided.  The closed walks above supply \eqref{arms:test} up to
+a common nonvanishing diagonal factor and individual nonzero scalars,
+using extra blank steps for $Z^a$.  This costs $O(m)$ jumps since
+$|b+v|=O(m^2)$.  The resulting vectors are independent on the
+finite test set.  This proves the ball-span assertion.
+\end{proof}
+
+\begin{proof}[Lower bounds in Theorem~\ref{arms:main}]
+Packing in dimension at most $d+1$ and Lemma~\ref{arms:growth}
+force a common finite bound $L$ on row supports.  Interpolating the
+constant multiplier on each individual support by a polynomial in
+$K_\tau$ of degree at most $L$ isolates the frequency zero, since
+$Q(p)>0$ for $p\ne0$ and each row has constant coefficient one.
+From this constant vector every row can generate all characters
+of size at most $m$ in $dm$ further jumps.  Hence each local span
+at radius $O(m)$ contains the same $(2m+1)^d$-dimensional space.
+Lemma~\ref{selectors:sum} of Chapter~\ref{ch:spatial}, applied
+over the complex numbers or to the real sine and cosine space,
+excludes $n\le d$ by divergence of the sum there.
+
+In either situation giving a support bound $L$, fix a measured tick.
+For $|p|\le2R$ a list preparing $e_p$ uses at most $2dR$ coordinate
+steps.  The product of its score bounds costs $e^{O(R)}$ and undoing
+the heat factors costs $e^{O(R^3)}$ as in
+Lemma~\ref{precision:columns}.  Only the coordinate scores are needed.
+In particular $\|Ue_p\|_\infty\le e^{CR^3}$ for $R\ge1$ since
+the same tests on sites have bounded scores.  For $|p|,|q|\le R$,
+three branches give
+\[
+ \sum_x\pi_x (Ue_p)(x)(Ue_q)(x)\overline{(Ue_{p+q})(x)}=1 .
+\]
+Discarding mass at most $e^{-u}$ changes each sum by at most
+$e^{-u+3CR^3}$.  Choose $R$ the integer part of a sufficiently
+small positive multiple of $u^{1/3}$.  Then a nonzero summand
+must remain for each of $(2R+1)^{2d}$ ordered pairs.  Each site
+supplies at most $L^2$ pairs.  This proves the mass bound.
+\end{proof}
+
+For the upper bound we must bring three designated Fourier labels
+to one location whenever their frequencies add. The two independent
+choices of summands account for the mass exponent. To control
+distances between copies while fixing designated positions at
+height one we use Lemma~\ref{arms:anchor} of Chapter~\ref{ch:spatial}.
+
+\section{A reversible construction by conditional moments}
+
+We describe the algebra of the construction before choosing the
+locations.  Index the real nonconstant orthonormal Fourier basis
+by $i$, using $\sqrt2$ times the cosine and sine for one fixed
+representative $p_i$ of each nonzero pair $\{p,-p\}$.  Denote the
+basis functions by $\phi_i$, set $|i|=|p_i|$, $Q(i)=Q(p_i)$, and
+write $T_{ijl}=\int\phi_i\phi_j\phi_l\,dm$.  A large integer $k$
+will be fixed once for the whole ray.  Low indices have $1\le|i|\le k$.
+High indices have $|i|>k$, with the first high block
+$k<|i|\le2k$ playing a special role.
+
+At each lattice location there will be boundedly many clusters $z$,
+of masses $\pi_z$.  A cluster is a finite probability space with
+conditional expectation $\mathbb E_z$.  Its atoms are the final
+sites, with probabilities equal to the cluster mass times the
+conditional weight.  A slot is a centered conditional variable
+$A_{i,r}$ labeled by a mode $i$ and a copy index $r$.  All active
+slots at a cluster are orthonormal there.  Positive amplitudes
+$\alpha_{i,r}(z)$ specify the active slots, with value zero elsewhere.
+Define
+\[
+ U1=1,\qquad U\phi_i=\sum_r\alpha_{i,r}(z) A_{i,r}.
+\]
+Each low index has a single slot everywhere of amplitude one.
+For high indices arrange
+\begin{equation}\label{arms:norm}
+ \sum_{z,r}\pi_z\alpha_{i,r}(z)^2=1,\qquad
+ \sum_r\alpha_{i,r}(z)^2=1\quad(k<|i|\le2k,\ \text{every }z).
+\end{equation}
+This gives a unital isometry on $L^2$.
+For each high slot, partition its active clusters into finite groups
+of uniformly bounded spatial diameter and let $E_{i,r}$ project
+onto its amplitude separately on each group in cluster $L^2(\pi)$.
+For one low index $p$ and two high indices $i,j$ with $T_{pij}\ne0$
+we need symmetric coefficients $c_{ir,js}(z)$ satisfying
+\begin{equation}\label{arms:project}
+ E_{i,r}\left(\sum_s c_{ir,js}\alpha_{j,s}\right)=\alpha_{i,r}
+\end{equation}
+in either order, with inactive terms zero.
+The mixed conditional third moments, including all permutations,
+are prescribed by
+\begin{align}
+ \mathbb E_z A_p A_q A_l &=T_{pql} &&(p,q,l\text{ low}),\notag\\
+ \mathbb E_z A_p A_q A_{i,r}&=T_{pqi}\alpha_{i,r}(z)
+                                      &&(p,q\text{ low},\ i\text{ high}),\notag\\
+ \mathbb E_z A_p A_{i,r} A_{j,s}&=T_{pij}c_{ir,js}(z)
+                                      &&(p\text{ low},\ i,j\text{ high}).
+ \label{arms:mixed}
+\end{align}
+The second line can be nonzero only in the first high block.
+For triples of high indices we will prescribe moments giving
+\begin{equation}\label{arms:cubic}
+           \int (U\phi_i)(U\phi_j)(U\phi_l)\,d\pi=T_{ijl}
+\end{equation}
+with the integral including conditional atoms.
+
+On the decomposition into conditional means, individual slot
+coefficients and the remaining orthogonal complement use the steps
+\begin{equation}\label{arms:channels}
+ P_t=B_0\ \oplus\!
+ \bigoplus_{p\ {\rm low}} e^{-tQ(p)} B_0\ \oplus\!
+ \bigoplus_{i,r\ {\rm high}} e^{-tQ(i)} E_{i,r}\ \oplus\ 0 ,
+\end{equation}
+where $B_0$ is one reversible positive semidefinite stochastic
+matrix on clusters.  Here $Q(p)$ for a low index denotes its
+frequency energy.  These steps are commuting self-adjoint positive
+semidefinite operators preserving constants.  Stochastic entrywise
+positivity will be proved separately.
+
+Equations \eqref{arms:norm}--\eqref{arms:mixed} imply
+\begin{equation}\label{arms:intertwine}
+ P_tU=UK_t,\qquad P_t M_{U\phi_p} U=UK_t M_{\phi_p}
+                                           \quad(p\text{ low}).
+\end{equation}
+Indeed constants in the low coefficients are fixed by $B_0$ and
+each high amplitude by its projection.  On input $\phi_j$ the
+conditional mean of $(U\phi_p)(U\phi_j)$ is $\mathbf1_{\{p=j\}}$.
+Its low coefficient at $q$ equals $T_{pqj}$ at every cluster by
+the pointwise identity in \eqref{arms:norm} when $j$ is high.
+For a high output slot the projected coefficient is
+$T_{pij}\alpha_{i,r}$ by the second line of \eqref{arms:mixed}
+or by \eqref{arms:project}.  This proves \eqref{arms:intertwine}
+on finite Fourier sums, all that the finite words require.
+Taking inner products before the heat weights, or using self-adjointness
+and dividing by the positive output multiplier, also proves
+\eqref{arms:cubic} for any triple with a low index.  Thus once all
+the prescriptions hold and $g_i=Uf_i$ are likelihoods with only low
+modes and the constant in their expansions, induction identifies
+every strict-future column with the image under $U$ of its torus
+column.  Cubic moments and isometry then give all three-arm laws.
+
+\section{Three copies meeting at every required sum}
+
+Use locations $Y=\mathbb Z^d\times\mathbb Z$ with coordinates $(v,m)$.
+Three primary families, denoted $A,B,C$, have signed spatial types
+$n\in\mathbb Z^d$, including zero.  A type determines a position
+for a copy.  Several modes can use that type.  For each high mode
+each primary family provides two slots, indexed by the two orientations
+$a=\pm p_i$.  We shall also need one auxiliary slot per high mode.
+All bounds on numbers of clusters, slots, atoms or jump lengths may
+depend on the final fixed parameters, but must be uniform in location
+and in the label of the mode.
+
+\subsection{Origins and incidence points}
+
+For every dyadic $M=2,4,8,\ldots$ put $L=64M$ and reserve the layers
+$L^d\le m<2L^d$.  These bands are disjoint.  Enumerate the residues
+modulo $L$ in $d$ coordinates as $l_m$ on these layers so consecutive
+representatives are distance one apart.  Order a line consecutively
+and inductively reverse the order on alternate parallel slices.
+Use the set of origins
+\[
+ \mathcal O=\{(u,m):m\text{ reserved},\ u\equiv l_m\pmod L\}.
+\]
+They are $L$-separated on each layer.  For every ordered signed
+incidence
+\[
+ a+b=c,\qquad 2\le |a|\le |b|\le |c|
+\]
+take $M\le|a|<2M$, $u=b-a$, and the unique layer in this band for
+$u\bmod L$.  The required meeting is
+\begin{equation}\label{arms:meet}
+                  b=u+a,\qquad c=u+2a,\qquad y=(b,m).
+\end{equation}
+At fixed $m$, either target $b$ or $c$ determines $u,a$ uniquely
+since the distance to $u$ is less than $4M$ and origins are separated.
+
+The $B$ family has a node for every $(n,m)$ at that same location
+on each reserved layer.  The $C$ family also has a node of every
+type there.  About each origin $u$ compress the radial coordinate
+$|n-u|$ by a factor two through radius $4M$, interpolate the output
+radius linearly from $2M$ to $8M$ on $[4M,8M]$, and use the identity
+outside.  The map and its inverse are uniformly Lipschitz.  Indeed
+the radial slopes and the ratios of output to input radius are
+bounded above and away from zero, which gives the Lipschitz bounds
+by subtracting two radial multiples.  The balls are disjoint and
+the maps agree with the identity at their boundaries, so the bounds
+extend along line segments.  Round the images to the nearest integer
+points.  Occupancy and the displacement for neighboring types are
+bounded uniformly, and type $c$ goes exactly to $y$ in
+\eqref{arms:meet}.
+
+\subsection{The first family and its delayed merging}
+
+For type $n$ an origin of band $M$ has integer height
+\[
+ H(n,M)=
+ \begin{cases}
+  1 & |n|\le2M,\\
+  2(|n|-2M)& 2M<|n|<4M,\\
+  |n|& |n|\ge4M .
+ \end{cases}
+\]
+Use the aligned dyadic cube in $Y$ of side
+$2^{\lfloor\log_2 H\rfloor}$ containing the origin, retaining only
+its origins.  Cubes are half open with integer lower corners.
+For fixed $n$ these nonempty cells partition the origins.  Indeed
+where the height differs from the usual $|n|$ both the modified
+side and the usual side, taking side one at zero, are at most $4M$.
+The band boundaries are dyadically aligned at this scale, so no
+ordinary cell can cross into such a band.  Elsewhere all origins use
+the ordinary partition.  On any cell the height is constant.
+
+A node of family $A$ is a type and a cell.  Connect nodes of types
+at unit sup distance when their cells share an origin.  At height
+$H\in[p,2p)$, $p$ dyadic, use as center the linear interpolation
+from the center of the side-$p$ lattice cube to its parent's center,
+with parameter $(H-p)/p$.  The center of a singleton is its lattice
+point.  Add $(n,0)$ to this interpolated center as the prescribed
+position.  Following a common origin, the interpolation is Lipschitz
+in height since successive centers are $O(p)$ apart and the formulas
+agree at $2p$.  Adjacent heights differ by at most two.  Thus the
+prescribed map is Lipschitz on the graph and $\lceil H/2\rceil$
+is a $1$-Lipschitz height.  The prescribed position is within
+$O(H)$ of $(u+n,m)$ for every contributing origin.
+
+We check Lemma~\ref{arms:anchor}.  In a graph ball of radius $R$
+whose initial height is a large multiple of $R$ or more, all cube
+sides are comparable to the initial height.  Intersecting dyadic cubes
+are nested.  Following a path, all its cubes therefore stay inside
+one common ancestor of comparable side, taking the fixed largest
+possible dyadic side along such paths.  There are $O(R^d)$ types
+and boundedly many cells per type.
+
+For the second bound, restrict heights to a fixed range comparable
+to $R$ and prescribed positions to a cube of side $R$.  For
+$|n|\le C R$ there are $O(R^d)$ types and boundedly many cells per
+type, by the center displacement and comparable sides.  For larger
+$|n|$, taking $C$ sufficiently large, only bands with $M\gg R$
+and $|n|\le4M$ can contribute.  The possible layer coordinates
+lie in one interval of length $O(R)$, meeting boundedly many such
+bands.  In each band the representatives $l_m$ vary by $O(R)$
+there.  The possible $u$ are within $4M+O(R)$ of the horizontal
+test cube and satisfy the residue rule with period $64M$.  They
+thus lie in boundedly many boxes of side $O(R)$.  Since $u+n$ is
+within $O(R)$ of the horizontal test cube, the same statement holds
+for $n$.  Again there are $O(R^d)$ possibilities in total, proving
+the desired bound.
+
+Use the integer positions given by Lemma~\ref{arms:anchor}.  At
+$H=1$ the position is exactly $(u+n,m)$ by integrality.  Thus the
+node of type $a$ at the singleton origin in \eqref{arms:meet} is
+at the prescribed meeting point.  Identify the three designated nodes
+there as a single cluster.  These identifications are disjoint since
+each designated node determines the incidence, also for the first
+family by its singleton and type.  Other nodes remain separate clusters
+even if their positions coincide.
+
+\subsection{Equal masses at the meetings}
+
+Fix a small tolerance $0<\zeta<1/10$, then a large integer $L_0$
+depending on $d,\zeta$.  The integer $k$ will be sufficiently large
+after these choices.  Fix positive $\lambda,b_0,D$ with $D>2b_0$.
+Write
+\[
+ \theta_m=e^{-b_0 M^3/k^2},\qquad
+ \nu(u,m)=\theta_m e^{-\lambda |u|^3/k^2},\qquad
+ w_n=e^{-D|n|^3/k^2}.
+\]
+An $A$ node with type $n$ and cell $C_*$ has cluster mass
+$\delta w_n\nu(C_*)$, using summed origin masses and a small common
+factor $\delta$.  In family $r=B,C$ give a node $(n,m)$ mass
+$\delta\theta_m\exp(-H_{r,m}(n)/k^2)$.  Let $s_B=1,s_C=2$.
+Outside the balls of radius $8M$ about the origins on that layer set
+$H_{r,m}(n)=\lambda|n|^3$.  Inside such a ball put
+\[
+ H_{r,m}(n)=(1-\chi)\lambda |n|^3+
+         \chi\big(\lambda|u|^3+D|n-u|^3/s_r^3\big).
+\]
+Here $\chi$ is the product of two cutoffs, each linear between the
+specified plateaus.  The first is one through $|n-u|\le4M$ and
+zero for $|n-u|\ge8M$.  The second is zero through $|n|\le M/2$
+and one for $|n|\ge M$.  Uniformly,
+\begin{equation}\label{arms:cubics}
+ \begin{aligned}
+   c|n|^3\le H_{r,m}(n)&\le C|n|^3,\\
+   |H_{r,m}(n)-H_{r,m}(n')|&\le C(1+|n|)^2\quad(|n-n'|\le1).
+ \end{aligned}
+\end{equation}
+The lower estimate uses the triangle inequality.  An active cutoff
+forces $M\le2|n|$ and $|u|\le |n|+8M$.  On a changing cutoff the
+difference of the cubic expressions is $O(M|n|^2)$ and the cutoff
+has Lipschitz constant $O(1/M)$.  The individual cubic terms have
+derivatives $O(|n|^2)$ there almost everywhere along segments.
+These facts give both upper estimates.  At \eqref{arms:meet} the
+two exponents equal $\lambda|u|^3+D|a|^3$, so all three assigned
+masses agree.  Count this cluster mass only once.
+
+At every $y=(v,m)\in Y$ prescribe the total location mass
+\begin{equation}\label{arms:location}
+ \mu_y=c_k\exp\{-c_1(|v|^3+|m|^{3/d})/k^2\},\qquad
+                         \sum_y\mu_y=1.
+\end{equation}
+For small fixed $c_1>0$ the primary clusters can be confined to
+total mass at most $\zeta\mu_y/20$ at each location, with $\delta$
+a small constant times an inverse polynomial in $k$.  Here and below
+the constants in such choices can depend on the fixed tolerances.
+Indeed, before $\delta$ every primary mass at $y$ is at most
+\[
+ C(1+|n|)^{d+1}
+ \exp\{-c(|n|^3+|v|^3+|m|^{3/d})/k^2\}.
+\]
+For $A$, each contributing origin $(u,m_0)$ has
+$|v|\le |u|+C(1+|n|)$ and $|m|\le |m_0|+C(1+|n|)$, with
+$|m_0|^{1/d}\asymp M$, and the cell cardinality is polynomial.
+For $B,C$ use \eqref{arms:cubics} and $|v|\le |n|+8M+1$.
+The reciprocal $c_k^{-1}$ is polynomially bounded by summing the
+one-dimensional tails, as are
+$V_0=\sum_{\mathcal O}\nu(u,m)$ and
+$V_1=\sum_{m\ {\rm reserved}}\theta_m$.
+Take $c_1<c$ and absorb the polynomial in $|n|$ by the spare
+exponential and a polynomial in $k$.  Occupancy is uniformly bounded.
+This proves the assertion.
+
+\section{Amplitude projections and conditional cubic data}
+
+\subsection{Primary amplitudes}
+
+For the high signed orientation $a=\pm p_i$ let $D_a$ be the lattice
+cube of radius $L_0 k$ centered at zero for $|a|\le2k$ and at $a$
+otherwise.  Put $u_a=|D_a|^{-1/2}{\bf1}_{D_a}$, with cardinality in
+the normalization.  At nodes of type $n$ use the amplitudes
+\begin{equation}\label{arms:amplitude}
+ \alpha_{a,A}=\gamma u_a(n)/\sqrt{w_n},\qquad
+ \alpha_{a,r}=\gamma u_a(n)e^{H_{r,m}(n)/(2k^2)}
+                                        \quad(r=B,C).
+\end{equation}
+The actual sine or cosine index is understood in each slot, and
+opposite orientations use separate slots of the same real mode.
+For each orientation the squared amplitude summed against cluster
+mass in family $A$ is $\delta\gamma^2 V_0$, since each type
+partitions all origins.  In each layer family it is
+$\delta\gamma^2 V_1$.  Thus the total primary squared norm per
+high index is the same number
+\[
+                  S_0=2\delta\gamma^2(V_0+2V_1).
+\]
+For the first high block, all nonzero amplitudes are at most
+$\zeta/20$ by choosing $\gamma=e^{-C_{L_0,\zeta} k}$ with the
+constant sufficiently large, since $|n|\le L_0k$ there.
+The sum of their squares at any cluster is independent of the index
+in this block.
+
+Group each layer slot separately on each layer.  For an $A$ slot
+use the inclusion-maximal dyadic cubes among cells of its active
+types $D_a$.  At any origin the maximum exists since there are
+finitely many types.  By nesting these maximal cubes partition the
+origins.  In each such cube every active type partitions the same
+origin set, since a strict containing cell would contradict maximality.
+Group all the corresponding nodes there.  Each group has bounded
+diameter for fixed $k,L_0$.  Indeed a node and the node using the
+maximal cube share an origin, and their types can be joined through
+that origin by $O_d(L_0 k)$ unit type steps.  For layer groups the
+Lipschitz bounds on their positions give the same conclusion.
+All groups are finite, by bounded occupancy.
+
+If $T_{pij}\ne0$ with $p$ low and $i,j$ high, match each orientation
+$a$ of $i$ to the unique orientation $a'$ of $j$ with $|a-a'|\le k$.
+Existence follows from the signed Fourier relation and uniqueness
+from $|p_j|>k$.  For matched slots in the same primary family set
+\[
+                      c_{ir,js}=\langle u_a,u_{a'}\rangle^{-1}
+\]
+where active, with all unmatched coefficients zero.  The two centers
+differ by at most $3k$, including when one is zero.  Thus the
+correction differs from one by $O_d(1/L_0)$.  On each output group
+the inner product of the two amplitudes before correction is
+$\delta\gamma^2\langle u_a,u_{a'}\rangle$ times $\theta_m$ on a
+layer or $\nu(C_*)$ for an $A$ group over $C_*$.  This follows
+by cancellation of the exponential weights in \eqref{arms:amplitude}
+and additivity over the common active types.  The squared norm of
+the output amplitude replaces the inner product of the $u$'s by
+one.  This proves \eqref{arms:project} in both directions.  Only
+the grouping of the output is used in each direction.
+
+\subsection{The auxiliary slot}
+
+For a primary cluster $z$ put $\rho_z^2$ equal to one minus its sum
+of squared primary amplitudes for a single index in the first high
+block.  Set $\rho_z=1$ at all other clusters.  The positive roots
+are uniformly close to one by the amplitude bound.  Define
+\[
+ \mu'_y=\mu_y-\sum_{z\ {\rm primary\ at}\ y}\pi_z(1-\rho_z^2).
+\]
+Then $\sum_y\mu'_y=1-S_0$ and $\mu'_y/\mu_y$ is uniformly close
+to one.  Once the location masses are completed, $\mu'_y$ is exactly
+the sum of $\pi_z\rho_z^2$ at $y$.
+
+For moving auxiliary copies take types $[n]=\{n,-n\}$, including
+zero, with distance $\min(|n-n'|,|n+n'|)$ and height $h=1+|n|$.
+For each type partition all $Y$ by aligned dyadic cells of side
+$2^{\lfloor\log_2 h\rfloor}$.  Join nodes of neighboring distinct
+types when cells intersect.  Use the interpolated center described
+above, now moving each of its two components $v,m$ towards zero.
+Specifically apply $x\mapsto (1-D_0h/|x|)_+x$, zero at zero,
+separately to the horizontal vector and the last coordinate,
+with $D_0$ sufficiently large.  This map is uniformly Lipschitz in
+$x$ by the triangle inequality and $1$-Lipschitz in its threshold.
+The modified center is a Lipschitz prescribed map.
+
+Lemma~\ref{arms:anchor} applies.  At high initial height relative to
+ball radius $R$ the paths remain in one comparable ancestor as before,
+and there are $O(R^d)$ possible types since a quotient ball lifts to
+two lattice boxes.  For heights comparable to $R$ there are again
+$O(R^d)$ types and boundedly many cells per type with prescribed
+centers in a test cube, since the inward motion is $O(R)$.
+For the resulting integer location $y'=(v',m')$ and every
+$y=(v,m)$ in the original cell we have
+\[
+ |v'|^3+|m'|^{3/d}\le |v|^3+|m|^{3/d}+C(h^3+h^{3/d}).
+\]
+In fact the interpolated center differs from $y$ by $O(h)$.  Take
+$D_0$ larger than this constant plus one.  After motion and rounding
+each of the two norms is at most the corresponding original norm or
+at most $h$, using the displacement $h/2$ of the lemma.
+
+Give a moving node of type height $h$ and cell $C_*$ mass
+\[
+          w'_h\mu'(C_*),\qquad w'_h=\delta'e^{-D_1 h^3/k^2}.
+\]
+Choose a large fixed $D_1$ and then $\delta'$ a sufficiently small
+constant times an inverse polynomial in $k$.  The total moving mass
+at $y'$ is at most $\zeta\mu_{y'}/20$.  Indeed the last displacement
+bound gives a factor at most $\exp(C'h^3/k^2)$ for each contributing
+$\mu_y/\mu_{y'}$, there are $O(h^{d+1})$ points in the cell, and
+occupancy is bounded.  Taking $D_1>C'$ leaves a uniform polynomial
+loss in $k$ as before.  Put the remaining mass at $y$ on a head
+cluster of mass $h_y\ge(1-\zeta/10)\mu_y$.  The location weights
+are now exactly \eqref{arms:location}.
+
+For each index in the first high block use auxiliary amplitude
+$\rho_z$ at every cluster, grouped separately at each location.
+This gives both identities of \eqref{arms:norm} for those indices.
+For $|i|>2k$ let $\xi_i$ be the normalized indicator, in counting
+$\ell^2$ on the quotient types, of the ball of radius $L_0k$
+about $[p_i]$.  With a distinct head type $o$ put
+\[
+ \vartheta_i=\frac{\pi}{2}\min\left(1,\frac{(|i|-3k)_+}{L_0k}\right),
+ \qquad
+ w_i=\cos\vartheta_i\,e_o+\sin\vartheta_i\,\xi_i .
+\]
+Here $e_o$ is the head coordinate vector.  Use amplitudes
+\[
+ \frac{w_i([n])}{\sqrt{w'_{1+|n|}}}\quad\text{at a moving node},
+ \qquad
+ w_i(o)\sqrt{\mu'_y/h_y}\quad\text{at the head at }y ,
+\]
+with zero at primary clusters.  Group by maximal original cells as
+before, treating heads as singletons.  Moving types in the support
+are at distance $O(L_0 k)$ from one another and connect by unit
+steps through a common cell point.  A nonzero head term occurs
+only when $|i|\le(3+L_0)k$, where the cell displacements are bounded
+in terms of $k,L_0$.  This proves the diameter bound.  The squared
+norm on each group over $C_*$ is $\mu'(C_*)\|w_i\|^2=\mu'(C_*)$.
+Thus the auxiliary norm squared is $1-S_0$ for all these indices
+as well.
+
+For a pair of high indices differing up to sign by a low frequency,
+use the following coefficients between auxiliary slots, never
+coupling an auxiliary slot to a primary one.
+\begin{enumerate}
+\item For both indices in the first high block use one, since profiles
+agree at each cluster.
+\item For both above that block use $\langle w_i,w_j\rangle^{-1}$.
+Additivity over common types proves \eqref{arms:project} as for
+primary groups.  The coefficient is $1+O_d(1/L_0)$, since the
+difference of angles is $O(1/L_0)$ and the symmetric difference
+of the quotient balls is at most an $O_d(1/L_0)$ fraction of
+their sizes.  For the latter bound lift each ball to the union
+of two cubes.  The matched centers move at most $k$ and the
+quotient loses at most a factor two in counting.
+\item In the remaining case the larger index is at most $3k$ and
+uses only the head.  There use $\sqrt{\mu'_y/h_y}/\rho_{\rm head}$.
+Indeed the corrected inner product on the location is exactly
+$\mu'_y$, the squared norm for either projection.  For the larger
+index the entire active group there is the single head.
+\end{enumerate}
+These coefficients differ from one by at most $\zeta$ after choosing
+$L_0$ large and reducing the mass tolerances if needed.
+This finishes \eqref{arms:project}.
+
+\subsection{Triples of high indices}
+
+For each unordered triple of high real indices with nonzero torus
+integral choose a single ordering $i,j,l$ and orientations $a,b,c$
+as in \eqref{arms:meet}.  A signed relation exists by Fourier
+orthogonality, and the largest can be put on the right by sign
+choice.  At the shared cluster $z$ use the designated slots of
+families $A,B,C$ for these orientations.  Their conditional cubic
+entry is
+\[
+              \frac{T_{ijl}}
+               {b_{ijl}\pi_z\alpha_{a,A}\alpha_{b,B}\alpha_{c,C}},
+\]
+where $b_{ijl}$ is the product of the factorials of the multiplicities
+of equal real indices.  Set all other high-only entries to zero,
+apart from permutations of the prescriptions.  Slots determine their
+indices, so these requirements are consistent.  In the expansion
+of \eqref{arms:cubic} the selected slot product occurs $b_{ijl}$
+times, proving that identity.
+
+All three designated amplitudes are active since $D_a$ contains $a$
+and likewise for $b,c$.  By the matched masses,
+\[
+ \pi_z\alpha_{a,A}\alpha_{b,B}\alpha_{c,C}
+  =\frac{\delta\gamma^3}{\sqrt{|D_a||D_b||D_c|}}\,
+        \exp\left(\frac{D|a|^3/2-b_0 M^3}{k^2}\right)
+  \ge e^{-C_{L_0,\zeta}k}.
+\]
+The lower bound uses $|a|\ge M$ and $D>2b_0$.  In particular the
+conditional third entries are bounded by $e^{C_{L_0,\zeta}k}$,
+even when the two larger frequencies are arbitrarily large.
+Every cluster uses only polynomially many slots in $k$ for fixed
+$L_0$.  For each type there, active indices lie in boundedly many
+cubes of radius $O_{L_0}(k)$, and heads use only frequencies of
+size at most $(3+L_0)k$.
+
+\section{Realizing the moments without changing the observations}
+
+To obtain positive entries for all times $t\ge t_0$ it is important
+to keep the small Fourier modes close to evaluations at a common
+torus point.  Arbitrary bounded solutions to the conditional moment
+equations would give no such control.  We call the slots of size
+at most $k/2$ small.  They are all low.
+
+\begin{lemma}[Conditional realization]\label{arms:conditional}
+Fix $0<\varepsilon<1/8$.  Choose $\zeta$ sufficiently small in
+terms of $d,\varepsilon$ and then $L_0$ as above.  At each cluster
+one can realize the specified moments with a finite number of
+conditional atoms bounded uniformly at fixed $k$.  Each atom carries
+a torus point $x$ such that
+\begin{align*}
+ |A_i-\phi_i(x)|&\le C_d\varepsilon(1+|i|)^{d+2}
+                                         &&(|i|\le k/2),\\
+ |A_{i,r}|&\le e^{C_{d,L_0,\zeta,\varepsilon} k}
+                                         &&(|i|>k/2).
+\end{align*}
+The first constant is independent of $\zeta,L_0,k$.
+\end{lemma}
+
+\begin{proof}
+Start with a uniform torus point $x$ and three independent uniform
+angles $\psi_A,\psi_B,\psi_C$, independent of $x$.  For low and
+auxiliary slots take $F_i=\phi_i(x)$.  For a primary slot of
+orientation $\sigma p_i$ in family $r$ replace the phase
+$p_i\cdot x$ by $p_i\cdot x+\sigma\psi_r$ in its real sine or cosine.
+These preliminary variables form a centered orthonormal list by
+Fourier orthogonality on the enlarged torus.  Let their third tensor
+be $T^0$ and the prescribed one be $T^*$, now indexing all active
+slots individually.
+
+All low-only entries already agree.  With two lows and one high the
+preliminary value is the torus coefficient on an auxiliary slot and
+zero on a primary slot.  Only the first high block can occur, so
+\eqref{arms:mixed} changes this entry by $O_d(\zeta)$.  With one
+low and two highs the preliminary value is the torus coefficient
+for two auxiliary slots or for matched primary slots of the same
+family, zero otherwise.  Indeed a signed relation among the three
+frequencies survives the extra angle average exactly when the two
+phase shifts cancel.  The relative signs of the two high frequencies
+are unique up to simultaneous reversal since both exceed $k$ and
+the low frequency has size at most $k$.  Thus the two conjugate
+terms survive or vanish together.  Again the correction is
+$O_d(\zeta)$.  Two small indices require no correction in any third
+entry since their sum cannot reach a high frequency.
+
+We describe a way to introduce just the required residual tensor.
+Let $Z$ be an independent fair sign and set
+\[
+ a=\frac{(1+\varepsilon^2)^{3/2}-1}{3\varepsilon^2},\qquad
+ \kappa=\frac{\varepsilon^3(1-a)^{3/2}}{(1+\varepsilon^2)^{3/2}} .
+\]
+Here $0<a<1$.  For an independent centered vector $V$ of identity
+covariance put
+\[
+ A=\frac{(1+\varepsilon\sqrt a\,Z)F+
+                   \varepsilon\sqrt{1-a}\,V}{\sqrt{1+\varepsilon^2}} .
+\]
+The covariance is the identity.  The third tensor is
+$T^0+\kappa\mathbb E V^{\otimes3}$ since
+$1+3\varepsilon^2 a=(1+\varepsilon^2)^{3/2}$ and mixed terms
+vanish by centering.  Write $R=(T^*-T^0)/\kappa$.
+
+For each small index $p$ let $R_p=(R_{pij})$ on the remaining
+slots.  Its absolute row sums are at most $C_d\zeta/\kappa$.
+For a fixed row, adding or subtracting $p$ allows only boundedly
+many remaining real indices and each has at most seven slots.
+Choose $\zeta$ so this bound is below $1/2$.  Choose
+$r_p=C'_d(1+|p|)^{d+2}$ with $C'_d$ large enough that
+$\sum_{p\ {\rm small}}1/r_p\le1/4$.  Independently for these $p$
+take $V_p=\pm r_p$ with probability $1/(2r_p^2)$ each and zero
+otherwise.  Give the remaining slots the contribution
+\[
+ \sqrt{r_p}\,{\bf1}_{\{V_p\ne0\}}
+       (I+\operatorname{sgn}(V_p)R_p)^{1/2}\sigma^{(p)}
+\]
+from each $p$, where the vectors of independent fair signs are
+independent also of the small coordinates.  The matrix square
+roots have bounded absolute row sums by their binomial series.
+This contribution is conditionally centered and symmetric.  Its
+covariance is $I/r_p$ after averaging, and its second moment
+multiplied by $V_p$ averages to $R_p$.  Thus the summed contributions
+give exactly the desired entries with one small coordinate and zero
+with two or three.  They spend at most $I/4$ of the covariance of
+the remaining slots.
+
+On the remaining slots alone express the desired third tensor there
+as a sum $\sum_l c_l v_l^{\otimes3}$ by polarization.  For instance
+the signed average of $(\pm e_i\pm e_j\pm e_h)^{\otimes3}$ with
+weight the product of the three signs gives the sum over the six
+permutations of $e_i\otimes e_j\otimes e_h$, including repetitions.
+The number of terms is polynomial in $k$, the vectors have norm at
+most three and the coefficients are at most $e^{Ck}$ by the cubic
+denominator estimate.  Take a common inverse polynomial $\beta>0$
+so $\beta^2\sum_l v_l v_l^\top\le I/4$.  For each $l$ independently
+take a centered scalar $Z_l$ on the two roots of
+$z^2-(c_l/\beta^3)z-1=0$.  Its variance is one and its third moment
+is $c_l/\beta^3$ by the quadratic identity.  The sum
+$\beta\sum_l v_l Z_l$ gives the desired third tensor.  Fill the
+remaining covariance by an independent symmetric sign vector mapped
+by the positive square root of that covariance.  All these additions
+are independent of the preceding variables, so cross terms vanish.
+The resulting larger coordinates are bounded by $e^{Ck}$ since all
+polynomial factors can be absorbed there.  On small coordinates the
+bound follows directly from $|V_p|\le r_p$ and the formula for $A$.
+
+Finally replace the torus and three angles by a finite positive
+quadrature for the first three joint moments of the preliminary
+variables.  Their moment vector lies in the convex hull of a compact
+finite-dimensional image, so at most one more point than its ambient
+dimension suffices.  The remaining randomness is finite with uniformly
+bounded cardinality at fixed $k$.  Each retained point still supplies
+the required $x$.  This proves the lemma.
+\end{proof}
+
+\section{A positive kernel on the whole ray}
+
+\begin{proof}[Upper bound in Theorem~\ref{arms:main}]
+The operator \eqref{arms:channels} has the desired moment identities.
+We choose its scalar channel and prove entrywise positivity.  Constants
+in exponentially growing bounds in this proof may depend on the fixed
+choices preceding $k$, independently of the final large $k$.
+
+On any group with positive amplitude $\alpha$, projection has entries
+\[
+ E(z,z')=\frac{\alpha(z)\pi_{z'}\alpha(z')}
+                      {\sum_{w\ {\rm in\ group}}\pi_w\alpha(w)^2}
+\]
+inside the group and zero otherwise.  Its row sum is at most the
+largest ratio of amplitudes in that group, by comparison with the
+denominator.  For every high slot this gives
+\begin{equation}\label{arms:row}
+                \sum_{z'}E_{i,r}(z,z')\le e^{Ck+C|i|^2/k}.
+\end{equation}
+For the primary slots the type distances are $O_{L_0}(k)$ and
+all sizes are at most $|i|+O_{L_0}(k)$.  The cubic differences for
+$w_n$ and \eqref{arms:cubics}, divided by $k^2$, give this bound
+on log ratios.  For moving auxiliary nodes the same argument uses
+differences of $D_1 h^3/k^2$ on heights differing by $O_{L_0}(k)$.
+When a head is present, $|i|=O_{L_0}(k)$ and all relevant moving
+heights are $O_{L_0}(k)$.  The nonzero taper sines and cosines are
+bounded below by $c_{L_0}/k$ since their arguments have integer
+increments in units $\pi/(2L_0 k)$.  Type counts, inverse mass
+prefactors and ratios $\mu'_y/h_y$ cost at most polynomial factors
+in $k$.  For the first high block the auxiliary ratios are bounded
+directly by the bounds on $\rho_z$.  This proves \eqref{arms:row}.
+
+Extend each high projection by zero on inactive clusters, now viewing
+it on the common scalar cluster space.  Sum these operators with
+positive weights $e^{-C'k-C'|i|^2/k}$ for $C'$ large, so that all
+row sums are at most one by \eqref{arms:row} and the polynomial bound
+on active slots.  Add the diagonal deficits to give a reversible
+positive semidefinite Markov operator.  Positivity of the quadratic
+form follows first on finite supports by summing nonnegative forms,
+then by continuity since a reversible Markov operator is contractive.
+Average this operator with the identity and a lifted lazy Metropolis
+step, giving each weight $1/3$.  For the latter, on $Y$ propose a
+uniform nearest neighbor and accept a move $y\to y'$ with probability
+$\min(1,\mu_{y'}/\mu_y)$, holding otherwise.  Average with the identity
+to make the step positive semidefinite.  Lift by conditional averaging
+over clusters at both ends, using their fractions of the location mass.
+This is compression by an isometric pullback and its adjoint, so
+positivity and detailed balance persist.  The resulting $B_0$
+connects all clusters and holds at each, moves bounded distances and
+satisfies on every high slot
+\begin{equation}\label{arms:dominate}
+         E_{i,r}(z,z')\le 3e^{C'k+C'|i|^2/k}B_0(z,z').
+\end{equation}
+
+For atoms $\omega,\omega'$ in clusters $z,z'$ write $x,x'$ for their
+assigned torus points.  On an edge of $B_0$ divide the transition
+entry in \eqref{arms:channels} by $B_0(z,z')$ and by the conditional
+probability of the destination atom.  In the conditional orthonormal
+coordinates the result is
+\begin{align*}
+ 1&+\sum_{p\ {\rm low}}e^{-tQ(p)} A_p(\omega)A_p(\omega')\\
+  &+\sum_{i,r\ {\rm high}}e^{-tQ(i)}
+       \frac{E_{i,r}(z,z')}{B_0(z,z')} A_{i,r}(\omega)A_{i,r}(\omega'),
+\end{align*}
+with inactive summands zero.  Off these edges the transition is zero
+by \eqref{arms:dominate}.  Compare the displayed expression with
+the heat kernel at $x,x'$.  For the small slots
+Lemma~\ref{arms:conditional} bounds the total difference by
+\[
+ C_d\varepsilon\sum_i (1+|i|)^{2d+4}e^{-t_0 Q(i)} .
+\]
+For the remaining true and actual terms together the bound is
+\[
+ C\sum_{|i|>k/2}
+       \exp\{-t_0Q(i)+Ck+C|i|^2/k\}
+\]
+by \eqref{arms:dominate} and the conditional variable bound, counting
+at most seven slots per index.  This tends to zero since
+$Q(i)\ge c|i|^2$.
+
+The heat kernel has a uniform positive lower bound on the ray, by
+compactness and positivity at $t_0$ followed by Markov averaging.
+First choose $\varepsilon$ to make the small-slot error less than
+one quarter of that bound.  Also require that the errors in the
+finitely many prescribed likelihoods, estimated from their Fourier
+coefficients by the small-slot bound, be less than half their common
+positive minimum.  Next fix $\zeta$ and $L_0$ as in
+Lemma~\ref{arms:conditional}, and choose $k$ so large that the
+remaining kernel error is less than one quarter of the heat minimum
+and all observed frequencies are small.  The images $Uf_i$ are
+strictly positive and sum to one by linearity.  The steps retain
+every scalar edge with positive entries, so they are stochastic,
+irreducible and aperiodic.  The identities \eqref{arms:intertwine}
+and \eqref{arms:cubic} now give exact comparison at all prescribed
+schedules.  The scalar channel is shared at every time, with no
+requirement of addition of times on the full site space.
+
+There are boundedly many atoms per lattice location for this fixed
+choice of parameters.  A fixed dilation and distinct bounded offsets
+therefore give any prescribed separation with a common finite jump
+bound.  By \eqref{arms:location} the box
+\[
+             |v|\le C u^{1/3},\qquad |m|\le C u^{d/3}
+\]
+has mass at least $1-e^{-u}$ for large $u$.  Indeed outside the box
+half the exponent alone pays more than $2u$ for large fixed $C$,
+and the other half gives a summable bound.  The box contains
+$O(u^{2d/3})$ sites.  This completes the proof.
+\end{proof}
+
+The two extra requirements in this chapter have different effects.
+Two arms identify a Hilbert space and force the extra placement
+coordinate even when no stationary tail is specified.  The third
+arm tests frequency addition, forcing a larger count of sites with
+appreciable mass.  The construction makes these additions hold in
+stationary integrals while allowing the pointwise product at a site
+to leave the image of $U$.  The four-arm argument of
+Chapter~\ref{ch:ambiguity} would eliminate exactly this freedom.

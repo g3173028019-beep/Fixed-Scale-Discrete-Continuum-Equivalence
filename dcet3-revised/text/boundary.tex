@@ -1,0 +1,486 @@
+\chapter{A likelihood at the boundary of the simplex}\label{ch:boundary}
+
+Add one distinguished likelihood and its complement to coordinate
+observations on a flat four-torus. On a compact interval of positive
+gaps with nonempty interior, four coordinates suffice for a
+concentrated directed realization. Detailed balance with real
+measurements requires five. If the measurements must also be
+probabilities, even a graph of bounded degree fails. Any positive
+amount of uniform replacement short of erasing the signal restores
+the five-coordinate answer. The signed span of the observations
+stays fixed during this change.
+
+\section{The example and the threshold}
+
+Use angular coordinates \(\theta\) of period \(2\pi\) in a lattice
+basis of any flat torus of dimension \(d\ge3\). Write \(m\) for
+normalized Haar measure, \(e_n(\theta)=\exp(i n\cdot\theta)\) and
+\(Q(n)=n^T G n\) for the energies, where \(G\) is positive definite.
+Consider Robinson's homogeneous sextic \cite{prRobinson}
+\[
+ R(x_1,x_2,x_3)
+ =\sum_j x_j^6-\sum_{i\ne j}x_i^4x_j^2+3x_1^2x_2^2x_3^2 .
+\]
+If \(a,b,c\) are the squares in decreasing order, the polynomial
+equals
+\[
+ \sum_{\rm cyc} a(a-b)(a-c)
+     =(a-b)^2(a+b-c)+c(a-c)(b-c).
+\]
+It is nonnegative, with ten real projective zeros represented by
+\begin{equation}\label{boundary:directions}
+ (\pm1,\pm1,\pm1),\qquad
+ \text{permutations of }(\pm1,\pm1,0),
+\end{equation}
+modulo simultaneous sign change.
+
+Let \(B\) have rows \((1,u,u^2)\), \(u=3,4,5\), so it is invertible.
+For each of the ten representatives \(w\), the components of \(Bw\)
+are nonzero with distinct absolute values. Indeed
+\(|w_1+w_2u+w_3u^2|\) is positive and strictly increasing for
+\(u\ge3\), whether the leading term is linear or quadratic.
+Put \(\theta'=(\theta_1,\theta_2,\theta_3)\) and take
+\begin{equation}\label{boundary:sextic}
+            f_*(\theta)=c_* R(B^{-1}\sin\theta')
+\end{equation}
+with a positive normalization making its maximum \(1/4\).
+Together with \(f_*\) use the letters
+\[
+ \tfrac12-f_*,\qquad
+ \frac{2\pm\cos\theta_j}{16d},\qquad
+ \frac{2\pm\sin\theta_j}{16d}\qquad(1\le j\le d).
+\]
+Their full list \(f=(f_i)\) sums to one. It separates points, and
+its complex linear span contains \(1,e_{\pm\mathbf e_j}\) for each
+coordinate unit vector \(\mathbf e_j\). For \(r=4d+2\) letters,
+independent uniform replacement with probability \(\eta\) gives
+\[
+               f_i^\eta=(1-\eta)f_i+\eta/r,\qquad 0\le\eta\le1.
+\]
+All statements below concern the complete stationary words with
+one observation per occupied tick. Bounded degree means a uniform
+finite bound on the number of possible successors of a site in
+the \emph{union} over the allowed gaps.
+
+\begin{theorem}[A sharp change at zero noise]\label{boundary:threshold}
+For every \(0\le\eta<1\) and every nonempty schedule \(S\) bounded
+away from zero, the least concentrated directed placement dimension
+for \(f^\eta\) is \(d\). The steps can commute and the site
+probabilities can have a common strictly positive floor.
+For bounded real site measurements with detailed balance the least
+dimension is \(d+1\), even without assuming concentration.
+
+For \(0<\eta<1\), the same reversible minimum \(d+1\) holds with
+genuine site probabilities, again with a positive floor attainable.
+At \(\eta=0\), for \emph{every infinite set} \(S\) of distinct
+positive gaps, no stationary reversible model of bounded degree
+with nonnegative site likelihoods exists. This exclusion requires
+neither an embedding nor a mass tail bound. For \(k\) distinct
+positive gaps any such reversible model must have a site with at least
+\begin{equation}\label{boundary:degree}
+                       k+2k^{\,1-1/d}
+\end{equation}
+possible successors.
+\end{theorem}
+
+At \(\eta=1\) the table is independent uniform sampling. When
+\(0\le\eta<1\) and \(\inf S=0\), even a directed common placement
+is excluded by Proposition~\ref{boxes:tiny} since the smooth
+likelihood vector has a diffuse part. Thus on infinite schedules
+the positive-noise conclusion has exactly the lower gap restriction
+already forced by the continuum.
+
+\subsection{Attainment and the two dimension bounds}
+
+The full character space is reached, since the unital algebra
+contains the coordinate characters and their inverses.
+Every multiplier in the measured span has finite Fourier support.
+A real basis of sines and cosines, at addresses given by coordinatewise
+absolute frequencies, is an orthogonal grid of bounded multiplicity
+and bounded multiplication displacement. This works also with
+off-diagonal \(G\). Theorem~\ref{implementation:directed} gives
+the directed realization in \(d\) coordinates.
+
+To get a positive floor even at \(\eta=0\), choose its quadrature
+after the low space has been fixed. All integrands in that
+quadrature are trigonometric polynomials. Take a product grid of
+\(N\) equally spaced angles in each coordinate, where \(N\) exceeds
+every absolute coordinate frequency in the finite list. Every
+translate of this grid with uniform weights integrates the list
+exactly by geometric summation. A nonzero trigonometric polynomial
+cannot vanish on an open set, by uniqueness in one variable
+successively. Avoid the finite union of closed sets of shifts
+placing any node on the zero set of any letter. Each excluded set
+has empty interior, so a shift remains. The finitely many
+evaluations are then strictly positive. The construction uses
+these evaluations as the actual site letters. The floor may
+depend on the chosen gap bound and band.
+
+Theorem~\ref{implementation:reversible} supplies \(d+1\) coordinates
+for real measurements, and for probabilities whenever \(\eta>0\)
+by choosing the tolerance smaller than \(\eta/r\). Both upper
+constructions have exponential spatial tails. They work on
+the whole ray \(t\ge t_0=\inf S>0\) when only word agreement is
+required. Indeed in the orthogonal basis the two directed heat
+factors have times at least \(t_0/2\), and the reversible high
+tail is bounded using \(t_0\) alone. The positive heat minimum at
+the lower endpoint bounds all later kernels below. Thus the same
+threshold and kernels apply, fixing the carrier powers using
+any one compact initial interval. The strict complementary
+operator bound of Chapter~\ref{ch:implementation} can be required
+on a prescribed compact interval. Its uniform margin is not
+used on the ray.
+
+The measured span is unchanged for \(\eta<1\) since the unit is
+available. Example~\ref{cuts:torus} gives \(n\ge d\) at one tick
+under concentration. For detailed balance use
+Theorem~\ref{selectors:lower}. The gradient algebra consists of
+trigonometric polynomials, since the metric coefficients are
+constant. Their restrictions to affine geodesics have at most
+as many terms as their Fourier supports. All words in the
+Laplacian and the measured multipliers applied to the unit
+also have finite Fourier support, and the coordinate sines
+have independent differentials at zero. Thus \(n\ge d+1\)
+without concentration.
+
+It remains to prove the nonnegative obstruction and the degree
+bound at \(\eta=0\). The key difference is the sign of the
+coefficients in a decomposition of a multiplication operator.
+
+\section{From the transition rows to sparse polynomials}
+
+Suppose a bounded-degree reversible model exists. Delete sites of
+zero mass. By Proposition~\ref{cuts:local} there is a unital
+isometry \(U:L^2(m)\to\ell^2(\pi)\) with rows \(v_x\) of mean
+one and, for a gap \(s\) and any measured function \(f_i\),
+\begin{align}
+ K_s v_x&=\sum_y P_s(x,y)v_y,\nonumber\\
+ M_{f_i}K_s v_x&=\sum_y P_s(x,y)g_i(y)v_y,
+       \label{boundary:rows}
+\end{align}
+where \(g_i\) are the hidden likelihoods. We use the real rows
+and complexify the equations linearly. The same proposition gives
+\(P_s U=U K_s\) and \(P_s M_{g_i}U=U K_s M_{f_i}\).
+Taking the adjoint of the first identity and applying \(U^*\)
+on the left of the second gives
+\(K_s U^* M_{g_i} U=K_s M_{f_i}\).
+Injectivity of \(K_s\) therefore gives, for all complex \(h\),
+\begin{equation}\label{boundary:frame}
+ \int f_* |h|^2\,dm
+      =\sum_x a_x|\langle v_x,h\rangle|^2,\qquad
+                 a_x=\pi_x g_*(x)\ge0 .
+\end{equation}
+The measured mark \(f_*\) does not need to occur twice at the
+same instant to obtain this equality.
+
+\begin{lemma}[Counting frequencies without a multiplicity bound]
+\label{boundary:frequency}
+If the \(v_x\) meet at most \(b\) distinct heat energies each,
+then each has at most \(K\) Fourier terms, for a common finite
+\(K\). An infinite schedule automatically gives the energy
+hypothesis with \(b\) equal to the degree bound.
+\end{lemma}
+
+\begin{proof}
+For any fixed tick \(s\) the positive powers \(K_s^jv_x\),
+\(1\le j\le b\), span \(v_x\) by polynomial interpolation on
+its at most \(b\) nonzero eigenvalues of \(K_s\). By
+\eqref{boundary:rows} each \(M_{f_i}K_s^jv_x\) lies in the span
+of rows within \(j\) forward steps, first iterating the blank
+identity and then the measured one. Thus \(e_{\mathbf e_l}v_x\)
+lies in a span of uniformly boundedly many rows for each \(l\),
+and has uniformly bounded energy count. If \(n\) occurs in
+\(v_x\), then \(Q(n)\) and all \(Q(n+\mathbf e_l)\) belong to
+these finite lists for that row. Their differences are
+\(2(Gn)_l+G_{ll}\), determining \(n\) since \(G\) is invertible.
+The number of possible lists of choices is uniformly bounded.
+
+For an infinite schedule, the first equation of
+\eqref{boundary:rows} places all the translates \(K_s v_x\)
+in the span of the successors. If there were \(b+1\) distinct
+active energies, projection onto them at \(b+1\) distinct
+times would give independent vectors. Indeed a nonzero real
+combination of \(j\) exponentials with distinct real exponents
+has at most \(j-1\) distinct real zeros, by factoring out one
+exponential and using Rolle's theorem inductively. The resulting
+real evaluation matrix is invertible over \(\mathbb C\) as well.
+This argument needs no accumulation point at a positive time.
+\end{proof}
+
+Assume for now there is a common Fourier term bound \(K\).
+For \(a_x>0\), \eqref{boundary:frame} implies
+\begin{equation}\label{boundary:integrability}
+                  \int \frac{|v_x|^2}{f_*}\,dm\le a_x^{-1}.
+\end{equation}
+In fact take \(h=v_x/(f_*+\epsilon)\). The left side of
+\eqref{boundary:frame} is at most
+\(I_\epsilon=\int |v_x|^2/(f_*+\epsilon)\,dm\), while the
+single summand is \(a_x I_\epsilon^2\). Let \(\epsilon\)
+decrease to zero.
+
+For each direction \(w\) in \eqref{boundary:directions} put
+\(v=B w\). The zero set of \(f_*\) contains the analytic arc
+\begin{equation}\label{boundary:arc}
+            \theta_j(t)=\arcsin(v_j t),\qquad 1\le j\le3,
+                      \quad |t|\text{ small},
+\end{equation}
+with all other angles free. This is a smooth sheet of codimension
+two. Since \(f_*\) is nonnegative, its first derivatives vanish
+on the sheet. In smooth local coordinates with two normal
+coordinates \(z\), Taylor's formula gives \(f_*\le C|z|^2\).
+If the continuous polynomial \(v_x\) were nonzero anywhere on
+this sheet, \eqref{boundary:integrability} would contradict
+the divergence of \(\int_{|z|<\delta}|z|^{-2}\,dz\) in two
+dimensions. Thus every contributing row vanishes on all ten
+sheets.
+
+\section{A frequency bound along a curved arc}
+
+A term count bounds neither the frequencies themselves nor
+their derivatives. The curvature in \eqref{boundary:arc}
+instead bounds the differences of frequencies that can cancel
+in a minimal relation.
+
+\begin{lemma}\label{boundary:wronskian}
+Restrict distinct characters of the first three coordinates
+to any one arc \eqref{boundary:arc}. In a minimally linearly
+dependent collection of \(r\) such restrictions, the
+\(\ell^1\)-diameter of the frequencies is at most
+\(48(r-1)(r-2)\).
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+ z_j=s_j+i v_j t,\qquad z_j^{-1}=s_j-i v_j t,\qquad
+                         s_j^2=1-v_j^2t^2 .
+\]
+The restricted characters are Laurent monomials in the \(z_j\).
+All are regular and nonzero over finite \(t\) in the local
+branch parameter. The six branch values \(\pm1/v_j\) are
+distinct. Continuing around one of these values flips just
+one square root. Hence all eight choices are accessible, and
+a relation or independence on one branch persists on every
+branch by continuation along paths and their inverses.
+
+Set \(m_0=r-1\). The Wronskian \(W\) in \(t\) of any \(m_0\)
+of the characters is not identically zero. For independent
+analytic germs, elimination on the Taylor coefficients gives
+a basis of distinct initial orders, whose leading Wronskian
+coefficient is a nonzero Vandermonde factor times the leading
+coefficients. Changing the omitted term multiplies \(W\) by a
+nonzero constant by minimal dependence and multilinearity.
+
+The product of the eight continuations of \(W\) is a nonzero
+rational function of \(t\). The derivatives are rational in
+\(t,s_1,s_2,s_3\), and invariance of the product under each
+sign change removes the square roots by the quadratic equations.
+Its only possible finite poles are at the six branch values.
+At such a value \(t_*\) take \(t-t_*=w^2\). A \(t\)-derivative
+lowers order in \(w\) by at most two. Thus each Wronskian has
+order at least \(-m_0(m_0-1)\) in \(w\), and the product has
+pole order at most \(4m_0(m_0-1)\) in \(t-t_*\). Its total
+finite pole order is at most \(24m_0(m_0-1)\).
+
+At infinity put \(w=1/t\). In the reciprocal pair \(z_j,z_j^{-1}\)
+one member has a simple pole and the other a simple zero.
+All combinations of the three orders occur on the eight
+branches. For frequency \(n_l\) write
+\(\nu_l(\epsilon)=\epsilon\cdot n_l\) for its order on the
+branch \(\epsilon\in\{-1,1\}^3\). Differentiation by
+\(-w^2\partial_w\) raises order by at least one. On each
+branch omit a term of least order, which does not change
+the order of \(W\). Then
+\[
+  \operatorname{ord}_{\epsilon} W
+       \ \ge\ \sum_{l=1}^r\nu_l(\epsilon)
+                         -\min_l\nu_l(\epsilon).
+\]
+The first sum cancels between opposite branches. The order of
+a nonzero rational function at infinity is at most its total
+finite pole order. Consequently
+\[
+        -\sum_\epsilon\min_l\nu_l(\epsilon)
+                          \le24m_0(m_0-1).
+\]
+The sum of the widths \(\max_l\nu_l-\min_l\nu_l\) over branches
+is twice the left side. Each pairwise \(\ell^1\) distance is the
+maximum absolute order difference over those branches, proving
+the bound.
+\end{proof}
+
+\section{Summation over the rows}
+
+Group the at most \(K\) frequencies of a contributing row by
+their last \(d-3\) coordinates. Fourier uniqueness in those free
+coordinates separates the vanishing on the ten sheets into the
+same assertions for each group. Within a group join frequencies
+whose first three coordinates have \(\ell^1\) distance at most
+\(48K^2\). Every connected component vanishes separately on
+every arc. Indeed on a fixed arc any relation is a sum of
+minimal relations supported in it. To see this, choose a minimal
+dependent subset of its support and subtract a scalar multiple
+of that relation to eliminate one coefficient, then induct.
+By Lemma~\ref{boundary:wronskian} each minimal relation stays
+in a component. The graph used here is the same for all ten
+arcs.
+
+A component has diameter at most \(48K^3\). Choosing one of its
+frequencies \(m_{xj}\) as origin gives
+\begin{equation}\label{boundary:components}
+       v_x(\theta)=\sum_j e_{m_{xj}}(\theta)\,p_{xj}(\theta').
+\end{equation}
+Every \(p_{xj}\) belongs to one finite-dimensional space \(V\)
+of trigonometric polynomials in the first three variables
+with frequency radius at most \(48K^3\) and vanishing on all
+the arcs. Every element of \(V\) vanishes to order at least
+four at zero. Indeed its lowest nonzero homogeneous term must
+vanish on all tangents \(Bw\), and no nonzero homogeneous
+polynomial of degree at most three can do this. It suffices to
+check cubics after composition with \(B\), multiplying a lower
+degree polynomial by a monomial if necessary. On each coordinate
+plane the directions with the two nonzero entries \(\pm1\)
+force the coefficients of \(x_i x_j^2\), \(j\ne i\), to be
+the negative of that of \(x_i^3\). On the full sign cube the
+remaining cubic is a combination of the three single signs
+and their product. These four sign functions are orthogonal,
+so all coefficients vanish.
+
+The uniformity in \eqref{boundary:components} is important.
+Pointwise Taylor estimates on separate rows would not by
+themselves justify summing over the sites. Let \(\Delta\)
+be the finite set of possible offsets from \(m_{xj}\), with
+zero last \(d-3\) coordinates. For any \(m'\in\mathbb Z^d\),
+disjointness of component supports in one row and
+\eqref{boundary:frame} on unit characters give
+\begin{align*}
+ \sum_{x,j:\,m_{xj}=m'} a_x\|p_{xj}\|_2^2
+ &\le \sum_{\delta\in\Delta}\sum_x
+                    a_x|\widehat v_x(m'+\delta)|^2\\
+ &= |\Delta|\int f_*\,dm=:C_K .
+\end{align*}
+Here and below ignore rows with \(a_x=0\).
+Take an orthonormal basis \(b_l\) of \(V\) for normalized Haar
+measure. Apply Cauchy--Schwarz first to at most \(K\) components
+per row and then to expansion in this basis. Grouping by \(m'\)
+and applying Parseval gives
+\begin{align*}
+ \int f_*|h|^2\,dm
+ &\le K\sum_{x,j} a_x\|p_{xj}\|_2^2
+           \sum_l|\widehat{\overline{b_l}h}(m_{xj})|^2\\
+ &\le K C_K\sum_{m',l}|\widehat{\overline{b_l}h}(m')|^2
+  =K C_K\int\sum_l|b_l|^2|h|^2\,dm .
+\end{align*}
+Since this holds for every \(h\), continuity and full support
+give \(f_*\le K C_K\sum_l|b_l|^2\) everywhere. The right side
+is \(O(|\theta'|^8)\) near zero. The left has leading term
+\(c_*R(B^{-1}\theta')\) of degree six, strictly positive along
+some direction. This contradiction rules out a common Fourier
+term bound. By Lemma~\ref{boundary:frequency} it rules out a
+common energy count even at a single tick, and eliminates
+bounded-degree reversible probability models on every infinite
+schedule.
+
+\section{The cost of finitely many gaps}
+
+Let \(s_1,\ldots,s_k\) be distinct gaps. For a reversible model
+of bounded degree pick \(x\) with at least \(k\) energies in
+\(v_x\), possible by the preceding contradiction. Exponential
+interpolation makes
+\[
+                 W=\operatorname{span}\{K_{s_i}v_x:1\le i\le k\}
+\]
+a \(k\)-dimensional space. The span of successor rows at \(x\)
+contains \(W\), \((\sin\theta_j)W\) and \((1-\cos\theta_j)W\)
+for all \(j\), by \eqref{boundary:rows}. All elements of \(W\)
+are analytic by Gaussian Fourier damping.
+
+Order Taylor monomials at zero by total degree, breaking ties
+lexicographically. Elimination gives a basis of \(W\) with
+distinct initial exponents \(A\subset\mathbb N_0^d\), \(|A|=k\).
+The order respects multiplication, so the successor span has
+dimension at least
+\[
+          |A+\{0,\mathbf e_j,2\mathbf e_j:1\le j\le d\}|.
+\]
+For fixed \(j\), every occupied coordinate line in direction
+\(j\) gains at least two exponents beyond the last one. If
+\(A_{\widehat j}\) is the projection dropping coordinate \(j\),
+this gives \(k+2|A_{\widehat j}|\). Some projection has size
+at least \(k^{1-1/d}\) by the discrete Loomis--Whitney inequality
+\cite{geoLW}. To verify this take a uniform random
+point of \(A\), and expand each projected entropy by the chain
+rule in the original coordinate order. Dropping an earlier
+conditioning coordinate can only increase a retained conditional
+entropy. Each coordinate occurs \(d-1\) times, so the sum of
+projected entropies is at least \((d-1)\log k\). Each is at
+most the logarithm of its support size. This proves
+\eqref{boundary:degree} and completes the proof of
+Theorem~\ref{boundary:threshold}.
+
+In \(n\) coordinates at separation \(a\) and jump bound \(Ja\),
+packing consequently requires
+\[
+                  (1+2J)^n\ge k+2k^{1-1/d}.
+\]
+For the four-torus the right side is $k+2k^{3/4}$. The degree must
+grow with the list. It can nevertheless remain finite for each list
+separately.
+
+\begin{proposition}[Finite lists and the likelihood floor]\label{boundary:finite}
+On a closed connected Riemannian manifold let continuous likelihoods
+sum to one, omitting zero letters. Every finite nonempty list of
+positive heat gaps admits one exact countable stationary realization
+of all mixed words on a common bounded-degree graph. The steps may
+be reversible and positive semidefinite and the emissions deterministic.
+Alternatively a common strictly positive site likelihood floor is
+possible under reversibility exactly when every continuum letter has
+positive minimum.
+\end{proposition}
+
+\begin{proof}
+For the graph construction we use the finite-list theorem RR
+\cite[Ch.~80, \S\S2--8]{dcetN}. Its treatment of zeros is worth
+specifying. Pass to $\widehat H=\bigoplus_i L^2(f_i\,dm)$,
+$Jh=(h,\ldots,h)$, with coordinate projections $D_i$.
+Then $J^*J=I$, $J^*D_iJ=M_{f_i}$, so replacing heat by $JK_sJ^*$
+and letters by $D_i$ preserves the word integrals. The construction
+in the cited proof lifts this projection alphabet to a common site
+space by a unital isometry $U$ with
+\[
+ U D_i=M_{{\bf1}_{\{i\}}}U,\qquad
+ P^0_s U=U J K_s J^*
+\]
+for the finite list of half-gaps $s$. Here $\{i\}$ denotes the
+sites carrying letter $i$. The self-adjoint stochastic half-steps
+use a common bounded-degree graph. Squaring gives positive semidefinite
+steps for the listed gaps, with a common degree bound at most the
+square of the old bound. The displayed identities give all mixed words
+by induction. This use of RR needs no Euclidean placement or
+commutation on the orthogonal complement.
+
+For necessity of a floor $\delta$, pair arbitrary linear combinations
+of strict halves across one tick with and without a central letter.
+By reversal the site inequality transfers to
+$\langle h,M_{f_i}h\rangle\ge\delta\|h\|^2$ on the closed reached space.
+That space contains all polynomials in $f_i$. Indeed it contains
+the constant and reduces the self-adjoint heat step $K$, and
+$KM_{f_i}$ preserves it. Project to its orthogonal complement and
+use injectivity of $K$ to obtain invariance under $M_{f_i}$.
+Approximate a continuous bump supported below $\delta$ by polynomials
+in the letter. Full support of volume rules out any value below
+$\delta$. Conversely, for $r$ letters take
+$0<\delta<\min(1/r,\min_{i,x} f_i(x))$. Realize the probabilities
+$(f_i-\delta)/(1-r\delta)$ deterministically and independently
+replace the emitted label by a uniform one with probability $r\delta$.
+Multilinearity restores the required words with the claimed floor.
+\end{proof}
+
+The zero set alone does not decide existence on an interval. The
+coordinate likelihoods in Example~\ref{precision:example} have zeros
+and still admit a reversible placement in $d+1$ coordinates. Indeed
+$2(1\pm\cos x)=(1\pm\cos x)^2+\sin^2x$, and a shift treats sine.
+These sums of squares put them under the interval construction
+of \cite[Ch.~80, \S10, RY]{dcetN}. For the sextic, positivity in
+\eqref{boundary:frame} and the forced support bound make the same
+goal impossible. Both experiments share the coordinate quadratures.

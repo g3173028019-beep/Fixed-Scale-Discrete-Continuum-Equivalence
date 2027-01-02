@@ -1,0 +1,540 @@
+\chapter{What a critical forecast actually decodes}\label{ch:critical}
+
+A posterior probability of \(1/2\) and one of \(1\) both give
+vanishing log loss after division by \(\sqrt N\). Only the second
+gives certain recovery. To tell them apart, draw two histories
+independently from the posterior of the same forecast cell. At
+common record times we can compare the centered measures of
+Chapter~\ref{ch:scenery}. If the histories differed early, this
+comparison would force too many long matching suffixes, contrary
+to the estimate in Chapter~\ref{ch:runs}.
+
+\section{The decision law}
+
+Use the critical cosine experiment of Chapter~\ref{ch:histories},
+with fixed sufficiently small positive strength and \(h=\chi\).
+Let \(x\) have the stationary sign law \(\nu\), \(Z_i=x|_i\),
+\(Y=T_q(x)\), and \(W_i\) the width of its length-\(i\) cylinder
+in a prescribed initial chart \(q\). Write
+\[
+ R_i=\log(\nu[Z_i]/W_i),\qquad X_N(u)=N^{-1/2}R_{\lfloor Nu\rfloor}
+\]
+with linear interpolation. The chart may vary deterministically
+with \(N\). Observe the translated grid cell containing \(Y\)
+at mesh \(e^{-\chi Nt}\). Let \(p_N(a,t)\) be the conditional
+probability assigned by this observation to the \emph{sampled}
+word \(Z_{\lfloor aN\rfloor}\).
+
+\begin{theorem}[Critical decisions]\label{critical:main}
+Take \(0<a<t\). Let \(X=v\mathcal B\) be the Brownian limit of
+Lemma~\ref{histories:clt}, \(M(t)=\max_{[0,t]}X\),
+\(M^a(t)=\max_{[a,t]}X\), and \(s_*(t)\) the unique maximizer on \([0,t]\). Jointly with the input path,
+\begin{equation}\label{critical:decision}
+ \left(-\frac{\log p_N(a,t)}{\sqrt N},p_N(a,t)\right)
+   \ \Longrightarrow\
+ \left(M(t)-M^a(t),\mathbf1_{\{s_*(t)>a\}}\right).
+\end{equation}
+The expectations of the first components also converge.
+The optimal success probability for the entire prefix tends to
+\[
+                        \frac{2}{\pi}\arccos\sqrt{a/t}.
+\]
+The conclusions hold on finite lists, uniformly in deterministic
+charts and grid translations. At exact resolution the conditional
+law of the history is almost surely a point mass in every fixed
+chart.
+\end{theorem}
+
+For example, if we ask for half the nominal number of signs,
+\(a=t/2\), even the best guess succeeds only half the time in
+the limit. The mean loss per requested sign still tends to zero.
+The logarithmic component of \eqref{critical:decision} follows from
+Theorem~\ref{histories:profile}. We prove the unscaled assertion.
+In the proof, an estimate in
+probability on an event means that its failure intersected with
+that event has probability tending to zero. Conditioning a martingale
+on the event itself would in general change its law.
+
+\section{A common increase of two running maxima}
+
+Draw \(x,\widetilde x\) independently conditional on the terminal
+cell. Each marginal is still \(\nu\). Use tildes on the second
+sample. Pass to any joint limit of the two normalized paths and
+the indicator of disagreement up to \(\lfloor aN\rfloor\), using
+tightness of the marginals. They need not be independent in the
+limit. Their running maxima agree on \([0,t]\). Indeed at each
+earlier deterministic time the output cells agree or are adjacent.
+The total mass of a cell and its two neighbors divided by the
+sampled cell mass has expectation at most three. Therefore the two
+log masses differ by \(o_{\Pr}(\sqrt N)\). Apply the precision
+profile on rational times and then continuity.
+
+Suppose disagreement has positive limiting probability on
+\(s_*(t)>a\). The Brownian maximum is attained at a unique
+interior time almost surely, and that time has no atoms
+\cite[Chs.~2 and 5]{foreMP}. One can choose
+rational numbers
+\[
+          a<b<s_0<s_1<s_2<\min(t,1.1b)
+\]
+and a fixed \(\zeta>0\) such that with positive limiting probability
+there is disagreement and
+\begin{equation}\label{critical:rises}
+       M(s_0)>M(b)+3\zeta,\qquad
+       M(s_2)>M(s_1)+3\zeta .
+\end{equation}
+Indeed choose \(b\) just before the maximum, \(s_0,s_1\) between
+them with a new record by \(s_0\), and \(s_2\) just after the maximum.
+The countable union of these choices covers the event. Both paths
+have the same inequalities. At finite \(N\) select the analogous
+event with \(2\zeta\) in place of \(3\zeta\) and with both paths
+bounded by a large constant on the relevant normalized horizon.
+Its probability is bounded below along the subsequence by the open
+set inequality. We call this the selected event. Use
+\(m=\lfloor bN\rfloor\). Fix \(s_-,s_+\) strictly between the outer
+endpoints \(s_0,\min(t,1.1b)\), enclosing \([s_1,s_2]\) in their
+interior. These parameters meet \eqref{runs:rise}.
+
+In addition to the terminal observation, use nested dyadic grids
+of mesh \(2^{-j}\) translated by a common independent uniform
+\(u\in[0,1]\), and a second set translated by \(u+1/3\).
+We keep the original coupling. At levels
+\(t_j=j\log2/(\chi N)\) through \(s_2\) and any fixed number of
+extra levels, both samples share the cells of both grids with
+probability tending to one. At the finest of these levels the
+probability of straddling a boundary is bounded by the output
+distance divided by the mesh, exponentially small. Use the
+conditional probabilities under the original single-sample law
+given the grid translation.
+
+For either grid let \(I_j\) be the sampled cell, and put
+\[
+ d_j^0=j\log2+\log\Pr(I_j),\qquad
+ d_j^m=j\log2+\log\Pr(I_j,Z_m).
+\]
+On the selected event the two log masses differ by \(O(\log N)\)
+uniformly from \(s_0\) through \(s_2\), up to any fixed change
+of the limiting indices. Indeed in \eqref{histories:profileeq} the
+running maximum already exceeds its pre-\(m\) value by a margin
+of order \(\sqrt N\) at the start. The width crossing time divided
+by \(N\) differs from \(t_j\) by \(o_{\Pr}(1)\) uniformly, by
+Lemma~\ref{histories:clt} and monotonicity. Tightness of the paths
+preserves the margin. Thus the two maxima over the \emph{actual}
+indices agree exactly. Both log masses rise by at least
+\(\zeta\sqrt N\) over \([s_1,s_2]\), with a common upper bound of
+order \(\sqrt N\).
+
+\section{Transferring the increase to local probabilities}
+
+Let \(p_j,q_j\) be the binary child probabilities conditional on
+\(I_j\), respectively on \((I_j,Z_m)\), and let \(u_2=(1/2,1/2)\).
+For probability vectors put \(D(q\Vert p)=\sum q_i\log(q_i/p_i)\),
+omitting zero-mass terms. Write
+\[
+        b_j^0=D(p_j\Vert u_2),\quad b_j^m=D(q_j\Vert u_2),
+        \qquad e_j=D(q_j\Vert p_j).
+\]
+These are the predictable increases of \(d^0,d^m,d^m-d^0\)
+in their respective filtrations. For the last difference the
+increment is \(\log(q_j(E)/p_j(E))\) at the sampled child \(E\)
+and the filtration includes \(Z_m\). The first filtration omits it.
+
+On any fixed window strictly after \(b\), the expected sums of all
+three nonnegative costs are \(O(\sqrt N)\). This follows by
+telescoping expectations and the first moments in
+Theorem~\ref{histories:profile}. The realized increases agree with
+these sums up to \(o_{\Pr}(\sqrt N)\), uniformly over subintervals.
+Here are the variance estimates justifying this passage.
+For the comparison to the fair vector the conditional second and
+fourth centered moments of the increment are bounded by \(C b_j^i\),
+\(i=0,m\), since \(z|\log z|^r\le C_r(z\log z-z+1)\) on
+\([0,2]\) for \(r=2,4\). For \(Z=q_j(E)/p_j(E)\) we have
+\(\mathbb E Z\le2\) by conditioning first on \(I_j\) and using
+\(q_j(E)\le1\). Conditional on the finer filtration,
+\(\mathbb E(\log Z+Z^{-1}-1\mid I_j,Z_m)\le e_j\).
+The scalar inequality
+\[
+      |\log z|^2\le C(1+\log_+ z)(\log z+1/z-1)
+\]
+follows by Taylor expansion at one and comparison at the endpoints.
+Restrict first to \(\log Z\le6\log N\). On the remaining tail use
+\((\log Z)^2\le C Z^{1/2}\) and \(\mathbb E Z\le2\).
+The total second moment bound for the last increments and for
+their conditional expectations is \(O(\sqrt N\log N)\).
+The martingale maximal inequality proves the claimed approximation.
+
+On the selected event it follows that \(\sum e_j=o_{\Pr}(\sqrt N)\)
+on the window of the second rise, including any fixed enlargement
+in indices. We will need two consequences valid even for levels
+selected with knowledge of both paths.
+\begin{enumerate}
+\item The sum \(\sum |b_j^m-b_j^0|\) is \(o_{\Pr}(\sqrt N)\).
+Indeed the square root of relative entropy to \(u_2\) is Lipschitz
+in the angle of the vector \((\cos^2 v,\sin^2 v)\) for
+\(0\le v\le\pi/2\). At the fair point use the positive quadratic
+Taylor coefficient and at the endpoints the bounded derivative
+of \(v^2\log v\). The squared chord distance between square roots
+is bounded by relative entropy, by Jensen on the affinity
+\(\sum\sqrt{p_iq_i}\). Hence
+\[
+ \sum |b_j^m-b_j^0|
+ \le C\Big(\sum e_j\Big)^{1/2}
+             \Big(\sum(b_j^m+b_j^0)\Big)^{1/2}.
+\]
+\item For fixed \(r,l\ge0\) let \(T_{j,r,l}\) be the total variation
+distance between the two prefix-conditioned laws of the level
+\(j+l\) cell inside the common level \(j-r\) cell, using the two
+sampled prefixes. Take the larger distance for the two grids.
+Set \(T_{j,r,l}=1\) if either pair of parent cells differs. Such a
+mismatch anywhere on our fixed enlarged window has vanishing probability.
+Then \(\sum_j T_{j,r,l}^2=o_{\Pr}(\sqrt N)\) on the selection.
+To prove this compare each law first to the same law with no prefix
+supplied. By the chain rule and Pinsker's
+inequality~\cite{foreCT} its squared
+distance is bounded by half the conditional expectation of
+\(\sum_{i=j-r}^{j+l-1}e_i\) at the start of the block with the
+prefix supplied. For \(r+l>0\) group starts modulo \(r+l\).
+The sums on disjoint blocks minus these conditional expectations
+are martingale differences with total variance
+\(O_{r,l}(\sqrt N\log N)\), by the preceding second moment estimate.
+Thus we may use the actual sums at error \(o_{\Pr}(\sqrt N)\).
+Each index is counted at most \(r+l\) times. The triangle
+inequality now gives the claim. The zero-length case is immediate.
+\end{enumerate}
+
+A last martingale estimate allows an arbitrary choice of disjoint
+intervals. For the martingale part \(M_j'\) of \(d_j^m\) on the
+deterministic window, assume \(\sum b_j^m\le C_0\sqrt N\).
+For any fixed \(\eta\in(0,1)\), simultaneously over families of
+at most \(\eta\sqrt N\) intervals with disjoint interiors,
+\begin{equation}\label{critical:osc}
+ \sum_I\operatorname{osc}_I M'
+ \le C(1+C_0)\sqrt{\eta N}+o_{\Pr}(\sqrt N).
+\end{equation}
+Stop before the next predictable cost would exceed the cap.
+Starting at \(M'_{j_0}\), move a tracking value \(A_j\) by
+projecting it onto
+\([M'_{j+1}-c/2,M'_{j+1}+c/2]\) at each step.
+For \(B_j=M'_j-A_j\) we have
+\(B_{j+1}\Delta A=(c/2)|\Delta A|\). Expanding the square of
+\(B_j+\Delta M'=B_{j+1}+\Delta A\) and summing gives
+\[
+ \sum|\Delta A|\le
+    \sum(2B_j/c)\Delta M'+c^{-1}\sum(\Delta M')^2 .
+\]
+The first sum has variance \(O(C_0\sqrt N)\). The second sum before
+division by \(c\) has predictable part \(O(C_0\sqrt N)\) and its
+martingale part has variance \(O(C_0\sqrt N)\) by the fourth
+moment estimate. The total oscillation is bounded by
+\(c\eta\sqrt N+\sum|\Delta A|\). Set \(c=\eta^{-1/2}\).
+Stopping has no effect on the stated event, proving
+\eqref{critical:osc}.
+
+\section{Finding common cuts of bounded drawdown}
+
+We show that on a set of probability bounded below the observable
+weights \(b_j^0\) in the first auxiliary grid have total at least
+\(c\sqrt N\) on levels \(j\) for which \emph{both} paths are close
+to a running maximum. More precisely, for every \(0\le u'\le\log2\)
+take the first \(i\) with \(W_i\le2^{-j}e^{-u'}\) on either path.
+We require
+\[
+       s_-N\le i\le s_+N,\qquad
+       G_i=\max_{m\le r\le i}R_r-R_i\le H
+\]
+for a fixed \(H\). Later we can also retain the partner estimate
+\eqref{runs:broad} with one fixed constant at the specific phase
+\(u'\) used. We give details of the selection because the weights
+concentrate on very few levels.
+
+On one input start the martingale \(S^*\) of
+Lemma~\ref{histories:clt} at index \(m\). Use its successive first
+crossings of \(S_m^*+l h_0\), \(l=1,2,\ldots\), with fixed \(h_0\)
+larger than the increment bound. Stop counting at a fixed multiple
+of \(N\) beyond this window. Assign the crossing \(i\) to grid
+level \(j(i)=\lfloor-\log_2 W_i\rfloor\). These levels are
+nondecreasing. By \(R_i=S_i^*+O(1)\), each crossing is a visit of
+fixed bounded drawdown. If \(q_N\) crossings land between the
+levels for \(s_1,s_2\), their total height \(h_0 q_N\) is the
+increase of the running maximum from \(m\) across that interval,
+up to \(o_{\Pr}(\sqrt N)\). Indeed the endpoint indices correspond
+to the actual width stops, with at most a bounded number of
+additional digits, and the overshoots are bounded. In particular
+Theorem~\ref{histories:profile} and the martingale comparison give
+\[
+       \sum_{s_1\le t_j\le s_2} b_j^m
+                       =h_0q_N+o_{\Pr}(\sqrt N).
+\]
+On the selected event this is bounded below by a fixed multiple
+of \(\sqrt N\) and above by \(C_0\sqrt N\) after enlarging \(C_0\).
+The width law puts all relevant indices strictly inside the
+chosen enlarged window with probability tending to one.
+
+Fix an arbitrarily small allowed loss, measured in multiples of
+\(\sqrt N\), both in total weight and in expected bad counts.
+Except at this small count of endpoints,
+\begin{equation}\label{critical:endpoints}
+                   |d_{j(i)}^m-R_i|\le C_1 .
+\end{equation}
+For the upper bound use \eqref{runs:broad} at \(l=0\), with
+radius at least two. For the lower bound a uniform translation puts
+the reading within \(\xi W_i\) of a grid boundary with probability
+at most \(2\xi\) for each endpoint before selection. There are
+\(O(\sqrt N)\) endpoints in expectation by Lemma~\ref{runs:survival}.
+Otherwise a whole descendant of bounded further depth lies in the
+cell, since child widths contract by at least a fixed factor.
+Its mass is at least \(c_\xi\nu[Z_i]\) by uniform positivity.
+Choose \(\xi\) small and the fixed ancestor cutoff large. This fixes
+\(C_1\) before choosing the next parameter.
+
+Now choose a large fixed stride \(p\). From a reached level the
+chance that the next \(p\) levels require more than \(D\) digits
+is at most \(C(1+p)/\sqrt D\) by \eqref{runs:stay}, including
+crossings near the end by continuing the martingale. After fixing
+\(p\), take \(D\) large. Discard pairs of crossings \(p\) apart
+with a bad endpoint or excessive wait. By Markov's inequality, off
+an event of arbitrarily small probability their count is at most
+\(\delta\sqrt N\), for a preassigned small \(\delta\). Each bad
+endpoint spoils at most two pairs. Among the \(p\) residue classes
+one has at least \((q_N-p-\delta\sqrt N)/p\) good pairs. They give
+intervals with disjoint interiors. Each supplied log-density rise
+is at least \(p h_0-2 C_1-O(1)\), by \eqref{critical:endpoints}
+and bounded overshoots. The number of selected intervals is at most
+\(O(\sqrt N/p)+1\) on the cap. By \eqref{critical:osc} the sum
+of their absolute martingale changes is at most
+\(O(\sqrt{N/p})+o_{\Pr}(\sqrt N)\).
+It follows that all but
+\[
+      O\big(\delta+(1+C_1)/p+p^{-1/2}\big)\sqrt N
+                                     +o_{\Pr}(\sqrt N)
+\]
+of the supplied weight lies on these intervals. This error can
+be made arbitrarily small in the stated order of choices.
+
+Within the intervals and one bounded number of additional width
+steps, every cut has bounded drawdown by the bounded increments
+and the wait bound \(D\). This covers all \(u'\) since the change in
+log mesh is at most \(\log2\). Transfer the weights back to the
+observable \(b_j^0\) by the first comparison above. Repeat on the
+other input. The observable weights at common cells coincide, so
+the intersection still has weight at least \(c\sqrt N\) for some
+\(c>0\) on events of probability bounded below. Fix those choices.
+
+\section{The limiting comparison of centered measures}
+
+At each retained level take \(u'\) independently of the data with
+uniform integration over \([0,\log2]\), put \(r=2^{-j}e^{-u'}\),
+and take the two width crossings \(i,\widetilde i\) at \(r\).
+Their widths are in \([0.49r,r]\), so fix \(K=1/0.49\) in
+Theorem~\ref{runs:exclusion}. Require its partner bound
+\eqref{runs:broad} with the specified \(A(K)\) and one sufficiently
+large fixed ancestor cutoff. This loses arbitrarily little expected
+weight in units of \(\sqrt N\) by Lemma~\ref{runs:visits}. Each
+terminal index can occur at only boundedly many levels, since the
+ratio of consecutive widths lies in \([0.49,0.51]\) and
+\(u'\) ranges over one dyadic octave.
+
+Weight the retained pairs by \(b_j^0/\sqrt N\), integrate in
+\(u'\) and average over the inputs and grid translation. Restrict
+to the selected event and all the fixed caps just obtained. The
+resulting finite measures have mass bounded above and bounded away
+from zero, with total per original sample bounded above uniformly.
+On each side retain the triple consisting of the reversed word up
+to the crossing, the remaining infinite input, and \(R=W_i/r\).
+Append any fixed past to the reversed word when an infinite one is
+needed. Use compactness to pass to joint limits of the two triples.
+
+We verify the hypotheses of Theorem~\ref{scenery:recognition}.
+For domination, before any selection count \emph{all} visits in
+the enlarged window with \(G_i\le H\), weighting by \(1/\sqrt N\).
+Let \(\Lambda_N\) be their past marginal. This has bounded mass
+and the polynomial cylinder bound in \eqref{runs:marked}, for each
+fixed length and all large \(N\). The unselected visit is measurable
+at the prefix. Conditional futures are bounded by \(C\nu\).
+For any fixed \(i\) and input, integration over the allowed phases
+and levels gives a bounded density in \(\log R\), since
+\(\log R=\log W_i+j\log2+u'\). Thus each selected marginal is
+dominated by \(C\Lambda_N(dp)\nu(dz)\,d\log R\). Pass to a further
+weak limit of the past marginals to obtain the required product
+domination. In particular, limiting crossings are strict. For fixed
+backward depth \(l\) the identity for conditional word masses gives
+\[
+ R_i-R_{i-l}=\log\frac{\nu_{\overline{Z_{i-l}}}[x_{i-l}\cdots x_{i-1}]}
+                         {W_{x_{i-l}\cdots x_{i-1}}(\overline{Z_{i-l}}q)} .
+\]
+For a fixed \(l\) this converges as a function of the triples to
+\(\log(P_l/W_l)\) in the backward notation of
+\eqref{scenery:measure}, by uniform forgetting. Here the finite past
+in the numerator means the actual conditional law after that
+prefix. By \eqref{runs:growth}, the total weight failing the growth
+bound at any lag from \(J\) through \(i-m\) is \(O(e_J)\).
+Pass first on finite ranges with half the strict lower bound, then
+let the ranges increase and \(J\to\infty\). This yields
+\eqref{scenery:growth} almost surely for each marginal.
+
+The actual centered measure on the first side is
+\[
+       \sigma_{Z_m}(Y+r\,\cdot\,)/\nu[Z_i] .
+\]
+For a fixed ancestor depth \(l\), replace \(Z_m\) by \(Z_{i-l}\).
+The exact affine restriction and conditional probability formulas
+show that this finite-ancestor measure converges weakly, jointly
+with the triples, to \(\tau_l\) of \eqref{scenery:measure}.
+The discarded part on each fixed compact window is negligible
+in measure as \(l\to\infty\), uniformly in the upper limit in \(N\),
+by \eqref{runs:branches} at that radius and the summable tail in
+Lemma~\ref{runs:visits}. These are estimates on the marginals before
+any selection. Hence the two actual centered measures converge
+jointly in distribution, in the vague topology, to the full
+measures \(\tau,\widetilde\tau\). To see this, test first on a
+finite list of compactly supported continuous functions, use the
+uniform tail estimate, then take a countable dense list on expanding
+compact intervals with nonnegative cutoffs on each interval. These
+cutoffs bound local mass in probability. Each limit has at least
+unit mass on \([-1,1]\) from its own terminal cylinder.
+
+For each fixed \(r_0,l\) the comparison \(T_{j,r_0,l}\) tends to
+zero under the selected measures. Indeed its weighted square sum
+is bounded by \((\log2)/\sqrt N\) times the unweighted square sum
+and is itself capped, so convergence in probability gives convergence
+of expectations. Include these countably many comparisons in the
+joint convergence. After normalizing the finite measures, use
+Skorokhod's representation theorem on separable complete metric
+spaces~\cite{foreKallenberg}.
+The representation may be extended by sampling the remaining
+finite-\(N\) grid and center data from their regular conditional laws.
+All spaces used here are standard Borel. The following deterministic
+argument applies almost surely.
+
+The two centers differ by \(o(r)\) since \(s_2<t\). For any
+\(M>2\) fix \(r_0\) with \(2^{r_0}/6>M+2\). One of the grids
+places the first center at distance at least \(2^{r_0-j}/6\)
+from the boundary of its parent cell at level \(j-r_0\), since the
+two boundary sets differ by a third of the mesh modulo that mesh.
+This cell contains both centered windows of radius \(Mr\). In
+the two normalizations its masses are bounded above and below by
+vague convergence, using a compact cutoff outside the parent and
+a nonnegative test equal to one on \([-1,1]\) inside it. Approximate
+any continuous function supported on \([-M,M]\) in scaled coordinates
+by constants on level \(j+l\) cells. The error is bounded by its
+modulus of continuity at \(2^{1-l}+o(1)\). The two prefix-conditional
+averages therefore agree in the limit, by taking \(N\to\infty\)
+and then \(l\to\infty\). Divide by the corresponding averages
+of one fixed nonnegative reference function equal to one on
+\([-1,1]\) and supported inside \([-2,2]\). This removes both
+parent normalizations. The same reference works for every \(M\),
+so the full centered measures are proportional.
+
+By Theorem~\ref{scenery:recognition} the triples agree. In particular
+for every fixed \(L'\), the last \(L'\) signs at the two terminals
+agree with full limiting selected mass, since equality on a finite
+cylinder is clopen. The masses were bounded below independently of
+\(L'\). Each first terminal contributes only \(O(1/\sqrt N)\) in a
+sample, and the total sample weight was capped. It follows that
+with probability bounded below, uniformly for each fixed \(L'\)
+in the limit, at least \(c'\sqrt N\) distinct first terminals have
+a matching partner. They satisfy the width, drawdown, early rise,
+disagreement and partner mass conditions of
+Theorem~\ref{runs:exclusion}. Its limit \eqref{runs:zero} contradicts
+this conclusion as \(L'\to\infty\).
+
+\section{From paired histories to a decision}
+
+We have ruled out a limiting disagreement on \(s_*(t)>a\).
+Conditional on \(x\) and its cell, the probability of agreement
+of the two prefixes is \(p_N(a,t)\). To pass to the limit take
+the path and the sampled posterior jointly with the disagreement
+indicator. Test against bounded continuous functions of the path
+and posterior. The limiting conditional expectation of the indicator
+given those variables is \(1-p\), where \(p\) is the limiting
+posterior coordinate. Hence \(p=1\) on \(s_*(t)>a\). On
+\(s_*(t)<a\) the limiting normalized log loss is strictly positive
+by uniqueness of the maximum, which forces \(p=0\). The equality
+event has probability zero. This proves \eqref{critical:decision}.
+Every subsequence and every deterministic sequence of charts and
+translations has the same conclusion. Applying the coordinate
+argument to a common input path gives the finite-list assertion.
+
+If \(p(w)\) are the posterior weights of words at a given cell,
+the mean sampled posterior there is \(\sum_w p(w)^2\), bounded
+above by \(\max_w p(w)\). For any \(0<\delta<1\),
+\[
+        \max_w p(w)\le \delta+\sum_{w:p(w)>\delta}p(w).
+\]
+Take expectations and the limit, then \(\delta\downarrow0\).
+The optimal success thus tends to \(\Pr\{s_*(t)>a\}\).
+The rises after \(a\) and the backward rises before it, measured
+from \(X(a)\), have independent maxima distributed as
+\(v\sqrt{t-a}|G_1|\) and \(v\sqrt a|G_2|\) for independent
+standard normals. This follows by reversing Brownian increments
+on the left and applying reflection on each side. The fraction
+of angles for which the first exceeds the second is
+\(2\arccos\sqrt{a/t}/\pi\).
+
+For a fixed prefix length, the exact scalar gives success at least
+that for any finer requested task using its cell. Fix \(t=1\),
+let \(N\to\infty\) and then \(a\downarrow0\). Every finite prefix
+has optimal success one. Intersect the resulting countably many
+full-measure sets to obtain a measurable exact inverse of the history
+almost surely. This proves Theorem~\ref{critical:main}.
+
+\section{How many signs and how many guesses?}
+
+The decision law also gives two operational descriptions of
+critical resolution. In the first we let the length of the
+recovered word vary. In the second we fix its length and let
+the decoder return several candidates.
+
+\begin{corollary}[Decoded length and candidate lists]\label{critical:lists}
+In the setting of Theorem~\ref{critical:main}, let \(J_N\) be the
+largest \(j\le\lfloor Nt\rfloor\) for which the sampled prefix has
+posterior probability greater than \(1/2\), allowing \(j=0\).
+Then \(J_N/N\Rightarrow s_*(t)\). The same limit holds for the
+length of agreement of two independent draws from the cell
+posterior, capped at \(\lfloor Nt\rfloor\).
+
+Fix \(0<a<t\). Suppose a decoder may return a list of at most
+\(L_N\ge1\) words of length \(\lfloor aN\rfloor\) for each cell,
+with \(\log L_N/\sqrt N\to b\in[0,\infty]\). The optimal probability
+that the sampled word belongs to the list tends to
+\[
+  \Pr\{M(t)-M^a(t)\le b\}
+   =\Pr\{v(\sqrt a\,|G_1|-\sqrt{t-a}\,|G_2|)_+\le b\}
+\]
+for independent standard normals \(G_1,G_2\). In particular,
+\(\log L_N=o(\sqrt N)\) gives the same limit as a single guess.
+Success tends to one exactly when \(\log L_N/\sqrt N\to\infty\).
+\end{corollary}
+\begin{proof}
+Prefix posterior masses decrease with length. Thus
+\(\Pr\{J_N\ge\lfloor aN\rfloor\}=\Pr\{p_N(a,t)>1/2\}\).
+For the agreement length the same tail is \(\mathbb E p_N(a,t)\).
+Both converge to \(\Pr\{s_*(t)>a\}\) by
+\eqref{critical:decision}, which determines the limiting laws.
+
+Write \(B_N=-\log p_N(a,t)\) and let \(S_N\) be optimal list
+success. At each cell all words of probability at least \(1/L_N\)
+fit together in one list. Words with probability below \(e^{-u}/L_N\)
+contribute at most \(e^{-u}\) to any such list. Hence for \(u>0\),
+\[
+ \Pr\{B_N\le\log L_N\}\le S_N
+ \le\Pr\{B_N\le\log L_N+u\}+e^{-u}.
+\]
+Take \(u=N^{1/4}\). Reflection on either side of \(a\), as above,
+gives the displayed distribution of the limiting loss. It is
+continuous on the positive half-line with unbounded support, so
+the two bounds agree in the limit for \(0<b\le\infty\). At zero
+there is an atom. The upper bound follows from weak convergence
+by first enlarging the normalized threshold to any positive
+constant, then sending it to zero. The single-guess conclusion of
+Theorem~\ref{critical:main} attains that atom. Finally, any bounded
+subsequence of normalized list budgets has a convergent further
+subsequence with limiting success strictly below one.
+\end{proof}
+
+For an exact scalar, almost sure recovery still leaves a question
+of pointwise injectivity. The two first-level child hulls overlap
+in a real interval by Theorem~\ref{histories:cosine}. Since the child
+images fill their hulls, each point of the overlap has at least
+two histories. The posterior assertion concerns the mass assigned
+to those histories, even when their common output is known exactly.

@@ -1,0 +1,255 @@
+\chapter{Bounded reached multiplicity in arbitrary dimension}\label{ch:bounded}
+
+In the complete-band setting the bounded-multiplicity result and
+its finite-depth version were obtained by a differential fraction
+argument~\cite[Ch.~1]{dcetY}. The angular construction gives a
+shorter route at full rank, and applies to general smooth real
+measurements. The dimension restriction in the orthogonal grid theorem came from
+long paths inside one joint space. A uniform bound on the multiplicity
+of each reached energy rules out those paths. Whenever the angular
+chart exists, the bound also forces the number of angles to be the
+full dimension. Both statements
+concern the \emph{reached} multiplicity \(b_\lambda=\dim H_\lambda\).
+A bound for the multiplicities of the entire Laplacian is unnecessary.
+
+Use a closed connected smooth manifold of dimension \(d\ge1\), with
+smooth real marks \(f_0=1,f_1,\ldots,f_p\). Write \(M_i=M_{f_i}\).
+Site marks are bounded and real. Keep the prescribed spacing \(a>0\).
+Define the valence of a whole energy by
+\[
+ v_\lambda=\#\{\mu:E_\mu M_i E_\lambda\ne0
+                            \text{ for some }1\le i\le p\},
+ \qquad v_*=\sup_\lambda v_\lambda .
+\]
+Centering the marks can change only the presence of the input energy
+itself. All dimensions and blocks in this test are determined by
+the one-tick word table, by Theorem~\ref{words:recovery}.
+
+\section{Reversible tests at increasing finite depths}
+
+Fix an integer \(n\ge1\). Write \(\mathcal J(n)\) for the following
+condition. Through arbitrarily large orders \(N\) there are reversible
+placements in dimension \(n\) with one common jump ratio \(J\).
+Each placement agrees on all ordinary stationary words through its
+order, allowing every nonempty ordered composition in each gap.
+For each test the list of positive times either has rational rank
+greater than \(n\) or contains infinitely many distinct times.
+Rational rank is the dimension of the rational span of the times.
+The lists, marks, sites and stationary laws may vary with the test.
+There is no common bound on the mark norms. The test prescribes no
+band isometry or complementary cutoff.
+
+\begin{proposition}[Rank bound from finite depths]\label{bounded:finite}
+Suppose \(\mathcal J(n)\) holds. Enlarge \(J\) to at least one and
+choose an integer \(l\ge1\) with
+\[
+ \binom{l+n+1}{n+1}-1>(1+2Jl)^n,\qquad
+ K=\lfloor(1+2Jl)^n\rfloor .
+\]
+For every reached energy and every measured letter,
+\begin{equation}\label{bounded:ranks}
+ \sum_\mu\operatorname{rank}(E_\mu M_i E_\lambda)
+      \le K^2 b_\lambda .
+\end{equation}
+In particular \(\beta<\infty\) and \(v_\lambda\le pK^2 b_\lambda\).
+If the maximal differential rank of \(\mathcal A\) is \(e\), then
+\(n\ge e+1\). None of these conclusions requires a bound on
+\(b_\lambda\).
+\end{proposition}
+
+\begin{proof}
+We give the passage from a finite test to whole spectral blocks,
+since the marks may carry invisible components. Let \(W_i\) be
+the smooth spaces of~\eqref{orders:halves} using the present letters.
+They are independent of the tick by spectral interpolation, reduce
+heat and satisfy \(M_rW_{i-1}\subset W_i\). Their union is dense
+in \(\mathcal H\). A strict half is a product applied to \(1\) with
+a nonempty propagation after every multiplication. Include the empty
+half. Halves with at most \(i\) readings span \(W_i\) after closure.
+
+Put \(j=\lfloor N/2\rfloor\). Lemma~\ref{words:strict} gives
+\(U:W_j\to\ell^2(\pi)\) without identifying unpropagated marks.
+For a composition \(\omega\) of positive
+length and total time \(t\), write \(P_\omega\) for the ordered
+product of the site steps and \(D_i\) for the site multiplication.
+Prefixing strict halves gives
+\[
+ U K_t=P_\omega U\quad\text{on }W_j,\qquad
+ U K_t M_i=P_\omega D_i U\quad\text{on }W_{j-1}.
+\]
+These identities suffice for the row calculation in
+Lemma~\ref{orders:select}. In probability coordinates evaluation at
+\(x\) has norm \(\pi_x^{-1/2}\). Write
+\((Uu)(x)=\langle h_x,u\rangle\) and
+\(h_{x,r}=\Pi_{W_r}h_x\). Let \(B_l(x)\) be the radius \(l\)
+ball in the union support graph. Its size is at most \(K\).
+Among compositions of length at most \(l\) there are more than
+\(K\) distinct total times, by counting sums of \(n+1\) independent
+times or using single times from an infinite list.
+
+All corresponding \(K_t h_x\) lie in the span of the ball rows.
+Exponential interpolation as in Lemma~\ref{orders:select} gives
+at most \(K\) energies in \(h_x\). Interpolating on this support
+in both row identities gives, for \(1\le r\le j\),
+\begin{align*}
+ E_\lambda h_{x,r}
+  &\in\operatorname{span}\{h_{y,r}:y\in B_l(x)\},\\
+ \Pi_{W_{r-1}}M_i E_\lambda h_{x,r}
+  &\in\operatorname{span}\{h_{y,r-1}:y\in B_l(x)\}.
+\end{align*}
+For the second inclusion test the second prefix identity on
+\(W_{r-1}\), using \(M_iW_{r-1}\subset W_r\).
+
+Now fix \(\lambda\). The increasing union of \(E_\lambda W_r\)
+is dense in the finite-dimensional \(H_\lambda\), so
+\(H_\lambda\subset W_{j-2}\) for a sufficiently deep test depending
+on \(\lambda\). Choose \(b_\lambda\) of the \(E_\lambda h_x\) as
+a basis there, possible by isometry. Each such vector after \(M_i\)
+belongs to \(W_{j-1}\), so the projection in the second inclusion
+at \(r=j\) loses nothing. Its image uses at most \(K^2\) output
+energies, since it is spanned by \(K\) rows of at most \(K\) energies
+each. At a fixed \(\mu\) the block rank is at most the number of
+basis images with nonzero \(\mu\)-component. Summing this count
+proves~\eqref{bounded:ranks}. The constant is independent of the
+depth chosen for \(\lambda\). Summing over inputs through \(R^2\)
+and over letters proves the assertion about~\eqref{question:beta}.
+
+For the dimension bound, the row inclusions above are exactly
+\eqref{orders:local1} and \eqref{orders:local2}, with \(E_0h_x=1\)
+in probability coordinates. Apply the common-span argument in
+the proof of Theorem~\ref{orders:uniform} with \(m_0=\lfloor j/2\rfloor\).
+It uses just those inclusions and \(M_iW_{r-1}\subset W_r\), so
+applies without the band hypothesis. It yields
+\(\sum_{k\ge1}\dim W_k/k^{n+1}<\infty\). By
+\eqref{words:double}, degree-\(k\) monomials in \(e\) independent
+gradient expressions belong to \(W_{Ck}\), so \(n>e\).
+\end{proof}
+
+\section{Counting angular labels}
+
+\begin{proposition}[A multiplicity cost for missing angles]\label{bounded:count}
+Suppose the three geometric hypotheses of Chapter~\ref{ch:regular}
+hold. In the chart of Theorem~\ref{actions:chart} the number of
+distinct attained leading exponents of eigenvectors through energy
+\(R^2\) is comparable to \(R^s\) for \(R\ge1\). There are at most
+\(C R^s\) distinct reached energies through \(R^2\). For some fixed
+\(A>1\) and \(c_0>0\),
+\[
+       \max_{R^2<\lambda\le A^2 R^2} b_\lambda
+                  \ge c_0 R^{d-s}\qquad(R\ge1).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix the order direction once. By Theorem~\ref{shifts:propagation}
+every such exponent \(m\) is integral, has
+\(|m|\le C(1+R)\), and determines its energy \(Q(m)\). This gives
+both upper bounds. For the lower label count take products of the
+\(s\) gradient polynomials with independent leading exponents from
+Theorem~\ref{actions:chart}. Powers \(k_i\ge0\) give distinct
+exponents \(\sum_i k_i t_i\), retained on projection to their
+leading energies by Corollary~\ref{actions:refined}. The quadratic
+formula for \(Q\) puts all of them below \(R^2\) when
+\(\sum_i k_i\le c_1 R\) for a sufficiently small \(c_1>0\).
+Different exponents may give the same energy.
+
+By Theorem~\ref{words:growth} the total reached dimension satisfies
+\(D(R)\asymp R^d\). Choose \(A\) large enough that
+\(D(AR)-D(R)\ge c_2 R^d\) from these two bounds. Dividing by the
+upper bound on the number of energies through \(A^2R^2\) gives
+the multiplicity estimate.
+\end{proof}
+
+\section{The sharp classification}
+
+\begin{theorem}[Bounded reached multiplicity]\label{bounded:main}
+Suppose \(e=d\) and \(m_*=\sup_\lambda b_\lambda<\infty\).
+The following conditions are equivalent.
+\begin{enumerate}
+\item The one-tick statistic \(\beta\) is finite.
+\item The whole-energy valence \(v_*\) is finite.
+\item Spectral closure holds and each measured signal is a
+trigonometric sum on almost every unit geodesic for Liouville measure.
+\item There is a real orthogonal grid in \(d\) coordinates on
+the reached space itself.
+\end{enumerate}
+When they hold, the least directed dimension under concentration is
+\(d\), and the least reversible dimension is \(d+1\) without any
+tail hypothesis. This applies to every nonempty subset of a compact
+positive time interval, including a single tick. The upper bounds
+permit the strong cutoff~\eqref{question:band} when the measured
+space is a complete band.
+
+When the conditions fail, no finite-dimensional concentrated
+directed or reversible comparison exists on an infinite time set with a common
+jump bound. For each \(n\) we also have
+\[
+           \mathcal J(n)
+           \quad\Longleftrightarrow\quad
+           v_*<\infty\ \text{ and }\ n\ge d+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Finite valence bounds the sum of the ranks for any nonblank letter
+on \(H_\lambda\) by \(v_* b_\lambda\). Thus
+\(\beta\le 1+p v_*\). Finite \(\beta\) gives the third condition
+by Theorem~\ref{bridge:main}, which also extends the trigonometry
+to all gradient expressions on every geodesic with uniform counts
+per expression. The third condition therefore supplies the hypotheses
+of Proposition~\ref{bounded:count}. Since \(b_\lambda\le m_*\),
+the proposition forces \(s=d\).
+
+Use the real test spaces \(U_m\) of Lemma~\ref{grids:probes},
+which applies at full phase rank in every dimension. Each joint
+space \(J_\alpha\) has at most \(m_*\) attained labels. Indeed,
+vectors with distinct leading exponents are independent over
+\(\mathbb C\), and \(\dim_{\mathbb C}J_\alpha^{\mathbb C}\le
+b_{\alpha_1}\). This count concerns actual eigenvectors. The formal
+equation \(Q(m)=\alpha_1\) can have many more solutions.
+
+Within \(J_\alpha\) connect the labels whenever \(U_m\) and \(U_{m'}\)
+are not orthogonal. Each edge has bounded centered orbit distance
+by~\eqref{grids:distance} at \(k=0\). A shortest path uses at most
+\(m_*-1\) edges. Thus the orbit diameter of every component is
+uniformly bounded, regardless of the exceptional hyperplanes.
+The component spans are orthogonal and exhaust \(J_\alpha\).
+Choose real orthonormal bases in these spans and assign each component
+the folded point \(\Phi(m-c)\) of one of its labels using
+Lemma~\ref{grids:fold}, taking coordinate floors. A label determines
+its tuple and occurs in just one component. The inverse lattice
+count and the component dimension bound \(m_*\) give bounded
+occupancy. A nonzero measured entry between two components implies
+a pairing through that multiplier of two of their tests. Apply
+\eqref{grids:distance} at \(k=1\), the diameter bound and the
+Lipschitz property of the fold. This proves locality and the
+fourth condition.
+
+Conversely on an orthogonal grid of the reached space each basis
+vector has only boundedly many possible neighbors. The \(b_\lambda\)
+basis vectors at a given input energy therefore meet uniformly
+boundedly many output energies, proving finite valence.
+
+For implementation use the finite isometric presentation of
+Theorem~\ref{regular:cover}. The reached heat kernel is the average
+of the positive cover kernel over the finite group in one argument,
+and~\eqref{implementation:kernel} follows as in
+Chapter~\ref{ch:implementation}. Theorems~\ref{implementation:directed}
+and~\ref{implementation:reversible} give the stated placements on
+any prescribed compact positive interval. The matching lower bounds
+at even a single tick follow from Theorem~\ref{selectors:lower}.
+On an infinite time set the necessity of finite \(\beta\) follows
+from Corollary~\ref{cuts:average} in the concentrated directed case
+and Proposition~\ref{bounded:finite} in the reversible case.
+
+The same proposition proves necessity for \(\mathcal J(n)\).
+For sufficiency take the reversible interval construction in
+\(d+1\) dimensions and embed it in \(n\) dimensions. Restricting
+to \(n+1\) rationally independent times and truncating the orders
+gives all the tests with a common jump bound.
+\end{proof}
+
+Thus infinite valence excludes \(n<r\) on a prescribed finite
+list of rational rank \(r\). No single-tick exclusion follows in
+that case. For a complete band the constructed isometry and cutoff
+also settle the corresponding stronger finite tests.

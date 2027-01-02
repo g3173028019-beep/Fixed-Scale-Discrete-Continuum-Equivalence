@@ -1,0 +1,4 @@
+D/review-label sections 3-5 and N/lower-phase HC2, HC13. The same convexity and two-range estimate works at every phase rank.
+N/angle sections 1-3, N/review-angle AT1-AT3, AT5 and N/lower-phase HC8, HC14, HC17. Finite-window cluster projections and the fixed initial test replace endpoint Hermite interpolation. The real shift reversal argument works with transverse coefficients.
+N/angle section 7, N/rational-four R1-R3, N/check-rational sections 1-4 and N/lower-phase HC5, HC16-HC17 through GU3. One differential-operator proof covers all ranks.
+N/lower-phase HC6 and N/rational-four R4. The orbit and midpoint tests refine the single exceptional product and norm tests.

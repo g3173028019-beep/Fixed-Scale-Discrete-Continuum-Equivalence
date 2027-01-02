@@ -1,0 +1,157 @@
+\documentclass[11pt,oneside,a4paper]{book}
+\usepackage[textwidth=154mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,newpxtext,newpxmath,bm,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{titletoc,xurl,booktabs,array,longtable,calc,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\colorlet{sea}{accent}
+\definecolor{rust}{HTML}{963F26}
+\definecolor{quiet}{HTML}{4F626D}
+\usepackage[pdfencoding=auto,psdextra,colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksdepth=1,bookmarksnumbered,pdftitle={DCET 3.0. Revised edition. Discrete--continuum equivalence at fixed spacing},pdfauthor={DCET mathematics project}]{hyperref}
+\usepackage{bookmark,fix-cm}
+% Use the optical-size script font at each requested subscript size.
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127}
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6.5>rsfs5 <6.5-8>rsfs7 <8->rsfs10}{}
+\input{symbols.tex}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{2.2em}
+\setlist{leftmargin=1.8em,topsep=4pt,itemsep=2pt,parsep=1pt}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\allowdisplaybreaks[2]
+\newtheoremstyle{result}{8pt plus 2pt}{7pt plus 2pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\newtheoremstyle{concept}{8pt plus 2pt}{7pt plus 2pt}{\normalfont}{}{\color{sea}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{concept}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{claim}[theorem]{Claim}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\LARGE}{\sffamily\color{accent}\normalsize \MakeUppercase{\chaptername}\ \thechapter}{.35em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{.6em}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{\raggedright}
+\titlespacing*{\section}{0pt}{.98em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.8em}{.16em}
+\renewcommand{\proofname}{\sffamily\small\bfseries\color{sea}Proof}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\ensuremath{\square}}}
+\newcommand{\partnamehere}{Mathematical theory}
+\newcommand{\bookmarksline}{\fancyhf{}\fancyhead[L]{\sffamily\footnotesize\color{sea}\bfseries DCET\enspace 3.0}\fancyhead[R]{\sffamily\footnotesize\color{quiet}\partnamehere}\fancyfoot[L]{\sffamily\footnotesize\color{quiet}\nouppercase{\leftmark}}\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}}
+\pagestyle{fancy}\bookmarksline
+\fancypagestyle{plain}{\bookmarksline}
+\renewcommand{\headrulewidth}{.32pt}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
+\titlecontents{chapter}[2.3em]{\small\addvspace{3.35pt}}{\color{ink}\contentslabel{2.3em}}{\hspace*{-2.3em}}{\titlerule*[.7em]{.}\sffamily\color{sea}\contentspage}
+\newcommand{\division}[2]{\clearpage\renewcommand{\partnamehere}{#1\enspace/\enspace #2}\pdfbookmark[-1]{#1. #2}{division#1}\addtocontents{toc}{\protect\addvspace{7pt}\protect\noindent{\protect\color{rust}\protect\sffamily\protect\bfseries\small #1\quad #2}\protect\par}}
+\newcommand{\chapterfile}[1]{\input{text/#1.tex}}
+\newcommand{\revsection}[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak\smallskip}
+\begin{document}
+\frontmatter
+\input{front.tex}
+\clearpage
+\pdfbookmark[0]{Contents}{toc}
+\tableofcontents
+\mainmatter
+\division{I}{What can be observed}
+\chapterfile{question}
+\chapterfile{moments}
+\chapterfile{words}
+\division{II}{Recognition without a dictionary}
+\chapterfile{atlas}
+\chapterfile{boxes}
+\chapterfile{invariants}
+\chapterfile{geometry}
+\chapterfile{ambiguity}
+\division{III}{The cost of locality}
+\chapterfile{spatial}
+\chapterfile{orders}
+\chapterfile{endpoint}
+\chapterfile{cuts}
+\chapterfile{implementation}
+\chapterfile{growth}
+\chapterfile{placement}
+\division{IV}{Finite records and independent waits}
+\chapterfile{finiteupper}
+\chapterfile{finitelower}
+\chapterfile{six}
+\chapterfile{mixed}
+\chapterfile{spacing}
+\chapterfile{coeff}
+\chapterfile{product}
+\chapterfile{mixedlower}
+\chapterfile{closure}
+\division{V}{From spectral data to spatial coordinates}
+\chapterfile{bridge}
+\chapterfile{regular}
+\chapterfile{actions}
+\chapterfile{shifts}
+\chapterfile{selectors}
+\chapterfile{grids}
+\chapterfile{cauchy}
+\addtocontents{toc}{\protect\newpage}
+\chapterfile{bounded}
+\chapterfile{classification}
+\chapterfile{horizontal}
+\chapterfile{transverse}
+\chapterfile{products}
+\division{VI}{Geometry and visible dimensions}
+\chapterfile{examples}
+\chapterfile{excess}
+\chapterfile{flow}
+\chapterfile{flat}
+\chapterfile{surfaces}
+\chapterfile{axes}
+\chapterfile{homogeneous}
+\chapterfile{boundary}
+\division{VII}{Operators, precision and independent futures}
+\chapterfile{operators}
+\chapterfile{compact}
+\chapterfile{precision}
+\chapterfile{arms}
+\division{VIII}{Histories, fractals and dynamics}
+\chapterfile{paths}
+\chapterfile{alphabet}
+\chapterfile{histories}
+\chapterfile{fluctuations}
+\chapterfile{scenery}
+\chapterfile{runs}
+\chapterfile{critical}
+\chapterfile{fibers}
+\chapterfile{readout}
+\chapterfile{inverse}
+\chapterfile{metrics}
+\chapterfile{scope}
+\appendix
+\clearpage
+\pdfbookmark[-1]{Appendix}{appendices}
+\renewcommand{\partnamehere}{Sources and conventions}
+\addtocontents{toc}{\protect\addvspace{7pt}}
+\chapterfile{concordance}
+\backmatter
+\clearpage
+\renewcommand{\partnamehere}{Bibliography}
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\begingroup
+\raggedright\small
+\renewcommand{\bibname}{Bibliography}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt plus 1pt minus 1pt}
+\setlength{\parskip}{0pt}
+\interlinepenalty=10000
+\input{references.tex}
+\end{thebibliography}
+\endgroup
+\end{document}

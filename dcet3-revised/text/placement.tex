@@ -1,0 +1,263 @@
+\chapter{Reversible placement at prescribed times}\label{ch:placement}
+
+The signed criterion of Theorem~\ref{orders:signed} permits the
+first stochastic step to be taken late. Here we fix the interval
+in advance. A positive minimum of the reached kernel on that
+interval allows the low energies to be retained at their actual
+strengths. Uniform ball counts supply locations for the copies
+of the eigenfunctions directly, avoiding a separate coordinate
+after placement of the graph.
+
+Use the reached real space \(\mathcal H\) and the measured space
+\(\mathcal F\) on the compact probability space \(Y\) of
+Chapter~\ref{ch:implementation}. Choose a real orthonormal heat
+basis \((\phi_i)\) with \(\phi_0=1\) and an orthonormal measured
+basis \(b_0=1,b_1,\ldots,b_l\). Here \(\Gamma\) denotes the
+undirected graph on heat basis indices, with an edge between distinct
+\(i,j\) when
+\[
+                 T_{pij}=\int_Y b_p\phi_i\phi_j\,dm\ne0
+                      \quad\text{for some }1\le p\le l .
+\]
+This graph is connected. The closed span of the component of the
+unit contains \(1\) and is invariant under the heat and every
+measured multiplication, so it contains the reached space. A change
+of spanning list of measured functions leaves the graph unchanged.
+
+\begin{theorem}[Graph growth on a prescribed interval]\label{placement:graph}
+Assume the summability in \eqref{implementation:kernel} at all
+positive times and strict positivity of the reached kernel on
+\([t_0,t_1]\times Y^2\), where \(0<t_0\le t_1<\infty\).
+For some integer \(n\ge1\) and nondecreasing \(\omega\ge1\)
+satisfying the summability in \eqref{growth:profile}, suppose
+\begin{equation}
+       V_\Gamma(k)=\sup_i |B_\Gamma(i,k)|
+               \le C k^n/\omega(k)^{n+1}
+                    \qquad(k\ge1).                       \label{placement:bound}
+\end{equation}
+Then on the full lattice \(a\mathbb Z^n\), for any \(a>0\), one can
+realize all mixed words on this interval by commuting reversible
+positive semidefinite Markov steps with a common jump bound and
+exponential stationary tails. Every nearest-neighbor pair communicates
+in one step and there are positive holding probabilities.
+
+The isometry and multiplier identities \eqref{implementation:propagate}
+hold. For any fixed \(\Lambda\) containing the measured spectral
+support one can impose \eqref{implementation:cutoff} on the reached
+band through \(\Lambda\). The site marks can approximate simultaneous
+evaluation vectors to any prescribed uniform tolerance, in particular
+preserving strictly positive probability alphabets.
+\end{theorem}
+
+\begin{proof}
+The unit has finitely many neighbors, so the measured support is
+finite. We use the reversible channel construction of
+Chapter~\ref{ch:implementation} on the given basis, without
+auxiliary eigenfunctions. We give the changes for the geometry,
+the masses and the estimates needed for entrywise positivity.
+
+\emph{Types and masses.}
+For \(D>\Lambda\) let \(E=\{i:\lambda_i\le D\}\),
+\(N_D=|E|\), and \(h_i=d_\Gamma(i,E)\). The core \(E\) is finite
+by summability and \(\|\phi_i\|_\infty\ge1\). Each \(u\notin E\)
+is a moving type of height \(h_u\). Use Lemma~\ref{growth:anchor}
+with this core to put its copies \((u,C)\) at locations \(y(u,C)\)
+on \(X=\mathbb Z^n\), where \(C\) ranges over aligned dyadic cells
+of side \(2^{\lfloor\log_2 h_u\rfloor}\). Occupancy and the movement
+between adjacent types at a common base point are bounded, possibly
+depending on \(E\). The displacement bound
+\(\|y(u,C)-x\|_\infty\le5h_u\) for \(x\in C\) is uniform in \(E\).
+
+Take \(\mu(y)\) proportional to \(4^{-\|y\|_1}\). At \(y\) keep a
+head copy of mass \(\mu(y)/2\) and a reserve copy. Give each moving
+copy mass
+\[
+           p_u\mu(C),\qquad p_u=\delta^{1+h_u}/N_D .
+\]
+For one \(u\) of height \(h\), all cells sent to \(y\) are disjoint
+and lie in the radius-\(5h\) cube about \(y\). Their combined
+\(\mu\)-mass is at most
+\((10h+1)^n4^{5nh}\mu(y)\). There are at most \(N_D V_\Gamma(h)\)
+types of this height. Choose \(\delta>0\) so small that
+\[
+          \sum_{h\ge1} V_\Gamma(h)(10h+1)^n4^{5nh}
+                       \delta^{1+h}<1/4 .
+\]
+This choice is independent of \(D\). Give the reserve the mass
+remaining at \(y\), at least \(\mu(y)/4\). The copy law \(\gamma\)
+then has location marginal \(\mu\). Its type marginal is \(p_u\)
+on moving types, \(p_o=1/2\) on the head and the total remaining mass
+on the reserve. Conditional on location the head probability is
+always \(1/2\). For a finite set \(A\) of nonreserve types, group
+their copies within each cell of their coarsest partition, using
+singletons for the head. By adding subcell masses the type
+probabilities in a group are \(p_u/p_A\), \(p_A=\sum_{u\in A}p_u\).
+
+\emph{Profiles.}
+Use the unit vectors \(w_*=(\sqrt{p_u})_u\) over all types and
+\(e_o\) at the head. For a prescribed small \(\chi>0\) we need
+the overlap bound \eqref{implementation:overlap}. First, in the
+space of all graph vertices take the vectors
+\(\exp(-\eta d_\Gamma(i,u))\) indexed by \(u\). At neighboring
+centers their coordinate ratios lie in \([e^{-\eta},e^\eta]\),
+so their unit normalizations differ in norm by at most
+\(e^{2\eta}-1\). Truncate at distance \(L\) before normalizing.
+The omitted squared norm is at most
+\(\sum_{k>L} V_\Gamma(k)e^{-2\eta k}\), and the retained norm
+is at least one. Thus by choosing \(\eta\) small and then \(L\)
+large the truncated unit vectors are arbitrarily close on edges,
+uniformly in \(D\). At \(h_i>L\) they involve only moving types.
+Call these vectors \(\xi_i\), extended by zero to the other types.
+
+With \([v,w]_t\) the unit normalization of \((1-t)v+tw\), take
+an integer \(T>L+2\) and set for \(i>0\)
+\[
+ w_i=\begin{cases}
+ w_* & h_i\le1,\\
+ {[w_*,e_o]}_{(h_i-1)/T} & 1<h_i\le T+1,\\
+ {[e_o,\xi_i]}_{\min(1,(h_i-T-2)/T)} & h_i\ge T+2.
+ \end{cases}
+\]
+Each unnormalized interpolation has norm at least \(1/\sqrt2\)
+by nonnegativity. Heights change by at most one on edges, and at
+both heights \(T+1,T+2\) the vector is \(e_o\). Taking \(T\)
+large after the preceding choices gives
+\(1\le\langle w_i,w_j\rangle^{-1}\le1+\chi\) on all edges
+between nonconstant indices. The profiles are identical on any
+such edge incident to the core.
+
+Put \(\alpha_i(z)=w_i(u)/\sqrt{p_u}\) at a copy \(z\) of type \(u\).
+The number of active indices at any copy is at most
+\(M_D=\lceil C_1 N_D\rceil\) for a fixed \(C_1\). Indeed at most
+\(N_D V_\Gamma(2T+2)\) indices have height through \(2T+2\), and
+higher ones active at a moving type lie within distance \(L\)
+of that type. At heights \(h_i\ge T+2\) the support
+\(A_i=\operatorname{supp}w_i\) has bounded cardinality, with
+\[
+                        \frac{p_{A_i}}{\min_{u\in A_i}p_u}
+                                      \le C_2 N_D .
+\]
+The moving heights in it differ by at most \(2L\). Whenever the
+head occurs, all those heights are bounded by \(2T+2+L\).
+
+The coarsest-cell groups for each \(A_i\) have bounded location
+diameter for the chosen \(D\). Without a head, compare each type
+to a coarsest type at a point in its own subcell, along a path
+through \(i\) of length at most \(2L\) avoiding \(E\). Intersecting
+cells along that path have adjacent copies, and the coarsest copy
+is fixed throughout the group. With a head, all heights and cell
+sides in the group are bounded, so the displacement estimate suffices.
+
+\emph{Local averaging and the tail estimate.}
+Take the location average, the group averages and their stochastic
+mixture exactly as in Chapter~\ref{ch:implementation}, using \(M_D\)
+as the incidence bound. The groups just verified make those averages
+local. The product walk on \(X\) has centered norm at most \(15/16\)
+by the same one-dimensional estimate there. In particular for the
+copy operator \(B\) the power making its centered norm strictly below
+\(e^{-t_1\Lambda}\) is independent of \(D\).
+Use \(W_i\) from \eqref{implementation:averagers}. The conditional
+type probabilities and the two head levels above give the identities
+of \eqref{implementation:cancel} without change. The entrywise bound
+becomes
+\[
+               0\le W_i(z,z')\le C_3 N_D^2 B(z,z').
+\]
+Indeed the group averages cost \(M_D\) in the stochastic mixture,
+and the two multipliers together with \(p_{A_i}\) cost at most
+\(C_2 N_D\). The location averages still use uniformly bounded
+two-class profiles. None of these bounds uses the occupancy
+constant of the location map.
+
+Now use the local cubature and triple correction
+\eqref{implementation:triples} and the steps
+\eqref{implementation:reversible-step}. To check the choices,
+let \(c_*\) be the kernel minimum on the prescribed compact set,
+positive by continuity and the hypothesis. With
+\(M_i=\|\phi_i\|_\infty\), first choose \(\varepsilon\) so small
+that \(12\varepsilon\sum_{i>0}e^{-t_0\lambda_i}M_i^2<c_*/4\)
+and \eqref{implementation:near} gives the desired mark tolerance.
+Choose \(\chi\) small for the triple correction, possible since the
+degree is bounded by \(V_\Gamma(1)\) and the measured support is
+fixed. Fix the profile parameters and the power for \(B\). Finally
+take \(D\) so large that
+\[
+            (1+4C_3 N_D^2)\sum_{\lambda_i>D}
+                         e^{-t_0\lambda_i}M_i^2<c_*/4 .
+\]
+This is possible by summability at \(t_0/2\) and
+\(\log N_D=o(D)\), the latter following from
+\(N_D\le e^{sD}\sum_i e^{-s\lambda_i}M_i^2\) for every \(s>0\).
+These are precisely the two bounds on the core error and the
+combined tails in the positivity proof of
+Theorem~\ref{implementation:reversible}. Its operator, cutoff and
+word calculations now apply. In particular all local outcomes
+communicate at equal or neighboring locations.
+
+At this fixed \(D\) the counts of copies per location and outcomes
+per copy are bounded, with at least one site at each location.
+Split positive-mass sites to obtain exactly \(s^n\) sites per
+location for a single sufficiently large integer \(s\). Replicate
+their marks and divide each arriving probability among the new
+copies in their mass proportions. This conjugates each step by the
+isometric lift and its adjoint and adds a zero operator on the
+orthogonal complement. Place the sites over \(y\) at
+\(a(sy+\{0,\ldots,s-1\}^n)\). This fills the lattice with the
+claimed communication, separation and jump properties. The location
+law \(\mu\) gives exponential tails.
+\end{proof}
+
+\begin{corollary}[Uniform orbits at bounded multiplicity]\label{placement:orbits}
+Under the same heat assumptions suppose \(\dim H_\lambda\le m_*\)
+uniformly. Let \(D_{\rm orb}(k)\) be the supremum over starting
+energies of the dimension of the span of all images of that energy
+space under at most \(k\) successive operations \(E_\mu M_f\),
+including the initial space. The graph hypothesis in
+Theorem~\ref{placement:graph} may be replaced by the same bound
+on \(D_{\rm orb}\). In particular
+\[
+           D_{\rm orb}(k)=O((1+k)^e)
+                 \quad\Longrightarrow\quad n=e+1
+                     \ \text{is sufficient}
+\]
+for each nonnegative integer \(e\). The same sufficient dimension
+follows from this power bound on \(V_\Gamma\) without the
+multiplicity assumption.
+\end{corollary}
+
+\begin{proof}
+The basis from Theorem~\ref{growth:orbits} has
+\(V_\Gamma(k)\le m_* D_{\rm orb}(\lceil C_{m_*}k\rceil)\).
+Changing the orthonormal basis inside each energy does not change
+the kernel, and increases the sum of squared supremum norms at
+that energy by at most a factor \(m_*\) by Cauchy--Schwarz.
+This proves \eqref{placement:bound} and the required summability.
+For the last assertion use \(n=e+1\) and
+\(\omega(k)=k^{1/(e+2)}\).
+\end{proof}
+
+When \(e\) is the maximum rank of the gradient algebra in the
+complete-band problem on a nondegenerate positive interval,
+Theorem~\ref{orders:uniform} gives the matching lower bound.
+The upper test uses all starting energies. Growth only at the
+unit supplies a lower obstruction through \eqref{orders:sum}
+and by itself does not furnish the uniform estimate used here.
+
+\begin{example}[Which growth test sees the four-torus?]\label{placement:torus}
+Consider the complete first band of the square \(2\pi\)-torus in
+dimension four. All characters are reached. There are
+\(\asymp R^4\) frequencies with \(|p|\le R\) but at most
+\(1+\lfloor R^2\rfloor\) distinct energies \(|p|^2\) among them.
+Thus the multiplicities are unbounded and \(D_{\rm orb}(k)\) is
+infinite already because it includes the starting space.
+
+In a real sine and cosine basis use the addresses
+\((|p_1|,\ldots,|p_4|)\) from Chapter~\ref{ch:implementation}.
+Each address has bounded multiplicity and an edge changes the
+address by at most one. Hence \(V_\Gamma(k)=O((1+k)^4)\).
+Theorem~\ref{placement:graph} gives five coordinates on every
+prescribed compact positive interval. The gradients of the four
+sines are independent at the origin, so on a nondegenerate interval
+Theorem~\ref{orders:uniform} makes five necessary. The single-tick
+lower bound uses a different argument in Theorem~\ref{examples:family}.
+\end{example}

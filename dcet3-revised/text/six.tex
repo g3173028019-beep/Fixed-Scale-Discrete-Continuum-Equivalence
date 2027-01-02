@@ -1,0 +1,650 @@
+\chapter{The sixth observation and exponential growth}\label{ch:six}
+
+At a single tick four observations determine inner products of
+propagated pairs. A fifth observation gives the compression of one
+more operation to their span. The sixth measures the squared norm of
+the result, including the component outside that span. If pairs span
+densely on the continuum, agreement of these squared norms forces the
+component outside the transported span to vanish. One can then iterate
+the operation arbitrarily often. The issue becomes how quickly the
+resulting space grows when read backwards from a single site.
+
+Fix a closed connected smooth manifold $M$ of dimension $d\ge2$.
+Generic means on a residual set in the smooth topology of Riemannian
+metrics. On a surface the same assertions hold residually within
+any fixed smooth conformal class. Let $K=e^{-\tau L}$ for a fixed
+$\tau>0$. Let $f$ be any real nonconstant eigenfunction, normalized in
+probability volume, with $Kf=b f$, $0<b<1$. Observations through order
+$q$ are all scalar stationary words with at most $q$ copies of $f$,
+at arbitrary strictly positive integer waits in units of this tick.
+The comparison uses a bounded real site mark $F$ and a reversible
+stationary transition $P$ on a countable set of positive-mass sites.
+
+\begin{theorem}[Six observations]\label{six:main}
+Generically, simultaneously for every $f$ and $\tau$ as above, agreement
+through order six implies agreement at all orders and
+\begin{equation}\label{six:exponential}
+       \#\{y:P^k(x,y)>0\}\ \ge\ 2^{k-1}+1
+                       \qquad(x\in X,\ k\ge1).
+\end{equation}
+There is no such comparison with separated sites and bounded jumps in
+any finite Euclidean dimension. This exact assertion does not need a
+hidden spectral gap, normalization of $F$, or an assumed eigenrelation
+for $F$.
+
+If $\|F\|_{L^2(\pi)}=1$, then for any fixed dimension $n$, separation
+$a>0$ and jump bound $Ja$, a finite list of words through order six and
+a positive absolute tolerance exclude all such comparisons in that
+spatial class. No common bound on the amplitudes $\|F\|_\infty$ is
+required.
+\end{theorem}
+
+The proof separates two roles of genericity. Cyclicity of $f^2$
+from Chapter~\ref{ch:finitelower} lets the sixth reading extend
+the identities to the full space. Algebraic independence after
+smoothing (Theorem~\ref{six:independent}) controls the intersection
+of two successive row spaces. The latter estimate is what turns
+exact extension into exponential growth.
+
+\section{Algebraic independence after smoothing}
+
+The space
+\[
+             \mathcal D_g=\bigcup_{s>0}
+                         e^{-s\sqrt L}L^2(M,m)
+\]
+contains all positive heat ranges and finite spectral sums. Its elements
+are smooth by elliptic regularity. Decreasing $s$ shows that it is a real
+vector space stable under $L$. Infinite spectral sums are important
+here. A representing vector for evaluation at a site need only be in
+$L^2$ before the first application of heat.
+
+\begin{lemma}[A polynomial identity under the generator]\label{six:chain}
+Generically, for every finite tuple $u$ in $\mathcal D_g$ and every
+real polynomial $Q$,
+\begin{equation}\label{six:deriv}
+            Q(u)=0\quad\Longrightarrow\quad
+                       \sum_i Q_i(u) L u_i=0 ,
+\end{equation}
+where subscripts on $Q$ denote partial derivatives.
+\end{lemma}
+
+\begin{proof}
+Write $G=g^{-1}$ and
+$S(u)=\sum_{i,j}Q_{ij}(u)\,du_i\odot du_j$, with $\odot$ the
+symmetrized tensor product. For $Q(u)=0$ the usual chain rule gives
+\begin{equation}\label{six:contraction}
+                   G:S(u)=\sum_i Q_i(u)Lu_i .
+\end{equation}
+We use the oscillatory perturbations of
+Lemma~\ref{finitelower:osc} in Chapter~\ref{ch:finitelower}. We specify
+the estimates needed to treat tuples that can change with the metric.
+In a coordinate patch take a smooth compactly supported $\chi$ and
+\[
+ \eta_N=\varepsilon_N\chi\cos(N x^p),\qquad
+ \varepsilon_N=N^{-m_0+1/2},
+\]
+where $m_0>d/2+6$ is an integer that can be taken arbitrarily large.
+For $d\ge3$ write $A=\sqrt{\det g}\,G$ and
+$\mathcal J(A)=(\det A)^{-1/(d-2)}A$. Vary $A$ to $A+\eta_N B$, where $B$ is
+constant symmetric with zero $p$-column. In dimension two use
+$g_N=(1+\eta_N)^{-1}g$. Thus
+\[
+        G_N=G+\eta_N C_g+O(\varepsilon_N^2),\qquad
+        C_g=
+        \begin{cases}
+          d\mathcal J_A(B),& d\ge3,\\
+          G,& d=2.
+        \end{cases}
+\]
+In dimension at least three each elementary symmetric matrix can be
+used with some $p$ outside its one or two active indices. Since $\mathcal J$
+is a diffeomorphism of the positive cone, these variations span the
+symmetric matrices at every point.
+
+For rational $s>0$ and an integer $H$ impose, on each component $v$
+of the tuple, the bound
+\[
+   \sum_{\ell\ge0}\frac{(2s)^{2\ell}}{(2\ell)!}
+                        \langle v,L^\ell v\rangle \le H .
+\]
+By spectral calculus the left side is the $\cosh(2s\sqrt L)$ form,
+between one half and one times $\|e^{s\sqrt L}v\|_2^2$. These bounds
+cover every finite tuple by choosing $s$ small and $H$ large. They
+control $\|L^\ell v\|_2$ for every fixed $\ell$.
+
+Consider metrics admitting such a tuple with $Q(u)=0$, fixed tuple
+length, bounded degree and coefficients, and with
+$C_g:S(u)\ge 1/H$ throughout a smaller closed coordinate ball, or
+the opposite inequality with $-1/H$. Use separate sets for each sign,
+integer bounds, chart from a countable atlas, ball from a countable
+basis, and elementary variation. Each set is closed. For a smoothly
+converging sequence of metrics, uniform elliptic estimates applied
+successively to the powers give uniform bounds in every fixed Sobolev
+space. Compact Sobolev embeddings and a diagonal subsequence give
+smooth convergence of witnesses, and the coefficient box is compact.
+Each finite partial sum of the displayed positive form passes to the
+limit, so the full inequality persists.
+
+If such a set had interior, take a metric there, choose $m_0$ larger
+than the finitely many derivative orders needed to stay in the
+neighborhood, and choose nonzero $\chi$ supported inside the test ball.
+The perturbed metrics stay in that interior for all large $N$. Take
+their own witnesses $u_N,Q_N$. Lemma~\ref{finitelower:osc} gives
+uniform $H^{m_0+1}$ bounds for $u_N$ and $L_N u_N$ from the bounds
+on the fixed powers. Thus $S_N=S(u_N)$, formed with $Q_N$, and
+$\sum_i (Q_N)_i(u_N)L_N u_{i,N}$ are uniformly bounded in $H^{m_0}$
+by Sobolev multiplication. Pair \eqref{six:contraction} for these
+witnesses with $\chi\cos(Nx^p)$ in coordinate measure. The right
+side and the contribution $G:S_N$ from the fixed cometric are
+$O(N^{-m_0})=o(\varepsilon_N)$, by $m_0$ integrations by parts.
+After division by $\varepsilon_N$ the remaining contribution is
+\[
+         \int\chi^2\cos^2(Nx^p) C_g:S_N\,dx +O(\varepsilon_N).
+\]
+It stays away from zero because $C_{g_N}-C_g=O(\varepsilon_N)$,
+$S_N$ is uniformly bounded, and the integral of $\chi^2\cos^2(Nx^p)$
+tends to $\frac12\int\chi^2$. This contradicts the identity.
+By Baire's theorem, off the countable union of these closed sets every
+tested contraction vanishes. This forces $S(u)=0$ for $d\ge3$ and
+$G:S(u)=0$ for $d=2$. Either gives \eqref{six:deriv}.
+\end{proof}
+
+\begin{lemma}[No rational spectral relations]\label{six:energies}
+Generically the positive Laplace eigenvalues are simple and linearly
+independent over $\mathbb Q$.
+\end{lemma}
+
+\begin{proof}
+Use generic simplicity from Lemma~\ref{finitelower:cyclic}.
+With simplicity and Lemma~\ref{six:chain}, the squares of distinct
+positive eigenfunctions $\phi_i$ of energies $\lambda_i$ are linearly
+independent. Indeed a finite relation $\sum_i a_i\phi_i^2=0$ gives
+$\sum_i a_i(2\lambda_i)^k\phi_i^2=0$ for all $k$ by iteration.
+Vandermonde inversion gives each $a_i=0$.
+
+Suppose a fixed nonzero integer relation $\sum_i c_i\lambda_i=0$
+holds on an open set. Shrink the set so the relevant spectral prefix
+is simple. At every metric of this set choose the eigenfunctions
+orthonormal for ordinary volume. Put
+\[
+          Z=\sum_i c_i\lambda_i\phi_i^2,\qquad
+          S=\sum_i c_i\,d\phi_i\otimes d\phi_i .
+\]
+For a simple eigenvalue the derivative is the derivative of the
+energy form minus $\lambda_i$ times that of the mass form on the
+normalized eigenfunction. Indeed the eigenfunction derivative terms
+cancel by the weak eigenvalue equation. Smooth choice along a smooth
+variation follows from the resolvent projection of the isolated
+eigenvalue, as in Chapter~\ref{ch:finitelower}. In dimension two a
+variation $(1+t\psi)^{-1}g$ leaves the energy form unchanged and
+has relative mass derivative $-\psi$. Thus $\int\psi Z\,dV_g=0$
+for all smooth $\psi$, giving $Z=0$. This contradicts independence
+of the squares at a generic metric of the open set.
+
+For $d\ge3$ vary $A$ by $\dot A=\sqrt{\det g}\,B$ with arbitrary
+compactly supported symmetric $B$. The relative volume derivative
+is $\operatorname{tr}_g B/(d-2)$, from
+$\sqrt{\det g}=(\det A)^{1/(d-2)}$. Testing the differentiated
+relation against all $B$ gives the tensor identity
+\[
+                          (d-2)S=Zg .
+\]
+Choose in the open set a metric satisfying Lemma~\ref{six:chain}.
+Then $Z$ is nonzero somewhere. Use the preceding oscillatory variation
+near such a point. In some component the tensor
+$C=-g\,d\mathcal J_A(B)\,g$ is nonzero there, so choose $\chi$ with
+$Z C_{\alpha\beta}$ of fixed strict sign bounded away from zero on
+its support. Here the perturbing $B$ is again a constant transverse
+elementary matrix. The identity holds on every $g_N$ for large $N$.
+The finitely many eigenvalues converge by the variational principle.
+The normalized eigenfunctions have uniform $H^{m_0+1}$ bounds as above
+and converge up to signs in $C^1$ by compactness, the weak eigenvalue
+equation and simplicity. In particular $Z_N\to Z$ uniformly.
+The chosen component of $(d-2)S_N-Z_N g$ has oscillatory integral
+$O(N^{-m_0})$ against $\chi\cos(Nx^p)$ by the same Sobolev bounds.
+But this tensor equals $Z_N(g_N-g)$, whose integral in that component
+divided by $\varepsilon_N$ tends to
+$\frac12\int\chi^2 Z C_{\alpha\beta}\,dx\ne0$. This contradiction
+excludes interior. Each ordered eigenvalue is continuous by min--max,
+so these countably many relations define closed nowhere dense sets.
+\end{proof}
+
+\begin{theorem}[Independence in the Poisson ranges]\label{six:independent}
+Generically any finite list in $\mathcal D_g$ linearly independent
+modulo constants is algebraically independent over $\mathbb R$.
+\end{theorem}
+
+\begin{proof}
+Take the common residual set of the preceding two lemmas. Suppose
+$Q(u)=0$. On formal variables $u_{i,j}$ let the derivation $\delta$
+send $u_{i,j}$ to $u_{i,j+1}$, with evaluation $u_{i,j}=L^j u_i$.
+By \eqref{six:deriv} every $\delta^k Q$ vanishes on these functions.
+Equivalently all right derivatives at zero of $Q(e^{-tL}u)$ vanish,
+by the product rule with sign $(-1)^k$.
+
+Write $u=c+\sum_{j\ge1}v_j\phi_j$ in a real orthonormal eigenbasis
+with distinct positive energies $\lambda_j$. The vectors $c,v_j$
+have as many entries as the tuple. Expand the polynomial into the
+sum $\sum_\Lambda a_\Lambda e^{-t\Lambda}$ by total energy. For
+some $\epsilon>0$,
+\[
+       \sum_\Lambda e^{\epsilon\sqrt\Lambda}
+                          \|a_\Lambda\|_\infty<\infty,\qquad
+       \sum_\Lambda \Lambda^k a_\Lambda=0\quad(k\ge0).
+\]
+Indeed $\sum_j e^{2s\sqrt{\lambda_j}}|v_j|^2<\infty$ for some $s>0$.
+On a closed smooth manifold elliptic estimates and Sobolev embedding
+give polynomial bounds on $\|\phi_j\|_\infty$, and the Weyl counting
+bound is polynomial \cite{finHormander}. Cauchy--Schwarz therefore gives absolute
+summability with any smaller exponential weight. Use
+$\sqrt{\lambda+\mu}\le\sqrt\lambda+\sqrt\mu$ for the finite products.
+These estimates justify each fixed differentiation.
+
+Heat-time analyticity at zero is unnecessary. The series
+$\sum_\Lambda a_\Lambda\cos(z\sqrt\Lambda)$ is analytic on
+$|\operatorname{Im}z|<\epsilon$ and has zero Taylor series at zero.
+Hence it vanishes on the whole real axis. Multiply by the cosine
+of one frequency and average over $[0,T]$ as $T\to\infty$.
+Absolute summability permits termwise limits, leaving half that
+coefficient, or the entire coefficient at zero. Thus all $a_\Lambda$
+vanish.
+
+Rational independence identifies each total energy with a unique
+multiset of positive indices. Its eigenfunction product is nonzero
+on a dense open set by open-set unique continuation for nonzero
+Laplace eigenfunctions on a connected smooth manifold
+\cite{finAronszajn}. Consequently
+each scalar coefficient of the formal polynomial expansion of
+$Q(c+\sum_j v_j X_j)$ vanishes. The $v_j$ span the coordinate space
+since the tuple is independent modulo constants. Set all variables
+outside a finite basis of those columns to zero. The resulting affine
+substitution is invertible and the polynomial is zero, proving $Q=0$.
+\end{proof}
+
+\section{An exact rank recurrence}
+
+Take $p\ge2$ letters $f_0=1,f_1,\ldots,f_{p-1}$ with the nonconstant
+letters from distinct positive eigenlines. Write $V$ for their span,
+$T_i=KM_{f_i}$ and $T_w=T_{i_1}\cdots T_{i_k}$ for a string $w$ of
+length $k$. The operators used for the local rank are
+$T_i^*=M_{f_i}K$. Heat acts first on the input, which can be an
+arbitrary vector.
+
+\begin{proposition}[Rank at a row]\label{six:rank}
+Under Theorem~\ref{six:independent}, for every nonzero real $h\in L^2$
+and $k\ge1$,
+\[
+ \dim\operatorname{span}\{T_w^* h:|w|=k\}=
+ \begin{cases}
+   p^k,& h\text{ nonconstant},\\
+   (p^k+p)/2,&h\text{ constant}.
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+For $v_i,z\in\mathcal D_g$ we have
+\begin{equation}\label{six:linear}
+ \sum_{i=1}^{p-1} f_i v_i=z
+ \quad\Longrightarrow\quad
+ v_i=c_i+\sum_{j=1}^{p-1} a_{ij} f_j,\qquad a_{ij}=-a_{ji}.
+\end{equation}
+Extend the $f_i$, $i>0$, to a basis modulo constants of their span
+with the $v_i,z$. The resulting polynomial identity holds formally
+by independence. The quadratic coefficients involving extra basis
+variables vanish, and the remaining quadratic coefficients give the
+skew symmetry.
+
+Let $E$ be finite-dimensional, $E'=\sum_i M_{f_i}K E$, and
+$W=K E\cap V=K(E\cap V)$, the latter equality by injectivity and
+$KV=V$. If $\sum_i f_i K u_i\in V$ with $u_i\in E$, then
+\eqref{six:linear} with the term $K u_0$ moved to the right gives
+$K u_i\in W$ for $i>0$. The skew terms cancel, so $K u_0\in W$ too.
+Thus all relations and all returns to $V$ occur already in the
+multiplication map on $V\otimes W$.
+
+Multiplication embeds $\operatorname{Sym}^2 V$ in functions by
+algebraic independence, interpreting the constant basis vector as
+the homogenizing variable. In a basis of $V$ extending one of $W$,
+the map $V\otimes W\to\operatorname{Sym}^2 V$ has kernel
+$\bigwedge^2 W$ and image the span of products with at least one
+factor in $W$. The latter is the kernel of projection to
+$\operatorname{Sym}^2(V/W)$. A vector $v\in V$ represents the product
+$1\cdot v$ in the symmetric square. Its projection vanishes exactly
+when $1\in W$ or $v\in W$, since the symmetric algebra of a vector
+space has no zero divisors. We obtain
+\[
+  \dim E'=p\dim E-\binom{\dim W}{2},\qquad
+  E'\cap V=
+     \begin{cases}V,&1\in W,\\ W,&1\notin W.\end{cases}
+\]
+Start with $E=\mathbb R h$. For nonconstant $h$ the intersection
+with $V$ has dimension at most one and never contains the constant,
+since $K^{-1}\mathbb R1=\mathbb R1$. The rank multiplies by $p$ at
+each step. For a constant start the first space is $V$ and each
+subsequent dimension is $p$ times the preceding one minus
+$\binom p2$. Solving this recurrence gives the formula.
+\end{proof}
+
+\begin{proof}[Proof of the exact assertion of Theorem~\ref{six:main}]
+Use the common residual set above and the square cyclicity of
+Lemma~\ref{finitelower:cyclic}. Take $p=2$, $f_1=f$, and use $F_0=1$,
+$F_1=F$, $\widehat T_i=P M_{F_i}$ on sites. The pair columns
+\begin{equation}\label{six:pairs}
+                K^j(f_i K f_l),\qquad j\ge1,\quad i,l\in\{0,1\},
+\end{equation}
+include $1$ and $b K^j f^2$ and hence span densely. By the pair Gram
+argument of Lemma~\ref{finitelower:pairs}, the assignment to
+$P^j(F_i P F_l)$ gives a unital isometry
+$U:L^2(M,m)\to\ell^2(\pi)$. Only the four-factor inner products are
+needed for this step. Reversibility joins the two positive waits into
+a legitimate middle gap.
+
+For any linear combination $v$ of pair columns the five-factor tests
+give $U^*\widehat T_i Uv=T_i v$ by pairing against every pair. The
+six-factor tests give $\|\widehat T_i Uv\|^2=\|T_i v\|^2$ by pairing
+added columns against each other. These are again positive-gap words
+since the added columns begin with a transition. Orthogonal projection
+onto the range of $U$ thus loses no norm. Boundedness and density give
+\begin{equation}\label{six:intertwine}
+                      \widehat T_i U=U T_i .
+\end{equation}
+All positive-gap words follow by repeated application from $1$ and
+pairing against $1$. An extra leading step is harmless by stationarity.
+
+For each site put $h_x=U^*(\mathbf1_{\{x\}}/\pi_x)$. Its mean is one.
+For every string of length $k$ the functional of $u$ represented by
+$T_w^*h_x$ equals $(\widehat T_w Uu)(x)$. If the set of destinations
+after $k$ transitions is finite, this is a linear combination of
+$(Uu)(y)$ on that set. Indeed the row of the marked product is bounded
+in absolute value by $\max(1,\|F\|_\infty)^k P^k(x,y)$. Hence the
+dimension of the span of these functionals is at most the number of
+destinations. Proposition~\ref{six:rank} proves \eqref{six:exponential},
+which is automatic for infinitely many destinations. Euclidean
+packing gives the incompatible upper bound $(1+2Jk)^n$ for large $k$.
+\end{proof}
+
+\section{A finite test without a uniform amplitude bound}
+
+Fix $n,J$. Choose $k$ large enough that
+\[
+               r=2^{k-1}+1>(1+2J(k+1))^n .
+\]
+The extra step will control rows in mean square, independently of the
+smallest site masses. Choose a finite independent list of the pairs
+\eqref{six:pairs}, starting with $1$. Orthonormalize in order with
+positive diagonal. Let $S$ be its coordinate space, $S_0$ an initial
+subspace of dimension $s$, and $\Pi_0:S\to S_0$ the coordinate
+projection. For any compared data with nonsingular pair Gram matrix
+do the same using their own inner products. In this section $U$ denotes
+the resulting finite isometry into the Hilbert space of the data
+being tested, and $\widehat T_i$ denotes its operators, equal to $T_i$
+on the source. Define
+\begin{align*}
+ A_i&=U^*\widehat T_i U,&
+ e_i^2&=\|\widehat T_i U\|_{\rm HS}^2-\|A_i\|_{\rm HS}^2,\\
+ t&=\|\widehat T_0 U\|_{\rm HS}^2,&
+ M_*&=\max(1,\|A_0\|,\|A_1\|),\qquad e=\max_i e_i .
+\end{align*}
+Here $\mathrm{HS}$ denotes Hilbert--Schmidt norm. For $B>1$ set
+\begin{equation}\label{six:minimum}
+ \gamma=\min_{\substack{h\in S,\ \|h\|\le B\\
+                         \langle1,h\rangle=1}}
+       \sigma_r\big([\Pi_0 A_w^*h]_{|w|=k}\big),\qquad
+ A_w=A_{i_1}\cdots A_{i_k}.
+\end{equation}
+Columns are indexed by strings and singular values are ordered
+decreasingly, appending zeros. Pair Gram matrices use four factors,
+the entries of $A_i$ at most five, and the squared norms at most six.
+The products of the compressed matrices in \eqref{six:minimum} are
+computed from these data. No products of actual measured length $k$
+are requested.
+
+\paragraph{Tail control.}
+For a normalized comparison put
+\[
+       \zeta=\|PF-bF\|_2,\qquad H_0=\|P(F\,PF)\|_2.
+\]
+The square of the first is
+$\langle F,P^2F\rangle-2b\langle F,PF\rangle+b^2$ and the square
+of the second is the four-factor word with gaps $(1,2,1)$.
+For $R\ge1$ put $E_R=\{|F|>R\}$, so $\pi(E_R)\le R^{-2}$. Jensen's
+inequality, stationarity and Cauchy--Schwarz give
+\begin{align*}
+    b\int_{E_R}(PF)^2\,d\pi
+       &\le \int_{E_R} P(bF^2)\,d\pi\\
+       &\le H_0/R+\|F(bF-PF)\|_1\le H_0/R+\zeta .
+\end{align*}
+Thus the triangle inequality applied to $bF$ yields
+\begin{equation}\label{six:tail}
+    \|F\mathbf1_{E_R}\|_2\le d(R)
+       :=b^{-1}\left(\zeta+\sqrt{b^{-1}(H_0/R+\zeta)}\right).
+\end{equation}
+On the source use $K,f$ instead of $P,F$, so that $\zeta=0$.
+
+\begin{lemma}[Exclusion inequality]\label{six:test}
+No comparison in the specified spatial class can satisfy $\gamma>0$
+and, for some $R_1,\ldots,R_k\ge1$,
+\begin{equation}\label{six:certificate}
+ \frac{t}{B^2}+\frac{2^k s}{\gamma}
+       \sum_{j=1}^k\Big(\prod_{\nu<j}R_\nu\Big)
+                   M_*^{\,k-j}\big(e+d(R_j)\big)<1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For sites let $h_x$ now be the row of $PU$ in function coordinates,
+so $\langle h_x,u\rangle=(PUu)(x)$ for $u\in S$. Then
+$\langle h_x,1\rangle=1$ and $\sum_x\pi_x\|h_x\|^2=t$.
+For position $j$ counted from the left, use
+$\widehat T^{(j)}_1=P M_{F\mathbf1_{\{|F|\le R_j\}}}$ and
+$\widehat T^{(j)}_0=P$. For $v\in S$,
+\[
+        \|\widehat T^{(j)}_i Uv-U A_i v\|_1
+                       \le (e+d(R_j))\|v\|_2 .
+\]
+Indeed the untruncated residual has Hilbert--Schmidt norm $e_i$
+by orthogonal projection, and the discarded product has $L^1$ norm
+at most $d(R_j)\|Uv\|_2$ before the $L^1$ contraction $P$.
+
+For a fixed $x$ form the matrix with columns the transposes of the
+$x$-rows of
+\[
+           P\widehat T^{(1)}_{i_1}\cdots
+                        \widehat T^{(k)}_{i_k} U|_{S_0}.
+\]
+Its rank is smaller than $r$ since the rows of $U|_{S_0}$ at
+destinations after exactly $k+1$ steps span all its columns. Compare
+it with $[\Pi_0 A_w^*h_x]_w$, the corresponding matrix for $P U A_w$.
+Let $\Delta_x$ be their Frobenius distance. In telescoping the two
+products the factors to the left of the $j$th residual have $L^1$
+norm at most $\prod_{\nu<j}R_\nu$, and the compressed factors to the
+right have norm at most $M_*^{k-j}$. Summing absolute errors over the
+$s$ basis vectors and $2^k$ strings bounds $\sum_x\pi_x\Delta_x$ by
+$2^k s$ times the sum in \eqref{six:certificate}. Whenever
+$\|h_x\|\le B$ the distance is at least $\gamma$, by the singular-value
+bound for approximation by a matrix of rank less than $r$. Therefore
+\[
+      1\le \pi\{\|h_x\|>B\}+\pi\{\Delta_x\ge\gamma\}
+             \le t/B^2+\gamma^{-1}\sum_x\pi_x\Delta_x,
+\]
+contradicting \eqref{six:certificate}.
+\end{proof}
+
+\begin{proof}[Proof of the finite assertion of Theorem~\ref{six:main}]
+Use an increasing sequence of independent pair lists with dense
+union of spans, and identify their spaces $S$ with the actual
+subspaces of the source. Choose $B>1$ so
+$\operatorname{Tr}(K^2)/B^2<1/4$, possible by heat summability.
+This bounds the first term in \eqref{six:certificate} for every $S$.
+The full set $\{h:\|h\|\le B,\ \langle1,h\rangle=1\}$ is weakly
+compact in $L^2$. Each $T_w^*$ is compact, so on this set the finite
+matrix of columns $[T_w^*h]_w$ depends continuously in norm on $h$
+with its weak topology. By Proposition~\ref{six:rank} its $r$th
+singular value has a strictly positive minimum. One fixed initial
+space $S_0$ suffices to preserve half this minimum under column
+projection, since the projections converge strongly and thus uniformly
+on compact sets of vectors.
+
+Write $\Pi$ for projection onto the growing $S$. Then
+\[
+ \|(I-\Pi)T_i\Pi\|_{\rm HS}\to0,\qquad
+ \|\Pi T_i\Pi-T_i\|\to0.
+\]
+The first bound follows by summing in a fixed basis using that
+$T_i$ is Hilbert--Schmidt. The second follows from compactness on
+both sides. The products have fixed length, so they too converge
+in norm. Thus for all sufficiently large $S$, the minimum $\gamma$
+in \eqref{six:minimum} has a common positive lower bound, $M_*$
+has a common upper bound, and $e\to0$.
+
+With these bounds and $S_0$ fixed, choose the heights in order from
+left to right. Since $d(R)\to0$ on the source, the $j$th term with
+$d(R_j)$ including prefactors can be made less than $1/(4k)$ once
+the preceding heights are fixed. Now enlarge $S$ until the total
+part involving $e$ is less than $1/4$. This achieves the strict
+exclusion inequality.
+
+All quantities in this finite test are continuous on realizable
+normalized data near the source. The chosen pair Gram matrix is
+positive definite there, and ordered orthonormalization gives
+continuous coordinates beginning with the unit. The compact set in
+\eqref{six:minimum} is fixed in these coordinates. The minimum of
+the continuously varying singular value is therefore continuous.
+Both strict inequalities persist in a neighborhood, yielding a
+positive tolerance on each of finitely many correlations.
+\end{proof}
+
+The list and tolerance may depend on the source, tick and spatial
+parameters. The proof supplies no uniform bound on the largest wait.
+
+\section{One sixth-order sequence}
+
+The following reduction exchanges the lower-order measurements for
+extra hypotheses on the comparison. It uses only cyclicity of $f^2$
+on the smooth side, so the reduction itself also applies to special
+metrics with that property.
+
+\begin{theorem}[Two middle waits along a single sequence]\label{six:sequence}
+Assume $f^2$ is cyclic, $\|F\|_2=1$, $PF=bF$, and
+$\|P|_{1^\perp}\|<1$. Compare only the sixth-order words with gaps
+\[
+                   (1,j,2+(j\bmod 2),j^2,1),\qquad j=1,2,\ldots .
+\]
+These agree if and only if all positive-gap scalar words agree after
+one possible sign change of $F$. In particular, on the generic class
+of Theorem~\ref{six:main} this sequence excludes every separated
+finite-dimensional placement with bounded jumps under these additional
+hypotheses.
+\end{theorem}
+
+\begin{proof}
+Put $q_j=2+(j\bmod 2)$. Removing the outer eigenvalue factors $b^2$
+gives
+\[
+ \langle f K^j f^2,K^{q_j}(f K^{j^2}f^2)\rangle
+ =
+ \langle F P^j F^2,P^{q_j}(F P^{j^2}F^2)\rangle .
+\]
+Replacing the last propagated square on each side by $1$ costs
+$O(\rho^{j^2})$ for some $\rho<1$ by the centered norm bounds,
+normalization and bounded marks. Constants may depend on the comparison.
+After division by $b^{q_j}$ this gives
+\[
+        \langle f^2,K^j f^2\rangle-\langle F^2,P^j F^2\rangle
+                              =O(\rho^{j^2}).
+\]
+
+Consider the spectral measures of $K,P$ at the corresponding squares.
+On the source the distinct positive multipliers are
+$t_1>t_2>\cdots\to0$, with $t_1=1$, all carrying positive weights by
+cyclicity. The even moments determine the pushforward by absolute
+value away from zero, even with the indicated errors. Indeed after
+removing matched atoms the $j$th root of the remaining even moment
+tends to the next $t_i$ because the error is $o(t_i^j)$. For a finite
+nonnegative measure that limit is the top of its support, by testing
+every neighborhood of the top. Division by $t_i^j$ and dominated
+convergence recover the atom there. Induct on $i$. In the odd moments
+all discrepancies from negative multipliers now have the same sign.
+Any mass at $-t_i$ would give a discrepancy at least twice that mass
+times $t_i^j$, which is impossible. Mass at zero remains invisible.
+
+Match the spectral components of the squares at each positive
+multiplier. They have equal norms and the source components span
+densely, giving an isometry $U$ with
+\[
+    U1=1,\qquad PU=UK,\qquad U K^a f^2=P^a F^2\quad(a\ge1).
+\]
+For fixed $q=2,3$ consider the bounded operator
+\[
+      D_q=M_f K^q M_f-U^* M_F P^q M_F U .
+\]
+The pairings $\langle K^j f^2,D_q K^{j^2} f^2\rangle$ vanish on
+the unbounded subsequence with $q_j=q$. Let $v_i$ denote the
+component of $f^2$ at $t_i$. If $D_q\ne0$, choose the first column
+$l$ with $D_q v_l\ne0$, then the first row $i$ with
+$\langle v_i,D_q v_l\rangle\ne0$. Divide the pairing by
+$t_i^j t_l^{j^2}$. The later columns have total contribution bounded
+by $C t_i^{-j}(t_{l+1}/t_l)^{j^2}$ by orthogonality and the operator
+norm. In column $l$ the later rows contribute at most
+$C(t_{i+1}/t_i)^j$. Both tend to zero, contradicting the nonzero
+remaining entry. Thus $D_2=D_3=0$.
+
+The first equality defines an isometry $W$ by
+$W K M_f=P M_F U$. Its domain is dense before completion, since a
+vector $v$ orthogonal to the range of $K M_f$ has $fKv=0$. The heat
+image is continuous, $f$ is nonzero on a dense open set by unique
+continuation, and $K$ is injective. The second equality now gives
+$W^* P W=K$ by testing on that dense range. Consequently
+$\langle W1,PW1\rangle=1$ and the spectral gap gives $W1=\sigma1$
+for $\sigma\in\{1,-1\}$. Applying the defining relation to $1$ gives
+$Wf=F$. Pairing it against $W1$ gives $U^*F=\sigma f$, hence
+$Uf=\sigma F$ by equality of norms. It follows that
+\[
+                  WK f^2=\sigma P F^2=\sigma UK f^2 .
+\]
+On the closed coincidence space $\{v:Wv=\sigma Uv\}$ we have
+$P Wv=\sigma U K v$. Its projection onto the range of $W$ equals
+$W K v$, which has the same norm. Thus $Kv$ belongs to the coincidence
+space. This space contains $K f^2$ and so equals the full space by
+cyclicity. We have proved $W=\sigma U$, giving
+$P M_{\sigma F}U=U K M_f$. Together with $PU=UK$ this implies all
+word identities. Conversely a common sign has no effect at even order.
+\end{proof}
+
+\section{The transition at a prescribed tick}
+
+\begin{corollary}[Generic minimum through four, five and six]\label{six:transition}
+For a generic smooth metric in dimension $d\ge2$, any complete finite
+band containing a nonconstant function and any positive tick, let
+$n_q$ be the least positive Euclidean placement dimension through
+order $q$. Require reversible steps, bounded real marks, a unital
+isometric identification of the band with the entire upper spectral
+cutoff matching the step, and all strictly positive integer waits.
+Then at every positive spacing
+\[
+                n_4=1,\qquad n_5=2,\qquad n_q=\infty\quad(q\ge6).
+\]
+Here infinity means that no finite dimension suffices.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{finiteupper:placement} supplies the full line and plane
+lattices for four and five respectively. The complete cutoff gives
+$\sup\sigma(P|_{1^\perp})<1$ since the finitely many nonconstant band
+multipliers are below one and the remaining spectrum is bounded above
+by the cutoff. Choose one normalized positive-energy eigenfunction
+in the band. Theorem~\ref{finitelower:five} excludes the line at five,
+and Theorem~\ref{six:main} excludes every finite dimension at six.
+Intersect the residual metric sets, which work simultaneously for
+all eigenlines and ticks.
+\end{proof}
+
+The upper constructions may depend on the tick. The exact lower
+bound at six survives even after dropping the complete cutoff. The
+five-observation lower bound here uses the upper spectral gap, and
+all three statements concern the reversible comparison class.
+For several prescribed times, a separate model at each tick would
+lose the words that mix those times. The next chapter constructs a
+single model for the whole list.

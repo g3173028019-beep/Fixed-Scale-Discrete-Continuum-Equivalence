@@ -1,0 +1,201 @@
+\chapter{Independent factors and addition of dimensions}\label{ch:products}
+
+There is a way to use the four-dimensional theorem in arbitrarily
+large dimension without constructing new angular coordinates.
+The test for using it is a factorization of the record. Even if
+the factors have many exact coincidences among their Laplace
+energies, the rank criterion can be tested on each separately.
+
+\section{An independence test on measured operations}
+
+Use two named spans of bounded real observations, each with a
+blank. The alphabet may consist of the union of the two lists,
+so at each tick we choose which family to read. We may also have
+joint readings indexed by pairs. For a word \(w\) erase the second
+index at each tick to form \(w_1\), retaining all waits, and use
+blanks at the ticks reserved for the other family. Define \(w_2\)
+similarly. The test is
+\begin{equation}\label{products:factor}
+                         W(w)=W_1(w_1)W_2(w_2)
+\end{equation}
+on every basis word. Here \(W_i\) are the two restriction tables.
+For abstract measured spaces the decomposition and the names of
+the basis readings may themselves be sought by a common isometry.
+The equality is tested on elementary readings and extended linearly
+on their span. For a letter \(h=\sum c_{ij} f_i\otimes g_j\)
+expand each occurrence separately and sum the corresponding products
+of factor words with their coefficients. Only elementary tensors obey
+the literal factorization. With all joint readings supplied, both
+separate families are available by blanks. For a product probability
+alphabet the blanks come from marginalization.
+
+Assume that each factor table is an ordinary smooth heat table
+with full gradient rank, in dimensions \(d_1,d_2>0\).
+Equation~\eqref{products:factor} at a single positive tick gives
+a heat realization on the Riemannian product. Its probability
+volume is the product measure. Its generator is
+\(L_1\otimes I+I\otimes L_2\) on the product eigenbasis. Thus
+heat and elementary insertions factor at every step. In particular
+\eqref{products:factor} holds for the unique extension in heat
+time by Theorem~\ref{words:recovery}. Any supplied values at
+other times must also pass the compatibility test there.
+
+\begin{lemma}[The reached product]\label{products:tensor}
+The reached space is \(\mathcal H_1\widehat\otimes\mathcal H_2\).
+The measured gradient rank and the least smooth dimension both
+equal \(d_1+d_2\). With the common time unit,
+\begin{align}
+ E_\lambda&=\bigoplus_{\alpha+\gamma=\lambda}
+                 E^1_\alpha\otimes E^2_\gamma,\label{products:levels}\\
+ D_1(R/\sqrt 2)D_2(R/\sqrt 2)&\le D(R)\le D_1(R)D_2(R).
+ \label{products:count}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Reduction for heat and each multiplier gives inclusion into the
+completed tensor product. For the opposite inclusion we explain
+why synchronized waits cause no loss. First one can prepare every
+vector \(u\otimes1\), by the first family alone. Take \(u\) in
+a single reached energy \(\alpha\). Applying words in just the
+second family multiplies the first vector by \(e^{-t\alpha}\)
+with \(t\) the total wait. This nonzero scalar can be divided out
+separately on each word. Hence every \(u\otimes v\) with
+\(v\in\mathcal H_2\) is reached by linearity and closure. The
+single-energy vectors span densely. The projection formula and
+the two inclusions of spectral windows follow. Independent gradient
+coordinates on the factors have block diagonal Gram matrix at a
+pair of regular points. Apply Theorem~\ref{words:growth}.
+\end{proof}
+
+\section{The block statistic under collisions}
+
+Use the full joint list of ordered pairs for an upper bound,
+even when only separate readings are present. Count the blank once.
+\begin{proposition}\label{products:countblocks}
+For the full or separate lists one has
+\begin{align*}
+ B_1(R/\sqrt 2)D_2(R/\sqrt 2)&\le B(R),\\
+ D_1(R/\sqrt 2)B_2(R/\sqrt 2)&\le B(R),\\
+ B(R)&\le B_1(R)B_2(R).
+\end{align*}
+Consequently finite \(\beta\) implies finite \(\beta_i\) in both
+factors. Conversely it suffices that both ratios \(B_i/D_i\)
+be bounded on all large windows.
+\end{proposition}
+\begin{proof}
+For a first-family letter \(f\), the block from \(\lambda\) to
+\(\mu\) is the orthogonal sum over \(\gamma\) of
+\[
+ (E^1_{\mu-\gamma}M_fE^1_{\lambda-\gamma})\otimes E^2_\gamma ,
+\]
+with nonexistent energies interpreted as zero. The domain and
+target summands for different \(\gamma\)'s are orthogonal even
+if the total energies agree. Ranks therefore add. Sum over \(\mu\)
+and over inputs with \(\lambda-\gamma,\gamma\le R^2/2\). This
+proves the first inequality. The second factor gives the second.
+
+For a joint letter \(f\otimes g\), expand both projections by
+\eqref{products:levels}. The rank is at most the sum of ranks
+of the resulting terms. Each such rank is a product of factor
+block ranks. Sum over output energies independently and enlarge
+the input simplex \(\alpha+\gamma\le R^2\) to the square
+\(\alpha,\gamma\le R^2\). This proves the last inequality, with
+infinite sums understood by nonnegativity. By
+Theorem~\ref{words:growth} the denominator at radius \(R\)
+is comparable to that at \(R/\sqrt 2\) in each factor. Apply
+the first two estimates along the same good sequence of radii.
+The upper estimate and \eqref{products:count} give the converse.
+\end{proof}
+
+There is also a pointwise version. If the outgoing rank sums in
+each factor are bounded by \(C_i\) times the input multiplicity,
+the product sum is at most \(C_1 C_2\dim H_\lambda\). Indeed
+in the last argument keep \(\alpha+\gamma=\lambda\) fixed and
+sum the products of input multiplicities. This matters because
+two finite lower limits alone need not supply a common sequence
+of good windows.
+
+\begin{theorem}[Product classification]\label{products:main}
+Let a table factor as in \eqref{products:factor} into finitely
+many smooth full-rank heat tables with \(1\le d_i\le4\).
+Take the separate lists, the joint tensor list, or any measured
+span between them containing all separate measurements, with
+the table inherited by linearity. Put \(d=\sum_i d_i\).
+On an infinite schedule contained in a compact positive interval
+the following are equivalent.
+\begin{enumerate}
+\item A concentrated finite-dimensional directed placement
+exists for all mixed words.
+\item The full record has finite \(\beta\).
+\item Each factor has finite \(\beta_i\).
+\end{enumerate}
+In the finite case the concentrated directed minimum is \(d\),
+already at one positive tick. If each factor has a real orthogonal
+grid in its own dimension on its reached space, the reversible
+minimum for real measurements is \(d+1\), also at one tick.
+The latter assertion applies to strictly positive likelihoods.
+The directed assertion allows prescribed letters with zeros.
+\end{theorem}
+\begin{proof}
+The product manifold is a smooth realization. Corollary
+\ref{cuts:average} gives 2 from 1. Proposition
+\ref{products:countblocks} implies 3 by isolating each factor.
+For an intermediate span use the separate families for the
+lower bound. Fixed recombinations of letters cost only fixed
+factors by rank subadditivity.
+
+Under 3, Theorem~\ref{classification:main} gives each factor
+the geometric conditions and a uniform block rank bound per input
+dimension. The pointwise product bound implies 2. Differential
+words on the product have finite spectral support by expanding
+the sum of the generators and elementary tensor multiplications.
+Geodesics project to geodesics with constant, possibly zero, speeds.
+Sums and products of their finite trigonometric signals are
+trigonometric. The identity
+\[
+ \Gamma(f\otimes g,h\otimes k)
+   =\Gamma_1(f,h)\otimes gk+fh\otimes\Gamma_2(g,k)
+\]
+keeps every iterated gradient expression in sums of such products
+of factor expressions. Gradient rank is full by Lemma~\ref{products:tensor}.
+Thus Theorem~\ref{selectors:lower} applies in dimension \(d\) with
+no restriction on the phase rank. This proves both lower bounds.
+
+To prove 1 choose the directed realizations furnished by
+Theorem~\ref{implementation:directed} on the factor grids.
+The product of the site sets has separation at least \(a\),
+jump cap at most \(a(\sum_j J_j^2)^{1/2}\), product stationary
+law and exponentially decreasing tails, by the union bound over
+the finitely many factors. Tensor the steps at each prescribed
+common time. On elementary readings the resulting word factors
+exactly. Moreover the site letters of each realization are
+evaluations at true points on its compact cover. The evaluations
+of every linear combination of tensor products on site tuples
+are therefore well defined, and a probability alphabet remains a
+probability alphabet, including at its zeros. Commutation within
+each factor gives commutation in the product. This proves the
+directed upper bound at fixed spacing.
+
+For reversibility, put the real orthogonal \emph{spectral} grids
+together before constructing any stochastic matrices. Tensor
+basis vectors are orthonormal and their concatenated addresses have
+bounded occupancy. Products of measured multipliers have bounded
+displacements on this grid by their tensor matrix entries.
+Degenerate energies require no change of basis. The reached
+kernel is the product of the factor kernels. Apply
+Theorem~\ref{implementation:reversible} once to this one grid.
+It costs one extra coordinate, however many independent factors
+there are. This proves the remaining assertions.
+\end{proof}
+
+For example, two full-rank four-dimensional laws passing the test
+give an eight-dimensional law of minimum directed dimension eight.
+If each admits the orthogonal construction, a reversible realization
+needs exactly nine coordinates. Directly taking the product of the
+two reversible placements would have used ten. Compressing the
+spectral description before imposing detailed balance saves the
+extra coordinate. This argument does not assume that the system
+originally producing the table has a product geometry. It constructs
+one realizing product and transfers the lower bounds through its law.
+

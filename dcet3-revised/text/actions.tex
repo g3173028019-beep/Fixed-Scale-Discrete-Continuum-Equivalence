@@ -1,0 +1,838 @@
+\chapter{From geodesic signals to a scalar leading operator}
+\label{ch:actions}
+
+Three dimensions enter the construction. Position has dimension
+$d$. The frequencies of a generic joint signal generate a group of
+rational rank $s$, giving $s$ angles. Their velocities vary in
+$\operatorname{rank}S$ independent directions before the speed is
+fixed. On the round sphere with coordinate marks the last two
+counts are both one, however large $d$ is.
+
+The placement problem needs all $d$ position variables. We order
+the angular characters so that the Laplacian acts on the leading
+coefficient by a scalar. Derivatives in the other $d-s$ variables
+enter only at lower exponents. The velocity rank will have a
+different role in the orbit count of Theorem~\ref{flow:main}.
+
+\section{The chart theorem}
+
+Assume the full differential rank, finite spectral word and finite
+geodesic signal hypotheses of Chapter~\ref{ch:regular}, with $d>0$.
+Write $Y$ for the connected compact analytic cover of
+Theorem~\ref{regular:cover}, $\mathcal G$ for the finite isometry
+group acting in that theorem, and use the pulled-back observations.
+Write $b=(b_1,\ldots,b_d)$ for independent real gradient coordinates,
+that is, elements of $\mathcal A$ with independent differentials on
+an open set. We use the following consequences of that chapter.
+\begin{itemize}
+\item By Proposition~\ref{regular:tuple} there is a fixed finite
+real tuple $U$ in $\mathcal A$ containing
+the marks, $1$, the $b_j$ and their cometric
+$A=(\Gamma(b_i,b_j))$. Equality of $U$ at a position with
+$\det A\ne0$ identifies its $\mathcal G$-orbit. We include $\det A$
+in the tuple.
+\item Each component has a finite trigonometric signal with uniformly
+bounded term count along all geodesics. On a regular position patch
+the components are algebraic over $\mathbb R(b)$ by
+Theorem~\ref{regular:field}.
+\item The finite reached spectral sums are analytic and are spanned
+by differential words in $L$ and the measured multipliers on $1$.
+Every member of $\mathcal A$ acts on these sums by multiplication.
+\end{itemize}
+
+Use $z_j=\exp(i\theta_j)$ and $z^x=\prod_j z_j^{x_j}$. A direction
+$\xi\in\mathbb R^s$ with rationally independent entries orders
+integer exponents by $x\mapsto \xi^t x$, largest first. The leader
+of a nonzero Laurent polynomial is its term of largest weight.
+For a quotient take the quotient of leaders. Its exponent will be
+called the \emph{horizontal exponent}. A loss $b'$ from exponent
+$x$ gives exponent $x-b'$.
+
+\begin{theorem}[Angular position chart]\label{actions:chart}
+There is an integer $1\le s\le d$, the generic rational rank of
+the measured geodesic frequencies. Put $a=d-s$. There is a real
+analytic canonical chart on an open set of $T^*Y$ with variables
+$(\theta,I,u,J)$, of respective dimensions $s,s,a,a$, in which
+the geodesic Hamiltonian is
+\[
+ H=\tfrac12 I^t S I,\qquad
+ S=S^t\in\mathbb R^{s\times s},\qquad
+ \ker S\cap\mathbb Q^s=\{0\}.
+\]
+Fixing suitable $I,J$ gives a real open position chart $(\theta,u)$.
+There is a rationally independent direction $\xi=S v$ such that
+the following hold.
+\begin{enumerate}
+\item Gradient expressions are Laurent polynomials in $z$. The
+coefficients belong to a finite algebraic extension of
+$\mathbb C(u)$ realized by germs. The finite reached sums restrict
+injectively to a common localization of the Laurent polynomial
+ring by one nonzero Laurent denominator, with coefficient germs
+analytic on a fixed small $u$-box. The formula for $L$ preserves
+this localization.
+\item There are $s$ real gradient polynomials with linearly
+independent horizontal exponents $t_1,\ldots,t_s$. There are also
+real gradient polynomials $H_*,G_1,\ldots,G_a$ of one common
+horizontal exponent $b_*$, with respective leading coefficients
+$c_*,c_*\beta_1,\ldots,c_*\beta_a$, where the complex Jacobian
+$(\partial_{u_j}\beta_i)$ is invertible. For $a=0$ we take
+$H_*=1$ and omit the $\beta_i$.
+\item The contravariant metric $g$ in the position chart has
+weight-zero coefficient $S\oplus 0_a$ and no higher terms.
+Let $h\in\mathbb Z^s$ be the leading exponent of $\det g$. Put
+\begin{equation}\label{actions:energy}
+ c=h/4,\qquad q(x)=x^t S x,\qquad
+ Q(x)=q(x-c)-q(c).
+\end{equation}
+For a coefficient germ $w(u)$ the expansion of $L$ has the form
+\begin{equation}\label{actions:triangular}
+ L(z^x w)=z^x Q(x)w+
+      \sum_{0\ne b'\in\mathcal D} z^{x-b'} L_{b'}(x)w .
+\end{equation}
+The $L_{b'}(x)$ are differential operators in $u$ of order at most
+two, polynomial in $x$, with algebraic coefficient germs.
+There is no transverse differentiation at zero loss.
+\item For any fixed finite list of nonzero gradient multipliers, the losses
+of $L$ and the losses from each multiplier's leader lie in a
+common finitely generated additive monoid $\mathcal D\subset
+\mathbb Z^s$, strictly positive under $\xi$ except at zero.
+The fixed leading comparisons and positivity of the generators
+persist on an open direction cone about $\xi$.
+\end{enumerate}
+Neither a rational matrix $S$ nor its real invertibility is required.
+\end{theorem}
+
+We prove the theorem in stages. The symbol $H$ denotes the kinetic
+quadratic form $\tfrac12 |p|^2$ on cotangent vectors, with unrestricted
+speed. Our tautological form is $\alpha=p^t db$ in position coordinates.
+We use $\iota_{X_F}(-d\alpha)=dF$ and
+$\{B,F\}=X_F B$. Thus the geodesic flow $G^t$ satisfies
+\begin{equation}\label{actions:kinetic}
+ (G^t)^*\alpha=\alpha+t\,dH,\qquad
+ \Gamma(f,g)=\{f,\{g,H\}\}
+\end{equation}
+for position functions $f,g$. The first identity follows from
+$\alpha(X_H)=2H$ and Cartan's formula. The second follows by
+differentiating in the momentum variables.
+
+\section{Lifting small rotations}
+
+Let $\pi_Y:T^*Y\to Y$ be projection. Choose the maximal number $k$
+of distinct frequencies in the joint signal of $U$ and a real
+scalar combination $f$ detecting them all at a maximizing state.
+The leading $k$-row Hankel determinant of the jets
+$i^{-n} X_H^n f$ is nonzero there. Indeed it factors as a
+Vandermonde determinant squared times the product of the amplitudes.
+Its nonvanishing and $\det A\ne 0$ hold on a dense open set, by
+analyticity on the connected cotangent bundle. On a small connected
+patch there write
+\begin{equation}\label{actions:signal}
+ U(\pi_Y G^t w)=\sum_{\ell=1}^k C_\ell(w)e^{it\lambda_\ell(w)} .
+\end{equation}
+The roots $\lambda_\ell$ are real, simple and analytic, as are the
+real and imaginary parts of the amplitudes. As in
+Lemma~\ref{regular:signals}, the monic
+root polynomial is recovered by solving the $k$ recurrence equations
+for jets $0,\ldots,k-1$ with the leading Hankel matrix. Its roots
+give the labels, and Vandermonde inversion gives the amplitudes.
+The jets are algebraic over $\mathbb C(b,p)$ because $A,U$ are
+algebraic and differentiation preserves a finite algebraic function
+field in characteristic zero. Hence the roots and amplitudes are
+algebraic germs. Under positive momentum dilation the labels scale
+linearly and the amplitudes stay fixed, with the same local labeling.
+
+Define
+\[
+ \mathcal L=\{m\in\mathbb Z^k:m^t\lambda\equiv 0\},
+ \quad E=\mathcal L^\perp\subset\mathbb R^k,\quad
+ T=E/(2\pi(E\cap\mathbb Z^k)).
+\]
+Here $T$ is viewed in the ambient angle torus. The lattice
+$\mathcal L$ is saturated. Outside countably many proper analytic
+zero sets, these are exactly the integer relations at the given
+state. At such a state the line $t\lambda(w)$ is dense in $T$,
+by the torus character criterion for density. Every phase is a
+limit along times tending to positive infinity, by recurrence of
+translations on a compact torus. Write $s=\dim E$.
+
+This integer does not depend on the chosen patch. For a basis
+$m_1,\ldots,m_l$ of the relation lattice on one patch, the symmetric
+polynomial
+\[
+ \prod_{\sigma\in\mathfrak S_k}
+       \left(\sum_{\nu=1}^l (m_\nu^t\sigma\lambda)^2\right)
+\]
+vanishes there. Its expression in the recurrence coefficients,
+cleared of the Hankel denominator, vanishes everywhere by analytic
+continuation. On another patch one factor vanishes identically,
+since the analytic functions on a connected patch form an integral
+domain. The labels are real, so the corresponding permutation
+transports all the relations. Interchanging patches gives equality
+of ranks. The empty relation list requires no transport.
+
+The measured tuple itself gives the same rational rank. Use the
+analogous simple-root patch for its own maximizing detector and
+intersect the two dense open sets. Products of signals add
+frequencies. For gradient pairings use
+\[
+ \Gamma(g_1,g_2)\circ G^t
+   =\{g_1\circ G^t,\partial_t(g_2\circ G^t)\},
+\]
+with projection onto positions understood. Differentiating the
+initial state only introduces polynomial factors of $t$ at the
+same labels. Induction therefore gives every gradient signal as
+a finite exponential polynomial with labels in the integer span
+of the measured ones. After equal frequencies are grouped, each
+coefficient of positive time degree vanishes by boundedness.
+Indeed division by the largest positive power would give a
+trigonometric sum tending to zero, whose mean square forces all
+its coefficients to vanish. Since $U$ contains the marks, the two
+spans coincide generically. The $b_j$ are regular somewhere, so a
+nonzero initial velocity there changes at least one $b_j$. This
+gives $s\ge 1$.
+
+\begin{lemma}[Local phase action]\label{actions:lift}
+On the regular patch there is an analytic local action
+$\Phi_\varphi$ for small $\varphi\in E$. It preserves $\alpha$ and
+acts on the data by
+\[
+ \lambda_\ell(\Phi_\varphi w)=\lambda_\ell(w),\qquad
+ C_\ell(\Phi_\varphi w)=e^{i\varphi_\ell} C_\ell(w).
+\]
+Its $s$ infinitesimal directions are independent and isotropic.
+\end{lemma}
+
+\begin{proof}
+The map $w\mapsto (b,\dot b)=(b,Ap)$ is an analytic coordinate
+map near the chosen state. Invert it on that local sheet, using as
+arguments the zeroth and first time jets of the $b$ components in
+\eqref{actions:signal} with $C_\ell$ replaced by
+$e^{i\varphi_\ell}C_\ell$. These arguments are real since opposite
+frequency and zero-frequency relations are in $\mathcal L$. This
+defines $\Phi_\varphi$ analytically near $\varphi=0$.
+
+To check the formula on other components we must control returns
+to different sheets. At a regular state, equality of the zeroth
+and first jets of $U$ determines its $\mathcal G$-orbit. The
+zeroth jet identifies the position orbit, and after an isometry
+identifies the positions, $\dot b$ determines the whole momentum.
+Take a relatively compact neighborhood on which $(b,\dot b)$ is
+invertible, and a smaller patch with closure in that neighborhood.
+On a compact speed shell containing the patch, states whose two
+jets are sufficiently close to those of a point of the smaller
+patch lie in the union of the $\mathcal G$-translates of the
+larger neighborhood. Otherwise compactness gives a counterexample
+with equal jets. We may therefore take the phase neighborhood
+small enough for this conclusion at all returns with phases in it.
+
+For generic $w$ and any small phase $\varphi$, choose
+$t_n\to+\infty$ with phases $\varphi_n=t_n\lambda(w)$ modulo the
+period lattice tending to $\varphi$. For large $n$ some
+$g_n\in\mathcal G$ gives
+\begin{equation}\label{actions:return}
+ g_n G^{t_n}w=\Phi_{\varphi_n}(w).
+\end{equation}
+Here and below isometries act by their cotangent lifts.
+For each fixed $n$ this equality persists near $w$ with the same
+$g_n$ and phase $t_n\lambda(w')$ on the nearby state $w'$. Both
+sides remain on the selected sheet and have the same $(b,\dot b)$.
+The size of this neighborhood may shrink with $n$.
+
+Taking limits of the signals at arbitrary additional times gives
+the claimed transformation, first at generic states, then throughout
+the patch by continuity. The labels can be kept in disjoint
+intervals locally. Inverting $(b,\dot b)$ after two rotations gives
+the local group law. The detector amplitudes are all nonzero, so
+the derivative of this transformation in the angle directions is
+injective. The action commutes locally with geodesic time, and
+commutes with positive momentum dilation wherever both sides are
+defined.
+
+For fixed $w$, write
+$\eta(\varphi)=\alpha_{\Phi_\varphi w}\circ d_\varphi\Phi_\varphi(w)$,
+a covector on $E$. Differentiating \eqref{actions:return} in the
+initial state and using \eqref{actions:kinetic} yields
+\[
+ \alpha_w+t_n\,dH_w
+   =(\Phi_{\varphi_n}^*\alpha)_w+
+        t_n\,\eta(\varphi_n)d\lambda_w .
+\]
+The first term on the right stays bounded. Division by $t_n$ shows
+$\eta(\varphi)d\lambda_w=dH_w$ at \emph{every} small phase
+$\varphi$. Substitution at $\varphi_n$ now cancels the terms in
+$t_n$ exactly. Passing to the limit proves preservation of $\alpha$
+for every generic state, hence everywhere locally.
+
+Write $U_\eta$ for the infinitesimal field of $\eta\in E$ and define
+$\mathcal I\in E$ by
+$\langle\mathcal I,\eta\rangle=\alpha(U_\eta)$, using the ambient
+Euclidean product. Cartan's formula gives
+\[
+ d\langle\mathcal I,\eta\rangle=\iota_{U_\eta}(-d\alpha).
+\]
+The moment map $\mathcal I$ has rank $s$. Its components are
+constant along all angle fields by commutation and invariance of
+$\alpha$, proving isotropy and in particular $s\le d$.
+\end{proof}
+
+The geodesic velocity is the infinitesimal action of $\lambda(w)$,
+by the time jets. Consequently
+\begin{equation}\label{actions:moment}
+ dH=\langle\lambda,d\mathcal I\rangle,\qquad
+ H=H(\mathcal I),\qquad \nabla_{\mathcal I}H=\lambda .
+\end{equation}
+Here we shrink to a submersion box, so dependence only on the
+moments follows directly from the differential identity.
+The moment functions are homogeneous of degree one under momentum
+dilation. They are also algebraic in $(b,p)$. Indeed
+\[
+ \langle\mathcal I,\eta\rangle
+     =p^t\sum_{\ell=1}^k i\eta_\ell C_\ell^b,
+\]
+where $C_\ell^b$ is the $b$-part of the amplitude. This formula
+retains the moment components even when the differential of
+$\lambda$ fails to determine them.
+
+\section{Why the kinetic energy is quadratic in the moments}
+
+Homogeneity alone allows many nonquadratic functions on an open
+cone. We will use the polynomial dependence of kinetic jets on the
+original momenta. The Euclidean product in this part is the one
+on $E\subset\mathbb R^k$ supplied by the frequency list.
+
+On a small product box in $(b,p)$ let $V_j$ consist of real
+functions polynomial homogeneous of degree $j$ in $p$, with
+analytic position coefficients, whose differentials annihilate
+$\ker d\mathcal I$. They are locally functions of $\mathcal I$.
+All commute with $H$ by isotropy. This identity, polynomial in
+$p$, holds on all fibers over the position box. In particular
+$V_0$ consists of constants.
+
+Each $V_j$ is finite dimensional. To see this, suppose the position
+jets of its coefficient functions through order $j$ vanish at an
+interior point. At every momentum over that point the function
+vanishes through total derivative order $j$. Join any nearby
+position to the point by a short geodesic in the box. Invariance
+under this fixed-time flow transports the vanishing jets to the
+initial state. The polynomial on the initial fiber thus vanishes
+through degree $j$ at one momentum, so it vanishes on the whole
+fiber. Analyticity gives the assertion on the box, proving
+injectivity of the indicated finite jet map.
+
+\begin{lemma}[Angular derivatives]\label{actions:pencil}
+For $F\in V_j$, $B\in V_l$ with $j,l>0$,
+\[
+ \mathcal B(F,B)=
+ \langle\nabla_{\mathcal I}F,\nabla_{\mathcal I}B\rangle
+ \ \in V_{j+l-2}.
+\]
+The elementary symmetric polynomials of the ambient entries of
+$\lambda$ of orders $n=1,\ldots,k$ belong to $V_n$.
+\end{lemma}
+
+\begin{proof}
+Use two real parameters $r,t$ and
+$R=H+rF+tB$. Its field is a combination of the angular fields
+with coefficients constant along its own flow. Set
+\[
+ \nu=\lambda+r\nabla_{\mathcal I}F+t\nabla_{\mathcal I}B .
+\]
+The detector $f$ therefore has jets
+\[
+ s_m=i^{-m}X_R^m f=\sum_\ell c_\ell\,\nu_\ell^m,
+\]
+where $c_\ell$ is its amplitude from \eqref{actions:signal}.
+At each fixed base point the left side is polynomial in $(p,r,t)$.
+We show that the coefficients of the monic polynomial with roots
+$\nu_\ell$ are polynomial in these variables as well. This is the
+step that removes the apparent denominators of the recurrence.
+
+Put $\mathscr P=\mathbb C[p,r,t]$. The infinite Hankel matrix of
+the $s_m$ has rank $k$ over its fraction field. All larger minors
+vanish on an open set, and the leading $k$-row minor is nonzero at
+$r=t=0$ on the momentum box. The first $k$ coordinates thus
+detect the span of the columns. The $\mathscr P$-module generated
+by the successive columns embeds into $\mathscr P^k$, hence is
+finitely generated since a polynomial ring over a field is
+Noetherian. Shift of the sequence preserves this module. A matrix
+expressing the images of any finite generating list gives, by
+Cayley--Hamilton, a monic annihilator of the shift over
+$\mathscr P$. Its eigenvalues on the fraction-field span are
+integral over $\mathscr P$. The characteristic coefficients are
+both integral and in the fraction field, so belong to $\mathscr P$
+by integral closedness of a polynomial ring. On the open set of
+distinct velocities the characteristic polynomial is exactly
+$\prod_\ell (X-\nu_\ell)$, by independence of the geometric
+sequences. Equivalently its coefficients there are the unique
+ones solving the leading Hankel system. Polynomial identity in the
+parameters gives the conclusion through collisions.
+
+Apply this to the elementary symmetric functions and to the power
+sum $\sum_\ell\nu_\ell^2$. Its coefficient of $rt$ is
+$2\mathcal B(F,B)$. These quantities depend locally only on
+$\mathcal I$. Since $\mathcal I$ scales linearly, Euler's identity
+in $\mathcal I$ gives degree $j-1$ for $\nabla_{\mathcal I}F$
+and $l-1$ for $\nabla_{\mathcal I}B$. The coefficient in question
+therefore has momentum degree $j+l-2$, and setting $r=t=0$
+in the elementary symmetric functions gives the indicated
+degrees $n$. Each polynomial is homogeneous by this local scaling
+identity. Its coefficients vary analytically in position by
+interpolation at finitely many momenta in the box determining a
+homogeneous polynomial of its degree. This proves the lemma.
+\end{proof}
+
+\begin{proposition}[Quadraticity]\label{actions:quadratic}
+In the coordinates of \eqref{actions:moment} there is a constant
+real symmetric operator $S_E$ on $E$ with
+$H=\langle\mathcal I,S_E\mathcal I\rangle/2$.
+\end{proposition}
+
+\begin{proof}
+Restrict the finite spaces to functions on one open moment box.
+Write $y$ for its Euclidean variable. Lemma~\ref{actions:pencil}
+gives an ordinary differential equation in $V_2$,
+\[
+ \dot K_t=-\tfrac12\mathcal B(K_t,K_t),\qquad K_0=H .
+\]
+The local solution is analytic in $t$. Along characteristics with
+$\dot y_t=\nabla K_t(y_t)$ the derivative of $\nabla K_t(y_t)$
+vanishes, so
+\[
+ y_t(y)=y+t\nabla H(y).
+\]
+For $F\in V_j$, solve in the same way the linear transport equation
+$\dot F_t=-\mathcal B(K_t,F_t)$, $F_0=F$. Then
+$F_t(y_t(y))=F(y)$. Conversely a fixed basis of $V_l$ evaluated at
+$y_t(y)$ satisfies a linear system whose matrix depends only on
+$t$, by closure under $\mathcal B(K_t,\cdot)$. Its entries as
+germs in $t$ thus lie in a common finite-dimensional span independent
+of $y$, given by the entries of a fundamental solution matrix.
+Indeed for a basis $e_i$ of $V_l$, put
+$\mathcal B(K_t,e_i)=\sum_j A_{ij}(t)e_j$. Then the column
+$e(y_t)=\Phi(t)e(y)$ satisfies $\dot\Phi=A\Phi$ with $\Phi(0)=I$.
+For constants $A=0$.
+
+Take $j>0$. Applying this observation to $V_{2j-2}$ and using the
+time-dependent coordinates of $\mathcal B(F_t,F_t)$ in that space
+shows that $|\nabla F_t(y_t(y))|^2$ lies in a finite-dimensional
+span of germs independent of $y$. Differentiation of the transport
+identity gives the explicit expression
+\begin{equation}\label{actions:poles}
+ \left|(1+t\nabla^2 H(y))^{-1}\nabla F(y)\right|^2
+       =\sum_\mu\frac{|\Pi_\mu(y)\nabla F(y)|^2}{(1+t\mu)^2},
+\end{equation}
+where $\Pi_\mu$ projects orthogonally onto the $\mu$-eigenspace
+of the real symmetric Hessian. A finite-dimensional family of
+rational germs has only finitely many poles in total, since a
+basis of its span can be selected from the family.
+
+Use for $F$ the finite list of elementary symmetric functions of
+$\lambda$ supplied by the lemma. At distinct roots their
+differentials jointly detect every variation of $\lambda$.
+For example differentiating the monic root polynomial and evaluating
+at each root gives this assertion. As $\lambda=\nabla H$, every
+nonzero eigenspace in \eqref{actions:poles} is detected by one
+of these functions. Its double pole cannot cancel. All nonzero
+eigenvalues of the Hessian therefore belong to a finite set.
+Continuity on the connected box makes both $\Delta H$ and
+$|\nabla^2H|^2$ constant, with Euclidean derivatives in $y$.
+The entries of the Hessian are harmonic, so
+$\Delta|\nabla^2H|^2=2|\nabla^3H|^2=0$. The Hessian is constant.
+Euler homogeneity of degree two removes the affine remainder.
+\end{proof}
+
+Choose a matrix $B$ whose columns are a lattice basis of
+$E\cap\mathbb Z^k$. Use angle parameters $\varphi=B\theta$ and
+their dual moments $I=B^t\mathcal I$. This changes the quadratic
+matrix by congruence, giving
+\begin{equation}\label{actions:lattice}
+ H=\tfrac12 I^t S I,\qquad \lambda=B S I .
+\end{equation}
+For the second equality use $dH=\lambda^t d\mathcal I$ and
+$\lambda\in E$. At a generic state $S I$ generates a dense line
+modulo $2\pi\mathbb Z^s$. A nonzero rational kernel vector of $S$
+would, after clearing denominators, give an integer relation on
+that line. Thus $\ker S\cap\mathbb Q^s=\{0\}$. We may and do
+choose $\xi=S v$ with rationally independent entries. This uses
+the generic line only to choose an order. The local action need
+not have a specified global period on $Y$.
+
+\section{A canonical position section}
+
+The angular fields project independently somewhere on the patch.
+To prove this, take a basis at one phase point so that $j$ of
+the position projections are independent and the other $s-j$
+fields are vertical there. Along a short geodesic these fields
+are transported by the flow, since local translations commute
+with it. Their projected variations are Jacobi fields. The
+initial covariant derivatives of the initially vertical ones are
+independent, since they are the metric duals of the independent
+vertical momentum variations. By isotropy the corresponding
+covectors annihilate the first $j$ projected positions. Dividing
+the initially zero Jacobi columns by time and passing to zero
+therefore gives $s$ independent columns. At a sufficiently small
+nonzero time the original projections have rank $s$.
+
+Reorder $b$ so the minor $\partial I/\partial(p_1,\ldots,p_s)$
+is invertible there. Indeed the position components of the fields
+$X_{I_j}$ are the momentum derivatives of $I_j$. On the section
+with the first $s$ position coordinates fixed, denote the others
+by $u$, with conjugate momenta $J$. Solve for the first $s$
+momenta using $I,u,J$. This solution is analytic and algebraic.
+For detail, one may fix the position constants generically in
+the indicated open set to retain the nonzero polynomial equations
+for the finitely many algebraic germs in use. The $s+a+a$
+variables $(I,u,J)$ are algebraically independent by the
+invertible minor. They thus form a transcendence basis of the
+finite extension of the original section coordinate field
+obtained by adjoining the algebraic data. The original momentum
+coordinates are consequently algebraic over these new variables.
+
+Translate the section by $\Phi_{B\theta}$. On the section the
+restriction of $\alpha$ is $J^t du$. The translations preserve
+$\alpha$ and its values on the angular fields are $I$. Thus in
+the translated coordinates
+\begin{equation}\label{actions:section}
+ \alpha=I^t d\theta+J^t du .
+\end{equation}
+These are canonical coordinates, and projection to position at
+fixed $I,J$ is locally invertible near the section. At $\theta=0$
+the $u$ columns vary just the last $a$ positions and the angular
+columns have the nonsingular first minor. The construction
+intertwines momentum dilation with
+$(I,J)\mapsto(\rho I,\rho J)$, keeping $\theta,u$ fixed.
+
+By Lemma~\ref{actions:lift} the components of $U$ are now Laurent
+polynomials in $z$, with coefficients algebraic in $(I,u,J)$.
+Their exponent rows are the rows of $B$. The same Laurent
+conclusion holds for every gradient expression by the bracket in
+\eqref{actions:kinetic} and the canonical formulas
+\eqref{actions:lattice}--\eqref{actions:section}. Angular derivatives
+multiply by integer characters times $i$, while the other derivatives
+preserve the finite algebraic extension generated over
+$\mathbb C(I,u,J)$ by the section amplitudes. This last assertion
+follows on differentiating a minimal polynomial and using
+separability. All these computations still have \emph{variable}
+momenta. Freezing them before the next step would lose the
+bracket identities.
+
+\section{Counting the exponents and the transverse variables}
+
+Let $K$ be the finite extension of $\mathbb C(I,u,J)$ generated
+by the section amplitudes. In $K(z)$ use the leading order from
+$\xi$. An element with leader $c_m z^m$ has value $-\xi^t m$.
+Values add under multiplication. The residue of a value-zero
+element is $c_0$, and elements of strictly positive value have
+zero residue. The ambient residue field is $K$. This description
+can be checked by ordinary Laurent division. Factor the leading
+monomial from a denominator and expand the inverse of its
+remaining factor $1-P$ as $\sum_{n\ge0}P^n$. Each monomial of
+$P$ has strictly negative weight. Only finitely many terms
+contribute above any fixed weight, so multiplication, coefficient
+comparison and all coordinate derivatives are legitimate.
+In particular differentiation cannot increase weight.
+
+Consider the subfield
+\[
+                \mathbb F=\mathbb C(b_1,\ldots,b_d)\subset K(z).
+\]
+It has transcendence degree $d$ by the open position projection.
+It is essential here that its scalars are constants. Let $r$ be
+the rational rank of its value group and $\ell$ the transcendence
+degree of its residue field over $\mathbb C$. Equivalently $r$ is
+the real dimension of the span of its integer leading exponents,
+since $\xi$ is injective on the rational lattice.
+
+\begin{lemma}[Transverse residues]\label{actions:residues}
+The two ranks are $r=s$ and $\ell=a$. We can choose $a$
+algebraically independent residues $\beta_i$ of fractions of real
+polynomials in $b$ whose differentials in $(u,J)$ alone are
+independent at a generic point. They Poisson commute in these
+transverse variables.
+\end{lemma}
+
+\begin{proof}
+We recall Abhyankar's inequality
+\cite[Lemma~2.1.2 in the author version]{spTemkin}.
+For a valued field extension, the rational rank of the quotient of
+value groups plus the transcendence degree of the extension of
+residue fields is bounded by the field transcendence degree.
+Indeed choose representatives of rationally independent relative
+values and units with algebraically independent relative residues.
+In any proposed polynomial relation group by powers of the value
+representatives. Each nonzero coefficient polynomial in the units
+has the minimum value of its scalar coefficients. Divide by a
+coefficient of that value and reduce to the residue field to see
+this. The different groups now have distinct values, precluding
+cancellation.
+
+Write $t=\operatorname{trdeg}_{\mathbb C}K$. Apply the inequality
+first to $\mathbb F/\mathbb C$, then to $K(z)/\mathbb F$. It gives
+\[
+       r+\ell\le d,\qquad
+       (s-r)+(t-\ell)\le t+s-d .
+\]
+Thus $r+\ell=d$. The extension
+$\mathbb F/\mathbb R(b)$ is finite, so the same inequality shows
+that passing to the real subfield leaves the value rank unchanged
+and gives an algebraic residue extension. Since
+$\mathbb C/\mathbb R$ is algebraic, we may choose $\ell$
+residues $\beta_i$ algebraically independent over $\mathbb C$
+using fractions of real polynomials. Each fraction has numerator
+and denominator with the same leading exponent.
+
+The $\beta_i$ are algebraic germs in $(I,u,J)$ and their full
+differentials are independent generically. Indeed complete them
+to a transcendence basis of $K$ over $\mathbb C$. The coordinate
+functions are algebraic over this basis, so differentiation of
+their separable equations expresses all coordinate differentials
+in the span of the basis differentials. There are just as many
+basis elements as coordinates.
+
+For two position fractions their Poisson bracket vanishes. For
+two fractions of exponent zero its coefficient at zero gives
+$\{\beta_i,\beta_j\}_{u,J}=0$, where the subscript retains only
+the transverse canonical pairs. Hence the transverse differential
+rank is at most $a$ by symplectic linear algebra. For one such
+fraction and one with leader $c_m z^m$ the same calculation gives
+\begin{equation}\label{actions:annihilate}
+ -i c_m m^t\partial_I\beta_i+
+                  \{\beta_i,c_m\}_{u,J}=0 .
+\end{equation}
+Further, position is unchanged by dilation, so at exponent zero
+\begin{equation}\label{actions:radial}
+       I^t\partial_I\beta_i+J^t\partial_J\beta_i=0 .
+\end{equation}
+These identities are taken before restricting the momenta.
+
+At an ordinary point consider any linear combination of the
+$d\beta_i$ that vanishes in the transverse variables. Its pure
+$I$-covector annihilates the span of the $m$ by
+\eqref{actions:annihilate}, and also $I$ by
+\eqref{actions:radial}. It suffices to use finitely many $m$
+spanning this space, with their coefficients nonzero at the
+chosen point. If $r<s$, then generic $I$ lies outside that
+span, so
+\[
+               \ell\le a+s-r-1=d-r-1 ,
+\]
+contrary to the equality just proved. Thus $r=s$ and $\ell=a$.
+Now \eqref{actions:annihilate} forces any such pure covector to
+vanish, giving transverse rank $a$.
+\end{proof}
+
+We can arrange that $(\partial_{u_j}\beta_i)$ itself is invertible
+by an arbitrarily small real canonical shear. At a regular point
+write $A_0=\partial_u\beta$, $B_0=\partial_J\beta$. The matrix
+$[A_0\ B_0]$ has rank $a$, and commutation means
+$A_0B_0^t=B_0A_0^t$. We claim that $\det(A_0+B_0 C)$ is a nonzero
+polynomial on symmetric matrices $C$. To verify this over
+$\mathbb C$, apply invertible row operations and the change
+$(u,J)=(P u',P^{-t}J')$ so that $B_0$ becomes
+$\operatorname{diag}(1_k,0)$, with $1_k$ the identity of size
+$k=\operatorname{rank}B_0$. This preserves the commutation
+identity and takes symmetric graphs to symmetric graphs. The
+lower left block of the transformed $A_0$ is zero and its lower
+right block is invertible by the rank condition. Adding a generic
+scalar times the identity in the upper left block therefore
+gives an invertible matrix. This proves the claim. A nonzero
+polynomial cannot vanish on a real open set, so we can take a
+real symmetric $C$ arbitrarily close to zero.
+
+Set $J'=J-Cu$, retaining $u$. The form in
+\eqref{actions:section} changes from its canonical expression
+by the exact differential $d(u^t C u/2)$, leaving the symplectic
+form unchanged. In the new coordinates
+$\partial_u\beta=A_0+B_0 C$ at our point. The open position
+projection persists by smallness. We suppress the prime. The
+homogeneity identity \eqref{actions:radial} was needed only
+before this shear.
+
+The values of real fractions span $s$ directions. Since their
+exponents are differences of exponents of real polynomials in
+$b$, we can choose $s$ such polynomials with independent leaders
+$t_i$. Write the residue fractions as $g_i/h_i$ and take
+\begin{equation}\label{actions:common}
+             H_*=\prod_i h_i,\qquad
+             G_i=g_i\prod_{j\ne i}h_j .
+\end{equation}
+Their leading coefficients have exactly the asserted common
+factor and ratios. All these polynomials are real gradient
+expressions even though the leading coefficients can be complex.
+
+\section{The metric and the scalar diagonal}
+
+Take as $f_1,\ldots,f_d$ the $s$ independent leading polynomials
+followed by the $a$ fractions just used. Write their leaders as
+$c_i z^{m_i}$, with the last $a$ exponents zero. Divide row $i$
+of their position derivative matrix in $(\theta,u)$ by
+$c_i z^{m_i}$. The resulting matrix has no positive-weight terms.
+Its weight-zero matrix is
+\begin{equation}\label{actions:matrix}
+ D_0=\left(i m_i^t,\ c_i^{-1}(\partial_u c_i)^t\right)_{i=1}^d ,
+\end{equation}
+which is invertible by the two independence statements. All
+calculations are over coefficient germs.
+
+For any pair of these position functions the coefficient of
+$\Gamma(f_i,f_j)$ at $m_i+m_j$ is
+\begin{equation}\label{actions:gram}
+                    -c_i c_j\,m_i^t S m_j .
+\end{equation}
+There are no higher terms. Indeed $\{f_j,H\}$ has coefficient
+$i(m_j^t S I)c_j$ at $m_j$. In the outer bracket of
+\eqref{actions:kinetic} all terms multiplied by
+$i(m_j^t S I)$ vanish together, since they come from the
+corresponding coefficient of $\{f_i,f_j\}=0$. This includes
+the transverse brackets. Only the derivative of $i(m_j^t S I)$
+in $I$ remains, giving \eqref{actions:gram} also when either
+exponent is zero.
+
+The contravariant metric $g$ in the projected position chart is
+rational in $z$ over the coefficient field. Indeed, if $B_b$ is
+the invertible position derivative matrix of $b$, then
+$g=B_b^{-1}A B_b^{-t}$. Let $D_f$ denote the normalized derivative
+matrix of the $f_i$. The corresponding normalized Gram matrix
+$D_f g D_f^t$ has weight-zero coefficient
+\[
+                   D_0(S\oplus 0_a)D_0^t
+\]
+by \eqref{actions:gram}. The normalized derivative matrix has
+inverse with weight-zero matrix $D_0^{-1}$ and only strictly
+lower corrections, by its adjugate formula. Thus $g$ has
+weight-zero coefficient $S\oplus 0_a$ and only lower corrections.
+Only $D_0$ has been inverted. In particular we have not assumed
+that the weight-zero matrix of $g$ has full rank.
+
+We now specialize to real $I,J$ and a small open box about a real
+$u_0$. Here are details on simultaneous specialization. The fixed
+position chart is regular on an open real set. The finitely many
+leaders used in \eqref{actions:matrix} and \eqref{actions:common},
+the residue Jacobian, and the leading numerator and denominator
+coefficients of each nonzero metric entry and its determinant
+can be kept nonzero there after shrinking about a generic point.
+The determinant is a nonzero rational function since $g$ is
+positive definite on the real position patch. For the finitely
+many section amplitudes choose separable equations with polynomial
+coefficients and nonzero derivative at the germ. Exclude the
+zeros of these derivatives as well. All iterated derivatives of
+the amplitudes belong to the algebra generated by the coordinates,
+the amplitudes and the inverses of those finitely many polynomial
+derivatives. Indeed implicit differentiation gives the first
+derivatives in this algebra, which is then closed under further
+differentiation. We obtain, after specialization, analytic
+coefficient functions on a common box in a finite extension of
+$\mathbb C(u)$. There is no need to choose new momenta for
+different words.
+
+Let $h$ be the exponent of $\det g$. When $s=d$ and $S$ is
+invertible, $h=0$. In all other cases $\xi^t h<0$, since the
+weight-zero determinant vanishes. In the position chart the
+positive Laplacian for Riemannian volume is
+\begin{equation}\label{actions:divergence}
+ L=-\sum_{i,j} g^{ij}\partial_i\partial_j+
+   \sum_{i,j}\left(-\partial_i g^{ij}
+        +\tfrac12 g^{ij}\partial_i\log\det g\right)\partial_j .
+\end{equation}
+Here $g^{ij}$ are the entries of $g$ and $\partial_i$ runs
+through all $\theta,u$ derivatives. The formula uses the density
+$(\det g)^{-1/2}$, up to a constant. In the angular slots the
+logarithmic derivative has coefficient $i h_i$ at weight zero.
+In the other slots the zero-weight coefficient may vary with $u$,
+but the corresponding rows of $S\oplus 0_a$ vanish. The derivatives
+of the constant leading metric contribute nothing. Consequently
+the coefficient on $z^x w$ at the original exponent is
+\[
+         \left(x^t S x-\tfrac12 h^t S x\right)w=Q(x)w .
+\]
+All other coefficients are strictly lowering and have the stated
+polynomial and differential orders in \eqref{actions:triangular}.
+
+For the common localization take the product $D$ of the Laurent
+denominators of the entries of $g$ and of a numerator of
+$\det g$, including any denominator needed for the determinant.
+Use coefficients in the ring of analytic functions on a sufficiently
+small box belonging to the finite germ field just obtained. That
+ring is closed under $u$-differentiation by separability. Inverting
+$D$ makes \eqref{actions:divergence} an operator on the localized
+Laurent ring, since the inverse derivative rule stays in the
+ring. The marks are Laurent and the constant belongs, so all
+finite reached sums restrict there by the word hypothesis.
+The restriction is injective by analytic continuation from an
+open real position chart. A rational expression zero on that chart
+is also zero as a rational function, by independence of Laurent
+monomials on each open angular box.
+
+For clarity, write each coefficient of $L$ as $P/D^n$, and let
+$m_D$ be the leading exponent of $D$. The losses used in expanding
+this coefficient are generated by $m_D-m$ for exponents $m$ of
+$D$ and $n m_D-m'$ for exponents $m'$ of $P$. All are nonnegative
+in weight by the order bound just proved. Include the losses of
+the finite list of multipliers from their respective leading
+exponents and discard zeros. These finitely many strict
+inequalities persist in an open cone about $\xi$, as do all
+the fixed leader comparisons. Each bounded loss window meets
+the resulting monoid in a finite set, since every nonzero
+generator has strictly positive weight. This finishes the proof
+of Theorem~\ref{actions:chart}.
+
+\begin{corollary}[Projection and refined leading terms]
+\label{actions:refined}
+For a nonzero finite reached sum with leader $z^m w(u)$, numerical
+spectral projection cannot increase horizontal order. The
+projection to $Q(m)$ preserves the entire coefficient $w$,
+and all other energy projections kill it. In particular $Q(m)$
+is an actual reached energy.
+
+Refine the order at each horizontal exponent by the first nonzero
+Taylor monomial at $u_0$, taking smaller total degree first and
+then lexicographic order. There are $d$ gradient expressions over
+$\mathbb C$ with independent refined exponents
+\[
+      (t_1,0),\ldots,(t_s,0),\quad
+      (b_*,e_1),\ldots,(b_*,e_a)
+          \quad\text{in }\mathbb Z^s\oplus\mathbb Z^a .
+\]
+The first $s$ can be taken real. Products add refined exponents.
+\end{corollary}
+
+\begin{proof}
+On the given sum each energy projection is a polynomial in $L$
+by interpolation on its finite spectrum. The polynomial vanishing
+on that spectrum annihilates the sum, so its value at $Q(m)$
+vanishes by the scalar leading formula. Taking the product of
+the distinct spectral factors shows that $Q(m)$ is in the
+spectrum of the sum. Interpolation now gives the coefficient
+claim. The first $s$ leading coefficients are units at $u_0$.
+Subtract $\beta_i(u_0)H_*$ from $G_i$ in \eqref{actions:common}
+and apply the inverse residue Jacobian to these differences.
+The leading coefficients become
+$c_*(u)(u_j-u_{0j}+O(|u-u_0|^2))$. This gives the remaining
+exponents. The Taylor order is compatible with addition, so the
+leading coefficient of a product has the product of the two
+leading monomials. All complex combinations here involve only
+real gradient expressions with scalar coefficients.
+\end{proof}
+
+\begin{example}[Why the determinant matters]\label{actions:sphere}
+On the unit round sphere $S^d$, $d\ge2$, measure the ambient coordinate
+functions. Their gradient pairings are
+$\Gamma(x_i,x_j)=\delta_{ij}-x_ix_j$. The polynomial spaces of
+bounded degree are invariant under the Laplacian, and every
+geodesic signal of the coordinates is a sine and cosine at one
+speed. Thus $s=1$. Use meridians through an equatorial section,
+\[
+          x=(\sin\theta,\cos\theta\,\omega(u)),\qquad
+          \omega(u)\in S^{d-1},
+\]
+where the first $d-1$ components of $\omega$ are local coordinates.
+The cometric is $1\oplus(\cos^{-2}\theta\,g_{S^{d-1}})$, writing
+$g_{S^{d-1}}$ for the equatorial cometric. In the order of largest
+power of $z=e^{i\theta}$ the transverse block begins at $-2$.
+The top coefficient ratios of $\cos\theta\,\omega_j$ to
+$\sin\theta$ are $i\omega_j$, providing the transverse residues.
+The determinant exponent is $-2(d-1)$, so
+$Q(m)=m^2+(d-1)m$. The single angular direction accounts for
+the quadratic term, while the varying transverse volume contributes
+the linear term of the spherical eigenvalues.
+\end{example}

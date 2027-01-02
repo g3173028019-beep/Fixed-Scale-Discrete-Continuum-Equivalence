@@ -1,0 +1,517 @@
+\chapter{The linear space determined by a record}\label{ch:words}
+
+What extra information does a second reading give? At separation \(m\)
+ticks its covariance is a moment of the spectrum of a step. All
+positive separations determine that measure away from zero. Heat has
+no nullspace, so one can also recover the missing moment at zero
+separation. This observation has two consequences. It permits a
+Hilbert space construction from the record alone, and it explains
+why a discrete model need not realize the recovered joint moments by
+its own simultaneous products.
+
+\section{Two canonical spaces}
+
+A useful starting point is the Hankel matrix of a word law. The
+finite-rank approach to linear realization goes back, in particular,
+to Carlyle and Paz~\cite{leadCP}. We need no assumption of finite
+rank, positivity of the representation or reversibility here. Let \(v\)
+be a formal future and \(u\) a formal past, cut at the same point of
+a record. If necessary distinguish cuts before and after a reading,
+so that all concatenations in a given matrix are allowed. Let
+\(H_{u,v}=W(uv)\). Take the free vector space on futures modulo
+combinations pairing to zero against every past. Its dimension is the
+rank of \(H\), the supremum of the ranks of its finite submatrices.
+Appending an allowed operation at the cut preserves this kernel since
+one can move that operation to the past. In any linear representation
+of the table the map taking a formal future to its represented vector
+induces an isomorphism of this quotient with the span of represented
+futures modulo vectors annihilated by all represented pasts. Indeed,
+both kernels consist of the same vanishing scalar tests. Thus the
+quotient is canonical even when past and future are different. In
+particular \(q\) hidden sites imply rank at most \(q\).
+
+Heat gives an additional structure. In time units of one tick let
+\(K=e^{-L}\). For a list of fixed readings, vary one intervening
+gap \(j\). Every value is of the form
+\[
+ w_j=\langle v,K^j u\rangle=\int_{[0,1]} z^j\,d\sigma(z),
+ \qquad \sigma(A)=\langle v,\mathbf1_A(K)u\rangle .
+\]
+A difference of finite signed measures with the same positive moments
+annihilates every continuous function vanishing at zero, by uniform
+polynomial approximation. It is supported on \(\{0\}\). Each heat
+matrix element has zero mass there, by injectivity. For instance
+\(w_0\) is the limit of the linear combinations of positive moments
+given by \(1-(1-z)^l\). The coefficients need not remain bounded as
+\(l\) increases. Exact recovery carries no assertion of stability.
+
+\begin{theorem}[Recovery at a single tick]\label{words:recovery}
+Assume the stationary word table has an ordinary heat realization
+with bounded real marks including the unit. The table at one
+specified positive tick and all lengths determines, up to a unique
+intertwining unital isometry onto the other reached space, the tuple
+\[
+ (\mathcal H,1,K|_{\mathcal H},(M_i|_{\mathcal H})_i),\qquad
+ \mathcal H=\overline{\operatorname{span}}\{A_1\cdots A_l1:
+                          A_j\in\{K,M_0,\ldots,M_b\}\}.
+\]
+It determines the stationary heat words for all nonnegative real
+gaps in the same units. Truncating the allowed numbers of readings
+at \(r\) still permits recovery of such heat words through order \(r\).
+\end{theorem}
+
+\begin{proof}
+Restore the zero gaps one at a time by the previous moment argument.
+For any fixed collection of other gaps the extensions are unique.
+They exist because the smooth realization supplies them, also when
+some other gaps have already been restored. The same argument with
+\(z^\alpha\) for \(\alpha>0\) gives the remaining gaps. Alternatively
+each positive fractional power is uniformly approximated by
+polynomials vanishing at zero, so each such substitution may be
+performed directly in the records. Initial and final waits do nothing.
+
+On formal expressions \(v,w\) acting on the unit, put
+\(\langle v,w\rangle=W(v^*w)\), where the star reverses the factors.
+Adjacent steps combine and adjacent letters have zero gap.
+In the assumed realization this is the ordinary inner product.
+Quotient by zero length and complete. Left multiplication by a
+letter or by \(K\) descends to a bounded self-adjoint operator since
+it does so in the realization. The natural map onto the concrete
+reached space is isometric with dense range and hence surjective.
+Any intertwiner fixing \(1\) is fixed on the formal vectors, proving
+uniqueness. This argument uses all orders for the completed space,
+whereas the scalar moment extensions never introduce a new occupied
+reading.
+\end{proof}
+
+The heat assumption in this theorem can be tested separately in
+Chapter~\ref{ch:atlas}. With a tick of duration \(\tau\), the recovered
+operator is \(-\log K=\tau L\). Rescaling the metric to \(g/\tau\)
+absorbs this factor and leaves normalized volume unchanged. The
+table alone has no separate length calibration. Once a realization
+is given, \(\mathcal H\) reduces all the self-adjoint operators in the
+theorem. In particular it reduces each energy projection \(E_\lambda\).
+We write \(H_\lambda=E_\lambda\mathcal H\) and use the spectrum of
+\(L\) in sampling units unless a time is displayed explicitly.
+
+\begin{example}[A null direction at an ignored tick]\label{words:null}
+Let the outcome be a fair bit at every tick, independently. On the
+continuum take the constant likelihood \(1/2\). On two sites put
+the deterministic labels \(0,1\), stationary probabilities \(1/2\)
+and both transition rows equal to the stationary vector. Every
+positive-gap word agrees. The instantaneous second moment of the
+one-likelihood is \(1/4\) on the continuum and \(1/2\) on the sites.
+The hidden step annihilates the centered likelihood. Its zero
+spectral mass, invisible to all positive powers, is exactly \(1/4\)
+in this matrix element.
+\end{example}
+
+Even detailed balance does not remove that freedom. It explains why
+the simultaneous-product obstruction in Chapter~\ref{ch:question}
+cannot decide the positive-gap problem. Equality after inserting a
+heat-derived zero gap is an inference in the recovered space.
+Requiring the same operation on the sites is a further test.
+
+\section{A differential algebra determined by scalar tests}
+
+Let the measured functions be smooth. The spectral theorem on the
+reached space recovers the generator, with its domain
+\(\{v:\sum_\lambda\lambda^2\|E_\lambda v\|^2<\infty\}\). Its
+smooth vectors, the common domain of all powers, are the smooth
+members of \(\mathcal H\) by elliptic regularity. They are dense,
+since heat smooths. For smooth \(f,g\), the product rule gives
+\begin{equation}\label{words:double}
+ L(fg)=fLg+gLf-2\Gamma(f,g),\qquad
+ [M_f,[L,M_g]]=2M_{\Gamma(f,g)}
+\end{equation}
+on smooth vectors. The second equality may be verified by applying it
+to \(u\) and cancelling the terms containing \(Lu\) and each first
+derivative of \(u\).
+
+\begin{proposition}\label{words:algebra}
+Every member \(f\) of the unital algebra \(\mathcal A\) generated
+under addition, multiplication and gradient pairings acts on
+\(\mathcal H\) by an intrinsically determined bounded multiplier.
+All continuous functions of any finite tuple in this algebra belong
+to \(\mathcal H\). The largest differential rank \(e\) attained by
+such tuples is an invariant of the word table among smooth realizations.
+\end{proposition}
+\begin{proof}
+The claims about multipliers follow by induction from
+\eqref{words:double}, first on the smooth vectors and then by
+bounded extension. Acting on the unit and using polynomial
+approximation on the compact joint range proves the second assertion.
+For \(u=(u_1,\ldots,u_l)\) take
+\(A=\det(\Gamma(u_i,u_j))_{i,j=1}^l\). This is a nonnegative smooth
+function. There is a point of independence exactly when
+\(\|A\|_2^2>0\), by full support of volume. Its value as a squared
+norm is already known. Taking the largest successful \(l\) proves
+the assertion. It suffices to test a countable list of expressions,
+since rational approximation of their finitely many coefficients
+preserves strict positivity.
+\end{proof}
+
+\section{Recovering dimension before any locality test}
+
+The degree of visibility measured by \(e\) is a lower bound on smooth
+dimension. The reached counting function gives another. Define
+\[
+       D(R)=\sum_{\lambda\le R^2}\dim H_\lambda .
+\]
+The full multiplicity at an energy matters. Counting distinct
+energies of a sphere, for example, gives linear growth even when
+the entire space is reached.
+
+\begin{theorem}[Dimension from a regular patch]\label{words:growth}
+For any smooth realization of dimension \(d\) and measured gradient
+rank \(e\),
+\[
+          cR^e\le D(R)\le CR^d\qquad(R\ge1).
+\]
+If \(e=d\), then
+\(\lim_{R\to\infty}\log D(R)/\log R=d\), and no realization by
+ordinary heat on a smaller closed manifold can have this table,
+even with only bounded measurable likelihoods.
+\end{theorem}
+\begin{proof}
+The upper estimate is Weyl counting for the ambient closed
+manifold~\cite{leadChavel,finHormander}.
+The constant function handles \(e=0\). Choose a smooth tuple \(u\) of
+rank \(e\) at some point, and let \(A\) be its gradient determinant.
+A smooth cutoff \(\chi(A)\) supported where \(A\ge\eta>0\) equals
+one on a smaller coordinate product box with first coordinates \(u\).
+Finitely many such submersion charts, with bounded densities and
+metric coefficients on smaller relatively compact boxes, cover the
+support. The chosen box has a fixed transverse product of positive
+measure, interpreted as one in codimension zero.
+
+Pack disjoint cubes of side \(h\) in the first-coordinate box,
+with lower corners \(y_j\). Put
+\[
+        v_j=\chi(A)\psi\big((u-y_j)/h\big),
+        \qquad 0\ne\psi\in C_c^\infty((0,1)^e).
+\]
+These vectors are reached by Proposition~\ref{words:algebra}.
+Integration in the chosen box bounds their squared norms below by
+\(c h^e\). The finite cover gives
+\(\int|\nabla v_j|^2\,dm\le C h^{e-2}\), including the derivative
+of the cutoff. Their supports are disjoint in every chart. All
+Rayleigh quotients on their span are at most \(C' h^{-2}\).
+Choose \(h=C''/R\) with \(C''\) large. The min--max principle for
+the reducing subspace yields at least \(c'R^e\) dimensions up to
+energy \(R^2\). For bounded \(R\) adjust the constant.
+The conclusion on competitors follows by applying the upper estimate
+to their identical reached heat operators. That step needs only the
+recovery theorem.
+\end{proof}
+
+A full-rank realization exists precisely when the least positive
+smooth-mark dimension from Chapter~\ref{ch:atlas} equals \(e>0\),
+if there is any smooth realization at all. Indeed a full-rank
+realization is minimal by the theorem. Conversely every realizing
+manifold of the minimum dimension carries the same gradient tests.
+There is no corresponding inference from \(e<d\) alone. The
+Hessian at a singular point can still force dimension \(d\), as
+Chapter~\ref{ch:examples} will show.
+
+\section{Dimension from a single exceptional reading}\label{words:heatreturn}
+
+A single height on a sphere has only one independent differential.
+Yet an observation near the north pole localizes the state in
+\emph{every} direction. This suggests a test complementary to
+Theorem~\ref{words:growth}. Instead of counting reached energies,
+weight the record by its proximity to a value and observe how often
+heat brings it back. We give the argument of
+\cite[Chs.~129 and 135]{dcetD} because it also explains a loss of
+information under projection to an interval.
+
+Use the continuous tuple \(F\) and the smooth heat law in common
+sampling units. For all nonnegative continuous \(u\) on the measured
+image satisfying \(\int u(F)\,dm=1\), put \(\nu_u=u(F)m\).
+Write \(\mathcal C_F\) for their weak closure in the probability
+measures on \(M\), and define
+\[
+ B_F(t)=\sup_u\langle u(F),K_tu(F)\rangle,\qquad
+ d_F=\limsup_{t\downarrow0}\frac{2\log B_F(t)}{\log(1/t)} .
+\]
+Theorem~\ref{words:recovery} and uniform polynomial approximation
+give \(B_F(t)\) from the record. In particular we need only a
+single fixed tick with access to arbitrarily long words. The
+small-time computation below takes place on the recovered heat law.
+
+\begin{theorem}[Concentrated heat returns]\label{words:returns}
+In a smooth heat realization of dimension \(d\),
+\[
+ \lim_{t\downarrow0}(4\pi t)^{d/2} B_F(t)
+   =\operatorname{vol}(M)
+          \max_{\nu\in\mathcal C_F}\sum_x \nu(\{x\})^2 .
+\]
+Thus \(d_F\le d\). If a single nonempty fiber is countable, then
+\(d_F=d\), and this is the least possible smooth dimension of the
+word law. If the fiber is a singleton the limit is the full
+Riemannian volume.
+\end{theorem}
+\begin{proof}
+Relative to probability volume the heat kernel \(k_t\) is the
+usual volume kernel multiplied by \(\operatorname{vol}(M)\). Set
+\(A_t=(4\pi t)^{d/2}k_t/\operatorname{vol}(M)\).
+The local heat parametrix on a closed manifold
+\cite[\S6.5]{leadCanzani} gives \(A_t(x,x)\to1\) uniformly and
+\(A_t\to0\) uniformly off each neighborhood of the diagonal.
+Cauchy--Schwarz at time \(t/2\) gives \(0\le A_t\le1+o(1)\).
+
+For fixed \(t\) the supremum of the integral against
+\(\nu\otimes\nu\) is attained on the compact closure, by continuity.
+For fixed \(\nu\) the integral tends to the product mass of the
+diagonal, the stated sum of squares. Conversely take maximizers
+along a sequence realizing the upper limit and extract a weakly
+convergent subsequence with limit \(\nu\). The product measures
+converge weakly as well. For each \(\delta>0\), the upper limit
+is at most the product mass under \(\nu\) of the closed
+\(\delta\)-neighborhood of the diagonal, by the off-diagonal bound.
+Let \(\delta\downarrow0\). This proves the formula, including
+attainment. Normalize bumps on the measured image shrinking to a
+chosen value. Every subsequential limit lies on its fiber. On a
+countable fiber it must have an atom, and on a singleton it is a
+unit atom. The lower dimension claim follows by applying \(d_F\le d\)
+to every competitor.
+\end{proof}
+
+\begin{corollary}[Quantized volume ratio]\label{words:ratio}
+If \(F^{-1}(y)=\{x\}\) and another continuous tuple on a smooth
+manifold \(N\) of the same dimension gives the same heat record, then
+\(\operatorname{vol}(N)/\operatorname{vol}(M)\) is a positive
+integer. All normalized weights shrinking to \(y\) converge on
+\(N\) to the same uniform law on that many points.
+\end{corollary}
+\begin{proof}
+Lift the same weights on both sides. On \(M\) they concentrate at \(x\).
+For a subsequential weak limit \(\sigma\) on \(N\), compare the
+weighted two- and three-time readings at consecutive gaps \(t,t\).
+First pass to the weak limit at fixed \(t\), using continuity of
+the products of kernels. Then normalize each kernel by
+\((4\pi t)^{d/2}/\operatorname{vol}(N)\) and let \(t\downarrow0\).
+Writing \(r=\operatorname{vol}(N)/\operatorname{vol}(M)\) and
+\(p(z)=\sigma(\{z\})\), the diagonal and triple diagonal give
+\[
+       \int p\,d\sigma=r^{-1},\qquad
+       \int p^2\,d\sigma=r^{-2}.
+\]
+The variance is zero. Thus the support consists of \(r\) atoms of
+equal mass. A two-time test using two different shrinking sequences
+gives the same inner product \(r^{-1}\) for their atom weights.
+Equality in Cauchy--Schwarz makes the two limits identical.
+\end{proof}
+
+\begin{example}[An interval can remember the dimension of a sphere]
+\label{words:poles}
+A normalized height on the round \(d\)-sphere has a singleton
+top fiber. It certifies \(d\) even after a small affine encoding
+as a single binary probability. The cosine of the first coordinate
+on a square \(d\)-torus has the same range. Its record is already
+that of a circle. The cosine on the circle has a singleton maximum,
+so the test gives exactly one. The measured intervals alone cannot
+distinguish these situations. Chapter~\ref{ch:examples} shows how
+the height recovers \(d\) with only four readings, under its more
+specific product assumptions.
+\end{example}
+
+\section{Why a finite model fails for all ordinary readings}
+
+Suppose one continuous measured function \(f\) is nonconstant. The
+powers \(1,f,\ldots,f^l\) are independent because the image of \(f\)
+contains an interval and \(m\) has full support. The reached space
+is infinite-dimensional. To see the obstruction on a table using
+only actual positive waits, approximate these powers in \(L^2\)
+by words with strictly positive waits. This is possible by the
+zero-gap polynomials in the proof of Theorem~\ref{words:recovery},
+which are contractions converging strongly to the identity.
+For large polynomial degree the approximating vectors remain
+independent. Pair their reversals with themselves across one
+extra heat tick. The resulting Gram matrix is positive definite
+by injectivity of \(K^{1/2}\), and every entry is a linear combination
+of actual word tests. Across this same cut a finite realization of
+\(q\) states factors through \(\mathbb R^q\), in either time
+orientation, so \(q\ge l+1\) for every \(l\). This conclusion uses no
+positivity of the hidden spectrum.
+
+\section{The part of the argument that transfers to reversible sites}
+
+The construction on heat models used injectivity to restore missing
+scalar moments. There is a closely related operation on site models
+which needs no such assumption.
+
+\begin{lemma}[Strict future columns]\label{words:strict}
+A strict column starts with a positive wait before its first
+measurement. Include the constant column. Let \(W_j\) be the closed
+span on the continuum of such columns with at most \(j\) readings,
+at all available ordered waits. Use \(W_\infty\) for the closed
+union. Then \(W_\infty=\mathcal H\), independently of the nonempty
+time set. If a stationary reversible model with bounded marks
+agrees through \(2j\) readings, replacing each column by its site
+version defines a unique unital isometry \(U_j\) on \(W_j\). With
+\(D_i\) the site multiplier and \(\omega\) any nonempty string of
+total time \(t\),
+\[
+ U_j K_t=P_\omega U_j\quad\text{on }W_j,\qquad
+ U_j K_t M_i=P_\omega D_i U_j\quad\text{on } W_{j-1}.
+\]
+The infinite-order version uses \(W_\infty\) in both identities.
+At order \(2j+1\) one also obtains
+\(U_j^* D_i U_j=\Pi_{W_j}M_i|_{W_j}\).
+\end{lemma}
+\begin{proof}
+The closed span of all strict columns is invariant under \(K_sM_i\).
+Taking the blank shows that it reduces \(K_s\) by self-adjointness.
+For a vector in this space the component of \(M_i v\) on its
+orthogonal complement is killed by \(K_s\), so is zero. Thus it
+is invariant under each multiplier. It also reduces every heat step
+by functional calculus from one. Minimality of \(\mathcal H\)
+and the reverse inclusion prove equality.
+
+Pair two columns of depth at most \(j\). Taking the adjoint reverses
+the entire first list, including the order of the steps in each
+gap. The two initial positive waits form the central gap.
+A constant column uses stationarity instead. These Gram entries
+agree on both sides by the word assumption, even if a product of
+distinct steps is not itself self-adjoint. Extend the replacement
+isometry by density. Prefix a wait, or a reading with a wait, to
+obtain the identities. One extra reading at the join gives the
+compressed multiplier. No identification of the site values of
+unpropagated letters has been used.
+\end{proof}
+
+\section{How much information must a step erase?}
+
+Here is a quantitative obstruction which applies before one has
+even tried to place the sites. Suppose a reversible countable
+model reproduces every ordinary positive-gap word. With the isometry
+\(U=U_\infty\) of Lemma~\ref{words:strict}, define the multiplication
+error for an original letter by
+\[
+        A_i=M_{f_i}|_{\mathcal H},\qquad
+        L_i=D_iU-UA_i .
+\]
+In this section \(L_i\) denotes the error, while \(L\) remains the
+nonnegative Laplacian. Since \(P_s U=U K_s\) and
+\(P_s D_iU=UK_s A_i\), every \(P_s\) kills the range of \(L_i\).
+Also \(U^*L_i=0\) by the extra central insertion.
+
+\begin{theorem}[Necessary multiplication error]\label{words:defect}
+If \(k\) smooth functions in the measured linear span have independent
+differentials at a point, at least one of their multiplication errors
+fails the condition
+\begin{equation}\label{words:lorentz}
+       T\text{ compact},\qquad
+       \|T\|_{k,1}:=\sum_{j\ge1}j^{1/k-1}s_j(T)<\infty ,
+\end{equation}
+where \(s_j\) are decreasing singular values. In particular the
+error of every nonconstant smooth measured function fails to be
+trace class. The common kernel of all named site steps must then
+be infinite-dimensional.
+\end{theorem}
+\begin{proof}
+Make the functions the indicated \(f_1,\ldots,f_k\) by taking
+linear combinations. Assume all errors satisfy \eqref{words:lorentz}.
+Let \(Q_N\) be increasing finite coordinate projections exhausting
+the site space. Then \(T_N=U^*Q_NU\) are positive finite-rank
+contractions tending strongly to \(I\). Commutativity with the
+diagonal site marks gives
+\[
+       [A_i,T_N]=U^*Q_N L_i-L_i^* Q_N U .
+\]
+We use the basic singular-value inequalities for operator
+ideals~\cite{leadSimon}. The right side tends to zero in \(\|\cdot\|_{k,1}\). Indeed replace
+\(Q_N\) by \(Q_N-I\) using orthogonality. On a finite-rank
+truncation the convergence follows from convergence on a
+finite-dimensional range. The remaining singular-value tails
+tend to zero in this norm by truncation. More explicitly the
+weighted sum on the tail beginning after \(m\) is
+\(\sum_{j\ge1}j^{1/k-1}s_{m+j}\), which tends to zero by domination.
+Multiplying on either side by contractions cannot increase singular
+values. The triangle inequality follows by summation by parts from
+the triangle inequality for sums of the first \(j\) singular values.
+
+Let \(\rho\) be the joint distribution of the measured tuple
+\((f_1,\ldots,f_k)\). The reached space contains the reducing
+copy of \(L^2(\rho)\) generated by these functions, since it
+contains their polynomials. On a local submersion box, the
+pushforward of a smaller product of coordinate boxes dominates
+\(c\,dx\) on an open rectangle \(B\) for \(c>0\).
+Consequently the tuple contains a reducing copy of the coordinate
+multipliers \(X_i\) on \(L^2(B,dx)\). In fact if the absolutely
+continuous part of \(\rho\) has density \(w\), use \(u/\sqrt w\)
+there, extended by zero outside \(B\) and on a supporting null set
+of its singular part. This construction works even when
+\(\mathcal H\ne L^2(M)\). Compress \(T_N\) to that copy, obtaining
+\(F_N\). The commutators \([X_i,F_N]\) still tend to zero in
+\eqref{words:lorentz}.
+
+For \(k>1\) define integral operators on \(B\) by the kernels
+\[
+       C_i(x,y)=\frac{x_i-y_i}{|x-y|^2}.
+\]
+They obey \(\sum_i[X_i,C_i]=|1\rangle\langle1|\), by summing their
+commutator kernels. Moreover \(s_j(C_i)\le C j^{1/k-1}\).
+To verify the bound, cut off \(z_i/|z|^2\) smoothly outside a
+neighborhood of \(B-B\) in a larger periodic box. A smooth dyadic
+partition into annuli of radii \(r\) gives Fourier coefficients
+bounded on each annulus by
+\(C_m r^{k-1}(1+r|\xi|)^{-m}\) by rescaling and integration by
+parts. Sum at \(r|\xi|=1\) with \(m>k\) to obtain
+\(C(1+|\xi|)^{1-k}\). Periodic convolution is diagonal in Fourier
+coordinates, so lattice counting gives the bound, which survives
+compression to \(B\).
+
+For \(k=1\) use the principal value kernel \(1/(x-y)\) instead.
+To prove boundedness, extend by zero to the line and truncate
+the convolution to \(\delta<|z|<R\) with \(R\) larger than the
+interval length. Its Fourier multiplier is bounded uniformly in
+\(\delta\) by the bounded partial integrals of \(\sin u/u\),
+and converges pointwise. Plancherel gives the strong limit.
+The commutator kernel tends to one by dominated convergence.
+In this case the required trace pairing uses only boundedness.
+
+Finally for finite-rank \(F_N\), cyclicity of trace gives
+\[
+  \langle 1,F_N1\rangle
+   =\sum_i\operatorname{Tr}\big([F_N,X_i]C_i\big)
+   \le C\sum_i\|[F_N,X_i]\|_{k,1}.
+\]
+Use the singular-value trace inequality for \(k>1\), and trace
+duality for \(k=1\). The left side tends to the positive volume of
+\(B\), a contradiction. Taking \(k=1\) at a regular point of a
+nonconstant function proves the final statements.
+\end{proof}
+
+\begin{corollary}[A range constraint can be fatal]\label{words:range}
+Suppose the smooth tuple \(F\) satisfies
+\(F^tCF+b^tF+c=0\) for a positive semidefinite real matrix \(C\).
+If its site tuple \(G\) is required to satisfy
+\(G^tCG+b^tG+c\le0\), then every combination in the range of \(C\)
+is constant on the smooth side.
+\end{corollary}
+\begin{proof}
+The difference between the compressed site quadratic and the smooth
+quadratic is \(\sum_{i,j}C_{ij} L_i^* L_j\). This follows by expanding
+\(D_iU=UA_i+L_i\) and using \(U^*L_i=0\). The difference is both
+nonnegative by factorization of \(C\) and nonpositive by the two
+pointwise hypotheses. Each error combination given by a row of
+\(C^{1/2}\) therefore vanishes. Invoke Theorem~\ref{words:defect}
+on its span.
+\end{proof}
+
+For instance a circle pair \((\cos x,\sin x)\) cannot have a
+reversible all-order implementation constrained to the closed
+unit disk. This is why a positive quadrature for finitely many
+tensors cannot simply be repeated to obtain all positive-gap
+records with the same pointwise constraints. A directed
+implementation, where reversing a word is no longer taking the
+adjoint on sites, can place the letters exactly on the circle.
+
+One can also see how a seemingly small departure from detailed
+balance evades this obstruction. If a directed realization has
+the two-sided band action \eqref{question:band}, it agrees on
+single letters and their first propagated images. The proof above
+requires an isometry on the closed space of \emph{all} future
+columns. The band action alone supplies no such isometry.

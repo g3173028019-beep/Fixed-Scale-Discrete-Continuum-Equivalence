@@ -1,0 +1,112 @@
+\chapter{Source concordance}\label{ch:concordance}
+
+This edition presents the results by mathematical dependency.
+A source in the following table records the ancestry of an
+argument. For a small number of longer constructions we give the
+earlier proof location at the precise point of use. The numbered
+bibliography lists the editions as research records alongside the
+published sources for the mathematical inputs. Names after a key are file stems
+in the corresponding source directory. The extension is
+\texttt{.md} unless given. The four parts of the 1.0 release are
+listed separately to distinguish equal filenames. Letters in this
+appendix are source keys only.
+
+\begin{center}\small
+\begin{tabular}{@{}ll>{\ttfamily}l@{}}
+\toprule
+Key & Edition & \normalfont Directory\\
+\midrule
+A & Foundations & work/foundations\_20261105\\
+B & 1.0, moments & work/intrinsic\_moments\_20261216\\
+R & 1.0, reconstruction & work/reconstruction\_20261226\\
+C & 1.0, dimension & work/dimensions\_20261227\\
+E & 1.0, extended proofs & work/equivalence\_20261227b\\
+V & 2.0 & work/dcet2\\
+W & 2.1 & work/dcet21\\
+X & 2.2 & work/dcet22\\
+Y & 2.2 addendum & work/dcet22\_delta\\
+F & Fractals and prediction & dcet-fractals-chaos\\
+J & First January volume & dcet-dynamics-20270101\\
+D & January continuation & dcet-dynamics-20270101-delta\\
+N & Second January continuation & dcet-dynamics-20270102\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{How the results fit together}
+
+The first observation experiment in the foundations includes a
+specified translation algebra. Chapter~\ref{ch:moments} removes
+the named frequencies by recovering the additive relations. For
+time-separated data, Chapter~\ref{ch:words} replaces the simultaneous
+product space by strict future columns. The difference survives
+at the endpoint of a spectral band. Chapter~\ref{ch:endpoint}
+retains the complete-cutoff witness even though ordinary stationary
+probabilities require only the anchored tests in
+Chapter~\ref{ch:boxes}. The hierarchy in Chapter~\ref{ch:closure}
+changes the order of quantifiers once more by allowing the time
+list to be chosen.
+
+The regular-patch proof of the rank criterion combines the early
+spectral and geometric arguments with the all-energy bound for a
+directed comparison. Counting attained angular labels gives a
+shorter proof at bounded multiplicity and full rank. The transverse
+case still needs an independent estimate in the measured directions.
+The stronger all-chart critical forecast proof replaces the earlier
+parameter-averaged and restricted-horizon conclusions. The probability
+of a decision and the multiplicity of the exact fiber are separate
+results.
+
+\clearpage
+\section{Principal sources by chapter}
+
+For technical section pointers and the full relative paths, see
+\texttt{CONCORDANCE.md} in the source edition. The rows with
+internal references give deductions from the present chapters.
+\input{routes.tex}
+
+\needspace{9\baselineskip}
+\section{Mathematical inputs and limits of the edition}
+
+For convenience we record where specialized background enters.
+These are inputs to the proofs, separate from the DCET source keys.
+The text uses the usual spectral theorem, compact elliptic theory,
+min--max, diffusion product rule, unique continuation, approximation
+and measure-theoretic limit theorems.
+
+\begin{itemize}
+\item The distance reconstruction uses Varadhan's heat kernel
+asymptotic in the normalization of \eqref{atlas:varadhan}.
+The wave and orbifold arguments in Chapter~\ref{ch:geometry}
+specify the versions of interior controllability, submetry
+regularity and the metric characterization of orbifold coverings
+that they use.
+\item The orbit tests in Chapters~\ref{ch:bridge}
+and~\ref{ch:horizontal} use fixed-time Egorov transport and the
+spectral inequality on a measurable set. The latter estimate is
+stated in \eqref{horizontal:continuation}. Both apply on the
+smooth ambient space before any passage to a quotient.
+\item The classification of transitive supports in
+Chapter~\ref{ch:spatial} uses the structure theorem for transitive
+graphs of polynomial growth and the rigidity of injective
+Lipschitz maps at equal nilpotent growth degree. The geometric
+applications in Chapters~\ref{ch:flat}--\ref{ch:homogeneous}
+identify where flatness of a torus without conjugate points,
+flat covering theory and the low-dimensional classification of
+homogeneous metrics are required.
+\item The operator calculation in Chapter~\ref{ch:operators}
+uses prime decomposition of radical differential ideals in
+characteristic zero. The dynamical chapters use the transfer-operator
+theorem for H\"older potentials on a finite full shift, the
+variational principle, and smooth parameterization of bounded
+semialgebraic sets of controlled complexity. The dimension calculation
+in Chapter~\ref{ch:metrics} uses the indicated covering and
+cohomological dimension theorems. The in-text citations distinguish those inputs from the
+present deductions.
+\end{itemize}
+
+This is a research monograph. It develops the common theory and
+selected sharp applications across the editions. Earlier exploratory
+routes, parallel proofs, computational transcripts and specialized
+refinements with separate hypotheses are left in their source volumes.
+The concordance makes no assertion of external refereeing or priority.

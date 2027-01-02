@@ -1,0 +1,607 @@
+\chapter{The geometry of the reached space}\label{ch:regular}
+
+One point of full gradient rank will suffice. The gradients can lose
+rank elsewhere, and the measured functions need never separate the
+original manifold. We first identify the geometry seen by the words.
+We then show that a fixed finite list of functions on this geometry
+prepares every reached energy at a cost linear in frequency.
+
+Throughout this chapter \(M\) is closed, connected and smooth, of
+dimension \(d>0\), with probability volume. We use \(L=-\Delta\),
+the reached space \(\mathcal H\), and the real unital algebra
+\(\mathcal A\) generated from the measured \(f_i\) by products and
+\(\Gamma\). We use the following hypotheses of
+Chapter~\ref{ch:bridge}.
+\begin{enumerate}
+\item Every word in \(L,M_{f_i}\) applied to \(1\) has finite
+      Laplace spectral support.
+\item Some \(u_1,\ldots,u_d\in\mathcal A\) have independent
+      differentials at one point.
+\item For each \(h\in\mathcal A\), its restriction to every complete
+      affinely parametrized geodesic is a trigonometric sum with real
+      frequencies and at most \(k_h<\infty\) terms.
+\end{enumerate}
+All constants may depend on the system and on the fixed tests or
+charts in use. We never assume a uniform bound on the number of energies
+in the first hypothesis.
+
+\section{Analyticity and a common denominator}
+
+Write \(A_{ij}=\Gamma(u_i,u_j)\), \(a=\det A\), and \(O=\{a>0\}\).
+All these functions belong to \(\mathcal A\).
+
+\begin{lemma}[Analytic continuation]\label{regular:analytic}
+There is a compatible real analytic structure on \(M\) in which the
+metric and all of \(\mathcal A\) are real analytic. The set \(O\) is
+dense and has full measure.
+\end{lemma}
+
+\begin{proof}
+Fix \(p\in M\) and \(h\in\mathcal A\). Let \(P_j(v)\) be the
+homogeneous term of degree \(j\) in the Taylor series at the origin of
+\(h(\exp_p v)\) in linear coordinates on \(T_pM\). For each real \(v\)
+the series \(\sum_j P_j(v)t^j\) is entire in \(t\) and agrees with
+\(h(\exp_p(tv))\) on the real line, by geodesic trigonometry.
+
+To obtain a joint complex neighborhood, apply the Baire category
+theorem on the real tangent space to the closed sets
+\(\bigcap_{j\ge0}\{|P_j|\le m\}\), \(m=1,2,\ldots\). They cover it,
+so on some real box with interior every \(P_j\) is bounded by a common
+\(m\). Rescale that box affinely to \([-1,1]^d\). The tensor Chebyshev
+coefficients have modulus at most \(2^dm\) by cosine orthogonality,
+with at most \((j+1)^d\) terms. On any fixed complex disk the polynomials
+\(T_l\) grow at most exponentially in \(l\), by
+\(T_{l+1}(z)=2zT_l(z)-T_{l-1}(z)\).
+In the original coordinates this bounds \(|P_j|\) on the complex unit
+polydisk by \(C^{j+1}\). Homogeneity gives normal convergence on a
+smaller polydisk centered at zero. The radial identity identifies the
+sum on its real part.
+
+In particular \(a\) is analytic in a small normal chart about each
+point. Its germ cannot be zero anywhere. Otherwise all geodesics from
+that point would have \(a=0\) for all time, and geodesic connectivity
+would give \(a=0\) on \(M\). The zero set of a nontrivial real analytic
+germ is null in a sufficiently small box. Indeed, in a direction of
+finite order one of its directional derivatives is nonzero throughout
+the box, so the intersections with parallel lines are null. This proves
+the assertion about \(O\).
+
+In a common small normal chart for \(u,A\), put \(J=D_v u\) and let
+\(g_v\) be the smooth metric matrix there. The identity
+\(A=Jg_v^{-1}J^{\mathsf T}\) gives
+\[
+   (\det J)^2 g_v^{-1}
+       =\operatorname{adj}(J) A \operatorname{adj}(J)^{\mathsf T}.
+\]
+Each entry of the cometric is thus a smooth quotient of analytic
+functions with nonzero denominator germ, even at a zero of \(\det J\).
+Such a quotient is analytic. In fact its formal Taylor series solves
+the division identity. Choose a last variable in which the denominator
+has finite order. Weierstrass division for convergent series gives a
+quotient and a remainder of smaller last-variable degree than this
+order. Uniqueness of formal division forces the remainder to vanish
+\cite[Theorem~1.8 and Remark~1.9.2(2)]{spGLS}.
+The analytic quotient agrees with the smooth one on the
+dense set where division is possible, and hence everywhere.
+
+These charts have analytic metric. Their transitions are local
+isometries and are analytic, since in small exponential charts at
+corresponding points a local isometry is its linear differential.
+The exponentials of the analytic metrics are analytic by the geodesic
+equation. Applying the radial proof at each point to any additional
+\(h\) proves the claim in this atlas.
+\end{proof}
+
+\begin{proposition}[Position denominator]\label{regular:denominator}
+Let \(\mathcal E=\bigoplus_\lambda^{\rm alg} H_\lambda\) be the
+finite reached spectral sums. Then
+\[
+  \mathcal A\subseteq\mathcal E,\qquad
+  \mathcal E|_O\subseteq\mathcal A[a^{-1}]|_O,\qquad
+  \mathcal H=L^2(\sigma(\mathcal A)).
+\]
+The sigma field is completed for volume. Every element of \(\mathcal E\)
+is analytic, and every \(M_h\) with \(h\in\mathcal A\) preserves
+\(\mathcal E\).
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{bridge:closure}, the differential word span is
+\(\mathcal E\), and the gradient multipliers preserve it. Applying
+them to \(1\) gives the first inclusion. Analyticity follows by
+applying the differential words to the analytic functions of
+Lemma~\ref{regular:analytic}.
+
+In any sheet with coordinates \(u\), the inverse metric is \(A\) and
+the volume density is a constant times \(a^{-1/2}\). With summation
+over repeated indices we have
+\begin{align}
+ \partial_i v&=(A^{-1})_{ij}\Gamma(u_j,v),\nonumber\\
+ L&=-A_{ij}\partial_i\partial_j+
+       \left(-\partial_i A_{ij}+\frac{A_{ij}}{2a}\partial_i a\right)
+       \partial_j .                                      \label{regular:laplace}
+\end{align}
+The first formula and the quotient rule preserve the localization
+under coordinate derivatives. The second therefore preserves it under
+\(L\). The same formulas hold on every sheet, proving the second
+inclusion with a single numerator and power of \(a\) for each word.
+
+It follows that \(\mathcal H\subseteq L^2(\sigma(\mathcal A))\).
+Conversely, polynomials in each finite tuple of expressions are dense
+in the \(L^2\) space of its distribution, by polynomial approximation
+on its compact image and density of continuous functions. Finite
+tuples generate the sigma field, giving the converse by the monotone
+class theorem.
+\end{proof}
+
+\section{Continuing regular sheets}
+
+\begin{theorem}[Finite isometric presentation]\label{regular:cover}
+There are a closed connected analytic finite Riemannian cover
+\(X\to M\) and a finite group \(D\) of isometries of \(X\) such that
+pullback in probability volume identifies
+\[
+   \mathcal H=L^2(X)^D,\qquad
+   H_\lambda=\ker(L_X-\lambda)^D .
+\]
+The heat and the measured multipliers are the restrictions to this
+space. The lifted gradient expressions distinguish the \(D\)-orbits
+on the lift of \(O\), where all stabilizers are trivial. The group
+may have fixed points elsewhere.
+\end{theorem}
+
+\begin{proof}
+Let \(Y\) be the universal Riemannian cover, \(G_0\) its deck group,
+and \(G_1\) the isometries of \(Y\) preserving every lifted \(f_i\).
+Then \(G_0\subseteq G_1\), and \(G_1\) preserves all gradient
+expressions. Suppose two regular lifts agree on \(\mathcal A\).
+By \eqref{regular:laplace} their coordinate jets of the cometric
+and marks in \(u\) agree to every order. Analyticity makes the
+coordinate identification a germ of an isometry preserving the marks.
+
+Here is the continuation argument for such a germ. There is a common
+radius \(r>0\) of normal balls on \(Y\), since sufficiently small normal
+balls on compact \(M\) lift isometrically. Given the germ at \(x\) with
+value \(y\) and differential \(B\), the map
+\[
+               \exp_y\circ B\circ\exp_x^{-1}
+\]
+is analytic from \(B(x,r)\) onto \(B(y,r)\). It agrees with the germ
+near \(x\), so the analytic metric identity holds on the entire ball.
+The same is true of the marks. Repeating this construction continues
+the germ along every path, uniquely on overlaps containing the
+continuation point. In a homotopy of paths with fixed ends, subdivide
+the parameter square so the image of each small square has diameter
+less than \(r/2\). A germ at one corner extends over that entire image,
+so the two ways around the square give the same germ. Simple
+connectivity gives path independence. The global map has an inverse
+by continuation of the inverse germ and uniqueness on the connected
+cover. Thus the two lifts are related by \(G_1\).
+
+Fix a regular lift \(x\). Its stabilizer is trivial, since \(u\) gives
+coordinates near \(x\). The joint fiber of \(\mathcal A\) through
+its projection in \(M\) is closed, and every point in it is isolated
+by the same coordinates since \(a\) is constant and positive there.
+The fiber is finite by compactness. Evaluation at \(x\), followed by
+projection to \(M\), injects \(G_0\backslash G_1\) into this fiber.
+Indeed equal projections differ by a deck transformation and the
+stabilizer is trivial. The core
+\[
+                   N=\bigcap_{g\in G_1}gG_0g^{-1}
+\]
+has finite index in \(G_1\), as the kernel of the action on the finite
+coset set. Take \(X=Y/N\) and \(D=G_1/N\).
+Then \(M=X/(G_0/N)\), and the assertions about regular orbits follow
+by lifting again to \(Y\).
+
+The gradient expressions have a countable spanning family, obtained
+by finite products and pairings of the finitely many marks and \(1\),
+before taking real linear combinations. On each compact set
+\(\{a\ge 1/l\}/D\) in \(X/D\), this family gives a continuous injection
+into a countable product of lines. It is an embedding by compactness.
+Including \(a\) among the tests, these sets exhaust the regular
+quotient. Hence the generated sigma field is the invariant sigma
+field modulo null sets. Proposition~\ref{regular:denominator} proves
+the Hilbert space assertion. Pullback intertwines the Laplacians on
+smooth functions because the covering is locally isometric. The
+invariant eigenfunctions descend through \(G_0/N\), which gives both
+directions of the energy assertion and all power domains by spectral
+calculus. Multiplication intertwines directly.
+\end{proof}
+
+In particular the reached heat acts on invariant inputs by the kernel
+\[
+          k_t^D(x,y)=|D|^{-1}\sum_{\delta\in D} k_t^X(x,\delta y)
+\]
+for the ordinary probability-volume kernel \(k_t^X\). It has a
+strictly positive minimum on every compact positive time interval,
+by positivity on a connected closed manifold and continuity. Smooth
+invariant functions separate even the singular orbits by averaging
+smooth cutoffs. Finite invariant spectral sums also separate them,
+by uniform spectral approximation of smooth functions. This last
+approximation follows by convergence in all Laplace power norms and
+Sobolev embedding.
+
+\begin{example}[A singular regular-sheet boundary]
+On the circle take \(f=\cos x\). Then
+\(\Gamma(f,f)=1-f^2\) and all gradient expressions are polynomials
+in \(f\). The cosine modes are polynomials in \(f\) and their span
+is stable under \(L,M_f\). This gives the reached space of even
+functions, with \(X=M\) and \(D\) generated by \(x\mapsto -x\).
+The two points where \(df=0\) have nontrivial stabilizers. The
+observed position space is the closed interval \([-1,1]\).
+For the normalized letter \(\sqrt2 f\) the first two nonconstant
+heat multipliers on this space are \(r=e^{-t}\) and \(r^4\).
+These are the spectral data used in Theorem~\ref{histories:cantor}.
+For \(r\le1/2\) and small positive observation strength, the possible
+forecasts form a Cantor set even though the observed positions
+fill an interval.
+\end{example}
+
+\section{Algebraic coordinates from the signals}
+
+We use a frequency to mean a real number \(\omega\) in
+\(e^{it\omega}\), including zero. For a vector of signals a term counts
+once if its vector coefficient is nonzero.
+
+\begin{lemma}[Free phase parameters]\label{regular:signals}
+Fix a point \(p\) and a finite tuple \(h\) in \(\mathcal A\).
+On a nonempty open ball of velocities \(v\) arbitrarily near zero,
+the joint signal has a representation
+\[
+       h(\exp_p(tv))=\sum_{j=1}^k C_j(v)e^{it\omega_j(v)}
+\]
+with distinct frequencies and nonzero vector coefficients. All
+frequencies and the real and imaginary parts of the coefficients are
+analytic and algebraic over \(\mathbb R(v)\). If
+\(\nu_1,\ldots,\nu_s\) form a basis of the additive group of these
+frequency germs and \(\omega_j=b_j\cdot\nu\), then
+\[
+       Y(v,z)=\sum_{j=1}^k C_j(v)z^{b_j}\ \in h(M)
+       \qquad (z\in(S^1)^s).
+\]
+\end{lemma}
+
+\begin{proof}
+Take the maximum \(k\) of the joint term count, finite by hypothesis.
+The identically zero case is immediate. Choose a real linear
+combination of the entries seeing all \(k\) terms at one such velocity,
+by avoiding finitely many proper linear subspaces. Write \(m_l(v)\)
+for its \(l\)-th time derivative at zero. These are homogeneous
+polynomials in \(v\). The determinant
+\(\det[m_{i+j}]_{0\le i,j<k}\) is a nonzero polynomial, since at the
+chosen velocity the matrix is a Vandermonde matrix times the diagonal
+of nonzero coefficients times the transposed Vandermonde matrix.
+It is nonzero on a small open ball as close to zero as desired.
+There the scalar signal sees exactly the joint frequencies.
+
+Solve
+\[
+  \sum_{j=0}^{k-1} c_j(v)m_{i+j}(v)=-m_{i+k}(v),
+              \qquad 0\le i<k .
+\]
+The coefficients are rational in \(v\) and the monic polynomial
+\(T^k+\sum_{j<k}c_jT^j\) has the simple roots \(i\omega_j\), by
+Vandermonde inversion. Shrinking to a connected ball, the roots are
+analytic algebraic branches. The vector jets of orders \(0,\ldots,k-1\)
+give the coefficients by the same inversion. Complex conjugation
+preserves algebraicity over the real variables.
+
+The finitely generated torsion-free group of germs is free abelian.
+Its relations hold throughout the ball by analyticity. Outside the
+countable union of the zero sets of \(b\cdot\nu(v)\) for nonzero
+\(b\in\mathbb Z^s\), the phase line
+\(t\mapsto(e^{it\nu_l(v)})_l\) is dense in the torus. Indeed all its
+nontrivial character time averages vanish, giving Haar averages by
+trigonometric approximation. Compactness of \(h(M)\) gives the
+assertion about \(Y\) at these velocities and continuity gives it at
+the rest.
+\end{proof}
+
+\begin{theorem}[One position field]\label{regular:field}
+For any independent gradient coordinates \(u\) as above, restriction
+to a connected regular coordinate ball is faithful on \(\mathcal A\).
+Its fraction field is
+\[
+             K=\mathbb R(u_1,\ldots,u_d)(A_{ij},f_i),
+          \qquad [K:\mathbb R(u_1,\ldots,u_d)]<\infty .
+\]
+It contains \(\mathcal E\) on this ball and is stable under the
+coordinate derivatives. The same holds after complexification.
+\end{theorem}
+
+\begin{proof}
+Independence of \(du_i\) somewhere implies algebraic independence
+since the joint image contains an open set. To prove the reverse bound
+on transcendence degree, apply Lemma~\ref{regular:signals} to any
+\(d+1\) gradient expressions. In rational coordinates on an open
+torus patch, for instance \(z_l=(1+iw_l)/(1-iw_l)\), the entries of
+\(Y\) are real analytic and algebraic over \(\mathbb R(v,w)\).
+Their joint Jacobian has rank at most \(d\). Indeed a submersion
+would give an open set in the smooth image \(h(M)\), impossible
+by Sard's theorem \cite{finSard}.
+
+Here rank gives algebraic dependence. Work in the field of germs
+generated by the entries over the rational parameter field. It is a
+finite separable extension. If the entries were algebraically
+independent, they could be completed to a transcendence basis over
+\(\mathbb R\). Formal partial derivatives in that basis extend
+uniquely across the algebraic extension, by differentiating minimal
+polynomials in characteristic zero. They would send the entries to
+the columns of an identity matrix. Yet every derivation over
+\(\mathbb R\) is a linear combination over the field of the original
+parameter derivatives, since it is determined by its values on
+\(v,w\). This contradicts the vanishing of all rank-\((d+1)\)
+minors, also when there are fewer than \(d+1\) parameters.
+
+The resulting nonzero real polynomial relation holds throughout the
+velocity ball and torus by analyticity. Specialize to the phase at
+time \(1\). We may take the velocity ball in a normal neighborhood,
+so the relation holds on a nonempty open subset of \(M\), hence on
+all of \(M\). Thus each member of \(\mathcal A\) is algebraic over
+\(\mathbb R(u)\). Restriction is faithful by analytic continuation
+on connected \(M\), also showing that the algebra is a domain.
+
+The displayed field is generated by a finite sublist of these
+algebraic elements. It is stable under \(\partial_i\) by the same
+separability argument, so it is closed under
+\(\Gamma(v,w)=A_{ij}\partial_i v\,\partial_j w\).
+It contains all of \(\mathcal A\), and the reverse field inclusion
+is immediate. Proposition~\ref{regular:denominator} includes
+\(\mathcal E\). The proof works over \(\mathbb C\) by adjoining \(i\)
+inside complex-valued germs.
+\end{proof}
+
+Thus the signal calculation also works with variable position on a
+regular patch. In canonical coordinates \((u,\xi)\), the geodesic
+Hamiltonian is \(\xi^{\mathsf T}A\xi/2\), so its iterated derivatives
+of the tests along the flow lie in \(K[\xi]\). On an open patch of
+maximal joint term count the same Hankel and Vandermonde argument
+gives algebraic analytic branches in \((u,\xi)\). For the larger
+space \(\mathcal E\), the denominator formula gives quotients of
+trigonometric sums along a geodesic meeting \(O\), wherever the
+denominator is nonzero. It does not show that those quotients are
+trigonometric polynomials.
+
+\begin{proposition}[A finite tuple on all regular sheets]\label{regular:tuple}
+There is a finite tuple \(F\) of real gradient expressions containing
+\(u,A,a\) and the original marks, such that on \(X\) every fiber with
+\(a>0\) is a single \(D\)-orbit.
+\end{proposition}
+
+\begin{proof}
+For each mark and each cometric entry \(h\), take a minimal polynomial
+over \(\mathbb R(u)\) and clear denominators to get \(P(u,h)=0\).
+Separability gives a polynomial B\'ezout identity
+\[
+                U P + V P_y = B(u)\ne 0 ,
+\]
+where \(y\) denotes the last variable and the right side is a nonzero
+polynomial, possibly vanishing at the point of interest. For two
+distinct analytic root germs \(g_1,g_2\) at the same coordinate value,
+division by the monic linear factors gives
+\(P=(y-g_1)(y-g_2)Q\) over analytic germs. Indeed after the first
+division, evaluation at the second root and absence of zero divisors
+give the next division. Substituting \(g_1\) in the identity shows
+that \(g_1-g_2\) divides \(B\) as a germ. Its order of vanishing is
+therefore at most \(\deg B\), even at a multiple root.
+
+Include in \(F\) the numerators of all coordinate derivatives of each
+\(h\) through this degree, written over powers of \(a\) by
+\eqref{regular:laplace}. Equal tuple values with \(a>0\) give equal
+jets through the required orders. Consequently the analytic germs of
+the cometric and all marks coincide. As in Theorem~\ref{regular:cover},
+the coordinate identification continues to an isometry on the
+universal cover preserving the marks. Its action on \(X\) lies in
+\(D\), as required.
+\end{proof}
+
+\section{Analytic bounds without separating nearby energies}
+
+We need estimates which remain valid on a whole packet of energies.
+The following argument uses no lower bound on their separation.
+Write \(B(x,r)\) for a real Riemannian ball.
+
+\begin{lemma}[Uniform band estimates]\label{regular:bands}
+Let \(Z\) be any closed connected analytic Riemannian manifold with
+probability volume. Suppose \(v\) is a real or complex unit vector
+in the spectral band of \(L_Z\) through energy \(R^2\), \(R\ge1\).
+About each point, in any prescribed analytic coordinates, \(v\) has
+a holomorphic extension to a fixed small complex polydisk with
+supremum at most \(e^{CR}\). On each nonempty fixed open set \(U\)
+one has
+\[
+                      \int_U |v|^2\,dm_Z\ \ge\ e^{-C_U R}.
+\]
+Both constants are independent of the spectral coefficients.
+\end{lemma}
+
+\begin{proof}
+Write \(v=\sum_{\lambda\le R^2}v_\lambda\) in orthogonal energy
+components. The function
+\[
+        w(x,t)=\sum_{\lambda\le R^2}
+                          e^{t\sqrt{\lambda}}v_\lambda(x)
+\]
+is harmonic on the product with the real line. Its \(L^2\) norm on
+\(Z\times[-2,2]\) is bounded by \(2e^{2R}\) by orthogonality.
+
+We give the local derivative estimate to keep the complex radius
+independent of \(R\). In a rescaled product coordinate ball \(B_2\)
+compactly inside a chart, write the equation in Euclidean divergence
+form \({\rm div}(B\nabla w)=0\). Here \(B\) is uniformly positive
+definite with
+\(\|\partial^\beta B\|_\infty\le D^{j+1}j!\) for
+\(j=|\beta|\), by analyticity. Fix an integer \(p\ge1\), set
+\(r_k=2-k/p\) for \(0\le k\le p\), and put
+\[
+             M_k=\max_{|\alpha|=k}
+                    \|\partial^\alpha w\|_{L^2(B_{r_k})}.
+\]
+If \({\rm div}(B\nabla g)={\rm div}(b)\), testing against
+\(\chi^2\overline g\) gives
+\[
+       \|\nabla g\|_{L^2(B_{r_{k+1}})}
+           \le C\bigl(p\|g\|_{L^2(B_{r_k})}
+                        +\|b\|_{L^2(B_{r_k})}\bigr).
+\]
+Indeed take a cutoff equal to one on the smaller ball, supported in
+the larger and with derivative bounded by \(Cp\). In the integrated
+identity use ellipticity on the term with \(\chi^2|\nabla g|^2\)
+and absorb the mixed terms by Cauchy's inequality.
+Apply this estimate to \(g=\partial^\alpha w\), \(|\alpha|=k<p\),
+with
+\[
+   b=-\sum_{0<\beta\le\alpha}
+         \binom{\alpha}{\beta}
+            (\partial^\beta B)\nabla\partial^{\alpha-\beta}w .
+\]
+Since \(r_{k+1-j}\ge r_k\) for \(j\ge1\), we obtain
+\[
+  M_{k+1}\le C\left(p M_k+
+          \sum_{j=1}^k\binom{k}{j}D^{j+1} j!\,M_{k+1-j}\right).
+\]
+Using \(\binom{k}{j}j!\le p^j\), induction gives
+\(M_k\le (Kp)^k M_0\) with \(K>D\) so large that
+\[
+             C/K+CD\sum_{j\ge1}(D/K)^j\le1 .
+\]
+At \(k=p\), use \(p^p\le e^p p!\). Sobolev embedding on \(B_1\)
+with a fixed integer order greater than half the product dimension,
+applied to each derivative, gives
+\[
+      \|\partial^\alpha w\|_{L^\infty(B_1)}
+          \le C_0^{|\alpha|+1}|\alpha|!\,\|w\|_{L^2(B_2)} .
+\]
+Here the fixed additional factorial factors are absorbed by increasing
+\(C_0\). Taylor's formula with remainder now gives the asserted
+holomorphic bound on a smaller fixed polydisk at \(t=0\).
+
+Compactness and analytic dependence of \(\exp_x\) on its initial
+data give a uniform \(\rho>0\) so that for every unit tangent vector
+\(\eta\) the function \(z\mapsto v(\exp_x(z\eta))\), initially for
+real \(z\), extends to \(|z|\le\rho\) with bound \(e^{CR}\). Indeed
+the local analytic geodesic maps at time zero extend to complex time
+in each of the preceding charts, and a finite subcover of the unit
+tangent bundle suffices. The same argument bounds the real gradient
+by \(e^{C'R}\).
+
+For a polynomial of degree at most \(l\), its supremum on \([-2,2]\)
+is at most \(C_1^{l+1}\) times its supremum on \([-1,1]\), by the
+Chebyshev expansion used in Lemma~\ref{regular:analytic}. Choose
+\(r>0\) small enough that \(2r\) is below the injectivity radius,
+\(\rho/r>4 C_1\), and \(B(o,2r)\subset U\) for some \(o\in U\).
+Taylor approximation on the rescaled geodesic line at times \(rz\)
+has error at most \(2e^{CR}(2r/\rho)^{l+1}\) on \([-2,2]\). Taking
+all directions yields, with \(S_x(r)=\sup_{B(x,r)}|v|\),
+\[
+     S_x(2r)\le C_1^{l+1} S_x(r)+
+                     4e^{CR}(2C_1r/\rho)^{l+1}.
+\]
+If \(S_x(2r)\ge e^{-AR}\), choosing \(l\) a sufficiently large
+multiple of \(R\), rounded upward and depending on \(A\), gives
+\(S_x(r)\ge e^{-A'R}\) for a fixed \(A'\). Start from a maximum of
+\(|v|\), which is at least one, and follow a shortest path to \(o\)
+in steps of length at most \(r\). Each preceding radius-\(r\) ball
+lies in the next radius-\(2r\) ball. The number of steps is bounded
+by \(1+\operatorname{diam}(Z)/r\). Iteration gives
+\(S_o(r)\ge e^{-A_U R}\). The gradient bound keeps at least half this
+size, after increasing \(A_U\) if necessary, on a ball of radius
+\(e^{-C''R}\) in \(U\). The uniform lower volume bound by a constant
+times the radius to the dimension proves the integral estimate.
+\end{proof}
+
+\section{Linear preparation in the measured alphabet}
+
+Let
+\[
+          V_R=\bigoplus_{\lambda\le R^2}H_\lambda
+\]
+be the reached band. Let \(W_k\) be the span of products applied to
+\(1\) with at most \(k\) measured multiplications and arbitrary
+intermediate and final energy projections. These are the projected
+word spaces of Chapter~\ref{ch:words}. The projections count no
+additional measured letters. Let \(F\) be the fixed tuple of
+Proposition~\ref{regular:tuple}, enlarged by any fixed finite list
+of gradient expressions if desired. For a multi-index \(\alpha\)
+write \(F^\alpha=\prod_j F_j^{\alpha_j}\).
+
+\begin{theorem}[Quantitative preparation]\label{regular:prepare}
+For \(R\ge1\) and every real or complex unit \(v\in V_R\), there is
+a monomial satisfying
+\[
+     |\alpha|\le CR,\qquad
+           |\langle v,F^\alpha\rangle|\ge e^{-CR}.
+\]
+For every subspace \(B\subseteq V_R\) with orthogonal projection
+\(\Pi_B\), each unit vector of \(B\) is a sum of the
+\(\Pi_B F^\alpha\) of these degrees with absolute coefficient sum
+at most \(e^{CR}\). In particular
+\[
+                           V_R\subseteq W_{\lceil CR\rceil}
+\]
+after adjustment of \(C\). The constants are independent of \(B\).
+\end{theorem}
+
+\begin{proof}
+Work on \(X\), where the norm is unchanged. Choose \(o\in O\) on
+this cover, so \(F^{-1}(F(o))=Do\). Take small disjoint translates
+of a single coordinate neighborhood of \(o\) with coordinates \(u\).
+By Lemma~\ref{regular:bands}, \(v\) is bounded by \(e^{AR}\) on a
+fixed complex polydisk in these coordinates. On the union \(D_0\)
+of smaller translated neighborhoods its Taylor polynomial
+\(p_l(u)\) of total degree \(l\) at \(o\) satisfies
+\[
+  \sup_{D_0}|v-p_l|\le e^{AR-\gamma l},
+       \qquad \sup_X|p_l|\le e^{AR+B_0 l}
+\]
+for fixed \(A,B_0,\gamma>0\), enlarging \(A\) as needed. The same
+polynomial works on every translate by invariance of \(u,v\).
+For the first estimate shrink the real box to a strict fraction of
+the complex polydisk and sum the Cauchy coefficient bounds. For the
+second use boundedness of \(u\) on \(X\). The absolute coefficient
+sum after expanding the powers of \(u-u(o)\) is also at most
+\(e^{AR+B_0l}\) with enlarged constants, by the binomial formula.
+
+Choose \(c>0\) so that \(b=1-c|F-F(o)|^2\) satisfies
+\(1/2\le b\le1\) everywhere. On the complement of \(D_0\),
+\(b\le e^{-\sigma}\) for a fixed \(\sigma>0\), by compactness and
+the fiber property. Fix an integer \(q\) with
+\(q\sigma>B_0+\gamma\). Only now choose a nonempty open set
+\(U\subset D_0\) on which \(b^q\ge e^{-\gamma/2}\). The constant
+\(C_U\) in Lemma~\ref{regular:bands} is allowed to depend on this
+choice.
+
+On \(D_0\) use \(p_l=v+(p_l-v)\) and keep the nonnegative main term.
+Outside \(D_0\) use the second polynomial bound. Since
+\(\|v\|_1\le1\), this gives
+\[
+       \operatorname{Re}\int_X\overline v\, b^{ql} p_l\,dm_X
+          \ge e^{-C_U R-\gamma l/2}-2 e^{AR-\gamma l}.
+\]
+Set \(l=\lceil C_2 R\rceil\) with \(C_2\) large enough to make the
+second term at most half the first. The polynomial \(b^{ql}p_l\)
+in \(F\) has degree at most \((2q+1)l\) and absolute coefficient sum
+at most \(e^{C_3R}\), since \(b\) is fixed and coefficient sums are
+submultiplicative. The triangle inequality proves the monomial claim.
+
+In the finite-dimensional space \(B\), the closed absolutely convex
+hull of the projected monomials of degree at most \(CR\) has support
+function at least \(e^{-CR}\) in every unit direction. Over the
+complex numbers allow multiplication by scalar phases and use real
+parts of inner products. Separation of convex sets shows that the
+hull contains the ball of this radius. Equivalently, every unit
+vector has the claimed expansion, since the image of the closed
+coefficient \(\ell^1\) unit ball is compact.
+
+Each multiplier \(M_{F_j}\) is a fixed linear combination of words
+in \(M_{f_i},L\) by the double commutator. Thus a degree-\(l\)
+monomial applied to \(1\) costs at most \(C_4l\) measured
+multiplications. At each step there is finite spectral support by
+Proposition~\ref{regular:denominator}, so one may insert the
+individual energy projections and replace \(L\) by scalars. Taking
+\(B=H_\lambda\) for each \(\lambda\le R^2\) proves the last inclusion.
+The coefficient bound above is for projected monomials. This final
+expansion into individual measured paths uses no estimate on the
+number of paths or the size of individual spectral gaps.
+\end{proof}

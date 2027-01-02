@@ -1,0 +1,1033 @@
+\chapter{From local spectral matrices to stochastic steps}
+\label{ch:implementation}
+
+Two operations intervene between a sparse matrix and a microscopic model.
+The entries have to become probabilities, and a letter has to act by
+multiplication at the occupied site. A signed transfer matrix with the right
+scalar products need satisfy neither requirement.
+
+We give two constructions. In the directed construction the low modes
+are copied at every location. A high mode needs only one location. Two
+different ways of entering and leaving the low modes cancel the effect of
+the copies in every word. For detailed balance we distribute the copies of
+each mode over larger and larger cells. One extra spatial coordinate
+suffices to do this without unbounded occupancy.
+
+On the square four-torus, multiplication by a coordinate character
+moves a Fourier index by one unit. The construction below turns this
+four-coordinate grid into a directed model in four coordinates or
+a reversible model in five. Example~\ref{cuts:torus} explains the
+directed lower bound. The reversible cost reflects the need for
+common local spans, as in Lemma~\ref{selectors:sum}.
+
+\section{Inputs and conclusions}
+
+Write $\mathcal H$ for the reached real Hilbert space on a compact space
+$Y$ with full-support probability measure $m$. It contains $1$, reduces
+the heat, and is invariant under multiplication by a finite-dimensional
+space $\mathcal F$ of real continuous functions containing $1$. We use an
+orthonormal basis $b_0=1,b_1,\ldots,b_l$ of $\mathcal F$. Denote the
+restricted multiplications by $A_f$. Our analytic input is a real
+orthonormal heat basis $\phi_0=1,\phi_1,\ldots$ of $\mathcal H$, with
+continuous functions and energies $0=\lambda_0<\lambda_j$ for $j>0$,
+such that
+\begin{equation}\label{implementation:kernel}
+ \sum_j e^{-u\lambda_j}\|\phi_j\|_\infty^2<\infty,\qquad
+ k_u(y,z)=\sum_j e^{-u\lambda_j}\phi_j(y)\phi_j(z)>0
+ \quad(u>0).
+\end{equation}
+These conditions concern the reached kernel. For example, on a closed
+connected Riemannian manifold the ordinary heat kernel is continuous and
+strictly positive at positive times. On a finite-group invariant subspace
+the kernel is its average over the group acting on one argument. In either
+case the summability follows also for any orthonormal system of heat
+eigenfunctions upstairs. Indeed, the continuous kernel of $K_{u/4}$
+makes it Hilbert--Schmidt and bounded from $L^2$ to $C(Y)$. Thus
+$\|\phi_j\|_\infty\le \|K_{u/4}\|_{2\to\infty}e^{u\lambda_j/4}$
+and $\sum_j e^{-u\lambda_j/2}<\infty$. The same argument works for
+continuous kernels on a compact probability space. In particular one
+may adapt the reached basis to any splitting within each eigenspace,
+using the reached kernel itself for this estimate. In
+\eqref{implementation:kernel} the minimum at time $u$ is a lower bound
+at every later time, by composition with the probability kernels.
+
+\begin{definition}[Spectral grid]\label{implementation:grid}
+A grid in $q\ge1$ coordinates assigns labels to $\mathbb Z^q$ with
+uniformly bounded multiplicity. Locality of a list of matrices means
+that every nonzero entry joins two addresses at sup distance at most a
+common constant.
+
+An \emph{orthogonal grid} uses the labels of a real orthonormal heat
+basis and requires locality of the matrices of the $A_{b_i}$. We allow
+an auxiliary space $\widehat{\mathcal H}\supseteq\mathcal H$ with
+heat $\widehat K_t$ of nonnegative energies and bounded symmetric
+operators $\widehat A_f$
+reducing to the given ones on $\mathcal H$, with $\widehat A_1=I$.
+The basis and the locality may be on this larger space. In this case
+require $\sum_j e^{-\epsilon\widehat\lambda_j}<\infty$ for every
+$\epsilon>0$, counting the auxiliary basis with multiplicities. For the
+reversible construction it is a space of continuous eigenfunctions
+and their $L^2(Y,m)$ closure, with the summability in
+\eqref{implementation:kernel} on that basis. The $\widehat A_f$ there
+are compressions of multiplication by $f$.
+
+A \emph{grid with synthesis} allows redundant labels. Decompose
+$\widehat{\mathcal H}$ into orthogonal finite-dimensional heat-invariant
+packets $\widehat H_\nu$, with $\mathcal H$ split by the same packets.
+Write $E_\nu\ge0$ for the least energy in a packet. A Euclidean label
+space $C_\nu$ maps onto $\widehat H_\nu$ by $\mathcal S_\nu$, with
+right inverse $Y_\nu$. On algebraic direct sums let $\mathcal S$ be
+their synthesis. We require local matrices $T_f$ linear in $f\in\mathcal F$
+and a local semigroup $D_t$ preserving each $C_\nu$, continuous on
+each finite packet. We require no common continuity estimate at zero
+on a completed direct sum. On algebraic sums impose
+\begin{equation}\label{implementation:one-sided}
+ \mathcal S T_f=\widehat A_f\mathcal S,\quad T_1=I,\qquad
+ \mathcal S D_t=\widehat K_t\mathcal S.
+\end{equation}
+For every $\epsilon>0$ require
+\begin{align}
+ &\sum_\nu e^{-\epsilon E_\nu}\dim C_\nu<\infty,\qquad
+ \|\mathcal S_\nu\|+\|Y_\nu\|
+       \le C_\epsilon e^{\epsilon E_\nu},\notag\\
+ &\|(T_{b_i})_{\mu\nu}\|
+       \le C_\epsilon e^{\epsilon(E_\mu+E_\nu)} .
+ \label{implementation:subexp}
+\end{align}
+On each compact positive time interval require
+$\|D_t|_{C_\nu}\|\le C e^{-tE_\nu/2}$ for all sufficiently high
+packets, with the constant and threshold allowed to depend on the
+interval.
+\end{definition}
+
+An orthogonal grid is a grid with synthesis, by grouping equal energies
+and using the basis identification. In applications an injection from
+true packets to coefficient arrays may intertwine the operators in the
+opposite direction. Taking adjoints gives \eqref{implementation:one-sided}.
+An inverse bound on the image gives the same bound on a right inverse
+by inverting the nonzero singular values. Complex arrays for real inputs
+can be regarded as real arrays with the real part inner product, using
+two real slots per label.
+
+The definition allows off-diagonal heat entries. For example, on a
+two-block lower triangular generator with scalar diagonal blocks
+$\lambda,\mu$ and lower block $C$, the off-diagonal heat block is
+\[
+ -C\int_0^t e^{-(t-r)\mu-r\lambda}\,dr .
+\]
+Its norm is bounded by $t\|C\|e^{-t\min(\lambda,\mu)}$ even at a collision.
+Polynomial packet size and polynomial factors in frequency therefore
+cause no loss in the required bound.
+
+\begin{theorem}[Directed implementation]\label{implementation:directed}
+Suppose \eqref{implementation:kernel} and a grid with synthesis hold.
+On any fixed compact positive time interval there is one directed
+realization in $q$ separated Euclidean coordinates with the following
+properties.
+\begin{enumerate}[leftmargin=*]
+\item All stationary mixed words agree, with letters in $\mathcal F$,
+including arbitrary nonempty compositions of the allowed gaps by
+inserting blanks. Site letters are simultaneous evaluations at finitely
+many points of $Y$. In particular, given probability letters work also
+when some of them vanish.
+\item The steps commute, are irreducible and aperiodic, and have one
+stationary law, exponentially decreasing spatial tails and a common
+finite jump bound. The separation can be prescribed.
+\item The span $\mathcal F$ has finite spectral support. For any fixed
+$\Lambda$ containing that support, put
+$V=\mathcal H_{\le\Lambda}$. One may realize a unital isometry $J$ on
+$V$ giving the site letters and satisfying
+\begin{equation}\label{implementation:cutoff}
+ P_tJ=P_t^*J=JK_t|_V,\qquad
+ \|P_t|_{(JV)^\perp}\|<e^{-t\Lambda}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Reversible implementation]\label{implementation:reversible}
+Under \eqref{implementation:kernel} and the orthogonal grid hypotheses,
+$q+1$ separated coordinates suffice for commuting, reversible, positive
+semidefinite steps, with the same word, tail, jump and cutoff conclusions
+for bounded real letters. There is a unital isometry $U$ on
+$\mathcal H$ extending $J$, with
+\begin{equation}\label{implementation:propagate}
+ P_t U=U K_t,\qquad P_t M_{Uf} U=U K_t A_f,\qquad
+ U^*M_{Uf}U=A_f\quad(f\in\mathcal F).
+\end{equation}
+At each site the vector of measured letters can be made uniformly as
+close as desired to a vector of simultaneous evaluations. This gives
+probabilities for a prescribed strictly positive likelihood tuple.
+\end{theorem}
+
+The qualifier on the reversible claim matters. Closeness to points of
+a simplex need not imply membership at its boundary. Also, if the letters
+span just part of $V$, the words in these theorems still test just those
+letters. The cutoff is on the entire indicated $V$, which is the complete
+manifold band when that band is reached. There is no assertion of a
+spectral gap relative to an arbitrary proper measured span.
+
+\section{A reversible auxiliary walk with two boundary vectors}
+
+We start the directed proof with a scalar identity. Use row transition
+matrices on columns throughout. For an arbitrarily small $\kappa>0$ we
+need a walk $B$ with law $\rho$, a column $a_0$ and a row $b_*$ supported
+at finitely many roots, satisfying
+\begin{equation}\label{implementation:returns}
+ \rho a_0=b_*{\bf1}=1,\qquad b_* B^j a_0=1\quad(j\ge0),\qquad
+ \|B-{\bf1}\rho\|_{\ell^2(\rho)}<\kappa .
+\end{equation}
+The row $b_*$ here is unrelated to a measured letter. Even the $j=0$
+identity is needed when two excursions are consecutive.
+
+In one coordinate take two copies of the half-line $\mathbb N_0$,
+marked $+$ and $-$. At positive levels move outward with probability
+$p$, inward with $v>p$, and hold with $r=1-p-v>0$. At zero move
+outward with $p$, switch signs with $(v-p)/2$ and otherwise hold.
+The walk $B_1$ is reversible for masses
+$(1-\xi)\xi^j/2$ per sign, where $\xi=p/v$. In symmetric counting
+coordinates the restrictions to even and odd functions of the sign
+are tridiagonal, with off-diagonal $\sqrt{pv}$ and diagonal $r$ away
+from zero. Their root diagonals are $r+v$ and $r+p$.
+
+Let $\mu_\pm$ be their spectral probability measures at the root unit
+vector. Eliminating the common tail in the resolvent at large $z$ gives
+the tail entry $h=(z-r-pv h)^{-1}$, since the tail repeats. The two root
+entries are $h/(1-vh)$ and $h/(1-ph)$. Their difference with the second
+weighted by $\xi$ is $(1-\xi)/(z-1)$ by the equation for $h$. Comparing
+moments on $[-1,1]$ yields
+\[
+                  \mu_+=(1-\xi)\delta_1+\xi\mu_- .
+\]
+The odd matrix has norm at most $r+2\sqrt{pv}$ by its row sums.
+The root is cyclic in each matrix by successive use of its nonzero
+off-diagonals. Hence the same bound controls the whole centered norm.
+Take $r=p$ and $v=1-2p$ with $p$ small.
+
+Let $b_*$ start at the plus root and let $a_0$ there and at the minus
+root have respective values $1,(1+\xi)/(1-\xi)$, zero elsewhere.
+Its mean is one. Splitting into even and odd parts gives
+\[
+ b_*B_1^j a_0
+   =\frac{\int x^j\,d\mu_+-\xi\int x^j\,d\mu_-}{1-\xi}=1 .
+\]
+Take the third power and then the tensor product in $q$ coordinates,
+with the product boundary vectors. The decomposition into constants
+and centered factors proves \eqref{implementation:returns}. Call the
+all-plus vertices ordinary. Every pair of ordinary vertices within
+sup distance one, and every root sign and ordinary vertex through
+radius two in either order, have transition probability bounded below
+by a fixed positive constant. Three moves allow a sign change at zero,
+two unit moves and any necessary holding in each coordinate. The walk
+is irreducible with loops, bounded jumps and geometric spatial tails.
+
+\section{Directed realization}
+\subsection{Retaining a true low subspace}
+
+Fix $0<t_0\le t\le t_1$ and put $s=t_0/2$. We will permit an additional
+integer $1\le r\le r_{\max}$ on each step. Taking $r=1$ proves the
+ordinary assertion. The extra freedom will be used for exact equalities
+between different decompositions of elapsed time.
+
+The constant has finite packet support. Hence so does $b_i=A_{b_i}1$,
+by applying a packet right inverse to the constant and using locality.
+Choose a large threshold $D$ and put packets of least energy at most
+$D$ on the low side, all others on the high side. Write $F$ for the
+true low part in $\mathcal H$ and $H$ for the sum of the high
+\emph{label} spaces. Use a true orthonormal eigenbasis of $F$, adapted
+to the packets and containing a basis of the fixed $V$. Take $D$
+large enough that $V\subseteq F$.
+
+Let $\iota$ include $F$ into the low auxiliary space. With $-$ and $+$
+denoting the original low and high blocks, use on $F\oplus H$
+\begin{equation}\label{implementation:hybrid}
+ \mathcal T_f=
+ \begin{pmatrix}
+  \iota^*\widehat A_f\iota & \iota^*\mathcal S_- T_f^{-+}\\
+  T_f^{+-}Y_-\iota & T_f^{++}
+ \end{pmatrix},\qquad
+ \mathcal D_t=K_t|_F\oplus D_t^+ .
+\end{equation}
+Here the low block of $\widehat A_f$ is understood by compression.
+With synthesis $I_F\oplus\mathcal S_+$, these matrices intertwine
+with the compressions to the true low part plus the auxiliary high
+part. For the lower left block this follows from
+$\mathcal S_+ T_f^{+-}Y_-\iota
+ =\widehat A_f^{+-}\mathcal S_-Y_-\iota$.
+For the upper right it follows directly from
+\eqref{implementation:one-sided}. The compressed space still contains
+$\mathcal H$ as a reducing subspace, and $\mathcal T_1=I$. Thus products
+of the matrices
+\begin{equation}\label{implementation:transfer}
+              X_{t,i}=\mathcal D_s\mathcal T_{b_i}\mathcal D_{t-s}
+\end{equation}
+paired with the constant on both sides give the required words.
+The time $t$ belongs to the gap after the letter, since
+$\mathcal D_{t-s}\mathcal D_s=\mathcal D_t$. The last time is arbitrary.
+The argument uses only synthesis on finite sums. No inverse on an
+infinite Hilbert direct sum is required.
+
+To assign positions, fold the original integer addresses by taking
+coordinatewise absolute values. Group the resulting orthant into
+cubes of a common integer side longer than the total displacement of
+the three factors in \eqref{implementation:transfer} on the original
+labels. Make the side large enough to include all original low labels
+in the initial cube. Give a high label the ordinary address of its
+cube, starting at zero, plus the all-ones vector. This gives a finite
+occupancy bound for each fixed $D$. A high--high entry moves at most
+one cube. The high end of a mixed entry lies within radius two, by
+\eqref{implementation:hybrid}. Each such entry uses an original mark
+edge meeting a low packet, followed or preceded on the high side by
+a local heat entry.
+
+Write $H_x$ for the high labels placed at carrier vertex $x$, and
+$\partial F$ for the low channels participating in a mixed entry of
+any of the transfers. For a low channel set $e_j=\lambda_j$, and for a
+high label set $e_j=E_\nu$ on its packet. Then
+\begin{equation}\label{implementation:boundary}
+             \inf_{j\in\partial F\cup H}e_j\longrightarrow\infty
+             \qquad(D\longrightarrow\infty).
+\end{equation}
+Indeed, any fixed finite family of low packets has only finitely many
+neighboring packets in either direction by locality and bounded
+occupancy. For a fixed upper energy there are only finitely many
+packets meeting it. In particular $\partial F$ misses $V$ for large
+$D$. By \eqref{implementation:subexp}, applied with sufficiently small
+$\epsilon$ to each factor in \eqref{implementation:hybrid}, the block
+norms of $\mathcal T_{b_i}$ between packets are bounded by
+$C\exp(s(E_\mu+E_\nu)/8)$. The true low heat is diagonal. On all pairs
+with at least one high end this gives
+\begin{equation}\label{implementation:small}
+          |X_{t,i}(j,k)|\le C e^{-3s(e_j+e_k)/8}.
+\end{equation}
+The constants are independent of $D$ once the high heat bound holds.
+
+\subsection{Copying low channels}
+
+At every carrier vertex $x$ use all of $F$ and the list $H_x$.
+Multiply $X_{t,i}(j,k)$ by the entry in the following table to form
+$C_{t,r,i}(x,j;y,k)$.
+\begin{equation}\label{implementation:carrierfactors}
+ \begin{array}{c|cc}
+                  & k\in F & k\in H_y\\ \hline
+   j\in F         & (B^r)_{xy} & a_0(x)\\
+   j\in H_x       & (b_* B^{r-1})(y)& 1
+ \end{array}
+\end{equation}
+On a nonzero interaction each scalar factor is bounded by a fixed
+multiple of $(B^r)_{xy}$. For the lower left use $B_{xz}\ge c>0$
+on the support of $b_*$, followed by $r-1$ steps. For the right
+column use the ordinary and root edge bounds, padding by holds.
+
+Contract the resulting matrices with the stationary carrier row on
+the constant channel on the left and the constant column on the
+right. A string of low channels between high ones contributes
+$b_* B^{r-1+\sum r'}a_0=1$, where the sum runs over its low--low
+steps. An initial or final low string contributes one by stationarity
+and \eqref{implementation:returns}. An entirely low string contributes
+$\rho B^{\sum r}{\bf1}=1$. Consecutive high channels contribute no
+carrier factor, even for off-diagonal entries of the high blank.
+Thus what remains is exactly the contraction of
+\eqref{implementation:transfer}. For each finite word only finitely
+many spectral paths out of the constant occur, and the intervening
+carrier sums converge absolutely by the displayed bounds.
+
+\subsection{Two positive kernels and a site measurement}
+
+Take a finite quadrature with positive weights $w_\theta$ of sum one
+integrating simultaneously
+\[
+     \phi_j\phi_k,\quad b_i\phi_j\phi_k,\quad b_i b_{i'}
+        \qquad(j,k\in F,\ 0\le i,i'\le l).
+\]
+This is the finite-dimensional cubature principle
+\cite{leadBT}, applied to the vector of displayed functions.
+Its integral belongs to the convex hull of its compact range.
+Eliminating affine dependences leaves at most one more node than
+the vector dimension. Evaluate the functions at these nodes and write
+\[
+        k_u^F(\alpha,\theta)=
+        \sum_{j\in F} e^{-u\lambda_j}\phi_j(\alpha)\phi_j(\theta).
+\]
+The kernels are uniformly bounded below by a positive constant for
+$u\ge s$ and all large $D$ by \eqref{implementation:kernel}. Relative
+to the quadrature weights they are symmetric Markov kernels and
+compose by addition of parameters.
+
+Use intermediate states $v=(x,\alpha,\sigma)$ and final sites
+$w=(x,\theta,\eta)$ with respective measures $\nu,\pi$ given by
+$\rho$ times the quadrature and independent fair signs. At $x$ put
+\[
+ \psi_{x,j}(\alpha,\sigma)=
+ \begin{cases}
+        \phi_j(\alpha)&j\in F,\\
+        \sigma_{x,j}&j\in H_x .
+ \end{cases}
+\]
+These functions are locally orthonormal. On the site side give each
+$j\in J_x=\partial F\cup H_x$ a separate sign $\eta_{x,j}$. For
+fixed $D$ the numbers of signs are uniformly finite. Padding either
+space by unused signs is harmless.
+
+Let $\Delta_{t,r,i}$ be $C_{t,r,i}$ with its low--low block deleted,
+and set $\zeta_j=e^{-s e_j/4}$. The following kernels are densities
+relative to the \emph{local} probability at the destination, with
+counting measure on the destination carrier. In the second line
+$v'=(y,\alpha',\sigma')$. We suppress the local arguments of $\psi$
+when specified by the vertex.
+\begin{align}
+ L_0(v,w)
+ &= {\bf1}_{x(v)=x(w)}
+   \left(k_s^F(\alpha,\theta)
+          +\sum_{j\in J_x}\zeta_j\psi_{x,j}\eta_{x,j}\right),
+ \notag\\
+ Q_{t,r}(w,v')
+ &=(B^r)_{xy}k_{t-s}^F(\theta,\alpha')\notag\\
+ &\quad+
+  \sum_{\substack{0\le i\le l\\ j\in J_x,\ k\in J_y}}
+   b_i(\theta)\eta_{x,j}\zeta_j^{-1}
+   \Delta_{t,r,i}(x,j;y,k)\psi_{y,k}.
+ \label{implementation:positive}
+\end{align}
+The first perturbation tends uniformly to zero. Indeed
+$\sum_{j} e^{-c e_j}(1+\|\psi_{x,j}\|_\infty)$, counting each
+low mode just once and all high labels, is bounded for each $c>0$
+by the two summability hypotheses. The tails tend uniformly to zero
+by \eqref{implementation:boundary}. After division by $\zeta_j$ the
+second perturbation is bounded in absolute value by
+\[
+ C(B^r)_{xy}
+ \sum_{j\in J_x,\ k\in J_y}
+   e^{-s(e_j+e_k)/8}(1+\|\psi_{y,k}\|_\infty)
+       =o(1)(B^r)_{xy}
+\]
+by \eqref{implementation:small}. Both kernels are therefore strictly
+positive on their unperturbed supports. They preserve constants and
+$\nu L_0=\pi$, $\pi Q_{t,r}=\nu$. For $L_0$ these facts use sign
+centering at the destination and centering of each $\psi_{x,j}$ in
+the perturbation at the source. For $Q_{t,r}$ use centering of each
+receiving $\psi_{y,k}$ and of the sending signs.
+
+Put $g_i(w)=b_i(\theta)$. In the local orthonormal channels the
+matrix of $L_0 M_{g_i} Q_{t,r}$ is precisely $C_{t,r,i}$, and it
+vanishes on unused complements. The product of the two leading terms
+gives the low--low block by triple quadrature. The terms linear in
+the perturbations vanish by sign centering. Their product pairs the
+two sending indices by sign orthogonality, cancels $\zeta_j$, and
+selects the desired letter by quadrature of $b_i b_{i'}$. This proves
+the assertion for all letters, including the blank. The stochastic
+steps on actual sites are
+\begin{equation}\label{implementation:site}
+                       P_{t,r}=Q_{t,r}L_0.
+\end{equation}
+Insert $\nu L_0=\pi$ on the left of a word and an arbitrary
+$Q_{t,r}{\bf1}={\bf1}$ on the right. The preceding assertion and
+\eqref{implementation:carrierfactors} prove the word identities.
+Changing back to the given letters takes linear combinations at
+separate ticks. In particular the resulting likelihoods are precisely
+their original evaluations at $\theta$.
+
+\subsection{Commutation, the norm cutoff and spacing}
+
+For the blank, $L_0Q_{t,r}$ acts on low channel $k$ by
+$e^{-t\lambda_k}B^r$, on the high channels together by $D_t^+$, and
+by zero elsewhere. The column map of $Q_{t,r}$ from low channel
+$k$ has the form
+\[
+              e^{-(t-s)\lambda_k} R_k B^{r-1}
+\]
+with $R_k$ independent of $t,r$. Indeed both low receiving factors in
+\eqref{implementation:carrierfactors} have this right power of $B$,
+and the remaining heat factor is on the right in
+\eqref{implementation:transfer}. On all high receiving channels
+together the corresponding map is $R_+ D_{t-s}^+$ with fixed $R_+$.
+Each receiving label occurs at a single position, and neither scalar
+factor of the high column depends on that position. The formulas can
+first be applied to finitely supported columns, so boundedness of a
+formal factor on its own is unnecessary. The unused complements are
+killed. It follows that
+\[
+  Q_{t_1',r_1}(L_0Q_{t_2',r_2})\cdots
+             (L_0Q_{t_j',r_j})L_0
+\]
+depends only on the two totals $\sum t_i'$ and $\sum r_i$. In
+particular all steps commute. At a fixed tag $r=1$ different numbers
+of factors can still give different blank operators at the same total
+elapsed time.
+
+For $\phi_j\in V$ write $F_j(v)=\phi_j(\alpha)$,
+$G_j(w)=\phi_j(\theta)$. With adjoints in the two probability spaces,
+\begin{align*}
+  L_0G_j&=e^{-s\lambda_j}F_j,&
+  L_0^*F_j&=e^{-s\lambda_j}G_j,\\
+  Q_{t,r}F_j&=e^{-(t-s)\lambda_j}G_j,&
+  Q_{t,r}^*G_j&=e^{-(t-s)\lambda_j}F_j .
+\end{align*}
+The corrections vanish by centering or orthogonality, since the
+boundary misses $V$. Thus $J\phi_j=G_j$ is the required unital
+isometry with both actions in \eqref{implementation:cutoff}.
+
+Deleting the perturbations yields on sites $B^r$ tensored with
+$k_t^F$ and sign averaging. Its norm on $(JV)^\perp$ is at most
+\[
+       \max\{\kappa,e^{-t\lambda_+}\},\qquad
+       \lambda_+=\min\{\lambda_j>\Lambda\},
+\]
+using $+\infty$ for an empty set. Indeed every low channel splits
+into constant and centered carrier components. Choose
+$\kappa<e^{-t_1\Lambda}$, obtaining a strict uniform margin. Each
+deleted kernel is bounded entrywise in absolute value by $o(1)$
+times its stochastic baseline. Jensen's inequality between the
+corresponding stationary spaces gives the same operator norm bound
+on the deletion. The product therefore preserves the strict margin
+for all sufficiently large $D$.
+
+The final support includes every pair of local outcomes on each
+allowed carrier edge, so irreducibility and holding persist. A fixed
+finite number $N$ of slots per integer location $y$ in dimension $n$
+can be placed at
+\[
+       a(Ny_1+j,y_2,\ldots,y_n),\qquad 0\le j<N .
+\]
+This includes the finitely many carrier signs in the slot count.
+The separation is at least $a$, jumps are bounded by a constant times
+$a$ and geometric tails persist. In particular
+$N_\pi(e^{-u})\le C(1+u)^n$. The threshold and all slot counts have
+now been fixed before any word is tested. This completes the proof of
+Theorem~\ref{implementation:directed}.
+
+\begin{corollary}[Graded schedules]\label{implementation:graded}
+Suppose the hypotheses of Theorem~\ref{implementation:directed}
+hold with an orthogonal grid. Let $S\subset(0,\infty)$ be nonempty
+with $\inf S>0$. If an integer function $h$ on the semigroup of
+nonempty sums from $S$ is additive and satisfies
+$1\le h(t)\le r_{\max}$ on $S$, all equal-total products can be
+made equal as hidden operators in $q$ coordinates. This preserves the
+word, jump and exponential tail conclusions. Borel $h$ on $S$ or on
+the semigroup gives the corresponding Borel dependence of the steps.
+\end{corollary}
+
+\begin{proof}
+Use $s=\inf S/2$ and the tag $r=h(t)$. For the orthogonal grid all
+high heat estimates hold on the full ray, as does the lower bound
+on the truncated kernel. None of the positivity and word arguments
+requires an upper time bound. The two-total formula proves the claim
+and gives individual entries by continuous functions of time at each
+fixed integer total. This proves the stated measurability. For an
+unbounded $S$ no uniform complementary norm conclusion is needed.
+\end{proof}
+
+Together with the necessity argument of Chapter~\ref{ch:boxes}, this
+explains why exact addition is a separate restriction even for a
+spectrally local experiment.
+
+\begin{lemma}[Changing the carrier]\label{implementation:carrierchange}
+In the directed construction with tag one the walk can be replaced by
+any stationary carrier satisfying \eqref{implementation:returns} with
+the same strict norm margin, bounded jumps and bounded occupancy.
+For the perturbation argument it suffices that the corrections in
+\eqref{implementation:positive} tend uniformly to zero relative to
+their respective baselines, vanishing off the corresponding supports.
+In this case, on each bidirectional edge, the ratio of forward to
+backward stationary fluxes equals the corresponding carrier ratio
+times $1+o(1)$ uniformly. The spatial tails are those of the carrier
+up to the change of scale for the slots.
+
+In particular, take an orthogonal grid with bounded eigenfunctions
+uniformly in the label, at most polynomially many labels of radius
+$\le m$, and $\lambda_j\ge c\,r_j^2$ in terms of the label radius
+$r_j$. Suppose interacting radii differ by at most $L$. Use the head
+$r_j\le m$ and uniformly bounded boundary vectors in
+\eqref{implementation:returns}. For every nonzero high correction at
+an edge $xy$ let $R$ be the larger of the two label radii. It suffices
+that
+\[
+                  B_{xy}\ge e^{-C(m+1)-c'R^2}
+\]
+with fixed $C$ and sufficiently small $c'>0$, on those edges alone.
+\end{lemma}
+
+\begin{proof}
+The contraction of words, column factorization and stationary Jensen
+bound did not use detailed balance of $B$. The baseline site kernel
+has density $B_{xy}k_t^F(\theta,\theta')$ against the local
+destination law. Its flux ratio is exactly that of $B$ by symmetry of
+$k_t^F$. Multiplication of two positive kernels preserves uniform
+relative errors tending to zero. For the last assertion, both label
+radii exceed $m-L$. In an orthogonal basis the two heat factors after
+division by $\zeta_j$ give a bound $C_1 e^{-c_1 R^2}$ for some
+$c_1>0$ before the terminal weight. Divide by $B_{xy}$, take
+$c'<c_1/2$ and sum over radii in unit intervals. Polynomial counts and
+the Gaussian tail absorb $e^{C(m+1)}$. The first perturbation was
+already independent of the carrier.
+\end{proof}
+
+\section{The extra coordinate for detailed balance}
+
+If the boundary row in \eqref{implementation:returns} were the
+stationary adjoint of the column, the zero-step identity and the mean
+would force $\|a_0-1\|_{\ell^2(\rho)}=0$. A localized column could
+not do the job. For a self-adjoint construction we give each
+eigenfunction its own distribution of copies. We first prove the
+geometric fact allowing this.
+
+\begin{lemma}[Location of copies]\label{implementation:copies}
+On the base lattice $X=\mathbb Z^{q+1}$ take one type for every
+$u\in\mathbb N_0^q$. For each type one can partition $X$ into finite
+cells $C$ and assign the copies $(u,C)$ locations $F(u,C)\in X$ so
+that
+\begin{enumerate}[leftmargin=*]
+\item the total number of copies at a location is bounded in terms of
+$q$ alone,
+\item $|F(u,C)-x|_\infty\le C_q(1+|u|_\infty)$ for $x\in C$,
+\item for a set of types of diameter at most $K$, all copies inside
+one cell of their coarsest partition have bounded location diameter
+depending only on $K,q$.
+\end{enumerate}
+The partitions are nested. An extra type at the origin using singleton
+cells at their own locations is allowed.
+\end{lemma}
+
+\begin{proof}
+Write $m_u=|u|_\infty$. For $m_u=0,1$ use singletons at their own
+locations. Otherwise choose the power of two $p$ such that
+$2p\le m_u<4p$, put $t=m_u-2p$, and use aligned half-open lattice
+cubes of side $2p$. For the cube with lower corner $2p b$ set
+$c_i=(2b_i+1)p$ and $\sigma_i=(-1)^{b_i}$. Its copy has coordinates
+\begin{equation}\label{implementation:fold}
+\begin{aligned}
+  F_i&=c_i+\sigma_i\min(t,p)+u_i-u_q &&(1\le i<q),\\
+  F_q&=c_q+\sigma_q\min(t,p),\\
+  F_{q+1}&=c_{q+1}+\sigma_{q+1}\max(t-p,0).
+\end{aligned}
+\end{equation}
+The first line is empty for $q=1$. Without the offsets $u_i-u_q$,
+the centers move toward the parent center by at most one per unit of
+$m_u$, reaching it at $t=2p$. Following a common $x$ through the
+partitions proves the bounded displacement for nearby types since
+the offsets change by at most $2|u-u'|_\infty$. The initial singleton
+transition costs a bounded amount. For a whole group of cells, compare
+each one to a type using the coarsest cell, at a point of that smaller
+cell. This proves the third assertion. The second follows directly
+from the formula.
+
+For $t<p$, $F_{q+1}$ is an odd multiple of $p$. For $t\ge p$,
+$F_q$ is an odd multiple of $2p$. Each alternative determines $p$
+from the indicated nonzero coordinate. All possible centers are
+within $5p$ in sup distance, so there are boundedly many. For a fixed
+center the moving coordinate determines $t$. The first line gives
+$d_i=u_i-u_q$, whence
+\[
+             u_q=m_u-\max\bigl(\{0\}\cup\{d_i:1\le i<q\}\bigr).
+\]
+This recovers every $u_i$ and proves bounded occupancy.
+\end{proof}
+
+\subsection{Folding the core and assigning probability masses}
+
+We now prove Theorem~\ref{implementation:reversible}. Use a threshold
+$D>\Lambda$. In the auxiliary basis discard the modes of energy
+$\le D$ and replace their span by its true part in $\mathcal H$, using
+a fixed true eigenbasis there. Keep the auxiliary orthonormal modes
+above $D$. As in \eqref{implementation:hybrid}, the space so obtained
+contains $\mathcal H$ and multiplication compressed to it restricts to
+$A_f$ on $\mathcal H$. Write $\phi_i,\lambda_i$ for this combined
+orthonormal system and energies, with $i=0$ the unit. Use the terms
+\emph{core} and \emph{high} for its two parts. For $1\le p\le l$ set
+\[
+      T_{pij}=\int_Y b_p\phi_i\phi_j\,dm,\qquad
+      b_p=\sum_{i\in I_0} c_{pi}\phi_i ,
+\]
+where the fixed nonconstant indices $I_0$ have energies $\le\Lambda$.
+The rows $(c_{pi})_i$ are orthonormal. The degree of the high--high
+graph of nonzero triples is bounded independently of $D$ by the
+original grid hypothesis.
+
+There is a useful way to bring an arbitrarily dispersed core to the
+origin. Let $N_D$ be the number of original auxiliary labels through
+energy $D$, and $S_j$ their set of $j$th address coordinates. For
+an original high label at $z$ put
+\[
+       u(z)_j=\left\lfloor
+           \frac{\operatorname{dist}(z_j,S_j)}{L}
+                      \right\rfloor ,
+\]
+where $L\ge1$ is an integer at least the mark displacement. Give all
+retained core vectors address zero. Denote the resulting address of
+mode $i$ by $u(i)$ and its sup radius by $h_i$. Every nonzero triple
+joins addresses within one. Indeed an entry from a retained core
+vector to a high mode requires an entry from some original core
+label by expansion. At most $C N_D^q$ modes have any one new address,
+since for each coordinate a distance interval of length $L$ gives at
+most $2(L+1)|S_j|$ possible integers. No bound on the original
+radius in terms of energy has been used.
+
+Give $X$ the probability $\mu(y)$ proportional to
+$4^{-\|y\|_1}$. Use the copies in Lemma~\ref{implementation:copies},
+an extra head type $o$ at the origin, and one additional reserve copy
+at every $y$. Write $z$ now for a copy, $\tau(z)$ for its type and
+$y(z)$ for its location. Give the head at $y$ mass $\mu(y)/2$ and
+the copy $(u,C)$ mass
+\[
+                      p_u\mu(C),\qquad p_u=\delta^{1+|u|_\infty}.
+\]
+Choose $\delta>0$ so small that the latter copies at each $y$ have
+total mass at most $\mu(y)/4$. This is possible uniformly, since
+each such ratio $\mu(C)/\mu(y)$ is at most
+$C_q(1+|u|_\infty)^{q+1}4^{C_q(1+|u|_\infty)}$ and occupancy is
+bounded. Assign the mass left over at $y$ to the reserve there.
+The resulting law $\gamma$ on copies pushes to exactly $\mu$ by
+location. Write $p_o=1/2$ and let $p_{\rm res}$ be the total reserve
+mass. The $p$'s form the law of the type under $\gamma$. The key
+conditional probabilities are as follows.
+\begin{enumerate}[leftmargin=*]
+\item The head has conditional probability $1/2$ at every location.
+\item For a fixed finite set $A$ of nonreserve types, group the
+copies in each cell of their coarsest partition. Within that group
+the conditional probability of type $u\in A$ is $p_u/p_A$, with
+$p_A=\sum_{u\in A}p_u$. This follows by adding the masses of the
+subcells inside the common cell.
+\end{enumerate}
+
+\subsection{Profiles and local averaging}
+
+In the Euclidean space of square-summable type coordinates write
+$w_*=(\sqrt{p_u})_u$ including head and reserve, and $e_o$ for the
+head unit vector. Fix a small $\chi>0$ independently of $D$.
+For each nonconstant mode choose a nonnegative unit vector $w_i$ so
+that
+\begin{equation}\label{implementation:overlap}
+  1\le \omega_{ij}=\langle w_i,w_j\rangle^{-1}\le1+\chi
+       \qquad (i,j>0,\ T_{pij}\ne0\text{ for some }p).
+\end{equation}
+Set $\omega_{ij}=1$ for a nonedge. Here and below a nonzero diagonal
+triple is allowed.
+
+For an explicit choice let $\xi_i$ be the normalized indicator of
+the moving types $u$ within sup distance $L_1$ of $u(i)$. Adjacent
+addresses have $\|\xi_i-\xi_j\|\le C_q/\sqrt{L_1}$, since the
+symmetric difference has size $O_q((1+L_1)^{q-1})$ and each box has
+at least $(1+L_1)^q$ points. For nonnegative unit vectors $v,w$ write
+$[v,w]_r$ for the normalization of $(1-r)v+rw$ for $0\le r\le1$.
+The vector being normalized has norm at least $1/\sqrt2$. For a
+large integer $T$ put
+\[
+ w_i=
+ \begin{cases}
+   w_* & h_i\le1,\\
+   {[w_*,e_o]}_{(h_i-1)/T} & 1<h_i\le T+1,\\
+   {[e_o,\xi_i]}_{\min(1,(h_i-T-2)/T)} & h_i\ge T+2 .
+ \end{cases}
+\]
+The head vector occurs for both $h_i=T+1$ and $T+2$. On an edge
+the difference of unit vectors is at most
+$C_q(T^{-1}+L_1^{-1/2})$ by the normalization bound. Thus large
+$L_1,T$ ensure \eqref{implementation:overlap}. Edges meeting the
+core have overlap one.
+
+Define
+\[
+    \alpha_i(z)=\frac{w_i(\tau(z))}{\sqrt{p_{\tau(z)}}},
+    \qquad \mathcal I(z)=\{i>0:\alpha_i(z)>0\}.
+\]
+Then $\|\alpha_i\|_{\ell^2(\gamma)}=1$. At each copy the active count
+is at most $M_D=C N_D^q$, increasing $C$ and rounding if needed.
+Indeed the modes through $h_i=2T+2$ satisfy that bound by the folded
+occupancy estimate, and all remaining modes present at a moving type
+are within $L_1$ of it. For $h_i\le T+1$, $\alpha_i$ is bounded by a
+constant and depends only on head versus nonhead. For $h_i\ge T+2$
+its support in types, denoted $A_i$, has bounded diameter, counting
+the head at the origin. Moreover
+\begin{equation}\label{implementation:massratio}
+                 p_{A_i}/\min_{u\in A_i}p_u\le C.
+\end{equation}
+This uses bounded type count, bounded differences of moving radii
+and the fact that a head in $A_i$ implies $h_i\le2T+2$.
+These constants may depend on $\chi$ and $q$, never on $D$.
+
+On $\ell^2(\gamma)$ let $E$ be conditional averaging by location.
+Let $E_A$ average within the coarsest-cell groups of types $A$,
+extended by zero off $A$. These are orthogonal projections. Put
+\[
+    E'=\frac1{M_D}\sum_{i:h_i\ge T+2}E_{A_i}
+                +\text{diagonal row deficits}.
+\]
+The deficits are nonnegative by the active count. The sum gives a
+positive semidefinite reversible Markov operator and has bounded
+displacement by Lemma~\ref{implementation:copies}. To obtain a
+strict contraction on centered functions, let $H_X$ be the product
+on $X$ of the following walk on $\mathbb Z$. Away from zero go
+inward with $1/4$, outward with $1/16$ and otherwise hold. At zero
+go to each neighbor with $1/16$ and otherwise hold. This is lazy
+and reversible for the one-dimensional marginal of $\mu$.
+
+For clarity, on each half-line write $g(j)-g(0)$ as a sum of
+increments. Multiplying by $2^{-|j|}$ expresses it as convolution
+of the weighted increments with $(2^{-k})_{k\ge0}$. The
+$\ell^2$ norm is therefore at most twice the weighted increment
+norm, by the triangle inequality. The variance is bounded by the
+second moment about $g(0)$, hence by four times the sum of squared
+inward increments weighted at their outer endpoints. This is
+sixteen times the Dirichlet form. Laziness gives nonnegative
+spectrum, so the product walk has centered norm at most $15/16$
+by tensor decomposition.
+
+Let $J_X$ lift a function of location to the copies. Choose $N$ with
+$((3+15/16)/4)^N<e^{-t_1\Lambda}$ and use on copies
+\[
+            B=\left(\frac{I+E+E'+J_X H_X J_X^*}{4}\right)^N .
+\]
+This $B$ is a new auxiliary operator. It is reversible, positive
+semidefinite, stochastic, of bounded displacement, and has centered
+norm less than $e^{-t_1\Lambda}$. It connects all copies at equal
+or neighboring locations and dominates $4^{-N}$ times each of the
+four summands entrywise, by using $I$ on the other factors.
+
+The channel for each nonconstant mode is a different operator
+\begin{equation}\label{implementation:averagers}
+ W_i=
+ \begin{cases}
+ B & i\text{ in the core},\\
+ M_{\alpha_i} E M_{\alpha_i}
+     & i\text{ high},\ h_i\le T+1,\\
+ p_{A_i} M_{\alpha_i} E_{A_i} M_{\alpha_i}
+     & h_i\ge T+2 .
+ \end{cases}
+\end{equation}
+The last two are orthogonal projections, since the conditional
+second moment of $\alpha_i$ is respectively $1$ or $1/p_{A_i}$.
+By the two conditional probability formulas, the head plateau and
+\eqref{implementation:massratio}, they satisfy
+\begin{align}
+ 0\le W_i(z,z')&\le C M_D B(z,z'),\qquad W_i\alpha_i=\alpha_i ,
+ \notag\\
+ W_j\alpha_i&=\omega_{ij}^{-1}\alpha_j
+          \qquad(T_{pij}\ne0,\ i,j>0).
+ \label{implementation:cancel}
+\end{align}
+In detail, the first projection uses a uniformly bounded $\alpha_i$
+and $E\le4^N B$ entrywise. The second uses
+$E_{A_i}\le M_D E'$ entrywise and the mass ratio bound. For the
+second line, a core receiver has $\alpha_i=\alpha_j=1$. A receiver
+using $E$ has an input also constant on the two head classes, since
+the first level of the next regime still uses $e_o$. The conditional
+inner product then equals $\langle w_i,w_j\rangle$. A receiver using
+$E_{A_j}$ has conditional inner product
+$\langle w_i,w_j\rangle/p_{A_j}$, including when the input vanishes
+on some of its types. This proves \eqref{implementation:cancel}.
+
+\subsection{Correcting the triple products}
+
+The missing factor in the second line of
+\eqref{implementation:cancel} will be supplied by the site
+measurements. At each copy $z$ we construct a finite probability
+space with real, centered, orthonormal variables $\Phi_i$ for
+$i\in\mathcal I(z)$. The protected indices $I_0$ are active everywhere.
+For $G_p=\sum_{i\in I_0}c_{pi}\Phi_i$ we require
+\begin{equation}\label{implementation:triples}
+               \mathbb E_z G_p \Phi_i \Phi_j=\omega_{ij} T_{pij}
+               \qquad(i,j\in\mathcal I(z)).
+\end{equation}
+In addition, if $M_i=\|\phi_i\|_\infty$, we want all $\Phi_i$ at
+an outcome to be close to $\phi_i(y')$ for the same $y'\in Y$.
+
+Choose $0<\varepsilon\le1/8$ and set
+\[
+       c=\frac{(1+\varepsilon^2)^{3/2}-1}{3\varepsilon^2},
+       \qquad
+       \beta=\frac{(1-c)^{3/2}\varepsilon^3}
+                       {(1+\varepsilon^2)^{3/2}} .
+\]
+Here $0<c<1$. Apply the same cubature principle to the active
+functions at this copy. Sample $y'$ from a positive finite law
+exact on their products through degree three. Independently
+take a common fair sign $Z$, independent fair signs $\eta_i$ on
+$I_0$, and further independent fair signs $\sigma_i$ on the remaining
+active set. Write $\eta'_p=\sum_{i\in I_0}c_{pi}\eta_i$. On the
+remaining set form the symmetric matrix
+\[
+          F_{ij}=\beta^{-1}\sum_{p=1}^l
+             (\omega_{ij}-1)T_{pij}\eta'_p.
+\]
+After fixing $\varepsilon$ choose $\chi$ sufficiently small that
+all absolute row sums of $F$ are at most $1/2$, uniformly in $D$.
+Indeed the summands are zero for every core edge, the original
+high--high degree is bounded, $|T_{pij}|\le\|b_p\|_\infty$ and
+$|\eta'_p|\le\sqrt{|I_0|}$. Set $V_i=\eta_i$ on $I_0$ and
+$V=(I+F)^{1/2}\sigma$ on its complement. The square root has
+absolute row sums at most two by its binomial series. Thus
+$|V_i|\le2$ and the $V_i$ are centered and orthonormal, using
+$\mathbb E F=0$ and conditioning on the protected signs.
+
+Put
+\[
+        \Phi_i=\frac{(1+\varepsilon\sqrt c\, Z)\phi_i(y')
+                       +\varepsilon\sqrt{1-c}\, V_i}
+                     {\sqrt{1+\varepsilon^2}}.
+\]
+Centering and orthonormality follow from the two independent
+families and the quadratic normalization. In the cubic moment the
+coefficient of the cubature term is
+$(1+3c\varepsilon^2)/(1+\varepsilon^2)^{3/2}=1$. Mixed terms vanish
+by centering. The noise contributes
+$\beta\,\mathbb E(\eta'_p V_i V_j)$. For two unprotected indices,
+conditioning gives
+$\mathbb E(\eta'_p F_{ij})=\beta^{-1}(\omega_{ij}-1)T_{pij}$
+by orthonormality of the rows of $(c_{pi})$. If either index is
+protected the noise term is zero, by centering or vanishing of odd
+sign moments, and no correction is needed. This proves
+\eqref{implementation:triples}. Since $M_i\ge1$,
+\begin{equation}\label{implementation:near}
+             |\Phi_i-\phi_i(y')|\le4\varepsilon M_i,\qquad
+             |\Phi_i|\le2M_i .
+\end{equation}
+The number of local outcomes is uniformly finite at fixed $D$ by
+the active count and the finite-dimensional cubature bound. No
+uniform lower bound on their individual probabilities is required.
+
+\subsection{Stochasticity and the identities on the reached space}
+
+The site law is $\gamma$ times the conditional laws just constructed.
+For a site function $g$ write $g_0(z)=\mathbb E_z g$ and
+$g_i(z)=\mathbb E_z \Phi_i g$, extending the latter by zero at inactive
+copies. Set $\Phi_i=0$ there as well. Define, for $t_0\le t\le t_1$,
+\begin{equation}\label{implementation:reversible-step}
+ \begin{aligned}
+ P_t g &= B g_0+\sum_{i>0} e^{-t\lambda_i} \Phi_i W_i g_i,\\
+ U1&=1,\qquad U\phi_i=\alpha_i \Phi_i\quad(i>0).
+ \end{aligned}
+\end{equation}
+Only finitely many terms occur at each site. By conditional
+orthogonality $U$ is an isometry on the combined space. In the
+orthogonal channels the steps have blocks $B$ and
+$e^{-t\lambda_i}W_i$ and vanish on unused complements. The support
+of $W_i$ is inside the active set of $i$. This proves commutation,
+self-adjointness and positive semidefiniteness as operators. The
+unit is fixed. On every core mode the copy operator is $B$, and
+$\alpha_i=1$. Its centered norm bound and $\lambda_i>\Lambda$ on
+the remaining modes prove \eqref{implementation:cutoff} on the
+indicated band. Strictness on the sum of higher channels uses that
+there are only finitely many energies below each fixed bound.
+
+We check nonnegativity of the individual entries. For a pair of
+copies with $B(z,z')>0$ divide a site entry by this number and by
+the destination conditional probability. The quotient is
+\[
+   1+\sum_{i>0} e^{-t\lambda_i}\Phi_i(z,\cdot)\Phi_i(z',\cdot)
+                       \frac{W_i(z,z')}{B(z,z')}.
+\]
+It approximates the true kernel at the two cubature points. Here is
+the order of choices. Let $c_*>0$ be the minimum of the true kernel
+on the given interval and $Y^2$. First choose $\varepsilon$ so that
+\[
+          12\varepsilon\sum_{i>0\ {\rm true}}
+                    e^{-t_0\lambda_i}M_i^2<c_*/4
+\]
+using the fixed true basis before truncation. By
+\eqref{implementation:near} this bounds the core error. Decrease
+$\varepsilon$ also to attain the requested tolerance on the finitely
+many measured linear combinations. Next choose $\chi$, the profile
+parameters and the power $N$ as above. Their constants are now
+independent of $D$. Finally the omitted true tail and the actual
+auxiliary high contribution are bounded together by
+\[
+   \sum_{\lambda_i>D\ {\rm true}} e^{-t_0\lambda_i}M_i^2
+       +4 C M_D
+         \sum_{\lambda_i>D\ {\rm auxiliary}}
+                         e^{-t_0\lambda_i}M_i^2 .
+\]
+Here each tail uses its own fixed basis. They are
+$O(e^{-t_0D/2})$ before the factor $M_D$, by summability at $t_0/2$.
+Also $\log N_D=o(D)$ since $\sum e^{-b\lambda_i}<\infty$ on the
+auxiliary space for all $b>0$, and $M_D=O(N_D^q)$.
+Thus the last bound is less than $c_*/4$ at a sufficiently large
+fixed $D$. The quotient is then positive. Off the support of $B$
+every entry vanishes by \eqref{implementation:cancel}. This proves
+stochasticity with detailed balance. The support includes every
+pair of local outcomes at equal and neighboring locations, hence
+irreducibility and aperiodicity.
+
+To finish, let $A_f^\sharp$ denote the multiplication compressed
+to the combined space. The first identity in
+\eqref{implementation:cancel} gives $P_tU=U K_t$ there, using the
+combined heat. For the second identity in
+\eqref{implementation:propagate}, first input $\phi_i$ with $i>0$.
+The mean channel of $G_p\,U\phi_i$ is
+$\alpha_i\langle b_p,\phi_i\rangle$, a constant since the coefficient
+vanishes off $I_0$. Its channel $j>0$ at active copies equals
+$\alpha_i \omega_{ij}T_{pij}$ by \eqref{implementation:triples}.
+Applying $W_j$ cancels the excess factor by
+\eqref{implementation:cancel}. Missing channel entries make no
+difference since $W_j$ is supported on copies active for $j$.
+Consequently
+\[
+                P_t M_{G_p}U\phi_i=U K_t A_{b_p}^\sharp\phi_i .
+\]
+For the constant input this follows from $G_p=U b_p$. Linearity
+and continuity extend the formula to the whole space and to each
+measured letter. Applying $U^*$ and using self-adjointness gives
+$K_t U^* M_{G_p} U=K_t A_{b_p}^\sharp$. Injectivity of heat gives
+the compression equality. Restriction to $\mathcal H$ proves
+\eqref{implementation:propagate}. Successive application from the
+right of a word and pairing with the unit give all mixed words.
+
+For likelihoods that are strictly positive on $Y$, the tolerance
+in \eqref{implementation:near} can be chosen below the least of
+their positive minima after expanding them in the measured basis.
+Their sum remains exactly one by unitality. Identically absent
+letters can be restored as zero. Finally, the copy law pushes to
+$\mu$, and the copy count and local outcome count are bounded.
+The same slot placement as for the directed proof gives the
+required separation, finite jump bound and exponential tails.
+This completes the proof of Theorem~\ref{implementation:reversible}.
+
+\section{Boundary probabilities and the role of the grid}
+
+\begin{corollary}[Choice of positive sites]\label{implementation:interior}
+Suppose the nonzero likelihoods in Theorem~\ref{implementation:directed}
+are simultaneously positive on a dense subset of $Y$. The site
+probabilities of these letters can be given a common strictly positive
+lower bound while retaining all conclusions of that theorem.
+In contrast, if a measured likelihood $f$ vanishes somewhere, no
+site function bounded below by a positive constant can have
+compression $A_f$ as in \eqref{implementation:propagate}.
+\end{corollary}
+
+\begin{proof}
+Let $v(y)$ be the finite vector of functions to be integrated in the
+directed quadrature. Its integral $v_*$ is in the relative interior
+of the convex hull of $v(Y)$. Otherwise a proper supporting linear
+inequality at $v_*$ would be strict somewhere on $v(Y)$ and thus on
+an open set of positive mass, contradicting equality after integration.
+In positive affine dimension choose a small cross-polytope about
+$v_*$ inside that hull. Write each vertex as a finite convex
+combination of evaluations. Move the evaluating points to the dense
+set with errors so small that the convex hull of the perturbed vertices
+still contains $v_*$. Indeed in every unit direction of the affine
+span the original support value above $v_*$ is at least the inradius,
+and the perturbation can be smaller than half that radius. In affine
+dimension zero any point suffices. This gives exact quadrature using
+only the dense set. The minimum over the finitely many nodes and
+present letters is positive.
+
+For the second claim a lower bound $c>0$ on a site function would
+give $A_f\ge cI$ by isometric compression. Since $\mathcal H$ contains
+the constant and is invariant under $A_f$, it contains all polynomials
+in $f$ and hence $(c/2-f)_+$ by uniform polynomial approximation.
+This vector is nonzero by continuity and full support. Its Rayleigh
+quotient for $A_f$ is at most $c/2$, a contradiction.
+\end{proof}
+
+For instance on the flat $q$-torus assign the real sine and
+cosine at a frequency to its vector of absolute coordinate values.
+The occupancy is at most $2^{q+1}$ and the multiplication shifts
+are bounded for a trigonometric list. The directed construction
+therefore works in $q$ coordinates, even with a positive site floor
+for $(1\pm\cos x_1)/2$. With the coefficient of the cosine reduced
+to $0<c<1$, the reversible construction gives genuine probabilities
+in $q+1$ coordinates. Chapter~\ref{ch:boundary} studies the boundary
+of the simplex.
+
+A surjection in \eqref{implementation:one-sided} can be normalized
+on each packet by replacing $\mathcal S$ with
+$(\mathcal S\mathcal S^*)^{-1/2}\mathcal S$. This may mix every
+channel of the packet and destroy the required locality.

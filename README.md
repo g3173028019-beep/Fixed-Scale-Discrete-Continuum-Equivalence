@@ -15,6 +15,12 @@ How much of a dynamical system can one real function reveal? This edition connec
 - **Reconstruction.** In the binary heat experiment, a smooth match between open arcs of two distribution graphs recovers the entire stationary law up to exchange of symbols. [Local inverse](dcet-dynamics-20270101/arc.md)
 - **Four or five coordinates?** For the first band of the square four-torus, the directed model needs four and detailed balance requires five under the stated common-time and spectral conditions. [Construction](dcet-dynamics-20270101/construction.md) · [Cost of near reversibility](dcet-dynamics-20270101/construction2.md)
 
+## Supplement · DCET 3.0, revised edition
+
+[**Discrete–continuum equivalence at fixed spacing**](dcet3-revised/DCET-3.0-revised.pdf) brings the main arguments together in 60 chapters. The same four-torus illustrates how the number of coordinates changes with the observations. For the interval question of Roth and Roth, see [Theorem 59.7](dcet3-revised/DCET-3.0-revised.pdf#page=547).
+
+[Reading guide](dcet3-revised/README.md) · [Mathematical index](dcet3-revised/INDEX.md) · [References](dcet3-revised/BIBLIOGRAPHY.md) · [PDF and LaTeX sources](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/v3.0-revised-supplement)
+
 ## Fractals, prediction and discrete dimension · 31 December 2026
 
 **[Read the five-page synthesis](dcet-fractals-chaos/synthesis.pdf)** · [187-page proof volume](dcet-fractals-chaos/proofs.pdf) · [51 chapters](dcet-fractals-chaos/README.md) · [Download the edition](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/fractals-2026-12-31)

@@ -1,0 +1,3 @@
+dcet-dynamics-20270102/cone §§1-4, check-cone §§1-3 and transplant §5 give positive reconstruction and the coupling converse, using the ordinary word space of dcet-dynamics-20270101-delta/recognition §1.
+dcet-dynamics-20270102/quotient §§7-9 and work/dcet2/rigidity §3 give the metric factor and lifting. The one-patch result supersedes dense-rank and everywhere locally injective hypotheses for orbifold recovery.
+The cosine example combines the interval quotient proved here with the forecast theorem in [histories](text/histories.tex) and the hidden product factor in [flow](text/flow.tex).

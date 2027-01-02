@@ -1,0 +1,578 @@
+\chapter{Records and matching suffixes}\label{ch:runs}
+
+Recognition of a limiting centered measure identifies signs near
+a cut. For two sequences of prefixes approaching that limit,
+agreement on a long suffix alone says little about their beginnings. To test
+agreement further back, we compare many cuts near record values
+of the ratio of prefix mass to width. A competitor may be chosen
+after seeing the data, and the matching runs may overlap.
+Theorem~\ref{runs:exclusion} controls all these choices by
+counting the possible beginnings once and extracting disjoint
+trials from the runs.
+
+Use the weak cosine experiment of Chapter~\ref{ch:histories} at fixed
+positive strength with \(h=\chi\).  The sign law is \(\nu\), the
+initial chart \(q\) is prescribed, \(x\) is the sampled sign sequence,
+and \(Y=T_q(x)\).  For a word \(u\) let \(I_u\) be the closed interval
+hull of \(T_q([u])\) and \(W_u=W_u(q)\) its width.  Write
+\[
+ Z_i=x|_i,\qquad P_i=\nu[Z_i],\qquad W_i=W_{Z_i},\qquad
+ R_i=\log(P_i/W_i).
+\]
+The empty word has mass and width one.  Given \(m=\lfloor bN\rfloor\),
+define the drawdown from the running maximum since \(m\) by
+\[
+                G_i=\max_{m\le r\le i}R_r-R_i,\qquad i\ge m .
+\]
+A visit of height \(H\ge0\) means \(G_i\le H\).
+Constants can depend on the fixed strength, but are uniform over
+initial charts.
+
+We recall two consequences of Lemma~\ref{histories:charts}.
+Conditional on any prefix, the law
+of the remaining signs is bounded above by \(C\nu\).
+The restriction of a chart to \([u]\) is a translation plus
+\(W_u T_{\bar u q}\), with \(\bar u\) the reversal of \(u\).
+Width distortion and the Gibbs bounds give, for any two words,
+\begin{equation}\label{runs:blocks}
+ R(uv)=R(u)+R(v)+O(1),\qquad R(\bar v)=R(v)+O(1),
+\end{equation}
+where \(R(u)=\log(\nu[u]/W_u(q))\).  For the second identity use
+reversibility and comparability of the width with the
+reversal-invariant ratio of minors.  All errors are bounded
+independently of the word lengths.  Increments of \(R_i\) are bounded.
+
+\section{Visits to a strip below the maximum}
+
+At criticality Lemma~\ref{histories:clt} gives
+\(R_i=S_i^*+O(1)\) with \(S_0^*=0\).
+The martingale is adapted to \(\mathcal F_i=\sigma(Z_i)\).
+Differences are bounded, and there is a fixed block
+length \(p\) such that
+\begin{equation}\label{runs:variance}
+  0<c\le
+    \mathbb E\big[(S_{i+p}^*-S_i^*)^2\mid\mathcal F_i\big]
+          \le C<\infty .
+\end{equation}
+
+\begin{lemma}[Survival and drawdown]\label{runs:survival}
+For any almost surely finite stopping time \(i\), either sign and
+\(n\ge1\),
+\begin{equation}\label{runs:stay}
+ \Pr\left\{\max_{1\le r\le n}
+       \big(\pm(S^*_{i+r}-S_i^*)\big)\le H
+                   \,\middle|\,\mathcal F_i\right\}
+       \le \frac{C_1(1+H)}{\sqrt{n+1}} .
+\end{equation}
+For deterministic \(i\), conditional on the sign prefix \(Z_i\),
+\begin{equation}\label{runs:draw}
+ \Pr\left\{\max_{i\le r\le i+n} R_r-R_{i+n}\le H
+                    \,\middle|\, Z_i\right\}
+       \le \frac{C_2(1+H)}{\sqrt{n+1}} .
+\end{equation}
+In particular, up to any fixed multiple of \(N\) the expected number
+of visits is at most \(C_3(1+H)\sqrt N\).
+\end{lemma}
+
+\begin{proof}
+Condition on \(\mathcal F_i\) and sample the signed martingale
+increments in blocks of length \(p\).  Let \(D\) bound their absolute
+values.  Take \(a=\sqrt n\), \(u=H+1\), and stop at the first exit
+from \((-a,u)\) or after \(\lfloor n/p\rfloor\) blocks, whichever
+comes first.  If \(J\) is the number of blocks and \(Z\) the final
+displacement, bounded optional stopping~\cite{foreWilliams}
+and \eqref{runs:variance} give
+\[
+  \mathbb E Z=0,\qquad
+  c\,\mathbb E J\le\mathbb E Z^2\le(a+D)(u+D).
+\]
+The upper bound follows by expanding
+\((Z+a+D)(u+D-Z)\ge0\).  The lower exit probability is at most
+\((u+D)/(a+u+D)\) by the mean identity.  The probability of using
+all blocks is at most \(\mathbb E J/\lfloor n/p\rfloor\) when
+\(n\ge p\).  Survival implies one of these events, proving
+\eqref{runs:stay} after increasing the constant for small \(n\).
+The block bounds at a stopping time follow by conditioning on its
+integer value.
+
+For \eqref{runs:draw}, remove the prefix of length \(i\) by Gibbs
+domination.  By \eqref{runs:blocks}, each difference
+\(R_{i+n}-R_r\) is the log ratio of the corresponding suffix up to
+a bounded error.  Reversal converts all those suffixes into prefixes
+of a single reversed word whose law is unchanged.  Use
+\eqref{runs:stay} with the negative sign, enlarging the barrier by
+the bounded distortion and martingale approximation errors.  Summing
+over \(n\) from the cut \(m\) proves the count.
+\end{proof}
+
+We need a further gain when the endpoint itself lies in a short
+interval.  Any strictly positive power gain suffices.  This permits
+an argument using only the conditional variance bounds.
+
+\begin{lemma}[Interval estimate]\label{runs:interval}
+For some \(\alpha>0\), every real interval \(J\) and \(n\ge1\)
+satisfy
+\[
+                   \Pr\{R_n\in J\}
+                  \le C_4(1+|J|)n^{-\alpha}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose \(Q\ge\max(1,6C)\) for the upper variance bound in
+\eqref{runs:variance}, and
+\(2\alpha=\min(1/4,c/Q)\).  Put
+\[
+ U(s,x)=\frac{s^{-\alpha}}{1+x^2/(Qs)},\qquad
+                         y=x/\sqrt s .
+\]
+For \(c\le v\le C\), direct differentiation yields
+\[
+ \frac{s}{U}\left(U_s-\frac v2 U_{xx}\right)
+   =\frac{y^4+(Q-3v)y^2+vQ}{(Q+y^2)^2}-\alpha
+   \ \ge\ \alpha .
+\]
+Indeed the numerator dominates
+\(y^4+Qy^2/2+cQ\).  Uniformly in \(x\), the ratios
+\(|U_{xxx}|/U\) and \(|U_{ss}|/U\) are respectively
+\(O(s^{-3/2})\) and \(O(s^{-2})\) by the displayed formula for
+\(U\).  Bounded shifts in \(x\) or \(s\) change \(U\) by a bounded
+factor for large \(s\).  For a block difference \(\Delta\) with
+conditional variance \(v\) and conditional mean zero, Taylor's
+formula therefore gives, for all \(s\ge s_*\) with \(s_*\) fixed,
+\[
+   \mathbb E[U(s,x+\Delta)\mid\mathcal F_i]\le U(s+1,x)
+\]
+for every \(\mathcal F_i\)-measurable \(x\).  The positive margin
+\(\alpha U/s\) absorbs the remainders.
+
+With \(l\) blocks and any real \(z\), iterate from the last block
+to get
+\[
+  \mathbb E U(s_*,S_{lp}^*-z)
+       \le U(s_*+l,-z)\le(s_*+l)^{-\alpha}.
+\]
+On every fixed bounded interval about zero \(U(s_*,\cdot)\) has a
+positive lower bound.  The remaining fewer than \(p\) steps and the
+error in \(R_n-S_n^*\) are bounded.  Thus the probability of each
+unit interval is \(O(n^{-\alpha})\), and covering proves the claim.
+\end{proof}
+
+\begin{lemma}[Three blocks]\label{runs:three}
+For \(u\ge1\) and \(j\ge1\),
+\[
+ \Pr\left\{\max_{0\le r\le j}R_r-R_j\le H,\ R_j\le u\right\}
+                   \le C_H(1+u)^2j^{-1-\alpha}.
+\]
+The same estimate holds for increments along a block following any
+given sign prefix, with the maximum taken inside that block.
+\end{lemma}
+
+\begin{proof}
+Split the \(j\) signs into three consecutive blocks of lengths
+within one of \(j/3\).  Use Gibbs domination to bound the joint law
+by a fixed multiple of the product of the block laws.  By
+\eqref{runs:blocks} the first block must stay below \(H+u+O(1)\)
+and the last must end with drawdown at most \(H+O(1)\).  These
+conditions cost at most \(C_H(1+u)/\sqrt j\) and \(C_H/\sqrt j\)
+by Lemma~\ref{runs:survival}.  Given these two blocks, the middle
+log ratio must lie in an interval of length \(u+H+O(1)\), since
+\(-H\le R_j\le u\).  Apply Lemma~\ref{runs:interval}.  Another
+use of Gibbs domination and the bounded errors in \eqref{runs:blocks}
+permits any preceding prefix.  Bounded small lengths are absorbed
+in the constant.
+\end{proof}
+
+\section{Mass from earlier branches}
+
+For a word \(u\) write
+\(\sigma_u=(T_q)_*(\nu|_{[u]})\), without normalizing the restriction.
+At a visit \(i\) let \(B_{i,j,l}\) be the \(\nu\)-mass of inputs
+which agree with \(x\) for exactly \(i-j\) signs and whose scalar
+readings are in \(B(Y,A W_{i-l})\).  Here \(A\ge1\) is fixed and
+\(0\le l\le j\le i-m\).  The parameter \(j\) counts steps back to
+the common ancestor.  Varying \(l\) lets us estimate the same branch
+in windows wider than the terminal hull.
+
+\begin{lemma}[Tails at visits]\label{runs:visits}
+Take \(b>0\) and restrict \(i/N\) to a fixed compact subinterval of
+\((b,1.1b)\).  Fix \(H,A\), and \(0<\rho<\alpha/3\) with \(\alpha\)
+from Lemma~\ref{runs:interval}.  Except at visits of expected count
+at most \(e_J\sqrt N\), where \(e_J\to0\), all visits satisfy
+simultaneously
+\begin{align}
+ R_i-R_{i-j}&>j^\rho,\qquad J\le j\le i-m, \label{runs:growth}\\
+ B_{i,j,l}&\le W_{i-l}\exp(R_i-j^\rho/2),
+                   \qquad J\le j\le i-m,\quad 0\le l\le j .
+                   \label{runs:branches}
+\end{align}
+At every retained visit,
+\begin{equation}\label{runs:broad}
+ \sigma_{Z_m}\big(B(Y,A W_{i-l})\big)
+      \le C_{H,J,A} W_{i-l} e^{R_i},\qquad 0\le l\le i-m.
+\end{equation}
+At scale \(W_i\), after division by \(P_i\), all splits with
+\(j\ge J\) together have mass in the indicated window at most
+\(\sum_{j\ge J}\exp(-j^\rho/2)\).
+\end{lemma}
+
+\begin{proof}
+At a failure of \eqref{runs:growth} put \(k=i-j\).  Necessarily
+\(G_k\le H+j^\rho\).  By Lemma~\ref{runs:survival} the expected
+number of such earlier indices is at most
+\(C_H(1+j^\rho)\sqrt N\).  Conditional on that prefix the intervening
+block must pass the test of Lemma~\ref{runs:three} with \(u=j^\rho\).
+The expected number of failures at lag \(j\) is therefore at most
+\[
+             C_H(1+j^\rho)^3 j^{-1-\alpha}\sqrt N .
+\]
+The coefficients of \(\sqrt N\) are summable by the choice of \(\rho\).
+
+For \eqref{runs:branches} it suffices, in view of
+\eqref{runs:growth}, to discard any visit such that for some \(l\)
+\begin{equation}\label{runs:bad}
+             B_{i,j,l}>W_{i-l}\exp(R_k+j^\rho/2).
+\end{equation}
+Write \(p'=\bar Z_k q\) for the chart at \(k\), \(z\) for the
+remaining input, and \(r=W_{i-l}/W_k\).  The contraction bounds give
+\(0.49^j\le r\le1\).  Restriction to \([Z_k]\), division by \(P_k\)
+and Gibbs domination show that \eqref{runs:bad} implies
+\[
+ \nu\{x':x'_0\ne z_0,\,
+       |T_{p'}(x')-T_{p'}(z)|\le A r\}
+       \ \ge\ c_0 r\exp(j^\rho/2).
+\]
+To make this a test of a finite block of signs, keep the last
+\(d_j=\lceil3j/2\rceil\) signs before the cut and the next \(d_j\)
+signs after it, filling out both sequences with fixed continuations.
+There are enough previous signs since \(k\ge m\) and \(i<1.1bN\).
+The chart and future variation bounds in Chapter~\ref{ch:histories}
+give errors \(O(0.52^{d_j})=O(0.49^j)\), uniformly in \(x'\).
+For one of the dyadic numbers \(D\in[0.49^j/2,1]\) with
+\(D\le r<2D\), the padded test must therefore hold with radius
+\(C_A D\) and threshold \(c_0 D\exp(j^\rho/2)\).
+
+Under the stationary law this padded test has probability at most
+\(C_A'\exp(-j^\rho/2)\).  Indeed, extend the past stationarily and
+remove the padding with a further fixed enlargement of the radius.
+The joint law of the reversed past and actual future is bounded by
+a constant times their product, by the Gibbs bound on cylinders
+and passage to the generated sigma field.  The averaged sibling
+estimate~\ref{histories:siblings} in Chapter~\ref{ch:fluctuations}
+bounds the mean of the tested mass
+by \(C_A''D\).  Apply Markov's inequality.  Taking the union over
+\(O(1+j)\) dyadic numbers covers all \(l\) at once.
+
+If \(k-d_j\ge m\), the visit at \(i\) requires
+\(G_{k-d_j}\le H+Cj\) by bounded increments.  The padded test
+depends only on signs after that earlier index, so its conditional
+probability is bounded by a constant times its stationary
+probability.  Summing the earlier visits gives a bound
+\[
+             C_{H,A}(1+j)^2 e^{-j^\rho/2}\sqrt N
+\]
+for the expected count.  If \(k-d_j<m\), there are at most \(d_j\)
+possible \(k\)'s for this \(j\).  Using just the stationary probability
+of the padded test gives the same bound.  This second sequence of
+coefficients is also summable, proving the simultaneous claims.
+
+For \eqref{runs:broad}, the entire cylinder \([Z_{i-l}]\) has
+mass at most \(W_{i-l}\exp(R_i+H)\).  Each other contribution inside
+\([Z_m]\) splits at \(i-j\) with \(j>l\).  For \(j\ge J\) sum
+\eqref{runs:branches}.  For \(j<J\) use the mass of \([Z_{i-j}]\),
+at most \(0.49^{-J} W_{i-l}\exp(R_i+H)\).  This proves
+\eqref{runs:broad} for every \(l\).  Taking \(l=0\) in the tail sum
+gives the last assertion.
+\end{proof}
+
+One further consequence controls which histories a choice of visits
+can favor.  For a fixed word \(w\) of length \(r\) and a measurable
+set \(U\) of futures, the expected count of visits in the same
+range with reversed final \(r\) signs \(w\) and future in \(U\)
+is at most
+\begin{equation}\label{runs:marked}
+        C_H(1+r)\sqrt N\,\nu[\bar w]\,\nu(U).
+\end{equation}
+Indeed, \(i-r\ge m\) for large \(N\) and this earlier index must
+have drawdown at most \(H+Cr\).  Apply the visit count there and
+Gibbs domination twice.  These estimates were obtained before any
+additional selection.  Restricting to an event of probability
+bounded below preserves their order after conditioning.
+
+\section{Excluding many matching runs}
+
+We first isolate a counting argument.  At each time \(i\) of a finite
+integer interval \(i_0\le i<T\), and each \(L\le l\le T-i\), let
+\(E_{i,l}\) be a possible success depending only on the first \(i+l\)
+signs.  Its trial interval is \((i,i+l]\).  The following estimate
+does not require independence between trials.
+
+\begin{lemma}[Disjoint successful intervals]\label{runs:packing}
+Suppose \(g_i\ge0\) is \(\mathcal F_i\)-measurable and
+\[
+    \sum_{l=L}^{T-i} e^{\gamma l}
+             \Pr(E_{i,l}\mid\mathcal F_i)\le g_i,\qquad\gamma>0 .
+\]
+Let \(V\) be the maximum total length of a disjoint collection
+of successful intervals, including the empty choice.  Then
+\[
+              \mathbb E\exp\left(\gamma V-\sum_{i=i_0}^{T-1}g_i\right)
+                        \le1 .
+\]
+\end{lemma}
+
+\begin{proof}
+For starts at least \(i\), sum the weights \(e^{\gamma\sum l}\)
+over all disjoint successful collections.  Multiply by
+\(\exp(-\sum_{j=i}^{T-1}g_j)\) and call the result \(F_i\).
+We prove \(\mathbb E(F_i\mid\mathcal F_i)\le1\) backwards from
+\(F_T=1\).  Skipping \(i\) gives \(e^{-g_i}F_{i+1}\).
+Taking a trial of length \(l\) gives at most
+\[
+       e^{-g_i}e^{\gamma l}\mathbf1_{E_{i,l}}F_{i+l},
+\]
+where we drop the intervening nonpositive exponents.  Condition
+first at \(i+l\), when success is known, and use the induction bound.
+Together the choices give at most \(e^{-g_i}(1+g_i)\le1\) in
+conditional expectation.  The maximum weight is bounded by the sum.
+\end{proof}
+
+Take any coupling of two inputs with marginals \(\nu\), using tildes
+for the second.  Both use the same prescribed chart.  Fix
+\[
+      0<a<b<s_0<s_-<s_+<\min(t,1.1b),\qquad \zeta>0.
+\]
+Let \(\mathcal D_N\) be the event
+\begin{align}
+     |Y-\widetilde Y|&\le e^{-\chi Nt},\qquad
+       Z_{\lfloor aN\rfloor}\ne\widetilde Z_{\lfloor aN\rfloor},
+                                                    \notag\\
+     \max_{r\le \lfloor s_0N\rfloor}\widetilde R_r
+       &>\max_{r\le m}\widetilde R_r+\zeta\sqrt N .
+                                                    \label{runs:rise}
+\end{align}
+The early rise is needed only on the partner side.  It will give
+a short list of possible partner words at depth \(m\).
+
+\begin{theorem}[Exclusion of matching suffixes]\label{runs:exclusion}
+Fix \(K\ge1\) and \(H\ge0\).  There is a fixed radius multiplier
+\(A=A(K)\) such that the following holds for any fixed \(B_*<\infty\).
+Count distinct first indices \(n\) for which there exists a partner
+index \(n'\), both in \([s_-N,s_+N]\), with
+\begin{enumerate}
+ \item \(K^{-1}\le\widetilde W_{n'}/W_n\le K\) and \(G_n\le H\),
+ \item for \(0\le l\le n'-m\),
+ \[
+   \sigma_{\widetilde Z_m}
+      \big(B(\widetilde Y,A\widetilde W_{n'-l})\big)
+      \le B_*\widetilde W_{n'-l} e^{\widetilde R_{n'}},
+ \]
+ \item \(Z_n,\widetilde Z_{n'}\) have a common suffix of length
+ at least \(L\).
+\end{enumerate}
+Denoting this count by \(N_L\), for every \(c_*>0\) one has
+\begin{equation}\label{runs:zero}
+ \lim_{L\to\infty}\limsup_{N\to\infty}
+        \Pr\{\mathcal D_N,\ N_L\ge c_*\sqrt N\}=0 .
+\end{equation}
+The result is uniform in the coupling.  The second condition is the
+bound supplied by \eqref{runs:broad} with fixed cutoff.
+\end{theorem}
+
+\begin{proof}
+\emph{A list determined before the matches.}
+Take \(s_0<s'<s_-\), \(i_0=\lfloor s'N\rfloor\) and
+\(T=\lfloor s_+N\rfloor\).  Use a fixed grid of mesh
+\(r_0=e^{-\chi Ns_0}\).  In each cell retain the \(m\)-words having
+posterior probability at least \(N^{-C_0}\) given the cell, omitting
+cells of zero mass.  Each cell contributes at most \(N^{C_0}\) words.
+
+For sufficiently large fixed \(C_0\), the partner's actual word is
+retained in its cell on \(\mathcal D_N\) except on a set of probability
+tending to zero.  Indeed the first width crossing of \(r_0\) on that
+side is at \(\lfloor s_0N\rfloor+o_{\Pr}(N)\) by the width law.  The
+change of the running maximum over this discrepancy is
+\(o_{\Pr}(\sqrt N)\) by tightness of the rescaled paths in
+Lemma~\ref{histories:clt}.  By the strict gap in \eqref{runs:rise},
+the maximum up to the crossing and that from \(m\) up to the crossing
+are equal outside this exception.  The log density estimate~\ref{histories:profile} of
+Chapter~\ref{ch:fluctuations} at cuts \(0,m\) gives, for the sampled cell
+\(I\),
+\[
+       \log\frac{\sigma_{\widetilde Z_m}(I)}
+                     {\sigma_\varnothing(I)}
+                         \ge -C_0\log N .
+\]
+The ratio is the sampled posterior.  Here the error must be
+\(O(\log N)\) with high probability, since its exponential will bound
+the size of the list.
+
+The first input through \(i_0\) determines the hull \(I_{Z_{i_0}}\).
+Enlarge it on either side by \(e^{-\chi Nt}\).  Its new length is
+less than \(r_0\) with probability tending to one by \(s'>s_0\)
+and the width law.  Take the union of the lists for all cells it
+meets, using the empty list if it meets more than three cells.
+Enumerate the result in a fixed order with empty slots as necessary.
+We have at most \(3\lceil N^{C_0}\rceil\) slots, measurable on the
+first side at \(i_0\).  On \(\mathcal D_N\), up to vanishing probability,
+one of them contains \(\widetilde Z_m\) and works for every match.
+The enlargement avoids any assumption about a shared cell boundary.
+
+\emph{The conditional cost for two specified prefixes.}
+Remove the longest common suffix \(w\) of a matched pair, writing
+\(Z_n=uw\), \(\widetilde Z_{n'}=vw\), \(l=|w|\).
+The two remainders cannot both be empty by disagreement, so either
+their last signs differ or exactly one is empty.  The restriction
+formula and distortion give a constant \(D=D(K)\ge1\) such that
+\[
+       D^{-1} W_u\le W_v\le D W_u .
+\]
+Indeed both ratios \(W_{uw}/W_u\), \(W_{vw}/W_v\) are comparable
+to the same word scale.  Since \(s_+<t\), outside a set of
+probability tending to zero the scalar tolerance \(e^{-\chi Nt}\)
+is smaller than every terminal width in the window.  Thus
+\begin{equation}\label{runs:hulls}
+   \operatorname{dist}(I_u,I_v)\le W_u,\qquad
+   \operatorname{dist}(I_{uw},I_{vw})\le W_{uw}.
+\end{equation}
+For a fixed pair of remainders satisfying the preceding sign and
+width conditions, the suffix estimate~\ref{histories:suffix}
+of Chapter~\ref{ch:fluctuations}
+bounds, given \(Z_i=u\), the chance that the next \(l\) signs \(w\)
+satisfy the second test in \eqref{runs:hulls} by
+\begin{equation}\label{runs:trial}
+                            C_D e^{-\kappa l}.
+\end{equation}
+This test uses only these \(l\) new signs.  In particular, proximity
+for some completions of the two hulls gives proximity up to a fixed
+multiple of \(W_{uw}\) for every common completion, since
+\(W_{vw}\le C_D W_{uw}\).  Take the weak parameter neighborhood of
+Chapter~\ref{ch:histories} so that single-step mass and width
+ratios belong to \([2^{-1-\eta},2^{-1+\eta}]\) with
+\(2\eta\log 2<\kappa\).
+
+For each \(u\) use the interval
+\[
+        I_u^+=\{y:\operatorname{dist}(y,I_u)\le(1+D)W_u\}.
+\]
+It contains \(I_v\) for every geometric candidate \(v\), by the
+first part of \eqref{runs:hulls}.  Along any one infinite sign
+sequence the number of prefixes \(v\) of the allowed widths is
+bounded by a constant depending on \(D\), since appending one
+sign multiplies width by at most \(0.51\).  Hence for any fixed
+word \(z\), including the empty word,
+\begin{equation}\label{runs:multiplicity}
+       \sum_{v\text{ extending }z}\nu[v]\le C_D\,\sigma_z(I_u^+),
+\end{equation}
+where the sum is over the geometric candidates.  This uses
+multiplicity on the sign space, with no restriction on how many
+different hulls overlap in the scalar coordinate.
+
+\emph{Very long runs.}
+Fix \(0<\xi<s_--s'\).  First exclude all runs of length
+\(l\ge\xi N\), which might have begun before the list was known.
+For each fixed \(\delta>0\), with probability tending to one both
+of the following hold for every \(i\le T\):
+\begin{equation}\label{runs:coarse}
+ \nu[\widetilde Z_i]\ge e^{-\delta N}\widetilde W_i,\qquad
+ \sigma_\varnothing(I_{Z_i}^+)\le e^{\delta N} W_i .
+\end{equation}
+The first follows from the maximal estimate on \(\widetilde R_i\).
+For the second use dyadic meshes \(2^{-j}\), \(0\le j\le C' N\),
+with \(C'\) large enough to cover all possible widths through \(T\)
+by the lower contraction bound.  On these meshes the log of
+sampled cell mass divided by mesh is bounded above simultaneously
+by \(O_{\Pr}(\sqrt N)\), by the log density estimate and the
+maximal estimate for \(R\) through a fixed multiple of \(N\).
+For a cell \(I\), let \(I^+\) include a fixed number of neighbors
+on each side.  For \(\mu=\sigma_\varnothing\),
+\[
+   \Pr_{Y\sim\mu}\{\mu(I^+(Y))>e^u\mu(I(Y))\}\le C e^{-u}.
+\]
+Sum \(\mu(I)\le e^{-u}\mu(I^+)\) over the offending cells and
+use bounded overlap.  Thus on all those meshes at once, enlargement
+costs \(O(\log N)\) in log mass with high probability.
+Choosing \(W_i\le 2^{-j}<2W_i\) and sufficiently many neighbors
+proves \eqref{runs:coarse}.
+
+At a start \(i\), with \(u=Z_i\), use no candidates if the second
+comparison in \eqref{runs:coarse} fails there.  Otherwise list only
+\(v\) with \(\nu[v]\ge e^{-\delta N}W_v\).  By
+\eqref{runs:multiplicity} at \(z=\varnothing\) there are at most
+\(C_D e^{2\delta N}\) candidates.  The list is determined by \(u\)
+before reading the next \(l\) signs.  Hence \eqref{runs:trial}
+and a union bound over starts and lengths give a probability at most
+\[
+            C_D' N^2\exp(2\delta N-\kappa\xi N)
+\]
+apart from the vanishing exceptions.  Choose
+\(2\delta<\kappa\xi\).  This argument also covers the case when
+exactly one remainder is empty.
+
+\emph{Trials after the list cut.}
+Every remaining run starts after \(i_0\) on both sides for large
+\(N\).  Fix one slot and let \(z\) be its \(m\)-word, with no
+trials for an empty slot.  At a start \(i\ge i_0\) and a proposed
+length \(l\ge L\) with \(i+l\le T\), use the geometric candidates
+\(v\) extending \(z\) with last sign opposite to that of \(u=Z_i\).
+Put \(D_z(u)=\sigma_z(I_u^+)\).  If the slot is correct and a
+match occurs, the interval \(I_u^+\) lies in
+\(B(\widetilde Y,A W_v)\) with \(A=1+(3+2D)D\), since it contains
+\(\widetilde Y\) and its diameter is \((3+2D)W_u\).
+The partner bound in the theorem at the actual lag \(l\) gives
+\begin{equation}\label{runs:filter}
+ D_z(u)\le B_* W_v\,\frac{\nu[vw]}{W_{vw}}
+                   \le B_*\,2^{2\eta l}\nu[v].
+\end{equation}
+Retain candidates satisfying just the last comparison
+\(D_z(u)\le B_*2^{2\eta l}\nu[v]\).  It is known before the trial.
+By \eqref{runs:multiplicity} there are at most
+\(C_D B_*2^{2\eta l}\) retained candidates.  If \(D_z(u)=0\), there
+are none since every cylinder has positive mass.
+
+Also require \(G_i\le H+C_5 l\), a necessary condition by the
+bounded increments and \(G_{i+l}\le H\) at a genuine match.
+Define \(E_{i,l}\) by these preliminary tests and the second
+comparison in \eqref{runs:hulls} for at least one retained \(v\)
+and the actual next \(l\) signs.  This is an event on the first
+input alone, known by \(i+l\).  Under its original marginal law,
+\eqref{runs:trial} gives
+\[
+  \Pr(E_{i,l}\mid\mathcal F_i)
+       \le C_6 e^{-2\gamma l}\mathbf1_{\{G_i\le H+C_5 l\}},
+       \qquad 2\gamma=\kappa-2\eta\log 2>0 .
+\]
+The bound holds for each slot chosen by the earlier prefix.
+Consequently the \emph{same} penalties
+\[
+       g_i=C_6\sum_{l\ge L} e^{-\gamma l}
+                         \mathbf1_{\{G_i\le H+C_5 l\}}
+\]
+work in Lemma~\ref{runs:packing} for all slots.  By
+Lemma~\ref{runs:survival},
+\[
+          \mathbb E\sum_{i=i_0}^{T-1}g_i
+              \le C_7\sqrt N\,e^{-\gamma L/2},
+\]
+since the expected visit count grows at most linearly in the height.
+
+\emph{Paying once for the choice of beginning.}
+Take the latest matched first terminal and its longest matching run.
+Remove all terminals covered by the run, then repeat.  Each new
+terminal is no later than the preceding start, so the retained
+intervals are disjoint.  Their total length is at least the number
+of distinct matched first terminals.  For the correct slot each
+retained interval is successful.  On
+\(\sum_i g_i\le\gamma c_*\sqrt N/2\), Lemma~\ref{runs:packing}
+and a union bound over the slots therefore cost at most
+\[
+         3\lceil N^{C_0}\rceil\,e^{-\gamma c_*\sqrt N/2}
+\]
+for \(N_L\ge c_*\sqrt N\) on \(\mathcal D_N\), apart from the
+exceptions already removed.  By Markov's inequality the complementary
+penalty event costs at most \(2C_7e^{-\gamma L/2}/(\gamma c_*)\),
+with no multiplier for the number of slots.  First let \(N\) tend
+to infinity and then \(L\) tend to infinity.  This proves
+\eqref{runs:zero}.
+\end{proof}
+

@@ -1,0 +1,892 @@
+\chapter{Local representations of the whole operator system}\label{ch:operators}
+
+On the square four-torus, multiplication by the first character
+\(\chi_{e_1}\) translates Fourier coefficients by one lattice step.
+In the same basis the Laplacian is diagonal. Thus four integer
+coordinates suffice to represent both operations exactly, although
+no site has a definite value of that character. In the stationary
+models of Chapter~\ref{ch:words} each site instead carries a value
+of every measured function. This change in the meaning of a site
+accounts for two of the different costs in Corollary~\ref{scope:torus}.
+
+We first allow commuting local matrices to encode position and ask
+how to recognize the entire Laplacian, including its domain. The
+resulting state count can grow faster than every polynomial even
+on four-tori with identical first bands. We then return to diagonal
+site marks and measure the cost of retaining instantaneous
+multiplication up to compact error.
+
+\section{Recognition from an array}
+
+Let \(S\subset\mathbb R^n\) have separation at least \(a>0\), and put
+\[
+   \mathcal K=\bigoplus_{s\in S}\mathcal K_s,\qquad
+   1\le m_s=\dim_{\mathbb C}\mathcal K_s<\infty .
+\]
+An operator has finite propagation if blocks between sites at distance
+greater than \(Ja\) vanish for some finite \(J\).  For an unbounded
+operator we also require all finitely supported vectors to belong to
+its domain.  Such vectors then map to finitely supported vectors by
+packing.  Take commuting bounded self-adjoint operators
+\(X_1,\ldots,X_m\) of finite propagation, a unit vector \(\Omega\)
+at a root \(o\) cyclic for their polynomials, and a nonnegative
+self-adjoint \(L\) of finite propagation with \(L\Omega=0\).
+There are no sign requirements on entries.
+
+A \emph{full local representation} is a unitary identification with
+\(L^2(M,m_g)\) for a closed connected Riemannian manifold of positive
+dimension and probability volume, taking \(\Omega\) to \(1\), the
+\(X_i\) to multiplication by the components of a smooth embedding
+\(x:M\to\mathbb R^m\), and \(L\) to \(L_g=-\Delta_g\) with its
+self-adjoint domain.  Cyclicity and the joint spectral theorem already
+give a canonical probability \(\mu\) on a compact support
+\(K\subset\mathbb R^m\), taking \(p(X)\Omega\) to \(p|_K\).
+The following criterion derives the manifold property of \(K\).
+
+\begin{theorem}[Commutators and spectral count]\label{operators:recognize}
+Use the joint representation and write \(x_i\) for its coordinates.
+A full local representation exists exactly under the following tests.
+\begin{enumerate}
+\item The kernel of \(L\) is simple.  On the polynomial orbit all
+\([[[L,X_i],X_j],X_k]\) vanish.  The functions
+\[
+    b_i=Lx_i,\qquad A_{ij}=-\tfrac12[[L,X_i],X_j]1
+\]
+have real smooth extensions to a neighborhood of \(K\).
+\item On \(K\), \(A\) is positive semidefinite of constant rank
+\(d>0\), and
+\[
+   \liminf_{\lambda\to\infty}\lambda^{-d/2}
+       \operatorname{rank}\mathbf1_{[0,\lambda]}(L)<\infty .
+\]
+\item The preceding tests make \(K\) a smooth closed manifold with
+cometric \(g^{-1}(dx_i,dx_j)=A_{ij}\).  Require \(\mu=m_g\).
+\end{enumerate}
+The marked manifold and unitary are unique up to the isometry
+identifying the recovered coordinates.
+\end{theorem}
+
+\begin{proof}
+For a smooth dual the product rule gives \(A_{ij}=\Gamma(x_i,x_j)\),
+and the embedding gives rank \(d\).  Smooth functions on the compact
+embedded image extend to an ambient neighborhood.  Weyl's eigenvalue
+law for the scalar Laplacian on a closed \(d\)-manifold
+\cite{finHormander} gives the spectral bound.
+The other conditions follow from connectedness and
+the required measure.
+
+Conversely each double commutator commutes with the coordinates on
+the orbit and hence acts there by its value on \(1\).
+The commutator rule for products gives, with repeated indices summed,
+\begin{align}
+ Lf&= b_i\partial_i f-A_{ij}\partial_i\partial_j f,
+      \label{operators:chain}\\
+ \int f Lh\,d\mu&=\int A_{ij}\partial_i f\,\partial_j h\,d\mu
+      \label{operators:form}
+\end{align}
+for real polynomials.  The second identity follows by integrating the
+first on \(fh\) and using symmetry and \(L1=0\).  These formulas
+hold also for restrictions of smooth ambient functions.  After a
+cutoff, Gaussian convolution followed by Taylor approximation of the
+entire convolution on a compact box approximates through two
+derivatives.  Closedness of \(L\) proves the domain assertion.
+Full support gives extension independence of continuous representatives.
+
+Choose symmetric extensions of \(A\), and write
+\(Y_i=\sum_j A_{ij}\partial_j\).  Then
+\(\int Y_i f\,d\mu=\int b_i f\,d\mu\).  Near any point choose
+\(d\) coordinates \(u\) with invertible principal block of \(A\).
+Using its inverse, form smooth combinations \(Z_j\) of the \(Y_i\)
+with \(Z_j u_l=\delta_{jl}\).  By the product rule they satisfy
+\(\int Z_j f\,d\mu=\int c_j f\,d\mu\) for local compactly supported
+tests and smooth \(c_j\).
+
+From the plane \(u=u_0\) with transverse coordinates \(z\), flow
+successively along \(Z_1,\ldots,Z_d\) for times \(t_1,\ldots,t_d\).
+The resulting coordinates on a product box satisfy \(u=u_0+t\).
+In this box
+\begin{equation}\label{operators:split}
+            d\mu=w(t,z)\,dt\,d\nu(z),\qquad w>0\text{ smooth}.
+\end{equation}
+Indeed the last field is \(\partial_{t_d}\).  The distributional
+derivative of the measure along it equals \(-c_d\mu\).  Multiplication
+by \(\exp(\int_0^{t_d}c_d\,ds)\) makes that derivative zero,
+so Lebesgue measure factors off.  A test of zero integral in that
+variable is a derivative of a compactly supported test, which proves
+the factorization.  Each earlier field has zero \(t_d\) component.
+Testing its integration identity against an approximate unit in
+\(t_d\) at zero gives the same identity on the slice for the residual
+measure.  On this slice the preceding field is
+\(\partial_{t_{d-1}}\).  Iteration proves \eqref{operators:split}
+without any involutivity hypothesis.
+
+Shrink the box to bound \(w,w^{-1}\) and the coordinate derivatives.
+If the transverse support there has at least \(b\) distinct points,
+take \(b\) smooth bumps \(\eta_j(z)\) with mutually disjoint supports
+and nonzero \(L^2(\nu)\) norms.  For \(\psi(t)\) compactly supported
+in a fixed smaller cube the Rayleigh quotient of \(\psi\eta_j\)
+is bounded by
+\[
+ C\,\frac{\|\nabla\psi\|_2^2}{\|\psi\|_2^2}
+  +C\,\frac{\|\nabla\eta_j\|_{L^2(\nu)}^2}{\|\eta_j\|_{L^2(\nu)}^2}
+\]
+by \eqref{operators:form}.  The second term is at most \(\lambda/2\)
+for all sufficiently large \(\lambda\) depending on the chosen bumps.
+At scale \(C_0/\sqrt\lambda\), disjoint translates of one fixed
+rescaled bump give at least \(c\lambda^{d/2}\) choices of \(\psi\)
+with first term at most \(\lambda/2\), for sufficiently large fixed
+\(C_0\).  The constant \(c>0\) is independent of \(b\).  Disjoint
+supports give the same Rayleigh bound on the whole span.  By spectral
+projection the count is at least \(cb\lambda^{d/2}\).  The liminf
+test precludes arbitrary \(b\).
+
+Thus transverse support is locally finite, so the support is locally
+a smooth sheet with smooth positive density.  If \(h\) vanishes on
+the sheet, applying the integration identity for \(Y_i\) to \(hf\)
+shows \(Y_i h=0\) there.  Hence \(\operatorname{im}A=TK\) by rank,
+giving the claimed cometric.  With the required volume,
+\eqref{operators:form} is the Riemannian integration identity.
+All smooth functions extend locally and then globally by a partition
+of unity.  Thus the operators agree on \(C^\infty(K)\), a core for
+the Laplacian since the finite sums of its smooth eigenfunctions are
+graph-norm dense \cite{opRosenberg}, and self-adjointness forces
+equality of domains.  The simple kernel gives connectedness.
+The embedding in any realization identifies it with this same
+metric support, and the polynomial orbit determines the unitary.
+\end{proof}
+
+For a failure of the count test take the usual trigonometric embedding
+of a two-torus with Haar probability and the operator
+\(-(\partial_1+\alpha\partial_2)^2\), \(\alpha\) irrational, with
+the self-adjoint Fourier multiplier domain.  Its Fourier representation
+has local coordinates, diagonal operator, simple kernel and commutator
+rank one.  Infinitely many \(k\in\mathbb Z^2\) have
+\(|k_1+\alpha k_2|\le1\), so the putative dimension one fails the
+spectral test.
+
+The algebra recovered by this theorem is the norm closure of
+polynomials in the commuting generators, with measurable multipliers
+in the weak closure.  It cannot coincide with the scalar site
+diagonals, which have atomic projections.  The distinction permits a
+unitary on the entire Hilbert space.
+
+\section{Sharp cost of the states}\label{operators:statecost}
+
+For a given smooth embedding \(x\) let \(\mathcal A_x\) be the unital
+real algebra generated by its components and closed under
+\(\Gamma(f,h)=g^{-1}(df,dh)\).  Let \(q\) be the supremal size of a
+family algebraically independent over \(\mathbb R\) in this algebra.
+Independence here concerns polynomial identities on the whole manifold.
+It can exceed differential rank.  In particular \(q\ge d\), since
+some \(d\) coordinates range over an open set.
+
+Write \(W_l\) for the span of products of at most \(l\) operators
+from \(L_g,M_{x_i}\) applied to \(1\), including \(1\).  These products
+act on smooth functions.  For a local representation let \(P_R\)
+project to the sites within distance \(aR\) of the root, and put
+\[
+       C(R)=\operatorname{rank}P_R,\qquad
+       E(R)=\|P_R L P_R\|.
+\]
+
+\begin{theorem}[Total dimension and energy]\label{operators:cost}
+At finite \(q\) one has \(\dim W_l\asymp (1+l)^q\).  In every
+full local representation
+\[
+       C(R)\gtrsim R^q,\qquad E(R)\gtrsim R^{2q/d}
+       \qquad(R\text{ large}).
+\]
+At infinite \(q\) all three quantities outgrow every polynomial.
+If \(m_s\le C(1+|s-o|/a)^\beta\), \(\beta\ge0\), the minimum of
+\(n+\beta\) is exactly \(q\) at finite \(q\), attained on a ray with
+\(\beta=q-1\).  Without a growth restriction a ray with finite
+blocks always suffices.
+\end{theorem}
+
+\begin{proof}
+The identity \(M_{\Gamma(f,h)}=-[[L_g,M_f],M_h]/2\) holds on smooth
+functions.  Thus any fixed \(k\) independent elements are multipliers
+expressible in words of some common maximum length \(b\).
+Their monomials through degree \(l\) applied to \(1\) give
+\[
+          \binom{l+k}{k}\le\dim W_{bl}\le C(Jbl)
+\]
+with \(J\ge1\) a common propagation bound.  Smoothness and full support
+identify \(L^2\) independence with pointwise independence.  The
+min--max principle and Weyl's law give \(E(R)\gtrsim C(R)^{2/d}\)
+at large \(R\).  Packing gives \(C(R)=O((1+R)^{n+\beta})\).
+These prove the lower bounds.  Without restrictions on block growth,
+place \(W_l\ominus W_{l-1}\) at \(al\), starting with
+\(W_{-1}=0\).  All operators raise levels by at most one and symmetry
+bounds the lowering by one.  The union contains the coordinate
+polynomials, dense even in the Laplace graph norm by the smooth
+approximation used in Theorem~\ref{operators:recognize}.  Transport
+the actual self-adjoint operator with its domain.
+
+For the sharp individual block bound we need a filtration with
+controlled increments.  Assume \(q<\infty\).  Cover \(M\) by finitely
+many coordinate charts \(U\) with coordinates \(u_1,\ldots,u_d\)
+among the embedding components.  Put
+\[
+   A_{ij}=\Gamma(u_i,u_j),\quad D=\det A,\quad
+   B_U=(\mathcal A_x|_U)[D^{-1}] .
+\]
+On the chart \(D>0\) and
+\(\partial_i f=\sum_j(A^{-1})_{ij}\Gamma(u_j,f)\) for the original
+algebra.  Differentiating \(D^{-1}\) shows stability under all
+\(\partial_i\).  Conversely \(B_U\) is generated as a differential
+algebra by the finite list \(x_j,A_{ij},D^{-1}\), by the coordinate
+formula for \(\Gamma\).  It contains all coefficients of
+\begin{equation}\label{operators:localL}
+ L_g=-A_{ij}\partial_i\partial_j+
+ \left(-\partial_i A_{ij}+\frac{A_{ij}}{2D}\partial_iD\right)\partial_j.
+\end{equation}
+
+Smooth functions can have zero divisors, so passing directly to a
+single fraction field would lose information. We use Ritt's prime
+decomposition theorem \cite[\S2]{opRitt}.
+In a differential polynomial ring over a characteristic-zero field
+with finitely many commuting derivations and finitely many differential
+indeterminates every radical differential ideal is a finite intersection
+of prime differential ideals.  Here the base is the constants
+\(\mathbb R\), the derivations are the chart partials and the kernel
+of evaluation on our list is radical since no nonzero function is
+nilpotent.  Thus \(B_U\) injects differentially into a finite product
+of fields, obtained as fraction fields of the prime quotients.
+Each field has ordinary transcendence degree \(h\le q\), since it is
+generated as a field by the image of \(\mathcal A_x\) and independent
+generators lift to independent global functions.  Also \(h\ge d\)
+because the \(u_i\) have the identity derivative matrix in each field.
+
+Each such field is finite over \(\mathbb R(t_1,\ldots,t_h)\) for a
+transcendence basis \(t\).  Indeed adjoining to \(\mathbb R(t)\) the
+finite differential generating list and the \(\partial_i t_j\)
+gives a finite algebraic extension.  It is already closed under
+derivatives.  For any element differentiate its minimal polynomial
+over \(\mathbb R(t)\) and solve for the derivative by separability.
+
+Use a field basis \(e_1=1,\ldots,e_s\) over \(\mathbb R(t)\).
+Multiplication by a coordinate or a coefficient of
+\eqref{operators:localL} has a rational matrix.  A partial derivative
+acts on coefficient columns by
+\[
+       B_i(t)+\sum_j C_{ij}(t)\partial_{t_j},
+\]
+where the first matrix differentiates the basis and the others
+multiply by \(\partial_i t_j\).  Clear all these matrices by one
+polynomial \(P\ne0\) of degree \(p\), obtaining numerators of degree
+at most \(b\).  For \(c>p+b+1\) integral take
+\[
+    V_l=P^{-l}\sum_{j=1}^s e_j\,\mathbb R[t]_{\le cl}.
+\]
+They are nested.  Multiplication raises \(l\) by at most one.  The
+derivative of a scalar coefficient has denominator \(P^{l+1}\)
+and numerator degree at most \(cl+p\).  Including the rational
+matrices costs at most one further power and \(b\) degrees, so a
+partial raises \(l\) by at most two.  Thus \(L_g\) raises it by at
+most five.  Since
+\(\dim V_l=s\binom{h+cl}{h}\), increments are \(O((1+l)^{h-1})\).
+
+Take the space of globally smooth functions whose restrictions lie
+in these \(B_U\) on all chosen charts.  It is stable under our operators
+and injects into the finite product of the fields over all charts.
+Let \(F_l\) be the preimage of the product of their \(V_l\).
+In particular, no formal field fraction with a pole is used as a
+state.  The quotients \(F_l/F_{l-1}\) inject into the product of the
+corresponding quotients.  Hence \(\dim F_l=O((1+l)^q)\) and the
+increments are \(O((1+l)^{q-1})\).  Since \(W_l\subset F_{5l}\)
+this proves the upper bound on words.  Replace \(F_0\) by the constants,
+then place the successive orthogonal differences on the ray and
+complexify.  Symmetry gives propagation at most \(5a\), and the
+polynomial core gives the full domain again.  Five consecutive empty
+layers would make the preceding finite space invariant and cyclic,
+which is impossible.  Thus deleting empty layers and closing gaps
+preserves the polynomial block bound.
+\end{proof}
+
+\section{Which costs can be attained separately?}
+
+At \(n=q\), uniformly bounded site dimensions can be split into
+scalar sites by a fixed dilation and bounded offsets.  Conversely, a
+scalar placement in \(q\) coordinates suffices for every pair
+\(n+\beta\ge q\) with the upper bound on \(m_s\) of
+Theorem~\ref{operators:cost}.  To see this, round the placement to
+distinct integer sites after a fixed dilation, translating the root
+to zero.  For \(n<q\) keep the first \(n-1\) coordinates and use
+\(\sum_{i=n}^q|k_i|\) as the last.  This map has bounded jumps and
+groups at most \(O((1+R)^{q-n})\) points at radius \(R\), by counting
+signs and compositions.  No states have been added.  For \(n>q\)
+include the original placement in a coordinate subspace.  Thus the
+general cost theorem leaves a genuine separate question about scalar
+attainment.  A dense matrix on one growing block need not split into
+bounded jumps.
+
+\begin{theorem}[Flat attainment]\label{operators:flat}
+On any closed connected flat \(d\)-manifold take a smooth embedding
+whose lift to a finite torus cover consists of trigonometric polynomials.
+This includes an embedding by a finite Laplace band.  With arbitrary
+separated site sets the feasible pairs are exactly
+\[
+                     n+\beta\ge d,\qquad n\ge1,\quad\beta\ge0 .
+\]
+At \(1\le n\le d\) equality can be attained together with
+\(E(R)\asymp R^2\).  The same conclusions hold for a free finite
+affine quotient of a torus with constant volume density and
+trigonometric-polynomial Laplace coefficients and embedding lifts.
+\end{theorem}
+
+\begin{proof}
+The first Bieberbach theorem \cite[Chs.~1--2]{opCharlap}
+gives a finite flat torus cover with finite
+affine deck group in the flat case.  In flat angular coordinates a
+finite spectral band lifts to a finite Fourier sum.  In either case
+identify the quotient Hilbert space with the invariant subspace on
+the cover.  In a Fourier basis the finite deck group acts by
+permuting frequencies and multiplying by phases.  On each frequency
+orbit the invariants have dimension zero or one, since one coefficient
+determines all others.  Choose a unit vector on each contributing
+orbit, including \(1\) on the zero orbit.  Their finite span is a core
+for the quotient Laplacian by averaging trigonometric approximants in
+\(H^2\).  Multiplication and the Laplacian couple orbits only when
+some representatives differ by one of finitely many displacements.
+
+Here is an explicit placement avoiding any choice of nearby consistent
+representatives.  On frequency space take a full-dimensional centrally
+symmetric polytope invariant under the finite linear action, for
+instance the convex hull of the orbits of a basis and its negatives.
+Subdivide its boundary barycentrically and cone from zero.  Define
+a homogeneous continuous piecewise linear map sending the barycenter
+of every \(j\)-face to \(e_{j+1}\).  It is invariant and invertible
+linear on each maximal cone, since each flag gives independent rays
+and their images form a basis.  It is globally Lipschitz, compares
+radii up to fixed factors, and sends only boundedly many integer
+points into each unit cube.  Indeed each inverse linear map gives a
+uniform diameter bound within its cone and there are finitely many
+cones.  Round down and separate occupants by a fixed dilation with
+distinct residues along the first axis.  Translating the root and
+scaling by \(a\) gives a scalar placement in dimension \(d\).
+All frequencies in the root ball of radius \(aR\) have size
+\(O(1+R)\), so the uniformly bounded cometric gives the quadratic
+energy bound by Fourier orthogonality.  The grouping above preserves
+comparability of radii.  The reverse bounds follow from
+Theorem~\ref{operators:cost} and \(q\ge d\).
+\end{proof}
+
+\begin{proposition}[A ray can work when a line cannot]\label{operators:ends}
+If \(d\ge2\), removing finitely many sites from the joint graph of
+nonzero off-diagonal blocks can leave at most one infinite component.
+In particular no representation occupies the whole two-sided lattice
+\(a\mathbb Z\), even with unrestricted finite blocks.
+\end{proposition}
+
+\begin{proof}
+The graph is connected by cyclicity and locally finite by packing.
+Suppose a finite deletion separates two infinite parts.  Project onto
+one union of remaining components by \(P\), with both rank and corank
+infinite.  Every site vector is smooth on \(M\), since iterating \(L\)
+preserves finite supports and elliptic regularity applies to all
+powers.  Thus \([P,M_{x_i}]\) has smooth finite-rank kernel, since
+only finitely many blocks meet the cut.  Write \(p(u,v)\) for the
+distribution kernel of \(P\).  All
+\((x_i(v)-x_i(u))p(u,v)\) are smooth, so \(p\) is smooth off the
+diagonal by separation.  Near a diagonal point use \(d\) of the
+coordinates as a chart, with differences \(t_j=v_j-u_j\).
+The smooth function \(t_1p\) vanishes on the hyperplane \(t_1=0\)
+off the diagonal, hence on that entire hyperplane by \(d\ge2\).
+Smooth division by \(t_1\) gives a smooth extension of the
+off-diagonal kernel.  The extensions glue by density to a smooth
+kernel \(S_0\).
+
+Now \(P-S_0\) commutes with the coordinate multipliers, since its
+commutator kernels are smooth and zero off the diagonal.  Its value
+on \(1\) is smooth because \(P\Omega\) is either \(0\) or \(\Omega\).
+On the dense polynomial orbit it is multiplication by that smooth
+function \(h\).  Since \(S_0\) is compact, \(M_{h^2-h}\) is compact.
+A nonzero continuous multiplier on a positive-dimensional manifold
+cannot be compact, by testing disjoint normalized indicators on an
+open set where its modulus is bounded below.  Thus \(h\) is identically
+zero or one by connectedness, contradicting infinite rank and corank.
+A bounded-jump graph occupying the full line has a finite cut across
+a sufficiently wide central interval, leaving infinite parts on both
+sides.  Local finiteness and connectedness ensure only finitely many
+components after the cut.
+\end{proof}
+
+In dimension one complex Fourier modes on a round circle do give a
+two-sided scalar line for the coordinate sine and cosine.  The
+proposition explains why a ray was essential in the universal
+construction for higher-dimensional sources.
+
+\section{Every total cost with the same first band}
+
+Let \(q_*(g)\) be the infimum of \(q(x)\) over all smooth embeddings
+by finite real tuples.  When finite it is a minimum since the values
+are integral.  The next family tests how much of this cost is intrinsic
+to the metric.
+
+\begin{theorem}[Analytic metrics with indistinguishable low data]
+\label{operators:shear}
+For each \(d\ge4\) the analytic metrics on the angular \(d\)-torus
+having Haar probability and the square torus's complete band and
+action through \(1\) realize all values
+\[
+                q_*(g)=d,d+1,d+2,\ldots,\infty .
+\]
+Thus even agreement of all simultaneous moments of a separating
+complete first band does not bound the cost of the whole system.
+\end{theorem}
+
+\begin{proof}
+Take \(t=\theta_4\), \(0<\rho<1/2\) and cometric
+\[
+  A=I+\rho(e_1v^T+ve_1^T),\qquad
+  v=e_2\cos\psi(t)+e_3\sin\psi(t).
+\]
+The determinant is \(1-\rho^2\), the minimum eigenvalue is
+\(1-\rho\), and the columns have zero divergence.  The Laplacian
+is \(-A_{ij}\partial_i\partial_j\), so the first coordinate sines
+and cosines retain eigenvalue one.  On their orthogonal complement
+after removing constants, comparison to the square metric gives
+energy at least \(2(1-\rho)>1\) per unit norm.
+
+Write \(I_l=L_g^l\operatorname{Scal}_g\).  Then
+\begin{equation}\label{operators:curvature}
+   I_l=(-\partial_t^2)^l\bigl(-C_\rho(\psi')^2\bigr),
+      \qquad C_\rho=\frac{\rho^2}{2(1-\rho^2)} .
+\end{equation}
+Indeed the metric is \(dt^2+h(t)\), with \(\det h\) constant.
+For transverse indices the nonzero connection coefficients up to
+symmetry are \(\Gamma^t_{ij}=-h'_{ij}/2\) and
+\(\Gamma^i_{tj}=S^i_j\), \(S=h^{-1}h'/2\).
+Their Ricci components are
+\(\operatorname{Ric}_{tt}=-(\operatorname{tr}S)'-\operatorname{tr}(S^2)\)
+and
+\(\operatorname{Ric}_{ij}=-(h S')_{ij}-(h S)_{ij}\operatorname{tr}S\)
+by substitution.  The trace of \(S\) vanishes.  On transverse space
+\(S=-A'h/2\) and \(A'\) has only the symmetric pair between \(e_1\)
+and \(w=-e_2\sin\psi+e_3\cos\psi\), of size \(\rho\psi'\).
+As \(h_{11}=1/(1-\rho^2)\), \(h_{ww}=1\), \(h_{1w}=0\), contraction
+gives \eqref{operators:curvature}.
+
+For every embedding these invariants belong locally to the algebras
+\(B_U\) above, by the metric inverse, connection, curvature and
+\eqref{operators:localL} formulas.  At finite \(q\) each such algebra
+has independence rank at most \(q\) by the finite field decomposition.
+Indeed multiply one nonzero relation polynomial from each field to
+obtain a relation in the algebra.  If \(s\) invariants are independent
+analytic functions of \(t\), they remain independent on any interval.
+Choose \(d-1\) embedding coordinates independent on a transverse slice.
+They range over an open set on each nearby slice.  Expanding a
+putative relation in these coordinates makes every coefficient vanish
+on a \(t\)-interval.  Consequently
+\[
+                      q(x)\ge d-1+s
+\]
+for every smooth embedding, including nonanalytic ones.
+
+For a prescribed \(k\ge0\) let \(z=\cos t\), set
+\[
+       u=\epsilon z+\sum_{j=1}^k e^{b_j z},\qquad
+       e^{i\psi}=\frac{1-u^2+2iu}{1+u^2},
+\]
+and choose positive rationally independent \(b_j\) below.  The first
+band embedding has \(q\le d+k\) since the field of trigonometric
+coordinates and these exponentials is closed under differentiation
+and contains \(A\).  The elements \(z,y_j=e^{b_jz}\) are independent.
+Any relation would expand in distinct real exponentials with
+polynomial coefficients.  Continue to the real line and divide by
+the fastest exponential as \(z\to+\infty\) to exclude it.
+
+In these independent variables put
+\[
+ \delta=\partial_z+\sum_j b_jy_j\partial_{y_j},\quad
+ T=-(1-z^2)\delta^2+z\delta,\quad
+ F=\frac{(1-z^2)(\delta u)^2}{(1+u^2)^2}.
+\]
+Then \(I_l=-4C_\rho T^l F\).  Evaluate the formal Jacobian of
+\((T^l F)_{0\le l\le k}\) at \(z_0=1/2,\ y=0\).  With
+\(T_0=-(1-z^2)\partial_z^2+z\partial_z\), its columns are
+\(\epsilon^2 h+O(\epsilon^4)\) and
+\(2\epsilon p(b_j)+O(\epsilon^3)\), where
+\begin{align*}
+ h_l&=(T_0^l(1-z^2))'(z_0),\\
+ p_l(b)&=e^{-bz_0}\bigl[T_0^l((1-z^2)b e^{bz})\bigr]_{z_0}.
+\end{align*}
+These expansions follow by keeping the constant and linear terms in
+\(y\).  On a coefficient of \(y_j\), \(\delta\) acts as
+\(\partial_z+b_j\).  The entries \(p_l\) have distinct degrees
+\(2l+1\) with leading coefficients \((-1)^l(1-z_0^2)^{l+1}\).
+Thus the vectors \(p(b)\), \(b>0\), span, and \(h_0\ne0\).
+Choose \(k\) of them completing \(h\) to a basis, each time avoiding
+the countable rational span of previous choices within an open set.
+For small nonzero \(\epsilon\) the Jacobian is invertible.  Its open
+image proves independence of the rational functions, hence of their
+substitutions by the independence of \(z,y\).  Taking \(s=k+1\)
+gives the desired equality.
+
+For the infinite case allow arbitrary real periodic \(u\) holomorphic
+in a fixed strip and continuous on its closure, with the supremum norm.
+For fixed \(l\) and degree bound \(b\), evaluate all \(N\) monomials
+of degree at most \(b\) in \(I_0,\ldots,I_l\) at \(N\) distinct fixed
+real points.  The determinant is real analytic in the jets of \(u\)
+through order \(2l+1\), which are continuous functionals by Cauchy's
+estimates.  It is nonzero for some jets.  At each point \(u=0\),
+\(u'>0\) allow arbitrary \(I_0<0\), and the coefficient of
+\(u^{(2j+1)}\) in \(I_j\), \(j\ge1\), is
+\(-8C_\rho(-1)^j u'\ne0\).  Thus all further values are free
+successively.  Evaluation on the open half-space \(I_0<0\) spans
+the polynomial dual, giving an invertible choice.  Trigonometric
+Hermite interpolation realizes arbitrary real jets, by polynomial
+interpolation in \(e^{it}\) followed by real part on the circle.
+The finite-dimensional jet map therefore has a continuous right
+inverse.  Each nonvanishing condition is open dense.  Baire's theorem
+over the countably many \(l,b\) gives all invariants independent.
+The lower bound for every embedding concludes the proof.
+\end{proof}
+
+If an array and its finite blocks are fixed before placement, the
+propagation graph of the entire list is also fixed. Apply
+Theorem~\ref{operators:placement} to this graph. This is the same
+geometric test as for a specified support of stochastic transitions.
+
+\section{A different requirement on a stationary realization}
+
+Return to one positive heat tick on a flat \(d\)-torus.  The
+observations include both real components of the coordinate characters
+and the unit.  Write \(\chi_p\) for the characters and
+\(K\chi_p=e^{-Q(p)}\chi_p\), where \(Q(p)=D(p,p)\) is the positive
+definite cometric including the tick.  Suppose every stationary word
+at strictly positive integer gaps agrees on a reversible atomic chain
+with step \(P\), probability \(\pi\) positive at every site, and
+bounded diagonal operators \(D_s\) for the signed character marks,
+\(s=0,\pm e_i\), with \(D_0=I\), \(D_{-s}=D_s^*\).
+
+There is a canonical isometry \(J:L^2(M)\to\ell^2(\pi)\) with
+\[
+               J1=1,\qquad P D_s J=J K M_{\chi_s}.
+\]
+Indeed the propagated products of the measured shifts reach nonzero
+multiples of every character. Lemma~\ref{words:strict} applies after
+complexification. It identifies the full reached space without
+identifying simultaneous products on sites.
+
+The extra condition studied now is compactness of
+\begin{equation}\label{operators:compact}
+           D_s J-J M_{\chi_s}:L^2(M)\longrightarrow\ell^2(\pi)
+\end{equation}
+for each \(s\). These errors are killed by \(P\) already. For the
+complete first cutoff on the square torus the character marks are
+exactly \(J\chi_s\), since their site representatives lie in the
+prescribed eigenspace and one application of \(P\) identifies
+the two vectors there.
+Theorem~\ref{words:defect} shows that some real coordinate error
+must fail \eqref{words:lorentz} at \(k=d\), since the sine
+coordinates have independent gradients at the origin.
+If they vanished, the joint moments of the diagonal marks at the
+unit would be the Haar moments of all the phases, impossible for a
+countable measure by polynomial density on the compact range.  In
+the full local representation, by contrast, the coordinate matrices
+are allowed to mix sites.  Compactness here is a constraint on a
+particular isometry into an atomic space with diagonal marks.
+
+\begin{theorem}[Compact multiplication errors]\label{operators:kf}
+Under \eqref{operators:compact} the support graph satisfies
+\[
+       \sup_x |B(x,(2d+2)t)|\ \ge\
+        (t+1)(2t^2+1)^d\,\#\{v\in\mathbb Z^d:|v|_1\le t\}
+        \qquad(t\ge1\text{ integral}).
+\]
+Consequently a separated bounded-jump realization requires
+\(n\ge3d+1\), in particular \(n\ge13\) for \(d=4\).
+\end{theorem}
+
+We first prove the algebraic fact that makes it possible to count
+different endpoints as well as lengths and intermediate displacements.
+On unrestricted complex sequences indexed by \(p\in\mathbb Z^d\) use
+the operations
+\[
+ U(p)=e^{-Q(p)},\qquad X^w(p)=e^{2D(p,w)},\qquad
+ (T_v h)(p)=h(p-v).
+\]
+Here \(U,X^w\) denote multiplication.  Negative powers are used
+only on sequences.  Say that a family of rows has a uniform relation
+in directions \(I\subseteq\{1,\ldots,d\}\) if for some integer \(R\)
+each row \(h\) satisfies a nontrivial linear relation among
+\[
+     U^u X^w T_v h,\qquad |u|,|w|_\infty,|v|_\infty\le R,\quad
+                         \operatorname{supp}v\subseteq I .
+\]
+Coefficients may depend on the row.
+
+\begin{lemma}[Removing shifts]\label{operators:shifts}
+If \(Uh\) is a combination of uniformly boundedly many rows of the
+family for every row \(h\), a uniform relation in any directions
+implies one with \(I=\varnothing\).
+\end{lemma}
+
+\begin{proof}
+Suppose a minimal set \(I\) allowing a uniform relation is nonempty.
+Take \(i\in I\), \(I'=I\setminus\{i\}\), and fix a bound \(R\ge1\)
+for \(I\).  For each \(m\) choose a row \(h_m\) with no relation of
+bound \(m\) for \(I'\).  Take their class \(h\) in the ultrapower
+of the sequence space along a nonprincipal ultrafilter on the positive
+integers, over the corresponding ultrapower field \(\mathbb F\) of
+\(\mathbb C\).  Equivalently, sequences are identified when they agree
+on a set in the ultrafilter.  Nonzero scalar classes have inverses by
+coordinatewise inversion there.  The vector \(h\) has no finite
+\(I'\)-relation over \(\mathbb F\).  For each fixed positive integer
+\(B\) we have
+\begin{equation}\label{operators:rowcomb}
+            U^B h=\sum_{\nu=1}^{N_B} c_\nu y_\nu ,
+                       \qquad c_\nu\in\mathbb F ,
+\end{equation}
+with \(N_B\) finite, by iterating the uniform row bound and padding
+with zero coefficients.  Both \(h\) and each \(y_\nu\) have an
+\(I\)-relation of bound \(R\), since one nonzero coefficient can
+be normalized to one on a set in the ultrafilter.
+
+\emph{Coefficient rings with a shift.}
+Let \(\mathcal R\) be the formal algebra over \(\mathbb F\) with
+monomials \(U^u X^w T_v\), \(\operatorname{supp}v\subseteq I'\).
+The \(X_j=X^{e_j}\) and \(U\) commute, the shifts commute, and
+\[
+       T_j X_l T_j^{-1}=e^{-2D(e_j,e_l)}X_l,\qquad
+       T_j U T_j^{-1}=e^{-Q(e_j)}X_j U,\quad T_j=T_{e_j}.
+\]
+These rules give its action on sequences.  The algebra is an iterated
+skew Laurent ring with invertible substitutions, hence a domain by
+leading coefficients.  Write \(\mathcal R_0\) for the algebra omitting
+\(U\).  Both have common left and right multiples for every pair of
+nonzero elements.  Indeed multiply the span of the box of exponents
+\(|u|,|v|_\infty\le m,\ |w|_\infty\le m^2\) by either element on the
+same side.  Both images have the original dimension and fit in a box
+enlarged by \(O(1)\) in \(u,v\) and \(O(m+1)\) in \(w\), of dimension
+ratio tending to one.  They intersect nontrivially.  The same proof
+omits \(u\).
+
+Use the Ore fraction theorem \cite{opOre} for domains with these common multiples,
+giving division rings \(D_0,D_1\) of \(\mathcal R_0,\mathcal R\).
+In this proof the symbols \(D_0,D_1\) are local to the algebraic
+argument and do not denote mark operators.
+Conjugation by \(U\) gives an automorphism \(\tau\) of \(D_0\) fixing
+the \(X_l\) and sending \(T_j\) to \(e^{Q(e_j)}X_j^{-1}T_j\).
+Thus \(D_1\) embeds in the series division ring
+\(\widehat D=D_0((U^{-1};\tau))\), whose series have exponents bounded
+above and multiply by \(Ua=\tau(a)U\).  Inversion follows by factoring
+the leading term and using the formal geometric series.
+Let \(d_X\) on \(D_0\) be highest \(X_i\)-degree, extended to fractions
+by subtraction, with zero assigned \(-\infty\).  It is additive on
+products by the leading coefficient rule and bounded on sums by the
+maximum.  Since \(i\notin I'\), \(\tau\) preserves it.  Conjugation
+by \(T_i\) extends to an automorphism \(\sigma\) of these series.
+It preserves \(d_X\) on \(D_0\), and for any integer \(j\),
+\begin{equation}\label{operators:degree}
+    \sigma^j(aU^r)=a' U^r,\qquad
+             d_X(a')=d_X(a)+jr ,
+\end{equation}
+since \(\sigma^j(U)\) is a nonzero scalar times \(X_i^jU\).
+
+Localize the ultrapower module \(\mathcal M\) to the left
+\(D_1\)-space \(D_1\otimes_{\mathcal R}\mathcal M\).  Its vector
+\(h\) survives.  Indeed \(D_1\) as a right module is the directed
+union of \(a^{-1}\mathcal R\), \(a\ne0\), by common left multiples.
+A vector becomes zero exactly when some such \(a\) kills it, since
+any tensor equality uses finitely many relations.  This is excluded
+by the \(I'\)-independence.
+The shift \(T_i\) induces an invertible semilinear transformation
+\(T(c\otimes y)=\sigma(c)\otimes T_i y\).
+Each specified vector in \eqref{operators:rowcomb}, including \(h\),
+has a relation
+\begin{equation}\label{operators:rec}
+       \sum_{j,u} a_{ju}U^u T^j y=0,\qquad
+       a_{ju}\in\mathcal R_0,\quad |j|,|u|\le R ,
+\end{equation}
+with \(|d_X(a_{ju})|\le R\) for nonzero coefficients.
+Grouping by \(j\) gives invertible extreme coefficients in \(D_1\).
+Thus the joint span of all their two-sided iterates under \(T\) is
+finite-dimensional over \(D_1\).
+
+\emph{A series representation detecting \(h\).}
+In the cyclic space of \(h\) take the first dependence
+\(\sum_{j=0}^k a_j T^j h=0\) with \(a_j\in D_1\) and
+\(a_0a_k\ne0\), possible by invertibility and \(h\ne0\).
+Write \(d_U\) for highest \(U\)-degree.  Choose a rational
+\(s=p/m\) in lowest terms, \(m>0\), for which
+\(\max_j(d_U(a_j)+js)\) is attained at least twice.  Such a
+breakpoint exists by varying \(s\) from negative to positive infinity.
+Consider the space of sequences
+\[
+  \mathcal E_s=\{(Y_n)_{n\in\mathbb Z}:Y_n\in\widehat D,\
+              \sup_n(d_U(Y_n)-sn)<\infty\}.
+\]
+This is a left \(D_1\)-space with an invertible \(\sigma\)-semilinear
+shift \((\Sigma Y)_n=\sigma(Y_{n+1})\).  A level
+\(t\in m^{-1}\mathbb Z\) consists of the coefficients
+\(Y_{n,t}\in D_0\) of \(U^{t+sn}\) on the progression
+\(K_t=\{n:t+sn\in\mathbb Z\}\) of step \(m\).
+
+Every nonzero finite Laurent expression \(\sum b_j\Sigma^j\) over
+\(D_1\) acts surjectively on \(\mathcal E_s\).  Moreover it has
+nonzero kernel if \(H=\max_j(d_U(b_j)+js)\) has multiple maximizers.
+Indeed solve for input levels in descending steps of \(1/m\), starting
+with zeros above the required top.  At output level \(t+H\) the new
+unknowns are exactly \(Y_{n+j,t}\) for maximizing \(j\), with
+\(n\in K_{t+H}\).  Their coefficients act by invertible additive maps
+of \(D_0\) from \(\sigma^j\), the twist by \(\tau^{d_U(b_j)}\), and
+left multiplication by a nonzero leading coefficient.  All other
+terms use already fixed higher levels, finitely many at each entry.
+The maximizing indices carry \(K_{t+H}\) to \(K_t\) by translation.
+With a single maximizer solve separately at each index.  Otherwise
+prescribe any consecutive block of
+\((j_{\max}-j_{\min})/m\) unknowns on the progression and solve both
+ways by the two extremes.  In the homogeneous case a nonzero initial
+block at top input level zero gives a nonzero solution.  The level
+bound holds by construction, with no analytic convergence required.
+
+Send \(h\) to such a nonzero solution for its first dependence and
+extend on its cyclic basis by \(\Sigma\).  This intertwining map extends
+to the finite joint span.  For each additional generator use its first
+dependence modulo the existing invariant subspace.  Its lifted relation
+has prescribed right side there, so surjectivity solves the required
+inhomogeneous equation.  The shorter iterates form a basis modulo
+that subspace.  Invertibility gives the inverse-shift identity too.
+Denote this linear map by \(\Phi\).
+
+\emph{An incompatible degree bound.}
+Every nonzero image \(Y=\Phi(y)\) from \eqref{operators:rec} must
+have multiple maximizers of \(H=\max_{a_{ju}\ne0}(u+js)\), since
+a single invertible term cannot annihilate its highest level.
+Applying this to \(h\) gives \(|s|\le2R\).  Put
+\[
+       W_Y(n,t)=d_X(Y_{n,t})+tn+\tfrac12 s n^2,\qquad
+       C_0=R+R^3,\qquad C=2C_0+1 .
+\]
+At output index \(n\in K_{t+H}\) and level \(t+H\), the term
+\((j,u)\) uses \(t'=t+H-u-js\ge t\).
+By \eqref{operators:degree} its degree after adding the same
+\(tn+sn^2/2\) for every term is
+\[
+      W_Y(n+j,t')+d_X(a_{ju})+\tfrac12 s j^2-(t'-t)n .
+\]
+The two constant corrections together have absolute value at most
+\(C_0\).  A strictly largest degree cannot cancel.
+Taking the largest maximizing \(j\) and solving forward therefore gives
+\[
+          W_Y(n,t)\le C n+C_{Y,t}\qquad(n\in K_t,\ n\ge0).
+\]
+In detail, the new value is at most \(2C_0\) above the maximum of
+earlier values at that level and finitely many higher-level values
+when \(n\ge0\).  At the top level the earlier indices are at least
+one step behind, absorbed by \(C>2C_0\).  Descending through levels,
+higher-level indices differ by at most \(2R\), absorbed by increasing
+the intercept by \(2CR+2C_0\) over the finitely many relevant
+intercepts.  Enlarge it for the finite starting segment if necessary.
+
+At the highest nonzero level \(t_0\) take instead the least maximizing
+\(j\).  Starting from a nonzero coefficient, a later one has normalized
+degree at least the previous degree minus \(2C_0\).  No higher level
+enters, so this also holds for negative indices.  Iteration gives
+\(W_Y(n,t_0)\ge -Cn-C'_Y\) for arbitrarily large positive \(n\).
+
+Now use \(B=2C+1\) in \eqref{operators:rowcomb}.  The constants
+\(C_0,C\) depend only on \(R\).  The finite right side under \(\Phi\)
+has the upper bound of slope \(C\) at every level.  For
+\(Y=\Phi(h)\ne0\), the left side satisfies
+\[
+      W_{U^B Y}(n,t_0+B)=W_Y(n,t_0)+Bn
+\]
+since \(\tau\) preserves \(d_X\).  Its lower bound along an unbounded
+sequence has slope \(B-C>C\), a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{operators:kf}]
+If the degree has infinite supremum the bound holds immediately.
+Otherwise take the Fourier rows \(h_x=J^*\delta_x\), with
+\(\delta_x\) the normalized indicator of the site \(x\).  By the
+adjoint intertwining identity,
+\[
+          M_{\chi_s} K h_x=J^*D_s P\delta_x .
+\]
+Thus each letter sends a row into the span of neighboring rows and
+itself.  The zero letter is multiplication by \(U\) in Fourier
+coordinates, as required for Lemma~\ref{operators:shifts}.
+
+We rule out a uniform relation with no shifts.  Put \(u_p=J\chi_p\)
+and normalize the diagonal entries of \(D_s\) to modulus one,
+using \(1\) at zeros, to get the unitary \(Z_s\).  Then
+\[
+ \|Z_s u_p-u_{p+s}\|
+ \le 2\|D_s u_p-u_{p+s}\|+\|D_s^*u_{p+s}-u_p\|\longrightarrow0
+\]
+as \(|p|\to\infty\), by compactness on orthonormal sequences.
+The inequality follows pointwise by writing \(D_s=r Z_s\) and using
+\((r+1)|r-1|=|r^2-1|\) to estimate \(|r-1||u_p|\) by the sum
+of the two pointwise defects.  For any fixed finite set of offsets
+\(A\), telescoping along lattice paths therefore gives
+\[
+             \sum_{v\in A}\| Z^v u_p-u_{p+v}\|^2\longrightarrow0,
+       \qquad Z^v=\prod_i Z_{e_i}^{v_i}.
+\]
+If a row misses some frequency in \(p+A\), its site contributes at
+least \(\pi_x|u_p(x)|^2\) to this sum, since \(h_x(k)=0\) exactly
+when \(u_k(x)=0\).  These weights sum to one.  Hence for large
+\(|p|\) one row contains all frequencies of \(p+A\) in its support.
+
+Fix a proposed bound \(R\) and list the \(b\) monomials \(U^u X^w\)
+in that bound.  Choose an integer direction \(v_*\) with
+\(D(v_*,w)\) distinct for distinct listed \(w\), avoiding finitely
+many hyperplanes, for example by a vector of successive powers.
+Evaluate at \((m+l)v_*\), \(0\le l<b\).  Up to nonzero row factors
+the entries are
+\[
+     \exp\bigl(-uQ(v_*)l^2+2D(v_*,w)l\bigr)\,z^{ul},
+                   \qquad z=e^{-2mQ(v_*)}.
+\]
+The least power of \(z\) in the Laurent determinant assigns the
+smallest consecutive \(l\)'s to the largest \(u\), then successively
+to smaller \(u\), by swapping inversions.  Within each equal-\(u\)
+block its coefficient is a Vandermonde determinant in the distinct
+\(\exp(2D(v_*,w))\) times nonzero factors.  Thus the determinant
+is nonzero for all large \(m\).  Choose one row containing this
+translated pattern.  Multiplying the columns by its nonzero entries
+preserves invertibility.  This rules out any uniform relation without
+shifts.
+
+By Lemma~\ref{operators:shifts}, for any finite list of distinct
+triples \((u,w,v)\) one row has all \(U^u X^w T_v h_x\) independent.
+We now produce the triples by positive-time words.  For \(N\) letters
+\(M_{\chi_s} K\) in order of application let \(v\) be the final
+displacement and \(S\) the sum of all pre-letter displacements.
+The product acts on a row as a nonzero constant times
+\[
+                    U^N X^{Nv-S}T_v .
+\]
+Indeed the starting frequency for output \(p\) is \(p-v\), and the
+sum of the \(N\) quadratic energies evaluated along the path gives
+this expression on expansion.
+
+Use \(2t\) successive slots for each coordinate, pairing positions
+from opposite ends of its block.  Within each pair take opposite
+unit steps in either order or two blanks.  Each block returns to zero
+and its displacement sum ranges over the signed sums of
+\(1,3,\ldots,2t-1\) with coefficients \(0,\pm1\).  They fill
+\([-t^2,t^2]\cap\mathbb Z\) by induction, since translating the
+preceding interval by \(0,\pm(2t-1)\) leaves no integer gaps.
+Next use between zero and \(t\) blanks to vary \(N\).  Finally append
+one fixed length-\(t\) path for each chosen endpoint \(|v|_1\le t\),
+padding with blanks.  Its displacement sum depends only on \(v,t\),
+so at each fixed length and endpoint the loop choices still give
+\((2t^2+1)^d\) distinct values of \(Nv-S\).  All triples are distinct
+and their lengths are at most \((2d+2)t\).  Their independent vectors
+from the chosen row lie in the span of rows in this common ball,
+proving the count.  Its order is \(t^{3d+1}\), so packing gives the
+dimension bound.
+\end{proof}
+
+The count separates three contributions. At radius \(t\) there are
+order \(t^d\) endpoints, order \(t^{2d}\) sums of displacements at
+each endpoint and order \(t\) lengths. For the square four-torus
+they give \(4+8+1=13\). Chapter~\ref{ch:compact} uses the same three
+variables as addresses in a construction. Two more coordinates
+suffice to implement the local step while controlling the singular
+values of the multiplication errors.

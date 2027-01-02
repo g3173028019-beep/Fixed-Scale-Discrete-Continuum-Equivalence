@@ -15,6 +15,12 @@
 - **从局部恢复整体。** 在二元热观测模型中，两幅分布函数图像只要有一段开弧在局部 C¹ 微分同胚下重合，便能恢复同一完整平稳概率律，至多交换两个符号。[局部反演](dcet-dynamics-20270101/arc.md)
 - **四维还是五维？** 对标准平坦四环面的首个完整谱带，在规定的共同时间区间和谱条件下，有向实现最低需要四维，满足细致平衡则最低需要五维。[精确构造](dcet-dynamics-20270101/construction.md) · [逼近可逆性的代价](dcet-dynamics-20270101/construction2.md)
 
+## 补充专著 · DCET 3.0 修订版
+
+[**《固定间距下的离散—连续等价》英文版**](dcet3-revised/DCET-3.0-revised.pdf) 共 564 页、60 章。全书以同一个四维环面为例，解释为什么改变允许的观测就会改变实现所需的最低维数。Roth 与 Roth 提出的区间映射问题见[定理 59.7](dcet3-revised/DCET-3.0-revised.pdf#page=547)。
+
+[阅读指南](dcet3-revised/README.md) · [数学索引](dcet3-revised/INDEX.md) · [参考文献](dcet3-revised/BIBLIOGRAPHY.md) · [PDF 和 LaTeX 源码](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/v3.0-revised-supplement)
+
 ## 分形、预测与离散维数 · 2026 年 12 月 31 日
 
 **[5 页综合短稿](dcet-fractals-chaos/synthesis.pdf)** · [187 页证明集](dcet-fractals-chaos/proofs.pdf) · [51 章索引](dcet-fractals-chaos/README.md) · [下载本期合集](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/fractals-2026-12-31)

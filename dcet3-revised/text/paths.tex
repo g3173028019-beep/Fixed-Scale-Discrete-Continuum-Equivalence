@@ -1,0 +1,116 @@
+\chapter{Branching at a fixed spacing}\label{ch:paths}
+
+On the square four-torus the unit geodesic flow needs only
+\(O_\epsilon((1+T)^3)\) orbit segments to describe motion up to
+time \(T\) at fixed accuracy. Indeed the four coordinate pairs
+detect the four velocity components up to sign, and the unit sphere
+leaves three free parameters in Theorem~\ref{flow:main}. The flow
+has zero topological entropy. Yet every local reversible realization
+of the heat words for those same pairs admits exponentially many
+distinct mark histories.
+
+These counts concern different maps. The geodesic flow transports
+one initial state. The shift deletes a symbol from a sequence of
+successive choices. Although the separated sites themselves form
+a countable set of Hausdorff dimension zero, the set of histories
+can contain a copy of a full shift. We first count possible
+histories, then ask how much entropy a sampled trajectory sees.
+
+A useful starting point is the branching result in
+\cite[Ch.~2]{dcetF}. We derive it from the same column isometry
+that controlled the dimension of the placement.
+
+\section{Branching at fixed sites}
+
+Fix a listed step $K=K_t$ and a reversible realization $P$. Retain
+positive-mass sites only. Write $G=(g_1,\ldots,g_b)$ for the marks
+corresponding to orthonormal real eigenfunctions $1,f_1,\ldots,f_b$
+with the constant omitted from the vector. Assume the full words
+with arbitrary positive powers of this step in each gap. The following
+argument works for any such eigenletters in the measured linear span.
+
+\begin{theorem}[Branching and return]\label{histories:branches}
+At every site $x$, the marks of its possible successors affinely span
+$\mathbb R^b$. In a placement of spacing $a$ and jump bound $Ja$ in
+$\mathbb R^n$, the support of the one-sided stationary mark process
+contains a subsystem of the $2k$-fold shift conjugate to a full shift
+on $M_k^2$ letters, where
+\[
+ M_k\ \ge\ (b+1)^k(1+2Jk)^{-n}.
+\]
+The supremum of the entropies of compact shift-invariant subsystems
+using finitely many sites is at least $\log(b+1)$ per tick.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{words:strict} a unital isometry $U$ on the
+reached space intertwines the propagated multipliers. Put $w_x=U^*(\mathbf1_{\{x\}}/\pi_x)$.
+For a measured affine combination $f=c_0+\sum c_i f_i$ write
+$\widehat f=c_0+\sum c_i g_i$. Taking
+the row at $x$ of $PM_{\widehat f}U=UKM_f$ gives
+\[
+             \sum_y P(x,y)\widehat f(y)w_y=fKw_x .
+\]
+The smooth function $Kw_x$ has integral one. If $\widehat f$ vanishes
+on all successors, $f$ vanishes on an open set. Polynomials in $L$
+isolate each of its energy components on that set. Elliptic unique
+continuation on connected $M$ applies to each Laplace
+eigenfunction~\cite{finAronszajn} and gives $f=0$. This proves the
+affine span.
+
+Choose $b+1$ differently marked successors at every step, starting
+at $x$. Distinct paths in this tree give distinct length-$k$ words
+of successor marks. Packing radius-$a/2$ balls bounds the number of
+end sites by $(1+2Jk)^n$. Keep a largest class with one end site.
+The interiors distinguish the choices since both ends are fixed.
+Go out on any retained path and return on the reverse of any retained
+path. Detailed balance permits all returns. Concatenating the loops
+gives the claimed conjugacy by continuity and compactness. Every
+finite prefix has positive stationary probability. Adjoin the $2k$
+phases to get a shift-invariant compact set. Its entropy is at least
+$k^{-1}\log M_k$ by counting the loop words. Let $k$ grow.
+\end{proof}
+
+In the first-disagreement metric $q^j$, $0<q<1$, with indices starting
+at zero, each such loop code has dimension
+$\log M_k/(k|\log q|)$. The coding changes the block distance with
+ratio $q^{2k}$ by a bounded factor, and the uniform product measure
+assigns every depth-$l$ block cylinder mass $M_k^{-2l}$. These cylinders
+give both the covering upper bound and the ball-mass lower bound.
+The first band of the square four-torus gives $b=8$, hence at least
+$\log 9$ nats per tick in the entropy supremum. The choice of $q$ is
+extra information. The dynamics of the linear heat operator itself
+has zero entropy on any compact forward-invariant set in $L^2$,
+since a single initial net controls all iterates by contractivity.
+
+There is a related conclusion about a \emph{sampled} path. Suppose
+a centered unit eigenletter satisfies $Kf=rf$, $0<r<1$, and its
+transported mark is $g=Uf$. This last assumption holds for
+the isometrically transported band. For the threshold
+$Y_j=\mathbf1_{\{g(X_j)>0\}}$ put $C_t=\langle f^2,Kf^2\rangle$.
+Then
+\begin{equation}\label{histories:threshold}
+                 h(Y)\ \ge\ \frac{(1-r^2)r^2}{2C_t}.
+\end{equation}
+Indeed $Pg=rg$. The four-letter word with unit gaps gives
+$\langle g^2,Pg^2\rangle=C_t$ by reversibility, canceling $r^2$.
+Jensen gives $r^2g^2\le Pg^2$, so $\mathbb E g^4\le C_t/r^2$
+and $\mathbb E|g|\ge r/\sqrt{C_t}$ by interpolation. Put
+$v=\mathbf1_{\{g>0\}}$. Conditioning also on the last site and using
+binary entropy $H_{\rm bin}(p)\ge2p(1-p)$ yields
+\[
+ h(Y)\ge\mathbb E H_{\rm bin}(Pv)
+ \ge 2\langle v,(I-P^2)v\rangle
+ \ge 2(1-r^2)\langle v,g\rangle^2 .
+\]
+Here $\langle v,g\rangle=\mathbb E|g|/2$. An ergodic threshold law
+has almost sure local dimension $h(Y)/|\log q|$ in that metric by
+the Shannon--McMillan--Breiman theorem~\cite{invBreiman}. Its law can depend on the
+realization. A deterministic stationary transition is already excluded
+by $\sum_x\pi_x\operatorname{Var}_{P(x,\cdot)}g=1-r^2>0$.
+
+Thresholding is a factor of the mark process. Thus
+\eqref{histories:threshold} bounds the entropy of the latter from
+below, even as the underlying sites vary. The local span argument
+requires at least nine distinct marks for the four-torus. Requiring
+the entire first band to be transported isometrically raises this
+minimum to forty-two.

@@ -1,0 +1,778 @@
+\chapter{Orthogonal grids from the angular spectrum}\label{ch:grids}
+
+Theorem~\ref{selectors:lower} gives lower bounds on the placement
+dimension. To attain them we need to control two kinds
+of multiplicity. A single energy may have many exponents, and a
+single exponent may carry a space of functions. We construct a real
+orthonormal basis in which multiplication moves only a bounded
+distance. Orthogonality will permit both directed and reversible
+realizations.
+
+Use the angular chart and the hypotheses of
+Chapters~\ref{ch:actions} and~\ref{ch:shifts}, with \(s\ge1\).
+In particular, we work
+on the reached finite spectral sums on the analytic cover, with the
+finite isometry invariance there. These sums admit the short
+preparations of Theorem~\ref{regular:prepare}. Write \(s\) for the number
+of angles and \(a=d-s\) for the number of transverse variables in this
+chapter. In the notation of Chapter~\ref{ch:shifts},
+\[
+ q(y)=y^t S y,\qquad Q(x)=q(x-c)-q(c),\qquad
+ c\in\mathbb Q^s,\qquad \ker S\cap\mathbb Q^s=\{0\}.
+\]
+Take a finite real alphabet containing the original marks and
+gradient multipliers with \(s\) independent top exponents. Denote by
+\(G=G^\pm\) the finite rational group of the shift construction,
+including negation by Corollary~\ref{shifts:reversal}.
+Use a \(G\)-invariant Euclidean norm and the
+orbit distance
+\[
+ d_G(y,y')=\min_{A\in G}|y-Ay'|.
+\]
+The group acts on \emph{centered} exponents \(y=x-c\). All lattice
+estimates below take place in the original \(s\) coordinates, even
+when the projection modulo \(\ker S\) of the lattice is dense in
+some directions.
+
+\begin{theorem}[Orthogonal placement]\label{grids:theorem}
+There is a real orthonormal reached eigenbasis on a \(d\)-dimensional
+integer grid in the sense of Definition~\ref{implementation:grid},
+with uniformly bounded occupancy and uniformly bounded displacement
+on the nonzero entries of every measured multiplication, in each of
+the following cases.
+\begin{enumerate}
+\item \(s=d\le 4\).
+\item \(s=d-1\le 3\), with \(s\ge 1\).
+\item \(s=d\) in any dimension if \(q\) has no nonzero rational
+null vector, or if its positive index is at most one.
+\item \(s=d=5\) if every pair \(b,b'\) in the finite exceptional
+list of~\ref{shifts:separation} with independent \(Sb,Sb'\) has
+nondegenerate Gram matrix for \(S\).
+\end{enumerate}
+The grid can be centered at the constant so that the vectors of
+energy \(\lambda\) have coordinates \(O(1+\sqrt\lambda)\).
+\end{theorem}
+
+The cases \(s=4\) and \(s=3\) in dimension four thus have the same
+conclusion. Their last coordinates have different sources. In the
+three-angle case we count orders of vanishing in a transverse
+variable. In the four-angle case we will put a single height on the
+parts of a joint eigenspace where the number of local tests is
+potentially unbounded.
+
+\section{Keeping a joint eigenspace through a collision}
+
+Let \(\mathbf p=(Q,p_2,\ldots,p_t)\) be the finite polynomial list
+of~\ref{shifts:separation}, with the commuting real symmetric
+differential operators of Theorem~\ref{shifts:operators}.
+Write \(J_\alpha\)
+for an actual real joint eigenspace, \(P_\alpha\) for its projection,
+and \(\lambda=\alpha_1\). We allow a zero space for an unattained
+tuple. Put
+\[
+ \mathcal M_\alpha=\{m\in\mathbb Z^s:\mathbf p(m)=\alpha\}.
+\]
+Every nonzero vector of the complexified space has a top exponent
+\(m\in\mathcal M_\alpha\), by the scalar triangular diagonals. We call
+such an \(m\) attained. On finite spectral sums each joint projection
+can be evaluated by polynomial interpolation on their joint spectra.
+Consequently it cannot raise the top order. Projection to the tuple
+of the top exponent preserves its entire coefficient. In particular
+the tuple in this last assertion is attained.
+
+Recall the eigenseries \(F_x\), inverse rows \(\ell_m\), positive
+loss monoid \(\mathcal D\) and ordering direction \(\xi\) of
+Chapter~\ref{ch:shifts}. The perturbation \(m+\epsilon\nu\)
+of Lemma~\ref{shifts:windows}
+separates the diagonal energies over the Laurent series field. In
+monomial coordinates always remove the common \(z^{\epsilon\nu}\).
+Use analytic coefficient germs at a regular transverse position
+\(u_0\), or complex numbers if \(a=0\). One can choose the same
+\(u_0\) throughout. The finitely many generating denominators can be
+taken to be units there. The row and column calculations use
+arithmetic and differentiation of these fixed data, hence have
+meromorphic coefficients on a common box before evaluation. Any
+further countably many nonzero denominators can be avoided there
+by the Baire theorem.
+
+A lift of \(\psi\in J_\alpha^{\mathbb C}\) will mean a family of
+Laurent series \(w_m(\epsilon)\) with these germ coefficients such
+that
+\begin{equation}\label{grids:expansion}
+ \Psi(\epsilon)=
+ \sum_{m\in\mathcal M_\alpha} F_{m+\epsilon\nu}w_m(\epsilon)
+\end{equation}
+has no negative powers of \(\epsilon\) in any monomial coefficient
+and specializes at zero to the expansion of \(\psi\). Require the
+indices of the nonzero \(w_m\) to lie in a finite union of translates
+of \(-\mathcal D\). Enlarge \(\mathcal D\) once to include the losses in all fixed
+operators as in Chapter~\ref{ch:shifts}. This support condition gives
+finite computations above any fixed \(\xi\)-order. It allows infinite
+series at an exceptional numerical energy.
+
+\begin{lemma}[Finite perturbation data]\label{grids:lifts}
+Every \(\psi\) has a lift, linear in \(\psi\) if desired. Let \(B\)
+be the uniform bound of~\ref{shifts:bounds} for the columns and inverse
+rows. Every lift has \(w_m\) of order at least \(-B\), and in any
+lift one may set all powers above \(B\) to zero. From such a lift
+one obtains a lift of \(P_\beta M_f\psi\) by taking
+\begin{equation}\label{grids:transfer}
+ w'_n=
+ \sum_{\substack{m\in\mathcal M_\alpha\\ n-m\in\Omega_f}}
+ A_{f,n-m}(m+\epsilon\nu)\,w_m ,
+ \qquad n\in\mathcal M_\beta .
+\end{equation}
+The output may again be truncated to the powers from \(-B\)
+through \(B\).
+\end{lemma}
+
+\begin{proof}
+Regard the monomial expansion of \(\psi\) as constant in \(\epsilon\).
+Apply the inverse rows and retain just the indices in
+\(\mathcal M_\alpha\). After applying the columns this is the cluster
+projection of Lemma~\ref{shifts:windows} on every finite upper window. In
+fact the retained indices are exactly the perturbed diagonal entries
+whose \emph{unperturbed} tuple is \(\alpha\). The cluster projection
+is regular at zero and specializes on the truncated joint eigenvector
+to the identity. The assertion on a fixed monomial is unchanged on
+extending the window downward, since none of the discarded terms
+can rise. This proves existence with the stated support and linearity.
+
+For any lift we have \(w_m=\ell_m\Psi\). Regularity of \(\Psi\)
+and the row bound give the lower order bound. Conversely a term of
+order \(>B\) in a \(w_m\) contributes only positive powers in every
+monomial of~\eqref{grids:expansion}, by the column bound. This proves
+the truncation claim.
+
+Now use the truncated input as a complete lift, with the omitted
+terms set to zero. Multiplication by \(f\) preserves regularity.
+Its coordinates in the perturbed basis are given by the finite
+shift formula~\eqref{shifts:scattering} of
+Lemma~\ref{shifts:finiteness}. Retaining the indicated output
+indices gives~\eqref{grids:transfer}. Take the upper windows
+on the finite union of shifted supports, including all preimages
+needed before multiplication. The same cluster projection is regular
+there. Its specialization on the finite spectral sum \(f\psi\)
+is \(P_\beta f\psi\), by decomposing the sum into its true joint
+eigenvectors. Thus the new monomial expansion is regular. The inverse
+row bound applies to the \emph{sum} in~\eqref{grids:transfer}, even
+when individual summands have poles of higher order. Truncation of
+this output is now justified.
+\end{proof}
+
+There are two consequences worth separating. First, a word with
+projections to specified joint tuples acts on lifts by successive
+linear maps between tuples of \(2B+1\) germs per index. Each map has
+only the shifts in its own alphabet. If we retain all powers instead,
+the same projection rule holds by the proof. Second, a nonzero action
+of the whole word entails one path of indices matching \emph{all}
+its projected tuples. Indeed a nonzero specialized output has a
+nonzero contributing coefficient, and the finite sum for that
+coefficient traces back to at least one such path. A chain of
+separately nonzero blocks need not have nonzero product.
+
+\section{Folding the labels}
+
+The maps below do not have to separate distinct orbits. They must
+take nearby orbits to nearby points while keeping the lattice
+multiplicity bounded.
+
+\begin{lemma}[Invariant folds]\label{grids:fold}
+For any finite linear group on \(\mathbb R^s\), \(s\ge1\), there is
+an invariant continuous map \(\Phi:\mathbb R^s\to\mathbb R^s\)
+that is invertible linear on each full cone of a finite polyhedral
+fan, in the sense of restriction of a nonsingular linear map.
+It is Lipschitz for the orbit distance. Every ball of fixed radius
+in the image has uniformly boundedly many preimages in a translate
+of a fixed lattice.
+
+The following prescriptions may be included for an invariant
+quadratic form \(q\). Take a finite invariant family of pointed
+polyhedral cones of dimensions at most \(r\), with \(1\le r\le s\).
+Suppose \(q>0\) off the origin on each prescribed cone and
+\(\sqrt q\) is linear there. On their union one can require
+\[
+ \Phi_1=\sqrt q,\qquad \Phi_j=0\quad(j>r).
+\]
+\end{lemma}
+
+\begin{proof}
+Take a finite arrangement of linear hyperplanes cutting out each
+prescribed cone as a union of faces of the arrangement. Include
+equations for its span and extensions of the inequalities defining
+it in that span. Add coordinate hyperplanes for pointedness and all
+group translates. This gives a complete invariant fan. Subdivide
+each nonzero cone by the ray through the sum of its unit extreme
+generators in an invariant norm, using the induced subdivision on
+its boundary. Equivalently the new cones correspond to chains of
+faces. The sum belongs to the relative interior, so coning the
+subdivided boundary from this ray proves by induction that this is
+a simplicial subdivision. A maximal cone has one generating ray
+from each face dimension \(1,\ldots,s\).
+
+On a unit ray \(w\) from a face of dimension \(j\) set
+\[
+ \Phi(w)=
+ \begin{cases}
+ t(w)e_1,&j=1,\\
+ t(w)e_1+e_j,&j>1,
+ \end{cases}
+ \qquad
+ t(w)=
+ \begin{cases}
+ \sqrt{q(w)},&w\text{ in the prescribed union},\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\]
+Extend linearly in each cone. The assignments agree on shared faces
+and are invariant. Their matrix in the ordered ray basis of any
+maximal cone is triangular with nonzero determinant. On a prescribed
+cone every subdividing ray comes from dimension \(\le r\), and the
+first coordinate has the required linear interpolation. The largest
+of the finitely many linear norms bounds the Lipschitz constant by
+splitting any segment, and invariance gives the orbit version. Each
+linear inverse takes a ball to a set of uniformly bounded diameter.
+Lattice separation and the finite number of inverses give the count.
+\end{proof}
+
+\begin{lemma}[Horizontal placement through three angles]\label{grids:horizontal}
+Let \(s\le3\), with \(a\) arbitrary. Except at finitely many fixed
+numerical energies, \(|\mathcal M_\alpha|\) is uniformly bounded.
+There is a fold as in Lemma~\ref{grids:fold} such that for each fixed
+\(C\) the points
+\[
+ \Phi(m-c),\qquad
+ m\in\mathcal M_\alpha,\quad |m|\le C(1+\sqrt{\alpha_1})
+\]
+have uniformly bounded diameter at each tuple with
+\(\alpha_1\ge0\). Both orientations of any finitely many additional
+positive line directions \(v\) can be required to map to
+\(\sqrt{q(v)}e_1\).
+
+Choose one attained label per nonzero \(J_\alpha\) and take the
+coordinate floors of its folded point. This places the joint spaces
+with boundedly many spaces per cell and bounded displacement on
+every nonzero measured block between spaces.
+\end{lemma}
+
+\begin{proof}
+The first two alternatives of~\ref{shifts:separation} already give
+uniformly bounded cardinality and orbit diameter. In the remaining
+alternative the centered labels lie in a fixed finite union of
+affine spaces of codimension at least two. In the dimensions under
+consideration these are points or lines. On a line \(y_0+t v\)
+the energy \(q(y_0+tv)-q(c)\) is a polynomial of degree at most two.
+A nonconstant such polynomial takes any given value at most twice.
+The constant lines give only finitely many exceptional energies.
+
+Normalize \(v\) to unit length. For the labels in the displayed size
+bound an unbounded sequence on the line requires \(q(v)>0\), since
+otherwise the energy is bounded above by \(O(1+|t|)\). On a positive
+line,
+\[
+ \sqrt{\alpha_1}=|t|\sqrt{q(v)}+O(1)
+\]
+at large \(|t|\), by dividing the difference of squares by the
+sum. Prescribe both rays on each such direction, all their translates
+by the group and the desired extra rays in Lemma~\ref{grids:fold}
+with \(r=1\). Lipschitz continuity puts every relevant point of the
+last alternative within bounded distance of
+\(\sqrt{\alpha_1}e_1\). The estimates include the bounded labels by
+increasing the constant.
+
+Attained labels satisfy the size estimate by Theorem~\ref{shifts:propagation}.
+For a nonzero block \(P_\beta M_fP_\alpha\), the path lift
+of Theorem~\ref{shifts:lift} supplies labels of these tuples differing by a
+shift in \(\Omega_f\). Its size estimate and the bounded difference
+of square roots of the two energies put both labels in the indicated
+size range at their own energies. Comparing them to the chosen
+representatives proves displacement. Finally each integer exponent
+determines a unique tuple, so the inverse count in
+Lemma~\ref{grids:fold} bounds the number of joint spaces in a cell.
+\end{proof}
+
+If \(a=0\), the top coefficient is a scalar. Within a joint space,
+elimination by leading exponent therefore gives at most
+\(|\mathcal M_\alpha|\) complex dimensions when this number is finite.
+Indeed the kernel of a leading coefficient functional on the current
+space has one fewer dimension and strictly lower order. The real
+dimension of the real form is the same as the complex dimension.
+The exceptional energies have finite total dimension by the
+compact resolvent of the Laplacian. Choosing orthonormal bases inside the joint spaces
+proves the grid assertion for \(s=d\le3\).
+
+\section{One transverse coordinate}
+
+For \(a>0\) keep \(s\le3\) and first omit the finitely many exceptional
+energies of Lemma~\ref{grids:horizontal}. In \(J_\alpha\) let
+\(V_{\alpha,l}\), \(l\ge0\), be the vectors admitting \emph{some}
+lift of Lemma~\ref{grids:lifts} all of whose retained germs vanish
+at \(u_0\) to order at least \(l\). This gives a decreasing real
+filtration starting at \(J_\alpha\). No choice of a representative
+in a quotient of coefficient spaces is required.
+
+\begin{proposition}[Cost of a vanishing order]\label{grids:vanishing}
+The filtration terminates at zero in each joint space and
+\begin{equation}\label{grids:codimension}
+ \dim(V_{\alpha,l}\ominus V_{\alpha,l+1})
+ \le 2(2B+1)|\mathcal M_\alpha|\binom{l+a-1}{a-1}.
+\end{equation}
+For each measured \(f\) there is a constant \(b_f\) independent of
+the joint spaces such that between nonexceptional spaces
+\[
+ P_\beta M_f V_{\alpha,l}
+ \ \subseteq\ V_{\beta,\max(0,l-b_f)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Take the real vector space of admissible complex tuples vanishing
+to the stipulated order and specializing to a real joint vector.
+Passing to the next order imposes at most the number of real linear
+conditions in~\eqref{grids:codimension}. Each complex germ contributes
+twice the number of homogeneous monomials of degree \(l\) in \(a\)
+variables. Taking images by specialization cannot increase the
+codimension.
+
+For a fixed output monomial, specialization of
+\eqref{grids:expansion} involves only finitely many differential
+operators of finite order on these tuples. If the same vector has
+lifts vanishing to arbitrarily high orders, this monomial coefficient
+vanishes to every order and hence is the zero analytic germ. The
+argument applies separately at each monomial, with no uniformity
+in its depth. Injectivity of the chart expansion gives zero
+intersection. Finite dimensionality then gives termination.
+
+Take \(b_f\) to be the maximum transverse differential order among
+the finitely many \(A_{f,w}(x)\). Expansion along \(m+\epsilon\nu\)
+introduces no higher derivative order, and the coefficients act by
+analytic germs at the chosen point. Formula~\eqref{grids:transfer}
+therefore loses at most \(b_f\) vanishing orders. After the sum is
+formed the allowed truncation leaves a lift with that bound.
+\end{proof}
+
+When \(a=1\), each layer has uniformly bounded dimension. Choose
+real orthonormal bases in the orthogonal differences, and append
+\(l\) to the horizontal coordinates from Lemma~\ref{grids:horizontal}.
+A nonzero mark entry from layer \(l\) to layer \(l'\) requires
+\(l'\ge l-b_f\). Applying the same inclusion to the adjoint gives
+\(l\ge l'-b_f\). At the omitted energies choose arbitrary real
+orthonormal joint bases at height zero. The propagation bound allows
+only finitely many neighboring energies, so all additional
+displacements are bounded. This proves the second case of
+Theorem~\ref{grids:theorem}. For \(a>1\) the factor counting
+homogeneous Taylor coefficients grows with \(l\). The same argument
+alone gives no uniform occupancy bound.
+
+\section{Bounded tests at full phase rank}
+
+We now take \(s=d\). Scalar coefficients allow an alternative to
+counting \emph{all} formal labels of a joint space. We will use only
+its attained labels, with a bounded dimensional space of tests at
+each label. There are finitely many in a fixed space. Indeed a
+finite collection of vectors of distinct top exponents is linearly
+independent. Each attained label belongs to just one joint space,
+since its tuple is \(\mathbf p(m)\).
+
+\begin{lemma}[Local tests of bounded rank]\label{grids:probes}
+For every attained label \(m\) there is a real subspace
+\(U_m\subset J_{\mathbf p(m)}\), of uniformly bounded positive
+dimension. The spaces for the labels of each tuple span its joint
+space. Let \(W\) be a word with \(k\) measured multiplications and
+joint projections at the intermediate stages, allowing the identity
+when \(k=0\). Then
+\begin{equation}\label{grids:distance}
+ U_n\not\perp W U_m
+ \quad\Longrightarrow\quad
+ d_G(n-c,m-c)\le C(1+k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take the fixed test of Lemma~\ref{shifts:patterns}. It is a list
+\(g_1,\ldots,g_h\) with preferred successive shifts
+\(u_i-u_{i-1}\in\Omega_{g_i}\), \(u_0=0\), using every pair of a
+letter and an allowed shift. For a proposed starting exponent \(p\)
+prescribe the tuples \(\mathbf p(p+u_i)\), \(0\le i\le h\).
+Outside a proper algebraic exceptional set of \(p\), the numerical
+energies alone force any matching path to start at
+\(c+A(p-c)\) for \(A\in G\). This is the pattern rigidity
+of Lemma~\ref{shifts:patterns}. It holds for the reversed test read
+backwards as well, since each reversed increment is again an
+allowed shift by Corollary~\ref{shifts:reversal}.
+
+We first verify that the test detects an actual vector with top
+exponent \(p\) outside finitely many further polynomial exclusions.
+Write \(v_i\) for the cumulative shifts of any competing pattern,
+including \(v_0=0\). Require
+\[
+ Q(p+v_i)\ne Q(p+u_i)\quad\text{whenever }v_i\ne u_i.
+\]
+Require also that the preferred scattering coefficients at
+\(p+u_{i-1}\) be regular and nonzero. These are proper exclusions
+by the rational kernel condition and the definition of the shift
+lists.
+
+Apply the untruncated lift constructed from the inverse rows in
+Lemma~\ref{grids:lifts} to a joint input with top exponent \(p\).
+The initial coefficients above \(p\) vanish, and the coefficient
+at \(p\) is precisely its nonzero top scalar. To contribute to
+the monomial at \(p+u_h\) in the deformed output, a starting
+index \(n\) must satisfy
+\[
+ n=p+u_h-v_h+b,\qquad b\in\mathcal D,\qquad
+ \xi^t b\le \xi^t(v_h-u_h).
+\]
+The last inequality comes from \(\xi^t n\le\xi^t p\).
+Thus there are only finitely many possible offsets \(n-p\),
+independent of \(p\), even if the input does not have support in
+\(p-\mathcal D\). Exclude \(Q(p+\delta)=Q(p)\) for every nonzero such
+offset \(\delta\). The initial projection now forces \(n=p\).
+At every later stage the required energy forces \(v_i=u_i\).
+The tested output coefficient at \(\epsilon=0\) is consequently
+the input top scalar times
+\[
+ \prod_{i=1}^h
+ A_{g_i,u_i-u_{i-1}}(p+u_{i-1})\ne 0 .
+\]
+No individual resonant eigenseries has been evaluated at a pole.
+
+To handle any attained \(m\), let \(t_1,\ldots,t_s\) be the
+independent top shifts of the chosen real gradient multipliers.
+There is a bounded preliminary word of their top shifts taking
+\(m\) to a good \(p\). In fact combine the exclusions into one
+nonzero polynomial of degree \(D_0\). It cannot vanish on the whole
+translated box
+\[
+ m+\sum_i k_i t_i,\qquad 0\le k_i\le D_0,\quad k_i\in\mathbb Z,
+\]
+by successive univariate interpolation in the independent directions.
+Fix one such preliminary word per \(m\). After each multiplication
+project to the tuple of the new top exponent. This preserves the
+new top coefficient for every vector whose initial top exponent is
+\(m\). Call the entire real operator \(T_m\), including projection to
+the initial tuple, the preliminary word and the fixed test.
+
+Every matching path through \(T_m\) has its starting centered
+label within bounded distance of the orbit of \(m-c\). Indeed the
+test starts on the orbit of \(p-c\), and the preliminary word and
+the offset \(p-m\) are uniformly bounded. The number of possible
+integer starting labels is at most a fixed \(N_0\), independently
+of the tuple. This observation also applies at the corresponding
+end of the adjoint word.
+
+For a rank estimate use the \emph{truncated} version of
+Lemma~\ref{grids:lifts}. Start with its linear lift of the input
+in \(J_{\mathbf p(m)}^{\mathbb C}\). Each step is a linear map
+of tuples with the allowed shifts, followed by restriction to the
+retained powers and the specified indices. Thus the final result
+depends only on the input tuples at the starting labels of matching
+paths. More explicitly, every output row of the composition is a
+finite sum over such paths, since the list of shifts per step is
+finite. This remains true if a truncation is effected by discarding
+all powers outside \([-B,B]\) after each step. The lemma guarantees
+that this operation gives the correct specialization on admissible
+inputs. As the coefficients are scalars, \(T_m\) has complex rank
+at most \((2B+1)N_0\), and the same bound holds over the reals.
+
+Set \(U_m=\operatorname{ran}T_m^*\). A nonzero vector orthogonal
+to all these subspaces in a joint fiber would be killed by the test
+for its own top exponent. This proves spanning and the detection
+argument gives positive rank at each attained \(m\). Finally the
+hypothesis in~\eqref{grids:distance} says exactly that
+\(T_n W T_m^*\ne0\). A single matching path through this composition
+exists by Theorem~\ref{shifts:lift}. The two end tests place the labels on
+the two sides of \(W\) within bounded orbit distance of \(m-c\)
+and \(n-c\) respectively. In between, \(k\) shifts of bounded size
+give~\eqref{grids:distance}.
+\end{proof}
+
+\section{What a long constant-energy path forces}
+
+At each joint tuple make a graph on attained labels, joining two if
+the orbit distance of their centered labels is at most \(C_1>C\)
+from~\eqref{grids:distance}. Identify equal orbits when measuring
+graph diameter. The spans of the \(U_m\) in distinct components are
+orthogonal, by taking \(k=0\). A path of distinct quotient vertices
+can be lifted successively to actual representatives of the orbits,
+each time choosing the closest one to the preceding representative.
+These representatives need not themselves be attained. They have
+a common centered quadratic value and are in one fixed-denominator
+lattice since the group and \(c\) are rational. The steps belong
+to a fixed finite set \(D_1\). In particular any bounded graph
+diameter gives uniformly bounded cardinality, by lattice packing
+and the group order.
+
+For the first two alternatives of~\ref{shifts:separation} the number
+of labels is already bounded. In the remaining alternative each
+lifted point lies in one of finitely many affine spaces
+\begin{equation}\label{grids:colors}
+ b^t S y=\gamma,\qquad (b')^t S y=\gamma',
+\end{equation}
+where \(b,b'\) are non-null exceptional vectors and their two rows
+are independent. Include all group translates. Color a point by
+one such choice of equations, breaking ties arbitrarily.
+
+\begin{lemma}[A repeated color]\label{grids:color}
+Fix a finite step set and finitely many colors. There exists \(L_*\)
+such that any path of \(L_*\) steps with distinct vertices \(y_i\)
+on a single \(q\)-level has two vertices of the same color with
+\[
+ z=y_j-y_i\ne0,\qquad q(z)=0,\qquad z^t S y_i=0 .
+\]
+When the colors are~\eqref{grids:colors}, both \(b^t S z\) and
+\((b')^t S z\) vanish.
+\end{lemma}
+
+\begin{proof}
+For step span of dimension at most \(r\), take \(L_0=1\) and
+recursively, with \(N\ge1\) bounding the number of colors, take
+\[
+ L_r=L_{r-1}+N\max(1,|D_1|)^{L_{r-1}}.
+\]
+There is no simple positive length path in dimension zero.
+Let \(l=L_{r-1}\). A contiguous subpath of length \(l\) with
+span of dimension less than \(r\) gives the assertion by induction.
+Otherwise each such segment spans the same \(r\)-dimensional step
+space \(V\). There are more starting positions than pairs consisting
+of the starting color and the pattern of \(l\) steps. At two
+distinct matching starts \(i,j\) the cumulative displacements \(w\)
+in the pattern satisfy
+\[
+ 2w^t S y_i=-q(w)=2w^t S y_j.
+\]
+These \(w\)'s span \(V\), so \(z=y_j-y_i\in V\) is in the radical
+of \(q|_V\). The vertices are distinct. Equality of their energies
+now gives \(z^t S y_i=0\), and subtraction of the shared color
+equations gives the last assertion.
+\end{proof}
+
+Take \(L_*=L_s\), increasing it to cover the bounded alternatives
+above, and call components of quotient graph diameter at least
+\(2L_*\) large. From any vertex of a large component there is a
+simple path of length \(L_*\), by the triangle inequality and a
+shortest path to a distant vertex. Start its lift at that very
+centered label \(y=m-c\). The witness \(y_i\) in
+Lemma~\ref{grids:color} is within bounded distance of \(y\), and
+\(z\) is in a fixed finite list of nonzero rational vectors.
+The point \(y_i\) satisfies~\eqref{grids:colors} and \(z^t S y_i=0\).
+Consequently \(y\) is within a uniform distance of one of the
+linear spaces
+\begin{equation}\label{grids:planes}
+ E=\ker(b^tS)\cap\ker((b')^tS)\cap\ker(z^tS).
+\end{equation}
+Indeed only finitely many consistent affine systems occur. For each
+one subtract any fixed solution to get to its linear kernel.
+
+The vector \(z\) belongs to \(E\) and is in the radical of \(q|_E\).
+In four dimensions \(E\) has dimension at most two. In five dimensions
+the same holds under the Gram hypothesis of
+Theorem~\ref{grids:theorem}. If \(S z\) were a linear combination
+of \(S b,S b'\), pairing with \(b,b'\) and using the invertible Gram
+matrix would force \(S z=0\), impossible for the rational \(z\ne0\).
+Thus there are three independent rows in that case. In both instances
+\[
+ \dim E\le 2,\qquad \operatorname{rank}(q|_E)\le1 .
+\]
+The occurrence of the same color twice is what puts \(z\) in the
+kernel of all the displayed rows.
+
+Two other cases need no dimension restriction. If there is no
+nonzero rational null vector, the witness cannot occur. If the
+positive index is at most one, then \(q\) is nonpositive on
+\(\ker(z^tS)\). To see this, pass to the nondegenerate quotient
+where the class of \(z\) is nonzero and null. A positive vector
+orthogonal to it would have negative definite orthogonal complement
+there, a contradiction. Nonpositive restrictions can support only
+boundedly many attained labels in a strip of fixed width, as the
+following estimate shows.
+
+\subsection{A fold adapted to large components}
+
+For an attained \(m\) put \(y=m-c\), \(\lambda=Q(m)\). By the
+size bound of~\ref{shifts:propagation}, for sufficiently large
+\(|y|\) we have \(\lambda\ge\kappa |y|^2\) with \(\kappa>0\).
+If \(y'\) is within bounded distance of \(y\) in one of the
+spaces~\eqref{grids:planes}, then
+\[
+ |q(y')-\lambda|\le C_2(1+|y|).
+\]
+This excludes nonpositive restrictions at large \(|y|\). In the
+positive index one case enlarge the cutoff defining small components
+to include the bounded possibilities. This is legitimate since
+each large component there has all its labels in a bounded lattice
+set. In the four- and five-dimensional cases the remaining
+restrictions are \(q(y')=\ell_E(y')^2\) for linear forms \(\ell_E\).
+The same estimate gives, uniformly for large \(|y|\),
+\[
+ \big|\,|\ell_E(y')|-\sqrt\lambda\,\big|\le C_3,\qquad
+ |\ell_E(y')|\ge \kappa' |y'|
+\]
+by dividing the difference of squares by the sum of the square
+roots and then using the lower bound on \(\lambda\).
+
+On each such \(E\) use the two sectors
+\[
+ \pm\ell_E(w)\ \ge\ \delta\|w\|_{\rm pol},\qquad w\in E ,
+\]
+where \(\|\cdot\|_{\rm pol}\) is an invariant polyhedral norm
+and \(\delta>0\) is small enough to contain the needed directions.
+For instance take the maximum of a coordinate supremum norm over
+the finite group. Include the group images of the sectors. They
+are pointed polyhedral cones and \(\sqrt q\) is linear on each.
+Lemma~\ref{grids:fold} with \(r=2\) gives a common fold
+\(\Phi=(\phi,h,\phi_3,\ldots,\phi_s)\). Lipschitz continuity yields
+\begin{equation}\label{grids:axis}
+ |\phi(y)-\sqrt\lambda|+\sum_{j=3}^s|\phi_j(y)|
+ \le C_4
+ \qquad\text{on all large-component labels}.
+\end{equation}
+The finitely many bounded \(y\)'s are included by increasing \(C_4\).
+If all components are small we can use the same construction with
+no prescribed sectors. We are working here in \(s=d\ge4\), since
+the smaller dimensions have already been placed.
+
+\section{One orthogonal height inside a joint space}
+
+A basis change in a large component could destroy locality in the
+remaining coordinate \(h\). We will build its layers using entire
+words, so that a multiplication can move a layer by only a bounded
+amount.
+
+Set \(H(m)=\lfloor h(m-c)\rfloor\). By~\eqref{grids:distance}
+there is an integer \(A\ge1\) such that for all the words there
+\[
+ U_n\not\perp W U_m\quad\Longrightarrow\quad
+ |H(n)-H(m)|\le A(1+k).
+\]
+Let \(B_0\) bound the height diameter of each small component.
+It exists by the bounded graph diameter and the Lipschitz property.
+Choose an integer \(K>2A+B_0+2\). For each tuple \(\alpha\)
+and integer \(l\), let \(F_{\alpha,l}\) be the span in \(J_\alpha\)
+of all images
+\[
+ P_\alpha W U_m,\qquad H(m)+Kk\le l,
+\]
+with arbitrary initial attained label \(m\) and words of \(k\)
+original measured multiplications with intermediate joint
+projections. Include the identity at \(k=0\).
+This increasing filtration contains all tests of the tuple of
+height \(\le l\), and it is orthogonal to all its tests of height
+\(>l+A\). Indeed, a pairing requires
+\begin{equation}\label{grids:height}
+ H(n)\le l+A-(K-A)k .
+\end{equation}
+By spanning and finiteness in the fixed joint space the filtration
+starts at zero and ends at the whole space. Appending a measured
+letter shows
+\[
+ P_\beta M_f F_{\alpha,l}\subseteq F_{\beta,l+K}.
+\]
+The same inclusion holds with \(\alpha,\beta\) interchanged by
+applying the construction to the reverse block.
+
+Every small-component span reduces each filtration projection.
+For a generator of positive length pairing with the span, inequality
+\eqref{grids:height} gives a paired height at most \(l-B_0-1\).
+The whole component is then present among the zero-length
+generators. If there is no pairing, the orthogonal projection of
+the generator onto the span is zero. Zero-length generators
+themselves belong to one component and are orthogonal to the others.
+Thus the component projection preserves the filtration space and,
+by symmetry, its orthogonal complement.
+
+Take real orthonormal bases of the layers
+\[
+ F_{\alpha,l}\ominus F_{\alpha,l-1}
+\]
+separately on each small component and on the remaining orthogonal
+summand. A vector in the layer pairs only with tests of heights in
+\([l,l+A]\). In particular the dimension of the remaining part of
+that layer is at most
+\begin{equation}\label{grids:layercount}
+ \sum_{\substack{m\text{ in large components of }\alpha\\
+                  l\le H(m)\le l+A}}\dim U_m .
+\end{equation}
+Indeed the map given by orthogonal projections to those \(U_m\)'s
+is injective on that part, by spanning. This argument needs no
+lower estimate for a nonzero pairing.
+
+Assign every vector belonging to a small component the point
+\(\Phi(m_0-c)\) of one fixed label \(m_0\) in that component.
+Assign the other vectors in layer \(l\) of \(J_\alpha\) the point
+\[
+ (\sqrt{\alpha_1},\,l,\,0,\ldots,0).
+\]
+Take coordinate floors. For a small component the number of vectors
+is uniformly bounded by its cardinality times the test rank bound.
+In~\eqref{grids:layercount} every counted label has its folded point
+within a fixed distance of the assigned point by~\eqref{grids:axis}
+and its height range. Each label is counted for at most \(A+1\)
+layers and determines its own tuple. The finite inverse bound of
+Lemma~\ref{grids:fold} therefore gives uniform occupancy across all
+energies.
+
+To check displacement consider a nonzero matrix entry of \(M_f\).
+The layer numbers differ by at most \(K\), by the two filtration
+inclusions and orthogonality of the differences. A vector in a
+small component pairs with some test of that component in its own
+height interval, so its assigned second coordinate is within
+\(A+B_0+1\) of its layer number. This controls the second coordinate
+in all cases. For the other coordinates there are three possibilities.
+\begin{itemize}
+\item Between two small components there is a nonzero pairing
+through \(M_f\) of two of their tests. Use~\eqref{grids:distance},
+the fold and the bounded component diameters.
+\item Between two remaining layers use the bounded change of
+\(\sqrt\lambda\) from~\ref{shifts:propagation}. The coordinates
+after the second are zero.
+\item For a mixed entry, some test of the small component pairs
+through \(M_f\) with a test in a large component of the opposite
+tuple. This follows by expanding in the respective spanning
+subspaces. Now~\eqref{grids:distance} and~\eqref{grids:axis}
+give the first and the last \(s-2\) bounds. The paired large test
+need not have height close to the layer number, which explains
+the separate argument for the second coordinate.
+\end{itemize}
+This proves the remaining grid assertions.
+
+Finally translate the grid to put the constant at the origin.
+By~\eqref{shifts:preparation} each eigenvector of energy \(\lambda\)
+pairs nontrivially with at least one preparation from the constant
+of length \(O(1+\sqrt\lambda)\) in the measured multipliers.
+Expanding it in the constructed eigenbasis, some term has nonzero
+product. All numerical projections are diagonal, and each measured
+multiplication moves by a bounded amount. This gives the radius
+bound and completes the proof of Theorem~\ref{grids:theorem}.
+
+\begin{example}[Large multiplicity without long components]\label{grids:torus}
+Take the standard \(2\pi\)-periodic four-torus with the coordinate
+sines and cosines as marks. Every character is reached over the
+complex numbers by products. Put
+\(R_N=\prod_{j=1}^N(1+j^2)\). The \(N\) distinct integer points
+\[
+ \frac{R_N}{1+j^2}(1-j^2,2j,0,0),\qquad 1\le j\le N,
+\]
+all have energy \(R_N^2\). Here \(F_x=z^x\), there are no poles,
+and the shift lists consist of opposite coordinate unit vectors.
+The joint polynomials separate finite sign orbits. Thus
+arbitrarily large energy multiplicities are compatible with bounded
+joint pieces. The height construction covers the harder situation where
+even those pieces need not have bounded dimension.
+
+The same eight marks will enter Theorem~\ref{histories:branches}.
+There their linear independence forces at least nine differently
+marked successors at each positive-mass site in a reversible
+realization. A short list of shifts in an eigenbasis can coexist
+with exponential growth of the number of mark histories.
+\end{example}
+
+The basis identification is an isometric synthesis. Under the kernel
+hypotheses of Chapter~\ref{ch:implementation}, Theorems
+\ref{implementation:directed} and~\ref{implementation:reversible}
+therefore give \(d\) directed coordinates and \(d+1\) reversible
+coordinates for bounded real letters. The distinction between these
+letters and probability constraints at the boundary of the simplex
+is unchanged. The auxiliary joint projections and the tests used
+here choose a basis on the continuum. They add no observation or
+time to the measured experiment.

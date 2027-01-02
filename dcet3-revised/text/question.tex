@@ -1,0 +1,234 @@
+\chapter{Equality at a positive spacing}\label{ch:question}
+
+Take the circle with its uniform probability measure. Write \(z=e^{ix}\)
+and sample \(z\) at the \(q\)th roots of unity with equal weights. For
+every integer \(j\),
+\[
+ \int z^j\,dm=\mathbf 1_{\{j=0\}},\qquad
+ q^{-1}\sum_{k=0}^{q-1} e^{2\pi i jk/q}=\mathbf 1_{\{q\mid j\}} .
+\]
+Every simultaneous product of fewer than \(q\) of the functions
+\(1,\cos x,\sin x\) has exactly the same average in the two spaces.
+At order \(q\) the real part of \(z^q\) distinguishes them.
+
+There is a second way to use the same functions. Separate consecutive
+readings by positive integer multiples of a fixed heat tick.
+Arbitrarily long records reach
+arbitrarily high Fourier modes, even though the alphabet still
+consists of the same three functions. A fixed finite polygon will
+fail. A single countably infinite collection of separated sites, with
+a finite bound on every jump, will succeed. One spatial coordinate
+suffices for directed transitions and two are necessary and sufficient
+for reversible ones. We prove this in Chapter~\ref{ch:examples}.
+The available operations determine which comparison is possible.
+
+The same distinction reappears in dynamics. Keep only the
+cosine and encode it as the probability of a bit. Its values
+distinguish positions on a reflecting interval
+(Example~\ref{geometry:cosine}). At a suitable fixed tick the
+probability of the next bit distinguishes entire histories on a
+Cantor set (Theorem~\ref{histories:cantor}). Chapter~\ref{ch:readout}
+asks when a single sensor recovers the smooth source itself.
+
+\section{The question in an intrinsic form}
+
+A test is a finite expression with a scalar value. A class of
+objects together with rules for interpreting the expressions gives a
+map into the set of tables of those values. Consider two classes with
+a common syntax for their tests. Their realizations of a particular
+table need have no points, coordinates or dynamics in common.
+
+\begin{definition}[Exact agreement]\label{question:exact}
+Two objects agree for a protocol if their tables are equal after one
+allowed identification of the measurement spaces. When those spaces
+are given only through a unit, an inner product and multilinear
+forms, the identification is a unit-preserving isometry onto
+the other space, linear over the specified scalar field and
+preserving the specified forms. We use real spaces unless stated
+otherwise. For a named alphabet the labels of the outcomes are already part of the data.
+No map on hidden states is specified.
+\end{definition}
+
+With \(b\) centered orthonormal measurements the unknown matrix belongs
+to \(1\oplus O(b)\). For fixed objects each finite list of tensor
+equalities cuts out a closed subset of this compact group. If each
+finite list admits a common identification, compactness gives one
+matrix for all lists. Chapter~\ref{ch:invariants} eliminates this
+matrix by complete scalar contractions and explains the extra
+constraint when the instantaneous second moment is also imposed
+on sites.
+
+Our principal continuum is a closed connected smooth Riemannian
+manifold \(M^d\), \(d>0\), with normalized volume \(m\). Put
+\(L=-\Delta\ge0\) and \(K_t=e^{-tL}\). A finite list of real bounded
+functions contains \(f_0=1\). Write \(M_i\) for multiplication by
+\(f_i\). A word with gaps \(s_1,\ldots,s_{r-1}>0\) has value
+\begin{equation}\label{question:word}
+ W(i_1,s_1,\ldots,s_{r-1},i_r)=
+ \langle 1,M_{i_1} K_{s_1}M_{i_2}\cdots K_{s_{r-1}}M_{i_r}1\rangle .
+\end{equation}
+The blank is multiplication by one. It permits a nonempty ordered
+string of available steps in a gap. At a fixed tick \(\tau\), even
+\(r=2\) permits infinitely many waits. We count occupied readings
+separately from elapsed ticks.
+
+A probability experiment has nonnegative letters summing to one.
+Summing out a letter inserts the blank. Multilinearity gives the
+entire real span. Conversely \(p_{i,\pm}=(1\pm\delta g_i)/(2b)\)
+encodes \(b\) real observables as a positive alphabet if \(\delta>0\)
+is sufficiently small for the fixed bounded representatives on both
+sides. A prescribed alphabet requires its own positivity constraints.
+
+\begin{definition}[Placement]\label{question:placement}
+A microscopic realization in dimension \(n\) consists of a nonempty
+countable set \(X\subset\mathbb R^n\), bounded real marks, a common
+stationary probability \(\pi\) with positive site masses and row
+stochastic matrices \(P_s\) for the available positive times \(s\in S\).
+They act on functions by \(P_sg(x)=\sum_y P_s(x,y)g(y)\). For the
+prescribed \(a>0\) one requires a finite \(J\) with
+\[
+  |x-y|\ge a\quad(x\ne y),\qquad
+  P_s(x,y)>0\implies |x-y|\le Ja\quad(s\in S).
+\]
+Use \eqref{question:word} with the site multiplications, the \(\pi\)
+inner product and the indicated ordered products of steps. Directed
+placements impose no symmetry. Reversibility adds
+\(\pi(x)P_s(x,y)=\pi(y)P_s(y,x)\).
+\end{definition}
+
+Changing the prescribed positive spacing simply rescales a given
+placement and its jump cap. We can also take the sites to be points
+of \(\mathbb Z^n\) in spacing units, at the price of changing \(J\).
+Indeed dilate by \(2\sqrt n\) after dividing by \(a\), then round
+each coordinate to the nearest integer. Distinct sites stay distinct.
+Embedding into a coordinate plane gives all larger dimensions.
+The minimum positive \(n\) is the quantity of interest, with value
+\(\infty\) for an empty feasible set. When \(J\) itself is prescribed,
+the rounding argument need not preserve that finer problem.
+
+\section{Three different extensions of the data}
+
+\emph{Simultaneous products.}
+One can require the numbers \(\int f_{i_1}\cdots f_{i_r}\,dm\).
+Agreement at every order for a bounded tuple identifies its joint
+distribution by polynomial approximation on a compact box. On an
+atomic model the distribution is atomic. A nonconstant smooth real
+function on a connected manifold has nonzero differential in a chart,
+and the pushforward of volume restricted to a smaller such chart has
+a density by change of variables. The full distribution therefore
+cannot be atomic. This rules out all-order simultaneous agreement
+as soon as one such function is measured. It leaves finite-order
+agreement and the positive-gap question open.
+
+\emph{A complete band.}
+Fix \(V=\mathbf1_{[0,\Lambda]}(L)L^2(m;\mathbb R)\), with a nonconstant
+function. The measured identification can be required to be a unital
+isometry \(U:V\to L^2(\pi)\) with bounded representatives. An important
+strong protocol requires all the words and
+\begin{equation}\label{question:band}
+ P_s U=P_s^*U=UK_s|_V,\qquad
+ \|P_s|_{(UV)^\perp}\|<e^{-s\Lambda}.
+\end{equation}
+Here \(U1=1\). Thus \(UV\) reduces every step. For a reversible
+system the strict norm condition excludes negative eigenvalues of
+large modulus too. A closed spectral cutoff can instead specify only
+the spectral projection above a positive threshold, with the endpoint
+included. Each theorem below states which condition it uses. For
+example a negative spectral component can have modulus arbitrarily close to one
+while lying below a positive cutoff. If the steps are positive semidefinite
+there is still a distinction between a strict norm bound and a
+supremum attained only in the continuous spectrum.
+
+\emph{The full system.}
+There is a short obstruction to identifying the two spaces as
+probability algebras. An atom is a minimal nonzero projection in
+the algebra of bounded functions modulo null sets. The indicator of
+a positive site is such a projection. On a smooth probability manifold
+of positive dimension every set of positive volume can be split into
+two smaller sets of positive volume. An algebra isomorphism preserves
+minimality. Nevertheless a unitary can carry selected multiplication
+operators to local matrices and the unbounded generator to another
+operator with its transformed domain. Fourier series already do this
+on a torus. Chapter~\ref{ch:operators} treats that stronger operator
+question and its separate notion of dimension.
+
+\section{What one can compute from a table}
+
+Let \(\mathcal D(W)\) be the feasible positive smooth dimensions and
+\(\mathcal N(W)\) the feasible positive placement dimensions for one
+specified experiment. Specify the regularity, admissible time steps,
+symmetry and tail conditions when forming the sets. No incidence
+relation between the states is part of ordinary word equality. Thus
+the feasible pairs for a fixed named table form the Cartesian product
+\(\mathcal D(W)\times\mathcal N(W)\). The substantive question is how
+to find either factor without knowing a realization.
+
+\begin{theorem}[Two-sided recognition]\label{question:recognition}
+For ordinary stationary words on a finite probability alphabet at one
+tick, or on an arbitrary nonempty set of positive gaps with all mixed
+records, the following criterion is necessary and sufficient for the
+pair \((d,n)\).
+\begin{enumerate}
+\item Pass the smooth tests of Theorem~\ref{atlas:recognition} in
+dimension \(d\) for the chosen regularity. With several gaps,
+require continuity of each supplied word value in its gap tuple
+and the compatibility test of Corollary~\ref{atlas:gaps}.
+\item Pass the anchored tests of Theorem~\ref{boxes:test} in dimension
+\(n\), including the balance equations when reversibility is required.
+\end{enumerate}
+No frequency support, rank or stationary tail assumption is needed.
+Here the alphabet is named and no extra simultaneous Gram matrix
+is required.
+The test also supplies Borel dependence of the microscopic steps
+on the named gaps.
+\end{theorem}
+
+\begin{proof}
+The first test yields an ordinary heat realization. Such a table is
+continuous at positive gaps by the spectral theorem. For a fixed
+periodic schedule the block shift is mixing. Indeed separating two
+bounded cylinder events by \(k\) periods inserts a heat interval of
+length tending to infinity, on which the heat step converges in norm
+to projection onto constants by the first positive eigenvalue.
+Approximation by cylinders gives ergodicity. This verifies the
+hypotheses under which the second test constructs a stationary
+placement. The two tables agree entry by entry. Conversely each
+realization supplies its own witnesses to the corresponding tests.
+\end{proof}
+
+Continuity here is a condition on the \emph{supplied} table. For
+example, use a uniform two-state chain with deterministic bit labels.
+Take the averaging matrix \(\Pi\) at all gaps except one, and
+\((I+\Pi)/2\) there. Every periodic schedule mixes. On a dense
+set omitting that gap the outputs are independent fair bits, but
+the probability of two successive ones at the exceptional setting
+is \(3/8\) instead of \(1/4\). Testing a dense set without the
+continuity requirement would admit this error.
+
+These are infinite conditions. The polynomial problems use common
+integer bounds, including a function of the order for smooth
+regularity. Passing any particular depth does not certify all depths.
+There is also a more explicit answer on an important part of the
+class. Let \(\mathcal A\) be the algebra generated by the smooth
+observations, products and
+\(\Gamma(f,g)=\langle df,dg\rangle\). Suppose \(d\) of its elements
+have independent differentials at one point. The space reached from
+the unit will supply finite-rank projections \(E_\lambda\) at each
+heat energy. Define
+\begin{equation}\label{question:beta}
+ \beta=\liminf_{R\to\infty}
+ \frac{\displaystyle\sum_{\lambda\le R^2}\sum_{i,\mu}
+          \operatorname{rank}(E_\mu M_i E_\lambda)}
+      {\displaystyle\sum_{\lambda\le R^2}\operatorname{rank} E_\lambda}.
+\end{equation}
+The blank contributes the entire denominator. If \(N_\pi(\eta)\)
+denotes the fewest sites carrying mass at least \(1-\eta\), call
+the mass concentrated when \(\log N_\pi(e^{-u})=o(u)\).
+
+For \(d=4\) on any compact nondegenerate positive gap interval, the
+minimum directed dimension under concentration is four for finite
+\(\beta\), and infinite otherwise. The proof in
+Chapter~\ref{ch:classification} starts with the word table at
+\emph{one} tick of the smooth law. That is an assertion about the
+data needed to test a whole family of realizations. It does not turn
+a particular one-step stochastic matrix into an interval of matrices.

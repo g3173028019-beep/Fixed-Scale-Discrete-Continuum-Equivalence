@@ -1,0 +1,1043 @@
+\chapter{Finite shifts and commuting differential operators}\label{ch:shifts}
+
+For a torus character \(z^x\), multiplication by \(z^w\) takes
+\(x\) to \(x+w\). In the chart of Theorem~\ref{actions:chart} the
+Laplacian has lower terms. Correcting \(z^x\) to an eigenfunction
+can therefore require an infinite formal series. Why should a
+multiplier still have only finitely many shifts?
+
+The short preparations of Theorem~\ref{regular:prepare} control how
+far an energy can move. Varying the leading direction converts this
+control into a finite list of translations even when the quadratic
+form is indefinite. Where the series has poles we project whole
+groups of coincident energies. The poles themselves supply a criterion
+for constructing commuting differential operators.
+
+\section{Orders and frequency propagation}
+
+We use the analytic cover and preparation of
+Chapter~\ref{ch:regular} and the chart of
+Theorem~\ref{actions:chart}. Write \(\mathcal W\) for the complexified finite
+reached spectral sums. On the connected compact analytic cover they are
+the invariant finite spectral sums for the recovered finite isometry
+group. They contain \(1\) and are stable under \(L\), measured
+multiplications and numerical spectral projections \(E_\lambda\).
+Every multiplication in the gradient algebra is a finite differential
+word or sum of such words, by
+\[
+  2M_{\Gamma(f,g)}=[M_f,[L,M_g]] .
+\]
+Let \(W_j\) span the vectors obtained from \(1\) using at most \(j\)
+measured multiplications and arbitrary numerical spectral projections.
+These spaces are finite dimensional and split by energy, by induction
+on \(j\) using spectral finiteness. Write
+\(\mathcal V_R=\bigoplus_{\lambda\le R^2} H_\lambda\) with complex scalars.
+By Theorem~\ref{regular:prepare},
+\begin{equation}\label{shifts:preparation}
+     \mathcal V_R\subset W_{\lceil C R\rceil}\qquad(R\ge1).
+\end{equation}
+Indeed the measured differential expressions for the preparing
+polynomials can be expanded by inserting the spectral projections on
+the finite intermediate spectra.
+
+In the open position chart write \(z_j=\exp(i\theta_j)\) for the \(s\)
+angular variables, \(u\) for the \(a=d-s\) transverse variables and
+\(\partial_j^{\log}=(1/i)\partial_{\theta_j}\). In this chapter \(m\)
+denotes an integer angular exponent. Restriction is injective on
+\(\mathcal W\). Its elements are Laurent polynomials in \(z\) over
+algebraic germs in \(u\), localized at one common Laurent denominator.
+The gradient expressions themselves are Laurent polynomials. We take
+an order direction \(\xi=S v\) with rationally independent entries.
+The real symmetric \(S\) satisfies
+\begin{equation}\label{shifts:kernel}
+      \ker S\cap\mathbb Q^s=\{0\}.
+\end{equation}
+Orders maximize \(\xi^t m\). In an open ball of directions about
+\(\xi\) the denominator has one fixed leading monomial, \(L\) lowers
+or preserves order, and its order-preserving part on \(z^m w(u)\)
+is multiplication by the scalar
+\begin{equation}\label{shifts:energy}
+  Q(m)=q(m-c)-q(c),\qquad q(x)=x^t Sx,\qquad c=h/4.
+\end{equation}
+Here \(h\in\mathbb Z^s\) is the leading exponent of the cometric
+determinant. The leading action contains no transverse derivative.
+For \(a=0\) the coefficients below are just scalars.
+
+\begin{theorem}[Propagation]\label{shifts:propagation}
+On a smaller direction ball about \(\xi\), at each rationally independent
+direction, the leading exponent \(m\) of any nonzero vector in \(W_j\)
+satisfies \(|m|\le Cj\), and \(W_j\subset\mathcal V_{Cj}\).
+For an eigenvector of energy \(\lambda\) we have
+\[
+        Q(m)=\lambda,\qquad |m|\le C(1+\sqrt\lambda).
+\]
+For a finite sum \(U\) of words with at most \(j\) measured
+multiplications per word and arbitrary numerical spectral multipliers,
+\begin{equation}\label{shifts:gap}
+ E_\mu U E_\lambda\ne0\quad\Longrightarrow\quad
+       |\sqrt\mu-\sqrt\lambda|\le Cj .
+\end{equation}
+Spectral multipliers act here on finite spectral sums. The constants are
+independent of intermediate energies and multiplicities.
+\end{theorem}
+
+\begin{proof}
+For \(f\ne0\) let \(n_f(\eta)\) be its scalar order at direction \(\eta\).
+It is the support function of the numerator exponents minus that of the
+denominator exponents. On the ball this difference is convex and
+piecewise linear, even for arbitrarily high powers of the denominator.
+At a rationally independent direction its gradient is the leading
+exponent. Products add orders and sums have order at most the maximum.
+Numerical spectral multipliers cannot increase order, by polynomial
+interpolation in \(L\) on each finite spectrum. Thus
+\(n_f\le C_0j\) on \(W_j\), with \(C_0\) bounding the mark orders above.
+For the other direction choose a preparing word \(A\) of cost at most
+\(j\) with \(\langle A1,f\rangle\ne0\). Then \(E_0 A^*f\) is a nonzero
+constant, so \(n_f\ge-C_0j\). These comparisons extend through ties by
+continuity. The adjoint is taken on the continuum.
+
+Convexity now bounds each slope on the smaller ball by
+\(2C_0j/\delta\), where \(\delta>0\) is less than the margin to the
+boundary. Apply this to the individual energy components in \(W_j\).
+Comparison of leading coefficients in the eigenvalue equation gives
+\(\lambda=Q(m)\), so \(\sqrt\lambda\le Cj\) for \(j\ge1\), with the
+constant case immediate. Equation~\eqref{shifts:preparation} gives the
+claimed eigenvector bound.
+
+For a nonzero finite dimensional subspace \(A\) put
+\(b_A=\max_{f\in A\setminus\{0\}} n_f\). It suffices to take the maximum
+over a basis. For \(T=E_\mu U E_\lambda\ne0\) put
+\[
+       F=b_{\operatorname{ran}T^*},\qquad
+       G=b_{\operatorname{ran}T}.
+\]
+The map \(T\) takes the first range onto the second, and \(T^*\) does
+the converse. The upper order estimates therefore give
+\(|F-G|\le C_0j\). Almost everywhere on the smaller ball the gradients
+are actual leading labels at \(\lambda,\mu\), respectively. Hence
+\[
+  \lambda-\mu=\nabla(F-G)^t S\big(\nabla(F+G)-2c\big).
+\]
+Take a nonnegative smooth cutoff \(\varphi\) of integral one supported
+strictly inside this ball. Mollify both functions by the same positive
+kernel of sufficiently small radius. The bounds for their difference
+and gradients persist there, and the integral of the mollified right
+side converges to \(\lambda-\mu\) by bounded convergence. With
+\(B=F_\epsilon+G_\epsilon\), integration by parts bounds that integral
+in absolute value by
+\[
+ C_0j\|S\|\left(
+   \|\nabla\varphi\|_1(\|\nabla B\|_\infty+2|c|)
+        +\int\varphi\,\Delta B\right).
+\]
+Here \(D^2B\ge0\), so \(|\operatorname{tr}(S D^2B)|\le\|S\|\Delta B\).
+The last integral is at most
+\(\|\nabla\varphi\|_1\|\nabla B\|_\infty\) by another integration by
+parts. This gives
+\(|\lambda-\mu|\le Cj(1+\sqrt\lambda+\sqrt\mu)\).
+Divide by the sum of the square roots if it is at least one.
+For a smaller sum the claim holds directly for \(j\ge1\), and \(j=0\)
+gives only diagonal blocks.
+\end{proof}
+
+One consequence is useful when \(S\) has mixed signature. The leading
+exponent of any finite spectral sum occurs in one of its eigencomponents,
+since distinct energies cannot have the same leading exponent. For the
+leading exponent \(m\) of any gradient polynomial, apply the theorem to
+its \(k\)-th power, with exponent \(km\), and divide by \(k\). Letting
+\(k\) grow shows \(q(m)\ge c_0|m|^2\) for a fixed \(c_0>0\).
+Products, rational rescaling and continuity give the same inequality
+on the closed cone generated by all such \(m\). By
+Chapter~\ref{ch:actions} this cone has interior. No estimate on the
+rest of the lattice is implied.
+
+\section{A finite set of translations}
+
+Discard identically zero letters by linearity. Choose a finite list
+of nonzero gradient multipliers containing the remaining measured
+ones and real polynomials \(f_1,\ldots,f_s\) with independent leading
+exponents \(t_i\), as in Chapter~\ref{ch:actions}. We allow any fixed
+finite enlargement by nonzero multipliers. Write \(f\) also for the multiplier \(M_f\) when
+acting on a series. The positive losses in the expansions of \(L\),
+of the common inverse denominator and of the letters relative to
+their respective tops lie in a single additive monoid
+\(\mathcal D\subset\mathbb Z^s\) containing zero, with finitely many
+generators of strictly positive \(\xi\)-weight. Indeed one expands
+each denominator about its leading monomial by the geometric series.
+We enlarge this monoid whenever a further finite list of such losses
+is needed. Every set
+\(\mathcal D_{\le r}=\{b\in\mathcal D:\xi^t b\le r\}\)
+is finite. Supports in finite unions of translates of \(-\mathcal D\)
+thus admit coefficientwise multiplication and differentiation. The
+series form a domain by their unique leading terms, with rational
+expressions embedded by expansion after including their denominator
+losses.
+
+Let \(\mathscr T\) denote the ring of finite order differential
+operators in \(u\) over the field of meromorphic coefficient germs.
+We may work in the algebraic subfield generated by the data and their
+derivatives. The ring has no zero divisors, since principal symbols
+multiply in a polynomial ring over a field. This remains true with
+independent rational parameters, also after restricting them to a
+generic point of an affine hyperplane. The parameters are constants
+for transverse differentiation.
+
+Let \(x\) be an indeterminate horizontal exponent. Define the formal
+column \(F_x\) acting on germs by
+\begin{equation}\label{shifts:series}
+   F_x w=\sum_{b\in\mathcal D} z^{x-b}C_b(x)w,\qquad
+   C_0=1,\qquad L F_x=F_x Q(x).
+\end{equation}
+Here the logarithmic derivatives of a monomial act by its exponent.
+Each \(C_b(x)\) is in \(\mathscr T\) with rational dependence on \(x\).
+Indeed the coefficient of \(L\) at loss \(b\) on \(z^x w\) is a
+polynomial in \(x\) with transverse differential coefficients, of total
+order at most two. At every nonzero loss the triangular recursion
+uniquely determines \(C_b\) by dividing by
+\[
+       Q(x-b)-Q(x)=q(b)-2b^t S(x-c),
+\]
+a nonconstant scalar affine polynomial by~\eqref{shifts:kernel}.
+Unit triangular elimination then gives, for a letter \(f\) of top \(t\),
+\begin{equation}\label{shifts:scattering}
+       M_f F_x=\sum_{w\in t-\mathcal D} F_{x+w} A_{f,w}(x).
+\end{equation}
+The operators \(A_{f,w}(x)\) have the same coefficient description.
+The top one is multiplication by the leading coefficient of \(f\).
+The order of composition in these identities matters.
+
+\begin{lemma}[Finite translations]\label{shifts:finiteness}
+For each \(f\) the set
+\(\Omega_f=\{w:A_{f,w}\ne0\}\) is finite.
+\end{lemma}
+
+\begin{proof}
+First we show how to detect a nonzero formal coefficient by a genuine
+spectral block. The argument will also detect any fixed finite pattern
+of proposed nonzero shifts. Let its letters be \(g_1,\ldots,g_k\)
+with tops \(r_i\) and prescribed shifts \(w_i\). Write
+\(u_i=\sum_{j\le i} w_j\), \(U_i=\sum_{j\le i} r_j\), starting at zero.
+The product of the indicated operators in chronological action order,
+\[
+  A_{g_k,w_k}(x+u_{k-1})\cdots A_{g_1,w_1}(x),
+\]
+is nonzero by the symbol argument. Denote its transverse order by \(N\).
+
+Use the \(a\) independent residues of Chapter~\ref{ch:actions}. Clearing
+the leading denominators of their equal-exponent fractions gives
+gradient polynomials \(H,G_1,\ldots,G_a\) with one common top \(b_*\)
+and leading coefficients \(h_*,h_*\beta_1,\ldots,h_*\beta_a\).
+The differentials \(d_u\beta_i\) are independent at a generic point.
+Include these fixed polynomial losses in \(\mathcal D\). When \(a=0\)
+take \(H=1\). For
+\[
+         m=N b_*+\sum_{j=1}^s k_j t_j,\qquad k_j\in\mathbb Z_{\ge0},
+\]
+the span of products of the \(f_j^{k_j}\) with \(N\) factors chosen
+from \(H,G_i\) has coefficients at \(m\) containing
+\[
+     h_*^N\prod_j h_j^{k_j}\,P(\beta_1,\ldots,\beta_a),
+                   \qquad \deg P\le N ,
+\]
+where \(h_j\) leads \(f_j\). At a generic transverse point these
+coefficients span the jets through order \(N\), by the invertible
+coordinate differential and the nonvanishing prefactor. Choose the
+point so the proposed product operator is nonzero there outside a
+proper algebraic subset of \(x\), using one of its nonzero coefficients.
+
+In the input and at stage \(i\) keep the indices
+\[
+       m+U_i-b,\qquad b\in\mathcal D_{\le \xi^t(U_k-u_k)}.
+\]
+The loss can only increase during the calculation. Exclude from \(m\)
+the finitely many denominator zeros and within-stage coincidences of
+distinct diagonal energies in these windows. All exclusions are proper
+by~\eqref{shifts:kernel}. Project the product input to \(Q(m)\).
+It keeps its full leading coefficient. In the truncated series it is
+therefore \(F_m\) applied to that coefficient, by distinctness of the
+diagonal energies. Multiply successively by \(g_i\), projecting at
+each step to \(Q(m+u_i)\). Each projection can be interpolated in
+\(L\) simultaneously on the actual finite spectrum and on the window's
+diagonal energies, assigning one to the desired value and zero to the
+others. If a value is absent from the actual spectrum this prescription
+gives the zero map there. In the formal basis it selects exactly the
+desired index. Thus the final coefficient at \(m+u_k\) is the proposed
+product operator on the initial leading coefficient. The jet test makes
+it nonzero for some input, proving actual occurrence for every such
+generic \(m\).
+
+Now take just one proposed shift \(w\) of \(f\). By
+\eqref{shifts:gap} the resulting block satisfies
+\[
+         |\sqrt{Q(m+w)}-\sqrt{Q(m)}|\le C_f
+\]
+with the same \(C_f\) for all \(w\), since \(M_f\) has a fixed
+differential expression. For this \(w\), take \(m=N b_*+k p\) along
+integral rays of the positive \(t_i\)-monoid avoiding the zeros of the
+highest homogeneous parts of the finitely many exclusion polynomials.
+The exclusions then hold for all large \(k\). The fixed displacement
+\(N b_*\) drops out of the limit, giving
+\[
+                |p^t S w|\le C_f\sqrt{q(p)} .
+\]
+Such rays are dense in direction in the open cone of positive
+combinations of the \(t_i\), where \(q>0\) by propagation. Continuity
+gives the estimate on this whole fixed cone, even though the excluded
+sets and \(N\) could depend on \(w\). Testing a fixed basis in the cone
+gives \(|S w|\le C'_f\). Since \(\xi=S v\), the loss \(\xi^t(t-w)\)
+is bounded above. Thus \(t-w\) belongs to a fixed finite truncation of
+\(\mathcal D\).
+\end{proof}
+
+The direction in the image of \(S\) is essential to this last argument.
+For instance the rank-one form \(q(x)=(x_1+\sqrt2 x_2)^2\) has no
+nonzero rational vector in its kernel. Taking \(x_1\) nearest to
+\(-\sqrt2 x_2\) gives unbounded lattice vectors with bounded \(Sx\).
+The positive loss bound supplies the missing finiteness.
+
+\section{Finite windows and lifting through collisions}
+
+In this section a joint test is any finite commuting family of
+differential operators \(D_1=L,D_2,\ldots,D_r\) preserving
+\(\mathcal W\), symmetric on each energy space and triangular on the
+chart, with
+\[
+              D_j F_x=F_x p_j(x),\qquad p_1=Q .
+\]
+The \(p_j\) are real polynomials. The coefficients in logarithmic and
+transverse derivatives are rational in \(z\) over the germ field, with
+only nonnegative losses. The family consisting of \(L\) alone is
+allowed. Below we construct the additional operators that will be used.
+For a tuple \(\alpha\) let \(P_\alpha\) denote the joint projector, and
+write \(\mathbf p=(p_1,\ldots,p_r)\). A joint eigenvector with leading
+exponent \(m\) has tuple \(\mathbf p(m)\) by comparison at its top.
+
+\begin{lemma}[Projection in a finite window]\label{shifts:windows}
+Choose \(\nu\in\mathbb R^s\) with \(b^t S\nu\ne0\) for every
+\(0\ne b\in\mathbb Z^s\). In all monomial exponents replace \(m\)
+by \(m+\epsilon\nu\), stripping off the common formal factor
+\(z^{\epsilon\nu}\) when recording coefficients. In any finite
+downward calculation, selection in the perturbed column basis of the
+indices with \(\mathbf p(m)=\alpha\) is regular at \(\epsilon=0\)
+in monomial coordinates. Its value at zero on an actual finite
+spectral input is the corresponding truncation of \(P_\alpha\).
+\end{lemma}
+
+\begin{proof}
+Such \(\nu\) exists by~\eqref{shifts:kernel} and countable avoidance.
+Include all additional operator losses in \(\mathcal D\). A window
+can be made by bounding the input support by a finite union
+\(I\) of translates of \(-\mathcal D\). After letters of cumulative
+top \(U_i\), use \(I+U_i\) and retain \(m\) with
+\(\xi^t(m-U_i)\ge h_0\), for any fixed lower cutoff \(h_0\).
+The retained lists are finite. A discarded term cannot return.
+All projections on actual inputs can be interpolated in the \(D_j\)
+on the finite joint spectra, so even the separate joint components
+fit these upper support bounds. We can also keep just the predecessors
+of finitely many desired output indices within a given upper order
+bound. The predecessors at stage \(i\) of an output \(e\) at stage \(k\)
+are contained in
+\[
+              e-(U_k-U_i)+\mathcal D.
+\]
+Capping by the upper order at that stage gives a finite list. Taking
+all such capped lists retains every earlier contributor, since each
+backward step adds a loss after the top shifts are removed. In either
+description triangular substitutions and their inverses restrict
+exactly to the entries used.
+
+The \(D_j(\epsilon)\) in the window are triangular matrices over
+\(\mathscr T\) polynomial in \(\epsilon\). At generic \(\epsilon\)
+the unit triangular columns \(F_{m+\epsilon\nu}\) simultaneously
+diagonalize them over rational functions of \(\epsilon\), by the
+formal identities. The permitted denominators for these columns are
+nonzero since the perturbed \(Q\)-values are pairwise distinct as
+polynomials in \(\epsilon\).
+
+Choose a real linear combination \(D\) of the \(D_j\) separating
+the distinct unperturbed tuples in the window, including \(\alpha\).
+Integrate \((\zeta-D(\epsilon))^{-1}\,d\zeta/(2\pi i)\) around a
+small positive circle enclosing only the value for \(\alpha\) at zero.
+The inverse uses only the scalar diagonal resolvents and a finite
+geometric expansion in the strictly triangular part. Each entry of
+the integral is therefore regular at zero. For small generic
+\(\epsilon\) it selects exactly the stated indices, or none if
+the tuple is absent. At zero the truncation of each actual joint
+eigenvector is either zero or an eigenvector of the triangular
+combination with its own eigenvalue. The integral consequently
+selects its required component. This argument also gives consistency
+under deeper truncations, by equality for generic \(\epsilon\).
+\end{proof}
+
+\begin{theorem}[One lift for a whole path]\label{shifts:lift}
+Fix the finite list of letters. If
+\[
+     P_{\alpha_j}M_{g_j}P_{\alpha_{j-1}}\cdots
+                   M_{g_1}P_{\alpha_0}\ne0
+\]
+on the reached space, there are \(m_i\in\mathbb Z^s\) with
+\begin{equation}\label{shifts:prefix}
+ \mathbf p(m_i)=\alpha_i,\quad m_i-m_{i-1}\in\Omega_{g_i},\quad
+ |m_i|\le C(1+\sqrt{\lambda_0}+i),
+\end{equation}
+where \(\lambda_0\) is the first numerical energy. One may specify
+only numerical energies at any subset of stages. The assertion concerns
+a nonzero composite. Separate nonzero blocks may have zero product.
+\end{theorem}
+
+\begin{proof}
+Given a composition on \(1\) with a nonzero output, keep a window
+containing a nonzero output coefficient. Use the regular projections
+of Lemma~\ref{shifts:windows}, using \(L\) alone for numerical
+projections. The resulting coefficient is regular with nonzero value
+at zero. In the perturbed column basis each step is a translation
+from~\eqref{shifts:scattering}, and each projection selects indices
+by their unperturbed values. Some chain must match all the tests.
+This conclusion uses only a finite sum of meromorphic products.
+Individual matching products could have poles. The starting column
+need not be indexed by zero, even though the initial monomial is \(1\).
+
+We first bound that possible ambiguity by a fixed experiment. Prepare
+a leading exponent \(p\) by a product of \(f_i\) from \(1\), projecting
+at each step to the leading energy. Follow with the \(s\) letters
+\(f_1,\ldots,f_s\) with preferred cumulative shifts
+\(a_i=\sum_{\ell\le i}t_\ell\), again projecting to the leading energies.
+Each projection preserves the full leading coefficient. Complete the
+experiment by the adjoint path back to the constant, giving a positive
+scalar. For any lift of the middle \(s\) steps, with start \(x\) and
+cumulative shifts \(v_i\), the energy differences satisfy
+\[
+   2v_i^t S(x-c)+q(v_i)=2a_i^t S(p-c)+q(a_i).
+\]
+There are finitely many proposals for \((v_i)\). If the \(v_i\) are
+dependent, a nonzero rational relation among them imposes a nontrivial
+affine equation on \(p\), since the \(a_i\) are independent
+and~\eqref{shifts:kernel} holds. Fix \(p\) in the monoid of the \(t_i\)
+avoiding all these equations. This is possible since a polynomial
+vanishing on that whole monoid is zero by successive univariate
+interpolation. Each independent proposal then determines at most
+one rational \(x\), again by~\eqref{shifts:kernel}. Thus the possible
+indices anywhere in this fixed experiment form a bounded set.
+
+By~\eqref{shifts:preparation} some measured preparation from \(1\)
+of length \(O(1+\sqrt{\lambda_0})\) gives a nonzero output through the
+stated composite, including its initial projection. Prepend the fixed
+experiment and apply the window argument to the result. Consecutive
+projections at one position select the intersection of their tests.
+Starting from the bounded indices of the experiment, each displacement
+is bounded by the finite translation lists, which proves
+\eqref{shifts:prefix}. The constant does not depend on the depth of the
+window or the length of a future continuation.
+\end{proof}
+
+\section{Recognizing a translated pattern}
+
+For the rest of the chapter choose a real list of letters containing
+the measured ones and the \(s\) independent leaders. Any further
+complex letters needed for finite-path calculations can be treated
+there separately. Put
+\[
+ \begin{split}
+    E_* &= \mathbb R^s/\ker S,\qquad y=x-c,\qquad [y]\in E_*,\\
+    G &= \{A\in{\rm GL}_s(\mathbb Q): A^tSA=S,\
+                      A\Omega_f=\Omega_f\text{ for all }f\}.
+ \end{split}
+\]
+The form \(q_*\) on \(E_*\) induced by \(q\) is nondegenerate.
+The quotient map is injective on rational vectors, though the image
+of the lattice need not be discrete. The group \(G\) is finite by
+its faithful permutation action on the spanning union of the lists.
+
+Choose a word \(g_1,\ldots,g_k\) and a preferred pattern of shifts
+using every pair \((f,w)\) with \(w\in\Omega_f\) at least once.
+Call such a pattern exhaustive. Denote its cumulative shifts by
+\(u_i\), and those of any competing pattern by \(v_i\), including
+\(u_0=v_0=0\). Write
+\[
+       E_v(x)=(Q(x+v_i))_{i=0}^k=\mathcal E_v([x-c]).
+\]
+
+\begin{lemma}[Pattern recognition]\label{shifts:patterns}
+There is an affine map \(X_u\) from the energy lists to \(E_*\)
+with \(X_u(E_u(x))=[x-c]\). There is a real polynomial \(\Pi\)
+on these lists with \(\Pi(E_u(x))\) not identically zero and
+\(\Pi(E_v(x))\) identically zero unless \(v_i=A u_i\) for one
+\(A\in G\). In the latter case \(X_u(E_v(x))=[A^{-1}(x-c)]\).
+Consequently, outside a fixed proper algebraic subset of rational
+starts \(p\), any rational \(x\) with \(E_v(x)=E_u(p)\) satisfies
+\[
+        v_i=A u_i,\qquad x=c+A(p-c).
+\]
+\end{lemma}
+
+\begin{proof}
+Subtract the initial energy from each coordinate. The differences
+\(2v_i^t S(x-c)+q(v_i)\) recover \([x-c]\) by an affine map \(X_v\)
+whenever the classes \([v_i]\) span \(E_*\), as for \(u\).
+For a deficient pattern the differences lie in an affine space of
+smaller dimension than that for the preferred pattern. Choose a
+nontrivial affine equation of this space not identically true on the
+preferred differences. For a spanning pattern its image is cut out
+exactly by the equations \(E=\mathcal E_v(X_v(E))\). If possible,
+choose a coordinate of \(E-\mathcal E_v(X_v(E))\) whose restriction
+to the preferred image is not identically zero.
+
+If all those equations hold identically, there is an affine map
+\(z\mapsto Bz+b\) on \(E_*\) with
+\(\mathcal E_v(Bz+b)=\mathcal E_u(z)\). The initial coordinate shows
+that \(B\) preserves \(q_*\), hence is invertible, and then \(b=0\)
+by nondegeneracy. Comparing linear parts of the differences gives
+\([v_i]=B[u_i]\). The two lists have exactly the same rational
+relations by~\eqref{shifts:kernel}. Since the \(u_i\) span
+\(\mathbb Q^s\), the rule \(u_i\mapsto v_i\) defines an invertible
+rational \(A\) inducing \(B\). It preserves \(S\), and maps each
+shift list into itself by exhaustiveness, thus onto itself.
+The product of the chosen equations supplies \(\Pi\), with empty
+product one. For \(v_i=A u_i\) the recovery formula follows directly.
+For the last assertion use the nonvanishing of \(\Pi(E_u(p))\) and
+injectivity of the quotient on rational vectors, since \(c\) is rational.
+\end{proof}
+
+\begin{corollary}[Reversal]\label{shifts:reversal}
+For this real list \(\Omega_f=-\Omega_f\) for every letter.
+In particular \(G^\pm=\langle G,-I\rangle=G\).
+\end{corollary}
+
+\begin{proof}
+The pattern calculation in Lemma~\ref{shifts:finiteness} gives a
+nonzero numerical path \(T\) with the preferred energy list at a
+generic integral start \(p\) in a fixed translate of the independent
+monoid. We can avoid any further finite list of proper algebraic
+conditions there. Lift \(T^*T\ne0\) by Theorem~\ref{shifts:lift}.
+The first half has labels \(c+A(p-c)+A u_i\) by the lemma.
+Every second-half label has the form \(c+A(p-c)+v\) with \(v\) in a
+fixed finite set. To have the energy of the reversed position \(i\)
+requires \(v=A u_i\), since for a different \(v\) equality imposes
+a proper affine equation on \(p\) by~\eqref{shifts:kernel}. Exclude
+all these equations before choosing \(p\). The reversed increments
+are therefore precisely the negatives of the first-half increments.
+The letters are real, so act by their own adjoints. Applying \(A^{-1}\)
+to each reversed shift proves the claim by exhaustiveness.
+\end{proof}
+
+\section{Polar hyperplanes}
+
+For \(0\ne b\in\mathbb Z^s\) let
+\[
+      H_b=\{x:Q(x)=Q(x-b)\}=\{x:2b^t S(x-c)=q(b)\}.
+\]
+For losses \(b\in\mathcal D\setminus\{0\}\), call \(H_b\) a pole if some scalar coefficient of a \(C_e(x)\)
+has a pole there. Throughout the proof on a hyperplane we work over
+its rational function field, so that regularity refers to its generic
+point. The recursion in~\eqref{shifts:series} permits no other
+divisors.
+
+\begin{theorem}[Pole structure]\label{shifts:poles}
+Every pole has \(q(b)\ne0\), is simple, and the residue with respect
+to its defining affine equation has the form
+\[
+                   F_{x-b} C(x),\qquad C(x)\ne0 ,
+\]
+with the transverse differential operator on the right. Except at
+finitely many poles there is an \(A\in G\) inducing the reflection
+in \([b]^\perp\) for \(q_*\). In particular
+\[
+                 SA=S-\frac{2(Sb)(Sb)^t}{q(b)},\qquad Ab=-b .
+\]
+All pole normals \(Sb\) belong to finitely many lines.
+\end{theorem}
+
+\begin{proof}
+\emph{Null hyperplanes.}
+Suppose \(q(b)=0\), and write \(H=H_b\). The subgroup
+\[
+              U=\{w\in\mathbb Z^s: Sw\in\mathbb R Sb\}
+\]
+consists of mutually orthogonal null vectors for \(S\). Indeed
+\(Sw=tSb\) gives \(b^t Sw=0\), and pairing with another member
+gives zero by symmetry. Translation by \(U\) preserves \(H\).
+The resonant losses, those with \(Q(x-e)=Q(x)\) on \(H\), are
+exactly \(\mathcal D\cap U\), by comparing normals.
+
+Specialize \(L\) in a finite window \(x-\mathcal D_{\le r}\) to
+\(H\), and write \(\lambda=Q(x)\). Matrices act on columns over the
+right module of differential operators. The product of the scalar
+diagonal factors \(L-\lambda_i\), one per row in order, annihilates
+the triangular matrix by the successive row filtration. Relatively
+prime scalar factors for distinct eigenvalues therefore give
+polynomial projections to the primary summands, by the polynomial
+remainder theorem with multiplicities. In the \(\lambda\)-primary
+summand there are unique columns \(e_u\) normalized to the identity
+on all the resonant rows, indexed by their resonant losses \(u\).
+To obtain them project the corresponding monomials and eliminate
+lower resonant entries by unit triangular operations. A primary
+vector zero on all resonant rows is zero, since a first nonzero row
+with a different diagonal value survives every power of
+\(L-\lambda\).
+
+These columns have support in \(x-u-\mathcal D\), by triangularity
+and the support of the projected monomials. They restrict consistently
+to smaller windows by uniqueness. Applying the same construction
+inside the translate below \(x-u\) shows that the coefficient in
+\(L-\lambda\) on this basis for a further loss \(a'\) is the one
+at the initial column evaluated at \(x-u\).
+Consequently if the strictly triangular part on this primary summand
+is ever nonzero, take the smallest positive weight of an active loss
+\(a'\) from the initial column across all windows. It exists by local
+finiteness. In the window ending at \(x-k a'\),
+\((L-\lambda)^k e_0\) has only the last row nonzero. Its coefficient
+is the product of \(k\) translates of the same nonzero differential
+operator at \(x-j a'\), \(0\le j<k\). Translation preserves the
+function field of \(H\), the ring has no zero divisors, and any other
+chain of \(k\) losses would exceed the cutoff.
+
+Choose a letter with top \(t\) such that \(t^t Sb\ne0\), possible by
+the spanning leaders. In the output window with the same loss bound
+and top \(x+t\), put \(y'=x-k a'+t\). The row \(\ell_{y'}\) extracting
+the last coordinate of the generic column basis is regular on \(H\).
+Indeed it is the left eigenrow of value \(Q(y')\) normalized to one
+at the last position. Backward substitution divides by
+\(Q(y'+w)-Q(y')\) for earlier rows. Identical vanishing on \(H\)
+requires \(0\ne w\in U\) by the normal comparison, but then the
+difference there is \(2t^t Sw\ne0\) by~\eqref{shifts:kernel}.
+The generic row identity
+\[
+       \ell_{y'} M_f \prod_{w\in\Omega_f}(L-Q(y'-w))=0
+\]
+follows from~\eqref{shifts:scattering}, since only columns with
+indices \(y'-w\) can enter the indicated output coordinate.
+Everything displayed is regular on \(H\). On the primary summand
+each factor with \(Q(y'-w)\ne\lambda\) is invertible by nilpotence,
+and the factors commute. Hence \(\ell_{y'}M_f\) kills
+\((L-\lambda)^k e_0\) for \(k\ge|\Omega_f|\). This contradicts the
+nonzero last row just proved, since multiplication takes that row
+to the last output row by its nonzero top coefficient.
+
+Thus every such primary summand consists of eigenvectors.
+Induct through the recursion for \(F_x\). At a resonant denominator
+the earlier specialized coefficients form an eigenvector in the
+earlier window. It extends through the new row by consistency of the
+normalized eigenvectors. The recursion numerator must therefore
+vanish on \(H\). Division by the simple affine factor leaves the
+coefficient regular. This proves absence of null poles.
+
+\emph{Non-null hyperplanes.}
+Let \(q(b)\ne0\). If \(Q(x-w)=Q(x)\) on \(H_b\) for an integer \(w\),
+then \(Sw=tSb\) and \(q(w)=tq(b)\). Symmetry also gives
+\(q(w)=t^2q(b)\), so \(t=0\) or \(1\). By~\eqref{shifts:kernel}
+the only possibilities are \(0,b\). In particular different such
+losses give distinct hyperplanes. Only the divisor at loss \(b\)
+can vanish in the recursion. Any pole is simple, with first nonzero
+residue \(C(x)\) at that loss. Taking residues of the eigenvalue
+equation gives \(F_{x-b} C(x)\) throughout, since there is no further
+resonance below \(x-b\) at that energy.
+
+Discard the finitely many \(b\) that are differences of two shifts
+of a common letter. Also discard the hyperplanes for which, on
+\(H_{-b}\), a nonzero \(A_{f,w}\) has a pole or vanishes identically,
+or two distinct shifts of a letter give identically equal energies.
+These exceptions are finite by rationality, finiteness of the shift
+lists, distinctness of the non-null hyperplanes and
+\eqref{shifts:kernel}. Taking residues in the generic identity
+\[
+       \prod_{v'\in\Omega_f}(L-Q(x+v'))\, M_f F_x=0
+\]
+gives the same annihilator for \(M_f F_{x-b} C(x)\) on \(H_b\).
+Fix \(w\in\Omega_f\). First isolate that shift on the lower input by
+applying the product of \(L-Q(x-b+w')\) over \(w'\ne w\) in
+\(\Omega_f\). Before specialization, with the right factor \(C(x)\)
+omitted, the top is \(x-b+w\), by~\eqref{shifts:scattering}.
+The product applied to \(M_f F_{x-b}\) is regular along \(H_b\).
+After specialization and right multiplication by \(C(x)\), all
+higher terms still vanish and its indicated coefficient is
+\[
+   A_{f,w}(x-b) C(x)
+       \prod_{w'\ne w}\big(Q(x-b+w)-Q(x-b+w')\big)\ne0 .
+\]
+Here \(x-b\in H_{-b}\) and the symbol argument prevents cancellation
+of the ordered product. No separate shifted output column has been
+specialized.
+
+The annihilator commutes with the isolating factors, so comparison
+at the top implies \(Q(x+v')=Q(x-b+w)\) on \(H_b\) for some
+\(v'\in\Omega_f\). Writing \(D=v'-w+b\), the linear parts give
+\(SD=tSb\), and the constants give
+\[
+             t\big((t-1)q(b)+2b^t Sw\big)=0 .
+\]
+The case \(t=0\) would give \(D=0\) by~\eqref{shifts:kernel},
+one of the discarded differences. Hence
+\[
+                 Sv'=Sw-2Sb\,\frac{b^t Sw}{q(b)} .
+\]
+The prescription is the reflection on \(E_*\). Its rational lifts
+are unique by~\eqref{shifts:kernel}, and preserve all rational
+relations among the shifts in both directions. They therefore
+extend to an invertible rational \(A\) permuting each list,
+preserving \(S\), with \(Ab=-b\) by the same uniqueness.
+For each induced reflection its minus space is a single line in
+\(E_*\), and \(S\) identifies \(E_*\) with its image. Finiteness of
+the group and of the exceptions proves the assertion on normal lines.
+\end{proof}
+
+\section{From formal multipliers to differential operators}
+
+Define \(R_p\) at first only by triangular substitution,
+\[
+                      R_p F_x=F_x p(x),
+\]
+for a scalar polynomial \(p\). Every loss of this identity is a finite
+calculation. There is no presumed convergence in the angles.
+
+\begin{theorem}[Commuting operators]\label{shifts:operators}
+Suppose \(p(x)=p_*([x-c])\) is a real polynomial invariant in its
+centered quotient variable under \(G^\pm\), and
+\begin{equation}\label{shifts:compatibility}
+            p(x)=p(x-b)\quad\text{on every pole }H_b .
+\end{equation}
+Then \(R_p\) is the expansion of a real analytic, formally symmetric
+differential operator on the compact cover, invariant under the
+recovered finite isometry group. Its coefficients on the chart are
+rational in \(z\) over algebraic germs in \(u\). For \(p\ne0\) its
+order is \(\deg p\), with zero-loss action \(p(x)\) and strictly lower
+remaining terms. All these operators commute with \(L\) and one
+another and preserve \(\mathcal W\).
+\end{theorem}
+
+\begin{proof}
+\emph{A common left factor.}
+Use the exhaustive pattern and polynomial \(\Pi\) of
+Lemma~\ref{shifts:patterns}. For any real polynomial \(H\) on energy
+lists define \(D[H]\) by linear extension of
+\[
+ E_0^{j_0}\cdots E_k^{j_k}\longmapsto
+      L^{j_k} M_{g_k} L^{j_{k-1}}\cdots M_{g_1} L^{j_0}.
+\]
+Here \(E_i\) in the monomial denotes an energy coordinate. The result
+is a global analytic differential operator. On \(F_x\) its term for a
+pattern \(v\) is \(F_{x+v_k}\) times \(H(E_v(x))\) and the ordered
+product of its shift coefficients at the corresponding translated
+arguments. Distinct patterns give distinct lists at generic \(x\)
+because at a differing position the energy difference is nonconstant by
+\eqref{shifts:kernel}.
+
+Choose a real \(x_0\) where the lists are distinct, all the finitely
+many products are regular, the preferred product is nonzero and
+\(\Pi(E_u(x_0))\ne0\). This is possible by the symbol argument and
+by avoiding finitely many proper polynomial zero sets, testing a
+nonzero differential coefficient at an ordinary germ point if needed.
+Interpolate a real polynomial \(P_0\) equal to one at the preferred
+list there and zero at the others. Set
+\[
+       D_*=D[P_0\Pi],\qquad
+       D_p=D[P_0\Pi\,p_*(X_u(E))].
+\]
+Then \(D_*\ne0\), since the coefficient of the preferred final shift
+is nonzero at \(x_0\), even allowing other paths to that shift. This
+test evaluates only the finite rational products. For every surviving
+pattern \(p_*(X_u(E_v(x)))=p(x)\) by invariance. Thus on the columns,
+hence in monomial coordinates by triangular inversion,
+\begin{equation}\label{shifts:division}
+                         D_* R_p=D_p .
+\end{equation}
+
+\emph{Cancellation of poles and order.}
+Write \(R_p(z^x w)=\sum_b z^{x-b}R_b(x)w\), with \(R_0=p\).
+In increasing loss the equation determining the next operator is
+\[
+ R_e(x)=p(x)C_e(x)-
+       \sum_{\substack{b+v=e\\ b\ne0}} R_v(x-b) C_b(x),
+                    \qquad b,v\in\mathcal D .
+\]
+Assume the earlier operators are polynomial in \(x\).
+All possible poles are then inherited from the columns and are simple.
+At \(H_\ell\) with pole loss \(\ell\) the residue column is
+\(F_{x-\ell}C(x)\) by Theorem~\ref{shifts:poles}. No residue contributes
+unless \(e-\ell\in\mathcal D\). When it does, the sum of residues on the
+right uses the identity \(R_pF_{x-\ell}=F_{x-\ell}p(x-\ell)\) only through
+loss \(e-\ell\), since all those operator losses are earlier. The
+remaining residue thus has the factor \(p(x)-p(x-\ell)\), which
+vanishes by~\eqref{shifts:compatibility}. There are no other
+denominators. Cancellation of the irreducible affine factors proves
+polynomiality coefficientwise, also at intersections.
+
+Let \(m_p=\deg p\), omitting the trivial zero case. Count the degree
+in \(x\) plus differential order in \(u\). The formal commutator
+\([L,R_p]\) vanishes. At any loss \(e\ne0\) its term involving the
+current unknown is
+\((Q(x-e)-Q(x))R_e(x)\). All other terms have order at most \(m_p+1\)
+by induction. Indeed their possible order \(m_p+2\) terms cancel
+between the two multiplication orders because their principal
+symbols commute. Differentiating a coefficient or taking a difference
+under fixed translation loses at least one degree. The scalar factor
+of the current term has degree one, so \(R_e\) has order at most
+\(m_p\). Expressing the polynomials in logarithmic derivatives
+therefore gives a differential operator of finite order with formal
+coefficients, of order exactly \(m_p\) by the zero loss.
+
+\emph{Rational coefficients on the chart.}
+Let \(r\) be the order of \(D_*\). In differential degree \(r+m_p\)
+equation~\eqref{shifts:division} multiplies the unknown homogeneous
+symbol by the nonzero principal symbol of \(D_*\). Over the chart's
+rational coefficient field this is an injective linear map, since
+the polynomial ring in cotangent variables is a domain. Solve a
+nonzero full-column minor. In the fraction field of the series domain
+the solution is unique, so the formal top coefficients are expansions
+of rational functions. Both given operators have coefficients rational
+in \(z\) over algebraic germs by their word definitions. Subtract the
+product of \(D_*\) with the recovered highest-order terms and proceed
+downward. The same argument recovers every lower coefficient in this
+field. Rational expansion is injective, so the commutation and division
+identities hold on the actual chart wherever the coefficients are
+regular.
+
+\emph{Analytic continuation on the cover.}
+Write operators globally using symmetric covariant derivatives for
+the analytic metric. Repeat the symbol division for the unknown
+right factor in~\eqref{shifts:division} starting at order \(m_p\).
+At each order the symbol multiplication map \(B\) has a canonical
+left inverse \((B^*B)^{-1}B^*\) wherever the principal symbol of
+\(D_*\) is a nonzero tensor. The adjoint here uses the real tensor
+metrics. The formula is real meromorphic by the adjugate formula,
+and the regular set is dense by analyticity. These formulas recover
+the chart solution on a nonempty open subset by uniqueness, so all
+the required equations hold as meromorphic identities on the
+connected cover. This includes vanishing of any orders above
+\(r+m_p\) in \(D_p\) and commutation with \(L\). The recovered
+operator is real and invariant under the finite group by construction.
+
+To remove singularities, let \(P\) be the sum of the already recovered
+analytic higher-order terms, initially zero. Suppose the remainder
+has order at most \(j\), with homogeneous symbol \(K_j\).
+The order \(j+1\) equation in
+\([L,R_p-P]=-[L,P]\) gives
+\[
+                         X_H K_j=B_j
+\]
+with \(H\) the kinetic Hamiltonian and \(B_j\) analytic and
+polynomial in the covector. This is the principal commutator formula,
+obtained by letting one derivative hit a coefficient in the two
+products, with the constant kinetic normalization absorbed into
+\(B_j\). It applies also for \(j=0\).
+For the geodesic flow \(\Phi^t\) the identity
+\[
+ K_j(\Phi^t w)-K_j(w)=\int_0^t B_j(\Phi^v w)\,dv
+\]
+holds for small times on an ordinary open box. It extends
+meromorphically on the connected cotangent bundle times \(\mathbb R\)
+by analytic identity. The flow is complete by compactness and
+analytic by analytic dependence of solutions, so the right side is
+analytic on every finite time interval. The flow diffeomorphisms
+preserve the meromorphic meaning of the endpoint expressions.
+
+At a missing position choose a covector whose time-one endpoint
+lies over the dense open regular set, by geodesic connectivity with
+arbitrary speed. In a product neighborhood of this state the endpoint
+value minus the integral is analytic. Interpolate it at finitely
+many covectors in that neighborhood determining a homogeneous
+polynomial of degree \(j\). Such a list exists since a polynomial
+zero on an open covector set is zero. The resulting analytic
+coefficients agree on the regular set with the coefficients of
+\(K_j\) and extend them across the position. Subtract the recovered
+covariant term and repeat through degree zero.
+
+\emph{Symmetry and joint action.}
+The chart volume density \(\rho=(\det g^{ij})^{-1/2}\), with
+\(g^{ij}\) the contravariant metric in the chart, has formal leading
+exponent \(-2c\). Thus the bilinear transpose of
+\(\partial_i^{\log}\) has leading action \(2c_i-x_i\).
+Logarithmic derivatives of the density in \(u\) have order at most
+zero in the angular ordering. Transposing any strictly lowering term
+keeps it strictly lowering, while the zero-loss term has scalar
+coefficients and no \(u\)-derivatives. The transpose has leading
+polynomial \(p(2c-x)=p(x)\) and commutes with \(L\).
+Its difference from \(R_p\) would have a first nonzero loss \(b\)
+whose coefficient is killed by \(Q(x-b)-Q(x)\), impossible.
+Expansion is valid here since the logarithmic derivatives of
+\(\rho\) are rational. Reality now gives formal Hilbert symmetry.
+Commutation with the other \(R_p\)'s follows by the simultaneous
+formal identities, rational expansion and analytic continuation.
+Finally commutation with \(L\) and finite-group invariance preserve
+each reached eigenspace. Only finite dimensional symmetric
+restrictions are required.
+\end{proof}
+
+For any fixed finite list of these operators the leading comparisons
+remain valid in a common smaller ball of order directions. This
+follows by retaining the finite numerator and denominator comparisons
+in each rational coefficient. Thus they qualify as joint tests in
+Lemma~\ref{shifts:windows} and Theorem~\ref{shifts:lift}. They act
+as auxiliary operators on the continuum, without changing the list
+of measured functions.
+
+\section{Uniform control of the column basis and its inverse}
+
+The regularity of the cluster projections does not bound the poles
+of the separate columns or of their inverse. We need a bound
+independent of depth, especially when the rows act on transverse
+germs of many variables.
+
+\begin{lemma}[Uniform pole order]\label{shifts:bounds}
+Use \(m+\epsilon\nu\) as in Lemma~\ref{shifts:windows}.
+There is a constant \(B\ge0\) such that every coefficient in every
+column \(F_{m+\epsilon\nu}\) and every row of the inverse has pole
+order at most \(B\) in \(\epsilon\) at zero, uniformly in \(m\) and
+in the loss cutoff. The orders of transverse differentiation need
+not be bounded.
+\end{lemma}
+
+\begin{proof}
+A pole is simple and there are only finitely many normal lines by
+Theorem~\ref{shifts:poles}. Distinct hyperplanes with proportional
+normals are disjoint. At any point at most one hyperplane per normal
+line passes through the point, and \(\nu\) is transverse to all of
+them. Factoring each scalar denominator therefore proves the column
+bound with \(B\) the number of normal lines. This also applies at
+\(2c-m\) in direction \(-\nu\).
+
+Expand the density, adding its finitely many generator losses to
+\(\mathcal D\) as needed,
+\[
+           \rho=z^{-2c}\sum_{e\in\mathcal D}\rho_e(u)z^{-e},
+                     \qquad \rho_0\ne0 .
+\]
+Choose a local square root for the leading coefficient and use the
+binomial expansion for the strictly lowering part. For
+\(f=\sum_n z^{n+\epsilon\nu} f_n(u)\) supported in finitely many
+descending translates, define
+\begin{equation}\label{shifts:inverse}
+ \ell_m f=
+ \rho_0^{-1}\sum_{b,e\in\mathcal D}
+ C_b(2c-m-\epsilon\nu)^{\mathsf t}
+                       \big(\rho_e f_{m+b+e}\big).
+\end{equation}
+The transpose acts only in \(u\), without conjugation. This row has
+a finite calculation, and division by \(\rho_0\) follows the
+differentiation.
+
+Indeed the constant angular coefficient of the product
+\(\rho(F_{2c-m-\epsilon\nu} h)f\), paired by integration in \(u\),
+gives the pairing of \(h\) with \(\rho_0\ell_m f\) after integration
+by parts. One can take compactly supported smooth tests in a small
+ordinary coefficient box, since only finitely many differential
+terms contribute. The divergence formula moves \(L\) between the
+two factors. Every total angular derivative has zero constant
+coefficient, because the total angular exponents including the
+density are integral. Thus
+\[
+  \big(Q(n+\epsilon\nu)-Q(m+\epsilon\nu)\big)
+                         \ell_m F_{n+\epsilon\nu}=0 ,
+\]
+using \(Q(2c-x)=Q(x)\). For \(n\ne m\) the prefactor is a nonzero
+polynomial. For \(n=m\) only the leading entries can contribute and
+give the identity. This proves the inverse formula by triangular
+uniqueness. Each summand contains just one transposed column
+coefficient. Transverse derivatives cannot worsen an
+\(\epsilon\)-pole with scalar denominator, proving the same bound
+for the inverse.
+\end{proof}
+
+The finitely many original leading denominators, including those for
+the metric and the chosen density branch, are units on a sufficiently
+small ordinary coefficient box. All entries calculated by expansion,
+recursion, differentiation and the transpose above then have analytic
+germ coefficients in their \(\epsilon\)-expansions there. In particular
+the finitely many nonzero \(A_{f,w}\) have a common finite bound on
+their transverse orders, unchanged on taking Laurent coefficients
+in \(\epsilon\).
+
+\section{Separating labels up to exceptional intersections}
+
+Take the finite list of exceptions to the reflection conclusion
+in Theorem~\ref{shifts:poles} and close it under \(G^\pm\),
+omitting repetitions. Denote the resulting set by \(\mathcal B\).
+Its elements are rational and non-null. Additional non-null pole
+losses and their orbits may be included. In the centered variable
+\(y=x-c\) put
+\[
+ \delta_b(y)=2b^t Sy-q(b),\qquad
+ U(y)=\prod_{b\in\mathcal B}\delta_b(y)^2.
+\]
+Choose real invariant polynomials \(R_i\) separating the \(G^\pm\)
+orbits in \(E_*\), including \(R_0=1\). In a linear coordinate
+system on \(E_*\) take the coefficients in \(t,v\) of
+\[
+                \prod_{A\in G^\pm}(t-v^t[A y]).
+\]
+Factorization into monic linear factors gives separation. When
+\(S\) is invertible use the original coordinates, so these
+polynomials have rational coefficients. Define
+\begin{align}
+ p_b(y)&=\prod_{\substack{a'\in\mathcal B\\ a'\ne b}}
+                  \delta_{a'}(y)^2
+         \prod_{\substack{a'\in\mathcal B\\ a'\ne-b}}
+                  \delta_{a'}(y-b)^2 ,\notag\\
+ P_i(y)&=\sum_{b\in\mathcal B}p_b(y)\,R_i([y-b/2]).
+                                        \label{shifts:midpoint}
+\end{align}
+Use empty product one and empty sum zero. Our joint polynomials are
+\begin{equation}\label{shifts:tests}
+ \mathbf p(x)=\big(Q(x),\ (U(y)R_i([y]))_i,\ (P_i(y))_i\big).
+\end{equation}
+
+\begin{proposition}[Separation]\label{shifts:separation}
+The polynomials in~\eqref{shifts:tests} give joint tests.
+Consider all integer \(x\) giving one tuple, and their centered
+labels \(y=x-c\).
+\begin{enumerate}
+\item If \(U\ne0\), all labels are in one \(G^\pm\)-orbit.
+\item If \(U=0\) and \(P_0>0\), the number of labels and their
+diameter modulo \(G^\pm\) are uniformly bounded.
+\item If \(U=P_0=0\), each label lies on one of finitely many
+fixed affine translates of
+\(\ker(b^t S)\cap\ker(a'^t S)\) for \(b,a'\in\mathcal B\) with
+independent normals.
+\end{enumerate}
+For \(s\le3\) the number of labels per tuple is uniformly bounded
+apart from a fixed finite list of numerical energies. All assertions
+continue to hold on adjoining further joint tests.
+\end{proposition}
+
+\begin{proof}
+The polynomials are invariant on \(E_*\) in centered coordinates by
+permutation of the factors and summands. At a nonexceptional pole
+the reflection on the quotient sends \([y]\) to \([y-b]\).
+At an exceptional wall \(\delta_b(y)=0\) the values of \(U\) at
+\(y,y-b\) are both zero. In the midpoint sum only the \(b\)-term can
+survive at \(y\), and only the \(-b\)-term at \(y-b\). They agree
+because the midpoint is the same and \(p_{-b}(y-b)=p_b(y)\).
+This gives~\eqref{shifts:compatibility}, so
+Theorem~\ref{shifts:operators} applies.
+
+If \(U\ne0\), take ratios to recover every \(R_i([y])\) and then
+the orbit of \(y\), using injectivity on rational vectors. If
+\(U=0\) and \(P_0>0\), precisely one wall \(\delta_b=0\) contains
+\(y\), since two walls kill all the summands. The ratios \(P_i/P_0\)
+recover the orbit of \(y-b/2\), again rational. Hence there are at
+most \(|\mathcal B||G^\pm|\) labels. In a \(G^\pm\)-invariant
+Euclidean norm the distance between any two after a suitable group
+translation is at most \(\max_{b\in\mathcal B}|b|\).
+
+Finally let \(U=P_0=0\). On a wall \(\delta_b(y)=0\) we must have
+\(p_b(y)=0\). This gives either \(\delta_{a'}(y)=0\) with
+\(a'\ne b\), or \(\delta_{a'}(y-b)=0\) with \(a'\ne-b\).
+If \(Sa'=tSb\), then \(t\ne0\) and \(q(a')=t^2q(b)\).
+The first equation forces \(t=1\), the second \(t=-1\).
+Both are excluded by~\eqref{shifts:kernel}. This proves independence.
+For \(s\le3\) the resulting affine sets are at most lines.
+A nonconstant quadratic or affine energy on a line has at most two
+points per value. A constant energy on one of the finitely many
+lines contributes just one exceptional value.
+\end{proof}
+
+One can also use the simpler norm test
+\[
+ U(y)V(y),\qquad V(y)=\sum_{A\in G^\pm}|SAy|^2.
+\]
+Here \(V\) is positive definite on the quotient, and \(UV\)
+satisfies the pole condition by the same argument as for \(U R_i\).
+Neither the separation statement nor the lift of a path asserts
+that a formal label determines an individual eigenfunction.
+For \(s<d\) a leading coefficient is an entire transverse germ.
+The remaining task is to control these multiplicities and the
+geometry of the exceptional sets together with the shifts.

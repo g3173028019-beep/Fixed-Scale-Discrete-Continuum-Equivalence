@@ -1,0 +1,1090 @@
+\chapter{Placement from finite word tests}\label{ch:boxes}
+
+How much of a microscopic realization can be specified by the word
+table alone? At fixed positive spacing one can test the entire set
+of admissible Euclidean dimensions with finite polynomial systems.
+The systems need a common lower bound for the mass of one site.
+They need no prescribed tail of the mass distribution. An apparent
+loss of mass in passing from boxes to an infinite placement disappears
+after normalization by ergodicity of the \emph{observations}.
+
+An additional choice concerns elapsed time. Equality of all words
+can enforce equality of different decompositions of a time interval
+on a quotient of the hidden space. Requiring the same equality on
+the microscopic transition matrices changes the answer, even if one
+permits errors of finite rank.
+
+\section{A common placement}
+
+Write \(\mathcal B\) for a finite alphabet of outcomes and
+\(S\subset(0,\infty)\) for a nonempty set of allowed gaps. A table
+\[
+ W(i_0,s_1,i_1,\ldots,s_l,i_l),\qquad
+ i_j\in\mathcal B,\quad s_j\in S,
+\]
+gives consistent probabilities for each prescribed sequence of
+gaps. Summing the first or last outcome deletes that position
+and its adjacent gap, with the resulting marginal independent
+of the deleted gap. This convention gives stationary laws under
+translation by one period for every periodic choice of gaps.
+Interior summation gives a blank and retains both adjacent steps.
+We use two hypotheses.
+\begin{enumerate}
+\item Each entry is continuous in its finite list of gaps.
+\item For every nonempty finite gap list repeated periodically,
+the observation law is ergodic for the shift by one full period.
+\end{enumerate}
+For one tick the second condition is ordinary ergodicity. Both
+conditions hold for stationary heat on a closed connected manifold.
+Indeed \(K_t\) depends strongly continuously on \(t\), and
+\(K_{jT}\) tends strongly to projection on constants when \(T>0\)
+is the total of a period. Factoring between separated cylinder
+events proves mixing for that shift, first on cylinders and then on
+all events by approximation.
+
+A realization uses one probability \(\pi\), one likelihood vector
+\(\ell_x\) at each site and one row-stochastic matrix \(P_s\) per
+gap, with \(\pi P_s=\pi\). All entries of \(P_s\) are required
+to be Borel in \(s\) in the relative topology. Sites in
+\(\mathbb R^n\) have separation at least \(a>0\) and one common
+finite bound on the length of a step. We may prescribe \(a\)
+arbitrarily. The jump bound can be chosen in the realization.
+
+Fix \(n\ge1\) and an increasing exhaustion \(S_R\) of a countable
+dense subset \(S_0\subset S\) by nonempty finite sets. For one
+tick take all \(S_R=S\). Given positive integers \(J,b\), put
+\(\Lambda_R=[-R,R]^n\cap\mathbb Z^n\).
+At each integer \(R>J\) seek masses \(p_x\ge0\), probability
+vectors \(\ell_x\) and nonnegative matrices \(T_s\), \(s\in S_R\),
+on \(\Lambda_R\). Require
+\begin{align}
+ &\sum_{x\in\Lambda_R}p_x\le1,\qquad p_0\ge 1/b,
+   \qquad T_s(x,y)=0\quad\text{if }\|x-y\|_\infty>J,
+   \label{boxes:mass}\\
+ &\sum_y T_s(x,y)\le1,\qquad
+   \sum_x p_x T_s(x,y)\le p_y .
+   \label{boxes:balance}
+\end{align}
+The row inequality is an equality for \(x\in\Lambda_{R-J}\),
+the second for \(y\in\Lambda_{R-J}\). For every list of at most
+\(R\) outcomes with gaps in \(S_R\), require
+\begin{equation}\label{boxes:upper}
+ \sum_{x_0,\ldots,x_l\in\Lambda_R}
+ p_{x_0}\ell_{x_0}(i_0)
+ \prod_{j=1}^l T_{s_j}(x_{j-1},x_j)\ell_{x_j}(i_j)
+ \ \le\ W(i_0,s_1,\ldots,s_l,i_l).
+\end{equation}
+For a single outcome the right side is \(W(i_0)\).
+The terms on the left correspond to paths that stay in the box.
+
+\begin{theorem}[Anchored finite boxes]\label{boxes:test}
+Under the two table hypotheses a realization in \(n\) coordinates
+exists if and only if
+\begin{equation}\label{boxes:criterion}
+ \exists\, J,b\in\mathbb N_{>0}\quad
+ \forall\, R>J\quad
+ \text{\eqref{boxes:mass}--\eqref{boxes:upper} are feasible}.
+\end{equation}
+There is no compatibility requirement on the finite witnesses.
+The test remains exact with either or both of these additions.
+\begin{enumerate}
+\item For reversibility require
+\(p_x T_s(x,y)=p_y T_s(y,x)\).
+\item For commuting transitions equate rows of \(T_sT_t\) and
+\(T_tT_s\) at all \(x\in\Lambda_{R-2J}\) for \(s,t\in S_R\).
+An interior of negative radius is empty.
+\end{enumerate}
+The admissible positive dimensions form the upward closure of
+the least \(n\) satisfying the test, or the empty set if none
+does. Dimension zero, if admitted, permits exactly independent
+draws of one fixed outcome distribution.
+\end{theorem}
+
+\begin{proof}
+Partition \(\mathbb R^n\) into half-open cubes of side
+\(a/(2\sqrt n)\). Each contains at most one site. Use integer cube
+indices and translate so a site of positive mass is at zero.
+There is a finite integer displacement bound \(J\) in the sup norm,
+and some \(b\) gives the required mass there. Fill empty cells
+with absorbing states of mass zero. Restriction gives the tests
+since discarded paths have nonnegative weight, and the interiors
+retain all paths of one or two steps as required.
+
+Conversely take arbitrary witnesses along increasing radii.
+All coordinates lie in compact intervals. Diagonal extraction
+on the countably many fixed sites, edges and gaps in \(S_0\)
+gives limiting arrays on \(\mathbb Z^n\). The conservation
+identities hold everywhere, since each involves just a fixed
+finite neighborhood. The same argument applies to balance and
+commutation when requested. Finite partial sums show that the
+common invariant mass \(p\) has total
+\[
+                    1/b\le \mu=\sum_x p_x\le1 .
+\]
+For each word take first just the paths in a fixed smaller box
+in \eqref{boxes:upper}. Pass to the limit, then increase the
+smaller box to exhaust all paths.
+
+Fix any periodically repeated gap list in \(S_0\). The resulting
+observation measure \(Q\) has mass \(\mu\), is stationary for the
+period shift and is dominated on cylinders by the prescribed
+probability \(\mathbb P\). Disjoint refinement and the monotone
+class theorem give \(Q\le\mathbb P\) on all events. On two-sided
+sequences the density of \(Q\) with respect to \(\mathbb P\)
+is invariant under the invertible period shift and hence
+constant by ergodicity. Thus \(Q=\mu\mathbb P\). Every finite gap
+pattern begins some periodic sequence. Normalization by this
+\emph{one} number \(\mu\) recovers every word over \(S_0\).
+Delete zero-mass sites, which receive no transitions from
+positive-mass sites, and put \(\pi=p/\mu\).
+
+To pass to \(S\), let \(\mathcal K\) be the product over the
+remaining sites of the probability simplexes on their finite
+allowed successor sets. It is compact metrizable. The relative
+closure in \(S\times\mathcal K\) of the graph on \(S_0\) has
+nonempty compact fibers. It has a Borel choice, as follows.
+Cover \(\mathcal K\) at level \(j\) by finitely many closed balls
+of radius \(2^{-j}\). Retain the first ball meeting the fiber
+in common with all earlier retained balls. On each fixed finite
+branch the test is Borel, since a closed subset of a product with
+compact second factor projects to a closed set. The centers tend
+to the unique point in the nested intersections. Restore the
+original choices at the countable set \(S_0\).
+
+For any finite list approximate its distinct gaps independently
+by points of \(S_0\) whose matrices tend to the chosen ones, using
+one sequence for repeated occurrences. Each entry of a fixed
+product is a finite path sum. This proves conservation, balance
+and the requested commutations by passage to limits. Conditional
+word probabilities at a fixed starting site are finite sums too.
+Dominated convergence against the now fixed \(\pi\) and continuity
+of the prescribed table give exact agreement. Place site \(x\)
+at \(a x\). The jumps are at most \(a\sqrt n J\). Appending zero
+coordinates proves upward closure, and \(\mathbb R^0\) has only
+one point.
+\end{proof}
+
+The limit here increases the range of integer addresses. The
+spacing of the resulting realization is fixed. Each test is a
+finite system of weak polynomial inequalities and equalities
+with compact variables. At fixed \(J,b\) its feasible tables
+are closed in the topology of entrywise convergence and decrease
+with \(R\) by restriction. Thus failure at these parameters is
+detected at a finite stage and persists under small perturbations
+of finitely many entries. The full property is a countable union
+of closed sets relative to the table hypotheses. No uniform
+finite test for all \(J,b\) follows.
+
+\begin{corollary}[Concentration and other variants]\label{boxes:variants}
+The following changes preserve the criterion in their indicated
+classes.
+\begin{enumerate}
+\item For \(\log N_\pi(e^{-u})=o(u)\) quantify also over one
+sequence of positive integers \(A_j\) with \(\log A_j=o(j)\).
+At stage \(R\) impose, for every \(1\le j\le R\),
+\begin{equation}\label{boxes:tail}
+ \exists\, F_j\subset\Lambda_R,\qquad |F_j|\le A_j,\qquad
+ \sum_{x\in\Lambda_R\setminus F_j}p_x\le e^{-j}p_0 .
+\end{equation}
+\item Without periodic ergodicity, quantify over increasing
+integer radii \(r_j\) and require
+\(\sum_{x\in\Lambda_{r_j}}p_x\ge1-1/j\) whenever \(r_j\le R\).
+\item Without continuity and without a measurability requirement
+on the matrices, use every finite subset of \(S\) at every radius.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For concentration a genuine realization supplies \(A_j\) by
+allowing error \(e^{-j}p_0\), a constant shift of logarithmic
+accuracy. Each constraint is a finite disjunction. It survives
+restriction to every smaller fixed box, by intersecting \(F_j\)
+with that box. There the inequality passes to limits. The sum
+of the largest \(A_j\) masses in increasing boxes tends to the
+supremum of the sums over all sets of size at most \(A_j\), attained
+by the largest masses of the summable sequence. Hence the
+normalized error is at most \(e^{-j}p_0/\mu\le e^{-j}\).
+Rounding \(u\) up gives the assertion for real \(u\).
+
+The radii in the second variant exist for each probability and
+force \(\mu=1\), so domination suffices. In the third, apply
+compactness of the product of all coordinate intervals. Any
+finite collection of local equations, mass bounds on finite
+sets and word inequalities restricted to finite boxes is met
+in a sufficiently large box for the union of the finitely many
+control sets involved. Their closed constraints therefore hold
+simultaneously somewhere. The same normalization argument
+applies directly to all periods.
+\end{proof}
+
+For measured real functions \(f_1,\ldots,f_r\) with a blank,
+an equivalent formulation uses the \(2r\) likelihoods
+\((1\pm f_i/C)/(2r)\). Take a positive integer \(C\) bounding
+the absolute values on the continuum, and quantify over such
+\(C\) if the hidden marks have no specified common bound. Impose
+the pair sum \(1/r\) at every site. Multilinearity with one
+letter per position converts the original table to the new one,
+and \(rC\) times the difference of a pair recovers each mark.
+Thus the positive path inequality does not require positivity
+of the original measured functions.
+
+\section{Why the common anchor matters}
+
+Without a mass floor the zero measure passes all the local upper
+tests. Even allowing a different positive floor at each radius
+would lose the compactness argument. There is a corresponding
+failure of closedness among ergodic laws.
+
+\begin{example}[Rotation words]\label{boxes:rotation}
+For \(0<\alpha<1\) and \(U\) uniform on \([0,1)\), take
+\[
+ X_j=\lfloor U+(j+1)\alpha\rfloor-\lfloor U+j\alpha\rfloor .
+\]
+The word laws vary continuously in \(\alpha\), since for a
+fixed word only finitely many intercepts can be discontinuities
+at a given slope. At a rational slope of denominator \(q\) in
+lowest terms the \(q\) equal subintervals are cyclically permuted
+and the digit is fixed on each. This cycle fits on
+\(\{0,\ldots,q-1\}\) with jumps at most two, by traversing the
+even sites upwards and the odd sites downwards.
+
+An irrational rotation is ergodic since invariance kills every
+nonconstant Fourier coefficient. The binary process has entropy
+rate zero, as the first \(l\) digits partition the circle into
+at most \(l+1\) arcs. Its averages tend to the
+irrational slope by telescoping. It has no stationary countable
+hidden realization, regardless of placement.
+
+Indeed for an ergodic finite-alphabet process of entropy rate
+zero, the entire future is measurable in the past modulo null
+sets. The chain rule identifies the entropy rate with the limit
+of the decreasing conditional entropies of the next letter given
+longer pasts. Martingale convergence gives the entropy given the
+full past, so the letter and then all later letters are determined.
+In a stationary countable hidden chain, past and future emissions
+are conditionally independent given the site at the first future
+tick. A future cylinder and its past representative then have
+conditional probability \(p=p^2\) at each positive-mass site.
+Consequently the future law has countable support. Every atom
+of a stationary probability on one-sided sequences returns to
+itself by recurrence, hence is periodic. Ergodicity leaves just
+one periodic orbit, whose binary average is rational.
+
+Nevertheless at every radius there are witnesses with
+\(p_0>0\) for the irrational law. Choose an intercept avoiding
+all translated endpoints, put its digits at integer sites and
+use the deterministic step \(x\mapsto x+1\), killed at the
+right boundary. Give the sites equal mass \(\epsilon_R>0\).
+All words seen along the retained paths have positive probability
+since each occurs on an open interval of intercepts. Choose
+\((2R+1)\epsilon_R\) below the least such probability among
+words of length at most \(R\). Then every test except for a
+radius-independent mass floor holds, with jump bound one.
+\end{example}
+
+In fact the countable union of closed sets in
+Theorem~\ref{boxes:test} is sharp under continuous reductions from
+Cantor space for directed placement at any fixed \(n\ge1\).
+For increasing closed sets \(C_j\) in Cantor space, let \(d_l\)
+be the least \(j\le l\) whose \(C_j\) meets the current length-\(l\)
+cylinder, or \(l+1\) if none does. These integers are nondecreasing
+and stabilize exactly on \(\bigcup_j C_j\), by closedness.
+The bits \(b_l=\mathbf 1_{\{d_{l+1}>d_l\}}\) depend continuously
+on the input. The slope
+\[
+               \alpha=\tfrac14+\sum_{l\ge1} b_l\,2^{-(l+2)!}
+\]
+is rational exactly when the bits are eventually zero, since a
+rational binary expansion is eventually periodic. The rotation
+laws therefore give the reduction. This statement concerns
+general ergodic observations, with no restriction to heat tables.
+
+\section{What the table says about elapsed time}
+
+For a nonempty gap list \(u=(s_1,\ldots,s_j)\) write \(P_u\)
+for its ordered transition product and \(|u|_t=\sum_i s_i\)
+for its elapsed time. Write \(u\equiv v\) if one may replace
+the blanked list \(u\) by \(v\) between observations in every
+finite preceding and following context without changing any
+word probability. Summing over further intervening letters
+shows this is a semigroup congruence. For heat with a
+nonconstant likelihood \(f\), it is exactly equality of total
+time. In fact the semigroup law gives one implication and
+the single covariance
+\[
+  \langle f,K_t f\rangle-\langle f,1\rangle^2
+        =\sum_{\lambda>0}e^{-t\lambda}\|E_\lambda f\|^2
+\]
+is strictly decreasing, giving the converse.
+
+Use \(L^2(\pi)\) on the positive-mass sites of any realization.
+With \(M_i\) the hidden likelihood multipliers, set
+\begin{align*}
+ \mathcal R&=\overline{\operatorname{span}}\{
+    M_{i_0}P_{s_1}M_{i_1}\cdots P_{s_l}M_{i_l}1\},\\
+ \mathcal L&=\overline{\operatorname{span}}\{
+    M_{i_0}P_{s_1}^*M_{i_1}\cdots P_{s_l}^*M_{i_l}1\}.
+\end{align*}
+Include \(l=0\) and the blank \(M_0=I\). These spaces only use
+one multiplier at a time position.
+
+\begin{proposition}[The quotient determined by contexts]\label{boxes:quotient}
+Both \(\mathcal R\) and \(N=\mathcal R\cap\mathcal L^\perp\)
+are invariant under all steps. On \(\mathcal R/N\) the induced
+operators satisfy
+\[
+                   P_u=P_v\quad\Longleftrightarrow\quad u\equiv v .
+\]
+For reversible steps \(\mathcal R=\mathcal L\) is reducing and
+\(N=0\). In general, if \(u\equiv v\), then
+\[
+ \operatorname{rank}(P_u-P_v)
+      \le \operatorname{codim}\mathcal R+\operatorname{codim}\mathcal L .
+\]
+\end{proposition}
+
+\begin{proof}
+Stationary Jensen gives contractions. Prepending a blank gives
+\(P_s\mathcal R\subset\mathcal R\) and
+\(P_s^*\mathcal L\subset\mathcal L\), proving the invariances.
+The tested word differences are exactly the pairings of
+\((P_u-P_v)r\) with \(l\) for generators \(r,l\) of the two
+spans, with the left context reversed. Vanishing is equivalent
+to \((P_u-P_v)\mathcal R\subset N\). The extra image of an
+orthogonal complement of \(\mathcal R\) has dimension at most
+its codimension. For reversible steps the two generating
+families coincide.
+\end{proof}
+
+\begin{example}[Distinct site likelihoods can hide noncommutation]
+Take the two-state steps and first binary likelihood
+\[
+ A_s=\tfrac12
+ \begin{pmatrix}1+e^{-s}&1-e^{-s}\\1-e^{-s}&1+e^{-s}\end{pmatrix},
+ \qquad f(1)=1/4,\quad f(2)=3/4 .
+\]
+On four auxiliary states put \(r=(-3,-1,1,3)^T\). Choose a
+Euclidean orthonormal basis \(v,w\) of the plane orthogonal
+to \(r,\mathbf 1\) and set
+\[
+ v_s=v\cos s+w\sin s,\qquad
+ B_s=\mathbf 1\mathbf 1^T/4+\eta v_s v_s^T,\qquad 0<\eta<1/4.
+\]
+Use \(P_s=A_s\otimes B_s\) with the binary likelihood
+\(f(i)+r_j/32\) and its complement at \((i,j)\). All eight
+values are distinct. The matrices are strictly positive and
+reversible for uniform mass. In the expansion of any word,
+the last position contributing \(r\) is killed by the preceding
+\(B_s\), since the subsequent auxiliary functions are constant.
+If that position is first, its mean vanishes. Thus all observed
+words equal those of the two-state model. Yet two projections
+\(v_s v_s^T,v_t v_t^T\) generally fail to commute, as do the
+corresponding steps. With \(v_s=v\) fixed instead, the family
+commutes but \(B_sB_t\ne B_{s+t}\) since \(\eta^2\ne\eta\).
+\end{example}
+
+\section{An obstruction at every site}
+
+We first record two consequences of stationarity and one of
+the heat transfer representation. A \emph{class} of a stochastic
+matrix consists of sites communicating along positive entries.
+A common class uses the union of the supports of all allowed steps.
+Throughout we delete zero-mass sites.
+
+\begin{lemma}\label{boxes:infinite}
+Every positive edge of a transition product can be reversed
+by a path of that same product. Every common class carries a
+normalized restriction of \(\pi\) invariant under all steps.
+Under periodic ergodicity each such restriction gives the whole
+observed table.
+
+For stationary heat with an infinite-range continuous likelihood,
+every product \(P_u\) in any realization has only infinite
+classes.
+\end{lemma}
+
+\begin{proof}
+The set reachable from the endpoint of an edge is closed for
+the matrix in question. A closed set cannot have positive
+incoming stationary flow, since its own mass stays in it.
+This gives the return path. Thus classes have no incoming or
+outgoing transitions, and the stationary restriction assertion
+follows. On each periodic schedule its unnormalized output is
+dominated by the full output, so the ergodicity argument of
+Theorem~\ref{boxes:test} applies.
+
+For the last claim, repeat \(u\) and observe only at block
+boundaries, a mixing heat process at tick \(t=|u|_t>0\). Any
+finite class of \(P_u\) would supply a finite-state realization
+of this process by the same domination argument. To see why
+this is impossible, put
+\(X_i=K_{t/2}M_{\ell_i}K_{t/2}\) on the continuum, where now
+\(\ell_i\) denotes the continuum likelihood. Write \(X_w\)
+for a word product, including the empty product. The Gram
+matrix
+\[
+             \langle X_v1,X_w1\rangle=W(v^{\rm rev}w)
+\]
+would have finite rank by cutting the finite hidden computation
+at the concatenation and summing over the site there. Its
+vector span \(V\) would be finite-dimensional and invariant
+under all \(X_i\) and their sum \(K_t\). Since \(K_t\) is
+injective and self-adjoint, \(K_{t/2}|_V\) is invertible onto
+\(V\), by diagonalizing \(K_t|_V\). Hence \(M_{\ell_i}V\subset V\).
+All powers of the infinite-range likelihood would lie in \(V\),
+contradicting their linear independence by continuity and full
+support of the volume.
+\end{proof}
+
+The same proof applies to a strongly continuous self-adjoint
+Markov heat semigroup on a compact probability space of full
+support with constants as its only fixed functions. It also
+explains the relevant intrinsic hypothesis for other tables.
+It suffices that sampling at the boundaries of each repeated
+gap list gives an ergodic law with infinite concatenation rank.
+
+\begin{theorem}[Finite list of addition failures]\label{boxes:failure}
+Suppose the union of the one-step successors of each site has
+size at most \(B\). Choose \(B+1\) distinct commensurable gaps
+\(s_i=k_i\delta\), \(0\le i\le B\), with \(\delta>0\) and positive
+integers \(k_i\), and assume \(P_{s_0}\) has only infinite
+classes. At every site some pair of equal-total lists of
+lengths at most \(M=\max_i k_i\) gives different transition
+rows. One need only compare equal-total lists of length \(k_0\)
+with one another and with repetitions of \(s_0\) of the same
+total.
+
+In a separated placement with bounded jumps one of these
+finitely many matrix differences has infinite rank. For a
+reversible realization of a table satisfying the equal-total
+identities, \(\mathcal R^\perp\) then contains infinitely many
+nonzero vectors with disjoint supports of uniformly bounded size.
+\end{theorem}
+
+\begin{proof}
+Fix \(x\). The \(B+1\) rows \(\delta_xP_{s_i}\) have a nontrivial
+linear relation with coefficients \(c_i\). The polynomial
+\(F(z)=\sum_i c_i z^{k_i}\) is nonzero. Since rotations by the
+\(k_0\)-th roots of unity permute factors,
+\[
+             \prod_{\zeta^{k_0}=1} F(\zeta z)=D(z^{k_0})
+\]
+for some nonzero polynomial \(D\) of degree at most \(M\).
+Form the ordered row product
+\[
+       \delta_x\prod_{\zeta^{k_0}=1}
+         \left(\sum_i c_i\zeta^{k_i}P_{s_i}\right)
+\]
+with \(\zeta=1\) first. It is zero. If all the proposed row
+identities held at \(x\), grouping the expansion by total
+exponent would cancel terms at nonmultiples of \(k_0\).
+Those at \(j k_0\) would give the coefficient of \(z^j\) in
+\(D\) times \(\delta_xP_{s_0}^j\). Hence
+\(\delta_x D(P_{s_0})=0\). This argument has used no commutations
+beyond the row comparisons.
+
+The polynomial recurrence puts all powers of the row in the
+span of finitely many of them. Each has finite support, so the
+entire forward class of \(x\) is finite, a contradiction.
+In particular there must be infinitely many sites. At least one
+of the tested differences has infinitely many nonzero rows.
+If a jump is at most \(J_*\), each such row is supported within
+\(M J_*\) of its starting site. Bounded balls have uniformly
+finite cardinality by packing. Greedy selection therefore
+gives infinitely many rows with disjoint supports, proving
+infinite rank. For reversible steps the difference annihilates
+\(\mathcal R\) by Proposition~\ref{boxes:quotient}. Divide each
+row coordinate by its positive \(\pi\)-mass to obtain the
+asserted orthogonal vectors in \(L^2(\pi)\).
+\end{proof}
+
+Every nondegenerate interval of gaps contains the required
+finite progression, by taking \(B+1\) distinct positive
+rationals in the interval and a common denominator. In the
+fixed-spacing problem the bound \(B\) is automatic. Thus
+for a nonconstant ordinary heat table on an interval, even
+allowing a separate finite-rank error for each hidden addition
+identity fails. The argument gives no uniform lower bound on
+the entries of the discrepancies.
+
+\section{Schedules admitting exact addition}
+
+Let \(D\) consist of all nonempty sums from \(S\), and let
+\(H=\langle S\rangle_{\mathbb Z}\). Call a family \emph{additive}
+if its products agree for every pair of lists with equal elapsed
+time. Then \(P_t\) is defined unambiguously on \(D\), and all
+products commute. A bounded integer grading is a homomorphism
+\[
+ h:H\longrightarrow\mathbb Z,\qquad
+                   0\le h(s)\le M\quad(s\in S)
+\]
+for some finite \(M\). It is positive if \(h(s)\ge1\) throughout
+\(S\). Equivalently one assigns bounded nonnegative integer
+weights to the gaps with equal sums on equal totals. Indeed an
+assignment defines an additive function on \(D\), which extends
+to \(H=D-D\) by differences. Borel regularity of a grading refers
+to its restriction to \(S\), or to \(D\) if requested there.
+
+\begin{theorem}[The arithmetic of infinite classes]\label{boxes:grading}
+Suppose the stationary family is additive and at each site the
+union of the one-step successor sets over \(S\) is finite. On
+any common class \(C\) there is a bounded integer grading such
+that, for every \(t\in D\),
+\begin{equation}\label{boxes:zero}
+\begin{aligned}
+ h(t)=0 &\iff P_t\text{ has a finite class in }C\\
+        &\iff \text{all classes of }P_t\text{ in }C\text{ are finite}.
+\end{aligned}
+\end{equation}
+It is nonzero exactly when \(C\) is infinite. It is Borel on
+\(S\) or \(D\) whenever the matrices are Borel there.
+\end{theorem}
+
+\begin{proof}
+We give the class argument first. A nonzero finitely supported
+complex row \(v\) fixed by \(P_t\) supplies a finite class, since
+\(|v|P_t\ge |v|\) with equality of total masses, so its absolute
+support is closed. From any finite class take its stationary
+probability \(\nu\). Every translate \(\nu P_u\) by a product
+is a finitely supported invariant probability for \(P_t\),
+by commutation. Their supports together with that of \(\nu\)
+cover \(C\) by reachability. This proves the second equivalence
+in \eqref{boxes:zero}.
+
+We also need a factor property. If \(P_t=UV=VU\) for two
+products and \(P_t\) has finite classes in \(C\), then so do
+\(U,V\). Indeed the \(P_t\)-invariant probabilities on \(C\)
+are mixtures of the unique stationary laws of its finite
+irreducible classes. Right multiplication by \(U,V\) gives
+inverse affine bijections of this simplex, permuting the
+extremal laws. Their weights in the normalized restriction of
+\(\pi\) to \(C\) are positive and preserved by the permutation,
+so each orbit is finite. A site in a class can move only to
+the image class, by positivity of its mass in its class law.
+Each orbit therefore gives a finite closed union.
+
+\smallskip
+\noindent\emph{A domain attached to one row.}
+Fix \(x\in C\). In the unital commutative complex algebra spanned
+by the products on \(C\), quotient by the ideal of \(U\) with
+\(\delta_x U=0\). Write \(A\) for the quotient and \(a_t\) for
+the class of \(P_t\). The quotient identifies linearly with
+a space of finitely supported rows. Their row sum is an
+algebra character \(\epsilon\), since each product has row sum
+one. The span \(V\) of \(1\) and all \(a_s\), \(s\in S\), is
+finite-dimensional by the successor hypothesis. In particular
+\(A\) is finitely generated.
+
+Take a minimal prime \(\mathfrak p\) contained in the maximal ideal
+\(\ker\epsilon\), and put \(R=A/\mathfrak p\). Such a prime exists
+by the chain intersection property for decreasing chains of
+primes. Denote the images of \(a_t,V\) by \(f_t,W\). The induced
+character still satisfies \(\epsilon(f_t)=1\). We claim
+\begin{equation}\label{boxes:unit}
+  f_t=1\quad\Longleftrightarrow\quad
+   P_t\text{ has finite classes in }C .
+\end{equation}
+Finite classes give a polynomial dependence among the powers
+of the row at \(x\). Thus \(f_t\) is algebraic over \(\mathbb C\)
+in a domain, hence constant and equal to \(1\). Conversely
+\(a_t-1\in\mathfrak p\) becomes nilpotent upon localization at
+\(\mathfrak p\), since the localized ring has just one prime and
+the nilradical is the intersection of the primes. The latter
+fact follows by localizing at the powers of any nonnilpotent
+element and contracting a maximal ideal. Consequently
+\(u(a_t-1)^j=0\) for some \(u\notin\mathfrak p\) and \(j\ge1\).
+For the least such \(j\) with this \(u\), the preceding power
+times \(u\) gives a nonzero invariant row. This proves the claim.
+
+\smallskip
+\noindent\emph{A bounded degree and the exceptional units.}
+Choose a polynomial subring \(B=\mathbb C[z_1,\ldots,z_q]\)
+over which \(R\) is finite integral. For this normalization,
+if algebra generators \(y_1,\ldots,y_m\) are dependent, replace
+\(y_i\) for \(i<m\) by \(y_i-y_m^{N_i}\), choosing \(N_i\)
+as successive powers of a base larger than every exponent in
+one nonzero relation. With weight one on \(y_m\) the highest
+weighted monomial is unique. Substitution thus makes the relation
+monic up to a scalar in \(y_m\) over the smaller algebra. Repeat
+and use transitivity of module finiteness.
+
+Let \(K,F\) be the fraction fields of \(R,B\). The norm
+\(N_{K/F}(f)\) of \(f\in R\) belongs to \(B\). Indeed the roots
+of the characteristic polynomial of multiplication by \(f\)
+are integral over \(B\), so its coefficients are integral and
+in \(F\), hence in the integrally closed polynomial ring \(B\).
+For nonzero \(f\) put
+\[
+                   d_0(f)=\deg N_{K/F}(f) .
+\]
+This total degree is additive on products. It vanishes exactly
+on units, since constant nonzero norm gives a polynomial inverse
+by the characteristic equation. It is bounded on
+\(W\setminus\{0\}\). In fixed linear coordinates on \(W\) the
+norm is one homogeneous determinant of degree \([K:F]\), with
+finitely many coefficients in \(B\) by interpolation.
+
+Only finitely many units of \(W\) have character value one.
+Write them in the form \(1+\sum c_i w_i\) using a basis of
+\(W\cap\ker\epsilon\). In the norm of this expression set
+all coefficients of positive-degree \(z\)-monomials equal
+to zero. Their homogeneous parts of degree \([K:F]\) in \(c\)
+are the same coefficients for the norm of \(\sum c_i w_i\).
+The latter equations have only the origin as common zero,
+since a nonzero element of character zero cannot be a unit.
+By the Hilbert Nullstellensatz over \(\mathbb C\), a power
+of each \(c_i\) belongs to the ideal generated by these
+homogeneous parts. In homogeneous expressions for these powers
+replace the parts by their full equations. Modulo those full
+equations each such power now reduces to terms of strictly
+lower degree. The quotient is finite-dimensional, so each
+coordinate satisfies a fixed nonzero polynomial, proving
+finiteness.
+
+\smallskip
+\noindent\emph{Making the remaining degrees positive.}
+List the nonidentity units among the generators \(f_s\) as
+\(u_1,\ldots,u_l\). No nonempty product of these equals one
+by the factor property and \eqref{boxes:unit}. Modulo constants
+they generate a finitely generated torsion-free abelian group,
+since any root of a nonzero constant in \(K\) is constant. In
+its real vector space zero is outside the convex hull of their
+images. Otherwise a rational convex relation would exist by
+rational approximation on its positive support in the rational
+affine equations. Clearing denominators would give a product
+equal to a constant, necessarily one by \(\epsilon\). Separation
+by the closest point of that convex hull now gives a linear
+functional strictly positive on every \(u_i\).
+
+To extend such a functional with bounded values on all
+generators, take any nonconstant product \(u\) of the \(u_i\)
+and their inverses. Extend \(u\) to a transcendence basis of
+\(K\) over \(\mathbb C\). Take the order at \(u=0\) of the field
+norm to the rational function field of that basis, treating
+the other variables as coefficients. This integer homomorphism
+on \(K^\times\) is zero on constants and nonzero on \(u\).
+Its absolute value on \(W\setminus\{0\}\) is bounded, since
+the norm determinant has a common denominator and bounded
+numerator degree in \(u\) in those fixed coordinates. The
+restrictions of these homomorphisms span the real dual of the
+group just constructed after tensoring with \(\mathbb R\).
+Otherwise their common kernel would contain a nonzero rational
+vector by their integer entries, contradicting separation of
+nonconstant products. A rational combination still strictly
+positive on the finite list exists. Clear denominators to get
+\(d_1\), using \(d_1=0\) for an empty list.
+
+For a sufficiently large integer \(L_0\),
+\[
+                   h(t)=L_0 d_0(f_t)+d_1(f_t)
+\]
+is bounded on \(S\), zero on identity generators and strictly
+positive on every other generator. It extends additively to
+\(H\). By the factor property a product has image one only if
+each factor does, so \eqref{boxes:zero} holds for every total.
+If all generators have finite classes, choose finitely many
+of them which together with \(1\) span \(V\). All product rows
+at \(x\) are spanned by rows of monomials in these finitely
+many generators in fixed order. All powers of the first reach
+only finitely many sites, all powers of the second reach only
+finitely many from those, and so on. Hence \(C\) is finite.
+
+Finally the coordinates of \(f_s\) in \(W\) are linear functions
+of a finite row. Degree and order are detected by vanishing
+and nonvanishing of finitely many polynomial coefficients,
+giving Borel dependence. On \(D\) partition by the first finite
+set in an increasing exhaustion containing the row support.
+On each piece its linear image again lies in a fixed finite
+space and the same determinant argument applies.
+\end{proof}
+
+For the schedule by itself a nonzero grading suffices for an
+infinite common class. Take a reflecting walk \(P\) on
+\(\mathbb N_0\) with outward probability \(p\), inward probability
+\(q\) replaced by holding at zero, and holding probability
+\(1-p-q\), where \(0<p<q\), \(p+q<1\). Its stationary mass
+is proportional to \((p/q)^j\) at \(j\) by detailed balance.
+Use \(P_s=P^{h(s)}\). All positive powers are irreducible by
+holding, and jumps are bounded on \(S\). A positive grading
+gives infinite classes for every single step.
+
+For heat the observations supply a second restriction even
+when addition is absent.
+
+\begin{proposition}[Accumulation at zero]\label{boxes:tiny}
+Suppose the law of the continuum likelihood vector has a
+nonzero diffuse part. If \(\inf S=0\), no common stationary
+countable realization with finite one-step successor sets
+exists, even without additivity or measurability.
+\end{proposition}
+
+\begin{proof}
+Choose \(s_j\in S\) decreasing to zero. Diagonal compactness
+on the finite successor sets gives a stochastic limit \(P_0\)
+along a subsequence. Invariance of \(\pi\) passes by domination.
+For each fixed word with repeated gap \(s_j\), conditional path
+sums at a fixed start converge and domination against \(\pi\)
+gives the word for \(P_0\). Strong continuity of \(K_t\) at zero
+gives the continuum limit law of these words exactly as independent
+draws conditional on one random likelihood vector. Thus empirical
+letter frequencies converge almost surely to a vector whose
+distribution has a diffuse part.
+
+In any stationary countable hidden model with a single kernel
+\(P_0\), such a shift-invariant limit has countable range modulo
+null sets. For each coordinate \(Y\) let \(g(x)\) be its mean
+given the initial site. Shift invariance and the Markov property
+give \(P_0g=g\). Equality in stationary Jensen forces \(g\)
+constant along every positive edge. The conditional expectation
+of \(Y\) given sites up to time \(j\) and emissions strictly
+before \(j\) is therefore \(g(X_j)=g(X_0)\). Martingale convergence
+gives \(Y=g(X_0)\) almost surely. Applying this to each coordinate
+contradicts the diffuse part.
+\end{proof}
+
+A nonconstant smooth likelihood on a connected manifold has
+nonzero differential somewhere. In local coordinates there it
+is one coordinate, so the pushforward from a smaller open set
+is absolutely continuous. Hence the proposition applies. This
+obstruction tests an accumulation already present in the
+prescribed gaps. It never varies the site separation.
+
+\begin{corollary}[Additive placement with a local spectral basis]
+\label{boxes:gradedheat}
+Suppose a nonconstant smooth heat alphabet has a real orthonormal
+eigenbasis, including \(1\), indexed with bounded multiplicities
+at addresses in \(\mathbb N_0^n\), such that the multiplication
+matrix of each likelihood has bounded address displacement.
+Allow arbitrary dependence on time. A stationary additive placement
+exists in some finite dimension if and only if \(\inf S>0\) and
+a bounded positive grading exists. The equivalence holds also
+with Borel dependence on \(S\) required on both sides.
+When feasible, \(n\) coordinates suffice with concentration.
+\end{corollary}
+
+\begin{proof}
+Necessity follows from Lemma~\ref{boxes:infinite},
+Theorem~\ref{boxes:grading} and Proposition~\ref{boxes:tiny},
+with no spectral locality assumption. For sufficiency use the
+construction in Chapter~\ref{ch:implementation},
+Corollary~\ref{implementation:graded}. For all \(s\in S\) and
+integer tags \(1,\ldots,M\) it gives one placement realizing
+the same words for arbitrary choices of tags. Products of
+unobserved transitions depend only on total time and total tag.
+Using tag \(h(s)\) therefore gives the desired identities,
+with Borel dependence whenever the grading is Borel.
+\end{proof}
+
+Every finite schedule admits a positive grading. Use rational
+coordinates on the rational span of the gaps, approximate the
+linear functional giving elapsed time by one with rational
+coefficients still positive on the finite set, and clear
+denominators. For arbitrary schedules the same conclusion
+holds algebraically precisely when every finite subschedule
+admits positive weights with a common bound \(M\), by the
+finite intersection property in \(\{1,\ldots,M\}^S\).
+A group \(H\) divisible by all integers admits only the zero
+grading. This includes any interval and even the translate
+\(1+C\) of the middle-thirds Cantor set, since \(C-C=[-1,1]\)
+by balanced ternary expansion. In contrast every rationally
+independent set of positive gaps admits weight one on all its
+elements.
+
+\begin{example}[Commutation on an interval]\label{boxes:torus}
+On the flat four-torus use the sixteen likelihoods
+\((1\pm b f)/16\) for \(0<b<1\), taking \(f\) in turn to be
+each coordinate sine and cosine. The tensor product of the
+one-dimensional real Fourier bases has at most \(16\) vectors
+at each absolute frequency address. Each multiplier moves at
+most one unit in one coordinate. On \(S=[1,2]\) the tagged
+construction with every tag equal to one gives commuting
+transitions, since permuting factors preserves both totals.
+This schedule admits no additive placement in any finite
+dimension by the preceding corollary. Indeed the identity
+between one gap of length two and two of length one has unequal
+tag sums. The stronger obstruction in Theorem~\ref{boxes:failure}
+applies even to models unrelated to that construction.
+\end{example}
+
+\section{Exact addition on intervals}
+
+For arbitrary observed tables on an interval there is a sharper
+answer than vanishing of a grading. Additivity forces a
+\emph{uniform} bound on class diameter. The resulting finite
+placement can be tested on a countable dense set of gaps without
+prescribing any modulus of continuity for hidden entries.
+
+\begin{proposition}[Diameter of an additive class]\label{boxes:interval}
+Let \(0<\alpha<\beta\) and \(S=[\alpha,\beta]\), or its intersection
+with a dense additive subgroup \(G\) containing both endpoints.
+In a stationary additive realization with finite successor sets
+and jump bound \(J_*\) in any metric, each common class has
+diameter at most
+\[
+             L J_*,\qquad L=\lfloor\alpha/(\beta-\alpha)\rfloor+1.
+\]
+No regularity in time is required.
+\end{proposition}
+
+\begin{proof}
+Use \(G=\mathbb R\) for the full interval. Each total in
+\(I_m=(m\alpha,m\beta)\cap G\) is a sum of \(m\) interior gaps
+in \(G\), by approximating \(m-1\) equal factors and using the
+remainder. Fix \(x,y\) at distance exceeding \(L J_*\). The
+entry \(f(t)=P_t(x,y)\) vanishes on \(I_L\). For \(m\ge2\) the
+sum matrix \([f(u+v)]_{u\in I_1,v\in I_{m-1}}\) has finite
+rank, by expanding through the one-step successors of \(x\).
+
+On \(I_m\), vanishing on a nonempty open subinterval implies
+vanishing everywhere. Suppose a maximal open interval of zeros
+inside \((m\alpha,m\beta)\), tested on \(G\), has right boundary
+\(b\) in the interior. Write \(b\) as a sum of two real points
+interior to the respective factors. For any \(N\), take \(d>0\)
+in \(G\) so small that displacements of size \(Nd\) fit around
+both points and inside the width of the zero interval. Choose
+\(z\in[b,b+d)\cap G\) with \(f(z)\ne0\) and decompose it as
+\(u+v\) in \(G\) near the two points. Rows \(u+i d\) and
+columns \(v-jd\), \(0\le i,j<N\), give a triangular matrix with
+nonzero diagonal, contradicting the rank bound. A left boundary
+is excluded by reversing signs.
+
+Successive open intervals overlap from \(m=L\) on since
+\(m\beta>(m+1)\alpha\). Zeros thus propagate to every total
+above \(L\alpha\) in \(G\). A path from \(x\) to \(y\) could be
+extended by arbitrarily many positive-time returns to \(y\)
+under a fixed step, by Lemma~\ref{boxes:infinite}. This would
+contradict the vanishing just proved.
+\end{proof}
+
+The strict overlap matters. Put
+\(k=\lceil\alpha/(\beta-\alpha)\rceil\).
+A binary shift register of length \(k\) discards the first bit
+and appends a fair independent bit. Use the same step at every
+gap with the uniform stationary law. All powers from \(k\) on
+are identical, and distinct feasible lengths at a common total
+are both at least \(k\). Hence the family is additive. Place
+each state on the line at its Hamming weight plus a distinct
+arbitrarily small perturbation. The diameter divided by the
+jump bound approaches \(k\), with any prescribed separation
+achieved by rescaling. This attains the bound as a supremum
+when \(\alpha/(\beta-\alpha)\) is nonintegral.
+
+At the contact \([1,2]\), a ratio approaching two is possible.
+With four states put
+\begin{align*}
+ E&=\mathbf1\mathbf1^T/4,\qquad u=(1,-1,0,0)^T/\sqrt2,\\
+ v&=(1,1,\sqrt2-1,-\sqrt2-1)^T,\\
+ w&=(1,1,-\sqrt2-1,\sqrt2-1)^T,\\
+ P_s&= E+2^{-s/2}uu^T+\tfrac12(2^{-s/2}-1/2)vw^T .
+\end{align*}
+The correction \(vw^T\) has square zero and annihilates \(E\)
+and \(uu^T\) on both sides, since \(u,v,w\) are mutually
+orthogonal and centered. The first two off-diagonal entries
+\((1,2),(2,1)\) are zero. Outside the upper \(2\)-by-\(2\)
+block the largest negative correction in magnitude is at most
+\((1+\sqrt2)(2^{-1/2}-1/2)/2=1/4\), proving positivity in the
+weak sense. Row and column sums equal one. Products of length
+at least two are \(E+2^{-t/2}uu^T\) at total \(t\), agreeing
+with the single step at contact \(t=2\). Place the first two
+sites at \(0,2\) and the others at \(1\pm\epsilon\). All
+off-diagonal pairs except the excluded two communicate directly
+at \(s=2\). The ratio tends to two.
+
+\begin{theorem}[Finite additive test on an interval]\label{boxes:finite}
+Let \(S=[\alpha,\beta]\), \(0<\alpha<\beta\), and suppose the two
+table hypotheses of Theorem~\ref{boxes:test} hold. Put
+\[
+ G=\operatorname{span}_{\mathbb Q}\{\alpha,\beta\},\quad
+ S_0=S\cap G,\qquad k=\lceil\alpha/(\beta-\alpha)\rceil .
+\]
+The following are equivalent.
+\begin{enumerate}
+\item A stationary additive separated placement with bounded
+jumps exists, even with no measurability requirement.
+\item A finite stationary additive placement exists with Borel
+steps on all elapsed totals.
+\item For one common integer \(N\), at every stage \(R\) of a
+finite increasing exhaustion of \(S_0\) there is a model on
+\(N\) states with a common stationary probability, likelihoods
+and stochastic steps for that stage, satisfying all word
+equalities up to \(R\) outcomes. Impose equality of products
+for every pair of equal-total lists in the stage whose lengths
+are \(2,2\) or \(k,k+1\).
+\end{enumerate}
+The equivalent conditions still hold with detailed balance
+required. Whenever feasible one positive coordinate suffices.
+\end{theorem}
+
+\begin{proof}
+A bounded common class is finite in a separated placement. By
+Proposition~\ref{boxes:interval} and Lemma~\ref{boxes:infinite}
+we may restrict a model in the first condition to one finite
+class and obtain the third. The second implies the first by
+placing the finitely many sites on a separated line. For the
+third, compactness gives one finite model on \(S_0\) satisfying
+all the tested identities and all words, just as in the diagonal
+step of Theorem~\ref{boxes:test}. Zero-mass sites may be deleted.
+
+\smallskip
+\noindent\emph{Reducing the identities.}
+At the same length, permute factors by the two-factor identities,
+and transfer the smaller of an excess and a deficit between any
+two factors until the target list is matched. Each transfer uses
+one tested identity, stays in \(S_0\) and fixes at least one more
+factor. For lengths \(m,m+1\) with common total, \(m\ge k\) and
+\[
+ [(m+1)\alpha,m\beta]
+ =[(m-k)\alpha,(m-k)\beta]+[(k+1)\alpha,k\beta].
+\]
+Choose a common subtotal of length \(m-k\) in the first interval
+with remainder in the second. Endpoints of the admissible
+intersection belong to \(G\), and the subtotals split into equal
+factors by divisibility, with zero subtotal for length zero.
+The remaining comparison uses lengths \(k,k+1\). Intermediate
+lengths between any two feasible lengths are feasible, so this
+gives all identities. It works also for \(G=\mathbb R\).
+
+For the extension from \(S_0\) to \(S\), selecting independent
+limits without regard to elapsed time might lose the required
+identities. We construct compatible limits for products first.
+
+\smallskip
+\noindent\emph{Representing translations.}
+For each distinct \(l\ge2\) among \(2,k,k+1\), denote the common
+product at \(t\in I_l=(l\alpha,l\beta)\cap G\) by \(F_l(t)\).
+Each scalar entry \(f(t)\) has a finite-rank sum matrix on
+\(I_1\times I_{l-1}\). Factor a nonzero such matrix at its rank
+as \(f(u+v)=r(u)c(v)\), so the rows \(r(u)\) and columns \(c(v)\)
+both span. Such a factorization results by expressing columns
+in a basis of columns. Select bases \(r(u_i),c(v_j)\) from
+these families. For sufficiently small \(d\in G\), define
+\(A(d)c(v_j)=c(v_j+d)\). Then
+\[
+              r(u+d)=r(u)A(d),\qquad c(v+d)=A(d)c(v)
+\]
+whenever both arguments stay in the respective intervals.
+The first identity follows by testing on the column basis,
+the second on the row basis, taking \(d\) small enough to shift
+all chosen basis points. Testing the same identities on those
+bases gives the local group law and inverses. The matrices are
+locally bounded because their entries between the bases are
+values of the bounded function \(f\).
+
+Extend to all \(d\in G\) by \(A(d)=A(d/m)^m\) for sufficiently
+large integers \(m\). Common multiples and the local law prove
+independence of \(m\) and the global group law. Subdivision
+of the segment between two admissible points extends the row
+and column formulas between them. Thus \(f(t)\) is a matrix
+coefficient of \(A(t)\) with fixed vectors, by fixing one
+reference point in each interval.
+
+Take the finite direct sum of these representations over
+\(\mathbb C\). Split into simultaneous generalized eigenspaces
+by splitting whenever some commuting matrix has distinct
+eigenvalues on a block. On each final block the sole eigenvalue
+\(\rho(d)\) is multiplicative, since commuting unipotents multiply
+to a unipotent. Both \(\log|\rho(d)|\) and the finite nilpotent
+logarithm of \(\rho(d)^{-1}A(d)\) on this block are additive
+and locally bounded. Indeed the inverses are locally bounded
+too, and the exponential and logarithm identities for commuting
+nilpotents follow by truncating their power series. A locally
+bounded additive function on \(G\) is continuous at zero by
+taking integer multiples, hence extends linearly to \(\mathbb R\).
+Only the unit phases \(\rho(d)/|\rho(d)|\) can remain
+discontinuous. Collect them into a character
+\(\chi:G\to\mathbb T^q\). We have continuous matrix functions
+\(\Phi_l\) on \(\mathbb R\times\mathbb T^q\) with
+\begin{equation}\label{boxes:phases}
+                    F_l(t)=\Phi_l(t,\chi(t))\qquad(t\in I_l).
+\end{equation}
+
+\smallskip
+\noindent\emph{Choosing compatible phases.}
+The closure of the graph of \(\chi\) contains the graph of a
+continuous character \(\chi_*(t)=\exp(it\theta)\) agreeing with
+\(\chi\) at any one prescribed \(d_*>0\) in \(G\). To prove this,
+lift the closed subgroup to its full preimage \(E\) in
+\(\mathbb R^{1+q}\) and choose a maximal vector subspace
+\(V\subset E\). Then \(E\cap V^\perp\) is discrete. Otherwise
+normalize nonzero elements tending to zero and extract a limiting
+direction. Integer multiples of the original elements approximate
+every point on the corresponding line, contradicting maximality
+by closedness. This discrete subgroup is finitely generated.
+Indeed choose a basis of its real span from its elements and
+reduce by integer multiples into the compact fundamental
+parallelepiped, which meets the closed discrete group in a
+finite set. Consequently \(E/(V+\{0\}\times 2\pi\mathbb Z^q)\)
+is finitely generated. The graph on \(G\) maps to a divisible
+subgroup of this quotient, hence to zero since a finitely
+generated abelian group has no nonzero divisible subgroup.
+Thus \((d_*,\chi(d_*))\) lifts to \(V\), and the line through
+this lift gives the required character.
+
+For \(s\in S\) choose a matrix \(P'_s\) in the fiber over
+\((s,\chi_*(s))\) of the closure of
+\[
+                \{(u,\chi(u),P_u):u\in I_1\}.
+\]
+Such fibers are nonempty by compactness, approximating endpoints
+first along the continuous graph by interior points. Make the
+choice Borel by the nested closed balls of
+Theorem~\ref{boxes:test}. Every word is correct by approximating
+its finitely many distinct gaps in this graph and using continuity
+of the word table. Stationarity and any detailed balance survive
+as well. For each length \(l\) in \eqref{boxes:phases}, products
+at total \(t\in[l\alpha,l\beta]\) now equal
+\(\Phi_l(t,\chi_*(t))\) by multiplication of the approximating
+phases. The approximants were interior, so this includes both
+endpoints.
+
+\smallskip
+\noindent\emph{Overlaps and contacts.}
+For \(k\ge2\) and \(k\beta>(k+1)\alpha\), the two formulas for
+\(k,k+1\) agree on the shared open interval by approximation
+along the original graph there. Continuity gives both boundary
+values. If \(k=1\) and \(\beta>2\alpha\), a selected single
+factor at \(2\alpha<t\le\beta\) agrees with the two-factor
+formula since its approximants eventually exceed \(2\alpha\).
+At \(2\alpha\) choose \(P'_{2\alpha}=(P'_\alpha)^2\). Doubling
+interior approximants to \(\alpha\) shows this belongs to
+the required fiber and preserves the preceding conclusions.
+
+At contact \(k\beta=(k+1)\alpha\) prescribe
+\(d_*=\alpha/k=\beta/(k+1)\) in the character argument. Both
+endpoint phases now agree with the originals. Use the original
+matrices at \(\alpha,\beta\), so the only comparison between
+lengths \(k,k+1\) holds. Within length two, each interior total
+still has the formula \eqref{boxes:phases} with \(\chi_*\).
+Indeed endpoints can be approximated by themselves and the total
+is eventually interior. Each extreme total has a unique
+decomposition at that length.
+
+These are all the identities needed in the first reduction.
+The resulting additive family extends Borel measurably to
+elapsed totals by taking the first eligible length \(l\) and
+using \(l\) equal factors. This proves the second condition.
+\end{proof}
+
+Equivalently one can keep the anchored boxes of
+Theorem~\ref{boxes:test} on this particular \(S_0\). Add the
+two sets of product identities from Theorem~\ref{boxes:finite},
+testing a row only in \(\Lambda_{R-Jl}\) for \(l\) the larger
+length in a comparison. Necessity follows by restriction.
+For sufficiency first extract and normalize on \(S_0\) alone.
+The product identities hold at every fixed site by finite
+propagation. The reduction to all lengths applies there,
+and Proposition~\ref{boxes:interval} makes the common class of
+the anchor finite. Normalizing on that class retains the mass
+floor and every word. The phase argument now extends the
+matrices on those same sites, preserving their jump bound.
+Thus there is no need for additional continuity moduli in the
+finite tests.
+
+The interval theorem places a limit on what can be inferred
+from finite tests. For ordinary scheduled observations the
+common anchor suffices, even when infinitely many sites are
+essential. Under microscopic addition on an interval a single
+class already gives the entire table and is necessarily finite.
+The switch occurs at a requirement on products of unobserved
+transitions. By Proposition~\ref{boxes:quotient} the observation
+law itself only imposes those identities on its context quotient.

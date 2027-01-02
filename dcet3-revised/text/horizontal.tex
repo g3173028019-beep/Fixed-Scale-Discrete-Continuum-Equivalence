@@ -1,0 +1,845 @@
+\chapter{Visible directions and the transverse operator}
+\label{ch:horizontal}
+
+Replace the eight marks on the square four-torus in
+Example~\ref{grids:torus} by $\cos x_1$ alone. The gradient
+algebra now sees one coordinate. On the flat metric, heat
+preserves functions of that coordinate. On a general metric
+even the first application of the Laplacian can reveal an
+unmeasured variable, as Example~\ref{horizontal:miss} shows.
+
+Write $e$ for the greatest number of independent differentials
+in the gradient algebra. We first control frequencies along
+geodesics starting in measured directions, including trajectories
+that encounter a rank drop. We then identify the drift condition
+that permits operator calculations in $e$ variables without a
+smooth space of fibers.
+
+\section{A test on the reached subspace}
+
+Use ordinary heat on a closed connected smooth manifold $M$
+with probability volume and real smooth marks $f_0=1,f_1,\ldots,f_p$.
+Write
+\[
+  \mathcal E=\bigoplus_\lambda^{\rm alg}H_\lambda,\qquad
+  E(x)=\operatorname{span}\{\nabla u(x):u\in\mathcal A\},\qquad
+  e=\max_x\dim E(x).
+\]
+Assume $e\ge1$. We use complex scalars for operators and keep
+$\mathcal A$ real unless complexification is indicated. A
+Parseval frame $(w_l)$ of an energy space satisfies
+$\sum_l|\langle w_l,v\rangle|^2=\|v\|^2$ there.
+
+\begin{definition}\label{horizontal:frame}
+The frame hypothesis asks for a Parseval frame in each reached
+energy space such that, for each fixed $f\in\mathcal A$, there
+is a finite $K_f$ for which $fw$ has at most $K_f$ distinct
+energies for every frame vector $w$ at every energy.
+The stronger condition of finite whole-energy valence is
+\begin{equation}\label{horizontal:valence}
+ v_*=\sup_\lambda
+   \#\{\mu:E_\mu M_{f_i}E_\lambda\ne0
+                      \text{ for some }1\le i\le p\}<\infty .
+\end{equation}
+\end{definition}
+
+Under the frame hypothesis each $M_{f_i}H_\lambda$ has finite
+spectral support, since a finite subset of the frame spans
+$H_\lambda$. Lemma~\ref{bridge:closure} applies. In particular
+$\mathcal E$ is the differential word span on $1$ and contains
+$\mathcal A$. Conversely \eqref{horizontal:valence} implies the
+frame hypothesis with arbitrary orthonormal bases. Each fixed
+gradient multiplier is a finite linear combination of words
+in $L,M_{f_i}$ by \eqref{words:double}. The number of possible
+energies for these words has a bound depending only on the
+words and $v_*$.
+
+The spectral inequality of Burq and Moyano
+\cite[Theorem~1, (1.6)]{spBurqMoyano} implies for
+any fixed positive-volume measurable set $U$ on the smooth
+closed connected ambient manifold that
+\begin{equation}\label{horizontal:continuation}
+ \|\mathbf1_U v\|_2\ge e^{-C_U R}\|v\|_2,\qquad
+       v\in\mathbf1_{[0,R^2]}(L)L^2(M),\quad R\ge1 .
+\end{equation}
+Their frequency is $\sqrt\lambda$ in our notation. The ambient
+supremum controls the global $L^2$ norm, and Cauchy--Schwarz
+bounds the restricted $L^1$ norm by $m(U)^{1/2}\|\mathbf1_U v\|_2$.
+For complex vectors apply the
+real result to the larger of the real and imaginary components.
+All fixed constants are absorbed by increasing $C_U$. Thus every
+nonzero finite spectral sum is nonzero almost everywhere. No
+analyticity of the ambient metric is assumed.
+
+\begin{theorem}[Horizontal signals]\label{horizontal:signal}
+Under the frame hypothesis, for every $x\in M$, $v\in E(x)$
+and $f\in\mathcal A$, the function $t\mapsto f(\exp_x(tv))$
+on $\mathbb R$ is a trigonometric sum of at most $K_f$ terms.
+The transcendence degree of $\mathcal A$ is $e$. If
+$u_1,\ldots,u_e\in\mathcal A$ have independent differentials
+somewhere, write
+\[
+         A_{ij}=\Gamma(u_i,u_j),\qquad a=\det A .
+\]
+On $\{a>0\}$, a set of full volume, the gradient expressions
+locally depend only on $u$ and are analytic in these variables.
+Their fraction field on any connected regular coordinate box is
+\begin{equation}\label{horizontal:field}
+              K_{\mathbb R}=\mathbb R(u)(A_{ij},f_i),
+            \qquad [K_{\mathbb R}:\mathbb R(u)]<\infty .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $f$ and take $K=K_f\ge1$, the zero multiplier being immediate.
+Let $D_j=\operatorname{ad}_L^j M_f$, where
+$\operatorname{ad}_L D=[L,D]$. This is a scalar differential
+operator of order at most $j$. Set $N=K+1$, choose an integer
+$l>d/2$ and put
+\[
+  P=\left(\sum_{\sigma\in\mathfrak S_N}\operatorname{sgn}(\sigma)
+       D_{0+\sigma(0)}D_{1+\sigma(1)}
+                 \cdots D_{N-1+\sigma(N-1)}\right)^l ,
+  \qquad p_0=lN(N-1).
+\]
+The indices are $0,\ldots,N-1$, and products have fixed row
+order. The order of $P$ is at most $p_0$. Its degree-$p_0$
+symbol is a nonzero constant times
+\begin{equation}\label{horizontal:hankel}
+        \left(\det[Z^{i+j}f]_{0\le i,j<N}\right)^l ,
+\end{equation}
+with $Z$ the geodesic vector field as in Chapter~\ref{ch:bridge}.
+Indeed the degree-$j$ symbol of $D_j$ is $(2/i)^j Z^j f$
+in the convention $-i\partial\mapsto\xi$, by the principal
+commutator formula for the symbol $|\xi|^2$ of $L$.
+
+For a frame vector $w\in H_\lambda$ put
+$b=(1+\lambda)^{-1/2}$ and $C_j=b^jD_j$. Then
+\[
+ C_{i+j} w=\sum_\mu
+     \big(b(\mu-\lambda)\big)^{i+j} E_\mu(fw).
+\]
+The sum has at most $K$ terms. A real unit vector annihilating
+the $K$ or fewer scalar Vandermonde rows gives a common column
+relation on $w$ at every row. Rotate columns by a real orthogonal
+matrix so that the last column of the rotated array kills $w$
+entry by entry. The row-ordered alternating sum is multiplied
+by the scalar determinant of this rotation, since it is
+multilinear and alternating in the columns even for these
+noncommuting entries. The scaled power is therefore $\pm b^{p_0}P$.
+
+Each product in it contains $l$ designated factors annihilating
+$w$. We justify one power of $b$ saved by each. A term $b^s Q$
+with $Q$ of order at most $s-j$ saves $j$ powers on $w$, by
+the elliptic estimate
+$\|Qw\|\le C_Q(1+\lambda)^{(s-j)/2}\|w\|$. We can take
+bounded scalar combinations from fixed finite lists. Products
+add the savings, and commutators add one more because the
+principal symbols commute. The rotation coefficients are
+numbers held fixed in each product, bounded independently of
+$w$. Take the rightmost designated factor $B$ and its entire
+suffix $C$. On $w$, replace $BC$ by $[B,C]$, or discard the
+term if the suffix is empty. Repeat from right to left. All
+lists of operators used are finite for fixed $N,l$. This gives
+\[
+   \|Pw\|\le C(1+\lambda)^{(p_0-l)/2}\|w\|.
+\]
+Summing squares on the Parseval frames, whose squared norms
+sum to the dimensions, and using ambient Weyl counting
+\cite{finHormander} gives
+\begin{equation}\label{horizontal:hs}
+ \|P\mathbf1_{[0,R^2]}(L)\Pi_{\mathcal H}\|_{\rm HS}
+                   \le C R^{p_0+d/2-l}\qquad(R\ge1).
+\end{equation}
+This saving is useful even if the reached space has zero density
+in the ambient spectral count.
+
+For $u\in\mathcal A$ and $h>0$ use the unit vector
+\[
+        w_h(t)=e^{-ithL/2}e^{iu/h}\in\mathcal H_{\mathbb C}
+\]
+by Proposition~\ref{words:algebra} and reduction for $L$.
+For any fixed $B>1$ the part below energy $B/h^2$ gives
+$\|h^{p_0}P w_h(t)_{\rm low}\|=o(1)$ by
+\eqref{horizontal:hs}. For the remainder elliptic regularity
+and the spectral theorem give
+\[
+ \|h^{p_0}P w_h(t)_{\rm high}\|
+  \le C B^{-1}h^{p_0+2}
+           \|(1+L)^{p_0/2+1}e^{iu/h}\|\le C' B^{-1}.
+\]
+Here $p_0$ is even and ordinary differentiation gives the last
+bound. Taking $h\downarrow0$ and then $B\to\infty$ proves
+$\|h^{p_0}Pw_h(t)\|\to0$.
+
+For a smooth symbol $b_0$ compactly supported in momentum, the
+fixed-time Egorov formula of Chapter~\ref{ch:bridge}
+\cite[Theorem~4.2.3(iv)]{spAnantharaman} gives
+\[
+ \lim_{h\downarrow0}
+  \langle w_h(t),\operatorname{Op}_h(b_0)w_h(t)\rangle
+       =\int_M b_0(G^t(x,du(x)))\,dm(x).
+\]
+In the initial state the formula follows by conjugating with
+$e^{iu/h}$, which shifts momentum by $du$ to principal order.
+Equivalently in each quantization chart apply stationary phase
+to the integral on the constant with phase
+$(x-y)\cdot\xi+u(y)-u(x)$. The unique critical point
+$(y,\xi)=(x,du(x))$ has nondegenerate mixed Hessian and
+signature zero. Composing the test operator on the right with
+$h^{p_0}P$ replaces $b_0$ in the limit by $b_0\sigma_{p_0}(P)$
+by the symbol product rule on compact momentum sets. The new
+matrix element tends to zero by the norm bound. Choose $b_0$
+equal to the conjugate symbol on the compact propagated graph.
+Full support forces \eqref{horizontal:hankel} to vanish at every
+point of that graph. Each $v\in E(x)$ is the metric dual of
+some $du(x)$, and $t$ was arbitrary. Lemma~\ref{bridge:ode}
+now proves the signal assertion along the whole geodesic.
+
+The determinant $a$ belongs to $\mathcal A$ and is nonzero
+almost everywhere by \eqref{horizontal:continuation}. In a
+product box $(u,y)$ where $a>0$, derivatives of gradient
+expressions in the $y$ directions vanish by maximality of $e$.
+They are thus functions of $u$ on connected local slices.
+At a point $x$ in the box, $v\mapsto u(\exp_x v)$ restricted
+to $E(x)$ has invertible derivative at zero. The radial Taylor
+and Baire argument of Lemma~\ref{regular:analytic}, on this
+linear space alone, makes this map and every
+$v\mapsto f(\exp_x v)$ analytic near zero. Inverting gives the
+claimed analytic dependence on $u$.
+
+Apply the phase argument of Lemma~\ref{regular:signals} to
+any $e+1$ gradient expressions at this $x$, varying only
+$v\in E(x)$. The jets are polynomials on that linear space
+and the signal assertion supplies the finite term bounds.
+Freeing the phases again gives an algebraic map whose image
+lies in the joint smooth image of $M$. The latter is null in
+$\mathbb R^{e+1}$ by Sard's theorem \cite{finSard} since the rank is at most
+$e$ everywhere. The Jacobian and separability argument of
+Theorem~\ref{regular:field} gives a nonzero polynomial relation
+on the velocity ball and phase torus. At time one take the ball
+so close to zero that the map to $u$ is invertible there.
+The relation holds on an open $u$-box, hence on a nonempty
+open set of $M$ by the local slice property. Its left side
+is a finite spectral sum and vanishes globally by
+\eqref{horizontal:continuation}. The $u_i$ are independent,
+so the transcendence degree is exactly $e$. As in
+Theorem~\ref{regular:field}, the finite extension generated by
+the displayed data is derivative-stable by separability and
+closed under $\Gamma$. Restriction is faithful by
+\eqref{horizontal:continuation}. This proves
+\eqref{horizontal:field}.
+\end{proof}
+
+\section{The drift and the measured space}
+
+Choose $u,A,a$ as in Theorem~\ref{horizontal:signal}. The
+\emph{transverse drift identity} asks for
+\begin{equation}\label{horizontal:identity}
+      b Lu_i=c_i \quad(1\le i\le e),\qquad
+      b,c_i\in\mathcal A,\qquad b\not\equiv0 .
+\end{equation}
+The cross-multiplied identities concern global functions.
+Under the frame hypothesis they can equivalently be assumed on
+the regular locus $\{a>0\}$ or on one nonempty open patch.
+Both sides are finite spectral sums,
+since $b$ preserves $\mathcal E$. The test is intrinsic to the
+reached operators by \eqref{words:double}, using the norms of
+the differences and $\|b\|_2>0$. It holds if $e$ independent
+coordinates can be selected among measured eigenfunctions.
+It also holds at $e=d$ by \eqref{regular:laplace}.
+
+\begin{proposition}[Transverse formula]\label{horizontal:drift}
+Under the frame hypothesis and \eqref{horizontal:identity},
+put $O=\{ab\ne0\}$. Then
+\[
+ \mathcal E|_O\subset
+   \mathcal A_{\mathbb C}[(ab)^{-1}]|_O,\qquad
+ \mathcal H=L^2(\sigma(\mathcal A))
+\]
+with the appropriate real or complex scalars. The reached heat
+kernel satisfies \eqref{implementation:kernel}. On $O$ the
+operator on functions of $u$ alone is
+\begin{equation}\label{horizontal:laplace}
+ L_{\rm tr}=-\sum_{i,j} A_{ij}\partial_i\partial_j+
+                    \sum_i (c_i/b)\partial_i ,
+ \qquad
+ \partial_i v=\sum_j (A^{-1})_{ij}\Gamma(u_j,v).
+\end{equation}
+Its coefficients belong to $K=K_{\mathbb R}(i)$, where the
+adjoined $i$ is the imaginary unit.
+\end{proposition}
+
+\begin{proof}
+The Laplace chain rule gives the second-order and drift terms
+in \eqref{horizontal:laplace}. All derivatives indicated there
+are transverse. The formula for $\partial_i$ and the quotient
+rule preserve the localization. Thus every differential word
+on $1$ has a single fraction formula valid on every sheet of
+$O$, which has full measure. Lemma~\ref{bridge:closure} proves
+the inclusion for $\mathcal E$. Polynomial approximation on
+finite joint ranges and the monotone class argument of
+Proposition~\ref{regular:denominator} give the space identity.
+Its orthogonal projection is conditional expectation. Projecting
+the ambient heat kernel in both variables gives the kernel
+of the restricted heat on this space. Conditional expectation
+preserves the positive lower bound of the ambient kernel for
+each positive time. The restricted eigenfunction expansion is
+uniformly absolutely convergent by the ambient heat estimate
+following \eqref{implementation:kernel}. Thus the kernel is
+continuous on $M\times M$ and the almost everywhere lower
+bound holds everywhere.
+\end{proof}
+
+\begin{example}[A drift which the gradients miss]\label{horizontal:miss}
+On the two-torus take coordinates $x,y$ of period $2\pi$, with
+metric $dx^2+\rho(x,y)^2dy^2$ for
+$\rho=\exp(\sin x\cos y)$, and measure $1,u=\cos x$.
+Here $\Gamma(u,u)=1-u^2$, so the gradient algebra consists
+of polynomials in $u$. But
+\[
+          Lu=\cos x+\sin x\cos x\cos y .
+\]
+No nonzero polynomial in $u$ clears this dependence on $y$.
+Indeed the same obstruction holds for every nonconstant
+polynomial coordinate by the Laplace chain rule. The example
+concerns the rank condition alone. It makes no assertion of
+finite valence or of the frame hypothesis.
+\end{example}
+
+Write $V_R$ for the reached cutoff through energy $R^2$, and
+$W_j$ for the span on $1$ of at most $j$ measured multiplications
+with arbitrary intermediate and final energy projections.
+Thus $W_j$ is a finite-dimensional orthogonal sum of subspaces
+of energies, possibly proper inside individual energy spaces.
+
+\begin{proposition}[Preparation on one visible patch]
+\label{horizontal:prepare}
+Under the hypotheses of Proposition~\ref{horizontal:drift}
+there is a fixed finite gradient tuple $F$ such that each
+unit vector of $V_R$ pairs in absolute value at least $e^{-CR}$
+with some monomial $F^\alpha$ of degree at most $CR$ for
+$R\ge1$. In particular $V_R\subset W_{\lceil CR\rceil}$
+after increasing the constant.
+\end{proposition}
+
+\begin{proof}
+Use $F=(u,A,a,b,c,f_0,\ldots,f_p)$, listing the entries
+of the arrays. For each component $h$ take a polynomial
+identity $P_h(u,h)=0$ over the reals with
+$(P_h)_y(u,h)\not\equiv0$, differentiating in the last
+variable. These exist by \eqref{horizontal:field} and
+separability, and hold globally by
+\eqref{horizontal:continuation}. Choose $o\in O$ where every
+such derivative is nonzero. On the full inverse image of a
+small neighborhood of $F(o)$, each component is the same
+analytic function of $u$ by the implicit function theorem.
+There may be infinitely many points over each $u$. The
+nonvanishing of $ab$ there and \eqref{horizontal:laplace}
+give a common analytic branch on this set for each differential
+word on $1$, hence for each reached finite sum.
+
+For a unit $v=\sum_{\lambda\le R^2}v_\lambda$ in the reached
+band use $w=\sum_\lambda e^{t\sqrt\lambda}v_\lambda$ on
+one product box about $o$, with $|t|<1$. The representative
+in $(u,t)$ has $L^2$ norm at most $Ce^R$ by global
+orthogonality followed by integration over a fixed smaller
+fiber box with positive bounded density. It satisfies
+$(\partial_t^2-L_{\rm tr})w=0$. On a smaller box this is
+a uniformly elliptic equation in divergence form with analytic
+coefficients and an analytic first-order term. The local proof
+of Lemma~\ref{regular:bands} gives the fixed holomorphic radius
+and $e^{C R}$ bound for the branch of $v$. To check the
+first-order term, write the equation as
+$\operatorname{div}(B\nabla w)=D\cdot\nabla w$. In the
+differentiated equation for $g=\partial^\alpha w$, the term
+$D\cdot\nabla g$ tested against $\chi^2\overline g$ costs
+an arbitrarily small multiple of $\|\chi\nabla g\|^2$ plus
+$C\|g\|^2$. The other first-order terms have at least one
+derivative on $D$. Their $L^2$ norms are bounded by the
+same sum
+\[
+      C\sum_{l=1}^k\binom{k}{l}D_0^{l+1}l!\,M_{k+1-l}
+\]
+as the divergence commutators there, for $k=|\alpha|$ and
+an enlarged analytic bound $D_0$. The same induction applies.
+
+Shrink the neighborhood of $F(o)$ so that its inverse image
+lies over a strict fraction of that polydisk in $u$. On the
+whole inverse image use the same Taylor polynomial for $v$.
+Its error and global coefficient bounds are precisely those
+in the proof of Theorem~\ref{regular:prepare}, since $u$ is
+bounded globally. The polynomial $1-\epsilon|F-F(o)|^2$,
+with fixed small $\epsilon>0$, is in $[1/2,1]$ and bounded
+strictly below one in supremum on the complement. The rest
+of that proof applies with \eqref{horizontal:continuation}
+on its final fixed open set. In particular the localization
+power is chosen before the open set for the mass bound.
+This proves the monomial assertion. The projected monomials
+span each $H_\lambda$ in the cutoff, since otherwise a unit
+vector there would be orthogonal to them all. Expansion by
+\eqref{words:double} and insertion of projections on finite
+intermediate spectra costs at most a fixed multiple of the
+degree, proving the inclusion.
+\end{proof}
+
+\section{The transverse differential algebra}
+
+From now on assume \eqref{horizontal:valence} and
+\eqref{horizontal:identity}. Let $R$ be the complex algebra
+generated by $1,L,M_{f_i}$ on $\mathcal E$, with the
+involution given by conjugating coefficients and reversing
+words. Write $R_k$ for the span of words of length at most
+$k$, counting both $L$ and measured multipliers. In $V_R$
+the subscript continues to denote a numerical frequency.
+All differential orders below are in the $e$ visible variables.
+
+\begin{theorem}[Filtration on the visible coordinates]
+\label{horizontal:algebra}
+On one connected regular box $R$ acts faithfully by scalar
+differential operators over $K$ and is a domain. Order adds
+on products. Adjoint preserves order and conjugates principal
+symbols in the convention $-i\partial\mapsto\xi$. The symbol
+fraction field contains $\mathbb C(u,\xi)$ and is algebraic
+over it. Put $n_j=\dim W_j$. Then
+\begin{align}
+ \dim R_k &\asymp (1+k)^{2e},&
+ n_j&\asymp (1+j)^e ,\label{horizontal:growth}\\
+ W_j&\subseteq V_{C(1+j)},&
+ \dim V_r&\asymp r^e \quad(r\ge1).\label{horizontal:frequency}
+\end{align}
+Uniformly over all starting energies, the projected path
+operators of length at most $k$ on $H_\lambda$ span at most
+$C(1+k)^{2e-1}$ dimensions. For $P\in R$ nonzero,
+\begin{equation}\label{horizontal:kernel}
+           \dim(\ker P\cap W_j)\le C_P(1+j)^{e-1}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On a product box in $O$ the transverse formula represents every
+word. A zero local operator kills every input from $\mathcal E$
+globally by \eqref{horizontal:continuation} on the outputs.
+Conversely polynomials in $u$ lie in $\mathcal E$ and give
+arbitrary finite jets at each interior point. Thus the
+representation is faithful in both directions. Products of
+nonzero scalar principal symbols over the field $K$ are
+nonzero, proving the domain and order assertions. By the
+Leibniz rule commutators drop order by at least one, with
+first drop given by the canonical symbol bracket. Explicitly
+the term of degree $\operatorname{ord}P+\operatorname{ord}Q-1$
+in $[P,Q]$ is
+\[
+       \frac1i\sum_j
+       (\partial_{\xi_j}p\,\partial_{u_j}q
+              -\partial_{\xi_j}q\,\partial_{u_j}p)
+\]
+for the respective symbols $p,q$.
+
+Set $T_j=[L,M_{u_j}]$. Derivatives can be written locally as
+\begin{equation}\label{horizontal:deriv}
+        \partial_i=-\tfrac12\sum_j(A^{-1})_{ij}
+                       \big(T_j-M_{c_j/b}\big).
+\end{equation}
+All coefficients are fractions of members of the complexified
+gradient algebra, which acts by multipliers in $R$. The
+principal symbols of the $T_j$ are the components of
+$-2i A\xi$. The fraction field of principal symbols therefore
+contains $K$ and every $\xi_j$, and is contained in $K(\xi)$.
+
+If $P$ has order $m$, use \eqref{horizontal:deriv} and move
+coefficients to the left to express it by products of at most
+$m$ of the $T_j$. Their commutators with coefficients are
+multiplications in $K$. Clear these finitely many coefficients
+on the left by one nonzero real $g\in\mathcal A$, using complex
+conjugates if necessary. The resulting identity for $M_g P$
+holds on $\mathcal E$ globally by faithfulness. In particular
+on that domain $M_g P$ agrees with a smooth ambient differential
+operator of order at most $m$. Taking adjoints there gives the
+reversed expression for $P^* M_g$. Each $T_j$ is skew-adjoint
+on the domain and its symbol is purely imaginary on real
+momenta. Thus the reversed expression has order $m$ and
+symbol $g\overline p$. Dividing principal symbols by $g$
+proves the claim about $P^*$. This uses no chosen density on a
+space of fibers.
+
+Here is the coefficient count. Fix a field basis $b_1,\ldots,b_l$
+of $K/\mathbb C(u)$ containing $1$. Clear the rational
+denominators of its multiplication table, its first derivatives,
+the marks, the coefficients in \eqref{horizontal:laplace} and
+the reciprocal of $A_{ee}$ by a single polynomial $D(u)$.
+Localize to a smaller open box if needed. Take
+\[
+      B_j=D^{-j}\sum_{\nu=1}^l b_\nu
+                      \mathbb C[u]_{\le c j} .
+\]
+For sufficiently large fixed $c$ these spaces are nested and
+have dimension $O((1+j)^e)$. Multiplying two expansions and
+using the fixed table gives $B_jB_k\subset B_{j+k+C}$.
+The quotient rule and the derivative table give
+$\partial_i B_j\subset B_{j+C}$. Indeed each rule adds a
+bounded power of $D$ and a bounded numerator degree in excess
+of the input degrees, so one may first take $c>\deg D$ and
+then enlarge $C$. All fixed coefficient lists lie in a fixed
+step. Inserting one generator at the left of a differential
+word increases the coefficient index by a bounded amount, since
+it differentiates the previous coefficients at most twice.
+Thus the $O((1+k)^e)$ derivative indices through order $2k$
+have coefficients in $B_{C(1+k)}$. This proves the upper
+bound for $\dim R_k$. Ordered monomials in the $u_i$ and $T_i$
+give the lower bound at fixed cost per factor. At each momentum
+degree their leading symbols are independent over $\mathbb C$
+by independence of $u$ and invertibility of the change from
+$\xi$ to $A\xi$. Take the highest momentum degree in any
+proposed relation.
+
+On $H_\lambda$ the action of one measured multiplication
+followed by a specified energy projection is given by that
+multiplication followed by a polynomial in $L$ of degree at
+most $v_*$, interpolating on all the possible outputs of the
+input energy. The unit multiplier requires no such cost.
+Thus each prescribed path of length $k$ agrees on its whole
+starting space with a member of $R_{Ck}$. On the unit this
+leaves just the order-zero coefficients. Conversely every
+monomial in $u$ of degree $k$ belongs to $W_{Ck}$ by expanding
+the fixed multipliers into words and inserting the finite
+spectral resolutions. This proves the assertion for $n_j$.
+The same coefficient count, without any use of valence, also
+shows under the frame hypothesis alone that gradient expressions
+of cost at most $k$ span $\asymp (1+k)^e$ dimensions. Here
+nonconstant measured letters have cost one, products and
+$\Gamma$ add costs, and linear combinations take the maximum.
+Indeed only the marks and $A$ are needed for this count.
+A binary expression after expanding by bilinearity has at most
+$k-1$ operations on its nonconstant leaves, with constant
+factors absorbed. Each operation adds a bounded overhead to
+the sum of the input coefficient indices.
+
+For general starting energy solve $L_{\rm tr}v=\lambda v$ for
+$\partial_e^2 v$. All derivatives on the right have order
+at most two and last exponent at most one. Their coefficients
+are fixed field elements or such elements times $\lambda$.
+For a higher derivative apply the remaining derivatives to
+this identity. In each resulting term the last exponent on
+$v$ decreases by at least one. If $l'$ derivatives hit a
+coefficient, the total derivative order on $v$ falls by at
+least $l'$ and the coefficient index increases by at most
+$C(1+l')$. Along each substitution branch the number of
+steps and the sum of the $l'$ are therefore bounded by the
+initial order. The final coefficient index is $O(1+k)$
+uniformly in $\lambda$, with $O((1+k)^{e-1})$ possible
+derivatives. Restriction of the outputs is faithful. This
+proves the uniform path bound.
+
+We give the remaining two estimates in detail. Choose a
+complex polydisk about a real regular point on which all
+conjugate branches of the basis are holomorphic and the fixed
+denominators nonzero. Such a choice follows by using a primitive
+element of the finite separable extension, excluding the
+discriminant and the finitely many poles of its defining
+coefficients and of the basis change. The local equation
+\eqref{horizontal:laplace} has holomorphic coefficients on
+a smaller polydisk. Every $v\in W_j$ belongs locally to
+$B_{C(1+j)}$. For $v\ne0$ its field norm is a nonzero rational
+function whose numerator has degree at most $C'(1+j)$ and
+whose denominator has no zeros in the polydisk. Indeed it is
+the determinant of multiplication by $v$ in the fixed basis.
+It is the product of all conjugate branches, so the order
+of vanishing of $v$ at any interior point is at most $C'(1+j)$.
+
+For a nonzero $P$ of order $m>0$, choose a real point there
+and a linear coordinate change with nonzero coefficient on
+$\partial_e^m$. This is possible since the principal symbol
+is a nonzero polynomial at some real point. Solve $Pv=0$ for
+that derivative and differentiate the equation. Jets through
+order $J$ are determined by the entries through order $J$
+with last exponent below $m$, by induction on total order and
+then on last exponent. There are $O_P((1+J)^{e-1})$ such
+entries. Taking $J\ge C'(1+j)$ just large enough makes these
+jets injective on the kernel in $W_j$. For $m=0$ injectivity
+of a nonzero multiplier follows on an open patch. This gives
+\eqref{horizontal:kernel}.
+
+To prove the frequency bound, let $M_v(s)$ be the maximum
+of $|v|$ on the closed polydisk of radius $s$ about the fixed
+center $u_0$. Choose $r>0$ with the disk of radius $4r$
+inside the box of holomorphy. We claim that
+\begin{equation}\label{horizontal:doubling}
+             M_v(2r)\le e^{C(1+j)}M_v(r),\qquad v\in W_j .
+\end{equation}
+Take $v\ne0$. On any complex line through the center set
+$F(t)=v(u_0+t\eta)/M_v(r)$ for $\|\eta\|_\infty\le1$.
+For all but finitely many complex $z$, $F-z$ has at most
+$C(1+j)$ zeros counted with multiplicity in $|t|\le3r$.
+Apply the norm argument to $v/M_v(r)-z$ and restrict the
+numerator polynomial to the line. The exceptional $z$ for
+which it vanishes identically must already be roots of the
+nonzero polynomial in $z$ at $t=0$. All other branches are
+holomorphic, so every zero of the selected branch counts.
+
+For $|z|=2$ these zeros lie outside $|t|\le r$. Jensen's
+formula gives
+\[
+ \int_0^{2\pi}\log|F(3r e^{i\theta})-z|\,
+             \frac{d\theta}{2\pi}
+       \le \log 3+C(1+j)\log 3
+\]
+for almost every such $z$. Average over that circle, using
+the identity that the mean of $\log|w-z|$ is
+$\log\max(2,|w|)$. The negative part is uniformly integrable
+in $z$ since the arc within distance $\delta$ of $w$ has
+length $O(\delta)$ for small $\delta$, and the positive part
+is bounded for the fixed $F$. Thus the boundary mean of
+$\log^+|F|$ is $O(1+j)$. Subharmonicity and the Poisson
+kernel bound of five on $|t|\le2r$ give
+\eqref{horizontal:doubling} by taking all lines.
+
+If $v\in W_j$ is an eigenfunction, partition $[r,2r]$ into
+$1+j$ equal intervals of length $\delta$. For some adjacent
+radii $s,s+\delta$ the maxima have ratio at most $e^C$.
+At a maximizing point on the smaller polydisk, Cauchy's
+inequalities bound all derivatives through order two by
+$C(1+j)^2 M_v(s)$. The holomorphic eigen-equation there gives
+$\lambda M_v(s)\le C'(1+j)^2 M_v(s)$. The whole of $W_j$
+splits by energies, proving the first inclusion of
+\eqref{horizontal:frequency}. Together with
+Proposition~\ref{horizontal:prepare} and \eqref{horizontal:growth}
+it gives the cutoff count.
+\end{proof}
+
+\begin{lemma}[Clearing coefficients at linear cost]
+\label{horizontal:clearing}
+There is a finitely generated, derivative-stable coefficient
+algebra $B\subset K$ containing the coefficients of
+\eqref{horizontal:laplace} and \eqref{horizontal:deriv}, the
+marks and $u$, with fraction field $K$. Let $\mathcal D$ be
+the algebra of differential expressions generated by $B$ and
+the $\partial_i$. It has a positive integer weight filtration
+with commutative finitely generated associated graded algebra,
+$R_k\subseteq\mathcal D_{Ck}$, and a fixed nonzero
+$g\in\mathcal A$ such that
+\begin{equation}\label{horizontal:clear}
+             g^{C_1(1+k)}\mathcal D_k\subseteq R_{C_2(1+k)}
+\end{equation}
+as differential expressions, for fixed integer constants.
+In particular $\mathcal D$ is a domain of polynomial growth.
+Any prescribed finite list from $K$ may be included at the outset.
+\end{lemma}
+
+\begin{proof}
+Use the field basis and denominator $D(u)$ of the preceding
+proof, enlarging the table for the finitely many specified
+coefficients. Generate $B$ by $u$, the basis and $D^{-1}$.
+Differentiation preserves it by the table and
+$\partial_i D^{-1}=-D^{-2}\partial_iD$. Give coefficient
+generators weight one and derivatives a fixed weight exceeding
+the coefficient degrees needed for the derivatives of all the
+generators. Moving derivatives past them then incurs commutator
+terms of strictly lower weight. The associated graded algebra
+is generated by the commuting images. Each fixed generator
+of $R$ has bounded weight.
+
+In any product of at most $k$ generators replace $\partial_i$
+by \eqref{horizontal:deriv}. Move all coefficients to the left.
+Inductively inserting a generator there requires commuting at
+most one $T_i$ past the current front coefficient. Its commutator
+is a derivation on $B$ with bounded increase of coefficient
+degree, by the Leibniz rule on the finite list of generators.
+Each resulting term is a coefficient of degree at most $C(1+k)$
+times at most $k$ of the $T_i$. Every coefficient generator
+is a fraction of fixed complex gradient expressions. Clear the
+list by a common real $g\in\mathcal A$, nonzero by faithfulness.
+Then $g^{C_1(1+k)}$ clears all front coefficients, leaving
+polynomials in a fixed list of gradient expressions of degree
+$O(1+k)$. This proves \eqref{horizontal:clear} by the fixed
+word costs. The domain property follows from principal symbols
+and the polynomial growth bound follows by this injective left
+multiplication and \eqref{horizontal:growth}.
+\end{proof}
+
+One consequence worth recording concerns exceptional energies.
+If an element $P\in R$ has order zero on the box, then on
+$\mathcal E$ it acts globally by multiplication by $P1$.
+Indeed $Pv-(P1)v$ vanishes on the box and is a fraction of
+gradient expressions on $O$ by Proposition~\ref{horizontal:drift}.
+After clearing denominators the numerator vanishes globally by
+\eqref{horizontal:continuation}. If $P\ne0$, this multiplication
+is injective. The proof did not assume closure of $\mathcal E$
+under arbitrary products of its elements.
+
+\section{Singular values in the visible dimension}
+
+The ambient Weyl count can be much larger than $n_j$. To test
+the size of a word on most of $W_j$ we first move most of that
+space away from the singular set, and then count local Fourier
+coefficients in just $e$ variables.
+
+\begin{lemma}[A common sequence of regular restrictions]
+\label{horizontal:sequence}
+Choose $j\to\infty$ so that $n_j/j^e$ tends to its positive
+finite upper limit. For any nonnegative integers $k_j$ with
+$k_j/j\to t$ along this sequence,
+\begin{equation}\label{horizontal:ratios}
+          \limsup_j n_{j+k_j}/n_j\le(1+t)^e .
+\end{equation}
+For every nonzero $g\in\mathcal A$ and $\epsilon>0$ there is
+$\delta>0$ and, for all sufficiently large $j$ on this sequence,
+a subspace $Y_j\subset W_j$ of codimension at most
+$\epsilon n_j$ such that
+\begin{equation}\label{horizontal:mass}
+        \|\mathbf1_{\{|g|<\delta\}}v\|\le e^{-j}\|v\|
+                                 \qquad(v\in Y_j).
+\end{equation}
+This also holds with $W_j$ replaced by $W_{j+l}$ for any fixed
+$l\ge0$.
+\end{lemma}
+
+\begin{proof}
+For the ratio use the upper limit of
+$n_{j+k_j}/(j+k_j)^e$ in the numerator. In particular the
+ratio tends to one at fixed increments. Choose a nonempty
+open $U$ on which $|g|\ge g_0>0$. The frequency estimate
+\eqref{horizontal:frequency} and \eqref{horizontal:continuation}
+give $\|\mathbf1_U w\|\ge e^{-C_U j}\|w\|$ on $W_j$.
+Multiplication by $g$ is injective and maps $W_j$ into
+$W_{j+c}$ at a fixed measured cost $c$.
+For $k=\lceil\eta j\rceil$ take
+$Y_j=W_j\cap g^k W_j$. Both spaces in this intersection have
+dimension $n_j$ and lie in $W_{j+ck}$. First choose $\eta>0$
+so small that $(1+c\eta)^e<1+\epsilon$. Then
+\eqref{horizontal:ratios} gives the claimed codimension.
+For $v=g^k w$ in this intersection,
+\[
+        \|v\|\ge g_0^k e^{-C_U j}\|w\|,\qquad
+        \|\mathbf1_{\{|g|<\delta\}}v\|\le\delta^k\|w\|.
+\]
+Taking $\delta<g_0 e^{-(C_U+2)/\eta}$ proves the estimate.
+The argument with fixed enlargement is unchanged by the
+fixed-increment ratio and the frequency bound there.
+\end{proof}
+
+\begin{theorem}[Size of a compressed word]\label{horizontal:singular}
+Let $\Pi_j$ be orthogonal projection onto $W_j$. For every
+nonzero $P\in R$ of transverse order $m$ and every
+$\epsilon>0$ there are $c_\epsilon,C_\epsilon>0$ such that
+all but at most $\epsilon n_j$ singular values of
+$\Pi_j P|_{W_j}$ belong to
+\begin{equation}\label{horizontal:size}
+                   [c_\epsilon j^m,C_\epsilon j^m]
+\end{equation}
+for all sufficiently large $j$ on the sequence of
+Lemma~\ref{horizontal:sequence}. The constants and the threshold
+may depend on $P$. The sequence does not.
+\end{theorem}
+
+\begin{proof}
+If $P\in R_l$ then $P W_j\subset W_{j+l}$, since $L$ acts
+by scalars on the energy splitting and each multiplication
+costs one more letter. The part outside $W_j$
+has rank at most $n_{j+l}-n_j=o(n_j)$. We work first with the
+uncompressed map. For the upper bound take $g$ as in the
+adjoint argument of Theorem~\ref{horizontal:algebra}. Ambient
+elliptic regularity and \eqref{horizontal:frequency} give
+$\|gPv\|\le C j^m\|v\|$. Apply \eqref{horizontal:mass} in
+$W_{j+l}$ with tolerance $\epsilon/8$. In the resulting
+subspace $\|g w\|\ge(\delta/2)\|w\|$ for large $j$. Taking
+its preimage under $P$ loses at most $(\epsilon/8)n_{j+l}$
+dimensions. This gives the upper estimate by the variational
+characterization of singular values.
+
+For the lower estimate take a new $g$ in
+\eqref{horizontal:mass}. Include as factors $a,b$, all
+denominators needed for the transverse expression of $P$,
+and the squared modulus of the numerator of one nonzero
+top coefficient. Complex denominators can be paired with
+their conjugates. The resulting real gradient expression
+is nonzero. All these formulas are the same fractions on
+all sheets where defined by \eqref{horizontal:laplace} and
+continuation of cleared identities. With tolerance $\epsilon/8$
+fix $\delta$ and $Y_j$ and put $K_0=\{|g|\ge\delta\}$.
+This is now a fixed compact regular set on which the transverse
+principal polynomial is everywhere nonzero.
+
+Take finitely many product boxes $(u,y)$ around this set,
+with smaller core boxes covering it and positive margins
+inside the regular charts. In box $\alpha$ write $v=v_\alpha(u)$
+and let $P_\alpha$ be the transverse expression, with homogeneous
+symbol $p_{\alpha,x}(\xi)$ at transverse point $x$. For
+$v\in W_j$ we have
+\begin{align*}
+ \sum_\alpha \|v_\alpha\|_{L^2(\mathrm{core})}^2
+       &\ge c\,\|\mathbf1_{K_0}v\|^2,\\
+ \sum_\alpha \|v_\alpha\|_{H^q(\mathrm{box})}^2
+       &\le C_q j^{2q}\|v\|^2 \qquad(0\le q\le m+1),\\
+ \sum_\alpha \|P_\alpha v_\alpha\|_{L^2(\mathrm{box})}^2
+       &\le C\|Pv\|^2 .
+\end{align*}
+These are norms in $u$ only. Integrating over a fixed fiber
+box gives a density bounded above and below. The derivative
+estimates follow by bounded coordinate changes, elliptic
+regularity and \eqref{horizontal:frequency}. We take the
+closures of the boxes within the nonvanishing region of the
+chosen principal coefficient.
+
+Let $Z_j\subseteq W_j$ be a subspace on which
+$\|Pv\|\le\gamma j^m\|v\|$ with $\gamma\in(0,1)$ to be
+chosen. In each transverse box use a mesh of cubes of side
+$\ell>0$ meeting the core. Multiply $v_\alpha$ by smooth
+cutoffs $\chi_\nu$ equal to one on these cubes and supported
+strictly inside their concentric cubes of side $3\ell$.
+For small $\ell$ the enlarged cubes are inside the box and
+have bounded overlap independent of $\ell$. The index $\nu$
+includes the chart. View $w_\nu=\chi_\nu v_\alpha$ as periodic
+on its enlarged cube with center $x_\nu$.
+
+For a unit vector of $Z_j\cap Y_j$ the bounds just proved give
+\begin{align}
+   \sum_\nu\|w_\nu\|^2&\ge c_0>0,\nonumber\\
+   j^{-2}\sum_\nu\|\nabla w_\nu\|^2
+          &\le C+O_\ell(j^{-1}),\label{horizontal:mesh}\\
+   \sum_\nu\|p_{\alpha,x_\nu}(-i\partial/j)w_\nu\|^2
+          &\le C(\gamma^2+\ell^2)+O_\ell(j^{-1}).\nonumber
+\end{align}
+The constants $C,c_0$ are independent of $\ell,\gamma$.
+For the first line use \eqref{horizontal:mass}. For the
+last compare with $j^{-m}\chi_\nu P_\alpha v_\alpha$.
+The leading coefficients vary by $O(\ell)$ on a cube, costing
+$O(\ell)$ in the square root of the summed squared norm by
+bounded overlap. A derivative on a cutoff or a lower order
+term costs at least one power of $j^{-1}$ at fixed mesh.
+For $m=0$ there are no such derivative errors. The middle
+line follows by the same product estimate.
+
+Retain orthonormal Fourier coefficients on each enlarged cube
+only for rescaled frequencies
+\[
+       \xi=\frac{2\pi k}{3\ell j},\quad k\in\mathbb Z^e,\qquad
+       |\xi|\le A_0,\qquad |p_{\alpha,x_\nu}(\xi)|\le\theta .
+\]
+Choose $A_0$ large so the sum of the squares discarded at
+high frequencies is below $c_0/4$ by
+\eqref{horizontal:mesh} for large $j$ at fixed mesh. On
+this fixed ball the sublevel volumes of the principal
+polynomials tend uniformly to zero with $\theta$. Otherwise
+a convergent subsequence in the compact coefficient family
+would give a nonzero polynomial vanishing on a set of positive
+measure. For fixed $\ell$ the upper limit of the count per
+cube divided by $j^e$ is bounded by the volume of the closed
+retained set times $(3\ell/(2\pi))^e$. Enclose the lattice
+cells in arbitrarily small neighborhoods to see this bound.
+The sum of $\ell^e$ over all cubes stays bounded as the mesh
+varies. Thus choose $\theta>0$ first so the total retained
+count is below $(\epsilon/4)n_j$ for each fixed small mesh
+and all sufficiently large $j$, using $n_j\asymp j^e$.
+
+Now choose $\ell$ and $\gamma$ small enough that
+$C(\gamma^2+\ell^2)/\theta^2<c_0/8$. For large $j$ the last
+line of \eqref{horizontal:mesh} and Parseval bound the other
+discarded squared norm by $c_0/4$. The retained coefficient
+map is injective on $Z_j\cap Y_j$ by the first line of
+\eqref{horizontal:mesh}. Adding the codimension of $Y_j$
+shows $\dim Z_j\le(3\epsilon/8)n_j$. For the compression
+intersect its small-singular-value subspace also with the
+kernel of the outgoing part, at cost $o(n_j)$. Together
+with the upper bound this proves \eqref{horizontal:size}.
+\end{proof}

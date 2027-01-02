@@ -1,0 +1,476 @@
+\chapter{Seeing high eigenvalues in the square of one mode}\label{ch:coeff}
+
+Separated energies enter a record only through the weights of the
+observed products. For a normalized odd eigenfunction \(f\) of energy
+\(\lambda\), four readings at strictly positive gaps
+\(\tau,t,\tau\) give
+\[
+ \begin{aligned}
+  e^{2\tau\lambda}\langle 1,M_f K_\tau M_f K_t M_f K_\tau M_f1\rangle
+       &=\langle f^2,K_t f^2\rangle\\
+       &=\sum_{\phi} e^{-t\mu_\phi}|\langle f^2,\phi\rangle|^2
+ \end{aligned}
+\]
+in an orthonormal even eigenbasis. We need many distinct energies
+whose coefficients are simultaneously large enough. The main
+difficulty with a density perturbation is the motion of the high
+eigenfunction \(\phi\), which may be much faster than that of
+\(f\). We choose the perturbation to cancel the inverse spectral
+gap in this motion.
+
+\section{The second perturbation}
+
+Use the unit round two-sphere with round probability \(\sigma\),
+metric \(g_0\), positive-sign Laplacian \(L_0=-\Delta_{g_0}\)
+and even conformal density \(\rho\). Write
+\[
+  g=\rho g_0,\qquad L=L_\rho=\rho^{-1}L_0,\qquad
+         \langle u,v\rangle=\int u v\,\rho\,d\sigma .
+\]
+We keep this normalization throughout the perturbation. The
+stationary probability word is the corresponding integral
+divided by \(\int\rho\,d\sigma\). Unless
+otherwise indicated, norms, gradients and integrals below use
+\(g\) and \(\rho\,d\sigma\). Let \(P_\ell\) denote round harmonic
+projection to degree \(\ell\).
+
+Use a bounded ball in the logarithmic norm
+\eqref{spacing:log} of Chapter~\ref{ch:spacing}, with
+\(\|\rho-1\|_\infty<1/4\). Suppose the first odd eigenfunction
+\(f\) has a simple energy \(\lambda\) with a fixed positive gap
+in the odd sector. Assume \(f\), normalized to norm one, is
+sufficiently close in \(C^2\) to some normalized round linear
+coordinate. We allow a slightly larger neighborhood with the
+same uniform estimates. In particular all fixed smooth norms
+of \(\rho\) are bounded by the harmonic weights, and those of
+\(f\) are bounded by elliptic regularity in \(L_0 f=\lambda\rho f\).
+
+\begin{lemma}[Simultaneous visibility]\label{coeff:visible}
+There are fixed \(M_0>0\) and integer \(k>9\) with the following
+property for all sufficiently large dyadic \(B\). Suppose the
+even gaps with lower endpoint through \(10B^2\), counted with
+multiplicity, are at least \(e^{-41\log^2 B}\). There exists
+a real even spherical polynomial \(p\) with
+\[
+       \deg p\le B^{2k},\qquad
+       \|p\|_{2,\sigma}\le e^{-8k^2\log^2 B},\qquad
+       \|p\|_{\log}=o(1)
+\]
+such that at \(\rho+p\) the even gaps through \(8B^2\) are at
+least \(e^{-42\log^2 B}\). For every normalized even eigenfunction
+\(\phi\) at the new density with energy \(\mu\in[M_0,6B^2]\)
+one has, using the new first odd mode and inner product,
+\begin{equation}\label{coeff:bound}
+       |\langle f^2,\phi\rangle|\ge e^{-C_*\log^2 B},
+                          \qquad C_*=8k^2+2.
+\end{equation}
+\end{lemma}
+
+Lemma~\ref{spacing:gaps} supplies the gap hypothesis by the first
+polynomial perturbation. The margins between \(10B^2\), \(8B^2\)
+and \(6B^2\) allow for eigenvalues moving across the ends of the
+tested intervals. We prove the second perturbation in three steps.
+First we calculate the variation of one coefficient, then construct
+a direction with a definite sign, and finally put all directions
+in one finite-dimensional ball.
+
+\section{Derivatives with respect to the density}
+
+For a simple even energy \(\mu\) put
+\[
+ c_\phi=\langle f^2,\phi\rangle,\qquad
+ \Delta_\phi=\min\{1,\operatorname{dist}(\mu,
+                     \text{other even eigenvalues})\}.
+\]
+Only the even gap enters the estimates for \(\phi\). In particular
+proximity to an odd energy causes no denominator in these estimates.
+
+\begin{lemma}[Variation of a square coefficient]\label{coeff:variation}
+In their respective parity spaces define
+\begin{align*}
+ (L-\lambda)u&=f\phi-c_\phi f,\qquad &u&\perp f,\\
+ (L-\mu)v&=f^2-c_\phi\phi, &v&\perp\phi .
+\end{align*}
+For the additive density variation \(h=\rho H\), with smooth
+even \(h\) and locally consistent eigenfunction signs, one has
+\begin{equation}\label{coeff:first}
+ D c_\phi[h]=\left\langle H,\,
+     f^2\phi+2\lambda f u+\mu\phi v
+             -c_\phi(f^2+\tfrac12\phi^2)\right\rangle .
+\end{equation}
+Uniformly for \(\mu\le 10B^2\) and \(B\ge1\),
+\begin{align}
+ |D c_\phi[h]|&\le C B^2\Delta_\phi^{-1}\|h\|_\infty,
+       \label{coeff:d1}\\
+ |D^2 c_\phi[h_1,h_2]|&\le C B^4\Delta_\phi^{-2}
+                         \|h_1\|_\infty\|h_2\|_\infty .
+       \label{coeff:d2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The inverse on the orthogonal complement of a simple eigenline
+is taken in its own parity sector. For smooth variations the
+eigenpair is differentiable to every order locally. For the general
+perturbation theory see \cite[Ch.~VII]{finKato}. Here, in
+the equation \(L_0\phi-\mu\rho\phi=0\) together with unit
+normalization, the derivative in \((\phi,\mu)\) from
+\(H^2\times\mathbb R\) to \(L^2\times\mathbb R\) is invertible
+by this inverse and the normalization equation. The implicit
+function theorem applies. Differentiating gives
+\begin{align*}
+ (L-\mu)\dot\phi&=\dot\mu\,\phi+\mu H\phi,\qquad
+ \dot\mu=-\mu\langle H,\phi^2\rangle,\\
+ \langle\phi,\dot\phi\rangle&=-\tfrac12\langle H,\phi^2\rangle.
+\end{align*}
+The odd equations are identical with \(f,\lambda\) in place of
+\(\phi,\mu\). Pair the respective equations with \(v,u\) and
+differentiate the coefficient integral to obtain
+\eqref{coeff:first}. The two reduced inverse norms are bounded
+by \(\Delta_\phi^{-1}\) and a fixed constant. Since \(f\) is
+uniformly bounded, Cauchy--Schwarz gives \eqref{coeff:d1}.
+
+Take a direction with \(\|h\|_\infty=1\). We have
+\(|\dot\mu|\le CB^2\), \(\|\dot\phi\|_2\le CB^2/\Delta_\phi\).
+Differentiating \(\dot\mu=-\mu\int h\phi^2\,d\sigma\) gives
+\(|\ddot\mu|\le CB^4/\Delta_\phi\). Differentiating the original
+equation twice and dividing by the original density gives
+\[
+ (L-\mu)\ddot\phi
+     =\ddot\mu\,\phi+2\dot\mu(\dot\phi+H\phi)+2\mu H\dot\phi .
+\]
+One more inverse bounds the perpendicular component of
+\(\ddot\phi\) by \(CB^4/\Delta_\phi^2\). The component along
+\(\phi\) is \(-\|\dot\phi\|_2^2-2\langle H\phi,\dot\phi\rangle\)
+by twice differentiating the normalization. For \(f\), the
+same argument and the fixed odd gap bound both derivatives in
+\(L^2\), then in \(H^2\) by the equations, hence in supremum
+norm by the two-dimensional Sobolev embedding. Differentiating
+the coefficient twice now gives the bound on the diagonal.
+Polarizing after normalizing each input separately proves
+\eqref{coeff:d2}. No derivative of a perturbing density was used.
+\end{proof}
+
+\section{Controlling a high eigenfunction}
+
+Fix \(R=\sqrt\mu\) large. In this section every estimate is
+uniform in the high line and independent of its gap.
+
+\begin{lemma}\label{coeff:function}
+One has
+\[
+             \|\phi\|_\infty\le C R^{3/4},\qquad
+                 \|d\phi\|_\infty\le C R^{7/4}.
+\]
+The first odd mode has two antipodal critical points \(p,-p\).
+For \(z(\omega)=p\cdot\omega\), \(V=1-z^2\) and \(A=|df|_g^2\),
+\begin{equation}\label{coeff:weight}
+       A\ge c V,\qquad
+       c\le I:=\int V^3\phi^4\,\rho\,d\sigma\le C R^{3/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In a stereographic chart the equation is
+\(-\Delta_{\mathbb R^2}\phi=R^2 a(x)\phi\), where the positive
+function \(a\) and its inverse have uniform smooth bounds on
+a smaller compact patch. Around an interior point \(x_0\)
+use a cutoff on a ball of radius \(R^{-1/2}\), equal to one
+near \(x_0\), writing \(w\) for the product with \(\phi\).
+In Euclidean norms,
+\[
+       \|w\|_2\le C,\qquad
+       \|(-\Delta_{\mathbb R^2}-R^2a(x_0))w\|_2\le C R^{3/2}.
+\]
+Indeed the potential difference costs \(O(R^2 R^{-1/2})\),
+the first derivatives of the cutoff cost \(O(R^{1/2})\)
+times the energy bound \(\|d\phi\|_2=R\), and two cutoff
+derivatives cost \(O(R)\). Polar integration with variable
+\(|\xi|^2\) gives
+\[
+    \int_{\mathbb R^2}\frac{d\xi}
+                 {1+(|\xi|^2-R^2a(x_0))^2/R^3}
+                 \le C R^{3/2}.
+\]
+Fourier inversion, weighted Cauchy--Schwarz and Plancherel
+therefore give \(|\phi(x_0)|\le C R^{3/4}\).
+On balls of radius \(1/R\), rescaling to unit size gives a
+uniformly \(C^1\)-bounded potential. Interior elliptic estimates
+through \(H^3\) on a smaller ball and the embedding into \(C^1\)
+bound the rescaled derivative by \(C R^{3/4}\). Rescaling back
+and using a finite covering proves the two bounds.
+
+Closeness of \(f\) in \(C^2\) to a round linear function bounds
+its gradient below away from two small caps. In the caps strict
+convexity or concavity in local coordinates gives a unique
+critical point in each, since the maximum and minimum must
+occur there. Oddness makes the points antipodal. The uniform
+Hessian bound away from degeneracy in these charts gives
+\(A\ge cV\) also near the critical points.
+
+To keep the high mode from concentrating entirely in these
+caps use \(X=-z\nabla_{g_0} z\). The symmetric derivative
+\(\tfrac12\mathcal L_X g\) is bounded everywhere and uniformly
+positive definite on sufficiently small caps about \(p,-p\).
+Indeed it equals
+\(\rho(z^2g_0-dz\otimes dz)+\tfrac12(X\rho)g_0\), with \(X\)
+zero at the poles. Testing the high eigenfunction equation
+against \(X\phi\) and integrating by parts gives
+\begin{align*}
+ \int\langle\nabla_{\nabla\phi} X,\nabla\phi\rangle_g
+   &=\tfrac12\int(\operatorname{div}_g X)(|d\phi|_g^2-\mu\phi^2)\\
+   &=-\tfrac14\int L(\operatorname{div}_g X)\phi^2=O(1).
+\end{align*}
+The second equality uses \(L\phi^2=2\mu\phi^2-2|d\phi|_g^2\).
+Since the total energy is \(\mu\), at least \(c\mu\) of it
+lies outside the smaller caps. Thus \(\int V|d\phi|_g^2\ge c'\mu\).
+Testing against \(V\phi\) shows
+\[
+              \mu\int V\phi^2
+          =\int V|d\phi|_g^2+\tfrac12\int(LV)\phi^2,
+\]
+so \(\int V\phi^2\) is bounded below. Jensen for the probability
+\(\phi^2\rho\,d\sigma\) gives a positive lower bound for
+\(\int V^{3/2}\phi^2\), hence for \(I\) by Cauchy--Schwarz.
+The upper bound follows from the supremum estimate and
+normalization.
+\end{proof}
+
+\section{Cancelling the large inverse}
+
+Keep \(c_\phi,u,v\) from Lemma~\ref{coeff:variation}.
+Uniform smooth bounds on \(f\) give \(|c_\phi|\le C_N R^{-N}\)
+for each \(N\) by moving powers of \(L\) onto \(f^2\).
+The odd reduced solution satisfies
+\begin{equation}\label{coeff:odd}
+                  \|u-\mu^{-1} f\phi\|_2\le C R^{-3}.
+\end{equation}
+In fact,
+\[
+        (L-\lambda)(f\phi)=\mu f\phi-2\langle df,d\phi\rangle_g .
+\]
+Apply the odd reduced inverse on \(f^\perp\). Its action on
+\(\langle df,d\phi\rangle_g\) has norm \(O(R^{-1})\).
+To see this, move the inverse, extended by zero on \(f\), onto
+an arbitrary unit test vector. The result \(w\) has uniformly
+bounded \(H^2\) norm. Integration by parts pairs \(\phi\) with
+\(-\operatorname{div}_g(w\nabla f)\), of uniformly bounded
+\(H^1\) norm. The weak eigenfunction equation bounds that pairing
+by \(C\mu^{-1}\|d\phi\|_2=C/R\). After division by \(\mu\)
+the component along \(f\) costs only \(|c_\phi|/\mu\), proving
+\eqref{coeff:odd}.
+
+Put \(\chi=V^2\). At this one density choose a direction by
+the equation
+\begin{equation}\label{coeff:cancellation}
+              H\phi=\mu^{-1}(L-\mu)(\chi\phi^4),\qquad h=\rho H .
+\end{equation}
+No division at a zero of \(\phi\) is needed. The product rule
+gives the smooth even function
+\begin{equation}\label{coeff:direction}
+ H=3\chi\phi^3+\mu^{-1}\big((L\chi)\phi^3
+       -12\chi\phi|d\phi|_g^2-8\phi^2\langle d\chi,d\phi\rangle_g\big).
+\end{equation}
+It satisfies
+\begin{equation}\label{coeff:directionnorm}
+                         \|H\|_2\le C R^{3/4} I^{1/2}.
+\end{equation}
+For the first term use \(\chi^2\le V^3\) and the supremum
+estimate. The term with \(L\chi\) costs
+\(C\mu^{-1}\|\phi\|_\infty^2\le C R^{-1/2}\).
+For the squared gradient term test the eigenfunction against
+\(\chi^2\phi^3\) to get
+\[
+ 3\int \chi^2\phi^2|d\phi|_g^2
+       =\mu\int\chi^2\phi^4-\tfrac14\int L(\chi^2)\phi^4
+       \le C\mu I .
+\]
+Here \(|L(\chi^2)|\le C V^3\) follows from
+\(|dV|_g^2\le C V\). Bound the remaining derivative by
+\(\|d\phi\|_\infty\le C R^{7/4}\). The last term of
+\eqref{coeff:direction} costs at most \(C R^{-1/4}I^{1/2}\)
+using \(|d\chi|_g^2\le C V^3\). This proves
+\eqref{coeff:directionnorm}.
+
+The point of \eqref{coeff:cancellation} is now apparent. By
+self-adjointness and the reduced equation for \(v\),
+\begin{align*}
+ \langle H,f^2\phi+\mu\phi v\rangle
+       &=\mu^{-1}\langle\chi\phi^4,L(f^2)\rangle
+                   -c_\phi\langle\chi\phi^4,\phi\rangle,\\
+ \langle H,f^2\phi\rangle
+       &=\mu^{-1}\langle\chi\phi^4,L(f^2)\rangle
+                   -\langle\chi\phi^4,f^2\rangle .
+\end{align*}
+The first identity removes \(v\) completely. Use the second
+one in the approximation \(u=\mu^{-1} f\phi+O_{L^2}(R^{-3})\)
+in \eqref{coeff:first}. Since \(L(f^2)-2\lambda f^2=-2A\),
+we obtain
+\begin{align*}
+ D c_\phi[\rho H]
+    &=-\frac{2}{\mu}\int\chi A\phi^4
+       +\frac{2\lambda}{\mu^2}\langle\chi\phi^4,L(f^2)\rangle\\
+    &\quad+O(R^{-9/4}I^{1/2})+O_N(R^{-N}).
+\end{align*}
+All terms containing \(c_\phi\) decay faster than any fixed
+power since their remaining factors grow at most polynomially.
+The second displayed term is \(O(R^{-5/2})\) by
+\(\int\phi^4\le C R^{3/2}\). By \eqref{coeff:weight},
+\(\chi A\ge c V^3\) and \(I\ge c\). Thus for all sufficiently
+large \(\mu\),
+\begin{equation}\label{coeff:negative}
+ D c_\phi[\rho H]\le -c R^{-2}I,\qquad
+                 \|\rho H\|_{2,\sigma}\le C R^{3/2}.
+\end{equation}
+Neither estimate involves \(\Delta_\phi\).
+
+\section{Polynomial approximation and the common choice}
+
+\begin{proof}[Proof of Lemma~\ref{coeff:visible}]
+Choose \(M_0\) so large that \eqref{coeff:negative} holds
+whenever \(\mu\ge M_0/2\). At the starting density test every
+even energy in
+\[
+                  M_0/2\le\mu\le9B^2 .
+\]
+The derivative in \eqref{coeff:negative} then has magnitude
+at least \(c B^{-2}\) and the direction has round norm at most
+\(C B^{3/2}\). We need a polynomial approximation uniformly
+throughout this enlarged range, including energies far below
+\(B^2\).
+
+\smallskip
+\noindent\emph{The round tails.}
+Write \(P_{>n}=\sum_{\ell>n}P_\ell\). The logarithmic norm
+and the degree estimate \eqref{spacing:round} give
+\[
+             \|P_{>n}\rho\|_\infty
+                 \le C\exp(-\tfrac12\log^2 n)
+\]
+for large \(n\). Set \(T_n=\|P_{>n}\phi\|_{2,\sigma}\).
+Since \(L_0\phi=\mu\rho\phi\), the round eigenvalues above
+degree \(n\) exceed \(n^2\), and the product of the two
+truncations through \(m=\lfloor n/2\rfloor\) has degree at
+most \(n\), we obtain
+\[
+        T_n\le C B^2 n^{-2}
+                    \big(T_m+\|P_{>m}\rho\|_\infty\big).
+\]
+Indeed one bounds \(\rho P_{>m}\phi\) and
+\((P_{\le m}\phi)P_{>m}\rho\) in round \(L^2\).
+For \(n\ge B^8\) iterate \(\lfloor(\log_2 n)/2\rfloor\) times.
+All arguments are at least \(\sqrt n/2\), so each prefactor
+is at most \(C B^2/n\le n^{-1/2}\) for large \(B\). Each
+density tail costs at most \(C e^{-c\log^2 n}\) and the last
+unexpanded \(T\) is bounded, multiplied by the product of the
+prefactors. This proves \(T_n\le C e^{-c'\log^2 n}\).
+
+For a round harmonic of degree \(\ell\), the supremum of the
+gradient is bounded by \(C(1+\ell)^{3/2}\) times the round
+\(L^2\) norm. In fact the sum of squared gradient lengths in
+an orthonormal basis is constant by rotation invariance,
+with integral \((2\ell+1)\ell(\ell+1)\). Apply
+Cauchy--Schwarz and sum the degree bounds with
+\(\|P_\ell\phi\|_{2,\sigma}\le T_{\ell-1}\).
+Absorbing the polynomial factors by decreasing the exponent
+gives
+\begin{equation}\label{coeff:tail}
+             \|P_{>n}\phi\|_{C^1}
+                  \le C e^{-c_1\log^2 n}\qquad(n\ge2B^8)
+\end{equation}
+for a fixed \(c_1>0\).
+
+\smallskip
+\noindent\emph{The polynomial directions.}
+In the actual density variation \(h=\rho H\) the factor
+\(\rho\) cancels the metric inverse in all differentiated terms.
+Explicitly
+\[
+ h=3\rho\chi\phi^3+\mu^{-1}\big((L_0\chi)\phi^3
+     -12\chi\phi |d\phi|_{g_0}^2
+     -8\phi^2\langle d\chi,d\phi\rangle_{g_0}\big).
+\]
+Replace \(\rho,\phi\) by their round truncations at \(n=B^k\)
+with integer \(k>9\). Since \(\chi\) has degree four and the
+round gradient is the projected ambient gradient, the result
+\(h_{\rm pol}\) is even and has degree at most \(6n+10\).
+The density tail, \eqref{coeff:tail} and Lemma~\ref{coeff:function}
+give
+\[
+         \|h_{\rm pol}-h\|_\infty
+                 \le C B^C e^{-c_2 k^2\log^2 B}
+\]
+with \(c_2>0\) independent of \(k\). By the assumed gaps,
+\eqref{coeff:d1} costs at most \(C B^2 e^{41\log^2 B}\).
+Choose \(k\) so large that \(c_2 k^2>51\). Then the derivative
+in the polynomial direction retains at least half its magnitude
+in \eqref{coeff:negative}. The degree is below \(B^{2k}\) for
+large \(B\). Dividing by the round norm, at most \(C B^{3/2}\),
+gives a unit polynomial \(w_\phi\) with
+\[
+                       D c_\phi[w_\phi]\le -c B^{-4}.
+\]
+
+\smallskip
+\noindent\emph{Stability across the ball.}
+Put \(d_B=B^{2k}\), \(\epsilon_B=e^{-8k^2\log^2 B}\).
+For any polynomial \(p\) in the real even degree-\(d_B\)
+ball of round \(L^2\) radius \(\epsilon_B\),
+\[
+ \|p\|_\infty\le C d_B\epsilon_B,\qquad
+ \|p\|_{\log}\le C B^k e^{\log^2(2+d_B)}\epsilon_B=o(1)
+\]
+by Cauchy--Schwarz over degrees and \eqref{spacing:round}.
+Min--max for the round energy form with varying mass moves
+each eigenvalue of size \(O(B^2)\) by at most
+\(CB^2d_B\epsilon_B\). In fact all ordered eigenvalues are
+multiplied by factors between \(1-C\|p\|_\infty\) and
+\(1+C\|p\|_\infty\). Thus neighboring energies through \(9B^2\)
+retain at least half their original gap whenever the neighbor
+is also of size \(O(B^2)\). A neighbor above \(11B^2\) stays
+separated by at least \(B^2\) from such a line for large \(B\).
+In particular the gaps with lower endpoint through \(8B^2\)
+at the final density exceed \(e^{-42\log^2 B}\).
+
+Continue the tested lines with consistent signs over this ball.
+This is possible by continuation from the center on radial
+segments, since all lines remain simple and the local eigenpair
+maps are smooth. The derivative along the fixed unit polynomial
+\(w_\phi\) varies by at most
+\[
+              C B^4 e^{82\log^2 B} d_B^2\epsilon_B=o(B^{-4})
+\]
+by \eqref{coeff:d2}, the gap bound up to a factor two, and
+\(\|w_\phi\|_\infty\le C d_B\). It therefore remains negative
+with magnitude at least \(c' B^{-4}\).
+
+\smallskip
+\noindent\emph{Avoiding all the small coefficients at once.}
+Choose \(p\) by uniform volume on the ball. For each starting
+line, on each segment in direction \(w_\phi\), the part where
+the continued coefficient has modulus less than
+\(\tau_B=\epsilon_B B^{-(2k+12)}\) has length at most
+\(C B^4\tau_B\) by monotonicity. The polynomial space has
+dimension \(O(d_B^2)\), so the ball section bound
+\eqref{spacing:slice} gives probability at most
+\[
+                 C d_B B^4\tau_B/\epsilon_B=O(B^{-8}).
+\]
+There are \(O(B^2)\) lines by comparison with the round
+spectrum, whose degrees \(\ell\) have multiplicity \(2\ell+1\)
+and energy \(\ell(\ell+1)\). The union of the exceptional
+sets has probability \(O(B^{-6})\). Choose a point outside it.
+For large \(B\), \(\tau_B\ge e^{-(8k^2+2)\log^2 B}\).
+Every final energy in \([M_0,6B^2]\) came from the tested
+range by the same mass comparison. This proves
+\eqref{coeff:bound}.
+\end{proof}
+
+The directions used to detect individual lines depend on those
+lines. The perturbation selected by the volume estimate is one
+polynomial for the entire prefix. Its small logarithmic norm
+allows subsequent perturbations at higher frequencies while
+the explicit derivative bound \eqref{coeff:d1} controls the
+coefficients already obtained. Chapter~\ref{ch:product} treats
+the remaining finitely many lines below \(M_0\) first, then
+iterates these two perturbations.

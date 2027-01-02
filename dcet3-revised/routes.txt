@@ -1,0 +1,60 @@
+question | Question and protocol | R:time_moments V:lead_frame D:recognition N:averaged
+moments | Coefficients, addition, 11 and 31 modes | A:coefficient_theorem,variable_volume_example,fixed_band_tests B:intrinsic_geometry,torus,simplex R:dimension
+words | Heat and future columns | R:time_moments,countable_boundary,atomic_endpoint_review D:recognition N:averaged D:heat-return,volume
+atlas | Smooth existence and mark regularity | N:atlas,review-atlas
+boxes | Common schedules and hidden addition | D:directed-test,mixed-test N:schedule,check-schedule
+invariants | Removing measured basis names | internal:question,words,atlas,boxes
+geometry | Positive cone and distance quotient | V:rigidity N:cone,check-cone,quotient,review-quotient
+ambiguity | Cyclic pair and independent futures | N:transplant,small-dual,triple-extra,cubic,review-cubic,branches,trees
+spatial | Growth, prescribed positions, row spans | V:placement_realizations,placement,placement_transitive,placement_anchored W:power_uniform D:chain-cut
+orders | Halves, local frames and size | R:graph_criterion,time_moments V:lead_frame W:unbounded_review_pp X:depth_size,depth_lower Y:sharp
+endpoint | Complete cutoffs at prescribed steps | V:recognition,recognition_floor
+cuts | Initial mass and spectral ranks | J:geometry2,review-AC D:sumrank N:averaged,place-dual
+implementation | Stochastic implementation | V:lead_spectral J:construction D:realization,review-Lie N:geometric-criterion,review-geometric
+growth | Graph versus projected orbits | V:audit_multiplicity,lead_cost W:unbounded_signed
+placement | Reversible prescribed intervals | V:lead_spectral,placement_anchored W:power_uniform
+finiteupper | Line and plane constructions | C:curvature_four E:plane.tex,review_plane_article
+finitelower | Generic fifth reading | E:lower.tex,five_lower,surface_fifth_windows
+six | Generic sixth reading | C:generic.tex,generic_algebra,curvature_surface,finite_witness,six_only
+mixed | Finite lists and pair tails | E:five_mixed_four,four_sharp,mixed_device,mixed_device_radial,mixed_device_fold
+spacing | Gap perturbation | E:last_spacing V:upper_windows
+coeff | Visibility perturbation | E:last_coeff V:upper_windows
+product | Simultaneous windows | E:next_metric V:upper_windows,upper_four
+mixedlower | Consecutive cutoffs and time rank | E:lead_lists,five_joint_filters V:upper,upper_four,upper_common,orders,audit_common W:ranktwo_final X:five_windows,five_responses
+closure | Binary tests and closure | F:word-closure,finite-test,tagged-stream,binary
+bridge | Rank to trigonometric signals | V:audit_hankel W:lead_spanning N:averaged,geometric-criterion
+regular | Analytic cover and preparation | W:lead_valence,lead_analytic X:lead_scale D:horizontal,symbols,review-label
+actions | Angular chart and indicial form | W:audit_rc D:sharp-flow,phase-growth,action-algebra N:lower-phase
+shifts | Collisions and joint tests | D:review-label N:angle,lower-phase,rational-four,check-rational
+selectors | One-tick lower bounds | D:chain-cut,review-selector N:angle,lower-phase
+grids | Orthogonal resolutions | N:angle,rational-four,rational-end,lower-phase
+cauchy | Redundant resolutions | N:two-left,final-phase,geometric-criterion
+bounded | Bounded multiplicity | X:uv_shift,depth_lower Y:sharp D:sumrank N:averaged,lower-phase
+classification | Four-dimensional criterion | N:geometric-criterion,check-geometric,review-geometric,averaged
+horizontal | Partial rank and drift | W:lead_horizontal,lead_transverse X:post_visible,post_transverse,review_tv
+transverse | Visible-rank classification | X:uv_ore,uv_shift,uv_holonomic,post_transverse Y:sharp
+products | Product rule | internal:words,implementation,selectors,classification
+examples | Dimension family and four readings | D:dimension-rectangle,horizontal-spectra,height-selector
+excess | Orbifold and cubic minima | N:excess,review-excess,extremal
+flow | Geodesic complexity | W:audit_gd D:singular-entropy,phase-growth,review-PA
+flat | Aspherical rigidity | V:review_frequency W:lead_lifts,audit_singular N:geometric-criterion
+surfaces | Curvature and products | W:geo_surfaces,audit_surface
+axes | Tilt at one time | E:axes.tex,universal_max_axes
+homogeneous | Local homogeneity | W:geo_final,localdual_audit_gh C:duality_max,duality_max_frame
+boundary | Zeros and detailed balance | N:review-realize
+operators | Unitary duality, compact errors | C:kernel_lower,kernel_freedom V:duality,duality_dimension W:localdual X:dual_balance,dual_ends
+compact | Fifteen-coordinate construction | C:kernel_anytime,kernel_lattice E:compact_tracks,compact_reservoirs V:circuits_upper X:route_frozen,critical_review_frozen,route_long,route_mesh,placement_fibers
+precision | Information and spatial tails | N:predict,stationary,bar-d,cubic-tail,dilation,check-dilation,reversible-loss,reversible-tail,tail-constant,review-stationary
+arms | Three-branch optima | N:triple-jumps,triple-tail,review-triple-tail
+paths | Forced branching | F:research-note,branching
+alphabet | Mark values and entropy | F:torus42,alternation,entropy-extension,entropy42
+histories | Forecast dimensions | F:prediction,dimensions J:critical,critical2 D:intervals,review-one-reading
+fluctuations | Common-input estimates | D:bridges N:fourier,contact
+scenery | Identification of a centered measure | D:review-tangents,review-one-reading,one-reading,critical-reading
+runs | Records and suffixes | D:review-one-reading N:contact
+critical | Absolute decision law | D:critical-tangents,full-arcsine N:fourier,contact,check-contact
+fibers | Exact inverse and generic fibers | D:fixed-chart,one-reading N:posteriors,local-blocks,check-local
+readout | A manifold from a binary record | J:curve,arc,germ,inverse,inverse2,multiplicity,angular-set,angular2
+inverse | Entropy and scalar graphs | J:common,countable,readings,scalar-resolvent D:pressure,seed,review-seed
+metrics | Roth--Roth and optimal metrics | J:stable,light,review-light,counter,review-RL,interval,review-interval D:caps,pressure,meetings,review-caps
+scope | The same torus under different tests | internal:examples,compact,arms,metrics J:interval,review-interval

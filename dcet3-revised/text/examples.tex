@@ -1,0 +1,280 @@
+\chapter{All four visible dimensions on four-manifolds}\label{ch:examples}
+
+A single height \(x\) on a round \(m\)-sphere illustrates how smooth
+and discrete dimensions can differ. Away from the poles only one
+gradient is visible. At the top, where it vanishes, its derivative
+remembers \(m\) independent directions. On the other hand all heat
+computations in this one variable use an orthogonal polynomial basis
+indexed by a single nonnegative integer.
+
+\begin{theorem}\label{examples:family}
+For every \(d\ge3\) and \(1\le k\le d\) there is a complete first
+band of a closed connected \(d\)-manifold with the following
+invariants, for all words at any fixed positive tick or throughout
+any compact positive gap interval.
+\[
+\begin{array}{lc}
+\toprule
+\text{Invariant}&\text{Value}\\
+\midrule
+\text{Least ordinary smooth dimension}&d\\
+\text{Measured gradient rank}&k\\
+\text{Least concentrated directed dimension}&k\\
+\text{Least reversible dimension}&k+1\\
+\bottomrule
+\end{array}
+\]
+The upper bounds hold for the complete-band protocol too, with
+the norm requirement of \eqref{question:band}. One may instead
+prescribe a strictly positive spanning alphabet. With selected
+observations the examples work also in dimensions one and two.
+\end{theorem}
+
+\section{A product law and a short smooth certificate}
+
+For \(k<d\) put \(b=k-1\) and \(m=d-b\). Use the height \(x\)
+of a round sphere \(S^m_{\sqrt m}\), normalized to \([-1,1]\),
+and the pairs \(y_j=(\cos t_j,\sin t_j)\) of \(b\) unit circles.
+With probability volume the elementary identities are
+\begin{align}
+ Lx&=x,& \Gamma(x,x)&=(1-x^2)/m,\nonumber\\
+ Ly_j&=y_j,&\Gamma(y_j,y_j)&=I-y_j y_j^t .
+ \label{examples:height}
+\end{align}
+Cross-factor contractions vanish. For \(k=d\) use \(d\) circle
+pairs alone and omit the height. The gradient rank is \(k\) on a
+regular patch and never larger, since the product rule keeps the
+entire gradient algebra in these variables.
+
+With a tick \(\tau\) let \(K=K_\tau\). For each scalar coordinate
+\(y\), including the height if present, test
+\[
+       \langle y,K(K-e^{-\tau})^2 y\rangle=0 .
+\]
+The three gaps \(1,2,3\) in tick units suffice. By positivity
+and injectivity in spectral calculus, every ordinary heat competitor
+has the same eigen-equation, even if the initial representatives
+were only bounded. Take their smooth versions. The simultaneous
+second moments now follow from a single lag. Each centered product
+\(z=yy'-\int yy'\,dm\) is zero or a single eigenfunction.
+The energies are \(2(m+1)/m\) for a centered height square, \(4\)
+for one circle and \(2\) between distinct factors. These follow
+by the product rule and double-angle formulas. The preceding
+test with the corresponding exponential applies to \(z\) as well,
+since \(yy'=e^\tau M_y K y'\). It needs only four readings, with
+gaps \(1,j,1\) for \(1\le j\le3\). A zero relation transfers by
+testing its squared norm with a single intervening \(K\). This
+includes \(|y_j|^2=1\). The generator equations on single
+and double products give \eqref{examples:height} on the competitor.
+
+On monomials in the height and circle characters the generator is
+triangular. On \(x^l e^{ih\cdot t}\) the diagonal entry is
+\(l(l+m-1)/m+|h|^2\) and the lower term has coefficient
+\(-l(l-1)/m\) at height degree \(l-2\). These are consequences
+of \eqref{examples:height}, so the formulas apply also to the
+competitor, interpreting a character as a product of powers of
+the complexified pairs and their conjugates. Integrating \(L\)
+gives zero. The strictly positive diagonal off the constant
+therefore fixes all moments by induction. Compact support fixes
+the joint distribution. The same polynomial spaces are invariant
+under heat by finite-dimensional exponentiation, so all stationary
+mixed words agree.
+
+The joint image is the full product of the height interval and the
+circles, by full support and compactness. At a point where \(x=1\),
+write \(B=\nabla^2x\) as a self-adjoint endomorphism. Twice
+differentiating \(|dx|^2=(1-x^2)/m\) and using \(dx=0\) gives
+\[
+              B^2=-B/m,\qquad \operatorname{tr}B=-1 .
+\]
+Thus \(-m B\) is a projection of rank \(m\). Differentiating
+\(\Gamma(x,y_j)=0\) once puts the circle gradients in its kernel.
+They have joint rank \(b\) even there. This proves the lower bound
+\(m+b=d\). In the pure circle case the gradient rank alone suffices.
+
+Four readings are essential to this certificate when \(d>k\).
+Replace the height by \(\sqrt{2/(m+1)}\cos t_0\) on an independent
+unit circle. It has energy one and the same variance \(1/(m+1)\)
+by spherical symmetry. Centered three-time moments are all zero
+in both models by the separate sign symmetries of the factors.
+Every word of order at most three therefore agrees for arbitrary
+positive gaps, on a manifold of dimension only \(k\). The new
+coordinate range is contained in the old one, so all affine
+likelihoods remain probabilities.
+
+\section{Making exactly the displayed variables a band}
+
+For \(b\ge1\) and a height present, double the period of the first
+circle to \(4\pi\). Divide by the free isometric involution
+\[
+       (x,y,t_1,\ldots,t_b)\longmapsto
+       (x,-y,t_1+2\pi,\ldots,t_b)
+\]
+where \((x,y)\) are the normalized ambient sphere coordinates.
+The displayed variables descend and keep their product law because
+their subspace upstairs is invariant under heat and their
+multiplications. A half-integral frequency in the doubled circle
+requires an odd spherical component, so its energy is at least
+\(1+1/4\). Of the degree-one modes at zero circle frequency only
+the height is invariant. Degrees \(l\ge2\) cost \(l(l+m-1)/m>1\).
+The invariant modes through one are exactly the required list.
+The pure torus already has the desired complete band.
+
+For \(b=0\) we need the height as an isolated first eigenfunction
+on \(S^d\). This is why the complete-band family uses \(d\ge3\).
+Begin with the unit round sphere in polar coordinates \((r,\theta)\),
+\(x=\cos r\). On \(S^{d-1}\) choose a smooth symmetric trace-free
+endomorphism \(A\) invertible on some open set. In a local
+orthonormal frame multiply the diagonal
+\((1,\ldots,1,-(d-2))\) by an interior bump and extend by zero.
+Choose a nonzero nonnegative interior cutoff \(\chi(r)\), and set
+\[
+ b_N(r)=\chi(r)(\cos Nr-c_N),\qquad
+       \int_0^\pi b_N(r)\sin^{d-1}r\,dr=0 .
+\]
+Then \(c_N\to0\). Use the metric
+\[
+   dr^2+\sin^2 r\,g_{S^{d-1}}
+           \big(e^{-\epsilon b_N(r) A}\,\cdot,\cdot\big).
+\]
+It is smooth at the poles and has exactly the old volume by the
+trace condition. The radial generator is unchanged, and the angular
+mean-zero space is reducing.
+
+Here is a verification of the spectral separation. In that mean-zero
+space let \(E\) consist of \(\sin r\,Y(\theta)\) for linear spherical
+harmonics \(Y\), and \(F\) be the orthogonal complement. On \(F\)
+put \(R=(L_{\rm round}-d)|_F\), strictly positive with compact
+inverse by the round spectrum. The deformation of the Dirichlet form
+comes from the angular inverse block \(e^{\epsilon b_N A}\).
+Its first coefficient \(T_N\) has zero \(E,E\) compression by the
+choice of \(c_N\), since the two radial factors of the vectors cancel
+the inverse angular scale. The second coefficient on \(E\) converges
+to a positive constant times
+\(\int_{S^{d-1}}|A\nabla Y|^2\), positive for \(Y\ne0\).
+This uses weak averaging of \(\cos^2 Nr\), with uniformity on the
+unit sphere of the finite-dimensional \(E\).
+
+For \(v\in E\), \(T_Nv\) tends weakly to zero in \(L^2\).
+Only angular derivatives occur, multiplied by an interior factor
+\(b_N/\sin r\), so this follows by the Riemann--Lebesgue lemma.
+Thus \(\eta_N=\|R^{-1/2}\Pi_F T_N|_E\|\to0\) by compactness.
+For \(v+w\in E\oplus F\), set \(X=\|v\|\), \(Y=\|R^{1/2}w\|\).
+The form minus \(d\|v+w\|^2\) is bounded below by
+\[
+ c\epsilon^2 X^2+\tfrac12 Y^2
+   -2|\epsilon|(\eta_N+C|\epsilon|)XY .
+\]
+Indeed bounded coefficient remainders give the mixed error of
+order \(\epsilon^2\), and the gap on \(F\) controls the full old
+energy there by \(C Y^2\). First fix a large \(N\), then a small
+nonzero \(\epsilon\), so \(4(\eta_N+C|\epsilon|)^2<c/2\).
+Young's inequality gives strict positivity with a uniform gap on
+the mean-zero unit sphere. Rescaling the metric by \(d\) changes the
+isolated height energy to one. This fixes one smooth metric.
+
+\section{A selector that costs fewer ticks than the window width}
+
+For the sphere, use the usual spherical harmonic decomposition
+\cite{geoHarmonics}. The orthogonal radial polynomials for the height have degrees
+\(l=0,1,\ldots\), energies \(l(l+m-1)/m\), and tridiagonal
+multiplication by \(x\). Orthogonality and degree give the bandwidth,
+parity removes the diagonal and the leading coefficients give every
+upward edge. Circle characters shift the signed frequencies by one.
+The reached space is the product of these spaces by polynomial
+density. It has a strictly positive continuous kernel by averaging
+round heat on the angular fibers and using circle heat. Tensor
+products of real sines and cosines folded by absolute frequency give
+an orthogonal grid of dimension \(k\) and bounded occupancy. Thus
+Theorems~\ref{implementation:directed}
+and~\ref{implementation:reversible} give the two upper bounds.
+
+For sharpness at just one tick use Proposition~\ref{selectors:transfer}
+with growth exponent \(k\). Its proof uses only this exponent, the
+frequency bound and a short projection onto constants. Padded
+products through \(j\) ticks span at least \(c j^k\) independent
+vectors. Indeed consecutive prescribed shifts and height
+multiplications with a tick on each side have nonzero leading term
+at the desired label, and all remaining terms have smaller total
+degree. Conversely after \(j\) steps each absolute label is at
+most \(j\). Products of two such lists have degrees at most \(2j\),
+hence frequencies \(O(1+j)\).
+
+To project a rectangular window of absolute labels through \(M\),
+use \(p=\lceil\sqrt{2M}\rceil\). For the height put
+\(q=e^{-2\tau/m}\), \(\eta=(m-1)/2\), and \(X=l+\eta\).
+The single step at degree \(l\) has multiplier
+\(q^{(X^2-\eta^2)/2}\). Prescribe \(p\) up steps followed by \(p\)
+down steps \(d_i\), with partial sums \(s_i\), \(s_0=0\).
+Use \(2p\) height multiplications. In the expansion over actual
+walks let \(H_i\) be the step value at the \(i\)-th vertex and
+\(T_i=H_i/H_{i-1}\).
+
+Multiply the weight by the Laurent polynomial
+\[
+      \prod_{i=2}^{2p}
+         \left(q^{d_i s_{i-1}-(1+d_i)/2}T_i T_1^{d_i}-1\right).
+\]
+If the first actual sign is \(\sigma\), a first later deviation
+from \(\sigma d_i\) gives
+\(T_i=q^{-d_i(\sigma X+s_{i-1})+1/2}\) and
+\(T_1=q^{\sigma X+1/2}\), killing that term. Surviving paths
+return to their initial grade. At \(l=0\) only the positive
+orientation occurs and the factors are
+\(q^{2d_i(\eta+s_{i-1})}-1\ne0\).
+Multiply by
+\[
+          (H_0H_1)^{2p+2}\prod_{i=0}^{2p}H_i^3 .
+\]
+Every exponent is now positive and the total degree is the same
+\(O(p)\) for every term. Hence each monomial is implemented by
+putting its indicated numbers of actual waits at the successive
+vertices. No inverse transition has been used.
+
+Distribute another \(p\) waits with sum of prescribed heights
+\(v\) for any \(0\le v\le p^2\), possible since each height
+\(0,\ldots,p\) occurs. After dividing by the known factor for
+the squared heights this contributes \(q^{v\sigma X}\) times
+a common factor independent of \(v\). Combine these choices using
+the coefficients of
+\[
+          \prod_{l'=1}^{M}(z-q^{l'+\eta})(z-q^{-(l'+\eta)}).
+\]
+The unwanted grades through \(M\) vanish in both orientations,
+while the return at zero survives. Normalize that return to one.
+For a circle use the oriented complex shifts, \(\eta=0\),
+\(q=e^{-2\tau}\), and the signed initial frequency \(X\).
+There is only one orientation and the Laurent factor is unnecessary.
+Real parts give real lists because the target action on the symmetric
+window is real.
+
+Each single-factor list has a common elapsed time on all its terms.
+On every untouched factor it acts by one common power of heat.
+Multiplying the selectors thus projects precisely onto the constant
+on the product window, in \(O(\sqrt M)\) ticks. Energy windows through
+\(R^2\) have absolute labels \(O(1+R)\). Proposition~\ref{selectors:transfer}
+now yields \(n\ge k\) with concentration and \(n\ge k+1\) with
+detailed balance. This proves Theorem~\ref{examples:family}.
+
+\section{A direct calculation in dimension four}
+
+With the smooth minimum fixed at four, the preceding construction gives
+\[
+\begin{array}{c|cccc}
+ \text{gradient rank}&1&2&3&4\\ \hline
+ \text{height sphere dimension}&4&3&2&\text{absent}\\
+ \text{circle pairs}&0&1&2&4\\
+ \text{directed minimum under concentration}&1&2&3&4\\
+ \text{reversible minimum}&2&3&4&5
+\end{array}
+\]
+At rank two, for example, the Hessian at the height pole has
+rank three and its kernel contains the independent circle direction.
+The reached heat basis has one polynomial index and one Fourier
+index. The same lower bound on smooth dimension can be seen by taking
+one positive combination of the height and a cosine on the circle.
+The combination has just one maximizing point, so
+Theorem~\ref{words:returns} applies. The counting function for
+the original tuple has order \(R^2\), although the least
+smooth dimension is four. This explicitly locates the failure of
+a dimension inference based on the reached spectrum alone.

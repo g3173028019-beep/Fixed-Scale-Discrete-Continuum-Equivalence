@@ -1,0 +1,950 @@
+\chapter{Forty-two values and the entropy of a record}
+\label{ch:alphabet}
+
+The eight coordinates of the first band on the square four-torus
+take a continuum of joint values. A reversible band comparison can
+use just forty-two at sufficiently late ticks. The number comes from
+the quadratic products of the eight coordinates. The same products
+also constrain the entropy of a typical record.
+
+Use periods $2\pi$, Haar probability and the complete first band
+spanned by $1$ and
+\[
+           F=(\sqrt2\cos x_j,\sqrt2\sin x_j)_{j=1}^4 .
+\]
+We work throughout with the infinite-order \emph{reversible band
+comparison} of Chapter~\ref{ch:orders}. Its eight bounded real marks
+$G=UF$ are the isometric images of the eigenfunctions. The full upper
+cutoff at a tick $t>0$ means that the spectral subspace for
+$[\rho,1]$, $\rho=e^{-t}$, is precisely the transported band. It
+allows negative spectrum on the complement. The alphabet $\mathcal B$
+counts distinct joint vectors $G(x)$ at positive-mass sites.
+
+Let $h(G)$ be the entropy rate in nats per tick of the stationary
+process $G(X_j)$. For countably many values use the supremum of
+the rates of finite partitions of the values. These are actual
+site marks. Observing one component per tick in a multilinear word
+does not measure the distribution of the entire vector at one tick.
+
+\begin{theorem}[Alphabet and entropy]\label{alphabet:main}
+At every positive tick $|\mathcal B|\ge42$. At all sufficiently late
+ticks equality is attainable in five separated coordinates, the least
+reversible dimension. One such alphabet and stationary law work
+simultaneously for every mixed word on any prescribed compact interval
+of sufficiently late times. The steps may be positive semidefinite,
+and every finite string of the forty-two symbols occurs.
+
+Let $h_{\min}(t)$ denote the infimum at a single tick in each of the
+following classes, allowing the model to vary with $t$. The limits
+are unchanged if all upper constructions must use five coordinates,
+any prescribed spacing and finite alphabets.
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Condition in addition to the full upper cutoff &
+$\displaystyle\lim_{t\to\infty}\frac{h_{\min}(t)}{t e^{-t}}$\\
+\midrule
+None & $\sqrt7$\\
+Complementary operator norm strictly below $\rho$ & $\sqrt8$\\
+Positive semidefiniteness & $8/(\sqrt{11}-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle limit also holds with the norm condition replaced by
+$P\succeq-cI$ for any fixed $0<c<1$.
+For the infimum $h_{42}$ with exactly forty-two values and only
+the full upper cutoff we have
+\begin{equation}\label{alphabet:cost42}
+ \frac{7+\sqrt{449}}8
+ <\liminf_{t\to\infty}\frac{h_{42}(t)}{t\rho}
+ \le\limsup_{t\to\infty}\frac{h_{42}(t)}{t\rho}\le4 .
+\end{equation}
+The last upper bound is attained as a bound even with positive
+semidefinite steps.
+\end{theorem}
+
+Thus a smallest alphabet costs strictly more entropy to leading
+order than even the positive semidefinite optimum with unrestricted
+alphabet. The exact coefficient in \eqref{alphabet:cost42} is open.
+We give the obstructions first, then the common construction.
+
+\section{Quadratic evaluations}
+
+Products of characters generate the whole Fourier basis, so the
+reached space is $L^2$ of the torus. By
+Proposition~\ref{orders:gram}, for each real polynomial $b$ of
+degree at most two,
+\begin{equation}\label{alphabet:quadratic}
+     U^*b(G)=b(F),\qquad P^k b(G)=U K_{kt} b(F)\quad(k\ge1).
+\end{equation}
+For a quadratic monomial apply the compression and propagated
+insertion to its second factor. In particular, writing $m_0=8$,
+\begin{align}
+  PG&=\rho G,\qquad P|G|^2=m_0,\qquad
+   \mathbb E GG^{\mathsf T}=I,\qquad \mathbb E G^{\otimes3}=0,
+   \notag\\
+  P(GG^{\mathsf T})&=I+E,\qquad
+       \mathbb E\|E\|_{\rm HS}^2=O(\rho^4).
+ \label{alphabet:basic}
+\end{align}
+The cubic identity pairs a quadratic with an eigenletter. The
+centered continuum quadratics have only energies two and four,
+which proves the last estimate. Jensen also gives
+$\rho |G|\le\sqrt{m_0}$ pointwise.
+
+On the torus the quadratic space has dimension $41$, the count of
+frequencies of $\ell^1$ norm at most two. The formal polynomial
+space has dimension $45$, with precisely the four independent
+circle relations in its restriction kernel. Write $z_j=e^{ix_j}$,
+$Y_j=Uz_j$ using complexification, and $\delta_j=|Y_j|^2-1$.
+Equation~\eqref{alphabet:quadratic} shows that the dimension on
+sites is exactly
+\[
+      41+\dim_{\mathbb R}\operatorname{span}\{\delta_1,\ldots,\delta_4\}.
+\]
+In fact $U^*$ maps this space onto the torus quadratic space and its
+kernel consists of evaluations of the four relations. Each error
+satisfies
+\[
+ U^*M_{\delta_j} U
+   =(M_{Y_j}U-UM_{z_j})^*(M_{Y_j}U-UM_{z_j})\succeq0
+\]
+by compression of the linear letters. The right hand side cannot
+vanish. Otherwise the evaluation row
+$U^*({\bf1}_{\{x\}}/\pi_x)$, of integral one, would be supported
+on a level set of $z_j$, a null set. This proves the lower bound
+of forty-two, without using the upper cutoff. At equality the four
+errors are positive multiples of the same nonzero function, since
+no nontrivial nonnegative combination can vanish.
+
+At equality \emph{every} mark function is a quadratic evaluation.
+In particular, the transition compressed to functions of the mark,
+in their stationary $L^2$ space, is
+\begin{equation}\label{alphabet:Q}
+       Q=J^* K_t J=\Pi_1+\rho\Pi_G+H,\qquad
+       0\preceq H\preceq \rho^2 I .
+\end{equation}
+Here $J$ is $U^*$ restricted to mark functions, $\Pi_1$ projects
+onto constants and $\Pi_G$ onto the eight coordinates. This follows from
+\eqref{alphabet:quadratic} since $J$ is contractive and sends the
+remaining space to energies at least two. The process itself need
+not be Markov. For a symbol of mass $p_a$, its indicator has
+\[
+    P^k{\bf1}_a=p_a+\rho^k v_1+\rho^{2k}v_2+\rho^{4k}v_4 .
+\]
+The three coefficients are bounded functions by interpolation at
+$k=1,2,3$, since the three bases are distinct and nonzero. Thus
+every sufficiently large fixed subsampling lag gives full symbolic
+support from every initial site. Full support at lag one will follow
+for the examples constructed below.
+
+\section{How a negative mode saves one direction}
+
+For any mark event $A$ with indicator $b$, conditioning first on the
+past and then on the preceding site gives
+\begin{equation}\label{alphabet:row}
+ h(G)\ge\mathbb E H_{\rm bin}(Pb)
+       \ge2\langle b,(I-P^2)b\rangle .
+\end{equation}
+Indeed $H_{\rm bin}(x)\ge2x(1-x)$ and the site chain is stationary
+and reversible. At each fixed time the rate is positive also by
+the eigenletter threshold estimate \eqref{histories:threshold}.
+For the asymptotic lower bounds it suffices to consider any sequence
+with $h(G)=O(t\rho)$.
+
+Write $q=\mathbb E b$ and $v=b-q$. The full upper cutoff gives
+$P|_{1^\perp}\preceq \rho I$, hence
+\begin{equation}\label{alphabet:atom}
+ q-2q^2+\Pr(A_0\cap A_1)
+   =\langle v,(I+P)v\rangle
+   \le \frac{h(G)}{2(1-\rho)} .
+\end{equation}
+For the inequality use $(1+x)(1-\rho)\le1-x^2$ on
+$[-1,\rho]$. Applying it to the less probable of an event and its
+complement puts every event mass within $O(t\rho)$ of $0,1/2$ or
+$1$. At most two atoms therefore carry all but $O(t\rho)$ of the
+mass. Indeed atoms smaller than the common error cannot have total
+mass exceeding twice that error, since a partial union would then
+have mass in the forbidden interval just above the error. In the
+two-atom case two successive visits to either atom have probability
+$O(t\rho)$. The dominant marks nearly alternate. Their centered
+indicators have squared norms approaching $1/4$, so the spectral
+bottom must tend to $-1$. A uniform lower spectral bound above
+$-1$ forces a single dominant mark. So does
+\eqref{alphabet:Q} for forty-two values, since then the left side
+of \eqref{alphabet:atom} is at least $q(1-q)$.
+
+If there are two dominant marks, project $G$ onto the seven
+directions orthogonal to their difference. With one dominant mark
+keep all eight directions. Write $Z$ for the resulting vector in
+orthonormal coordinates, $k=7$ or $8$, and $v_0$ for its common
+value on the dominant atoms. By centering and Cauchy--Schwarz,
+$|v_0|=O(\sqrt{t\rho})$. Put
+\[
+       T=\rho^{-1/2}t^{-2},\qquad A=\{|Z|>T\},\qquad
+       b=Z{\bf1}_{A^c}=v_0+d .
+\]
+The vector $d$ vanishes on the dominant atoms and is bounded by
+$T+|v_0|$. Thus $\mathbb E|d|=o(\sqrt\rho)$ and
+$\mathbb E|b|^2=o(1)$. Entrywise positivity and the spectral upper
+bound give
+\[
+ |\langle d,Pd\rangle|
+ \le\langle |d|,P|d|\rangle
+ \le(\mathbb E|d|)^2+\rho\mathbb E|d|^2=o(\rho)
+\]
+with vector pairings summed over components. Consequently
+$\langle b,Pb\rangle\ge-|\mathbb E d|^2+\langle d,Pd\rangle
+\ge-o(\rho)$, by completing the square in $v_0$. Expanding
+$Z{\bf1}_A=Z-b$ now gives
+\begin{equation}\label{alphabet:rare}
+ \langle Z{\bf1}_A,P(Z{\bf1}_A)\rangle
+       \ge k\rho-2\rho\mathbb E|b|^2-o(\rho)=k\rho-o(\rho).
+\end{equation}
+
+Write $u=Z/|Z|$ on $A$, with primes denoting the next tick. There
+$Z\cdot Z'\le (|Z|^2+|Z'|^2)|u\cdot u'|/2$ on $A\times A$.
+Reversibility makes the two terms contribute equally. Conditioning
+on the first site for the term weighted by $|Z'|^2$, and using
+Cauchy--Schwarz, bounds the left side of \eqref{alphabet:rare} by
+\[
+ \mathbb E\!\left[{\bf1}_A
+    \sqrt{(P|Z|^2)\,u^{\mathsf T}P(ZZ^{\mathsf T})u}\right]
+       \le\sqrt k\,\pi(A)+O(\rho^2).
+\]
+For the last inequality use $\sqrt{ab}\le(a/\sqrt k+\sqrt k\,b)/2$
+and the projected matrix estimate in \eqref{alphabet:basic}.
+Hence $\pi(A)\ge(\sqrt k-o(1))\rho$. Each row has
+$P{\bf1}_A\le 8/T^2$, so
+\begin{equation}\label{alphabet:tail}
+ h(G)\ge\pi(A)(t-4\log t-\log8).
+\end{equation}
+This proves the lower constants $\sqrt7$ and $\sqrt8$ in the two
+spectral regimes.
+
+\subsection{The stronger positive semidefinite bound}
+
+Let $u=G/|G|$ off zero and reweight the stationary pair by
+$|G|^2|G'|^2/m_0^2$. This gives a probability by
+\eqref{alphabet:basic}. Denote expectation under it by $\mathbb E_*$,
+and put $s=u\cdot u'$, $\lambda=\mathbb E_*s$. Then
+\begin{equation}\label{alphabet:weighted}
+ \mathbb E_*s^2=b_\rho=\tfrac18+\tfrac34\rho^2+\tfrac18\rho^4 .
+\end{equation}
+Indeed \eqref{alphabet:quadratic} identifies
+$\mathbb E(G\cdot G')^2$ with its torus value. There the dot product
+is twice the sum of four independent cosines of heat increments,
+each of mean $\rho$ and second moment $(1+\rho^4)/2$.
+
+If $Q\succeq\rho\Pi_G$, as holds for a positive semidefinite step or
+by \eqref{alphabet:Q}, then
+\begin{equation}\label{alphabet:third}
+ \lambda\ge\frac{\rho}{m_0^2}
+           \|\mathbb E |G|GG^{\mathsf T}\|_{\rm HS}^2
+       \ge\frac{\rho}{m_0^3}(\mathbb E|G|^3)^2 .
+\end{equation}
+Apply the quadratic form bound to the components of $|G|G$,
+then use the trace. For positive semidefinite $P$, apply
+nonnegativity also to $|G|^2$ times each component of
+\[
+ T_{ijk}(u)=u_i u_j u_k-
+       (u_i\delta_{jk}+u_j\delta_{ik}+u_k\delta_{ij})/(m_0+2),
+\]
+using zero at the origin. Contracting indices gives
+$\langle T(u),T(u')\rangle=s^3-3s/(m_0+2)$, so
+$\mathbb E_*s^3\ge3\lambda/10$. Take expectations of
+$(1-s)(s-r)^2\ge0$ and minimize the resulting quadratic in $r$.
+This yields
+\[
+ (1-\lambda)(b_\rho-3\lambda/10)\ge(\lambda-b_\rho)^2,\qquad
+ \lambda\le\lambda_*+o(1),\qquad \lambda_*=\frac{\sqrt{11}-1}{8}.
+\]
+There is one dominant mark. With $k=8$ in the preceding argument,
+$\mathbb E[{\bf1}_A |G|^2]=m_0-o(1)$. H\"older and
+\eqref{alphabet:third} imply
+\[
+       \pi(A)\ge\frac{(m_0-o(1))^3}{(\mathbb E |G|^3)^2}
+                  \ge(1-o(1))\rho/\lambda_* .
+\]
+Equation~\eqref{alphabet:tail} proves the positive semidefinite
+lower bound.
+
+\subsection{The cost of having only forty-one rare values}
+
+Suppose $|\mathcal B|=42$. We already know that the exceptional
+set $S$ outside the single dominant value has mass $p=O(t\rho)$.
+Writing $q=P{\bf1}_S$, we have
+\[
+ P^2\preceq\rho I-(1-\rho)P+2(1-\rho)\Pi_1,\qquad
+           \mathbb E q^2\le p(\rho+2p).
+\]
+The first inequality follows by testing $[-1,\rho]$ and the
+constant eigenvalue, and the second uses nonnegative entries.
+Apply Jensen to $-\log q$ under the density $q/p$. It gives
+$h(G)\ge\mathbb E[-q\log q]\ge p\log(1/(\rho+2p))$.
+Thus $p=O(\rho)$ and $h(G)/(t\rho)\ge p/\rho-o(1)$.
+
+For the other forty-one values $g_i$ of masses $\pi_i$ put
+\[
+  w_i=\pi_i/\rho,\quad C=\sum_i w_i=p/\rho,\quad
+  x_i=\sqrt\rho\, g_i,\quad t_i=|x_i|^2,\quad s_{ij}=x_i\cdot x_j .
+\]
+The dominant mark is $O(\sqrt p)$ by centering. Consequently
+\[
+    \sum_i w_i x_i x_i^{\mathsf T}=I+o(1),\qquad
+    \sum_i w_i x_i^{\otimes3}=o(1).
+\]
+By \eqref{alphabet:third} and $\lambda\le1$,
+$\mathbb E |G|^3=O(\rho^{-1/2})$. Applying H\"older on $S$ as
+above shows that $C$ stays bounded away from zero, and
+$\rho|G|\le\sqrt8$ gives
+$\sum_i w_i t_i^2\le\rho\mathbb E|G|^4=O(\rho^{-1/2})$.
+
+In normalized indicator coordinates, \eqref{alphabet:Q} and
+entrywise nonnegativity give $1+s_{ij}\ge-\rho/\sqrt{w_i w_j}$.
+For $0<r<2$ use $D_r(s)=(1+s)(s-r)^2$. The total negative part in
+the sum of $w_iw_j D_r(s_{ij})$ is bounded by
+\[
+     2\rho\left[\left(\sum_i\sqrt{w_i}\,t_i\right)^2
+          +r^2\left(\sum_i\sqrt{w_i}\right)^2\right]=O(\sqrt\rho),
+\]
+where the number of indices is fixed. In the expansion the cubic
+sum is the squared norm of the third tensor, the quadratic sum
+tends to eight, and the linear coefficient $r^2-2r$ is negative.
+Retaining the diagonal therefore gives
+\begin{align}
+ 8(1-2r)+r^2C^2+o(1)
+   &\ge \sum_i w_i^2(1+t_i)(t_i-r)^2 \notag\\
+   &\ge \frac{C^2}{41}(1+8/C)(8/C-r)^2+o(1)
+            \label{alphabet:41ineq}
+\end{align}
+when $8/C>r$ by a fixed margin. The last line applies
+Cauchy--Schwarz to $w_i f(t_i)$, followed by Jensen for
+$f(y)=\sqrt{1+y}(y-r)$ with weights $w_i/C$. Here
+$f''(y)=(3y+4+r)/(4(1+y)^{3/2})>0$ and the weighted mean is
+$8/C+o(1)$.
+
+Put $C_0=(7+\sqrt{449})/8$ and $r=(249-7\sqrt{449})/200$.
+The difference of the outer expressions in
+\eqref{alphabet:41ineq} without the errors vanishes at $C_0$
+and has derivative
+$(80r^2 C+16r-8r^2+512/C^2)/41>0$. This excludes a smaller limit.
+Suppose $C\to C_0$. All inequalities must approach equality.
+Subtracting the tangent at $8/C_0$ in Jensen, each weighted
+nonnegative remainder tends to zero. Every limiting positive-weight
+node has $t_i\to8/C_0$. A zero-weight node would have
+$w_i f(t_i)\to0$, since the tangent grows only linearly and $f$
+superlinearly at infinity. Equality in Cauchy--Schwarz requires
+all forty-one products $w_i f(t_i)$ to have the same positive
+limit. Hence all weights tend to $C_0/41$. Pass to a convergent
+subsequence of vectors. The discarded linear term gives zero
+vector sum, and every off-diagonal inner product is $-1$ or $r$.
+Taking the inner product of this sum with any one vector forces
+the number of its neighbors at $-1$ to be
+\[
+          \frac{8/C_0+40r}{1+r}
+             =20-\frac{108\sqrt{449}}{449},
+\]
+which is not an integer. This excludes equality even along a
+sequence and proves the strict lower bound in
+\eqref{alphabet:cost42}.
+
+\section{A common realization with adjustable marks}
+
+We isolate the freedom in the construction of
+Theorem~\ref{orders:signed}. The first torus band has an orthogonal
+grid in four coordinates as in Chapter~\ref{ch:implementation}.
+Theorem~\ref{implementation:reversible} gives a five-coordinate
+comparison on an interval and hence the signed data at some fixed
+time $s>0$ by Theorem~\ref{orders:signed}. Conversely
+Theorem~\ref{selectors:lower} forces at least five coordinates.
+Its hypotheses hold since the characters have finite spectral products,
+their real and
+imaginary parts have full differential rank, and the gradient
+algebra consists of trigonometric polynomials, of finite frequency
+support along every straight geodesic. The lower bound already
+applies at a single tick.
+
+Use $x,z$ for the sites of the signed data, called cells after
+we add outcomes, and $\alpha_x^2$ for their masses. In each cell
+choose a finite law $\nu_x$ of jointly centered orthonormal variables
+$G_1,\ldots,G_8$ and $Z=(Z_1,\ldots,Z_h)$, the latter indexed by
+the slots of Chapter~\ref{ch:orders}. Here $h$ can vary but is
+uniformly bounded. By \eqref{orders:law} it suffices to prescribe
+\begin{equation}\label{alphabet:cell}
+ \mathbb E_x G_i G_j G_k=0,\qquad
+ \mathbb E_x G_iG_j Z=M_{ij},\qquad
+ \mathbb E_x G_i ZZ^{\mathsf T}=D_i .
+\end{equation}
+The vectors $M_{ij}=M_{ji}$ and symmetric matrices $D_i$ are
+uniformly bounded cell data. The latter are the $D'_i$ of
+\eqref{orders:block}. We can require
+\begin{equation}\label{alphabet:trace}
+           M_{2j-1,2j-1}+M_{2j,2j}=0\qquad(1\le j\le4).
+\end{equation}
+Indeed the same sum of high vectors $z_{ii}$ in
+\eqref{orders:cross} vanishes by the circle equation. Before forming
+slots subtract the average of the two diagonal $C_{ii}$ from
+each of them. This preserves the identities for $C_{ij}Qv$,
+$Q^*C_{ij}^*\alpha$ and $S_u C_{ij}^*\alpha$ in
+\eqref{orders:cross}--\eqref{orders:high}, since their right sides
+are linear in $z_{ij}$. These are the identities needed after
+selection. The slot denominators $a_{xy}$ are common to the pair.
+
+We record the uniform estimates needed for marks growing with $t$.
+Use counting coordinates on the cells and the conditional $L^2$
+spaces within cells. A divided entry $K_{xz}(\omega,\omega')$
+means the actual transition probability
+$\alpha_z\nu_z(\omega')K_{xz}(\omega,\omega')/\alpha_x$.
+For any fixed $3/2<\gamma<2$ the base divided entries are
+\begin{equation}\label{alphabet:base}
+ (B_t)_{xz}\bigl(1+\rho G(x,\omega)\cdot G(z,\omega')\bigr)
+       + Z(x,\omega)^{\mathsf T}(\widehat S_t)_{xz} Z(z,\omega').
+\end{equation}
+There is a fixed positive semidefinite entrywise nonnegative
+matrix $D$ with $D\alpha=d_0\alpha$, $D\ge I$ entrywise, such that
+\begin{align}
+  B_t\alpha&=\alpha,\qquad B_t\succeq\rho D/(8d_0),
+       \qquad (B_t)_{xz}\ge\rho D_{xz}/(8d_0),\notag\\
+  \|B_t|_{\alpha^\perp}\|&\le\rho/4,\qquad
+   \widehat S_t\succeq0,\quad \|\widehat S_t\|\le C\rho^\gamma,
+       \quad \|(\widehat S_t)_{xz}\|\le C\rho^\gamma D_{xz}.
+   \label{alphabet:dom}
+\end{align}
+To see this directly in the notation of Chapter~\ref{ch:orders},
+take $u=t/s$ and $\sigma=e^{-\gamma s}$ in \eqref{orders:high},
+since the first energy above one is two. Use
+$\widehat S_t=\mathcal I(S_{u/2})^2\mathcal I^*$ with $S_{u/2}$ the
+selector there. All its required actions hold at exponent $u$ by
+applying \eqref{orders:high} twice, since after the first application
+the specified inputs lie in the isometric high range. The two
+entrywise bounds for the slotted half steps multiply to give
+$C\rho^\gamma B_{[6q]}$, up to the bounded slot count. Use
+$D=B_{[6q]}$, $d_0=6q+1$ and
+\[
+      B_t=(1-\rho/8)B^{k_t}+\rho D/(8d_0),
+\]
+where the positive semidefinite walk $B$ of that chapter has centered
+norm less than one. Take $k_t\ge6q$ just large enough that the
+centered norm of $B^{k_t}$ is at most $\rho/8$. These formulas prove
+\eqref{alphabet:dom}, with common finite jump bounds on compact
+intervals of late times.
+
+The conditional channel calculation following \eqref{orders:law}
+therefore applies directly at the target time, without squaring
+the whole transition. Before checking individual probabilities,
+\eqref{alphabet:base} fixes the unit, acts by $\rho$ on each mark,
+and is positive semidefinite with complementary norm below $\rho$
+for large $t$. It gives all compression and propagation identities.
+We may add a symmetric correction that annihilates, separately on
+the input of each cell, the functions
+\begin{equation}\label{alphabet:kill}
+                 1,\quad G_i,\quad Z,\quad G_iG_j,\quad G_iZ .
+\end{equation}
+Indeed every input to the propagated product identities is in this
+list or its span. The correction acts on a previously zero channel.
+It suffices to bound its upper spectrum strictly below $\rho$ and
+check nonnegativity of the resulting entries. Boundedly many
+outcomes per cell at each chosen time can be separated as in
+Chapter~\ref{ch:implementation}. For at most $M$ outcomes over
+each $a$-separated cell $x$, use $2Mx+ja e_1$ for $0\le j<M$.
+
+\subsection{A rare component with prescribed mixed moments}
+
+Use the same mark distribution in every cell. On a rare component
+of mass $p=R^{-2}$ take $G=R X$, where the finite law of $X$ has
+mean zero, positive definite covariance $\Sigma$ and zero cubic
+moments. On the common component use zero for now. Later we will
+also use a symmetric pair. Choose the two components so that the
+total covariance of $G$ is $I$. Suppose on the rare nodes there is
+a uniformly bounded vector function $d(X)$ with
+\begin{equation}\label{alphabet:d}
+       \mathbb E_A d=0,\qquad \mathbb E_A X_i d=0,\qquad
+       \mathbb E_A X_i X_j d=M_{ij},
+\end{equation}
+where $\mathbb E_A$ denotes expectation within the rare component.
+Take the conditional mean of $Z$ to be $d(X)$ there and its second
+moment to be
+\begin{equation}\label{alphabet:Z}
+            R\left(bI+\sum_i(\Sigma^{-1}X)_iD_i\right).
+\end{equation}
+The scalar $b$ is common to all cells, large enough that the
+parenthesis is at least $I$. Below, $X$ and $\Sigma^{-1}$ are
+uniformly bounded once the angular choices are fixed. On the common
+component take mean zero and second moment $(1-b/R)I/(1-p)$
+independently of the mark there. For large $R$ all covariances are
+positive definite. Add the square root of the covariance times
+independent fair signs to the prescribed mean. This realizes the
+conditional moments with $Z=O(\sqrt R)$ on the rare component and
+$Z=O(1)$ elsewhere.
+
+The unconditional second moment of $Z$ is $I$ and it is orthogonal
+to the marks. Equation~\eqref{alphabet:cell} follows from
+$pR^2=1$, \eqref{alphabet:d} and
+$\mathbb E_A X(\Sigma^{-1}X)^{\mathsf T}=I$. In
+\eqref{alphabet:base} the high term divided by a positive
+$(B_t)_{xz}$ is now $O(R\rho^{\gamma-1})=o(1)$ whenever
+$R=O(\rho^{-1/2})$. Off the support of $B_t$ it vanishes.
+
+\section{Forty-one directions and the origin}
+
+\begin{lemma}[A cubic quadrature with quadratic interpolation]
+\label{alphabet:cubature}
+For every $\delta>0$ the four-torus has a positive rule on
+forty-one points integrating every character of $\ell^1$ frequency
+norm at most three. Characters through norm two interpolate arbitrary
+data on the points. Every pair of node vectors $F,F'$ has
+$F\cdot F'\ge-4-\delta$.
+\end{lemma}
+
+\begin{proof}
+Use coordinates $(x,y,z,w)$ and start with the thirty-six equal
+weights at
+\[
+      \theta_{ab}=\frac{\pi}{3}(b,a,a+3b,b+3a),
+                 \qquad 0\le a,b<6 .
+\]
+This is a subgroup. The dot product with the origin is
+$2[(1+(-1)^a)\cos(\pi b/3)+(1+(-1)^b)\cos(\pi a/3)]\ge-4$
+by parity, giving the bound for all pairs. A frequency $n$ has
+residue
+\[
+      (n_2+n_3+3n_4,\ n_1+3n_3+n_4)\pmod 6 .
+\]
+Only zero maps to zero through degree three. The rule therefore
+integrates the required characters.
+
+Consider the differential of these $129$ real moment conditions,
+including normalization. For relative weight variations $a_j$ and
+position velocities $u_j$, the variation at $n$ is the average of
+$e^{i n\cdot\theta_j}(a_j+i n\cdot u_j)$. The finite Fourier
+transform on the subgroup reduces it to blocks with rows $(1,n)$
+for each residue. Complexification gives the real rank, since the
+moments for opposite frequencies are conjugates.
+
+Here is a minor certificate for the small counts. Sort frequencies
+lexicographically within each residue. The columns are numbered
+$1,\ldots,5$ in $(1,n_1,\ldots,n_4)$. For each column list $J$ the
+minor uses the first $|J|$ rows of degree at most three. The counts
+$N_j$ include degrees through $j$. To enumerate a column of the
+table, take $n_1,n_2,n_3$ in $[-3,3]$ of total absolute value $a\le3$
+and $n_4$ from $a-3$ to $3-a$, retaining the indicated residue.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ {\rm residue}&00&01&02&03&11&12&13&22&23&33\\ \hline
+ N_2&1&1&2&2&1&1&1&1&1&0\\
+ N_3&1&2&4&6&5&4&2&3&3&8\\
+ J&1&12&1235&1235&12345&1234&13&124&123&12345\\
+ \det&1&2&12&-12&36&6&2&3&-2&72
+\end{array}
+\]
+Independent sign changes of the residues are induced by negating
+$(n_2,n_3)$ or $(n_1,n_4)$, and swapping residues by interchanging
+$n_1,n_2$ and $n_3,n_4$. Thus the only possible deficiencies are
+at $03,30,33$. To obtain seven independent missing functionals,
+subtract the cosine of the first member from the other cosines in
+each of the groups
+\[
+   (3x,x+2w,y-z),\qquad (3y,y+2z,x-w),\qquad
+   (2x+w,2y+z,3z,3w).
+\]
+Both the differences and their gradients vanish on the subgroup.
+The minors show that these exhaust the deficiency, of dimension
+$2+2+3=7$, leaving rank $122$.
+
+Fix a small $\varepsilon>0$ and add five nodes translated by
+$v=\varepsilon(1,2,3,4)$ from the indices
+\[
+    (0,0),\ (0,1),\ (1,0),\ (1,3),\ (2,0),
+     \qquad c=(1/2,1,1,1,1/2).
+\]
+Give them weights $\eta c_j$. Their weighted sum of the seven
+differences vanishes. Indeed translation from each old index
+multiplies the three groups at $v$ by the three different nontrivial
+parity characters, and all four parities have the same total
+weight. The differential of this sum with the factor $\eta$
+removed is onto in the five new positions. Within each group the
+listed linear forms are independent and have nonzero sines at $v$,
+so the gradients of their cosine differences are independent.
+The four parities separate the three groups also for gradients.
+
+Vary the original weights and positions by $\eta Y$ with $Y$ free.
+Divide the full moment discrepancy by $\eta$ and extend smoothly
+to zero. At zero some $Y$ solves the remaining $122$ equations
+since the added contributions vanish on the seven missing
+functionals. The differential in $Y$ and the added positions
+together is onto. Fixing surplus variables and applying the
+implicit function theorem gives a smooth curve of exact rules,
+all weights positive for small $\eta>0$.
+
+It remains to prove that the forty-one evaluations through degree
+two become independent. At $\eta=0$ the old rows occupy thirty-five
+residues, missing just $33$. Their six real kernel functions are
+the real and imaginary parts of $A,B$ together with $S,T$, where
+\[
+ A=e^{2ix}-e^{2iw},\quad S=\sin(x-w),\qquad
+ B=e^{2iy}-e^{2iz},\quad T=\sin(y-z).
+\]
+Normalize each of the four functions by dividing by its nonzero
+value at $v$, denoting the results by hats. On the new nodes at
+zero the values in order $\widehat A,\widehat S,\widehat B,\widehat T$
+are $(\omega^b,(-1)^a,\omega^a,(-1)^b)$, $\omega=e^{2\pi i/3}$.
+Splitting the complex entries into real and imaginary parts gives
+five independent rows with right null vector
+$(1,\sqrt3,-3,2,-2\sqrt3,0)$. Thus the full evaluation has rank
+forty. Its right kernel is the indicated combination $Q_*$ of
+these six real functions. Its left kernel has weights
+$(-1)^{a+b}/36$ on the old rows and zero on the new.
+
+To compute the derivative between these kernels, multiply
+$\widehat A,\widehat S$ by $e^{-i(2x+w)}$, and
+$\widehat B,\widehat T$ by $e^{-i(2y+z)}$. Each product has degree
+at most three and no constant term. The exponential equals
+$(-1)^{a+b}$ on the old nodes where the other factor vanishes.
+Differentiating exact quadrature therefore gives the projected
+derivative of each column as minus the sum of the corresponding
+products on the five added nodes weighted by $c$. The sums for
+the sines vanish by parity. For $\widehat A,\widehat B$ they are
+$(1-\omega)e^{-6i\varepsilon}$ and
+$(\omega^2-1)e^{-7i\varepsilon}/2$. On $Q_*$ this gives
+\[
+  -\Re\!\left[(1-i\sqrt3)(1-\omega)e^{-6i\varepsilon}
+       +(1+i\sqrt3)(\omega^2-1)e^{-7i\varepsilon}\right]
+       =2\sqrt3(\sin(6\varepsilon)+\sin(7\varepsilon))\ne0 .
+\]
+Expansion of the determinant in bases adapted to the two kernels
+now gives a nonzero linear term in $\eta$. Taking $\varepsilon$
+small first and then $\eta$ small preserves the required dot product
+bound by continuity.
+\end{proof}
+
+Use $X=F$ on the nodes of Lemma~\ref{alphabet:cubature}, so
+$\Sigma=I$, and take the common value zero. The only relations
+among the constant, linear and symmetric quadratic restrictions
+are the four circle equations, by interpolation. Consequently
+\eqref{alphabet:trace} makes \eqref{alphabet:d} a well-defined
+linear functional in each auxiliary coordinate. Its representing
+function in the weighted node space gives $d(X)$, uniformly bounded
+because the rule is fixed and the cell data are bounded. The cubic
+rule gives zero mean, identity covariance and vanishing third
+moments of $X$. Thus \eqref{alphabet:Z} applies.
+
+At the target time take $p=(4+2\delta)\rho$. On two rare outcomes
+the bracket in \eqref{alphabet:base} is at least
+$1-(4+\delta)/(4+2\delta)>0$, and elsewhere it is one. The high
+term is relatively $o(1)$ on the mean support. This proves
+stochasticity for all sufficiently late target times and also at
+all later times with the chosen $R$ held fixed. Every pair of
+outcomes in a cell communicates since $D$ includes $I$. Staying
+in one cell produces every finite mark string, even with mixed
+times. The forty-one nodes are distinct by interpolation and $F$
+is injective. With the origin this proves the alphabet minimum.
+
+Let $\nu$ be the node law. The indicators of a rare mark are
+independent Bernoulli variables, since $P|G|^2=8$ and the two
+squared radii are $0,8/p$. Hence
+\[
+           H_{\rm bin}(p)\le h(G)
+              \le H_{\rm bin}(p)+p H(\nu).
+\]
+At the target time the upper coefficient is $4+2\delta$.
+Letting $t$ grow first and then $\delta$ decrease proves the
+last bound in \eqref{alphabet:cost42}.
+
+\section{Choosing the angular transition}
+
+For the remaining upper bounds the rare directions need not lie on
+the torus. We will first choose a finite law of directions, then
+alter the transition on the part invisible to the products in
+\eqref{alphabet:kill}.
+
+\begin{lemma}[Angular rule]\label{alphabet:angular}
+For $k=7,8$ there are finite probability rules $\nu$ on the unit
+sphere of $\mathbb R^k$, exact for surface probability through
+degree four, and strictly positive transition densities relative
+to $\nu$ of the form
+\[
+      K(u\cdot v)=1+k\lambda\,u\cdot v+L(u,v).
+\]
+The symmetric operator $L$ kills all restrictions of quadratics,
+including lower degrees, and $\|L\|\le2/k<\lambda$. One can take
+$\lambda$ arbitrarily close to $1/\sqrt k$. For $k=8$ one can
+instead require $L\succeq0$ and take $\lambda$ arbitrarily close
+to $\lambda_*=(\sqrt{11}-1)/8$.
+\end{lemma}
+
+\begin{proof}
+Start with surface probability. At a fixed scalar product $s$ take
+$u$ to $su+\sqrt{1-s^2}\,\xi$, with $\xi$ uniform on the unit
+sphere perpendicular to $u$. This symmetric transition multiplies
+degree-$j$ spherical harmonics by
+\[
+       A_j(s)=\mathbb E(s+i\sqrt{1-s^2}\,\xi_1)^j ,
+\]
+where $\xi_1$ is any perpendicular coordinate. Indeed Taylor-expand
+a homogeneous harmonic polynomial at $su$. The odd averages vanish.
+Even derivative contractions are multiples of powers of the
+perpendicular Laplacian since the corresponding moment polynomial
+is a multiple of a power of the squared norm. On a harmonic
+polynomial these powers equal the corresponding powers of
+$-\partial_u^2$, yielding a scalar times its value at $u$ by
+homogeneity. Testing the harmonic polynomial
+$((u+iw)\cdot v)^j$ for a unit $w\perp u$ gives the formula.
+In particular
+\[
+       A_1=s,\qquad A_2=\frac{ks^2-1}{k-1},\qquad
+       A_3=\frac{(k+2)s^3-3s}{k-1}.
+\]
+For any law of $s$ with $\mathbb E s^2=1/k$, the second multiplier
+vanishes and for all $j\ge2$,
+\[
+         |\mathbb E A_j(s)|\le
+         \mathbb E\left[s^2+\frac{1-s^2}{k-1}\right]=2/k
+\]
+by bounding the modulus to power $j$ by its square.
+
+For the first choice take $s=1/\sqrt k$. For the positive
+semidefinite choice set $k=8$ and take
+\[
+ r_*=\frac{\lambda_*-1/8}{1-\lambda_*},\qquad
+ a=\frac{1/8-r_*^2}{1-r_*^2},\qquad
+ s\sim a\delta_1+(1-a)\delta_{r_*}.
+\]
+The first two moments are $\lambda_*,1/8$ and the third harmonic
+multiplier is zero by direct substitution. For $j\ge4$ use the
+fourth power of the modulus. The second and fourth moments of
+$\xi_1$ are $1/7,3/(7\cdot9)$, as follows by contracting the
+rotation-invariant second and fourth tensors using $|\xi|=1$.
+Thus
+\[
+ |A_j(r_*)|\le r_*^4+
+ \frac{2r_*^2(1-r_*^2)}7+
+ \frac{3(1-r_*^2)^2}{7\cdot9}<0.062<\frac{a}{1-a}.
+\]
+Here $0.231<r_*<0.232$ and $a>0.075$. All remaining multipliers
+of the mixture are positive.
+
+Compose either transition with the normalized density
+$c_N(1+u\cdot v)^N$. This is positive semidefinite by expanding in
+tensor powers, and its first multiplier tends to one since its mass
+concentrates at the pole. Its multipliers lie in $[0,1]$. The
+composition multiplies the harmonic multipliers and gives a
+polynomial density $K$ of degree at most $N$, by integrating in
+the intermediate variable and using rotational invariance. It is
+strictly positive since the first transition never concentrates
+at a single antipode. Fix $N$ large enough that the first multiplier
+$\lambda$ exceeds $2/k$.
+
+Use a finite positive cubature for surface probability through
+degree $\max(2N,4)$ by the convex hull argument of
+Chapter~\ref{ch:implementation}. Polynomial restrictions through
+degree $N$ split orthogonally into harmonics through that degree.
+For instance, in the inner product on homogeneous polynomials
+making monomials orthogonal of squared norm $\alpha!$ for exponent
+$\alpha$, multiplication by $|x|^2$ is adjoint to the Laplacian.
+Splitting off the harmonic kernel and iterating yields the
+decomposition. On the sphere different harmonic degrees are
+orthogonal by the distinct eigenvalues $j(j+k-2)$ of its negative
+Laplacian, obtained from polar coordinates. Cubature preserves
+these inner products and the kernel action. The remaining
+orthogonal complement on the nodes is killed since the kernel is
+polynomial. Subtracting the constant and linear terms therefore
+proves all the claims about $L$.
+\end{proof}
+
+\subsection{One sphere and the two absolute bounds}
+
+Take $k=8$, fix one of the angular rules, and put
+$p=\rho/\lambda$, $R=p^{-1/2}$, $X=\sqrt k\,u$ with $u\sim\nu$.
+The common mark is zero. In \eqref{alphabet:d} use
+\[
+             d(X)=\frac{k+2}{2k}\sum_{i,j} M_{ij}X_i X_j .
+\]
+The fourth moment of $X$ is $k/(k+2)$ times the sum of the three
+delta pairings by rotation invariance and contraction.
+Equation~\eqref{alphabet:trace} and symmetry of $M_{ij}$ then
+prove \eqref{alphabet:d}. Use the law of \eqref{alphabet:Z}.
+On the rare component let $V$ be the conditional covariance of
+$Z$ given $X$ and put
+\begin{equation}\label{alphabet:w}
+       w=1-d(X)^{\mathsf T}V^{-1}(Z-d(X)).
+\end{equation}
+Since $V\succeq(R/2)I$ for large $R$, we have uniformly
+\[
+ \mathbb E[w\mid X]=1,\quad \mathbb E[wZ\mid X]=0,\quad
+ w=1+O(R^{-1/2}),\quad \mathbb E[w^2\mid X]=1+O(R^{-1}).
+\]
+These statements follow by multiplying out the conditional
+mean and covariance, using $Z=O(\sqrt R)$.
+
+On pairs of rare outcomes alone, add to \eqref{alphabet:base} the term
+\begin{equation}\label{alphabet:angularterm}
+                       (B_t)_{xz}\, w w' L(u,u').
+\end{equation}
+In the conditional Hilbert spaces this operator is
+$W(B_t\otimes L)W^*$, where $Wf={\bf1}_{A} w f(u)$ cell by cell.
+Its adjoint averages over the rare outcomes at fixed $u$ with
+weight $pw$. It sends $Z,G_iZ$ to zero and $1,G_i,G_iG_j$ to
+polynomials of degree at most two in $u$. Hence the correction
+annihilates \eqref{alphabet:kill}. Its norm is at most
+$p(1+O(R^{-1}))\,2/k<\rho$. It is positive semidefinite when
+$L$ is. After dividing by the cell mean on its support, the low
+part and correction on rare pairs give
+\[
+          1+k\lambda\,u\cdot u'+ww'L(u,u')
+                            =K(u\cdot u')+O(R^{-1/2}).
+\]
+Elsewhere they give one. The strictly positive minimum of $K$
+and the $o(1)$ high term give stochasticity. The same one-time
+entropy bound as for the torus nodes yields
+$h(G)\le(\lambda^{-1}+o(1))t\rho$. With the rule fixed take
+$t\to\infty$, then let its first multiplier approach $1/\sqrt8$
+or $\lambda_*$. This proves the two upper bounds with complementary
+norm control and with positive semidefiniteness respectively.
+
+\section{An alternating pair realizes the unrestricted bound}
+
+To attain $\sqrt7$ keep just seven angular directions. A common
+pair of marks will provide the eighth component of the transition
+mean while contributing very little of its variance.
+Use Lemma~\ref{alphabet:angular} with $k=7$, fix the rule and set
+\[
+ p=\rho/\lambda,\quad R=p^{-1/2},\quad q=1-p+\rho,\quad
+ a=\sqrt{\frac{\rho}{q+\rho}},\qquad
+ b=\sqrt{\frac{q}{q+\rho}} .
+\]
+Here $b$ denotes a coefficient of a mark. The scalar in
+\eqref{alphabet:Z} can be chosen independently. Fix $\delta>0$
+so small that $k\lambda\delta<\min K/4$ and
+$\sqrt{\lambda(1+\delta)}<1$. In every cell use
+\[
+  \begin{array}{c|l}
+     C\text{ of mass }1-p &G=(a\sigma/\sqrt{1-p},0,\ldots,0)\\
+     A\text{ of mass }p   &G=R X,\quad X=(bv,r\sqrt{k}\,u).
+  \end{array}
+\]
+The sign $\sigma$ is fair. In the rare component $v^2,r^2$ are
+independently uniform on $\{1-\delta,1+\delta\}$, $v$ has an
+independent fair sign, $r>0$ and $u$ independently has law $\nu$.
+Put
+\[
+ e_C={\bf1}_C\sigma/\sqrt{1-p},\qquad
+ e_A={\bf1}_A v/\sqrt p .
+\]
+They are orthonormal and $G_1=a e_C+b e_A$. The eight marks are
+orthonormal, centered and have vanishing cubic moments by the
+angular rule and sign symmetry.
+
+No nonzero quadratic polynomial including lower terms vanishes
+on the rare $X$ support. At each fixed $v,r$, integrating the
+square by cubature would give vanishing on the entire angular
+sphere. A quadratic vanishing on a sphere is a multiple of its
+radius equation, by separating its odd part and testing the
+quadratic form on all unit vectors. The two different radii
+therefore force vanishing in the angular variables at each $v$.
+The four values of $v$ now force vanishing identically.
+Consequently the Gram matrix of monomials through degree two is
+invertible even in the limit $b=1$. Solving for its representing
+function gives a uniformly bounded $d(X)$ in
+\eqref{alphabet:d}. Use \eqref{alphabet:Z} with
+$\Sigma=\operatorname{diag}(b^2,1,\ldots,1)$ and
+\eqref{alphabet:w} on the rare nodes.
+
+Add \eqref{alphabet:angularterm} on rare pairs as before.
+Averaging also over $v,r$ still sends the quadratic inputs to
+polynomials of degree at most two in $u$, so the cancellation and
+the norm bound below $\rho$ persist. Introduce one more term in
+the divided entries,
+\begin{equation}\label{alphabet:neg}
+      -(D_t)_{xz}\phi\phi',\qquad
+      \phi=b e_C-a w e_A,\qquad D_t=qB_t-C_0\rho^\gamma D ,
+\end{equation}
+using zero for $w e_A$ on $C$. Fix $C_0$ sufficiently large as
+specified below. By \eqref{alphabet:dom} the matrix $D_t$ is
+positive semidefinite for all sufficiently large $t$. This term
+is negative semidefinite. Within every cell $\phi$ is orthogonal
+to \eqref{alphabet:kill}. For terms involving $Z$ this follows
+from the conditional cancellation of $wZ$ and the zero common
+mean of $Z$ on either sign. For the remaining terms replace $w$
+by one under conditional expectation. The linear cancellation uses
+$\langle b e_C-a e_A,a e_C+b e_A\rangle=0$ and independence of
+the angular vector. For quadratics use the odd sign moments and
+the zero mean of $u$. Both corrections thus preserve every required
+propagation. Their sum has upper spectrum strictly below $\rho$
+on the formerly zero channel regardless of overlap of their ranges.
+
+For nonnegativity write
+$\Delta=C_0\rho^\gamma D_{xz}/(B_t)_{xz}=O(\rho^{\gamma-1})$
+on the support of $B_t$. Off that support all entries vanish.
+The high term divided by $(B_t)_{xz}$ is uniformly $o(1)$.
+On $C\times C$ its absolute value before division is at most
+$C_1\rho^\gamma D_{xz}$, since $Z$ is bounded there.
+
+\begin{enumerate}[leftmargin=*]
+\item On $C\times C$ the other terms before division sum to
+\[
+   (B_t)_{xz}(1-\sigma\sigma')+
+       \frac{C_0 b^2}{1-p}\rho^\gamma D_{xz}\sigma\sigma' ,
+\]
+since $\rho a^2-qb^2=-(1-p)$. Take $C_0>2C_1+1$. Equal signs
+now give nonnegative entries, strictly positive if $D_{xz}>0$.
+Opposite signs have relative entry $2+o(1)$. The stationary
+probability of a common pair with equal signs is $O(\rho^\gamma)$.
+Indeed sum the entry bound with weights $\alpha_x\alpha_z$ and
+both conditional probabilities, using
+$\langle\alpha,D\alpha\rangle=d_0$.
+\item On $C\times A$ the relative entry is
+\[
+  1+\sigma v'\frac{ab}{\sqrt{p(1-p)}}
+       [\rho+(q-\Delta)w']+o(1)
+       =1+\sigma v'\sqrt{\frac{\lambda q}{1-p}}+o(1).
+\]
+It is positive by the choice of $\delta$. Symmetry covers the
+reverse order.
+\item On $A\times A$ the coefficient of $vv'$ is
+$(\rho b^2-(q-\Delta)a^2ww')/p=o(1)$ since $\rho b^2=q a^2$.
+The relative entry is therefore
+\[
+        K(u\cdot u')+k\lambda(rr'-1)u\cdot u'+o(1)>0
+\]
+by $|rr'-1|\le\delta$.
+\end{enumerate}
+This proves that the step is Markov. The upper cutoff is intact,
+whereas the spectral bottom can approach $-1$.
+
+Condition on the previous mark. The next component costs at most
+$H_{\rm bin}(p)$ by stationarity. If rare, its value costs at most
+$\log M$ more with $M$ the fixed number of rare values. A common
+sign following a rare mark costs at most $\log2$. For two common
+marks the new sign follows from the previous sign and a flag for
+failure to alternate. Its unconditional probability is
+$O(\rho^\gamma)$. Thus
+\[
+  h(G)\le H_{\rm bin}(p)+p\log M+p\log2+
+      H_{\rm bin}\bigl(O(\rho^\gamma)\bigr)
+       =(\lambda^{-1}+o(1))t\rho .
+\]
+Letting the fixed angular rule approach $\lambda=1/\sqrt7$ after
+the time asymptotic proves the remaining part of
+Theorem~\ref{alphabet:main}.
+
+The comparison keeps the microscopic spacing positive in every
+construction. The late-time asymptotic compares exact models at
+different ticks. For the forty-two-value construction the entire
+one-sided shift has dimension $\log42/|\log q_0|$ in the metric
+$q_0^j$ of first disagreement, $0<q_0<1$. The stationary measure
+has almost sure local dimension $h(G)/|\log q_0|$ by the
+Shannon--McMillan--Breiman theorem for ergodic finite
+alphabets~\cite{invBreiman}.
+Ergodicity follows from the strict upper cutoff, since the
+stationary Markov step has only constants fixed, and the mark
+record is its factor. Thus the dimension of typical records can
+approach zero while their support keeps the full dimension of
+the forty-two-symbol shift.
+
+There is an important qualification about what one can infer from
+the table. A word uses one mark at each tick. It need not determine
+the probability of seeing a particular joint mark, much less the
+entropy of that process. In the next chapter we use a binary
+experiment whose \emph{entire} law expands into such words. This
+makes its forecast comparable across realizations.

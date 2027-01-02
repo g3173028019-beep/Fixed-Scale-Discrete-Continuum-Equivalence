@@ -1,0 +1,217 @@
+\chapter{What exact agreement preserves}\label{ch:scope}
+
+Return to the circle with which we began. For the regular polygon of \(q\)
+equally weighted sites, the moment at frequency \(q\) exposes the
+finite support.
+Every exact microscopic realization at one positive tick needs
+infinitely many sites for the full record. Yet for any positive spacing
+the record has a directed realization on a line. At each
+actual reading the observer can choose a multiplier. Between
+readings the step acts before another multiplication can be tested.
+Part of the product vector may disappear at this step. Retaining it
+pointwise is a stronger demand. Theorem~\ref{words:defect} shows
+that on a reversible countable model the common kernel which
+absorbs these errors must have infinite dimension.
+
+\section{The same four-torus under different tests}
+
+We can put several results side by side without changing the source.
+Use the square torus of period \(2\pi\), the unit and the eight
+coordinate sine and cosine functions. In probabilistic statements
+take any sufficiently small positive affine encoding of their
+span. Keep one tick \(\tau>0\) fixed.
+
+\begin{corollary}[A single source with several spatial costs]
+\label{scope:torus}
+The following are minimum positive Euclidean placement dimensions,
+except for the stated range. For probability records a branch
+starts with a positive gap.
+\begin{center}\normalfont\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}p{.72\linewidth}r@{}}
+\toprule
+Comparison & Coordinates\\
+\midrule
+All simultaneous products on scalar diagonal sites & \(\infty\)\\
+All words, directed with concentration & \(4\)\\
+All words, reversible & \(5\)\\
+Two or three independent futures, directed or reversible & \(5\)\\
+Four independent futures & \(\infty\)\\
+Reversible band comparison with compact multiplication errors
+  \eqref{operators:compact} & \(13\)--\(15\)\\
+Whole local operator representation with scalar sites
+  and local coordinate matrices & \(4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the two ordinary word rows, requiring the complete band with
+the two-sided norm cutoff preserves the minima. That cutoff implies
+the concentration required for the directed lower bound.
+\end{corollary}
+
+\begin{proof}
+One nonconstant coordinate suffices for the simultaneous obstruction
+of Chapter~\ref{ch:question}. For the ordinary words use the pure
+circle product of Theorem~\ref{examples:family}. The Fourier grid
+also gives the strong cutoffs by Chapter~\ref{ch:implementation}.
+For two futures the lower bound is Theorem~\ref{arms:main}, and
+its three-future construction supplies both upper bounds. Theorem
+\ref{geometry:four} excludes the next star even on an unplaced
+countable space. The two ends of the range follow from Theorems
+\ref{operators:kf} and \ref{compact:main}. With local coordinate
+matrices take Fourier series on \(\mathbb Z^4\). The four
+cosine-sine pairs become combinations of nearest-neighbor shifts,
+and the diagonal \(L\) has entries \(|p|^2\) on its square-summable
+graph domain. The unit is the origin vector. Conversely the
+degree-\(l\) products of the coordinate characters reach all
+indices of \(\ell^1\)-norm at most \(l\) from that vector.
+Their independent images fit in a ball of radius \(O(l)\). Packing
+forces at least four coordinates.
+\end{proof}
+
+The same model cannot in general optimize every cost. In dimension
+four the trigonometric prediction count has order \(u^{4/3}\) at
+error \(e^{-u}\), with the action constant of
+\eqref{precision:count}. A fixed separated chain can realize that
+order for its mass count \(N_\pi(e^{-u})\). For three independent futures in the minimum placement dimension,
+the sharp attainable order is \(u^{8/3}\). A finite set of possible mark values is another resource.
+Exactly forty-two can suffice for a late reversible step with the
+full first band, even though infinitely many sites are indispensable.
+A collapse to the mark values alone would erase the distinction
+between sites with different future laws.
+
+The minimum also differs from the dimension forced by the support
+of a particular chain. For the same one-tick first-band record,
+Theorem~\ref{spatial:larger} gives reversible supports of every
+intrinsic placement dimension from five upward. In contrast,
+the compact-error condition tests how far multiplication strays
+from the image of the recovered space. Theorem~\ref{compact:lorentz}
+gives the sharper singular-value estimate in fifteen coordinates.
+
+\section{One cosine, three kinds of dimension}\label{scope:cosine}
+
+On this same torus let the observer retain only the bit with
+probability \((1+\epsilon\sqrt2\cos x_1)/2\). Following this one
+observable through the book gives three different answers.
+
+\emph{Position.} The measured metric quotient is the reflecting
+interval \([0,\pi]\) of Example~\ref{geometry:cosine}. The least
+smooth dimension is one by Example~\ref{words:poles}. Even the
+sign of the four-dimensional geodesic entropy can change behind
+this record, as Example~\ref{flow:hidden} shows.
+
+\emph{Prediction.} For \(e^{-\tau}\le1/2\) at fixed \(\tau\)
+and sufficiently small positive \(\epsilon\), the forecast has
+Cantor support and its deletion map has entropy \(\log 2\).
+At the nearby critical parameter of Theorem~\ref{histories:cosine}
+the forecast fills an interval, and a single exact reading
+still recovers the sampled history almost surely. One cannot infer
+from this that deletion induces a continuous self-map of the whole
+forecast interval. The inverse in Theorem~\ref{fibers:main} is
+measure-theoretic. To recover the smooth geometry beyond the
+cosine quotient, Chapter~\ref{ch:readout} changes the sensor.
+
+\emph{An interval with its own dynamics.} A different experiment
+specifies a continuous deterministic interval map \(T\). Here the
+Roth--Roth question~\cite{metRR} concerns all compatible metrics.
+Writing \(h=h_{\rm top}(T)\), Theorem~\ref{metrics:interval} gives
+\[
+     \operatorname{HausLip}([0,1],T)=h,\qquad
+     \min_{\operatorname{Lip}_\rho T\le e^\alpha}
+          \dim_H([0,1],\rho)=\max\{1,h/\alpha\}
+             \quad(\alpha>0).
+\]
+For \(0<h<\infty\) the choice \(\alpha=h\) attains dimension one.
+Proposition~\ref{metrics:length} explains why the resulting metric
+can require infinite length. For independent graph maps the
+corresponding dimension costs add by
+Theorem~\ref{metrics:graphproduct}. In the spatial problem it is
+the directed costs that add under the conditions of
+Theorem~\ref{products:main}. Both formulas use product structure,
+but one minimizes over compatible distances and the other over
+realizations of a stationary law.
+
+\section{Three meanings of recovery}
+
+\emph{The record as a dynamical system.}
+A stationary probability table determines the measure of every
+cylinder. The uniqueness theorem for probability measures on the
+product sigma field determines the process on the sequence space.
+It follows that all its measurable factors, conditional predictions
+up to null sets, and entropy rate agree in every realization.
+For continuous versions of predictions on a full-support process,
+equality almost everywhere even implies equality everywhere. This
+explains why the Cantor forecast of Theorem~\ref{histories:cantor}
+and the critical decision limit of Theorem~\ref{critical:main}
+belong to the experiment. The metric on sign histories is an
+additional convention. The metric on a probability of the next
+sign can instead be specified by absolute prediction error.
+
+\emph{The continuum behind the record.}
+The canonical linear representation is unique. The projective pair
+of Theorem~\ref{geometry:projective} shows why that assertion
+stops short of a unique multiplication algebra, even with cyclicity.
+Three independent futures supply a cubic integral and thus a route
+to multiplication by dissipation. The countable construction in
+Theorem~\ref{geometry:countable} proves that this inference uses
+the differential structure of the competitors. An unrestricted
+countable model can agree even on the trivalent tests.
+
+\emph{The dynamics behind the continuum.}
+Finite \(\beta\) with full gradient rank forces polynomial orbit
+growth and zero geodesic entropy by Theorem~\ref{flow:main}.
+The observable history shift can simultaneously have positive entropy.
+They act on different spaces. Likewise, the dimension tests for
+a smooth map \(T\) in Chapter~\ref{ch:inverse} construct functions
+using a seed, discount weights and specified probes. The theorem
+saying that one randomly chosen seed suffices for each fixed \(T\)
+does not choose a canonical seed for all \(T\). For a continuous map on a compact metrizable space with a clopen
+base, the event test in Theorem~\ref{inverse:events} uses only
+incidence of positive
+dimensions of histories and determines the positive-entropy core.
+The optimization in Chapter~\ref{ch:metrics} asks how much metric
+dimension can be removed without violating a Lipschitz bound.
+
+\section{Where the hypotheses still matter}
+
+Five boundaries are particularly useful when applying the theory.
+
+\begin{enumerate}
+\item \emph{A single tick and an interval.} A positive heat law
+determines its continuous-time extension. Existence of an arbitrary
+one-tick hidden realization has no such extension theorem here.
+The necessity argument for \(\beta\) uses infinitely many different
+times and a common bound on their union of jumps. The one-tick lower
+bound uses the separate selector theorem.
+\item \emph{Concentration.} The anchored criterion covers general
+stationary tails. The alternating cuts use a subexponential cost
+to keep the initial mass. For arbitrary heavy tails this step does
+not give the sharp directed dimension. The distinction disappears
+under a strict centered norm bound.
+\item \emph{Directed versus reversible.} An orthogonal grid gives
+the extra reversible coordinate. A redundant synthesis may fail
+to preserve locality under orthogonalization. In dimension four the
+general reversible upper bound at one or two angular variables is
+unsettled outside the classes with other constructions. A prescribed
+alphabet on the boundary of a simplex can exclude every
+bounded-degree reversible model on an infinite schedule, by
+Theorem~\ref{boundary:threshold}.
+\item \emph{Finite measurements.} At five observations with two
+rationally independent times the seventeen-mode example satisfies
+\(3\le n_5\le4\) in the reversible complete-band protocol.
+Attainment in three dimensions remains open. Proposition~\ref{mixedlower:rows}
+specifies what a three-dimensional solution must do at high
+energies. Theorem~\ref{mixedlower:profiles} compares the adjacent
+sixteen-mode cutoff on the same metric.
+\item \emph{Instantaneous multiplication.} On the square four-torus
+the interval from thirteen to fifteen for compact errors is a pair
+of proved bounds. Compactness of each error is weaker than its
+vanishing. Exact vanishing would imply the simultaneous obstruction.
+\end{enumerate}
+
+In the record alone, two future columns are identified when every
+past context assigns them the same value. With an independent restart, one can
+multiply conditional predictions at a state. With a location
+constraint, the independent vectors must fit into the same jump
+balls. These three operations account for the different dimensions
+even when the manifold, the measured functions and the positive
+spacing are kept fixed.

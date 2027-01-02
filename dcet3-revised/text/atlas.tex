@@ -1,0 +1,688 @@
+\chapter{Recognizing a smooth continuum}\label{ch:atlas}
+
+Observe only \(\cos x_1\) on a flat product torus. Every word column
+is even in \(x_1\) and independent of all the other angles. The
+columns cannot supply local coordinates on the torus, yet the table
+has a smooth realization. How can the table certify the existence of
+\emph{some} closed manifold of a specified dimension?
+
+We let the table constrain a measure in a Euclidean cube. A projection
+field and an integration identity force the support to be a manifold
+and the measure to be volume. A separate test recovers the regularity
+of the observations from the table alone. Chapter~\ref{ch:geometry}
+returns to the cosine to ask which space the observations determine
+uniquely.
+
+Let \(\mathcal B\) be a finite alphabet and \(W(w)\) the proposed probability of
+each consecutive word \(w\in\mathcal B^*\).  Set \(W(\varnothing)=1\) and compute
+ignored slots by summing over their letters.  Any separately supplied
+values for these entries must agree.  A realization in this chapter is
+ordinary heat on a closed connected smooth Riemannian manifold with
+normalized volume \(m\) and likelihoods \(f_i\ge0\),
+\(\sum_{i\in\mathcal B}f_i=1\).
+We use the fixed tick as unit time, absorbing it into the metric.  In
+particular \(K=K_1=e^{-L}\), \(L=-\Delta\).  Measurable likelihoods are
+understood up to null sets.
+
+\begin{theorem}[Recognition without point separation]\label{atlas:recognition}
+Fix \(d\ge1\).  For each of the three requirements on the likelihoods,
+measurable, continuous or smooth, there are nested finite real polynomial
+feasibility tests \(T_R\) such that a realization in dimension \(d\)
+exists exactly when
+\begin{equation}\label{atlas:profile}
+  \exists q\ge1\quad \exists b:\mathbb N_{>0}\to\mathbb N_{>0}
+  \quad\forall R\ge1\quad T_R(d,q,b(1),\ldots,b(R),W)
+  \ \text{passes}.
+\end{equation}
+Here \(q,R\) are integers.  Each test uses rational constants and
+finitely many entries of \(W\).
+For fixed \(q,b\) the set of tables passing every level is closed in
+the product of the probability intervals.
+
+For the measurable test the sequence \(b\) bounds only polynomial
+approximations to a geometric witness.  On the entire class of measurably
+realizable tables, continuity and smoothness each have a test of the form
+\(\forall j\,\exists c_j\,\forall k\) with finite rational linear
+comparisons in the entries of \(W\).  If one realization has the stated
+regularity, every measurable realization, in every dimension, has
+representatives of that regularity.
+\end{theorem}
+
+The quantifier order matters. A single integer sequence in
+\eqref{atlas:profile} must work at all levels. Allowing a fresh
+sequence at each level would lose the compactness used to pass from
+finite witnesses to a common geometry. The theorem gives no finite
+stopping rule. We begin with the tests that require no geometric
+witness.
+
+\section{Regularity in the record}
+
+Throughout this section suppose a measurable realization exists.  We
+first specify what can be evaluated at a positive rational gap.  For
+\(t>0\) rational, approximate \(z^t\) on \([0,1]\) by a polynomial with
+rational coefficients and zero constant term.  The Bernstein polynomial
+of degree \(N\) has error bounded by
+\[
+  (4N)^{-t/2}\quad(0<t\le1),\qquad
+  t/(2\sqrt N)\quad(t\ge1).
+\]
+Indeed it averages the function at a binomial proportion of variance
+at most \(1/(4N)\).  Apply the H\"older or Lipschitz estimate and round
+the values in the Bernstein basis within a prescribed rational error,
+retaining zero at the origin.  Spectral calculus gives the same error
+for the approximation to \(K_t=K^t\).  With \(a\) gaps and total
+approximation error at most \(\eta\) per gap, telescoping the word gives
+an error at most \(a\eta(1+\eta)^{a-1}\).  Every power used has positive
+integer exponent, so the approximant is a finite linear combination of
+the given entries.  Summing the error bounds with absolute coefficients
+works for any rational statistic of a finite record.  Thus we have
+rational approximations with arbitrarily small certified errors, valid
+uniformly over all realizations.  This calculation makes no demand for
+fractional steps of a discrete model.
+
+\subsection{An oscillation modulus from distinct observation times}
+
+Fix \(f=f_i\).  Let \(X_s\) be the stationary heat process and \(Y_s\)
+the indicator of letter \(i\) at an observed time \(s\).  At distinct
+times the emissions are conditionally independent given the states.  For
+rational \(t,\epsilon>0\) consider the quantity
+\[
+  Q_\epsilon(t)=
+    \mathbb E\big(f(X_0)-f(X_t)-\epsilon\big)_+ .
+\]
+It contains hidden likelihoods inside a nonlinear function.  We can
+compute it by the following one-sided comparison.
+
+\begin{lemma}\label{atlas:prediction}
+Let \(H\) range over indicators of events in any finite auxiliary record
+at rational times strictly before \(0\) or strictly after \(t\).  Then
+\begin{equation}\label{atlas:sup}
+    Q_\epsilon(t)=
+    \sup_H\mathbb E\big[H(Y_0-Y_t-\epsilon)\big].
+\end{equation}
+Consequently \(Q_\epsilon(t)\le a\), for rational \(a\), is equivalent
+on these tables to a countable list of closed rational linear
+inequalities, each involving finitely many entries.
+\end{lemma}
+
+\begin{proof}
+Conditioning on the states and the auxiliary emissions replaces
+\(Y_0,Y_t\) by their likelihoods, giving the upper bound.  For the
+reverse, average \(l\) indicators immediately before \(0\) and \(l\)
+immediately after \(t\), using distinct rational times within \(1/l\)
+of the corresponding endpoint.  Write \(U_l,V_l\) for the averages.
+Their conditional variances are bounded by \(1/(4l)\).  The conditional
+means approach the endpoint likelihoods in \(L^2\), since stationarity
+and strong continuity give
+\[
+   \mathbb E|f(X_s)-f(X_0)|^2
+       =2\langle f,(I-K_{|s|})f\rangle\longrightarrow0 .
+\]
+Choose \(H=\mathbf1_{\{U_l-V_l>\epsilon\}}\).  The loss relative to
+the positive part is at most the sum of the two mean absolute errors,
+which tends to zero.  For each \(H\), shift the earliest time to zero
+and apply the positive-gap approximation above.  Require each
+approximant of error \(2^{-k}\) to be at most \(a+2^{-k}\) for every
+\(k\ge1\).  This gives the claimed list.
+\end{proof}
+
+Let \(G_f\) be the compact support of the image of \(m\) by
+\(x\mapsto(x,f(x))\), with distance \(\rho\) on the manifold.  This
+closed set records the essential limiting values at every point, even
+where a particular version of \(f\) is discontinuous.  Put
+\[
+  \delta_\epsilon=
+  \inf\{\rho(x,y):(x,u),(y,v)\in G_f,\ u-v>\epsilon\},
+\]
+with the empty infimum equal to \(+\infty\).
+
+\begin{theorem}[Intrinsic oscillation]\label{atlas:modulus}
+The table determines
+\begin{align}
+   \delta_\epsilon^2
+    &=\lim_{k\to\infty}-\frac4k\log Q_\epsilon(1/k),
+       \label{atlas:distance}\\
+   \omega_f(r)
+    &:=\max_{\substack{(x,u),(y,v)\in G_f\\\rho(x,y)\le r}}|u-v|
+       =\inf_{s>r}\sup\{\epsilon\in\mathbb Q_{>0}:
+                                      \delta_\epsilon<s\}.
+       \label{atlas:omega}
+\end{align}
+Here \(-\log 0=+\infty\) and the empty supremum is zero.  A continuous
+representative exists exactly when
+\begin{equation}\label{atlas:continuity}
+   \forall j\ge1\quad\exists c_j\in\mathbb N_{>0}\quad\forall k\ge1,
+   \qquad Q_{1/j}(1/k)\le 2^{-\lfloor k/c_j\rfloor}.
+\end{equation}
+For such a representative \(\omega_f\) is its usual modulus of
+continuity in the tick-normalized metric.
+\end{theorem}
+
+\begin{proof}
+We use Varadhan's short-time formula \cite{geoVaradhan} in its
+uniform Riemannian form \cite[Theorem~1]{geoBarilari}. For the heat
+kernel \(k_t\) of \(\Delta\) on a closed connected smooth manifold,
+\begin{equation}\label{atlas:varadhan}
+  \lim_{t\downarrow0}\ \sup_{x,y}
+  \big|4t\log k_t(x,y)+\rho(x,y)^2\big|=0 .
+\end{equation}
+Normalizing volume multiplies the kernel by a fixed constant, which
+disappears after taking \(4t\log\) and passing to the limit.
+Here the small times \(1/k\) are computed from the one fixed step
+by polynomial approximation. Integrate
+\((u-v-\epsilon)_+ k_t(x,y)\) against two copies of the graph
+distribution.  If the eligible set is empty the integral vanishes.
+Otherwise every contributing pair has distance at least
+\(\delta_\epsilon\), giving the lower bound for the limit inferior
+in \eqref{atlas:distance}.  For any eligible pair take two fixed
+neighborhoods in the graph support on whose product the positive part
+is bounded below by a positive constant and the distances are at most
+\(\rho(x,y)+\eta\).  Both neighborhoods have positive mass.  Their
+contribution bounds the limit superior by
+\((\rho(x,y)+\eta)^2\).  The masses disappear from the logarithmic
+rate before the neighborhoods are shrunk.  Taking the infimum proves
+\eqref{atlas:distance}.  For each \(s\) the inner supremum in
+\eqref{atlas:omega} takes precisely the supremum of the absolute
+increments at distances strictly below \(s\).  Compactness gives the
+outer passage to a closed ball.
+
+The projection \(G_f\to M\) is onto by full support of \(m\).  All its
+fibers are singletons precisely when it is the graph of a continuous
+representative, by compactness.  This happens precisely when
+\(\delta_{1/j}>0\) for every \(j\).  In fact two distinct values over one
+point give zero distance for some threshold, and uniform continuity gives
+the converse.  By \eqref{atlas:distance}, positivity, including the
+infinite case, is equivalent to eventual exponential decay at some
+positive rate.  Taking \(c_j\) large enough also covers the initial
+terms, since \(Q\le1\).  This proves \eqref{atlas:continuity}.
+\end{proof}
+
+\subsection{Smoothness from pairs}
+
+\begin{proposition}\label{atlas:smooth}
+For \(j,l\ge1\) set
+\[
+  p_{j,l}(z)=\big(1-(1-z)^l\big)
+          \left(\sum_{a=1}^l\frac{(1-z)^a}{a}\right)^{2j}.
+\]
+A measurable likelihood \(f=f_i\) admits a smooth representative
+exactly when
+\begin{equation}\label{atlas:smooth-test}
+   \forall j\ge1\quad\exists c_j\in\mathbb N_{>0}\quad\forall l\ge1,
+       \qquad \langle f,p_{j,l}(K)f\rangle\le c_j .
+\end{equation}
+Every comparison is a finite rational linear test on two-letter
+probabilities with positive integer gaps.
+\end{proposition}
+
+\begin{proof}
+The first factor eliminates the constant coefficient.  Each power
+\(z^a\), \(a\ge1\), therefore asks only for the probability of observing
+\(i\) at both ends of \(a\) steps.  On \(0<z\le1\) the polynomials
+increase to \((-\log z)^{2j}\).  The heat step has zero kernel, so
+monotone convergence in the spectral measure gives the supremum
+\(\|L^j f\|_2^2\), possibly infinite.  A smooth function belongs to all
+these domains.  Conversely, on a closed smooth manifold the elliptic
+estimate for \((1+L)^j\) bounds the \(H^{2j}\) norm of a smooth function
+by a constant times its graph norm.  Finite spectral sums of \(f\) are
+Cauchy in these norms for every \(j\).  Sobolev embedding for
+\(2j>a+d/2\) gives a \(C^a\) representative for every \(a\).  They
+agree everywhere by full support.
+\end{proof}
+
+Apply the tests to all letters, with a common \(c_j\) obtained by taking
+the maximum.  The continuous representatives automatically satisfy the
+simplex conditions everywhere.  In \eqref{atlas:continuity} the indices
+of the finite comparisons from Lemma~\ref{atlas:prediction} can be
+enumerated jointly with \(k\).
+
+\begin{example}
+On the unit circle the binary likelihood
+\(f(\theta)=\mathbf1_{\{\sin\theta>0\}}\) has two graph support values
+over \(0\).  Its table has no continuous realization in any dimension.
+Yet \(f_l=(1+\tanh(l\sin\theta))/2\) gives smooth tables on the same
+circle converging to it entrywise.  For each fixed word, the finite
+product converges almost surely under the stationary hidden law, and is
+bounded by one.  Thus even on fixed geometry the continuous class is
+not closed.  Uniformity of the witnesses in
+\eqref{atlas:continuity} matters.
+\end{example}
+
+\section{Forcing a manifold and its volume}
+
+Take \(p=d(3d+11)/2\), the compact dimension bound in Nash's smooth
+isometric embedding theorem \cite{geoNash}. This ambient dimension
+only counts coordinates for the witness. The dimension being tested
+will be the rank of a projection. Fix a positive integer \(q\) and write
+\[
+   C=[-q,q]^p,\qquad C_0=[-q/2,q/2]^p .
+\]
+The unknowns for the geometry are a probability \(\mu\) on \(C_0\) and
+a map \(r:C\to\mathbb R^p\) smooth in the interior with all derivatives
+continuous up to the boundary.  Put \(S=\operatorname{supp}\mu\) and
+\(P=Dr\).  Require
+\begin{align}
+  r(x)&=x,\qquad P=P^\top=P^2,\qquad
+                    \operatorname{tr}P=d \quad\text{on }S,
+                    \label{atlas:jet}\\
+  \int\operatorname{tr}\big(P D(PV)\big)\,d\mu&=0,
+                    \label{atlas:div}\\
+  \int h^2\,d\mu-\left(\int h\,d\mu\right)^2
+       &\le q\int |P\nabla h|^2\,d\mu .
+                    \label{atlas:poincare}
+\end{align}
+The tests use all rational polynomial vector fields \(V\) and scalar
+polynomials \(h\) on the ambient space.  The derivative in
+\eqref{atlas:div} acts on the whole field \(PV\).  We prescribe no
+values of \(r\) off the support.
+
+We will use simultaneous polynomial approximation through any fixed
+derivative order \(a\) on a cube for functions with continuous
+derivatives through that order.  To see this, rescale to the unit cube
+and take the tensor Bernstein polynomial with degree \(N\) per
+coordinate.  Its derivative of multi-order \(\beta\), \(|\beta|\le a\),
+averages the corresponding forward differences of mesh \(1/N\)
+multiplied by \(\prod_j N(N-1)\cdots(N-\beta_j+1)\), with binomial
+degrees \(N-\beta_j\).  By repeated integration, the differences
+multiplied by \(N^{|\beta|}\) are averages of \(\partial^\beta h\)
+within \(|\beta|/N\) of each sample point.  The remaining factorial
+ratios tend to one.  Uniform continuity and the binomial variance bound
+give uniform convergence of each derivative.  Rounding coefficients
+after fixing a polynomial gives rational approximation as well.
+
+\begin{lemma}[Support and volume]\label{atlas:support}
+Equations \eqref{atlas:jet}--\eqref{atlas:poincare} force \(S\) to be a
+compact connected embedded smooth \(d\)-manifold without boundary,
+\(P|_S\) its orthogonal tangent projection, and \(\mu\) its normalized
+induced volume.  Conversely every closed connected smooth Riemannian
+\(d\)-manifold occurs in this way for some \(q\).
+\end{lemma}
+
+\begin{proof}
+For a constant vector \(v\), put \(X=Pv\) and
+\(a=\operatorname{tr}(P DX)\).  Substituting \(V=hv\) in
+\eqref{atlas:div} gives
+\[
+    \int (X\cdot\nabla h+a h)\,d\mu=0 .
+\]
+Here \(PX=X\) on \(S\), and the identity extends to \(C^1\) functions
+by the approximation just proved.  If \(z\in\mathbb R^p\) has a unique
+nearest point \(x\in S\), take \(h(y)=\exp(-t|y-z|^2)\) and divide by
+\(2t\int h\,d\mu\).  The normalized weights converge weakly to
+\(\delta_x\) as \(t\to\infty\).  Indeed, outside any neighborhood
+there is a positive gap in squared distance, while a smaller
+neighborhood of \(x\) within half that gap has positive mass.  The
+term involving \(a\) tends to zero.  Varying \(v\) gives
+\[
+                         P(x)(z-x)=0 .
+\]
+This holds for \emph{every} nearest point.  For a tie and \(z\ne x\),
+each strict intermediate point on \([x,z]\) has \(x\) as unique nearest
+point by equality in the triangle inequality.
+
+At \(x\in S\), the derivative of \(r-\mathrm{id}\) has rank \(p-d\).
+Choose \(p-d\) independent component equations.  Locally their common
+zero set is a smooth \(d\)-dimensional patch containing the support.
+At each nearby support point the range of \(P\) lies in the patch
+tangent space and the dimensions agree.  If points \(z_l\) of the
+patch outside \(S\) tended to \(x\), their nearest points \(x_l\in S\)
+would also tend to \(x\).  The nonzero chords \(z_l-x_l\) would be
+normal to the patch at \(x_l\).  In a local \(C^1\) graph the normal
+component of such a chord is \(o(|z_l-x_l|)\) by uniform continuity
+of the derivative on a smaller patch.  This contradiction proves that
+the support contains the entire patch near \(x\).
+
+For any smooth tangent field \(Y\) on \(S\), extend it smoothly to
+the ambient cube using a tube and cutoff.  Projecting the extension
+leaves its values on \(S\) unchanged.  The trace in
+\eqref{atlas:div} sums its tangential derivatives against an
+orthonormal tangent basis, giving \(\operatorname{div}_S Y\).
+Thus all intrinsic divergences have zero integral.  In a chart with
+volume density \(w\), take the field whose only nonzero coordinate
+is \(Y^j=\varphi/w\), for smooth \(\varphi\) compactly supported in
+the chart.  Then \(\int(\partial_j\varphi)/w\,d\mu=0\) for every
+\(j\).  A distribution with all first derivatives zero is constant
+on a connected chart, so \(\mu\) is a constant multiple of induced
+volume on each component.  Full support gives positive constants.
+The components are open, hence finite in number by compactness.
+A function with distinct constant values on two components would
+have zero tangent gradient and positive variance.  Extending it and
+approximating in \(C^1\) contradicts \eqref{atlas:poincare}.  This
+proves connectedness and fixes the normalization.
+
+Conversely, Nash's theorem embeds any such compact smooth Riemannian
+manifold isometrically and smoothly in \(\mathbb R^p\).  On a small
+tube use nearest-point projection, whose differential along the
+manifold is orthogonal tangent projection.  Multiply by a smooth
+cutoff equal to one near the manifold and extend by zero.  Choose
+\(q\) to contain the image in \(C_0\) and to dominate the reciprocal
+of the first positive Laplace eigenvalue.  Integration of divergence
+and the spectral gap give \eqref{atlas:div} and
+\eqref{atlas:poincare}.
+\end{proof}
+
+The rank equation by itself allows a proper closed subset of a smooth
+patch.  For instance, restrict the usual projection of a tube around a
+circle to the support of arclength on a closed semicircle.  The jet
+conditions still hold.  The divergence of a field tangent to the
+circle now has an endpoint contribution, detected by
+\eqref{atlas:div}.
+
+\section{Heat and multiplication in moments}
+
+We now work on the support from Lemma~\ref{atlas:support}.  A real vector
+\(u\) in the unit ball of \(L^2(\mu)\) is stored by the functional
+\(u[h]=\int u h\,d\mu\) on monomials, extended linearly to polynomials.
+The exact test for such an array is
+\begin{equation}\label{atlas:unit}
+                   |u[h]|^2\le\int h^2\,d\mu
+\end{equation}
+for all rational polynomials \(h\).  Indeed this inequality annihilates
+the nullspace, gives a continuous extension by density, and identifies
+the vector by Hilbert space duality.  The density follows from uniform
+polynomial approximation on the compact support by Stone--Weierstrass
+and density of continuous functions in \(L^2\).
+
+\subsection{The heat step}
+
+For an ambient polynomial \(h\), put
+\[
+    \mathcal L h=-\operatorname{tr}\big(P D(P\nabla h)\big).
+\]
+Its restriction is \(L(h|_S)\), by the tangential gradient and
+divergence formulas.  Write \(A=(1+L)^{-1}\).  For vectors satisfying
+\eqref{atlas:unit},
+\begin{equation}\label{atlas:resolvent}
+     v=Au\quad\Longleftrightarrow\quad
+     v[h+\mathcal Lh]=u[h]\quad\text{for all rational }h .
+\end{equation}
+Indeed polynomial restrictions are a core for \(L\) in its graph norm.
+Smooth functions form a core by the smooth eigenfunction expansion on a
+closed manifold.  They extend smoothly to the cube by tube projection
+and cutoff, and \(C^2\) approximation there gives graph convergence.
+Thus the pairing equality holds on the entire domain and determines
+\(v\) because \(1+L\) maps that domain onto \(L^2(\mu)\).
+
+On \([0,1]\) define \(g(0)=0\) and \(g(z)=\exp(1-1/z)\) for \(z>0\).
+Its derivative is bounded by \(4/e<2\), and \(K=g(A)\).  For each
+\(l\ge1\) fix a rational polynomial \(B_l\) with
+\(\|g-B_l\|_\infty\le2^{-l}\).  Bernstein degree \(2^{2l+2}\) gives
+error at most \(2^{-l-1}\) by variance, leaving the same tolerance
+for rational rounding of the sampled values.  These values can be
+bounded to any rational accuracy by the exponential series.
+Given \(u_0=u\), impose \eqref{atlas:resolvent} for
+\(u_{j+1}=Au_j\).  Then \(y=Ku\) is equivalent to
+\begin{equation}\label{atlas:heat}
+ \left|y[h]-\sum_{j=0}^{\deg B_l}([z^j]B_l)\,u_j[h]\right|^2
+       \le 4^{-l}\int h^2\,d\mu
+\end{equation}
+for all \(l,h\), by the spectral theorem and polynomial density.
+Here and below the test polynomials have rational coefficients.
+
+\subsection{Recovering a product on the diagonal}
+
+Introduce positive measures \(\mu_i\) on \(C_0\) with
+\(\sum_i\mu_i=\mu\) in moments.  Polynomial density gives equality of
+measures and hence \(\mu_i=f_i\mu\) for a measurable probability tuple.
+One difficulty remains.  Separate lists of moments of \(y\) and
+\(f_i\) do not directly give polynomial comparisons for the product
+\(f_i y\).  We can put the two factors at distinct points and use
+regularity of just the heat output to bring the points together.
+
+\begin{lemma}[Diagonal test]\label{atlas:diagonal}
+Let \(y\) be continuous on \(S\), \(v\in L^2(\mu)\), and set
+\[
+  \sigma=(v\mu)\otimes\mu-\mu_i\otimes(y\mu),\qquad
+  \nu=\mu\otimes\mu .
+\]
+For all rational polynomials \(h(x,z)\) and rational \(t>0\) impose
+\begin{equation}\label{atlas:twopoint}
+ \left|\int h^2\,d\sigma\right|
+     \le \frac q2\int h^2\big(t+|x-z|^2/t\big)\,d\nu .
+\end{equation}
+These conditions imply \(v=f_i y\) almost everywhere.  Conversely
+they hold for this product if \(y\) is \(q\)-Lipschitz for the ambient
+Euclidean distance.
+\end{lemma}
+
+\begin{proof}
+Since squares of rational polynomials approximate every nonnegative
+continuous function on \(S\times S\) by approximating its square root,
+\eqref{atlas:twopoint} gives both signed measure inequalities.  Take
+densities with respect to \(\nu\), then the infimum over the countable
+set of \(t\)'s to obtain
+\[
+              |v(x)-f_i(x)y(z)|\le q|x-z|
+                 \quad\text{for }\nu\text{-almost every }(x,z).
+\]
+For almost every \(x\), this holds for a dense set of \(z\) by full
+support.  Continuity at \(z=x\) proves the identity without assigning
+any positive measure to the diagonal.  For the converse, the Lipschitz
+estimate and \(0\le f_i\le1\) imply the displayed inequality, and
+\(2|x-z|\le t+|x-z|^2/t\) gives the tests.
+\end{proof}
+
+There is one such integer \(q\) for all true outputs \(y=Ku\) with
+\(\|u\|_2\le1\) on a given compact embedded manifold.  The smooth
+positive-time heat kernel gives
+\[
+   \|\nabla y\|_\infty
+     \le\sup_{x\in S}
+       \left(\int_S |\nabla_x k_1(x,z)|^2\,d\mu(z)\right)^{1/2}
+     <\infty .
+\]
+Intrinsic distance is bounded by a fixed multiple of chord distance.
+Locally, lift straight segments in a small convex tangent coordinate
+ball to a smooth graph of bounded derivative.  Compactness gives a
+uniform constant for nearby pairs by a finite cover, and for the
+remaining pairs use the finite diameter divided by their positive
+minimum separation.  We may enlarge the \(q\) in the geometric
+construction accordingly.
+
+For each word \(w\) introduce vectors \(v_w,y_w\) and the resolvent
+sequence beginning at \(v_w\), all subject to \eqref{atlas:unit}.
+Require
+\begin{equation}\label{atlas:words}
+ v_\varnothing=\mathbf1,\qquad y_w=Kv_w,\qquad
+ v_{iw}=f_i y_w,\qquad v_{iw}[1]=W(iw).
+\end{equation}
+Use \eqref{atlas:resolvent}--\eqref{atlas:heat} for the heat equality
+and \eqref{atlas:twopoint} with \(v=v_{iw}\), \(y=y_w\) for the
+product.  Every integral in \eqref{atlas:twopoint} now expands into
+products of scalar moments.  In an actual realization the norm bounds
+follow from contraction and the product comparisons hold with the
+common \(q\).  Conversely, \(y_w\) is continuous by heat smoothing,
+so the diagonal test forces the exact multiplication.  Induction
+starting at the empty word gives precisely the stationary probabilities
+of ordinary words.  The last heat step on \(\mathbf1\) has no effect.
+
+\section{The finite polynomial tests}
+
+We complete the proof of Theorem~\ref{atlas:recognition}.  There are
+two distinct approximation indices.  The degree of the polynomial in
+\eqref{atlas:heat} belongs to the exact heat test.  A second index will
+approximate the geometry in that test and in the other identities.
+
+\subsection{Moment coordinates and compact bounds}
+
+Use monomial coordinates \(s_\alpha\) for each measure, where
+\(\alpha\in\mathbb N_0^p\).  Set \(s_0=1\) for \(\mu\), require
+\(0\le s_0\le1\) for each \(\mu_i\), and impose their sum identity
+coordinatewise.  For each list require
+\begin{equation}\label{atlas:bernstein}
+   \int\prod_{j=1}^p u_j^{a_j}(1-u_j)^{b_j}\ge0,\qquad
+   u_j=x_j/q+1/2,\qquad a_j,b_j\in\mathbb N_0 .
+\end{equation}
+The integral here denotes formal evaluation by the list.  These
+conditions suffice for a measure on \(C_0\).  Indeed, after the affine
+change to the unit cube they give positivity on the Bernstein
+approximants of every nonnegative polynomial.  For a fixed polynomial
+the approximants converge coefficientwise in bounded degree.  To see
+this for a power \(u^a\), expand \(J^a\) in falling factorials of
+the binomial sample \(J\) with parameters \(N,u\).
+The expectation of its \(j\)-th falling factorial is
+\(N(N-1)\cdots(N-j+1)u^j\).  After division by \(N^a\) only the term
+of degree \(a\) survives in the limit.  Products give the multivariate
+statement.  The formal functional is therefore positive on all
+nonnegative polynomials, hence bounded by its mass times the uniform
+norm.  Extension to continuous functions and the Riesz representation
+theorem give the claimed measure, uniquely.
+
+For every measure and every vector list impose the compact coordinate
+bounds
+\[
+                   |s_\alpha|\le (1+q)^{|\alpha|}.
+\]
+They hold for the vectors by \eqref{atlas:unit} and support in \(C_0\).
+Require \eqref{atlas:unit} separately for every vector.  The vectors
+of \eqref{atlas:words} and the resolvent vectors are separate lists
+with shared coordinates whenever the same vector occurs again.
+
+\subsection{Polynomial witnesses for the geometry}
+
+At level \(k\ge1\) introduce a vector polynomial \(r_k\) of total degree
+at most \(b(k)\), all monomial coefficients of absolute value at most
+\(b(k)\).  Require
+\begin{equation}\label{atlas:cauchy}
+      \|r_{k+1}-r_k\|_{C^{k+2}(C)}\le2^{-k},
+\end{equation}
+using the maximum over components and partial derivatives through the
+specified order.  These are closed polynomial comparisons quantified
+over a compact cube.  Real quantifier elimination removes the cube
+variables, producing a finite Boolean combination of polynomial tests.
+Equivalently one may keep the comparisons as universally quantified
+polynomial formulas.  Closedness follows directly by intersection over
+evaluation points.
+
+The sequence converges with every fixed derivative, giving a smooth
+map in the interior with derivatives continuous on \(C\), and
+\[
+                   \|r-r_k\|_{C^2(C)}\le 2^{1-k}.
+\]
+Conversely approximate an actual smooth witness in \(C^{k+2}\) to
+error \(2^{-k-2}\) at each level.  Then \eqref{atlas:cauchy} holds
+and some integer sequence bounds the degrees and coefficients.
+
+Turn each scalar support identity in \eqref{atlas:jet} into the
+vanishing integral of the square of its residual.  This is equivalent
+by continuity and full support.  Together with
+\eqref{atlas:div}--\eqref{atlas:poincare} and
+\eqref{atlas:resolvent}, these conditions use derivatives of \(r\)
+only through order two.  All other integrands are polynomials already.
+
+\subsection{Truncation and passage to one witness}
+
+Fix an enumeration of the scalar comparisons above, over all finite
+words, letters, monomials, rational test polynomials and indices.
+Use any fixed ordering by increasing finite code length with ties
+settled lexicographically.  At radius \(R\) include for each \(k\le R\)
+the first \(k\) comparisons with \(r_k\) in place of \(r\).  Retain
+all coordinate bounds on the variables used and all neighboring
+conditions \eqref{atlas:cauchy} with \(k+1\le R\).  Share all repeated
+unknowns, including across levels.
+
+Here is a rational error rule for a fixed scalar expression \(e\)
+tested at level \(k\).  Write a comparison as \(e=0\) or \(e\le0\).
+Allow respectively
+\[
+                |e|\le C_e2^{1-k}\quad\text{or}\quad
+                 e\le C_e2^{1-k}.
+\]
+Set \(C_e=0\) if no geometric approximation occurs.  In particular
+the tolerance in \eqref{atlas:heat} remains part of that exact
+inequality.  Otherwise use the following bounds, independent of \(k\).
+The coefficient bound and degree \(b(1)\) give a rational bound for
+the first polynomial and its derivatives through order two on \(C\)
+by summing absolute monomial bounds.  Add two to cover \(r\) and
+every \(r_k\) by \eqref{atlas:cauchy}.  Give each such entry error
+coefficient one and unchanged entries coefficient zero.  Bound sums
+by adding absolute bounds and error coefficients.  For a product
+of expressions bounded by \(M_1,M_2\) with error coefficients
+\(E_1,E_2\), use \(M_1M_2\) and \(M_1E_2+M_2E_1\).  For integration
+or evaluation against a vector of norm at most one carry over the
+uniform bound and error coefficient of the integrand.  This last
+step follows from Cauchy--Schwarz and mass at most one.  The resulting
+coefficient is \(C_e\).  These estimates prove necessity on true
+witnesses.  They make no assumption that truncated lists already
+define bounded functionals.
+
+All constraints at each radius use finitely many real variables.
+At fixed \(q,b\) the countably many coordinates together lie in a
+product of compact intervals.  Each finite system cuts out a closed
+set there, with unused coordinates free.  The systems are nested.
+Thus feasibility at all radii gives one simultaneous solution by
+compactness.  First apply the exact moment and vector conditions to
+obtain the measures and \(L^2\) vectors.  We can now pass to the
+limit inside their pairings by \(C^2\) convergence of \(r_k\).
+Every fixed expression is tested at arbitrarily large \(k\), with
+the same \(C_e\).  Hence all the exact equations and inequalities
+hold.  In particular one first obtains \eqref{atlas:heat} for
+each fixed \(l\), then lets \(l\) tend to infinity in the spectral
+calculation.  Lemma~\ref{atlas:support} and the recursion
+\eqref{atlas:words} provide an ordinary measurable heat realization.
+Conversely an actual realization supplies a single \(q,b\) and all
+the required bounded lists by the constructions above.  Allowing
+the table itself to vary in the compact product \([0,1]^{\mathcal B^*}\),
+the joint solution set is closed and compact.  Its projection to
+the table is therefore closed.
+
+For the continuous or smooth test use \(c_j=b(j)\) in
+\eqref{atlas:continuity} or \eqref{atlas:smooth-test}.  Increasing
+\(b(j)\) only weakens the comparisons and allows higher degrees and
+larger coefficients.  It can therefore serve both purposes.  For
+each \(j\le R\) include the first \(R\) finite linear comparisons
+in its list.  The closedness and compactness proof persists.
+Theorem~\ref{atlas:modulus} and Proposition~\ref{atlas:smooth}
+give exactly the required representatives.  This proves
+Theorem~\ref{atlas:recognition}.
+
+\section{Several gaps and the dimensions certified by the test}
+
+\begin{corollary}[Recognition on a set of gaps]\label{atlas:gaps}
+Let \(I\subset(0,\infty)\) be nonempty.  Suppose the table gives
+probabilities for all finite lists of gaps in \(I\), continuous in
+the gaps for each list of letters.  Fix any \(\tau\in I\).
+Realizability by ordinary heat in dimension \(d\), with any one of
+the three regularities, is equivalent to the one-tick criterion at
+\(\tau\) together with countably many closed rational linear comparisons
+of finite entries.  Once these pass, every realizing manifold for the
+one-tick table realizes the whole table in the same time units.
+\end{corollary}
+
+\begin{proof}
+Choose a countable dense subset of \(I\) containing \(\tau\).
+For a mixed word on this subset with gaps \(t_j\), use the polynomial
+approximation of \(z^{t_j/\tau}\) from the beginning of the chapter.
+Real exponents present no obstruction.  For \(\alpha,\beta>0\),
+differentiation in the exponent gives
+\[
+  \sup_{0\le z\le1}|z^\alpha-z^\beta|
+       \le\frac{|\alpha-\beta|}{e\min(\alpha,\beta)} .
+\]
+Thus one may first approximate each fixed ratio by a positive rational.
+For each \(k\ge1\) require the mixed entry to agree within \(2^{-k}\)
+with a rational linear combination of one-tick entries whose total
+certified error is at most \(2^{-k}\).  The choices of coefficients
+depend only on the prescribed gaps, the letters and \(k\).  Every heat
+realization passes by spectral calculus.  In a realization of the
+one-tick table the comparisons force equality on the dense subset
+by letting \(k\to\infty\).  Strong continuity of heat and the given
+continuity then extend equality to all lists.  These comparisons test
+the observed probabilities and require no relation between different
+hidden transition matrices in a discrete realization.
+\end{proof}
+
+For a fixed table the feasible positive smooth manifold dimensions
+form an upper interval of integers, possibly empty.  Indeed, taking
+the Riemannian product with a flat circle and lifting each likelihood
+through the projection preserves all words.  The product heat step
+acts as \(K\) on functions constant along the added factor, and
+normalized volume projects to \(m\).  In dimension zero a connected
+closed manifold is one point and gives precisely independent samples
+from a single probability vector.  If continuity or smoothness is
+attainable, imposing that requirement preserves the whole set of
+measurably attainable dimensions, by the table tests above.
+
+Theorem~\ref{question:recognition} combines this test with the
+anchored construction of Chapter~\ref{ch:boxes}. Periodic mixing
+is automatic on the smooth side for every positive schedule.

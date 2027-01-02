@@ -1,0 +1,1146 @@
+\chapter{The real number predicted by an infinite past}\label{ch:histories}
+
+How much of a past can be read from the probability of the next
+sign? For a finite past that probability is a ratio of two word
+probabilities. Taking longer pasts gives a real coordinate with a
+law shared by all exact realizations. We measure distance between
+two forecasts by their absolute difference, so the dimension we
+obtain has no free choice of a symbolic metric.
+
+\section{A number fixed by the observation words}
+
+Use a centered real unit eigenletter $f$ with $K f=rf$ for one
+heat tick $K=K_t$, $0<r<1$.
+Choose $0<\epsilon<\|f\|_\infty^{-1}$. For signs $s_i=\pm1$ define
+\begin{equation}\label{histories:experiment}
+ \nu[s_1\cdots s_k]=2^{-k}\mathbb E_m\prod_{i=1}^k
+                   (1+\epsilon s_i f(X_i)).
+\end{equation}
+The expectation uses stationary heat steps. Expanding the product
+requires at most one letter at a time, so the table determines
+these numbers on both sides of any exact comparison, even a directed
+one. The heat representation gives a stationary full-support law,
+invariant under reversal. A direct coin implementation at hidden
+sites with corresponding mark $g$ also requires $|\epsilon g|\le1$ there. This extra requirement
+does not enter the definition from words.
+
+Write $\Sigma=\{-1,1\}^{\mathbb N_0}$ and put the most recent sign
+first in $z\in\Sigma$. Write $[w]$ for a cylinder, $\bar w$ for reversal,
+$\sigma$ for deletion of the first sign. The forecast $Y(z)$ is the
+conditional next-plus probability, first computed as ratios of the
+finite words. Work in the closed reached space of this single experiment,
+invariant under $K$ and multiplication by $f$. Decompose it as
+\[
+       \mathbb R1\oplus\mathbb R f\oplus H,\qquad
+       T=K|_H,\qquad \|T\|<r .
+\]
+We assume the strict inequality, meaning that $f$ spans the
+slowest nonconstant mode in this reached space. With $f=\sqrt2\cos x_1$ on the square
+$2\pi$-torus in \emph{any} positive dimension this space is the
+one-coordinate cosine series, $r=e^{-t}$ and $\|T\|=r^4$.
+
+This restriction matters even on the four-torus of
+Chapter~\ref{ch:alphabet}. Its full first band has eight real
+directions at eigenvalue $r$. Retain just $\sqrt2\cos x_1$ and the
+other seven disappear from the reached space. All words below
+then agree with the circle experiment, since heat and multiplication
+preserve the one-coordinate subspace and integration over the other
+factors gives one. Even the change of geodesic entropy in
+Example~\ref{flow:hidden} leaves this forecast unchanged.
+
+\begin{theorem}[The forecast as a real dynamical coordinate]\label{histories:cantor}
+Fix $r$ and take $\epsilon>0$ sufficiently small. If $r\le1/2$, the
+support of $Y_*\nu$ is a Cantor set. One exact probability determines
+the whole past. Deleting its newest sign is conjugate on this set to
+the full binary shift, with topological entropy $\log2$. It expands
+distances locally. Updating with a specified sign contracts them.
+
+For $r>1/2$ the support is an interval and distinct pasts can coincide.
+At $r=1/2$ the first gap on the probability line has length
+$\epsilon^4+O(\epsilon^6)$. All these statements use ordinary distance
+on the probability line.
+\end{theorem}
+\begin{proof}
+The forecast density before an observation is $1+\epsilon v$ with
+$v$ centered. Put $A=\langle f,v\rangle$, $B=v-Af$,
+$m_3=\int f^3\,dm$, $d_0=f^2-1-m_3 f$ and let $Q$ project onto $H$.
+Multiplication by the likelihood, normalization and heat evolution
+give the new coordinates under sign $s$ as
+\begin{align}
+ A(F_sv)&=\frac{r[A+s+s\epsilon(m_3 A+\langle d_0,B\rangle)]}
+                           {1+s\epsilon^2 A}, \notag\\
+ B(F_sv)&=\frac{T[B+s\epsilon(d_0 A+Q(fB))]}{1+s\epsilon^2 A}.
+ \label{histories:filter}
+\end{align}
+On a centered ball of radius strictly larger than $r/(1-r)$ these
+maps contract with a strict inward margin at zero strength. Bounded
+multiplication gives uniform $C^2$ perturbations of size $O(\epsilon)$.
+Consequently
+\[
+ v(z)=\lim_{k\to\infty}F_{z_0}\cdots F_{z_{k-1}}0,\qquad
+ Y(z)=\tfrac12(1+\epsilon^2 A(v(z)))
+\]
+are continuous uniform limits. The second limit is a version of the
+conditional probability by the upward martingale convergence
+theorem~\cite{foreWilliams}. Its image is the
+support because every cylinder has positive probability. Uniformly,
+\[
+ A(v(z))=\sum_{j\ge0} r^{j+1}z_j+O(\epsilon),
+ \qquad \|B(v(z))\|=O(\epsilon).
+\]
+
+For sufficiently large fixed $C$, the cone
+$\|\Delta B\|\le C\epsilon\Delta A$ with $\Delta A>0$
+is preserved by common branches. The derivative blocks in
+\eqref{histories:filter} are $r+O(\epsilon), O(\epsilon),O(\epsilon),
+T+O(\epsilon)$, respectively. Integrate on segments and use
+$\|T\|<r$. The first coordinate changes by a factor $r+O(\epsilon)$.
+Changing one sign from minus to plus with fixed tail gives an initial
+first difference $2r+O(\epsilon)$ and transverse difference $O(\epsilon)$.
+Summing changes and taking limits proves the closed cone bound for
+coordinatewise ordered pairs. Thus every prefix has its extrema
+at constant tails.
+
+Put $v_s=v(s^\infty)$ and $a_s=A(v_s)$. The difference between the
+two inner endpoints $F_+v_-$ and $F_-v_+$ in first coordinate is
+$2r(1-2r)/(1-r)+O(\epsilon)$. For $r<1/2$ their oriented difference
+is in the cone. Every other sibling difference adds two ordered
+differences. For $r>1/2$ the reversed endpoint difference is in the
+cone, so all sibling hulls overlap after every common prefix.
+Shrinking nested hulls then realize every point of each interval,
+including points with two addresses.
+
+For $r=1/2$ use the fixed point equation in the exact identity
+\[
+ F_s v_{-s}=\frac{(2K-I+s\epsilon^2 a_{-s} I)v_{-s}}
+                   {1+s\epsilon^2 a_{-s}} .
+\]
+Its first coordinate is $s\epsilon^2a_{-s}^2/(1+s\epsilon^2 a_{-s})$,
+where $a_s=s+O(\epsilon)$. The first difference is
+$2\epsilon^2+O(\epsilon^4)$, since the fixed points are analytic by
+contraction and simultaneous sign and strength reversal makes this
+difference even. Both fixed points have transverse component
+$\epsilon (I-T)^{-1}T d_0+O(\epsilon^2)$, so the transverse difference
+between inner endpoints is $O(\epsilon^2)$. The larger fixed cone
+$\|\Delta B\|\le C_0\Delta A$ containing this difference is invariant
+for small strength by the same derivative argument. The first
+difference still has factor $r+O(\epsilon)$ at every step. Multiplying
+the initial gap by $\epsilon^2/2$ gives the probability gap.
+
+Strict separation proves injectivity and hence the homeomorphism by
+compactness. The factors just proved are strictly between zero and one,
+also on the larger cone. This proves the two dynamical assertions.
+\end{proof}
+
+The unobserved site process does not have to be reconstructed for
+this experiment. The binary readout is a choice. Once chosen, the
+scalar system follows just from \eqref{histories:experiment}. At
+$\epsilon=0$ the same independent sign mechanism has the single
+forecast $1/2$.
+
+\section{The two dimensions of a separated forecast}
+
+Two rates govern the geometry. Cylinder probabilities determine how
+often a sample enters an interval, while cylinder widths determine
+its length. We recall the Ruelle--Perron--Frobenius theorem on the
+full shift over a finite alphabet~\cite[Ch.~1]{foreBowen}.
+For a real potential $V$ with exponentially decaying
+variations, its pressure $\mathcal P(V)$ is the logarithmic growth
+rate of $\sum_{|w|=l}\exp(\sup_{[w]}S_lV)$,
+$S_lV=\sum_{j<l}V\circ\sigma^j$. The transfer operator
+$u\mapsto\sum_s e^{V(sz)}u(sz)$ on the corresponding H\"older space
+has a simple positive leading eigenvalue $e^{\mathcal P(V)}$ with a
+spectral gap. The unique equilibrium measure is mixing and has
+cylinder weights comparable to $\exp(S_lV-l\mathcal P(V))$.
+In particular, for every invariant probability $\omega$,
+\[
+       h_\omega+\int V\,d\omega\le\mathcal P(V),
+\]
+with equality precisely at the equilibrium law
+\cite{foreBowen,foreWalters}. Pressure is analytic on this space.
+Its derivative in a real direction $F$ is the equilibrium average
+of $F$, and the second derivative is
+$\lim_{l\to\infty}l^{-1}\operatorname{Var}(S_lF)$ under that
+same law~\cite[Props.~4.8, 4.10 and 4.11]{forePP}. The spectral
+gap explains these identities. Under the equilibrium law of $V$,
+the logarithm of the exponential moment of $S_lF$ at $u$ equals
+$l[\mathcal P(V+uF)-\mathcal P(V)]$ up to a locally bounded
+analytic remainder near zero. Differentiate and divide by $l$.
+
+\begin{theorem}[A strict gap between law and support]\label{histories:dim}
+For fixed $r\le1/2$, put $\ell=-\log r$, $\alpha=\log2/\ell$,
+$c_j=\langle d_0,(T/r)^j d_0\rangle$. At sufficiently small
+positive strengths the support dimension $s$ and the almost sure
+local dimension $s_\nu$ of the law satisfy $0<s_\nu<s<1$. In fact
+\begin{align*}
+ s&=\alpha+\frac{\alpha}{\ell}
+     \left(-1+\frac{\alpha-1}{2}m_3^2\right)\epsilon^2+O(\epsilon^4),\\
+ s_\nu&=\alpha-\frac{\alpha}{\ell}(1+m_3^2/2)\epsilon^2+O(\epsilon^4).
+\end{align*}
+When $m_3=0$ the leading difference is
+\[
+ s-s_\nu=\frac{\epsilon^4}{2\ell}
+    \sum_{j\ge1}\big(\alpha c_j-(1+2\alpha)r^j\big)^2+O(\epsilon^6).
+\]
+\end{theorem}
+\begin{proof}
+Write $DF_s(v)(1,u)=J_s(v,u)(1,\mathcal L_s(v,u))$ in the splitting
+of \eqref{histories:filter}, using the sign as subscript. The slope
+map at zero strength is $Tu/r$. Hence on the fixed slope ball from
+the cone proof it contracts in $u$ with some factor $\theta<1$.
+Iteration on the orbit from the remote past gives a unique invariant
+slope $u(z)=\mathcal L_{z_0}(v(\sigma z),u(\sigma z))$ of norm
+$O(\epsilon)$. Put
+\[
+ \phi(z)=\log J_{z_0}(v(\sigma z),u(\sigma z)),\qquad
+ \psi(z)=\log\frac{1+z_0\epsilon^2 A(v(\sigma z))}{2}.
+\]
+These are analytic in strength in a fixed H\"older norm. Indeed the
+maps extend with their strict margins to small complex strength,
+using bilinear extension of coefficient functionals. Agreement on
+$j$ signs changes the state and slope by at most
+$C(j+1)\max(\kappa,\theta)^j$, where $\kappa<1$ bounds state
+contraction. Cauchy's formula gives analyticity in a slightly weaker
+exponential variation norm.
+
+For first disagreement after $j$ common signs,
+\[
+                  |Y(z)-Y(z')|\asymp_\epsilon e^{S_j\phi(z)}.
+\]
+The initial separation has a positive lower bound at fixed strength.
+In each subsequent step use the derivative averaged on the joining
+segment. After $i$ such steps its discrepancy from the endpoint
+derivative is $O(\kappa^i)$, so slope errors obey
+$e_{i+1}\le\theta e_i+C\kappa^i$. Their sum, hence the total log
+factor error, is bounded independently of $j$. The cylinder mass is
+comparable to $e^{S_j\psi(z)}$ by conditioning on the older tail and
+summing variations. Thus $\mathcal P(\psi)=0$ and $\nu$ is its
+equilibrium measure. Define
+\[
+       h=-\int\psi\,d\nu,\qquad \chi=-\int\phi\,d\nu.
+\]
+The conditional chain rule gives the entropy rate in the form
+\[
+                 h=\int H_{\rm bin}(y)\,d(Y_*\nu)(y).
+\]
+This is the prediction principle in Blackwell's entropy formula
+for functions of finite-state Markov chains~\cite{foreBlackwell}.
+Here the hidden heat state can be continuous. Only the distribution
+of its next-sign probability enters the integral.
+
+At the root $\mathcal P(s\phi)=0$, the equilibrium measure of $s\phi$
+assigns each cylinder mass comparable to its diameter to power $s$.
+Balls around a coded point are sandwiched between cylinders on its
+path differing by boundedly many signs, by the first-disagreement
+estimate and $\sup\phi<0$. This proves the support formula and,
+applying Birkhoff's ergodic theorem~\cite{foreWalters} to $\nu$,
+exact dimensionality with
+$s_\nu=h/\chi$.
+
+For the expansions, differentiation gives
+\[
+ J_s(v,u)=\frac{r[1+s\epsilon(m_3+\langle d_0,u\rangle)]
+                   -s\epsilon^2 A(F_sv)}{1+s\epsilon^2 A(v)} .
+\]
+The linear term of $u(\sigma z)$ is
+$\epsilon\sum_{j\ge1}(T/r)^j d_0 z_j$ by its recurrence. Hence
+\begin{align}
+ \phi&=\log r+m_3\epsilon z_0+
+ \epsilon^2\left[-1-m_3^2/2+\sum_{j\ge1}(c_j-2r^j)z_0z_j\right]
+ +O(\epsilon^3),\notag\\
+ \psi&=-\log2+\epsilon^2\sum_{j\ge1}r^jz_0z_j+O(\epsilon^3).
+ \label{histories:potential}
+\end{align}
+All scalar pressure and expectation formulas are even by reversing
+signs and strength. The fair sign law at zero strength has asymptotic
+variance $m_3^2$ for $m_3 z_0$. Taylor expansion of the pressure root
+now gives the first formula. The marginal sign is unbiased,
+$\chi=\ell+(1+m_3^2/2)\epsilon^2+O(\epsilon^4)$ and expansion of
+binary conditional entropy gives
+$h=\log2-r^2\epsilon^4/(2(1-r^2))+O(\epsilon^6)$.
+This proves the second formula. If $m_3=0$, expand pressure at
+$\psi$ in direction $s\phi-\psi$. The linear term is
+$-\chi(s-s_\nu)$, and the quadratic term to order four is half the
+fair-sign asymptotic variance of the pair series in the statement.
+Distinct ordered sign pairs of positive lag are uncorrelated,
+giving the displayed sum.
+
+If that sum vanished, the first three moments would imply
+$\langle d_0,(T/r)(T/r-rI)^2d_0\rangle=0$.
+Positivity and injectivity give $Td_0=r^2d_0$. Thus
+$L(f^2)=2\lambda(f^2-1)$ for $Lf=\lambda f$.
+The product rule would force $|\nabla f|^2=\lambda>0$ at a maximum,
+which is impossible. This proves strictness, including $r=1/2$.
+\end{proof}
+
+All the coefficients used here can be found from short moments.
+The three-letter unit-gap moment gives $r^2m_3$ and the four-letter
+moment with gaps $1,j,1$ gives $r^2(1+m_3^2 r^j+r^j c_j)$.
+For the torus cosine, $c_j=r^{3j}/2$. The dimension gap concerns
+the support and a smallest-dimension set of full forecast measure.
+It supplies no dimension of a site placement.
+
+\section{The cosine experiment in every observation chart}
+
+From here on take $e_0=1$, $e_j=\sqrt2\cos(jx_1)$
+for $j\ge1$, $f=e_1$, $Ke_j=r^{j^2}e_j$. Work near $r=1/2$ at
+weak positive strength. The constants of comparisons may depend on
+the fixed strength unless stated to be absolute. An auxiliary chart
+describes the same prediction after specifying a finite prefix and
+rescaling its range to $[0,1]$. Infinite charts are uniform limits.
+Including every chart allows repeated use of estimates at random
+prefixes.
+
+Use the symmetric operators and their exterior powers
+\[
+ M_s=K^{1/2}(I+s\epsilon M_f)K^{1/2},\qquad
+ M_w=M_{w_0}\cdots M_{w_{l-1}},\qquad
+ E_i=e_0\wedge\cdots\wedge e_{i-1}.
+\]
+Here $M_s$ is local notation for the symmetric letter, $s=\pm1$.
+For $i=1,2,3$ put
+\[
+ N_i(w)=\langle E_i,(\wedge^i M_w)E_i\rangle,\qquad
+ V_i(w)=(\wedge^i M_w)E_i/N_i(w).
+\]
+We use the following word scales in place of the state
+coordinates of \eqref{histories:filter},
+\[
+ A(w)=\frac{N_2(w)}{N_1(w)^2},\qquad
+ D(w)=\frac{N_1(w)N_3(w)}{N_2(w)^2},\qquad
+ B(w)=A(w)D(w).
+\]
+Empty products are identities. Define $u_p,a_p,b_p$ by
+\[
+ V_1(p)=e_0+u_p,\qquad V_2(p)=(e_0+a_p)\wedge(e_1+b_p),\qquad
+ a_p,b_p\perp e_0,e_1 .
+\]
+Here $u_p\perp e_0$, $h_p=e_1+b_p$ and $u_{p,\ge2}=a_p+u_{p,1}b_p$
+since the line lies in the plane. Write $Z_p=V_2(p)-E_2$ and
+$J=e_0\wedge e_2$. For states $u$ in a ball $\|u\|\le C\epsilon$ put
+\[
+ Q_p(u)=\frac{\langle h_p,u\rangle}{1+\langle u_p,u\rangle},
+ \qquad
+ G_p(u)=\frac{\langle h_p,u\rangle}{1+\langle a_p,u\rangle}.
+\]
+Use $G_p(x)$ also for $G_p(u_x)$, and similarly for other state
+functions. Define
+\[
+ B_p=Q_p(+^\infty)-Q_p(-^\infty),\qquad
+ T_p(x)=\frac{Q_p(x)-Q_p(-^\infty)}{B_p}.
+\]
+The scalar $B_p$ is an endpoint span, distinct from the word scale
+$B(w)$. The relation $G_p=Q_p/(1-u_{p,1}Q_p)$ is a uniformly
+bi-Lipschitz coordinate change at fixed strength.
+
+\begin{lemma}[Restriction and distortion]\label{histories:charts}
+The formulas define charts for all finite and infinite $p$, with
+$B_p\asymp\epsilon$. The empty chart is the affine normalization of
+$Y$. For every $w$ the extrema of $T_p(wx)$ occur at constant tails,
+and, writing $a_w(p)$ for the left endpoint and $W_w(p)$ for the width,
+\begin{align}
+ T_p(wx)&=a_w(p)+W_w(p)T_{\bar w p}(x),\qquad W_w(p)\asymp A(w),
+ \label{histories:affine}\\
+ \nu[w]&=2^{-|w|}N_1(w),\qquad
+ \nu_p[w]=\nu[w]\langle V_1(p),V_1(w)\rangle ,
+ \label{histories:conditional}\\
+ \nu_p(dx)&=\langle V_1(p),V_1(x)\rangle\,\nu(dx).
+ \notag
+\end{align}
+The law $\nu_p$ is conditional on preceding signs in reversed order
+$p$. It is uniformly comparable to $\nu$. Ratios on appending a sign
+for $\nu[w],\nu_p[w],W_w(p),A(w)$ are in $[.49,.51]$. For every
+$\eta>0$ they lie in $[2^{-1-\eta},2^{-1+\eta}]$ after shrinking the
+parameter neighborhood. Ratios for $D(w)$ are in $[.11,.14]$.
+All three word scales are unchanged by reversal and multiplicative
+up to uniform constant factors.
+
+For two distinct chart histories with $j$ common initial signs,
+allowing termination, one has
+\begin{equation}\label{histories:cone}
+ Z_p-Z_q=t(J+O(\epsilon)),\qquad
+ t=b_{p,2}-b_{q,2},\qquad |t|\ge c\epsilon(.11)^j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The normalized action of each exterior letter on the slice with
+leading coordinate one fixes $E_i$ at $\epsilon=0$ and contracts
+there by $r^{2i-1}$ in transverse norm. The operator perturbation is
+$O(\epsilon)$, so on balls of radius $C\epsilon$ about $E_i$, first
+choosing $C$ large, the maps preserve the balls and contract by at
+most $.51,.14,.04$ respectively. This proves the asserted limits and
+the plane representation by row elimination. Symmetry gives
+\begin{equation}\label{histories:cut}
+ N_i(uv)=N_i(u)N_i(v)\langle V_i(\bar u),V_i(v)\rangle .
+\end{equation}
+The inner product is $1+O(\epsilon^2)$. This proves the scale bounds
+and, by inserting the two half heat steps into
+\eqref{histories:experiment}, the probability and conditional formulas.
+The last line follows by uniform convergence of the cylinder likelihoods.
+
+The predicted density is $K^{1/2}V_1(x)$, hence
+$Y(x)=(1+\epsilon\sqrt r\,u_{x,1})/2$. For a finite chart $p$ the
+measurement rows after the word $\bar p$ are $M_p e_0,M_p e_1$.
+Eliminating the constant in the second gives a positive multiple of
+$h_p$. Repeating the operation after $w$ gives
+\begin{equation}\label{histories:width}
+ W_w(p)= A(w)
+ \frac{\langle V_2(p),V_2(w)\rangle}
+      {\langle V_1(p),V_1(w)\rangle^2}\,\frac{B_{\bar w p}}{B_p}.
+\end{equation}
+Indeed the coefficient of the resulting quotient is the leading
+two-row determinant divided by the squared constant row entry.
+Coordinatewise order in the filter proof gives the endpoints at all
+finite prefixes, independently of sibling overlap. Passage to the
+limit proves the same for infinite charts. The leading terms, with
+absent digits replaced by zeros, are
+\begin{align}
+ u_{p,1}&=\epsilon\sqrt r\sum_{j\ge0}r^j p_j+O(\epsilon^2),
+ \notag\\
+ Z_p&=\epsilon\,\frac{r^{3/2}}{\sqrt2}
+       \sum_{j\ge0}r^{3j}p_j J+O(\epsilon^2).
+ \label{histories:linear}
+\end{align}
+These follow by iterating the linearized recursions. Multiplication
+by $f$ joins adjacent modes with entries $1$ for $0,1$ and
+$1/\sqrt2$ thereafter. In particular
+$B_p=2\epsilon\sqrt r/(1-r)+O(\epsilon^2)$ uniformly, proving the
+width claims. At a split, including termination, the second series
+has leading difference bounded below in magnitude since $r^3<1/2$.
+Its error transverse to $J$ is $O(\epsilon^2)$. The derivative of
+the normalized plane action at zero strength has factor $r^3$ along
+$J$ and norm at most $r^4$ on the rest. As in the filter cone, the
+slope bound $C\epsilon$ persists on integrating the derivatives
+along segments, with oriented leading factor at least $.11$.
+This proves \eqref{histories:cone}.
+\end{proof}
+
+\section{The critical experiment}
+
+The threshold $r=1/2$ in Theorem~\ref{histories:cantor} concerns
+fixed $r$ as the strength becomes small. The next threshold compares
+the two rates at the chosen positive strength. At $h=\chi$, a
+typical prefix of length $l$ has mass and width of the same
+exponential order. Their ratio can still fluctuate enough to
+distinguish the projected law from length measure.
+
+We may now use the following representatives of the log likelihood
+and contraction potentials,
+\[
+ \varphi_i(x)=\log\langle E_i,(\wedge^i M_{x_0}) V_i(\sigma x)\rangle,
+ \qquad \psi=\varphi_1-\log2,\qquad \phi=\varphi_2-2\varphi_1 .
+\]
+Indeed \eqref{histories:cut} gives, for $w=x|_l$,
+\begin{equation}\label{histories:gibbs}
+  \log\nu[w]=S_l\psi(x)+O(1),\qquad
+  \log W_w(p)=S_l\phi(x)+O(1)
+\end{equation}
+uniformly in $p$. Keep $h=-\int\psi\,d\nu$, $\chi=-\int\phi\,d\nu$
+and write $U=\psi-\phi$. The stationary average of $U$ is $\chi-h$.
+
+\begin{theorem}[Critical geometry]\label{histories:cosine}
+There is a unique analytic curve near $(\epsilon,r)=(0,1/2)$ on
+which $h=\chi$, with
+\[
+ r=\tfrac12+\tfrac12\epsilon^2+O(\epsilon^4),\qquad
+ v^2=\lim_{l\to\infty}l^{-1}\operatorname{Var}_\nu S_l U
+      =\left(3-\tfrac15+\tfrac1{252}\right)\epsilon^4+O(\epsilon^6).
+\]
+At all sufficiently small positive strengths on this curve every
+$T_p$ maps onto $[0,1]$. Every open subinterval contains collisions.
+For the leading two eigenvalues $\kappa_0>\kappa_1$ of $M_+$,
+\[
+                 0<d_*=\frac{\log(\kappa_0/2)}
+                                 {\log(\kappa_1/\kappa_0)}<1.
+\]
+\end{theorem}
+\begin{proof}
+Analyticity in the H\"older norm follows as in
+Theorem~\ref{histories:dim}. The entries $r^{j^2}$ vary analytically
+in operator norm on a complex neighborhood of $1/2$. Parity makes
+the following expansions even. From \eqref{histories:linear}, using
+$N_2(s)=r(1-\epsilon^2)$, we have
+\begin{align}
+ \varphi_1(x)&=\epsilon^2\sum_{j\ge1}r^j x_0x_j+O(\epsilon^4),
+ \notag\\
+ \varphi_2(x)&=\log r+\epsilon^2\left[-1+
+              \tfrac12\sum_{j\ge1}r^{3j}x_0x_j\right]+O(\epsilon^4).
+ \label{histories:lag}
+\end{align}
+Analytic equilibrium averages give
+$\chi-h=-\log(2r)+\epsilon^2+O(\epsilon^4)$, proving the curve
+statement. The variance follows from the pressure Hessian at
+$\psi$, since its leading coefficient is
+$\sum_{j\ge1}(3\cdot2^{-j}-2^{-3j}/2)^2$ by pair orthogonality.
+At a constant sequence the potential values are
+$\log(\kappa_0/2)$ and $\log(\kappa_1/\kappa_0)$ for $\psi,\phi$,
+by the exterior fixed points and the simple eigenvalues at zero
+strength. There $U$ is positive by \eqref{histories:lag} on the
+curve, proving the assertion about $d_*$.
+
+To prove overlap we compare the variation of the signed gap
+$g_p=1-W_+(p)-W_-(p)$ with its pressure effect. Let $u=u_{+^\infty}$,
+$\kappa=\kappa_0=1+\epsilon\sqrt r\,u_1$ and
+$\Delta=u_{+-^\infty}-u_{-+^\infty}$. The identity
+$M_-(e_0+u)=(2K-\kappa I)(e_0+u)$ and parity show
+\[
+ \Delta_j=\frac{2(\kappa-2r^{j^2})u_j}{2-\kappa}\quad(j\ {\rm odd}),
+ \qquad \Delta_j=0\quad(j\ {\rm even}).
+\]
+The tridiagonal recurrence gives $u_1=\epsilon\sqrt r/(1-r)+O(\epsilon^3)$,
+$u_j=\epsilon r^{(j^2+(j-1)^2)/2}u_{j-1}/(\sqrt2(1-r^{j^2}))
++O(\epsilon^{j+2})$ for $j=2,3$. In general the order-$m$ Taylor
+coefficient has no modes above $m$, by induction on the recurrence.
+Consequently $\Delta_1=O(\epsilon^5)$,
+$\Delta_3=c(r)\epsilon^3+O(\epsilon^5)$, and
+$\|\Delta_{\ge4}\|=O(\epsilon^5)$, where
+\[
+ c(r)=\frac{(1-2r^9)r^{9}\sqrt r}
+               {(1-r)(1-r^4)(1-r^9)},\qquad
+                         0<c(1/2)<1/100.
+\]
+
+Likewise $\|u_{p,\ge j}\|=O(\epsilon^j)$ for fixed $j$ uniformly
+in $p$. The third entry of the plane slope has recursion
+\[
+ b_{sp,3}=r^8 b_{p,3}+
+             s\epsilon r^{11/2} b_{p,2}/\sqrt2+O(\epsilon^3).
+\]
+This follows by applying $M_s$ to $h_p$, subtracting its constant
+multiple of $V_1(sp)$ and normalizing at mode one.
+Thus \eqref{histories:linear} gives $|b_{p,3}|\le\epsilon^2/50$
+after shrinking the neighborhood. Subtracting the endpoint quotients
+now gives
+\[
+ g_p=
+ \frac{\Delta_1+b_{p,3}\Delta_3}{2\epsilon\sqrt r/(1-r)}
+       +O(\epsilon^6).
+\]
+Indeed their denominator difference is $O(\epsilon^6)$, and each
+denominator and the relative endpoint span differ from their leading
+values by $O(\epsilon^2)$. Hence $\sup g_p-\inf g_p<.001\epsilon^4$.
+
+On the other hand $\mathcal P(\phi)=\mathcal P(\psi-U)
+=v^2/2+O(\epsilon^6)$, by critical centering and
+$\|U\|_{\text{H\"older}}=O(\epsilon^2)$ in a fixed exponential
+variation norm. By summing widths over all descendants and using
+\eqref{histories:gibbs}, this pressure lies between the infimum and
+supremum of $\log(1-g_p)$. Thus $g_p<0$ uniformly. Every child pair
+covers its parent interval with overlap, and the widths tend uniformly
+to zero. Nested selection gives surjectivity and a collision inside
+every cylinder interval, hence in every open subinterval.
+\end{proof}
+
+From now on use this critical curve, always at fixed positive strength.
+A separation between support, local dimension and sampled ambiguity
+will follow. We first give the probability input.
+
+\begin{lemma}[A forward martingale and a functional central limit theorem]
+\label{histories:clt}
+Put $Z_i(x)=x|_i$ when the subscript is an integer denoting a length,
+and
+\[
+ R_i(p,x)=\log\frac{\nu[Z_i(x)]}{W_{Z_i(x)}(p)} .
+\]
+There is a martingale $S_i^*$ adapted to the initial signs, starting
+at zero, with bounded increments and $R_i(p,x)=S_i^*+O(1)$ uniformly
+in charts and paths. The conditional variance of its next block of
+some fixed length is bounded below by a positive constant. With
+linear interpolation, $R_{\lfloor Ns\rfloor}/\sqrt N$ converges
+on compact time intervals in law to $v\mathcal B(s)$ for standard
+Brownian motion $\mathcal B$. Its squared supremum has bounded mean
+on every such interval. Centered log widths have the same maximal
+bound. For either centered quantity, deviations by $u$ over a block
+of $l$ signs have probability at most $C\exp(-c u^2/l)$.
+\end{lemma}
+\begin{proof}
+Reveal signs in their sequence order. If $p_i=\overline{Z_i}$,
+the state changes by $p\mapsto sp$ with probabilities
+$e^{\psi(sp)}$. Extend the formulas to finite $p$ by using its
+finite columns. The transfer $L_0 g(p)=\sum_s e^{\psi(sp)}g(sp)$
+has invariant law $\nu$ on infinite histories. By the spectral gap
+its iterates on a centered H\"older function converge uniformly to
+zero there at exponential speed. This holds also at finite histories
+for the extensions used here. Indeed the $n$-step word probabilities
+relative to $\nu[w]$ are $\langle V_1(p),V_1(w)\rangle$. For any
+fixed initial state, forgetting the first half of a word changes
+$g(\bar w p)$ by exponentially little. The likelihood can be frozen
+on the first third with exponentially small error. The gap, or its
+dual correlation bound for separated blocks, then gives the assertion.
+More explicitly the frozen likelihood can be replaced by the H\"older
+function $\langle V_1(p),V_1(x)\rangle$ of the whole sampled sequence,
+with uniformly bounded norm and mean one. The remaining bounded
+function of the last half alone is separated from this test by
+$\lfloor n/2\rfloor$ iterates in the transfer identity.
+
+Take $g=\sum_{j\ge1}L_0^j U$. The series converges uniformly, giving
+a continuous function on finite and infinite histories and a H\"older
+one on the infinite shift. Then
+\[
+ S_i^*=\sum_{k=1}^i\big(U(p_k)+g(p_k)-g(p_{k-1})\big)
+\]
+is a martingale. The $U$ terms telescope in the minors and give
+$\log(\nu[Z_i]/A(Z_i))$ exactly by reversal. The conditional
+one-step variance is a continuous function of $p_{k-1}$ with
+stationary mean $v^2$, by orthogonality and bounded telescoping.
+Iterates of $L_0$ on a continuous function converge uniformly to
+its stationary mean by approximation with functions constant on
+sufficiently long prefixes. Thus some block has conditional variance
+bounded below uniformly. Along a stationary two-sided extension the
+finite and infinite pasts agree in the first $k$ signs at time $k$.
+Continuity and ergodicity give convergence of the predictable variance
+per step to $v^2$. After division of the martingale by $\sqrt N$,
+the jumps have size $O(N^{-1/2})$ and the predictable quadratic
+variation has jumps of size $O(N^{-1})$ and limit $v^2s$ at time $s$.
+The martingale functional central limit theorem therefore applies
+\cite[Thm.~2.1(ii)]{foreWhitt}. Linear interpolation costs
+$O(N^{-1/2})$. Doob's $L^2$ maximal inequality~\cite{foreWilliams}
+and Azuma's bounded-increment inequality~\cite{foreAzuma} give
+the stated bounds.
+Use $\phi+\chi$ in place of $U$ for the widths.
+\end{proof}
+
+In particular each critical forecast distribution is singular with
+respect to length. For every $M$ the centered sums $S_iU$ exceed
+$M$ at some time with probability at least $1/2$ by the central
+limit theorem and \eqref{histories:gibbs}. Unboundedness above is
+shift invariant, hence almost sure. A ball of radius $W_{Z_i}(p)$
+at the sample contains the whole projected cylinder, so its mass
+divided by its radius has infinite upper limit. Differentiation of
+finite measures~\cite[Ch.~2]{foreMattila} excludes any absolutely
+continuous component.
+
+\section{Two exact differences of projective maps}
+
+We give the angular estimate behind both fiber dimension and collision
+control. Write $J_0 z=E_2\wedge z$ on $E_2^\perp$,
+$F=E_2\wedge J$, and $\mathcal M_w=\wedge^2(\wedge^2 M_w)$.
+The bordered determinant identity gives
+$\langle F,\mathcal M_w F\rangle=N_1(w)N_3(w)$, the determinant of
+the $2$ by $2$ array of minors using rows and columns $01,02$.
+Let
+\[
+       d_w=J_0^*\mathcal M_wF/(N_1(w)N_3(w)).
+\]
+The normalized action for $\mathcal M_s$ contracts by at most $.52$
+on the usual $O(\epsilon)$ ball, since the top three eigenvalues of
+$\wedge^2 M_s$ at zero strength are $r,r^4,r^5$. In particular
+$d_w=J+O(\epsilon)$. More precisely
+\begin{equation}\label{histories:third}
+ \langle d_w,e_0\wedge e_3\rangle
+     =\epsilon\frac{r^{5/2}}{\sqrt2}
+        \sum_{j=0}^{|w|-1}r^{5j}w_j+O(\epsilon^2).
+\end{equation}
+Indeed the perturbation of the column $J$ from mode two to three
+has relative entry $\epsilon s r^{5/2}/\sqrt2$, and this coordinate
+then has relative diagonal $r^5$. No higher $0j$ entry is forced
+at first order.
+
+For any matrix product $C$ with unit leading vector $e$, put
+$N=\langle e,Ce\rangle$. Subtracting
+$(Ce/N)\otimes(C^*e/N)$ from $C/N$ leaves exactly the transverse
+derivative at zero of the quotient $u\mapsto C(e+u)/\langle e,C(e+u)\rangle$,
+extended by zero on $e$. Its matrix entries are bordered minors
+divided by $N^2$. The actual difference from the value at zero is
+that derivative applied to $u$, divided by
+$1+\langle C^*e/N,u\rangle$. Apply this first to $\wedge^2 M_w$.
+It gives the exact formula
+\begin{equation}\label{histories:plane}
+ Z_{wz}=Z_w+D(w)
+ \frac{(d_w\otimes d_{\bar w}+E_w')Z_z}
+      {1+\langle Z_{\bar w},Z_z\rangle},
+ \qquad \|E_w'\|\le C(.52)^{|w|}.
+\end{equation}
+In fact the numerator matrix is the compression by $J_0$ of
+$\mathcal M_w/(N_1N_3)$, and the derivative rule bounds the
+remainder by contraction. Thus the transverse derivative at the
+leading vector for $\wedge^2 M_w$ is $O(D(w))$.
+Applying the rule to $M_w$ itself therefore gives
+\begin{equation}\label{histories:state}
+ u_{wz}=u_w+A(w)\left(h_w Q_{\bar w}(u_z)+O(D(w))\right).
+\end{equation}
+Here the compression $u\mapsto e_0\wedge u$ sends the leading
+column and row back to $h_w,h_{\bar w}$. All estimates hold on
+the indicated balls, also in first derivative in the tail variable.
+
+\begin{lemma}[Angular separation]\label{histories:angle}
+For $x,y$ first differing after $l$ signs,
+\[
+ \nu\{p: |T_p(x)-T_p(y)|\le t\}
+                \le C_\epsilon(t e^{Cl})^{1/4}.
+\]
+Write $G(Z_p,u)=G_p(u)$, extending it to the ball in $Z$ by the
+linear entries $b_j=Z_{0j}$ and $a_j=-Z_{1j}$ for $j\ge2$.
+For opposite first signs and $\Phi(Z)=G(Z,u_x)-G(Z,u_y)$,
+\begin{equation}\label{histories:angular}
+ |\Phi(Z_w)|\le\epsilon^5,\quad |w|\ge1
+       \quad\Longrightarrow\quad |d\Phi(Z_w)d_w|\ge c\epsilon^4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Orient $x$ with first sign plus. Then
+$u_x-u_y=\Delta+g$, with $\Delta$ from the critical geometry proof,
+$g_1\ge0$, $\|g_{\ge2}\|\le C\epsilon g_1$.
+The order-cone proof applies directly to the normalized symmetric
+action on $u$ since its diagonal factors at zero are $r,r^4,\ldots$
+and changing a sign initially adds $2\epsilon\sqrt r+O(\epsilon^2)$
+in the first coordinate and $O(\epsilon^2)$ transversely.
+The contribution of $\Delta$ to the quotient difference is
+$O(\epsilon^5)$, including the denominator term since
+$\|a_w\|=O(\epsilon^2)$. The ordered contributions give at least
+$g_1/2$. Thus the small-value hypothesis implies $g_1=O(\epsilon^5)$.
+For $H=u_x-u_y$ this gives
+\[
+ H_2=O(\epsilon^6),\qquad H_3=c(r)\epsilon^3+O(\epsilon^5),
+ \qquad \|H_{\ge4}\|=O(\epsilon^5).
+\]
+Differentiate $G$ in direction $d_w$, obtaining
+$(\langle db,u\rangle-G\langle da,u\rangle)/(1+\langle a,u\rangle)$.
+Here $db_2=1$, $|db_3|\asymp\epsilon$ by
+\eqref{histories:third}, $\|db_{\ge4}\|=O(\epsilon^2)$ and
+$\|da\|=O(\epsilon)$. Subtracting at the two states gives
+$db_3 H_3+O(\epsilon^5)$, proving \eqref{histories:angular}.
+
+If $p,q$ split immediately after $w$, formula \eqref{histories:plane}
+makes $Z_p-Z_q$ equal to $D(w)$ times a scalar of modulus
+$\asymp\epsilon$ times $d_w$, up to $O(\epsilon D(w)(.52)^{|w|})$.
+This uses \eqref{histories:cone} for the two residual tails and the
+near-unit denominators in \eqref{histories:plane}. In particular
+\begin{equation}\label{histories:anglemetric}
+                   |b_{p,2}-b_{q,2}|\asymp_\epsilon D(w).
+\end{equation}
+For bounded lengths this follows directly from \eqref{histories:cone}.
+For all sufficiently long $w$, if $|\Phi(Z_p)|\le\epsilon^5/2$, then
+\begin{equation}\label{histories:angularsep}
+                 |\Phi(Z_p)-\Phi(Z_q)|\asymp_\epsilon D(w)
+\end{equation}
+by Taylor expansion at $Z_w$ and \eqref{histories:angular}. The errors
+divided by $D(w)$ are $O_\epsilon((.52)^{|w|}+D(w))$.
+Therefore inside each of a fixed finite collection of long prefixes,
+the histories with scalar difference at most $t$ must agree until
+$(.11)^j\le C_\epsilon t$. Their masses are bounded by $.51^j$
+and $|\log .51|/|\log .11|>1/4$. This proves the first assertion at
+$l=0$. At general $l$, \eqref{histories:affine} gives the extra
+width factor at most $.49^{-l}$ on inversion. Prepending the reversed
+common word to $p$ changes its law by a density bounded by
+$C(.49)^{-l}$ by \eqref{histories:conditional}. Enlarge $C$.
+\end{proof}
+
+\section{How many explanations can one value have?}
+
+To control collisions we need a bound even at very atypical values.
+The argument starts from entropy of conditional laws on exact fibers.
+We give the additive step explicitly. For a real variable $X$,
+write $X_k=2^{-k}\lfloor 2^k X\rfloor$. Mutual information and
+entropy use natural logarithms.
+
+\begin{lemma}[Translations and entropy growth]\label{histories:translation}
+Along any sequence $n\to\infty$ let $X,Y$ be finitely supported in a fixed bounded
+interval, with $S=X+Y$ and
+$I(X;Y)+I(X;S)=o(n)$. Suppose that for every $\zeta>0$ some fixed
+$m$ gives, at a uniform independent $k\in\{0,\ldots,n-1\}$, the
+following property with lower limiting probability at least $1-\zeta$.
+For the sampled value of $X_k$, two independent conditional draws of
+$X_{k+m}$ differ by at least $2^{-k-m}$ with probability at least
+$1/4$. Then
+\[
+                   \liminf_n H(Y_n)/(n\log2)\ge1 .
+\]
+\end{lemma}
+\begin{proof}
+Fix $\zeta$ and its $m$. For any larger fixed $M$ the chain rule gives
+\[
+ \sum_{k<n} I(X_{k+M};Y\mid X_k)\le M I(X;Y)
+\]
+and the same bound with $S$. Each one-bit increment occurs at most
+$M$ times. Thus for most choices of $k$ and the bin $A$ of $X_k$,
+conditioning also on $X_{k+M}$ changes the laws of $Y$ and $S$ by
+$o(1)$ in mean total variation, by Pinsker's
+inequality~\cite[Ch.~11]{foreCT}. We use total variation equal to
+half the $\ell^1$ distance, so its square is at most half the
+relative entropy in nats.
+
+We need separated \emph{values} of $X$ inside a bin. To avoid a
+possible contact at an adjacent-bin boundary, apply the hypothesis
+also one block deeper. More explicitly, with probability at least
+$1-2\zeta-o(1)$ over the sample and $k$, the two splitting tests
+at $k,k+m$ both pass. At a cost $O(\sqrt\zeta)+o(1)$ in the sampled
+bin, at most $\sqrt\zeta$ of its descendants by mass fail the second
+test. If no two nonadjacent depth-$(k+2m)$ bins carry separated mass,
+the distribution could concentrate on two adjacent bins. But these
+either have the same depth-$(k+m)$ parent, contradicting the first
+split, or lie in distinct parents, forcing one of the two parents
+of mass at least $1/3$ to fail the second split. Indeed if the
+two bins together carry more than $0.99$, the larger has mass
+above $0.495$ and its parent contributes less than $0.01$ outside
+that bin, giving a conditional fraction above $0.97$. Quantitatively any
+two adjacent fine bins together have mass $\le1-1/100$ for
+$\sqrt\zeta<1/100$, since a bin of conditional mass $>.97$ rules
+out splitting with probability $1/4$. Hence we can select two values
+of $X_{k+M}$, $M>2m+2$, passing both total variation tests with
+errors $o(1)$, separated after scaling by $2^k$ by some
+$d\in[2^{-2m},1]$. Indeed the good values have conditional mass
+$1-o(1)$ and must meet nonadjacent bins.
+
+Write $\rho$ for the law of $2^kY$ in $A$. For any test bounded by
+one and Lipschitz with constant one,
+\[
+          \left|\int (F(u+d)-F(u))\,d\rho(u)\right|
+                         \le 2^{1-M}+o(1).
+\]
+To see this, the law of $2^k S$ in either selected subbin differs
+in such tests from the translate of $\rho$ by the scaled left
+endpoint by at most $2^{-M}+o(1)$. Both laws are within $o(1)$
+of the same conditional law in $A$. Translating the test is harmless.
+
+For a large fixed $j$ consider intervals of length $2^j$ on this
+scaled line. Choose on each interval opposite signs on its two
+halves to measure their absolute mass imbalance. The resulting test
+is dominated by a function $F$ bounded by one, of Lipschitz constant
+one, agreeing with it outside distance two of each half boundary
+(use linear ramps into the negative halves). For every $u$,
+\[
+ \frac1L\sum_{i<L} F(u+id)
+              \le C2^{-j}+ C2^j/(Ld).
+\]
+Indeed a complete interval contributes at most $C(1+1/d)$ beyond
+cancellation by counting arithmetic progression points in the two
+halves and the boundary strips. There are at most two incomplete
+intervals. Consequently the sum of absolute imbalances is bounded
+by $C2^{-j}+C2^{j+2m}/L+L(2^{1-M}+o(1))$. Choose $j$, then $L$,
+then $M$ large to make this arbitrarily small. By concavity,
+$H_{\rm bin}(p)\ge(1-|2p-1|)\log 2$. Thus on the good bins the
+conditional entropy of the bit from $Y_{k-j}$ to $Y_{k-j+1}$ is
+arbitrarily close to $\log 2$. Dropping the conditioning on $A$
+only increases entropy on average. Sum in $k$, ignoring the bounded
+initial segment, and let $\zeta$ decrease to zero.
+\end{proof}
+
+\begin{theorem}[Information on scalar fibers]\label{histories:fiber}
+Let $\omega$ be any stationary ergodic binary input, with no
+assumption of independent signs or of comparison to $\nu$. In its
+two-sided version write $p$ for the reversed past before the current
+sign, $x$ for the current and subsequent signs, and $\omega_p$ for
+their conditional law. Set
+\[
+ h_\omega=h(\omega),\qquad \chi_\omega=-\int\phi\,d\omega,\qquad
+ b_\omega=H_\omega(x_0\mid p,T_p(x)).
+\]
+Then
+\[
+                    b_\omega=(h_\omega-\chi_\omega)_+ .
+\]
+For almost every $p$ the law $(T_p)_*\omega_p$ is exact dimensional
+of dimension $\min(1,h_\omega/\chi_\omega)$. For \emph{every} fixed
+$p$ the law $(T_p)_*\omega$ has that same dimension almost surely.
+\end{theorem}
+\begin{proof}
+Abbreviate $h=h_\omega$, $\chi=\chi_\omega$, $b=b_\omega$ locally.
+For the stationary sample let $p_i=\overline{x|_i}p$,
+$W_i=W_{x|_i}(p)$ and $P=G_p$. At each digit the conditional law
+on a fiber, restricted to that digit and renormalized, passes to
+the corresponding fiber law at the next chart. This follows
+from disintegration~\cite{foreKallenberg} and the invertible affine restriction
+\eqref{histories:affine}, using countably many steps on one
+full-measure set. Thus the negative log of the sampled depth-$i$
+fiber mass is $ib+o(i)$ by the ergodic theorem applied to the
+one-symbol conditional log loss. Likewise the log loss before
+supplying the scalar is $ih+o(i)$. These costs are integrable since
+the mean binary entropy is at most $\log2$.
+
+For $0\le k\le n$, almost surely and uniformly in $k$,
+\begin{equation}\label{histories:ballprefix}
+ -\log\omega_p\{x'\in[x|_k]:|T_p(x')-T_p(x)|\le W_n\}
+                   =nh-(n-k)b+o(n).
+\end{equation}
+Indeed write $g_t(p,x)$ for the conditional probability of the
+sampled first sign given that the scalar lies within $t$ of its
+sampled value. As $t\downarrow0$ these probabilities converge to the
+fiber probabilities by differentiation of measures on the
+line~\cite[Ch.~2]{foreMattila}.
+The variable $\sup_{t>0}(-\log g_t)$ is integrable. For either sign,
+at centers where the ratio of its submeasure to the whole in some
+ball is less than $\delta$, the sign submeasure has mass at most
+$C\delta$ by the bounded-overlap interval covering lemma. One may
+first enlarge witnessing closed balls slightly to open intervals
+with the same strict bound, then use finite subcovers of compact
+subsets and remove redundant intervals. Iterating the ball ratios
+gives the sum of the first $n$ ordinary conditional log losses plus
+$\sum_{i=k}^{n-1}\log g_{W_n/W_i}(p_i,\sigma^i x)$. At the last
+step the rescaled radius is one. For $n-i\ge m$ the replacement
+of $\log g_t$ by its limit costs at most the supremum of the
+difference over $0<t\le .51^m$, with mean tending to zero by
+domination. Each of the last $m$ terms is $o(n)$ almost surely by
+integrability and Borel--Cantelli. Apply ergodicity, then let $m$
+grow. The maximal partial-sum error through $n$ is still $o(n)$,
+proving uniformity. This proves scalar dimension $d=(h-b)/\chi$
+under $\omega_p$, with $0\le d\le1$.
+
+Write $\chi_2=-\int(\varphi_3-\varphi_2-\varphi_1)\,d\omega$,
+the asymptotic log cost of $B(w)$, with $\chi_2>\chi$.
+On $\Sigma$ use the metric
+\[
+ \rho_p(x,x')=|P(x)-P(x')|+B(w)
+\]
+for distinct points with longest common prefix $w$. The second
+term is an ultrametric by the ratio bounds. On a fiber its balls
+are cylinders, giving conditional dimension $f_2=b/\chi_2$.
+The full law $\omega_p$ in this metric has dimension $d+f_2$.
+Indeed choose $k,n$ in \eqref{histories:ballprefix} by first crossing
+a radius $t$ for $B(x|_k)$ and $W_n$, respectively. Multiplicative
+constants change the depths by bounded amounts. Balls are sandwiched
+by the corresponding two tests, and $k/|\log t|\to1/\chi_2$,
+$n/|\log t|\to1/\chi$.
+
+Two properties make this metric useful. First the state $u_x$ is
+Lipschitz in $\rho_p$. By \eqref{histories:state} a state difference
+inside $[w]$ is a multiple of $h_w$ plus $O(B(w))$. The derivative
+of $G_p$ along $h_w$ is bounded below by $1/2$. Second, for
+distinct $p,q$ with sufficiently long common prefix, put
+\[
+ t=b_{q,2}-b_{p,2},\quad Q=G_q,\qquad D_{p,q}=(Q-P)/t.
+\]
+The functions $D_{p,q}$ are uniformly bounded and Lipschitz in
+$\rho_p$ by \eqref{histories:cone} and the rational formulas.
+On every $P$-fiber they are uniformly bi-Lipschitz. To see the
+lower bound, strip $w$ from two distinct points in that fiber.
+The opposite-sign tails coincide in chart $\bar w p$. If $p,q$
+share exactly $v$ as longest prefix, \eqref{histories:angularsep}
+gives separation comparable to $D(\bar w v)$ in chart $\bar w q$.
+Restoring $w$ multiplies by a factor comparable to $A(w)$. Dividing
+by $|t|\asymp D(v)$ gives the required lower bound by
+\eqref{histories:cut}. Constants here can depend on $\epsilon$.
+
+Suppose $b>0$ and $d<1$. We construct a counterexample to
+Lemma~\ref{histories:translation} from two nearby charts. We include
+the selection argument because future laws given two different pasts
+may be mutually singular.
+
+Let $\lambda$ be the past marginal. On a set $\mathcal E$ of positive
+joint measure impose the following estimates uniformly as the scales
+decrease, by Egorov's theorem. We may take a compact subset of
+positive measure after choosing measurable versions.
+\begin{enumerate}
+\item At sampled points, the $P$-marginal balls, the fiber balls and
+the $\rho_p$-balls have masses $s^{d+o(1)},s^{f_2+o(1)}$ and
+$s^{d+f_2+o(1)}$ at radius $s$. The last lower bound holds also
+for the following cells of scale $s=2^{-n}$. Partition by the first
+prefix with $B(w)\le s$ and by the containing $P$-interval of mesh
+$s$. A ball of radius $s$ meets at most three such cells in the same
+prefix. The mass of points whose own cell receives less than $2^{-n\delta}$
+times the neighboring sum is $O(2^{-n\delta})$. Apply
+Borel--Cantelli for a sequence $\delta\downarrow0$.
+\item We have $\lambda[p|_{2l}]/\lambda[p|_l]\le e^{-hl/2}$ and
+$\omega_p[x|_l]\le e^{o(l)}\omega[x|_l]$ as $l\to\infty$, by the
+entropy theorem and the ordinary conditional loss formula.
+\item On a fiber write $\xi$ for its conditional measure. For every
+$\zeta>0$ one can fix $m_1$ such that the mass of a sampled
+length-$(i+m_1)$ cylinder divided by its length-$i$ mass is $\le1/8$
+for all but upper frequency $\zeta$ of the starts $i$. Indeed the
+conditional prefix probability tends to zero almost surely since
+$b>0$, and the ratios use the same test at successive shifts.
+Apply ergodicity and impose the estimates for a sequence
+$\zeta\downarrow0$, with exceptional measures summable in choosing
+$\mathcal E$.
+\end{enumerate}
+
+For large $l$ choose $p,q$ sharing between $l$ and $2l-1$ initial
+signs and put $s=2^{-n}\le |t|<2s$. We can require
+$n\asymp l$ by \eqref{histories:anglemetric}, and that a set $E$
+of $\omega_p$-mass $e^{-o(n)}$ consists of good inputs for $p$ whose
+$Q$-values are within $s^2$ of good values for $q$.
+Here and below a lower mass $e^{-o(n)}$ means at least a quantity
+of this order. Indeed fix $J_1=K_1l$ with $K_1$ large enough that
+a common prefix of that length suffices for the required $Q$-accuracy.
+Draw $p,q$ independently conditional on a common $l$-prefix sampled
+with its true distribution. For length-$J_1$ words let
+$g_p(w)=\omega_p([w]\cap\mathcal E_p)$, where $\mathcal E_p$ is the
+section of $\mathcal E$. In a common prefix let $\bar g(w)$ denote
+the conditional mean. By item 2 the conditional expectation of
+$\sum_w g_p(w)\mathbf1_{\{g_q(w)>0\}}$ is at least
+\[
+ e^{-o(l)}\sum_{\omega[w]>0}\frac{\bar g(w)^2}{\omega[w]}
+           \ \ge\ e^{-o(l)}\left(\sum_w\bar g(w)\right)^2 .
+\]
+Averaging gives at least $e^{-o(l)}\Pr(\mathcal E)^2$. Agreement
+through $2l$ costs at most $e^{-hl/2}$ wherever the first section
+contributes. This proves the selection.
+
+Discard cells of item 1 where $E$ occupies less than
+$\omega_p(E)/2$ times the cell mass. The remaining part $E'$ has
+mass at least $\omega_p(E)/2$. Choose a $P$-fiber at $y$ on which
+$\xi(E')\ge\omega_p(E')/2$. In that fiber take
+$X$ to be $D_{p,q}+u_0$ rounded down to mesh $s$, under $\xi$
+conditioned on $E'$. These translations satisfy the splitting
+hypothesis of Lemma~\ref{histories:translation}, as we now verify.
+
+For the unconditioned fiber, the bi-Lipschitz estimates and item 3
+give, at every selected point for all but an arbitrarily small
+fraction of $1\le k\le n$, the centered ball comparison
+\[
+  \xi_D(B(u,2^{-k-L_1}))\le\tfrac18 \xi_D(B(u,2^{-k})),
+ \qquad u=D_{p,q}(x),\quad \xi_D=(D_{p,q})_*\xi
+\]
+with fixed $L_1$. Indeed choose $i$ first with $C B(x|_i)\le2^{-k}$.
+The large ball contains its cylinder and the smaller one lies within
+the length-$(i+m_1)$ cylinder for $L_1$ sufficiently large.
+The indices $i$ are bounded by $Cn$ with bounded repetition by
+the scale ratios. This proves the asserted frequency by choosing
+the exceptional fraction in item 3 sufficiently small.
+
+Choose the offset $u_0\in[0,1]$ so that the average over $k<n$
+and selected points of
+$-\log_2\operatorname{dist}(2^k(u+u_0),\mathbb Z)$ is bounded by
+an absolute constant. This is possible by uniform averaging.
+Thus for all but an arbitrarily small fraction of these pairs the
+level-$k$ cell contains the centered ball of radius $2^{-k-L_0}$
+for fixed large $L_0$. Apply the preceding comparison at $k+L_0$.
+With $m=L_0+L_1$, before restriction to $E'$ the conditional mass
+of the sampled level-$(k+m)$ cell inside the level-$k$ cell is at
+most $1/8$ except on that small fraction and the last $m$ levels.
+Rounding preserves the coarser cells. Restriction to $E'$ costs
+relative entropy at most $\log(1/\xi(E'))=o(n)$. The sum over $k$
+of the conditional relative entropies for $m$ descendants is at most
+$m$ times this by the chain rule. Pinsker's inequality therefore
+changes the preceding bound to $1/4$ outside a further $o(1)$ fraction
+under the restricted law. For most bins the conditional mean sampled
+child mass, the coincidence probability for two conditional draws,
+is then at most $3/4$. Since the exceptional fractions can be made
+arbitrarily small, the splitting hypothesis follows.
+
+For each possible $X=a$ choose a representative $x_a$ in the selected
+fiber. In its scale-$s$ cell take all points of $E$, and form the set
+$B_a$ of mesh-$s$ lower roundings of $(P(x)-y)/t$ there. Take $Y$
+uniform in $B_a$ given $X=a$. These variables are bounded. We claim
+\begin{align*}
+ \left|\bigcup_a B_a\right|,\quad
+ \left|\bigcup_a(a+B_a)\right|&\le s^{-d-o(1)},\\
+                        |B_a|&\ge s^{-d+o(1)} .
+\end{align*}
+For either $P$ or $Q$, the tested values lie within $O(s)$ of $y$.
+The good values in this interval occupy at most $s^{-d-o(1)}$
+bins of length comparable to $s^2$. Indeed pack separated good centers
+using disjoint smaller balls of mass $s^{2d+o(1)}$ inside one enlarged
+ball of mass $s^{d+o(1)}$ about a good center. For $Q$ use the law
+at $q$ and enlarge the bins by the $s^2$ tolerance. The first upper
+bound follows. For the second,
+\[
+         a+(P(x)-y)/t = u_0+(Q(x)-y)/t+O(s)
+\]
+on the selected cell of $x_a$, by the Lipschitz bound for $D_{p,q}$.
+For the lower count, each $P$-bin contributing to one $B_a$ has
+mass at most $s^{2d+o(1)}$, and its slice on each contributing fiber
+has conditional mass at most $s^{f_2+o(1)}$ by the cell diameter
+and item 1. Integrating gives mass at most $s^{2d+f_2+o(1)}$
+against at least $s^{d+f_2+o(1)}$ for $E$ in the selected cell.
+This proves the counts, also when $d=0$.
+
+Both $H(Y)$ and $H(X+Y)$ are at most $(d+o(1))n\log2$, whereas
+their entropies given $X$ are at least $(d-o(1))n\log2$.
+Lemma~\ref{histories:translation} contradicts $d<1$. We have proved
+$b=0$ or $d=1$, which gives the claimed formula for $b$.
+
+For the assertion at every prescribed chart we give a useful local
+counting argument next. It applies to the unconditional law even if
+it is singular with respect to typical conditional future laws.
+\end{proof}
+
+\begin{lemma}[Local word counts and the endpoint penalty]\label{histories:penalty}
+For every invariant binary law $\omega$ and $\delta>0$, there is
+a weak neighborhood of $\omega$ in the space of invariant laws with
+the following property. Test words by the empirical law of their
+periodic extension. Among passing words of length $n$ with width
+at least $.49s$ in any one initial chart and hull meeting a given
+interval of length $s$, there are at most
+$\exp(n(b_\omega+\delta))$ for large $n$.
+
+Let $\mathcal P(S\phi)=0$. The largest number of words, stopped at
+first width at most $s$, whose hulls meet a common length-$s$ interval
+is $s^{-(S-1)_++o(1)}$, uniformly in the initial chart. Their total
+$\nu$-mass is $O_\eta(s^{d_*-\eta})$ for every $\eta>0$. Requiring
+at least a fraction $\theta>0$ of internal sign changes improves
+this to $O_\theta(s^{d_*+\delta_\theta})$ for some
+$\delta_\theta>0$. The same upper bounds hold for intervals of length
+$Cs$ at fixed $C$.
+\end{lemma}
+\begin{proof}
+For invariant laws, $b_\omega$ is the integral of the ergodic-component
+values because the component is measurable from backward empirical
+frequencies. Equivalently $b_\omega$ is the infimum of mean log
+losses $-\log Q_{x_0}(p,T_p(x))$ over positive continuous two-symbol
+probability vectors $Q$. Conditional relative entropy proves one
+direction. For the other mix the posterior with a small uniform part,
+approximate in $L^1$ by continuous functions and clip before taking
+logs. This also proves upper semicontinuity.
+
+Choose a trial within $\delta/3$ of the infimum and a neighborhood
+on which its loss average increases by at most $\delta/3$. Predict
+each passing word using this trial and the interval center alone.
+At digit $j$ prepend the reversed known prefix to a fixed infinite
+history and use, for the forecast argument, the center pulled back
+through the actual initial chart's prefix restriction, clipped to
+$[0,1]$. For a counted word the error of this argument before changing
+the history is bounded by
+\[
+ \frac{s/2+W_{x|_n}(p)}{W_{x|_j}(p)}\le 3(.51)^{n-j}.
+\]
+Changing the chart at the tail costs $O_\epsilon(.51^j)$ by
+contraction. The histories share $j$ digits. Uniform continuity
+thus gives total loss within $o(n)$ of the periodic trial. These
+trial word probabilities sum to one. This proves the count.
+
+For every ergodic component $\omega'$, the pressure inequality gives
+$h_{\omega'}\le S\chi_{\omega'}$. Hence
+$b_\omega\le(S-1)_+\chi_\omega$. Cover the compact invariant-law space
+by finitely many trial neighborhoods, also controlling averages of
+$\phi,\psi$ to within $\delta$. For a stopped word
+$|\log s|=n(\chi_\omega+O(\delta))+O(1)$ in the corresponding
+neighborhood by summable variations. There are $O(1+|\log s|)$ depths.
+Send $\delta$ to zero for the upper bound. The equilibrium law
+of $S\phi$ gives each stopped word mass comparable to $s^S$.
+Distributing endpoints among $O(1/s)$ intervals and using the trivial
+lower bound one proves the other direction.
+
+For the mass estimate the relevant exponent is
+\[
+       b_\omega+\int\psi\,d\omega+d_*\chi_\omega .
+\]
+On an ergodic component with $h_\omega>\chi_\omega$ this is at most
+$-(1-d_*)\chi_\omega$ by $\mathcal P(\psi)=0$. On the other
+components it is the mean of $\psi-d_*\phi$, which vanishes at the
+two constant sequences. By \eqref{histories:lag} its order-two pair
+coefficients are $(1+2d_*)r^j-d_*r^{3j}/2>0$. Subtract the value
+at the constant continuation of the first sign. The lag-one loss
+in mean is at least $c\epsilon^2\omega\{x_0\ne x_1\}$. The remainder
+costs $C\epsilon^4\omega\{x_0\ne x_1\}$ by the exponential variation
+bound on the remainder, summing over the position of the first
+change. This gives a strict negative margin for any specified positive
+switch frequency, also on averaging components. The same compact
+cover argument with the mass factor from \eqref{histories:gibbs}
+proves both upper estimates. A fixed enlargement costs only a bounded
+covering factor.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{histories:fiber}]
+Typical words for ergodic $\omega$ pass the neighborhood test and
+have masses $\exp(-nh_\omega+o(n))$ by
+Shannon--McMillan--Breiman~\cite{invBreiman}. Restrict temporarily to a set
+where these tests and the width exponents hold uniformly to a fixed
+accuracy at all large depths. The preceding count implies that the
+restricted projected law gives length-$s$ intervals mass at most
+$s^{(h_\omega-b_\omega)/\chi_\omega-O(\delta)}$. The unrestricted
+law has the same lower local dimension bound almost everywhere on
+this piece by differentiation on the line. Exhaust the measure and
+let the accuracy increase. Conversely balls at cylinder widths
+contain the sampled cylinder. Upper local dimension on the line is
+at most one almost everywhere by summing the masses of dyadic cells
+of mass below $2^{-j(1+\delta)}$ and applying Borel--Cantelli.
+This proves the assertion.
+\end{proof}
+
+For any fixed fiber, histories generic for the critical law have
+packing dimension zero in every exponential first-disagreement
+metric. Indeed $b_\nu=0$, so for each $\delta>0$ the count at depth
+$n$ is at most $e^{n\delta}$ once the periodic empirical law enters
+the trial neighborhood. Take the countable union over entry times
+for which it stays there, then let $\delta$ decrease.

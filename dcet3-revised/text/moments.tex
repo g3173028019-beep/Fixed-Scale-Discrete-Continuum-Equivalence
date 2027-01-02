@@ -1,0 +1,938 @@
+\chapter{From simultaneous moments to dimension and metric}\label{ch:moments}
+
+A graph with twenty neighbors at each vertex will give two different
+answers to a dimension question.  Its first eleven modes, including the
+constant, fit complete bands on tori of dimensions four and five.
+The next twenty modes force a four-dimensional base, even among smooth
+competitors of unknown type.  There are two operations behind this
+example.  Vanishing norms of products recover pointwise equations.
+Applying an operator to the equations that stay in the band then
+recovers inner products of differentials.
+
+\section{What a translation algebra already supplies}
+
+First consider a comparison for which much more structure is given.
+On \(a\mathbb Z^d\), \(a>0\), let \(T_r u(k)=u(k-r)\) and
+\(N_j u(k)=k_j u(k)\).  The joint characters of the shifts select
+angular coordinates of period \(2\pi\).  With \(\mu\) Haar probability,
+the Fourier unitary \(\mathcal Fu=\sum_k u(k)e^{ik\cdot x}\) takes
+\(T_r\) to \(M_{e^{ir\cdot x}}\) and \(N_j\) to \(D_j=-i\partial_j\).
+In particular an operator on finite sequences of the form
+\[
+  J=\sum_{r\in S}p_r(N)T_r,\qquad |S|<\infty,\qquad \deg p_r\le 2
+\]
+becomes \(\sum_r M_{e^{ir\cdot x}}p_r(D+r)\).  Assume formal
+self-adjointness, preservation of real functions in the Fourier
+representation and a positive definite principal matrix.  The result
+collects uniquely into
+\[
+  H=-\operatorname{div}(A\nabla)+U
+\]
+with real symmetric uniformly positive \(A\) and real \(U\), both
+trigonometric polynomials.  Indeed, after subtracting the indicated
+divergence term the remaining real first-order part equals its formal
+adjoint, which negates its derivative coefficients.  Conversely each
+such \(H\) gives a \(J\) by reversing the substitution.  Position
+multiplication by \(ak_j\) corresponds to \(aD_j\) throughout.
+
+\begin{proposition}[Recognition with fixed multipliers]\label{moments:density}
+Let \(A,U\) more generally be smooth with the same reality and
+positivity assumptions.  Set
+\[
+   g=A^{-1},\qquad \rho=(\det A)^{-1/2},\qquad s=\sqrt{\rho}.
+\]
+The self-adjoint \(H\) on \(L^2(\mu)\) is the image of a Riemannian
+Laplacian \(L_h=-\Delta_h\) by a unitary intertwining every same
+multiplier \(M_f\) if and only if
+\begin{equation}\label{moments:potential}
+    Hs=0,\qquad\text{equivalently}\qquad
+    U=s^{-1}\operatorname{div}(A\nabla s).
+\end{equation}
+Then \(h=g\), and for normalized metric volume the unitary from
+geometric space is multiplication by \(s/\|s\|_{L^2(\mu)}\) up to
+constant phase.
+\end{proposition}
+
+\begin{proof}
+Multiplication by \(s\) conjugates
+\(-\rho^{-1}\operatorname{div}(\rho A\nabla)\) to
+\[
+   -s^{-1}\operatorname{div}(s A\nabla u-uA\nabla s)
+   =-\operatorname{div}(A\nabla u)
+       +s^{-1}\operatorname{div}(A\nabla s)\,u .
+\]
+The mixed terms cancel by symmetry.  The smooth positive densities
+give equivalent Sobolev norms.  For smooth uniformly elliptic operators
+on the closed torus, global elliptic regularity gives the Friedrichs
+domain \(H^2\) and equivalence of graph and \(H^2\) norms.  Thus the
+calculation on smooth functions gives equality of closed operators.
+In the lattice case trigonometric polynomials are a core, so the
+closure of \(J\) has domain
+\(\{u:\sum_k(1+|k|^2)^2|u(k)|^2<\infty\}\).
+
+Conversely a multiplier intertwiner sends every bounded \(f\) to
+\(fw\), with \(w\) its value on \(1\).  Unitarity fixes \(|w|^2\) to
+be the normalized density of \(h\).  The equation \(Hw=0\) makes \(w\)
+smooth by elliptic regularity, hence nowhere zero.  Conjugating by \(w\)
+leaves the principal symbol unchanged, giving \(h=g\).  After the
+density conjugation a unit phase \(z\) remains.  Conjugation by \(z\)
+adds \(2z^{-1}(A\nabla z)\cdot\nabla\) to the first-order part.
+This must vanish, so \(z\) is constant by connectedness.
+\end{proof}
+
+For \(U=0\) the test reduces to constant determinant, by multiplying
+\(Hs=0\) by \(s\) and integrating.  An arbitrary positive zero mode
+will not do.  For \(A=I\), \(t=2+\cos x_1\) and
+\(U=-\cos x_1/t\), one has \(Ht=0\) and
+\(\langle Hu,u\rangle=\int t^2|\nabla(u/t)|^2\,d\mu\).
+The required \(s\) is constant, so \eqref{moments:potential} fails.
+
+\begin{example}[A finite shift range with variable volume]
+In dimension four take \(b=c+\eta\cos x_1\), \(c>|\eta|>0\),
+\(f=\epsilon\cos x_1\) and \(R>0\).  Use the metric
+\[
+  g=R^2\bigl(b^{-2}dx_1^2+(dx_2+f\,dx_3)^2+dx_3^2+dx_4^2\bigr).
+\]
+Its density is \(R^4/b\).  Direct divergence gives
+\[
+  R^2 L_g=-b\partial_1(b\partial_1)
+            -\partial_2^2-(\partial_3-f\partial_2)^2-\partial_4^2 .
+\]
+Conjugating by \(b^{-1/2}\) changes the first term to
+\(-(b\partial_1+b'/2)^2\).  Thus, writing \(B,F\) for the Laurent
+polynomials in \(T_{\pm e_1}\) obtained from \(b,f\) by replacing
+\(\cos x_1\) by \((T_{e_1}+T_{-e_1})/2\), the lattice operator is
+\[
+  R^2 J=\bigl((BN_1+N_1B)/2\bigr)^2+N_2^2+(N_3-FN_2)^2+N_4^2 .
+\]
+The range is at most \(2a\).  The coefficients grow with the site
+index, as they must in any finite-range representation of this
+unbounded operator.  The translation group has supplied the dimension
+and the choice of commutative algebra.  Its shifts represent
+multipliers, whereas site indicators do not represent point indicators.
+\end{example}
+
+\subsection{Compression loses information twice}
+
+Write \(P\) for the projection onto the Fourier box
+\(|k|_\infty\le l\), \(l\ge1\).  Matrix entries of \(PHP\) are
+\[
+  \int e^{-iq\cdot x}H(e^{ip\cdot x})\,d\mu
+     =q^T\widehat A(q-p)p+\widehat U(q-p).
+\]
+At fixed difference \(r=q-p\), \(|r|_\infty\le 2l\), the variable
+\(z=p+r/2\) ranges over a centered rectangular grid with
+\(N_j=2l+1-|r_j|\) nodes in direction \(j\).  The expression is
+\(z^T\widehat A(r)z\) plus the independent constant
+\(\widehat U(r)-r^T\widehat A(r)r/4\).  Thus the rank for independent
+coefficients is
+\[
+  1+\#\{j:N_j\ge3\}+\binom{\#\{j:N_j\ge2\}}{2}.
+\]
+Indeed the nonconstant centered squares are orthogonal by the product
+measure on the grid and cross terms are orthogonal by reflection.
+Full recovery extends exactly to \(|r|_\infty\le 2l-2\).  On the next
+shell one can add \(\epsilon\cos((2l-1)x_1)\) to \(A_{11}\) and
+\(l(l-1)\) times that perturbation to \(U\), leaving the compression
+unchanged since \(z_1^2=1/4\) at the affected entries.  This calculation
+allows independent \(U\) and \(A\).  Imposing
+\eqref{moments:potential} changes the inverse problem.
+
+Even exact recovery of a compression need not give an autonomous
+evolution.  For any finite-dimensional range of \(P\) in the domain
+of a self-adjoint \(H\), the quadratic form difference on that range is
+\[
+  \|Hu\|^2-\|PHPu\|^2=\|(I-P)Hu\|^2 .
+\]
+It vanishes identically exactly for an invariant band.  We accordingly
+distinguish an operator acting on the band from a form tested there.
+
+\section{The tensor of products}
+
+Now remove the given Fourier representation.  Take a finite-dimensional
+complex space \(V\) of bounded functions on a probability space, with
+the unit \(1\) distinguished.  On a finite space all site weights are
+positive.  On compact spaces we use continuous functions and full
+support.  For an integer \(p\ge2\) the simultaneous data are
+\[
+   Q_{2p}(u)=\int |u|^{2p},\qquad u\in V .
+\]
+Equivalence requires a single unital complex-linear bijection preserving
+the form.  We also use real spaces and real equivalences.  On real
+spaces ordinary polarization determines all integrals of products of
+\(2p\) functions and hence the form on the complexification by expanding
+\((u^2+v^2)^p\).  On complex spaces the coefficient of
+\(z_1\cdots z_p\bar z_{p+1}\cdots\bar z_{2p}\) in
+\(Q_{2p}(\sum_j z_j u_j)\) divided by \((p!)^2\) is
+\[
+  B_p(u_1\cdots u_p,v_1\cdots v_p)
+    =\int u_1\cdots u_p\,\overline{v_1\cdots v_p},
+      \qquad v_i=u_{p+i}.
+\]
+The variables are distinct even if some inputs coincide.  Padding by
+units gives all lower \(B_j\), including the inner product.
+
+\begin{lemma}[Exact identities]\label{moments:radical}
+The data determine a Hilbert space \(W_j\) of products and the map
+\(b_j:\operatorname{Sym}^j V\to W_j\) for \(1\le j\le p\), up to
+unitary equivalence.  They identify all relations among those products
+and their orthogonal projections to \(V\).
+\end{lemma}
+
+\begin{proof}
+Take \(W_j\) to be the quotient by the null space of \(B_j\).
+In each realization the squared norm of the product polynomial is its
+quadratic form under \(B_j\).  A null polynomial therefore vanishes
+pointwise under the support assumptions.  The embedding
+\(f\mapsto b_j(1^{j-1}f)\) identifies the subspace for projection.
+\end{proof}
+
+Consequently an equation \(fg=h\) with \(f,g,h\in V\) is transported
+exactly when it holds, even if most products leave \(V\).
+On conjugation-stable bands a unital complex equivalence preserves
+conjugation, since \(\int fg\) and the Hermitian inner product
+characterize \(\bar g\).
+
+For a fixed finite list of moments on a compact continuum, positive
+atomic models always exist if one asks for the tensors alone.
+This is the elementary compact case of positive cubature
+\cite{leadBT}. Take a
+real basis of the tested integrands modulo constants.  Their expectation
+lies in the compact convex hull of the evaluation vectors.  By
+Carath\'eodory's theorem in \(\mathbb R^D\) it is a convex combination
+of at most \(D+1\) such vectors, where \(D\) is the basis size.
+Positive retained weights give the moments, and \(Q_2\) gives
+injectivity on the band.  Any finite set can be placed at separation
+\(a\) on a line in the absence of jump constraints.  Conversely all
+orders on the same real band determine its joint law on a compact
+coordinate range, by polynomial density.  A countable probability
+space cannot supply that law for a nonconstant smooth coordinate on a
+connected manifold.  The coordinate is a submersion on some open patch
+and its law there has a nonzero absolutely continuous part.
+
+\section{Recovering addition without frequencies}
+
+A character band on a connected torus has basis
+\(\chi_k(x)=x(k)\) for \(k\) in a finite set containing zero in a
+free abelian lattice \(\mathcal L\).  The torus is
+\(\operatorname{Hom}(\mathcal L,U(1))\), with Haar probability.
+Call the model \emph{effective} when these labels generate
+\(\mathcal L\), equivalently when the band separates points.  In this
+section no operator or cutoff is initially specified.
+
+Call a line extremal if \(Q_4(u)=Q_2(u)^2\) on it.  The difference is
+the variance of \(|u|^2\), so a unit representative is unimodular.
+In a character band such lines are precisely the individual characters.
+Indeed for a sum of at least two characters choose a real linear
+functional with distinct values on its support.  The difference of the
+maximum and minimum frequencies occurs just once in the expansion of
+the squared modulus, with nonzero coefficient.
+
+\begin{theorem}[Intrinsic character test]\label{moments:recognition}
+For a finite positive probability space and a unital \(V\), the
+following tests are necessary and sufficient for the data through
+\(Q_{2p}\) to have a connected torus character realization.
+\begin{enumerate}
+\item The extremal lines \(S\) form an orthogonal basis of lines.
+Write \(o\) for the constant line.
+\item Choose unit representatives \(u_s\) with \(u_o=1\).
+The vectors \(b_p(\prod_{s\in I}u_s)\), indexed by multisets \(I\)
+of length \(p\), are pairwise orthogonal or proportional.  Denote
+proportionality by \(I\sim J\).
+\item Form the based abelian presentation
+\[
+ G=\mathbb Z^S/\langle e_o,\ e_I-e_J\ (I\sim J)\rangle,\quad
+ e_I=\sum_{s\in I}e_s,\qquad F=G/\operatorname{Tor}G .
+\]
+If \(a_s\) denotes the image of \(e_s\) in \(F\), then
+\(\sum_{s\in I}a_s=\sum_{s\in J}a_s\) must imply \(I\sim J\).
+\end{enumerate}
+Thus passing to a torsion-free group must introduce no new equal sums.
+\end{theorem}
+
+\begin{proof}
+In a target, equivalence permutes the extremal lines.  Character
+orthogonality identifies proportionality of products with equality of
+sums.  The map to target frequencies factors through \(F\) by
+torsion-freeness, proving necessity.  Conversely choose any atom and
+divide each representative by its value there.  All proportional
+products now agree, since they take value \(1\) there and the equalities
+are pointwise.  This also proves solvability of the simultaneous phase
+equations using just the tensor.  Products have norm one.
+The labels \(a_s\) are distinct by padding singles with units.
+Map \(u_s\) to \(\chi_{a_s}\) on the dual of \(F\).  The entire product
+Gram matrix agrees by the last test.  Expansion gives the desired
+equivalence.
+\end{proof}
+
+\begin{theorem}[Possible ranks]\label{moments:dimension}
+Suppose the tests pass.  Put \(A=\{a_s:s\in S\}\), \(r=\operatorname{rank}F\)
+and write \(pA\) for the set of all \(p\)-term sums.  All labelled
+effective models up to a lattice isomorphism are the images under
+\[
+     F\longrightarrow F/K,\qquad K\text{ saturated},\qquad
+     K\cap(pA-pA)=\{0\}.
+\]
+For \(r>0\) every dimension \(1,\ldots,r\) occurs.  At rank \(r\)
+the labelled model is unique.  For \(r=0\) there is only the constant
+line.
+\end{theorem}
+
+\begin{proof}
+The map from \(F\) is onto by effectiveness.  Its kernel is saturated,
+meaning \(mv\in K\) for a nonzero integer \(m\) forces \(v\in K\),
+exactly when the quotient is torsion-free.  The intersection test
+prevents additional coincidences.  Conversely these conditions
+preserve the product Gram matrix.  In integral coordinates on \(F\)
+choose \(N\) so that \((1,N,\ldots,N^{r-1})\) annihilates no nonzero
+element of the finite difference set.  Only finitely many roots of
+nonzero polynomials are forbidden.  Append coordinate rows \(2\)
+through \(j\) to this row.  The first \(j\) columns have determinant
+one, proving surjectivity onto \(\mathbb Z^j\).  The first row prevents
+collisions.  At equal rank a surjection of free lattices is invertible.
+\end{proof}
+
+For unlabelled models one also divides by permutations preserving and
+reflecting \(\sim\) and fixing \(o\).  In product-normalized bases the
+remaining isometries multiply line \(s\) by \(c_s\in U(1)\), where
+\(c_o=1\) and \(\prod_{s\in I}c_s=\prod_{s\in J}c_s\) for \(I\sim J\).
+These conditions follow by testing the nonzero Gram entries and suffice
+by expansion.  They say precisely that the phases form a character of
+\(G\).  In particular the continuous phase symmetry has dimension
+\(r\), even for a realization on a smaller torus.  When \(G=F\) and
+the realization has maximal rank these phases are translations.
+
+\begin{corollary}[The effect of a complete cut]\label{moments:midpoint}
+For \(p\ge2\) record \(s\equiv t\) when \(u_su_t\) is proportional
+to \(u_j^2\) for some retained \(j\).  In a realization containing
+every integral midpoint of its labels this is an equivalence relation.
+If it has \(c\) classes, the effective dimension satisfies
+\[
+      \lceil\log_2 c\rceil\le d\le r.
+\]
+\end{corollary}
+
+\begin{proof}
+Two labels have an integral midpoint precisely when they have the same
+residue modulo \(2\mathcal L\).  Under the stated closure, the pair
+table tests this condition, and there are \(2^d\) residues.  The upper
+bound is Theorem~\ref{moments:dimension}.
+\end{proof}
+
+Every complete sublevel set of a positive definite quadratic form has
+the required closure by convexity.  When eigenvalues \(E_s\) are also
+specified, a labelled effective quotient above is a complete flat
+cutoff through \(\Lambda\) exactly when the extremal lines are
+eigenlines and the quotient labels \(k_s\) admit a positive definite
+quadratic form \(q\) with
+\[
+  q(k_s)=E_s\le\Lambda,\qquad
+  q(k)>\Lambda\quad(k\in\mathcal L\setminus\{k_s:s\in S\}).
+\]
+Indeed \(q\) is the cometric in angular coordinates.  The eigenvalues
+identify it uniquely at a feasible solution precisely if the tensors
+\(k_s\otimes k_s\) span the symmetric square over \(\mathbb R\).
+Otherwise a small nonzero symmetric perturbation annihilating them
+works in both signs.  Positive definiteness gives a uniform quadratic
+lower bound outside a fixed ball for small perturbations, leaving only
+finitely many strict inequalities to preserve.  This distinction
+between a lattice and a metric persists even for separating bands.
+
+\begin{example}[Boxes and sharp sampling cost]
+For \(A=[-l,l]^d\cap\mathbb Z^d\), \(l\ge1\), the presentation for
+\(p=2\) is \(\mathbb Z^d\).  Opposites sum to zero and paths of signed
+unit steps inside the box express each generator in coordinate
+generators.  The original coordinates give the inverse.  The same
+argument applies at larger \(p\).  All \(2^d\) parities occur, so
+midpoint closure forces dimension \(d\).  Without it even a circle
+works at any fixed \(p\), by the row of powers above with \(N>2pl\).
+
+The moments alone require at least \((2pl+1)^d\) positive atoms, since
+the product space \(W_p\) has that dimension.  This bound is attained.
+In any finite model the unit-step relations recover values
+\(z(x)\in U(1)^d\) at each site with \(u_k(x)=z(x)^k\) in a basis
+transported from the box.  With \(m_0=2pl+1\) the matrix
+\[
+     \bigl(\sqrt{\pi_x}\,z(x)^k\bigr)_{x,\ |k|_\infty\le pl}
+\]
+has orthonormal columns.  At equality it is square, so row norms give
+\(\pi_x=m_0^{-d}\), and orthogonality of two rows says that some
+coordinate ratio is a nontrivial \(m_0\)-th root of unity, by the
+geometric sum.  These conditions suffice by reversing the row argument.
+The product grid of roots works.  So does the cyclic rule of order
+\(m_0^d\) with frequency \(k\mapsto\sum_{j=1}^d k_j m_0^{j-1}\)
+modulo \(m_0^d\).  Reduction modulo \(m_0\) and successive division
+exclude a collision for differences of size at most \(2pl\) per
+coordinate.  The cyclic rule uses a selected band.  Its number of group
+generators gives no Euclidean jump bound.
+\end{example}
+
+\begin{example}[Torsion can prevent recognition]
+On the uniform group \(\mathbb Z/31\) use the six characters with
+exponents \(0,1,2,4,8,16\).  Among the five nonzero exponents, each
+ordered nonzero difference occurs once.  Indeed with \(C=\langle
+2\rangle\) in the multiplicative group, their differences run over
+\(C,3C,7C,15C\), disjoint cosets as seen by listing
+\(C=\{1,2,4,8,16\}\).  Only \(C\) and \(-C=15C\) also occur in
+differences with zero.  A unimodular sum cannot use two nonzero labels
+nonadjacent in the doubling cycle, since their difference would occur
+only once in its squared modulus.  Its support thus lies in
+\(\{0,b,2b\}\) for some \(b\in C\).  With all three present the
+difference \(2b-0\) is unique there, and any two-element support also
+has a unique nonzero difference.  Hence the first two tests pass at
+\(p=2\).  The relations \(2e_b=e_{2b}\) give \(31e_1=0\), so passage
+to \(F\) collapses every label and the third test fails.
+\end{example}
+
+\section{A smooth base from quadratic identities}
+
+Return to real unital data \(V,Q_2,Q_4\), and let \(H:V\to V\) be
+self-adjoint and nonnegative for \(Q_2\), with \(H1=0\).  A smooth
+realization means a unital identification with a space of smooth
+functions on a closed connected Riemannian manifold, respecting the
+moments for probability volume and the actual Laplace action on the
+space.  The operator need not be given on any complement of \(V\).
+
+Write \(b=b_2\), \(K=\ker b\) and form the real evaluation set
+\[
+ Z=\{\ell\in V^*:\ell(1)=1,\quad (\ell\otimes\ell)(K)=0\},
+ \qquad \hat f(\ell)=\ell(f).
+\]
+Every site and every point of a smooth realization give evaluations
+in \(Z\) by Lemma~\ref{moments:radical}.  The equations alone may
+allow many extra points.  Define the space of retained combinations
+of products by
+\[
+ \mathcal D=\{t\in\operatorname{Sym}^2V:b(t)\in b(1,V)\},
+ \qquad b(t)=b(1,m(t)).
+\]
+Here \(m(t)\) is unique.  Suppose \(Z\) is a smooth compact connected
+embedded manifold without boundary, of dimension \(d>0\).  For
+\(t=\sum_i f_i g_i\in\mathcal D\) put
+\begin{align*}
+ C(t)&=\sum_i d\hat f_i\odot d\hat g_i,\\
+ 2h(t)&=\sum_i\bigl(\widehat{Hf_i}\,\hat g_i
+                  +\hat f_i\,\widehat{Hg_i}\bigr)-\widehat{H m(t)} .
+\end{align*}
+The symmetric product averages the two orders.  Both maps are
+well-defined by linearity on symmetric tensors.  Impose the following
+rank hypothesis at every point of \(Z\).  The \(C(t)\) span the
+symmetric cotangent tensors, and the equations
+\begin{equation}\label{moments:cometric}
+       A:C(t)=h(t)\qquad(t\in\mathcal D)
+\end{equation}
+have a positive definite solution.  It is unique and smooth by solving
+a nonsingular subsystem locally.  Put \(g=A^{-1}\).
+
+\begin{theorem}[Least smooth dimension]\label{moments:metric}
+Under these hypotheses, smooth realization is equivalent to the
+following three tests on \(Z\).
+\begin{enumerate}
+\item There is a vector field \(B\) with
+\(d\hat f(B)=\widehat{Hf}-L_g\hat f\) for all \(f\in V\).
+\item The one-form \(-B^\flat\) is exact, say \(d\log\rho\).
+Normalize \(\rho\,d\operatorname{vol}_g\) to have mass one.
+\item The coordinate functions for this measure give \(Q_2,Q_4\).
+\end{enumerate}
+The least dimension is \(d\) when \(B=0\) and \(d+1\) otherwise.
+Every larger dimension occurs.  For a complete band through
+\(\Lambda\), add exactly one test.  The coordinate span must be the
+entire spectral space through \(\Lambda\) of
+\[
+  L_\rho=L_g+B\cdot\nabla
+        =-\rho^{-1}\operatorname{div}_g(\rho\nabla_g).
+\]
+The same minimum then holds.
+\end{theorem}
+
+\begin{proof}
+Every realization \(Y\) gives a smooth evaluation map \(q:Y\to Z\).
+Lift \(\sum_i\hat f_i\hat g_i=\widehat{m(t)}\) and apply \(L_Y\).
+The identity
+\[
+   L_Y(fg)=fL_Yg+gL_Yf-2\langle df,dg\rangle
+\]
+shows that \(dq\,g_Y^{-1}(dq)^T\) solves \eqref{moments:cometric}
+at the image.  Uniqueness forces this tensor to be \(A\).
+In particular \(dq\) is onto on tangent spaces and is isometric on
+the orthogonal complement of its kernel.  The image is both open and
+compact, hence all of \(Z\).
+
+For a Riemannian submersion the correction to \(L_g\) on pullbacks
+is first order by the mean-curvature formula~\cite{geoWatson}.  To see it, lift a local orthonormal frame horizontally
+and complete it with an orthonormal vertical frame \(v_j\).
+The horizontal part of the covariant derivative of two lifted fields
+projects to the derivative downstairs, by the Koszul formula applied
+to three lifts.  Indeed their inner products are pullbacks and their
+brackets project to the brackets downstairs.  Each vertical derivative
+of a pullback is zero.  Taking the negative Hessian trace therefore gives
+\[
+  L_Y(F\circ q)=(L_g F)\circ q+dF\bigl(dq\,T\bigr),\qquad
+  T=\sum_j(\nabla_{v_j}v_j)^{\rm hor}.
+\]
+Since the \(d\hat f\) span the cotangent spaces, the equations for the
+coordinates force \(dq\,T=B\circ q\) with a unique smooth \(B\).
+This proves the first test and the operator identity on every
+pullback.  In particular \(B=0\) is exactly minimality of the fibers.
+
+The pushforward of probability volume has smooth positive density
+\(\rho\) relative to metric volume on \(Z\), by integration in
+submersion charts with a partition of unity and compactness.  Lift
+two smooth functions \(F,G\) and integrate by parts upstairs to obtain
+\[
+ \int_Z F(L_gG+dG(B))\rho\,d\operatorname{vol}_g
+   =\int_Z \langle dF,dG\rangle\rho\,d\operatorname{vol}_g .
+\]
+Integrating the right side by parts downstairs gives
+\(B=-\nabla_g\log\rho\).  Thus the test includes global periods.
+The observed moments come from this same density.  In equal dimension
+the submersion is a finite Riemannian covering by compactness, so
+\(T=0\).  When completeness is required, every low eigenfunction of
+\(L_\rho\) lifts, forcing the additional test.
+
+Conversely \(B=0\) allows the base itself.  For nonzero \(B\) use
+\[
+      Y=Z\times S^1,\qquad g_Y=g+\epsilon^2\rho^2\,d\theta^2 .
+\]
+The density factor \(\epsilon\rho\) gives the required probability
+measure after projection and the divergence formula gives \(L_\rho\)
+on pullbacks.  The orthogonal complement has circle mean zero on
+almost every fiber.  By the circle Poincar\'e inequality its vertical
+energy is at least \(\epsilon^{-2}\|\rho\|_\infty^{-2}\) times its
+squared norm.  Choose one \(\epsilon>0\) making this greater than
+\(\Lambda\) if needed.  Additional circle factors with first
+eigenvalues above the cutoff give every larger dimension.  The rank
+and covering conclusions already prove minimality.
+\end{proof}
+
+When \(B=0\) and the tests pass, every surjective Riemannian
+submersion from a closed connected manifold with minimal fibers gives
+the invariant data.  The operator identity has just been proved, and
+the pushforward probability annihilates \(L_g F\) for all smooth
+\(F\), so it is metric probability by the preceding integration
+argument.  For completeness the orthogonal complement of the pullback
+space must have spectrum strictly above the cutoff.  This condition
+is sufficient since the pullback eigenbasis spans a reducing subspace.
+If the evaluation set is singular or the rank assumption fails, the
+theorem makes no exclusion.  Chapter~\ref{ch:geometry} will develop
+the geometric argument using an entire record instead of these
+quadratic equations.
+
+\begin{example}[The same moments in minimum dimensions four and five]
+On the unit \(S^4\subset\mathbb R^5\) take restrictions of polynomials
+of degree at most two with round probability moments.  This space has
+dimension \(20\), since the sole quadratic relation up to scaling is
+\(\sum x_i^2=1\) (test a quadratic on opposite unit vectors and
+diagonalize its symmetric part).  Its evaluation set is the sphere.
+Indeed an evaluation on the linear coordinates must lie on the
+sphere and fixes each quadratic coordinate by multiplication.
+Conversely every sphere point supplies such an evaluation.  The
+products \(x_i x_j\) give the full tensor span.  A finite input with
+these tensors exists by cubature on polynomials of degree at most eight.
+
+Write \(g_0\) for the round metric,
+\(K_0=x_1\partial_2-x_2\partial_1\), and take the band action of
+\(H_c=L_{g_0}-cK_0^2\) for \(c=0\) or \(1/4\).
+Rotations preserve round volume, so \(K_0\) is skew-adjoint on this
+space.  The product formula forces
+\[
+   A=g_0^{-1}+cK_0\otimes K_0,\qquad
+   \rho_0=\sqrt{1+c(x_1^2+x_2^2)} .
+\]
+The rank-one determinant identity gives
+\(d\operatorname{vol}_g=\rho_0^{-1}d\operatorname{vol}_{g_0}\).
+Since \(\operatorname{div}_{g_0}K_0=0\), \(H_c\) is exactly the
+divergence operator with cometric \(A\) in round volume.  Hence
+\(\rho\) is proportional to \(\rho_0\).  Its logarithmic derivative
+vanishes precisely for \(c=0\).  Theorem~\ref{moments:metric} gives
+the two different minima.
+
+The band is complete through \(11\) in both cases.  On \(S^4\) the
+degree-\(j\) spherical harmonics have eigenvalue \(j(j+3)\) and
+give an orthogonal basis over all degrees.  Rotation commutes with
+the Laplacian, with \(-K_0^2\) eigenvalues \(m^2\), \(|m|\le j\),
+by expanding the monomials in \(x_1\pm i x_2\) and the remaining
+coordinates.  The first three degrees cost at most \(10+4c\le11\),
+and all others at least \(18\).  A finite self-adjoint matrix can
+extend the sampled band action by \(20I\) on its complement.
+Positivity of jump rates is a different requirement.
+\end{example}
+
+\section{Eleven modes and thirty-one modes}\label{moments:shells}
+
+Fix \(M\ge5\), a positive edge length \(a\) and a rate \(c>0\).
+Take the uniform group
+\[
+ X_M=\{x\in(\mathbb Z/M)^5:\textstyle\sum_i x_i=0\}
+\]
+with the twenty steps \(\pm(e_i-e_j)\), \(i<j\).  The graph is
+connected because \(e_i-e_5\), \(1\le i\le4\), generate it.  Use the
+positive graph Laplacian \(Hu(x)=c\sum_{y\sim x}(u(x)-u(y))\).
+This is a fixed finite graph on \(M^4\) sites.  If Euclidean placement
+is wanted, its first four residues give independent coordinates.
+Assign successive residues around each cycle to the even integers
+in \([0,M-1]\) in increasing order, followed by the odd integers in
+decreasing order.  Adjacent residues differ in assigned value by at
+most two, including at the wrap.  Scaling the resulting four coordinates
+by \(a\) gives separation \(a\) and jumps at most \(2\sqrt{2}\,a\).
+Here \(a\) as a graph length and the Euclidean lengths of individual
+jumps are distinct data.
+
+Put \(\lambda=16c\sin^2(\pi/M)\).  Define a flat torus \(T\) by
+\[
+  T=\{z\in U(1)^5:\textstyle\prod_i z_i=1\},\qquad
+  \mathcal L=\mathbb Z^5/\mathbb Z\mathbf1,\qquad v_i=[e_i],
+\]
+with cometric on its character lattice
+\begin{equation}\label{moments:simplexform}
+  q([k])=\frac{\lambda}{4}\sum_{i<j}(k_i-k_j)^2
+      =\frac{\lambda}{4}\left(5\sum_i k_i^2-\Bigl(\sum_i k_i\Bigr)^2\right).
+\end{equation}
+The sole primitive relation among the five directions is
+\(\sum_i v_i=0\).  Their Gram matrix is
+\(\frac{\lambda}{4}(5I-\mathbf1\mathbf1^T)\), that of a regular
+simplex.
+
+\begin{theorem}[The spectral level that fixes the base]\label{moments:simplex}
+With the unit, \(Q_2,Q_4\) and invariant operator action, the complete
+graph cutoff through \(\lambda\) has dimension \(11\) and agrees with
+the complete first bands of both \(T\) and a square five-torus of first
+eigenvalue \(\lambda\).  Both continuum bands separate points.
+Through \(3\lambda/2\) the graph has exactly \(31\) modes, agreeing
+with the complete band on \(T\).  These data force the following.
+\begin{enumerate}
+\item Every effective midpoint-closed character realization has
+dimension four.  The operator determines its flat metric up to isometry.
+\item Every smooth realization of the invariant band is a pullback
+along a surjective Riemannian submersion onto \(T\) with minimal fibers.
+For a complete cutoff the four-dimensional realization is unique up
+to isometry.  Higher dimensions occur.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Two independent spectral calculations.}
+In \eqref{moments:simplexform} an entry range of at least two gives
+a contribution at least \(4\) from the extreme pair and at least \(2\)
+from each of the other three entries paired with the extremes.
+Thus \(q\ge5\lambda/2\), attained at \(v_i-v_j\).
+Below this threshold subtract a common integer to obtain a binary
+representative with \(j\) ones, of energy \(j(5-j)\lambda/4\).
+The two constant strings coincide in the quotient.  The remaining
+labels are the ten \(\pm v_i\) of energy \(\lambda\) and the twenty
+\(\pm(v_i+v_j)\), \(i<j\), of energy \(3\lambda/2\).
+
+On the graph, characters have labels modulo \(M\) up to common shift,
+as is seen by testing the generators \(e_i-e_5\).  The graph eigenvalue
+is
+\[
+       q_M(k)=4c\sum_{i<j}\sin^2\!\left(\frac{\pi(k_i-k_j)}{M}\right).
+\]
+Binary labels give the same energies as above.  For a label admitting
+no binary shift some two entries have cyclic distance at least two,
+since the cycle has no triangle.  In units of \(\sin^2(\pi/M)\)
+their summand is at least \(4\cos^2(\pi/M)>2\).
+Each other entry contributes at least \(2\) against this pair.
+If it coincides with an endpoint one summand alone exceeds \(2\),
+and otherwise each is at least one.  Hence these labels have
+\[
+      q_M(k)\ge\lambda\bigl(5/2-\sin^2(\pi/M)\bigr)>3\lambda/2 .
+\]
+A difference of two pair sums of binary labels has entries between
+\(-2\) and \(2\).  For \(M\ge5\) it is constant modulo \(M\)
+precisely when it is constant over the integers.  Character
+orthogonality now gives every entry of \(B_2\) on the complete
+31-dimensional spaces, and thus the asserted equivalence.
+
+\emph{Reading the relation.}
+At the first cutoff use \(0,\pm e_i\) as representatives.  A pair-sum
+difference has \(\ell^1\)-norm at most four, whereas the shortest
+nonzero multiple of \(\mathbf1\) has norm five.  This table is
+identical with the one for the coordinate cross in \(\mathbb Z^5\),
+the complete first band for \(q_5(k)=\lambda|k|^2\).  Its based
+group is free of rank five because the opposite relations express all
+labels in the five generators and the coordinate cross realizes them
+independently.  Both sets of characters generate their respective
+lattices.
+
+At the second cutoff the extremal lines of first energy give five
+inverse pairs.  Every additional label is the sum of two signed
+first labels.  The pair table now includes
+\[
+       (v_1+v_2)+v_3=(-v_4-v_5)+0 .
+\]
+Consequently its presentation is generated by the five labels with
+the diagonal relation.  The actual labels in \(\mathcal L\) provide
+the inverse map, so there are no further relations or torsion.
+The computation is intrinsic.  For any orientation of the five
+pairs the relation subgroup has a generator with all entries
+\(\pm1\), which determines the coherent orientation up to reversing
+all five.  All \(16\) residues modulo \(2\mathcal L\) occur, given
+by binary strings up to complement.  Corollary~\ref{moments:midpoint}
+forces rank four.  Polarizing \(q(v_i+v_j)\) gives the off-diagonal
+entries \(-\lambda/4\).  The only remaining choices for the marked
+identification are permutation, simultaneous inversion and translation.
+
+\emph{Smooth competitors.}
+In the real formulation take the real and imaginary parts of the
+characters.  For the 31 modes the evaluation set \(Z\) is precisely
+\(T\) embedded by the characters.  The inverse identities force
+\(|z_i|=1\), the second labels are products, and the last displayed
+pair relation forces \(\prod_i z_i=1\).  Conversely the exact
+moments on \(T\) ensure every point there satisfies the full radical.
+In local phase coordinates \(z_i=e^{i\theta_i}\), the products
+\(z_i\bar z_i=1\) and \(z_i z_j\) for \(i\ne j\) give all
+\(d\theta_i\odot d\theta_j\) in the complexified tensor span, since
+\(dz_i=i z_i\,d\theta_i\) and no \(z_i\) vanishes.  Complexification
+of a real span has the same dimension, so the real rank hypothesis
+holds.  The flat model already supplies the solution of
+\eqref{moments:cometric} and has \(B=0\).
+Theorem~\ref{moments:metric} forces the asserted submersion.
+
+In dimension four the submersion is a finite local isometric covering.
+A connected cover of a flat torus has the same Euclidean universal
+cover, with a subgroup of the period lattice.  A proper finite cover
+therefore has a strictly larger dual lattice.  Take a new frequency
+and subtract integers in the basis \(v_1,\ldots,v_4\) to get a
+representative \((t_1,\ldots,t_4,0)\) with \(|t_i|\le1/2\).
+Its energy is at most
+\(5\lambda\sum_i t_i^2/4\le5\lambda/4<3\lambda/2\).
+It is orthogonal to all pullbacks, contradicting a complete cutoff.
+The one-sheeted cover is an isometry.  Small fixed product factors
+above the spectral cutoff yield all higher dimensions.
+\end{proof}
+
+For \(M=101\), \(c=a^{-2}\), the shortest retained continuum
+wavelength is
+\[
+     \frac{2\pi}{\sqrt{3\lambda/2}}
+       > \frac{101}{\sqrt6}\,a>41a .
+\]
+This follows from \(\sin(\pi/101)<\pi/101\) at that one graph size.
+The first coordinate on the graph has \(M\)-th power one, whereas its
+continuum counterpart has a nonconstant \(M\)-th power.  Exact
+matching of the restricted data has a definite stopping point.
+
+\subsection{A higher moment without a higher cutoff}
+
+\begin{proposition}\label{moments:sixth}
+For \(M\ge7\) the first eleven graph modes also match \(Q_6\) on
+\(T\).  Already the fifth mixed degree forces dimension four among
+effective midpoint-closed character models.  Even all moments of the
+eleven continuum functions with their complete first-level action
+leave a continuous family of nonisometric flat metrics.
+\end{proposition}
+
+\begin{proof}
+A difference of triple sums of first labels has \(\ell^1\)-norm at
+most six.  Its coordinate range is thus at most six, so a common
+residue modulo \(M\) gives a common integer.  This proves equality of
+the triple-product Gram tensors.  In particular the coefficient
+\[
+   \int z_1 z_2 z_3\,\overline{\bar z_4\,\bar z_5\,1}=1
+\]
+detects the diagonal relation already at total degree five.  In
+any character realization its nonvanishing forces the five oriented
+labels to sum to zero.  Their rank is at most four.  The midpoint
+table on the cross shows five distinct nonzero residues modulo two,
+one per opposite pair.  Rank at most two is impossible.  In rank three
+the seven nonzero binary vectors sum to zero, so if five distinct
+ones sum to zero the two omitted distinct ones would also sum to
+zero, an impossibility.  Hence the rank is four.  All mixed degrees
+through four agreed with the five-torus.
+
+To see the residual metric freedom let \(P=I-\mathbf1\mathbf1^T/5\),
+\(u=e_1-e_2\), \(v=e_3-e_4\), \(D=uv^T+vu^T\) and use
+\[
+       q_t([k])=\frac{5\lambda}{4}k^T(P+tD)k,\qquad 0<t<1/8 .
+\]
+On \(\mathbf1^\perp\), \(D\) has eigenvalues \(2,-2,0,0\).
+Its diagonal vanishes, so every first direction retains its energy.
+All other nonzero frequencies cost at least
+\((1-2t)3\lambda/2>\lambda\).  Haar probability, hence every
+first-band moment, is unchanged.  The cometric determinant relative
+to \(t=0\) is \(1-4t^2\), so unnormalized volumes differ for all
+these metrics.  The all-order agreement here compares continua.
+\end{proof}
+
+\section{Positivity of microscopic jumps}
+
+Suppose a finite space with positive weights \(\pi_x\) carries
+\[
+    Hu(x)=\sum_y c_{xy}(u(x)-u(y)),\qquad c_{xy}\ge0 .
+\]
+The compressed energy is
+\(\mathcal E(u)=\operatorname{Re}\sum_x\pi_x\bar u(x)Hu(x)\).
+We compare this to the Riemannian Dirichlet form on a unital band
+with \(Q_2,Q_4\).  Necessity below does not require symmetry of the
+rates or invariance of the band.
+
+\begin{lemma}[A balanced set of frequencies]\label{moments:balance}
+If a flat band contains characters for nonzero \(w_i\), their negatives
+and all \(w_i-w_j\), and
+\(\sum_i t_i w_i=0\) for \(t_i>0,\ \sum_i t_i=1\), its compressed
+energy has no positive jump realization with the two moments.
+\end{lemma}
+
+\begin{proof}
+For the cometric \(q\) the variance identity reads
+\[
+    \sum_i t_i q(w_i)-\sum_{i<j}t_it_jq(w_i-w_j)
+       =q\Bigl(\sum_i t_iw_i\Bigr)=0 .
+\]
+On sites the corresponding unit functions \(u_i\) are unimodular and
+the differences are \(u_i\bar u_j\) by the product radical.  On an
+ordered edge put \(z_i=\bar u_i(x)u_i(y)\).
+The contribution to this energy combination, divided by its positive
+edge mass \(\pi_x c_{xy}\), is
+\[
+  \sum_i t_i(1-\operatorname{Re}z_i)
+   -\sum_{i<j}t_i t_j(1-\operatorname{Re}(z_i\bar z_j))
+    =\tfrac12\Bigl|1-\sum_i t_i z_i\Bigr|^2 .
+\]
+For the sum to vanish, all \(z_i=1\) on every positive edge by
+equality in the unit disk.  Then every \(u_i\) has zero energy,
+contrary to \(q(w_i)>0\).
+\end{proof}
+
+\begin{theorem}[Two sharp generator cutoffs]\label{moments:thresholds}
+At a complete continuum cutoff through \(\Lambda\ge0\), positive
+finite jump realizations of the moments and compressed energy exist
+exactly in the following ranges, with the common rate free to select.
+\[
+ \begin{array}{ll}
+  \text{simplex torus of \eqref{moments:simplexform}} & \Lambda<5\lambda/2,\\
+  \text{square four-torus, } q(k)=\lambda|k|^2 & \Lambda<4\lambda .
+ \end{array}
+\]
+In the admitted ranges one can match invariant action on the entire
+graph cutoff as well.
+\end{theorem}
+
+\begin{proof}
+Use the five equally weighted \(v_i\) in Lemma~\ref{moments:balance}
+for the simplex, and the two equally weighted \(e_1,-e_1\) for the
+square.  Conversely in the simplex case choose \(M\ge5\) with
+\(\sin^2(\pi/M)<5/2-\Lambda/\lambda\) and take
+\(c=\lambda/(16\sin^2(\pi/M))\).  The estimates in
+Theorem~\ref{moments:simplex} exclude all unwanted graph modes.
+
+In the square case use the nearest-neighbor product \(B_M\) of four
+cycles of length \(M\ge5\) with \(4\cos^2(\pi/M)>\Lambda/\lambda\).
+Choose rate \(c=\lambda/(4\sin^2(\pi/M))\).
+The eigenvalues are \(4c\sum_i\sin^2(\pi k_i/M)\).  A least absolute
+residue of magnitude at least two contributes at least
+\(4\cos^2(\pi/M)\lambda\).  The remaining labels have coordinates
+\(0,\pm1\) and energy \(\lambda\) times the support size on both
+sides.  Pair-sum differences have magnitude at most four per
+coordinate, so congruence to zero is equality.  This proves the
+moment assertion throughout the stated range.
+\end{proof}
+
+The simplex attains the earliest obstruction of
+Lemma~\ref{moments:balance} in dimension four.  Indeed a convex hull
+witness for zero reduces to at most five nonzero vectors by
+Carath\'eodory's theorem.  For these weights
+\(\sum_{i<j}t_it_j=(1-\sum_i t_i^2)/2\le2/5\).
+If the lattice minimum is \(\lambda\), the variance identity forces
+some difference of cost at least \(5\lambda/2\).  This bound concerns
+this particular witness.  Other edge constraints also matter.
+
+\subsection{When the grid itself is forced}
+
+Let \(F=(f_i)\) and \(G=(g_j)\) be two real tuples of pointwise
+length one whose entries and all \(f_i g_j\) are observed.  Sum the
+energies over components.  On a smooth manifold the product rule gives
+\[
+       \mathcal E(F)+\mathcal E(G)-\mathcal E(F\otimes G)=0
+\]
+since \(\sum_i f_i\,df_i=\sum_j g_j\,dg_j=0\).  The unit lengths
+and tensor identities transport to every site.  Expanding the same
+difference on the graph gives
+\[
+    \tfrac14\sum_{x,y}\pi_x c_{xy}
+      \|F(x)-F(y)\|^2\|G(x)-G(y)\|^2 .
+\]
+Thus each positive edge fixes at least one tuple.  In particular, the
+square torus band through \(2\lambda\) has \(1+8+24=33\) modes and
+contains every mixed product of distinct coordinate circle tuples.
+On each edge at most one of the four recovered phases changes.
+
+\begin{theorem}[Minimum degree and covering]\label{moments:grid}
+Let \(X\) be a finite connected simple undirected graph with uniform
+mass, common edge rate \(a^{-2}\) and \(0<a^2\lambda<2\).
+For equivalence of its entire band through \(2\lambda\) to the
+33-mode square four-torus, preserving the unit, \(Q_2,Q_4\) and
+invariant action, its minimum degree must be at least eight.
+For maximum degree at most eight, equivalence holds precisely if
+there is an \(M\ge5\) with \(\lambda=4a^{-2}\sin^2(\pi/M)\)
+and a graph covering \(p:X\to B_M\) such that
+\[
+ \langle Hf,f\rangle>2\lambda\|f\|^2
+ \quad\text{for all }0\ne f\text{ with }\sum_{p(x)=b} f(x)=0
+       \text{ for every }b .
+\]
+The band recovers the covering up to grid translations, axis
+permutations and sign changes.  It is one-sheeted precisely when the
+band separates sites, or equivalently when every vertex lies on
+twenty-four simple four-cycles.
+\end{theorem}
+
+\begin{proof}
+For a recovered first phase \(u_j\) divide its row eigenvalue equation
+by \(a^{-2}u_j(x)\) to get
+\[
+     \sum_{y\sim x}\bigl(1-u_j(y)/u_j(x)\bigr)=a^2\lambda .
+\]
+At least one neighbor changes this phase.  The real part excludes an
+antipodal change, and the imaginary part requires two or more changes.
+The preceding edge argument makes these neighbors disjoint for the
+four phases, proving the bound.  At degree eight there are exactly two
+per phase, and the two ratios sum to \(2-a^2\lambda\in(0,2)\).
+They must be \(e^{\pm i\theta}\) with \(0<\theta<\pi/2\) and
+\(2-2\cos\theta=a^2\lambda\).
+
+Following positive steps gives a permutation of the vertices for
+each axis, so \(e^{i\theta}\) has finite order \(M\).
+Write \(\theta=2\pi k/M\) in lowest terms.  Then \(1\le k<M/4\).
+Normalize all phases to one at a common vertex.  Connectivity shows
+their exponents in the generator \(e^{i\theta}\) give a map to
+\((\mathbb Z/M)^4\), bijective on each neighbor set.  It is therefore
+an onto graph covering.  The ordinary first grid character pulls back
+to a nonconstant eigenfunction of energy \(4a^{-2}\sin^2(\pi/M)\).
+Minimality of the first eigenvalue \(\lambda\) forces \(k=1\).
+Opposite pairs of first-energy extremal lines determine the phases
+up to orientation, order and values at the chosen vertex.  This gives
+the stated ambiguity of the covering.
+
+Neighbor bijections pair adjacent fibers, so they have equal size.
+Pullback preserves uniform measure and intertwines the grid operator.
+Every retained mixed phase is a product of the singles and belongs to
+this pullback.  Its orthogonal complement for the full pullback space
+is precisely the space with zero fiber sums.  The strict gap is
+therefore necessary by completeness.  Conversely it is sufficient by
+the square calculation in Theorem~\ref{moments:thresholds} at
+\(2\lambda\), since \(4\cos^2(\pi/M)>2\).
+
+The phases separate exactly the base vertices.  To check the local
+alternative, a simple four-cycle projects to a nonbacktracking closed
+walk of length four, hence a grid square since \(M\ge5\).  At each
+base vertex there are \(\binom42 2^2=24\) such squares, each with at
+most one closed lift at a chosen vertex.  If all lift closed everywhere,
+the positive step permutations commute.  Their transitive action
+identifies \(X\) with the axis graph on \(\mathbb Z^4/\Gamma\) for a
+finite-index subgroup \(\Gamma\subset M\mathbb Z^4\).  A proper
+inclusion gives an extra character outside the grid character group.
+Subtract a grid frequency to obtain another extra frequency \(\xi\)
+in cycles per step with \(|\xi_j|\le1/(2M)\).  Its energy is at most
+\[
+    16a^{-2}\sin^2(\pi/(2M))
+       =\lambda/\cos^2(\pi/(2M))<2\lambda .
+\]
+This contradicts the strict gap by character orthogonality.  The
+ordinary grid itself has all twenty-four squares at each vertex.
+\end{proof}
+
+Here the tensor recovers addition, the generator fixes a cometric
+and positivity constrains individual edges. A positive heat step
+changes which of these equations an observer can test.

@@ -1,0 +1,577 @@
+\chapter{Growth tests for reversible placement}\label{ch:growth}
+
+Fix the complete nonconstant band \(V\) of Chapter~\ref{ch:orders},
+with real orthonormal eigenletters \(1,f_1,\ldots,f_b\).
+Write \(A_p=M_{f_p}|_{\mathcal H}\) on the real reached space.
+For an integer \(n\ge1\) consider all orders, the full closed
+cutoff, and bounded real marks. The list of positive times can be
+chosen freely, but its rational rank must exceed \(n\). Every
+nonempty composition of listed steps is allowed in a gap.
+Write \(n_*\) for the least feasible dimension, with value
+\(\infty\) if there is none. By Theorem~\ref{orders:signed} the
+same minimum results from asking for some infinite set of times
+with a common jump bound.
+
+We first remove the Euclidean placement, positivity and spectral
+gap conditions from the test for finiteness of \(n_*\). The price is
+a possible ambiguity of one coordinate in the minimum. We will then
+remove the remaining frame search when the reached multiplicities
+are bounded. Neither argument assumes full differential rank.
+
+The graph here is an auxiliary object in a test on the reached
+space. Its vertices index linear functionals. The graph in
+Theorem~\ref{spatial:larger} instead records positive transitions
+in a particular realization and can acquire arbitrarily many
+hidden directions. The distinction matters when taking an infimum.
+
+\section{A scalar inequality on a graph}
+
+Take a countable connected undirected graph \(X\) with root \(o\)
+and uniform polynomial growth. With edge length one put
+\[
+ V_X(r)=\sup_{x\in X}|B_X(x,r)|,\qquad
+ \rho(X)=\limsup_{r\to\infty}\frac{\log V_X(r)}{\log r}.
+\]
+In particular the degrees are bounded. A test on \(X\) consists
+of a real Parseval family \(v_x\in\mathcal H\), each supported
+on at most \(K\) energies for one fixed \(K<\infty\), and the bound
+\begin{equation}\label{growth:unit}
+        |\langle v_x,1\rangle|\le C e^{-c\,d_X(o,x)},\qquad c>0.
+\end{equation}
+The unit coordinate can be signed or zero. At each vertex choose
+a vector \(d(x)\) from
+\(\{0,\pm M e_p:1\le p\le b\}\subset\mathbb R^b\), for a single
+positive integer \(M\). Choose \(s>0\), put \(T=K_s|_{\mathcal H}\),
+and define
+\[
+ \begin{split}
+ F_x&=(v_x,d_1(x)v_x,\ldots,d_b(x)v_x),\\
+ G_x&=(Tv_x,A_1Tv_x,\ldots,A_bTv_x).
+ \end{split}
+\]
+Require for some \(C'<\infty\), for all finitely supported lists
+\(\xi_x\in\mathcal H^{b+1}\),
+\begin{equation}\label{growth:scalar}
+ \begin{split}
+ \left|\sum_x\langle\xi_x,G_x\rangle\right|
+ \le C'\bigg(&\sum_x|\langle\xi_x,F_x\rangle|\\
+ &+\sum_{\{x,y\}\in E(X)}
+  |\langle\xi_x,F_y\rangle+\langle\xi_y,F_x\rangle|\bigg).
+ \end{split}
+\end{equation}
+The second sum counts unordered nonloop edges once.
+Finite spectral test vectors suffice by density and local finiteness.
+The paired scalar on each edge encodes symmetry. The same coefficient
+has to solve the row equations at its two ends. Allowing two
+independent coefficients would give a different test.
+
+Let \(\zeta\) be the infimum of \(\rho(X)\) over successful tests,
+with empty infimum \(\infty\). Write \(q\) for the supremal size
+of an algebraically independent family in the real gradient algebra
+\(\mathcal A\). In particular \(q\ge e\), the maximum differential
+rank of this algebra, since independent differentials at one point
+give a joint image with interior. We use algebraic independence only
+through independence of monomials.
+
+\begin{theorem}[Growth infimum]\label{growth:infimum}
+Finite placement is possible exactly when \(\zeta<\infty\).
+In that case \(q\le\zeta\) and
+\begin{equation}\label{growth:dimensions}
+      \max(q+1,\lceil\zeta\rceil)\le n_*
+                       \le \lfloor\zeta\rfloor+1 .
+\end{equation}
+More precisely a successful test gives placement in every \(n\)
+for which its graph satisfies the summable bound~\eqref{growth:profile} of Chapter~\ref{ch:spatial}.
+For each such \(n\) one comparison works for all sufficiently late
+times with positive semidefinite reversible stochastic steps, a
+common jump bound on each compact subinterval and arbitrary fixed
+positive spacing.
+\end{theorem}
+
+A noninteger \(\zeta\) determines the minimum. At an integer
+\(\zeta=k\) the answer is \(k+1\) if the infimum is unattained,
+if \(k=q\), or if
+\(\sum_{j\ge0}2^{-jk}w(2^j)=\infty\), where \(w(j)=\dim W_j\)
+is the propagated half-space dimension of~\eqref{orders:halves}.
+A test satisfying~\eqref{growth:profile} at \(n=k\) gives \(k\).
+The signed test of Theorem~\ref{orders:signed} at dimension \(k\)
+decides the remaining alternative. These sufficiency statements
+do not fix a prescribed early observation time.
+
+\subsection{What the scalar inequality supplies}
+
+Write \(R u=(\langle v_x,u\rangle)_x\) and
+\(D_p=\operatorname{diag}(d_p(x))\). Parseval means that \(R\) is
+an isometry. Condition~\eqref{growth:scalar} is equivalent to a
+bounded real symmetric matrix \(S\) supported on edges and the
+diagonal with
+\begin{equation}\label{growth:equations}
+                      SR=RT,\qquad SD_pR=RT A_p .
+\end{equation}
+Indeed send \((\xi_x)\) to the list of scalars inside the absolute
+values on the right of~\eqref{growth:scalar}, in the \(\ell^1\)
+space of loops and edges. The sum on the left before absolute value
+defines a bounded linear functional on this image. Extend it by
+Hahn--Banach and take its bounded coefficients as the entries of
+\(S\), using each edge coefficient symmetrically. The degree bound
+gives operator boundedness. Testing one vertex at a time gives
+\(G_x=\sum_y S_{xy}F_y\), exactly~\eqref{growth:equations}
+by self-adjointness of \(T,A_p\). The converse is summation.
+There is no constraint yet on the spectrum of \(S\) off the
+isometric range.
+
+For \(j\ge1\) both \(T^j v_x\) and \(A_p T^j v_x\) are in
+the row span of \(B_X(x,j)\), by taking adjoints of \(S^jR\)
+and \(S^jD_pR\). Interpolate the energy indicators and the
+constant function one on the at most \(K\) occupied, nonzero
+heat eigenvalues, using the powers \(1,\ldots,K\). It follows that
+\begin{equation}\label{growth:row}
+ E_\lambda v_x,\quad A_p E_\lambda v_x,\quad A_p v_x
+       \ \in\ \operatorname{span}\{v_y:d_X(x,y)\le K\}.
+\end{equation}
+Choose a vertex where \(E_0 v_x\ne0\). Starting there obtains
+the unit at cost \(K\) and then each operation \(E_\mu A_p\) at
+cost \(2K\). Such products through length \(j\) span \(W_j\) after
+closure by~\eqref{orders:halves}, and the containing ball span is
+finite dimensional. Consequently
+\begin{equation}\label{growth:root}
+              w(j)\le V_X((2j+1)K).
+\end{equation}
+Each \(W_j\) is now a finite spectral sum of subspaces and is
+\(L\)-invariant. The double commutator~\eqref{words:double} writes
+each gradient multiplication as a sum of differential words.
+Thus for \(l\) algebraically independent gradient expressions we have
+\(w(C_l j)\ge\binom{j+l}{l}\), by their monomials. Here the fixed
+integer \(C_l\) may depend on the chosen expressions. This proves
+\(q\le\zeta\).
+
+\subsection{Obtaining the graph from a comparison}
+
+Suppose a comparison exists in dimension \(n\). In counting
+coordinates Proposition~\ref{orders:gram} gives an isometry \(R\)
+and~\eqref{growth:equations} for one reversible step \(S\), initially
+with arbitrary bounded diagonal \(D_p\). Lemma~\ref{orders:select}
+uses the whole time list and bounds the number of energies in each
+row uniformly. The support graph of \(S\) has growth \(O((1+r)^n)\)
+by packing. It is connected since the complete cutoff makes the
+eigenvalue one simple. For \(u=R1\) we have \(u_x=\sqrt{\pi_x}>0\).
+There is \(\theta\in(0,1)\) with
+\[
+         \|((I+S)/2)^j-uu^*\|\le\theta^j .
+\]
+Indeed the upper gap follows from completeness and the first
+positive energy, and the lazy step has nonnegative spectrum.
+Taking the \(x,o\) entry for \(j<d_X(x,o)\) gives
+\(u_x u_o\le\theta^j\), which proves~\eqref{growth:unit}.
+
+Choose \(M\) larger than the supremum of the sums of the absolute
+mark coordinates. At each site write its tuple as a convex
+combination of the allowed vectors, giving weight \(|d_p|/M\)
+to the appropriate signed \(p\)-th vector and the balance to zero.
+Replace the site by its positive-weight copies. The isometry \(J\)
+to these coordinates multiplies each copy by the square root of
+its weight. The new diagonal marks satisfy \(J^*D'_pJ=D_p\), so
+\(JR,JSJ^*,D'_p\) satisfy~\eqref{growth:equations}. Join copies
+over one vertex and across each old edge. Ball volumes increase by
+at most a constant factor, and distances between copies differ from
+the old distances by at most one. All test conditions now hold.
+
+Thus \(\zeta\le n\). Theorem~\ref{orders:uniform} gives
+\(\sum_{j\ge1} w(j)/j^{n+1}<\infty\), equivalently
+\(\sum_{i\ge0}2^{-in}w(2^i)<\infty\) by grouping dyadic intervals.
+The monomial bound above forces \(n>q\). These are the lower
+bounds and the claimed endpoint exclusions.
+
+\section{Creating a positive unit and an upper gap}
+
+\begin{proof}[Proof of Theorem~\ref{growth:infimum}, sufficiency]
+Take a successful test satisfying~\eqref{growth:profile}.
+Reroot at a vertex with nonzero unit coefficient, changing the
+constant in~\eqref{growth:unit} if necessary. Use the first
+height of Lemma~\ref{growth:anchor}. Put
+\(\mu(z)=c_\varepsilon e^{-\varepsilon\|z\|_1}\) on \(Y=\mathbb Z^n\),
+normalized to probability, with small \(\varepsilon>0\).
+
+\emph{Replicating the equations.}
+In \(\ell^2(X)\otimes L^2(Y,\mu)\) retain the subspace constant
+on each cell at each type. Its orthonormal basis uses
+\(\delta_x\otimes\mathbf1_C/\sqrt{\mu(C)}\).
+In these coordinates the isometry of tensoring with the constant
+is
+\[
+              (J a)_{x,C}=\sqrt{\mu(C)}a_x .
+\]
+Let \(S'\) be the compression of \(S\otimes I\) to the subspace,
+and \(D'_p(x,C)=d_p(x)\). Matrix entries of the compression
+are zero between disjoint cells and between nonadjacent distinct
+types. For equal types only the diagonal remains.
+As \(S'J=JS\) and \(D'_pJ=JD_p\), the isometry \(R'=JR\) satisfies
+\eqref{growth:equations} with these new matrices. They have bounded
+displacement in the locations \(y(x,C)\), and the new rows retain
+the same energy bound.
+
+At location \(y\) let \(m_y\) be the number of slots and \(b_y^2\)
+the sum of squared unit coordinates of \(R'\) there. We have
+\[
+          1\le m_y\le C_4,\qquad c_5\mu(y)\le b_y^2\le C_5\mu(y).
+\]
+Indeed the root copy at \(y\) gives the lower bounds. A slot at
+height \(h\) contributes at most
+\(C^2\mu(y)h^n\exp(5\varepsilon n h-2c(h-1))\)
+by~\eqref{growth:unit} and~\eqref{growth:cell}. Choose
+\(5\varepsilon n<c\) and sum over the boundedly many slots.
+Rotate orthogonally within each location to make every unit
+coordinate there \(b_y/\sqrt{m_y}\), taking \(b_y>0\).
+Conjugate the matrices by the same rotation. Write \(Q\) for
+the resulting isometry, \(\widetilde S,\widetilde D_p\) for the
+matrices and \(\alpha=Q1\). The equations persist, and the rows
+of \(Q\) use at most \(C_4K\) energies. The positive coordinates
+of \(\alpha\) have uniformly bounded ratios at any fixed bounded
+displacement. We no longer need diagonal insertions in the signed
+criterion.
+
+\emph{An auxiliary contraction.}
+There is a positive semidefinite symmetric bounded-displacement
+matrix \(B\) fixing \(\alpha\) with
+\(\theta=\|B|_{\alpha^\perp}\|<1\). To see this, set
+\(a_0=e^{-\varepsilon}\) and use the one-dimensional law proportional
+to \(a_0^{|j|}\) on \(\mathbb Z\). Move toward zero from a nonzero
+site with probability \(1/4\), to each neighbor farther from zero
+with probability \(a_0/4\), and otherwise hold. Detailed balance
+holds and holding is at least \(1/2\), so the spectrum is nonnegative.
+For \(j>0\) the weighted Cauchy--Schwarz estimate is
+\[
+ |f(j)-f(0)|^2\le
+  \frac{1}{1-\sqrt{a_0}}\sum_{i=1}^j
+          a_0^{-(j-i)/2}|f(i)-f(i-1)|^2 .
+\]
+Multiply by the site probability and sum in \(j\), then reflect for
+the negative side. The geometric series bounds the variance by a
+constant times the Dirichlet energy. This proves a positive gap.
+The product transition on \(Y\) has the same properties by the
+orthogonal splittings of each factor into constants and centered
+functions.
+
+Change its stationary law to \(b_y^2\) by multiplying all
+off-diagonal symmetric flows by a fixed positive constant small
+enough to keep at least half the new mass for holding. This is
+possible by the two-sided mass bounds. The energy scales by the
+fixed constant, and variances are comparable by taking the infimum
+of the squared norm after subtraction of constants. Thus the gap
+persists. In counting coordinates lift this transition by the
+isometry sending \(\delta_y\) to the normalized constant vector
+on its \(m_y\) slots. Extend by zero on the orthogonal complement.
+This gives \(B\).
+
+\emph{Restoring the equations with a gap.}
+Use the proof of Lemma~\ref{orders:interp} on
+\(\widetilde S Q=QT\). For a fixed integer \(m_1\) depending
+only on the row energy bound and maximal neighborhood size it gives
+symmetric bounded-displacement matrices \(Z_f\) satisfying
+\[
+         Z_f Q=Qf(T),\qquad
+         \|Z_f\|\le C_6\|f\|_{C^{2m_1}([0,1])}.
+\]
+For this norm version no gap or contraction on the complementary
+space is needed. The interpolation nodes are the occupied heat
+values in \([0,1]\). In the lemma's formulas \(X\) is a bounded
+sum of diagonal coefficients times powers of \(\widetilde S\),
+and \(Y\) uses fixed powers on either side of a matrix with bounded
+entries on a bounded-degree graph. Their coefficient bounds and
+finite displacement follow from exactly the Hermite and remainder
+estimates there.
+
+Sandwiching gives \(C_f=\widetilde S Z_f\widetilde S\), with
+\[
+ C_f Q=QT^2 f(T),\qquad
+ C_f\widetilde D_p Q=QT^2 f(T) A_p .
+\]
+Choose smooth \(f\) with \(T^2 f(T)=\Pi_0\), projection onto the
+constant line, using isolation of the eigenvalue one. Write \(C_*\)
+for this choice. Take a smooth \(\chi\) equal to one on the
+nonconstant spectrum and supported strictly below one, and let
+\(f_l(t)=\chi(t)t^{l-2}\) for large integers \(l\). Then
+\(T^2 f_l(T)=T^l(I-\Pi_0)\) and \(\|C_{f_l}\|\to0\) by the fixed
+derivative bound. Choose \(l\) with \(\|C_{f_l}\|<1/4\) and
+\(N\) with \(\|C_*\|^2\theta^N<1/4\). Set
+\[
+                  S_*=C_* B^N C_*+ C_{f_l}.
+\]
+Since the rightmost \(C_*\) sends the ranges of \(Q\) and
+\(\widetilde D_pQ\) into the line of \(\alpha\) and fixes
+\(\alpha\), we have
+\[
+ S_*Q=QT^l,\qquad S_*\widetilde D_pQ=QT^l A_p,\qquad
+                \|S_*|_{\alpha^\perp}\|<1/2 .
+\]
+Indeed the symmetric \(C_*\) preserves \(\alpha^\perp\).
+All matrices have bounded displacement, bounded norm and bounded
+row support. The local ratios of \(\alpha\) give
+\((|S_*|+\sum_p|\widetilde D_p|)\alpha\le C_7\alpha\)
+entrywise.
+
+A fixed dilation of the lattice and distinct residues in its first
+coordinate separate all slots, followed by scaling to the desired
+spacing. We have proved the all-order signed test of
+Theorem~\ref{orders:signed} at time \(ls\). That theorem yields the
+claimed late-time comparison. If \(n>\zeta\), some successful test
+has \(\rho(X)<n\), which implies~\eqref{growth:profile}. This proves
+the upper bound and finishes the proof.
+\end{proof}
+
+\section{Actual products at bounded multiplicity}
+
+Suppose henceforth that \(b_\lambda=\dim H_\lambda\le m\) uniformly
+on reached energies. Use the maps
+\[
+                  E_\mu A_p|_{H_\lambda}:H_\lambda\to H_\mu
+\]
+and the identities on the individual spaces. This family is closed
+under adjoints. A path is a composable list of these maps.
+Let \(D_\lambda(k)\) be the dimension of the span of the ranges
+of all path products of length at most \(k\) from \(H_\lambda\),
+including the identity. Allow value \(\infty\). Define
+\[
+ D_{\rm orb}(k)=\sup_\lambda D_\lambda(k),\qquad
+ \delta=\limsup_{k\to\infty}\frac{\log D_{\rm orb}(k)}{\log k}.
+\]
+In particular \(D_0(k)=w(k)\) with the convention on infinite
+dimension. The unit sees only this one starting energy. Even when
+we use every starting energy, a graph of nonzero blocks can overcount
+the dimensions reached by products.
+For example the two arrows from a line to a plane by \(v\mapsto(v,0)\)
+and then to a line by \((x,y)\mapsto y\) have zero product. Even a
+basis in the plane rotated by \(45\) degrees gives scalar paths
+through both basis vectors without a nonzero product. We will choose
+one basis in each energy using all increasingly long return paths.
+
+\begin{theorem}[Growth of projected products]\label{growth:orbits}
+There is a real orthonormal reached eigenbasis whose graph
+\(\Gamma\), joining distinct vectors at a nonzero matrix entry
+of any measured multiplication, is connected and satisfies
+\begin{equation}\label{growth:compare}
+ D_{\rm orb}(k)\le m V_\Gamma(k),\qquad
+ V_\Gamma(k)\le m D_{\rm orb}(\lceil C_m k\rceil)
+                           \qquad(k\ge1).
+\end{equation}
+This basis assertion applies also to any finite list of bounded
+real measurements on its reached space, without a band hypothesis.
+In the complete-band experiment \(\zeta=\delta\), including the
+infinite case. Thus
+polynomial growth of \(D_{\rm orb}\) is necessary and sufficient
+for \(n_*<\infty\), with~\eqref{growth:dimensions} using
+\(\delta\) in place of \(\zeta\). The sufficient bound
+\eqref{growth:profile} may likewise be tested on \(D_{\rm orb}\).
+\end{theorem}
+
+\subsection{One basis for all paths}
+
+Call the maps above arrows. For fixed source and target an
+operator has cost at most \(l\) if it is a finite linear combination
+of path products of length at most \(l\). Costs add as upper bounds
+under composition, do not increase under adjoint, and take the
+maximum as an upper bound under finite linear combinations. In
+computing costs of maps between subspaces, extend by zero on
+orthogonal complements.
+
+At an energy \(x\) let \(\mathcal L_x(l)\) be the unital real
+star algebra generated by return paths at \(x\) of length at most
+\(l\). Every element costs at most \(m^2l\). Indeed products of
+generators of successively increasing length span an ascending
+sequence in dimension at most \(m^2\), and the first equality of
+successive spans gives stabilization. Starting with the identity
+at \(l=0\), refine its orthogonal partition at each integer \(l\)
+into minimal projections of \(\mathcal L_x(l)\), splitting within
+each old corner. A subprojection of an old projection lies in its
+corner, so the resulting projections are minimal in the new algebra.
+At most \(m-1\) strict refinements occur at \(x\). Choose orthonormal
+bases of the final summands. Write \(P_e(l)\) for the projection
+containing a chosen basis vector \(e\) at scale \(l\). A self-adjoint
+element of a minimal corner is scalar on its range, since its
+spectral projections belong to the same algebra.
+
+Fix now a scalar path \(e_0,\ldots,e_k\) in this basis, at energies
+\(x_0,\ldots,x_k\), with arrows \(T_i\) having the indicated nonzero
+entries from \(e_{i-1}\) to \(e_i\). Visits to the same energy are
+different positions. We may choose scales \(l_i\) along the path,
+put \(P_i=P_{e_i}(l_i)\), and compress the arrows to
+\(A_i'=P_i T_i P_{i-1}\). All the indicated entries survive.
+A one-position path at \(i\) means \(P_i\).
+
+\begin{lemma}[Refining an invertible interval]\label{growth:interval}
+On an interval of positions suppose all the internal compressed
+arrows are invertible between the current ranges. Let \(W\ge1\)
+be an integer bounding the scales and the costs of all contiguous
+compressed subpaths there. The positions admit a common new scale
+\(l'\ge 2W\) with the following properties.
+\begin{enumerate}
+\item The new compressed arrows are positive multiples of onto
+isometries. The new scale and every new subpath cost are at most
+\(C_m W\).
+\item If any one current corner \(P_i\mathcal L_{x_i}(l')P_i\)
+contains a nonscalar self-adjoint element on its range, the range
+dimension strictly decreases throughout the interval.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Renumber the interval from zero and put \(c=m^2+2\). For \(L\ge W\)
+write
+\[
+    \mathcal C_i(L)=P_i\mathcal L_{x_i}(L)P_i,\qquad
+                  d_i(L)=\dim\mathcal C_i(L).
+\]
+If \(B_i\) is the compressed path from zero to \(i\), the map
+\(Z\mapsto B_i^* Z B_i\) injects \(\mathcal C_i(L)\) into
+\(\mathcal C_0(cL)\). Invertibility gives the injection and the
+cost is at most \(2W+m^2 L\). Similarly use \(Z\mapsto B_i Z B_i^*\)
+in the other direction. Thus for every \(i\)
+\[
+       d_0(L)\le d_i(cL)\le d_i(c^2L)\le d_0(c^3L).
+\]
+
+For one \(L=c^{3j}W\), \(0\le j<m^2\), the extreme dimensions
+agree since they range between \(1\) and \(m^2\). Hence at all
+positions \(\mathcal C_i(cL)=\mathcal C_i(c^2L)\).
+Take \(l'=cL\) and \(P'_i=P_{e_i}(l')\le P_i\).
+The two products
+\[
+ (A_i')^*P'_i A_i'\in\mathcal C_{i-1}(c^2L),\qquad
+ A_i'P'_{i-1}(A_i')^*\in\mathcal C_i(c^2L)
+\]
+have the claimed memberships by the cost bound. They therefore
+belong to the corresponding corners at \(l'\).
+Compressing by \(P'_{i-1}\) and \(P'_i\), respectively, gives
+positive scalars on the new ranges, nonzero because the indicated
+entry survives. Thus the refined arrow is a multiple of an onto
+isometry. New dimensions agree throughout. A nonscalar self-adjoint
+element in an old corner forces that projection to split, giving
+the second assertion.
+
+To bound cost, take any subinterval, with old ranges of dimension
+\(r\). Insert the \(P'_i\) at all positions including the endpoints.
+The result is a linear combination of paths using at most \(r^2-1\)
+insertions. Indeed scan from the left endpoint in the direction
+of the arrows. Keep the span of products with optional insertions.
+It starts with the identity span, retains dimension at each
+invertible arrow, and at position \(i\) changes from \(V'\) to
+\(V'+P'_i V'\). If there is no enlargement the insertion is
+unnecessary in a spanning list. At each enlargement the maximum
+number used by that list increases by at most one, and dimension
+never exceeds \(r^2\). Each resulting term costs at most
+\(m^2 W+(m^2-1)m^2 l'\) by the old subpath bounds and the loop
+algebra cost, also bounding the one-position case. Since
+\(l'\le c^{3m^2}W\), this proves the lemma.
+\end{proof}
+
+\subsection{Linear cost of a nonzero product}
+
+Begin with singleton intervals, scales zero and weights one.
+Each interval \(I\) will have invertible internal compressed arrows
+and an integer weight \(w_I\ge1\) bounding all its scales and
+subpath costs. Merge consecutive intervals wherever their common
+boundary arrow is currently invertible on the ranges. For each
+resulting maximal interval \(J\), take \(u_J=2\sum_{I\subseteq J}w_I\).
+This bounds its subpath costs, since each crossing uses one original
+arrow with endpoint projections already supplied by the old pieces.
+If a single interval remains, its compressed product is nonzero.
+
+Otherwise for each \(J\) apply Lemma~\ref{growth:interval} with
+\[
+ W_J=u_J+\sum_{J'\ {\rm adjacent\ to}\ J}u_{J'}+2 ,
+\]
+using just the preceding and following intervals along the path.
+Perform all these refinements from the old projections.
+Every interval of maximal current dimension has a boundary arrow
+to a space of no larger dimension. This compressed arrow is nonzero
+and noninvertible. Its Gram operator on the maximal side is therefore
+nonzero and singular, hence nonscalar. The compressed arrow costs at
+most \(W_J\), so its Gram operator belongs to the old endpoint
+corner at the new scale, which is at least \(2W_J\).
+The maximal dimension accordingly decreases throughout each such
+interval. No dimension increases and all boundary entries survive.
+
+The new intervals have weights \(w'_J\le C_m W_J\).
+Since each \(u_J\) is charged at most three times,
+\(\sum_J W_J\le8\sum_I w_I\).
+There are at most \(m-1\) rounds of strict decrease of the maximum
+dimension. In dimension one every surviving arrow is invertible.
+The last merge thus gives a nonzero compressed product of cost
+\(O_m(k+1)\). At least one original product in its expansion is
+nonzero from \(H_{x_0}\) to \(H_{x_k}\). Its individual endpoint
+matrix entry may differ from the one used to choose the path.
+This proof changes the projections along a path but never changes
+the scalar basis.
+
+\begin{proof}[Proof of Theorem~\ref{growth:orbits}]
+In the chosen basis, expansion of a path product shows that each
+of its nonzero coordinates is accessible by a scalar path from
+one of at most \(m\) initial basis vectors. This gives the first
+inequality of~\eqref{growth:compare}. The graph is connected,
+since products starting at the unit have dense span in the reached
+space. Conversely every energy visited in the scalar ball of
+radius \(k\ge1\) contributes at least one nonzero vector to the
+product span from the initial energy through length
+\(\lceil C_m k\rceil\), by the linear cost just proved. The
+different energies are orthogonal and there are at most \(m\)
+vertices per energy. This gives the second inequality, regardless
+of finiteness of the balls.
+
+For any successful scalar test, at each \(\lambda\) choose at
+most \(m\) vertices whose projected rows \(E_\lambda v_x\) span
+\(H_\lambda\). Such a list exists by Parseval. Equation~\eqref{growth:row}
+gives
+\[
+          D_{\rm orb}(k)\le m V_X((2k+1)K),
+\]
+so \(\delta\le\zeta\).
+
+Suppose \(\delta<\infty\). The chosen basis graph now has uniform
+polynomial growth of exponent \(\delta\). We construct a test
+with the same growth bound, converting its local symmetric
+multiplications into diagonal marks. Write \(e_i\) for the basis,
+and \(a^p_{ij}=\langle e_i,A_p e_j\rangle\). Choose an integer
+\[
+                   M>\sup_i\sum_{p,j}|a^p_{ij}|,
+\]
+finite by bounded degree and boundedness of the multipliers.
+
+Let \(\mathbf e_p\) be the \(p\)-th coordinate vector in the
+mark space. Use the following nonzero rows and marks.
+\begin{itemize}
+\item For \(i<j\) and \(a^p_{ij}\ne0\), take the two rows
+\[
+    \sqrt{|a^p_{ij}|/(2M)}(e_i\pm e_j)
+       \quad\text{with marks}\quad
+       \pm M\operatorname{sgn}(a^p_{ij})\,\mathbf e_p .
+\]
+\item For \(a^p_{ii}\ne0\), take
+\(\sqrt{|a^p_{ii}|/M}\,e_i\) with mark
+\(M\operatorname{sgn}(a^p_{ii})\,\mathbf e_p\).
+\item At each \(i\) add
+\(\sqrt{1-M^{-1}\sum_{p,j}|a^p_{ij}|}\,e_i\)
+with mark zero.
+\end{itemize}
+Adding the outer products of a pair cancels its off-diagonal terms,
+and taking their signed difference gives precisely the two desired
+off-diagonal entries after multiplication by the mark coordinate.
+Thus the analysis map \(R\) is isometric and
+\(R^*D_pR=A_p\). Join rows with a common basis vector in their
+support. This graph is connected by the last family and the
+paired rows. Each row uses at most two energies, and only
+finitely many rows have a nonzero unit coordinate, proving
+\eqref{growth:unit}. Each basis index is used a uniformly bounded
+number of times. The supports of all rows in a radius-\(k\) ball
+lie within distance \(k+1\) of a chosen basis index of its center
+in \(\Gamma\), so \(V_X(k)\le C V_\Gamma(k+1)\).
+
+For any \(s>0\) the matrix \(S=RTR^*\) is symmetric and supported
+on these edges and the diagonal, since \(T\) is diagonal in the
+basis. It satisfies~\eqref{growth:equations} by the two compression
+identities. This proves \(\zeta\le\delta\) and preserves the
+summable profile up to constants by~\eqref{growth:compare}.
+Indeed \(\Psi(r')\le(r'/r)^n\Psi(r)\) for \(r'\ge r\), by monotonicity
+of \(\omega\), so bounded changes of radius suffice.
+The remaining assertions follow from Theorem~\ref{growth:infimum}.
+\end{proof}
+

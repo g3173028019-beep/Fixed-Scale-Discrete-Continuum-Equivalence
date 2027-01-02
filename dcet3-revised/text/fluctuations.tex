@@ -1,0 +1,818 @@
+\chapter{Fluctuations of the mass in a forecast cell}\label{ch:fluctuations}
+
+How much probability does a finite-precision reading collect?
+Fix the cosine experiment of Chapter~\ref{ch:histories} at sufficiently
+weak positive strength on the curve $h=\chi$. For $x$ sampled
+from $\nu$, a prescribed chart $q$ gives $Y=T_q(x)$ with law
+$\mu=(T_q)_*\nu$. Write
+\[
+         R_i(q,x)=\log\frac{\nu[x|_i]}{W_{x|_i}(q)} .
+\]
+At the first prefix narrow enough to fit the mesh, one might use
+that prefix alone to estimate the cell mass. Earlier branches can
+also reach the cell. Theorem~\ref{histories:barrier} shows that
+what matters is the \emph{largest} $R_i$ up to that first crossing.
+This explains why a Brownian maximum appears in the precision
+profile of Theorem~\ref{histories:profile}.
+
+The difficult direction is the upper bound. If a cell is unusually
+heavy even though no retained prefix has high mass per unit width,
+its two halves must carry nearly equal masses in aggregate.
+Theorem~\ref{histories:heavy} quantifies this cancellation. Its
+proof begins by comparing two charts at the same input.
+
+\section{Oscillation at a fixed strength}
+
+Throughout the estimates, an
+arbitrarily small \emph{absolute} exponent loss $\eta>0$ can be fixed
+first, followed by a sufficiently small upper bound on strength.
+Constants $C_\epsilon$ need not remain bounded at zero. Since $S\to1$
+and $d_*\to1$, Lemma~\ref{histories:penalty} gives
+\begin{equation}\label{histories:smallball}
+   (T_p)_*\nu(I)\le C_\epsilon |I|^{1-\eta},
+   \qquad
+   \sup_{|I|=s}\#\{\text{stopped hulls meeting }I\}
+                             \le C_\epsilon s^{-\eta}.
+\end{equation}
+The mass estimate also holds in the $G_p,Q_p$ coordinates. In
+particular it applies to $u_{x,1}$, and to finite length-$l$ columns
+with any continuation on intervals of length at least $.51^l$,
+by a bounded enlargement.
+
+\begin{lemma}[Spreading the two log scales]\label{histories:smoothing}
+For $C(w)=A(w)$ or $D(w)$ there is an absolute $C_*$ such that
+if a $\nu$-word $w$ has a free segment of length at least
+$C_*\log_2 L$, $L\ge2$, then conditionally on any specified words
+before and after that segment,
+\[
+            \sup_y\Pr\{|\log C(w)-y|\le 1/L\}\le C_\epsilon/L .
+\]
+\end{lemma}
+\begin{proof}
+Fix surrounding words $a,b$ and independent words $u,v$ of length
+$l\ge10\log_2\tau$ from their $\nu$-marginals, $\tau\ge2$.
+We first bound the characteristic function of $\log C(auvb)$ at
+$\tau$ by $C_\epsilon\tau^{-.02}$. At the cut $au\mid vb$,
+\eqref{histories:cut} leaves, apart from one-variable terms, the sum
+\[
+      \sum_{i=1}^3 c_i
+       \log\langle V_i(\bar u\bar a),V_i(vb)\rangle ,
+ \qquad c=(-2,1,0)\ \text{or}\ (1,-2,1).
+\]
+Fix on each side the nearest $d=\lfloor .4\log_2\tau\rfloor$ signs.
+Within a pair of such boxes the last two terms vary by
+$O(.14^d)=O(\tau^{-1.12})$. The first columns vary by $O(.51^d)$.
+By \eqref{histories:state} their differences from a reference are
+$\Delta x\, h+O(.08^d)$, where $\Delta x$ is the difference of their
+mode-one entries, $h=e_1+O(\epsilon)$ fixed in each box. The error
+uses $B(w)\le(.51\cdot.14)^d$. Taylor expansion of the mixed term
+therefore leaves $c'\Delta x\Delta y$ with $|c'|\asymp1$, to error
+$O(\tau^{-1.12})$ after absorbing single-variable functions.
+Indeed $.51^{3d}$ and $(.51\cdot.08)^d$ obey this bound and the mixed
+derivative in the two $h$ directions is $c_1+O(\epsilon)$.
+
+Absorb the single-variable phases into complex measures on the two
+entries. Their variations satisfy \eqref{histories:smallball} at
+scale $\tau^{-1.04}$ with $\eta=.01$ by reversal and the length
+condition. Smooth at that scale by a probability bump, losing at
+most $C_\epsilon\tau^{-.04}$ times the box pair mass in the
+oscillatory integral. Each smoothed density has squared $L^2$ norm
+at most $C_\epsilon\tau^{1.04\eta}$ times its box mass by the
+supremum bound. Plancherel applied to the kernel $e^{i\tau c'xy}$
+gives a factor $C\tau^{-1/2}$ times the two $L^2$ norms.
+Summing square roots of box masses costs at most $2^{d/2}$ per
+side. Since $-1/2+1.04\eta+.4<-.02$, this proves the claim.
+
+Take one hundred such free double blocks, now with half lengths
+$l=\lceil30\log_2 L\rceil$ and buffers of length $l$ between blocks.
+Condition on all other signs. By repeated \eqref{histories:cut}
+the law is bounded by a constant times the product law of the two
+hundred halves. This comparison is used for the positive interval
+event only. Up to a constant and error $O(.51^l)$, $\log C(w)$ is
+the sum of one function of each double block with the others held
+at reference. Indeed changing one block has an effect independent
+of more distant blocks to this error by cutting across the intervening
+buffers in \eqref{histories:cut}. The far factor cancels and the
+interaction changes by $O(.51^l)$ by contraction at either end.
+Telescope the fixed number of replacements. Under the independent law
+the characteristic function of the sum is bounded by
+$C_\epsilon(1+|\tau|)^{-2}$ through $|\tau|\le L$. Majorize the
+enlarged interval by a translated scaled squared sinc function whose
+Fourier transform is supported in $[-L,L]$ and bounded by $C/L$.
+Integration proves the result.
+\end{proof}
+
+Here is the common Fourier argument for a scalar in the state
+variable and a scalar in the plane variable. We use the transform
+$\widehat\mu(\xi)=\int e^{i\xi x}\,d\mu(x)$.
+
+\begin{lemma}[Two sources of cancellation]\label{histories:fourier}
+For charts $p,q$ put
+\[
+ H(p,q)=|u_{p,1}-u_{q,1}|+|b_{p,2}-b_{q,2}|,\qquad
+ \mathcal D=|s-t|+\min(s,t)\epsilon H(p,q),\quad s,t>0 .
+\]
+There is an absolute $\gamma>0$ such that
+\begin{equation}\label{histories:commoninput}
+ \left|\int e^{i\xi(sT_p(x)-tT_q(x))}g(x)\,d\nu(x)\right|
+     \le C_\epsilon(1+|\xi|\mathcal D)^{-\gamma}
+\end{equation}
+for weights bounded by one with variations $O(.52^j)$ after $j$
+digits, including uniformly bounded conditional likelihoods by
+rescaling. The same conclusion with $\mathcal D=1$ holds for a
+phase $F_0(Z_x)$ with bounded $C^2$ norm on the small plane ball
+and $|dF_0(Z_w)d_w|\ge c_\epsilon>0$ for all sufficiently long
+prefixes. Constants may depend on these bounds.
+\end{lemma}
+\begin{proof}
+First we record the uniform geometry for the state case. For
+differences at $p,q$, \eqref{histories:cone} and the line-plane
+identity give
+\[
+ \|\Delta a\|+\|\Delta b_{\ge3}\|+\|\Delta u_{\ge2}\|
+                                      \le C\epsilon H(p,q).
+\]
+The three corresponding individual norms are $O(\epsilon^2)$.
+Direct substitution into $Q$ gives
+\begin{align}
+ \|T_p-T_q\|_{\infty,\Sigma}+|B_p-B_q|/\epsilon
+       &\le C\epsilon H(p,q),\notag\\
+                 H(ip,iq)&\asymp H(p,q),\qquad i=\pm1 .
+ \label{histories:back}
+\end{align}
+For the second line use the plane leading factor $\ge.11$ in the
+cone and $\Delta u_{ip,1}=r\Delta u_{p,1}+O(\epsilon^2 H(p,q))$
+from the normalized first row. The bounds are absolute. On the
+state ball the $C^2$ norm of $T_p-T_q$ is $\le C_\epsilon H(p,q)$
+by the same quotient formulas.
+
+Suppose $\mathcal D>0$, set $F_0=(sT_p-tT_q)/\mathcal D$, which
+has uniformly bounded $C^2$ norm at fixed strength, and write
+$U_0(x)=dF_0(u_x)h_x$. We claim
+\begin{equation}\label{histories:derivative}
+                   \nu\{|U_0|\le y\}\le C_\epsilon y^\alpha
+\end{equation}
+for an absolute $\alpha>0$. Put $S=\epsilon s/B_p$,
+$T=\epsilon t/B_q$, $m=\min(S,T)$. Then
+$|S-T|+m\epsilon H\asymp\mathcal D$ by \eqref{histories:back}.
+Differentiating the rational functions gives
+\[
+ \epsilon\mathcal D U_0(x)=S-T+
+    m(\Delta b_2\,b_{x,2}-2\Delta u_1\,u_{x,1})
+                          +O(\epsilon^2\mathcal D).
+\]
+In fact $dQ_p(u_x)h_x$ has expansion
+$1+b_{p,2}b_{x,2}-2u_{p,1}u_{x,1}+O(\epsilon^4)$ and the remainder
+changes by $O(\epsilon^3 H)$ by the difference bounds above.
+At $+^\infty,-^\infty,+-^\infty$ the pairs
+$(b_{x,2}/\epsilon,u_{x,1}/\epsilon)$ form a triangle of area bounded
+below by \eqref{histories:linear}. At $r=1/2$ the first two limiting
+points are opposite, and the third has second coordinate zero but
+first coordinate nonzero. Thus $|U_0|\ge c/\epsilon$ on an entire
+cylinder of fixed absolute length by the variation estimates.
+
+This test restarts inside every descendant. Under restriction to
+$ix$ the chart pair becomes $ip,iq$ and the scales become
+$sW_i(p),tW_i(q)$ up to additive constants. The new $\mathcal D_i$
+is comparable to $\mathcal D$ by \eqref{histories:back}, since the
+width difference is $O(\epsilon H)$ and both widths are bounded
+below. The restriction identity holds on the state ball by the
+row calculation. The normalized action $L_i$ of $M_i$ on $u$
+satisfies $DL_i(u_x)h_x=\lambda_i(x)h_{ix}$ with
+$\lambda_i(x)=r+O(\epsilon)$, since it carries the projective line
+in the indicated plane to the next one. Therefore $|U_0(ix)|$ is
+at least a fixed fraction $c_0$ of the new normalized derivative.
+In each length-$j$ prefix there is a subcylinder of fixed extra
+length with $|U_0|\ge c c_0^j/\epsilon$. Its relative mass is
+bounded below. Removing such cylinders at successive fixed-length
+blocks until this lower bound falls below $y$ proves
+\eqref{histories:derivative}.
+
+We finish both Fourier estimates at once. In the state case use
+$C(w)=A(w)$, leading scale $2^{-1}$, tangent $h_w$, and tail quotient
+$Q_{\bar w}$. In the plane case use $C(w)=D(w)$, leading scale
+$2^{-3}$, tangent $d_w$, and tail quotient
+$\langle d_{\bar w},Z_z\rangle/(1+\langle Z_{\bar w},Z_z\rangle)$.
+Call the two scale exponents $b=1,3$. The law of either quotient
+under any conditional tail has interval mass $O_\epsilon(|I|^{1/4})$.
+This follows in the first case from \eqref{histories:smallball},
+and in the second from \eqref{histories:cone}, since the quotient's
+differential is $J+O(\epsilon)$ on the ball. For any such law
+$\rho$, supported on a fixed bounded interval,
+\begin{equation}\label{histories:energy}
+ \sum_{|j|\le R}\sup_{\xi\in[j,j+1]}|\widehat\rho(\xi)|^2
+                           \le C_\epsilon R^{1-\delta},\quad R\ge2,
+\end{equation}
+where $\delta$ is any available interval exponent. The unit-interval
+Sobolev inequality reduces this to integrals of squares of the
+transform and its derivative. Gaussian majorization bounds each by
+$C R\iint e^{-cR^2|x-y|^2}\,d\rho(x)d\rho(y)$ since the coordinate
+is bounded. Summation in distance shells gives the estimate.
+
+Put $\Omega=|\xi|\mathcal D$ large,
+$n=\lfloor(1-\beta)(\log_2\Omega)/b\rfloor$, $d=\lfloor n/3\rfloor$.
+Choose an absolute $\beta>0$ so small that $n-2d\ge
+C_*\log_2(\Omega^{2\beta})$ and $\Omega^{2\beta}.52^d\le\Omega^{-\beta}$
+at large frequency. Shrink the strength bound so
+\[
+          \Omega^{.95\beta}\le\Omega C(w)\le\Omega^{1.05\beta}
+                   \qquad (|w|=n),
+\]
+by the one-letter ratios and their limits. Write $x=wz$ and condition
+on the first and last $d$ signs of $w$. Freeze the weight at the
+first end and replace the law of $z$ given $w$ by its law given the
+last end alone. This costs $O_\epsilon(.52^d)$ by the likelihood
+in \eqref{histories:conditional}. Denote the state or plane column
+by $V$ in this paragraph. Taylor expansion in \eqref{histories:state}
+or \eqref{histories:plane} gives
+\[
+  \Omega F_0(V_{wz})=\Omega F_0(V_w)
+         +\Omega C(w)c\,Q_*(z)+O_\epsilon(\Omega^{-\beta}).
+\]
+Here $c$ is the directional derivative at the prefix and $Q_*$
+the indicated quotient, both evaluated at one completion of the
+fixed ends. The errors are bounded by a constant times
+$\Omega C(w)^2+\Omega C(w).52^d$. The derivative at $x$ differs
+from this $c$ by $O_\epsilon(.52^d)$. Thus ends with
+$|c|<\Omega^{-.05\beta}$ have probability
+$O_\epsilon(\Omega^{-.05\alpha\beta})$ by \eqref{histories:derivative},
+or are absent in the plane case.
+
+For the remaining ends, $\Omega C(w)c$ has modulus between
+$\Omega^{.9\beta}$ and $C_\epsilon\Omega^{1.05\beta}$. The conditional
+probability of each unit interval is $O_\epsilon(\Omega^{-.9\beta})$
+by taking logarithms and applying Lemma~\ref{histories:smoothing}.
+Average first over $z$. By \eqref{histories:energy} with $\delta=1/4$
+the conditional mean square of the resulting quotient transform is
+$O_\epsilon(\Omega^{(-.9+1.05\cdot.75)\beta})$. Cauchy--Schwarz,
+the omitted probabilities and the freezing errors give an absolute
+positive exponent. Bounded frequencies and $\mathcal D=0$ are
+immediate.
+\end{proof}
+
+\begin{theorem}[Averaged siblings with prescribed tails]\label{histories:siblings}
+For independent $p,x,y$ with law $\nu$,
+\begin{equation}\label{histories:sib}
+ \Pr\{x_0\ne y_0,\ |T_p(x)-T_p(y)|\le t\}\le C_\epsilon t .
+\end{equation}
+The two input measures may instead be
+$\sum_{w:\,C^{-1}s\le A(w)\le Cs}\nu[w]\delta_{wz}$ with arbitrary
+fixed, possibly different continuations $z$ for the two measures.
+In that case the bound holds for $s^{1+\gamma_1}\le t\le s$,
+with an absolute $\gamma_1>0$ and constants allowed to depend on $C$.
+\end{theorem}
+\begin{proof}
+Use $G_p$ since its change from $T_p$ is bi-Lipschitz. On opposite
+signs the difference is $\Phi(Z_p)$ in Lemma~\ref{histories:angle}.
+For a long prefix $w$ with $|\Phi(Z_w)|\le\epsilon^5$, the conditional
+expectation of
+$e^{i\xi(\Phi(Z_{wz})-\Phi(Z_w))}$ given $w$ has modulus at most
+\begin{equation}\label{histories:offset}
+                  C_\epsilon(1+|\xi|D(w))^{-\gamma}.
+\end{equation}
+Indeed divide the increment by $D(w)$ and apply the plane case of
+Lemma~\ref{histories:fourier}. Formula \eqref{histories:plane} gives
+bounded $C^2$ norm, and in $C^1$ the phase is within
+$O_\epsilon(.52^{|w|}+D(w))$ of $d\Phi(Z_w)d_w$ times the plane
+tail quotient. The latter quotient has derivative $1+O(\epsilon)$
+in every tangent direction $d_v$. This verifies the derivative test.
+
+Let $\omega$ denote the pushforward by this difference of the product
+restricted to opposite signs. For smooth cutoffs supported on
+$1/2\le|\xi|\le2$ with bounded derivatives through order four we prove
+\begin{equation}\label{histories:band}
+ \left|\int a(\xi/R)\widehat\omega(\xi)\,d\xi\right|
+          \le C_\epsilon R^{-\delta}(1+Rs)
+\end{equation}
+for an absolute $\delta>0$, using $s=0$ for untruncated inputs.
+The truncated measures have bounded mass since comparable-width
+words have bounded multiplicity along each code. Replacing their
+atoms by whole cylinders gives measures bounded by $C'\nu$ and
+moves scalar positions by $O_\epsilon(s)$. Thus single projected
+intervals of length $u$ cost $O_\epsilon((u+s)^{1-\eta})$.
+
+Stop $p$ at the first $w$ with $D(w)\le R^{-.9}$, so
+$D(w)\asymp R^{-.9}$. Condition on $w$. Divide each input into boxes
+$I$ by its first $d=\lceil .2\log_2 R\rceil$ signs and choose
+representatives $x_I$. For any arbitrarily small absolute $\eta>0$,
+by shrinking strength the column diameters are $O(R^{-.2+\eta})$
+by contraction. Call two boxes near if their representative
+$G_w$-values differ by at most $C_\epsilon R^{-.2+\eta}$ with a
+sufficiently large constant. For far pairs the actual separation
+under $G_{wz}$ is at least $R^{-.2+\eta}$ by \eqref{histories:plane}.
+Four integrations by parts in frequency cost at most $C R^{-2}$
+in total. Each box has at most $C_\epsilon R^{4\eta}$ near neighbors.
+Indeed cover the neighbor interval in the normalized chart by
+$O_\epsilon(R^{2\eta})$ intervals of the minimum depth-$d$ width,
+using the ratios of Lemma~\ref{histories:charts}. Every representative
+has a stopped descendant at that width. Apply \eqref{histories:smallball}.
+
+For input $\rho$ on a box $I$ put
+$H_I^2=C_\epsilon R^\eta(1+Rs)\rho[I]$. The transform
+$F_I(\xi)=\int_{[I]}e^{i\xi G_w(x)}d\rho(x)$ has $L^2[-2R,2R]$
+norm at most $H_I$, also with any weight bounded by one. This is
+the Gaussian argument of \eqref{histories:energy}, using the
+single-interval bound above. Write $d_z(x)=G_{wz}(x)-G_w(x)$.
+The transform with the true chart is
+\[
+  e^{i\xi d_z(x_I)}(F_I(\xi)+E_{I,z}(\xi)),\qquad
+            \|E_{I,z}\|_2\le C_\epsilon R^{-.08}H_I .
+\]
+Indeed $d_z$ has state Lipschitz norm $O_\epsilon(D(w))$ by
+\eqref{histories:plane}, so expansion of the remaining exponential
+and the weighted bound give the factor
+$\exp(C_\epsilon R D(w)R^{-.2+\eta})-1$.
+For a near pair all error terms cost $O_\epsilon(R^{-.08})H_IH_{I'}$
+by Cauchy--Schwarz. For the main term average the two offset phases
+at the representatives by \eqref{histories:offset}, applicable at
+large $R$ by nearness. This gives $O_\epsilon(R^{-.1\gamma})H_IH_{I'}$.
+The sum of $H_I H_{I'}$ on near pairs is at most
+$C_\epsilon R^{5\eta}(1+Rs)$ by the degree bound. Choose $\eta$
+sufficiently small. This proves \eqref{histories:band}.
+
+Majorize the interval of width $O(t)$ about zero by a rescaled
+nonnegative Schwartz function with Fourier support $[-C/t,C/t]$,
+obtained by squaring a band-limited bump. Fourier inversion gives
+a factor $O(t)$ times the sum of a bounded low-frequency piece and
+the dyadic bands of \eqref{histories:band}. For the truncated case
+$s\le t^{1/(1+\gamma_1)}$ so $1+Rs=O(1+R^{\gamma_1})$ on these
+bands. Take $\gamma_1<\delta/2$ to obtain summability.
+\end{proof}
+
+\section{From angular spread to a measured bit}
+
+An estimate averaged over a random history does not automatically
+apply to a prescribed chart. At a fine measured cell we shall search
+over a bounded number of coarser cuts for a spread of possible
+locations, widths or charts. The next lemma explains the gain
+from such a spread.
+
+\begin{lemma}[Local mixtures]\label{histories:mixture}
+Take components $F_\lambda(x)=z+sT_p(x)$ with $.4\le s\le2$,
+$p=\bar w q$, a common initial chart $q$, and input law
+$\nu_{\bar w}$. Their parameters are
+\[
+                P(\lambda)=(z,s,\epsilon u_{p,1},\epsilon b_{p,2})
+\]
+in the maximum norm. Fix sufficiently small absolute $\delta>0$
+and put $a=1-\delta$, $b=1-\delta/2$. For any sufficiently small
+fixed $\alpha>0$ there exists $\sigma>0$ such that the following holds
+after restricting strength. Let $T=2^k$, $|w|\ge k$.
+Suppose a positive mixing measure $\gamma_0$ has mass at most one,
+parameter diameter at most $T^{-a}$, and mass at most $T^{-\alpha}$
+in every parameter ball of radius $T^{-b}/4$. If $\tau$ is its
+output measure, then
+\[
+              \left|\int f\,d\tau\right|\le C_\epsilon T^{-\sigma}
+\]
+for $|f|\le1$ constant on the two children of each translated mesh
+$1/T$ cell and of mean zero on each cell.
+\end{lemma}
+\begin{proof}
+We keep explicit exponent margins. Take $\delta<.005$ so small
+that a block of length $k/4$ suffices for
+Lemma~\ref{histories:smoothing} with $L=T^{3\delta}$. Choose
+$\eta>0$ with $100\eta<\delta$ and further restrictions below.
+Use the ratios and ball estimates with any needed losses no larger
+than $\eta$. First we show
+\begin{equation}\label{histories:annulus}
+ \int_{T^{1-\eta}\le|\xi|\le T^{1+\eta}}
+              |\widehat\tau(\xi)|^2\,d\xi\le C_\epsilon T^{-\sigma_0}
+\end{equation}
+for some $\sigma_0>0$.
+
+Fix a reference component $F_*$ with input law $\rho$. All input
+densities relative to $\nu$ differ from this one by $O_\epsilon(T^{-.2})$.
+Indeed \eqref{histories:cone} forces at least $ak/4-O_\epsilon(1)$
+common chart digits, which belong to the reversed words by their
+lengths. Use \eqref{histories:conditional} and $.51$ contraction.
+Also $\|F_\lambda-F_*\|_{C^1}\le C_\epsilon T^{-a}$
+by \eqref{histories:back} and the rational formulas.
+
+Divide inputs by prefixes $J$ of length $d=\lfloor(1-2\delta)k\rfloor$
+and choose representatives $x_J$. Define
+\[
+ F_J(\xi)=\int_{[J]}e^{i\xi F_*(x)}d\rho(x),\qquad
+ Q(x,\xi)=\int e^{i\xi(F_\lambda(x)-F_*(x))}\,d\gamma_0(\lambda).
+\]
+The actual transform on $J$ equals $F_J(\xi)Q(x_J,\xi)$ with error
+at most $C_\epsilon\rho[J](T^{-.2}+T^{1+\eta-a}.51^d)
+\le C_\epsilon\rho[J]T^{-.19}$. For a smooth dyadic band of radius
+$R$ meeting \eqref{histories:annulus}, keep the actual transforms
+until discarding pairs whose reference values differ by more than
+$C_\epsilon T^{-1+2\delta+\eta}$, with large fixed constant.
+Integration by parts sufficiently many times in frequency gives
+$O_\epsilon(T^{-2})$ for the far pairs, since the true distances
+times $R$ are $\gtrsim_\epsilon T^\delta$. The near graph has degree
+$\le C_\epsilon T^{5\eta}$ by \eqref{histories:smallball}, covering
+the neighbor interval by intervals of minimum depth-$d$ width as
+in \eqref{histories:band}. Thus it suffices to bound the integral
+of $\sum_J|F_J Q(x_J,\xi)|^2$ with that degree loss. Indeed apply
+$2|uv|\le|u|^2+|v|^2$ to the remaining pairs. The squared errors
+are harmless since $\sum_J\rho[J]^2\le C T^{-1+2\delta+\eta}$.
+
+Condition a $\rho$-random $J$ on its first and last $\lfloor d/3\rfloor$
+digits. Uniformly at $|\xi|\asymp R$,
+\begin{equation}\label{histories:middle}
+ \mathbb E\left(\frac{|F_J(\xi)|^2}{\rho[J]^2}
+           \ \middle|\ \text{ends}\right)\le C_\epsilon T^{-2\delta+6\eta}.
+\end{equation}
+Indeed expand $F_*(Jx)$ by \eqref{histories:state}, freezing the
+derivative in direction $h_J$, the quotient $Q_{\bar J}$ and the
+tail law at a reference completion of the ends. The derivative is
+positive and bounded away from zero by the rational formula at fixed
+strength. The phase and likelihood errors are $O_\epsilon(T^{-.15})$
+as follows by bounding them by a constant times
+\[
+    (1+R A(J)).51^{\lfloor d/3\rfloor}+R A(J)^2 .
+\]
+The modulus left is that of the frozen quotient transform at
+$\xi c_* A(J)$, of argument size between $T^{2\delta-3\eta}$ and
+$T^{2\delta+3\eta}$ for large $T$. Lemma~\ref{histories:smoothing}
+bounds the conditional probability of each unit interval by
+$C_\epsilon T^{-2\delta+3\eta}$, also under $\rho$ by bounded
+likelihood ratios. The squared suprema of the transform on these
+intervals sum to at most $C_\epsilon T^{2\eta}$ by
+\eqref{histories:energy} with exponent $1-\eta$. This proves
+\eqref{histories:middle}.
+
+We can freeze $Q(x_J,\xi)$ on the first $\lfloor d/3\rfloor$
+digits with error $O_\epsilon(T^{-.15})$ by the small $C^1$
+difference bound. Apply \eqref{histories:middle} and unfreeze.
+Using $\max_J\rho[J]\le C T^{-1+2\delta+\eta}$ gives
+\[
+ \sum_J|F_J(\xi)Q(x_J,\xi)|^2
+ \le C_\epsilon T^{-1+7\eta}
+       \left(\int |Q(x,\xi)|^2d\rho(x)+T^{-.1}\right).
+\]
+Average the integral in parentheses over the smooth band divided
+by $R$ and expand the square. Parameter pairs closer than $T^{-b}/4$
+cost at most $T^{-\alpha}$. For other pairs with
+$\mathcal D\ge c_\epsilon T^{-b}$, \eqref{histories:commoninput}
+gives $C_\epsilon T^{-\gamma\delta/3}$. For smaller $\mathcal D$,
+translation dominates by \eqref{histories:back}, choosing
+$c_\epsilon$ small, and frequency integration gives
+$O_\epsilon(T^{-\delta/3})$. Choose $13\eta$ strictly smaller than
+all these gains. Summing over $O(k)$ bands proves
+\eqref{histories:annulus}.
+
+Finally translate the common support into a bounded interval and
+truncate $f$ to whole cells covering its unit neighborhood.
+Smooth $\tau$ by a probability Schwartz kernel of Fourier radius
+$T^{1+\eta}$ at spatial scale $T^{-1-\eta}$. The pairing error is
+$O_\epsilon(T^{-c\eta})$ by its tails beyond $T^{-1-\eta/2}$
+and \eqref{histories:smallball} at exponent $1-\eta/10$ around
+$O(T)$ boundaries. In the smoothed pairing the middle frequencies
+are controlled by Cauchy--Schwarz and \eqref{histories:annulus}.
+Below $T^{1-\eta}$ the $L^2$ norm of $\widehat f$ is $O(T^{-\eta})$
+by Plancherel on the primitive of $f$, whose norm is $O(1/T)$ by
+cell cancellation. The corresponding norm of $\widehat\tau$ is
+$O_\epsilon(T^{\eta/10})$ by Gaussian majorization and the same
+interval exponent. This proves the lemma.
+\end{proof}
+
+\section{A bound for competing prefixes with the same suffix}
+
+Fix an initial chart $q$. Write $a_w,W_w$ for its left endpoints
+and widths, $I_j$ for a grid cell of length $2^{-j}$ with arbitrary
+fixed translation, and $\mu=(T_q)_*\nu$. For $h=j-k$ stop at first
+width $\le 2^{-h+U}$ with any $0\le U\le1$. Denote the complete
+cut by $\mathcal W_h$. In this section $h$ denotes a grid level.
+Assign a stopped word the four coordinates
+\[
+ P_h(w)=(2^h a_w,2^h W_w,\epsilon u_{\bar w q,1},
+                                        \epsilon b_{\bar w q,2}).
+\]
+For the sampled word $w$ at that cut put
+\[
+ D_k(l)=2^h\sum_{\substack{w'\in\mathcal W_h\\
+              \|P_h(w')-P_h(w)\|_\infty\le 2^{-l}}}\nu[w'] .
+\]
+
+\begin{lemma}[Matching suffixes]\label{histories:suffix}
+Suppose $u,v$ have comparable widths within a fixed factor, and
+either different last signs or exactly one is empty. Given $u$,
+the probability that the next $l$ signs $\rho$ give hulls for
+$u\rho,v\rho$ at distance at most a fixed multiple of $W_{u\rho}$
+is $\le C_\epsilon 2^{-c_2l}$, where $c_2>0$ is absolute.
+For $j\ge3k+2$ there is an absolute $c_1>0$ such that, with
+$a=1-\delta$ as in Lemma~\ref{histories:mixture},
+\begin{equation}\label{histories:long}
+ \Pr\{D_k(ak)-2^h\nu[w]>2^{-c_1 k}2^j\mu(I_j(T_q(x)))\}
+                     \le C_\epsilon 2^{-c_1 k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first assertion, every continuation $z$ of the same $l$-word
+must satisfy
+\[
+ \left|\frac{a_u-a_v}{W_u}+T_{\bar u q}(z)
+             -\frac{W_v}{W_u}T_{\bar v q}(z)\right|\le C(.51)^l .
+\]
+The separation $\mathcal D$ in Lemma~\ref{histories:fourier} is
+bounded below at fixed strength by \eqref{histories:cone} for
+different final signs. With one empty word the widths differ by
+a fixed factor. Gaussian majorization of an interval of length $s$
+under a law with transform $O_\epsilon((1+|\xi|)^{-\gamma})$ gives
+mass $O_\epsilon(s^{\min(\gamma/2,1/2)})$ by integration. This proves
+the assertion under the true conditional law, allowing constants
+depending on the specified comparability factors.
+
+For each distinct $w'$ in $D_k(ak)$ strip the longest common suffix
+$\rho$, writing $w=u\rho$, $w'=v\rho$, $l=|\rho|$. Both words have
+length at least $k$, and \eqref{histories:cone} gives $l\ge k/6$
+for large $k$. Then $u,v$ have comparable widths by
+\eqref{histories:width}, and their hulls are within $C W_u$.
+For fixed $u$ list all such $v$ meeting these bounds and the sign
+or termination condition. With $M_u$ the sum of their masses,
+\[
+                 M_u\le C\mu(B(Y,C'W_u))
+\]
+for every $Y$ in the hull of $u$, by bounded multiplicity of
+comparable widths on a single path.
+
+For $0\le t\le j$ each integer, any fixed $C$ and $\lambda>0$,
+the sampled $Y=T_q(x)$ satisfies
+\[
+ \Pr\{2^j\mu(I_j(Y))<\lambda 2^t\mu(B(Y,C2^{-t}))\}\le C'\lambda .
+\]
+Indeed enlarge each ball to one about the cell center and sum the
+cell bounds, using overlap $O(2^{j-t})$. For
+$2^{-t-1}<W_u\le2^{-t}$ we have
+$|t-(h-l)|\le\eta l+C$ by the width ratios.
+
+At this $l$ remove probability $O((1+l)2^{-\kappa l})$ to have
+$2^j\mu(I_j(Y))\ge c2^{-\kappa l}M_u/W_u$ simultaneously over
+eligible prefixes. On the retained event a term with prefix $v$
+then costs at most
+\[
+          \frac{2^h\nu[v\rho]}{2^j\mu(I_j(Y))}
+                \le C2^{(2\eta+\kappa)l}\frac{\nu[v]}{M_u},
+\]
+since $2^h W_u\le C2^{(1+\eta)l}$ and the suffix conditional mass
+is at most $2^{-(1-\eta)l}$. For given $u,v,l$ the required suffix
+is the actual next $l$ signs. The terminal hulls satisfy the
+proximity test in the first assertion, as their origins differ by
+at most $2^{-h}$. Drop the other restrictions to bound its conditional
+probability by $C_\epsilon 2^{-c_2l}$. Sum the displayed weights
+over $v$, then over $u$ using $\sum_u\nu[u]=O(1+l)$ in the allowed
+width range. The expected normalized contribution at this $l$ is
+at most $C_\epsilon(1+l)2^{-(c_2-2\eta-\kappa)l}$. Take
+$\eta,\kappa<c_2/10$, sum over $l\ge k/6$, and apply Markov's
+inequality including the removed probabilities. This gives
+\eqref{histories:long} for a small absolute $c_1$.
+\end{proof}
+
+\section{An entropy increment before a heavy cell}
+
+\begin{theorem}[Child balance in heavy cells]\label{histories:heavy}
+There are absolute $A_0>1,c_0>0$ with the following property.
+Let $L$ be a large integer, $K_0=\lceil A_0L\rceil$, $j\ge3K_0+2$, and
+$h_*=j-K_0-2$. Let $E$ be determined by the word stopped at
+$2^{-h_*}$, with $\nu[u]\le B_0 W_u$ on every retained word,
+$B_0\ge1$. Put $m=(T_q)_*(\mathbf1_E\nu)$. Then
+\begin{equation}\label{histories:heavyineq}
+ \sum_{I:\ 2^j m(I)\ge B_0\,2^{40K_0}}
+             |m(I^+)-m(I^-)|\le C_\epsilon 2^{-c_0 L}
+\end{equation}
+for the two halves of every translated mesh-$2^{-j}$ grid.
+\end{theorem}
+\begin{proof}
+For a finite list of distances $L\le k\le K_0$ to be chosen, use
+independent uniform phases $U_k\in[0,1]$ in the cuts above. A word
+is good at its cut if
+\begin{equation}\label{histories:spread}
+                       D_k(bk)\le 2^{-\alpha k}D_k(ak),
+\end{equation}
+where $a,b$ are as in Lemma~\ref{histories:mixture}.
+
+First let $k'=k+l$, $l$ growing but $l\le\lambda k$ for sufficiently
+small fixed $\lambda$. For each input, except on probability
+$O(2^{-k/3})$ in the phases,
+\begin{equation}\label{histories:strip}
+                  D_k(bk)\le C2^{4\eta l}D_{k'}(ak').
+\end{equation}
+Indeed strip $r$ signs to reach the earlier cut at $h'=h-l$,
+where $(l-C)/(1+\eta)\le r\le(l+C)/(1-\eta)$. Every word in the
+fine parameter ball shares the last $r+1$ digits by
+\eqref{histories:cone}. Stripping $i\le r+1$ digits increases
+the coordinate errors to at most $C_3^{i+1}2^{-bk}$, even before
+rescaling the first two coordinates by $2^{-l}$.
+
+For the angular pair this follows by the lower bound in
+\eqref{histories:back}. The relative child width and left endpoint
+are Lipschitz in that pair by its first line. Recover the parent
+width by division and the parent origin by subtraction. After $i$
+strips the widths in the starting units are at most $2\cdot3^i$,
+so the two errors obey $e_{i+1}\le C e_i+C(3C)^i2^{-bk}$.
+This proves the asserted exponential bound with absolute $C_3$.
+
+Choose $\lambda$ so small that
+$C_3^{r+2}2^{-bk}\le\min(2^{-ak'},2^{-k/2})$ at large $k$.
+Only boundedly many true prefix widths in the $h'$ units lie in
+$[1/2,3]$. Their distances to $2^{U_{k'}}$ exceed $2^{-k/3}$ except
+on the stated phase exception. Then the comparisons at the ancestor
+and its parent show that every competing word crosses the earlier
+threshold after exactly the same $r$ digits are stripped. The map to
+these ancestors is injective since the stripped suffix is fixed.
+Each probability is at most its ancestor probability times
+$2^{-(1-\eta)r}\le C2^{-l+4\eta l}$. This proves
+\eqref{histories:strip} after accounting for $2^{h-h'}$.
+
+At the two ends of the comparison, write $I=I_j(T_q(x))$.
+First
+\[
+ D_L(aL)\ge 2^{-10L}2^j\mu(I)
+                         \quad\text{except on probability }O(2^{-5L}).
+\]
+For each fixed cell, the parameters of cut words meeting it fit in
+a box of bounded side after translation. Cover by $C2^{4aL}$ cubes
+of diameter $2^{-aL}$. If any word in a cube violates the bound,
+the sum of probabilities in that cube is at most
+$2^{-10L}2^{j-h}\mu(I)=2^{-9L}\mu(I)$. Sum over cubes and cells.
+At the other end, on $E$ at a heavy cell,
+\[
+ D_{K_0}(aK_0)\le 2^{-c_1K_0/2}2^j\mu(I)
+                 \quad\text{except on probability }O_\epsilon(2^{-c_1K_0}).
+\]
+Indeed \eqref{histories:long} handles other words. The sampled
+word extends the retained word at $h_*$, so its contribution is
+at most $4 B_0$, negligible compared to the heavy threshold.
+
+Choose $A_0>80/c_1$, then a fixed integer $r_*$ with
+$A_0^{1/r_*}<1+\lambda/2$ and distances
+$k_i=\lceil L A_0^{i/r_*}\rceil$ for $0\le i\le r_*$. Their sum
+is at most $C_4 K_0$. Choose $\alpha C_4<c_1/16$ and finally
+$4\eta<c_1/16$, also meeting the earlier restrictions. The order
+is possible since $c_1$ and $\lambda$ are fixed before $\alpha$,
+and Lemma~\ref{histories:mixture} allows the final choice of $\eta$.
+If all tests fail, \eqref{histories:strip} gives
+\[
+ D_{k_i}(ak_i)
+    \le C2^{\alpha k_i+4\eta(k_{i+1}-k_i)}
+                  D_{k_{i+1}}(ak_{i+1}).
+\]
+Iteration contradicts the two end bounds for large $L$.
+Consequently the probability of $E$, a heavy cell and no good
+cut is $O_\epsilon(2^{-c L})$ over input and phases.
+
+Fix phases achieving this estimate. In chronological order, starting
+with the largest $k$, assign each input of $E$ to its first good cut
+if any. The successive cuts are nested as the level gaps grow with
+$L$, and membership in $E$ is already known at the earliest.
+Assignments at each cut are therefore whole cylinders. This is
+essential for use of the conditional input law in the mixture estimate.
+
+Partition the four coordinates at a cut into half-open cubes $Q$ of
+side $2^{-ak}$. Put $M_Q=\sum_{P_h(w)\in3Q}\nu[w]$, the sum over
+the entire cut inside the closed concentric triple cube. These
+benchmarks sum to a bounded constant. For the assigned words in $Q$
+any ball of radius $2^{-bk}/4$ has mass at most $2^{-\alpha k}M_Q$
+by \eqref{histories:spread} at any one such word in the ball.
+The mixture in units $2^h$ has maps $2^ha_w+2^hW_wT_{\bar wq}$.
+In each heavy cell choose the sign of $\mathbf1_{I^+}-\mathbf1_{I^-}$
+making its integral against $m$ nonnegative, using zero elsewhere.
+The resulting test in rescaled units has mean zero on each parent
+of length $2^{-k}$. Apply Lemma~\ref{histories:mixture} after dividing
+by the benchmark when positive. Sum over cubes, then over the fixed
+number of cuts. The unassigned contribution costs only the probability
+just estimated since the test is supported on heavy cells.
+This gives \eqref{histories:heavyineq}.
+\end{proof}
+
+\section{The logarithm of a cell mass}
+
+\begin{theorem}[A barrier from sampled likelihoods]\label{histories:barrier}
+For a translated grid at mesh $e^{-l}$, $l\ge0$, let $I_l(Y)$ be
+the cell of $Y=T_q(x)$, and let $\tau(l)$ stop at the first prefix
+of width $\le e^{-l}$. With
+$\mathcal M(l)=\max_{0\le i\le\tau(l)}R_i(q,x)$, uniformly in $q$
+and grid translation, for $u\ge1$,
+\[
+ \Pr\{|l+\log\mu(I_l(Y))-\mathcal M(l)|>u\}
+                    \le C_\epsilon(1+l)^2e^{-c u}.
+\]
+\end{theorem}
+\begin{proof}
+Use first nested grids of mesh $2^{-j}$, writing $\tau_j$ for
+their stops. Fix a barrier $y\ge0$ and $L,K_0$ as in
+Theorem~\ref{histories:heavy}. For $j\ge3K_0+2$ retain paths with
+$R_i\le y$ through $\tau_{j-K_0-2}$. Their projected subprobabilities
+$m_j$ decrease as measures. Set $H=e^y2^{40K_0+1}$ and
+\[
+               U_j=\sum_{I\text{ at level }j}(m_j(I)-2^{-j}H)_+ .
+\]
+Initially this is zero. Parents with $m_j(I)<2^{-j-1}H$ have no
+contributing children. For the others apply
+\[
+ (a-b/2)_++(a'-b/2)_+\le(a+a'-b)_++|a-a'|
+\]
+to the two $m_j$-child masses with $b=2^{-j}H$.
+Monotonicity and \eqref{histories:heavyineq} with $B_0=e^y$ give
+$U_J\le C_\epsilon J2^{-c_0 L}$.
+At cells with $2^Jm_J(I)>2H$, the whole surviving mass is at most
+twice the excess. At cells with $m_J(I)<2^{-L}\mu(I)$, total
+surviving mass is at most $2^{-L}$. Thus with $l=J\log2$,
+\[
+ \Pr\{\mathcal M(l)\le y,\ l+\log\mu(I_l(Y))>
+                          y+(40K_0+L+2)\log2\}
+                  \le 2C_\epsilon J2^{-c_0L}+2^{-L}.
+\]
+
+For $J<3K_0+2$ this event is empty. The stopped width is at least
+$.49 e^{-l}$, so $0\le\mathcal M(l)\le l+O(1)$. Take a union over
+the $O(1+J)$ integer ceilings of possible maxima and choose $L$
+as the integer part of a sufficiently small multiple of $u$, absorbing bounded $u$ in the constant.
+
+For the lower tail, at any depth $i\le\tau(l)$ the word $w$ has
+width at least $.49e^{-l}$ and meets at most $2+e^lW_w$ cells.
+Conditionally on $w$, landing in a cell of full mass less than
+$e^{-u-l}\nu[w]/W_w$ therefore costs $O(e^{-u})$. Sum over the
+$O(1+l)$ depths. Finally any two grids of comparable mesh have
+bounded mutual overlap, so their sampled log masses differ by more
+than $v$ with probability $O(e^{-v})$ by summing over intersections.
+Dyadic rounding changes the stop by a bounded number of signs.
+This proves the theorem.
+\end{proof}
+
+\begin{theorem}[Precision profile]\label{histories:profile}
+For $Z_i=x|_i$ put
+\[
+ D_i(l)=l+\log\nu\{z:z|_i=Z_i,\ T_q(z)\in I_l(T_q(x))\}.
+\]
+At any polynomial number of deterministic resolutions $0\le l\le CN$,
+simultaneously for $0\le i\le C'N$, outside probability $O_A(N^{-A})$
+for any fixed $A>0$,
+\begin{equation}\label{histories:profileeq}
+ D_i(l)=
+ \begin{cases}
+ \displaystyle\max_{i\le k\le\tau(l)} R_k(q,x)+O_A(\log(2+N)),
+                                         &i\le\tau(l),\\
+ l+\log\nu[Z_i]+O_A(\log(2+N)),           &i>\tau(l).
+ \end{cases}
+\end{equation}
+Constants can depend on the fixed strength, horizon bounds and
+polynomial degree. For $0\le a<t$ and $X=v\mathcal B$, put
+$M^a(t)=\max_{a\le s\le t}X(s)$. Jointly with the input path,
+for any fixed finite set of such pairs, with convergence also of
+first moments,
+\begin{align*}
+ N^{-1/2}D_{\lfloor aN\rfloor}(\chi Nt)&\ \Longrightarrow\ M^a(t),\\
+ -N^{-1/2}\log\Pr\{Z_{\lfloor aN\rfloor}
+       \text{ at sampled value}\mid I_{\chi Nt}(Y)\}
+               &\ \Longrightarrow\ M^0(t)-M^a(t).
+\end{align*}
+The conclusions hold uniformly in prescribed charts and translations.
+\end{theorem}
+\begin{proof}
+Condition first on $Z_i=w$. If $W_w>e^{-l}$, restriction
+\eqref{histories:affine} gives a new chart $\bar w q$ at residual
+precision $l+\log W_w$. The actual continuation law and its
+cylinder probabilities differ from those of $\nu$ by bounded
+factors by \eqref{histories:conditional}. Thus
+Theorem~\ref{histories:barrier} applies with bounded log errors.
+Adding $R_i$ gives exactly the indicated range of the maximum up
+to those errors. For $W_w\le e^{-l}$ at most two cells are possible,
+giving an exponential tail for the loss relative to $\nu[w]$.
+At the first crossing this agrees with the first line by width
+comparability. The estimates are uniform in $w$, so we may average
+before taking a polynomial union over depths and meshes.
+
+The width law gives $\tau(\chi Nt)/N\to t$ almost surely, uniformly
+in the starting chart by \eqref{histories:gibbs}. Replacing this
+random time by $t$ in the scaled maxima costs $o(1)$ in probability
+by tightness in Lemma~\ref{histories:clt}, and in $L^1$ by its squared
+maximal bound. The event of stopping before $\lfloor aN\rfloor$
+is exponentially small by the same lemma. The errors in
+\eqref{histories:profileeq} are $O(\log(2+N))$ in mean at fixed
+indices, either by integration of the barrier bounds or from the
+estimate
+\[
+ \Pr\{-\log(\text{sampled word and cell mass})>
+                      l+i\log2+u\}\le 3e^{-u}
+\]
+obtained by counting the possible pairs. Apply the functional limit
+theorem. The second conclusion follows by subtracting the supplied
+log density from the one with no supplied signs.
+\end{proof}
+
+In particular, with $N=l/\chi$, the Brownian reflection
+principle~\cite[Ch.~2]{foreMP} gives
+\[
+ \frac{l+\log\mu(I_l(Y))}{\sqrt N}\Longrightarrow v|G|,\qquad
+ H(I_l(Y))=l-v\sqrt{2N/\pi}+o(\sqrt N),
+ \qquad G\sim\mathcal N(0,1).
+\]
+For $0<a<1$, the conditional entropy of the newest $\lfloor aN\rfloor$
+signs given that cell is
+$v\sqrt{2N/\pi}(1-\sqrt{1-a})+o(\sqrt N)$, by independent increments
+after time $a$. The scalar law is singular by the argument after
+Lemma~\ref{histories:clt}, yet has exact dimension one by
+Theorem~\ref{histories:fiber}. The critical information loss is thus visible on
+the square-root scale even though the loss per sign vanishes.
+
+The two maxima in Theorem~\ref{histories:profile} coincide when the
+global maximizer lies after $a$. Vanishing loss after division by
+$\sqrt N$ on this event would still permit several competing prefixes
+of comparable probability. Chapters~\ref{ch:scenery}, \ref{ch:runs}
+and \ref{ch:critical} address precisely this remaining ambiguity.

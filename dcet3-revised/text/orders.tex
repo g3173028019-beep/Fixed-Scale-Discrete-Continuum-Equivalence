@@ -1,0 +1,943 @@
+\chapter{How many observations determine a comparison?}\label{ch:orders}
+
+Two resources enter separately. The number of observations limits the
+number of multiplications. Even between just two observations there
+may be arbitrarily many propagation steps. This distinction explains
+both a parity effect in the data and a sharp change of feasibility
+between five and six observations on a curved four-torus.
+
+In this chapter the observed space is the \emph{complete} band
+\[
+ V=\mathbf 1_{[0,\Lambda]}(L)L^2(M,m)
+   =\operatorname{span}\{1,f_1,\ldots,f_b\},\qquad b\ge1 ,
+\]
+with a real orthonormal eigenbasis and $Lf_i=\lambda_i f_i$.
+We use arbitrary bounded real marks, with no prescribed numerical
+range. A comparison uses a single unital isometry on $V$ and reversible
+steps $P_t$ for the listed times $t>0$. The steps have the prescribed
+action there. Unless explicitly relaxed, the image of $V$ is their
+entire spectral subspace on $[e^{-t\Lambda},1]$ for each $t$. We test
+all stationary words through order $N$, allowing any nonempty ordered
+composition of listed steps in each gap. Each mark counts once, and
+waiting is free. We require neither reversibility of a composite nor
+commutation of distinct steps.
+
+There are three separate decisions. Proposition~\ref{orders:gram}
+tests a specified list of times. Theorem~\ref{orders:size} counts
+sites when their diameter is free. Theorem~\ref{orders:signed}
+tests a specified spatial dimension when the times can be chosen.
+The last question becomes a growth problem in Chapter~\ref{ch:growth}.
+
+\section{The last multiplication}
+
+For any one listed time $s$ set
+\begin{equation}\label{orders:halves}
+ W_0=\mathbb R1,\qquad
+ W_i=\overline{\operatorname{span}}\{K_s^k M_f v:
+        v\in W_{i-1},\ f\in V,\ k\ge1\},\qquad w(i)=\dim W_i .
+\end{equation}
+These spaces increase and reduce every heat operator. Indeed, the
+closed span of positive powers of $K_s$ applied to a vector $z$ is
+the closed span of its individual energy projections. On the compact
+spectrum of $K_s$, each nonzero eigenvalue is isolated. Its indicator
+can be approximated by polynomials vanishing at zero, by first dividing
+the indicator by the spectral variable. There is no zero eigenspace.
+In particular $z$ belongs to the span after closure. This proves all
+the assertions by induction, including independence of $s$. Using
+mixed compositions gives exactly the same spaces, and
+$M_f W_{i-1}\subset W_i$.
+
+For $N=2j$ or $2j+1$, $j\ge1$, write $W=W_j$ and $W_-=W_{j-1}$.
+For $N=\infty$ set both spaces equal to
+$\mathcal H=\overline{\bigcup_i W_i}$. Write
+$A_p=\Pi_W M_{f_p}|_W$, with $\Pi_W$ orthogonal projection.
+
+\begin{proposition}[Propagated halves]\label{orders:gram}
+Agreement through order $N$ is equivalent, given the band conditions,
+to an isometry $U:W\to L^2(X,\pi)$ extending the band isometry and
+satisfying, for $g_p=Uf_p$,
+\begin{align}
+ P_t U&=U K_t ,
+   &P_t M_{g_p}Uv&=U K_t A_p v\quad(v\in W_-) .\label{orders:transfer}
+\end{align}
+At odd order and at infinite order also require
+\begin{equation}\label{orders:odd}
+                 U^*M_{g_p}U=A_p .
+\end{equation}
+For given steps and marks the extension $U$ is unique.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{words:strict}. The spaces there equal
+\eqref{orders:halves} by the positive-power argument above. In this
+protocol the restricted action on the band identifies even the
+unpropagated letters, since their heat multipliers are nonzero.
+This gives the asserted extension, the transfer identities and
+the additional odd-order compression.
+
+Conversely the equations transport every propagated half. An
+unpropagated last multiplication on a shorter input $v$ differs
+from $UA_pv$ by a vector killed by every $P_t$. Thus at an even join
+the two errors disappear against the two ends of the middle gap,
+including when that gap has only one step, by self-adjointness.
+An odd join of maximum length uses \eqref{orders:odd} between
+propagated halves. Shorter words follow by padding with the unit,
+and the construction on a dense spanning set proves uniqueness.
+\end{proof}
+
+One obtains a useful exact test for a \emph{prescribed} list. In
+counting coordinates seek a Parseval family $h_x\in W$, meaning
+$\sum_x|\langle h_x,v\rangle|^2=\|v\|^2$, on the proposed separated
+sites. Put
+\[
+ (Rv)_x=\langle h_x,v\rangle,\qquad
+ \alpha_x=\langle h_x,1\rangle>0,\qquad
+ g_p(x)=\langle h_x,f_p\rangle/\alpha_x .
+\]
+Require bounded $g_p$. For each time seek symmetric entrywise
+nonnegative matrices $S_t$ with the common jump bound satisfying
+\begin{align*}
+ \sum_y S_t(x,y)h_y &= K_t h_x ,\\
+ \sum_y S_t(x,y)g_p(y)\Pi_- h_y &=\Pi_- A_p K_t h_x ,
+ \qquad \Pi_-=\Pi_{W_-}.
+\end{align*}
+At odd or infinite order impose $R^*M_{g_p}R=A_p$.
+Complete the test by the strict quadratic form condition
+\begin{equation}\label{orders:cutoff}
+ \langle z,S_t z\rangle< e^{-t\Lambda}\|z\|^2
+        \qquad(0\ne z\perp RV).
+\end{equation}
+Indeed the first row equation gives $S_t\alpha=\alpha$.
+The weights $\pi_x=\alpha_x^2$ sum to one and
+$P_t(x,y)=S_t(x,y)\alpha_y/\alpha_x$ is a reversible Markov step.
+The row equations are precisely the adjoints of
+\eqref{orders:transfer} after the coordinate change. By the spectral
+theorem \eqref{orders:cutoff} excludes spectrum above the threshold
+on the complement and any eigenvector at it. Accumulation from below
+is allowed. This also proves necessity.
+
+\begin{example}[Loss at the last even order]\label{orders:nyquist}
+On the circle with the first sine and cosine band, $W_j$ consists
+of frequencies $-j,\ldots,j$. Evaluate these on the $2j$ equidistant
+nodes starting at angle zero, with uniform weights, $j\ge2$.
+Give each Fourier residue the multiplier $e^{-s k^2}$, where
+$|k|\le j$ is its least absolute representative. For large $s$
+the step is strictly positive since its kernel tends to the constant
+density one. It has the exact band cutoff. Evaluation intertwines
+the heat and satisfies the shorter-input multiplication equation,
+since degree at most $j-1$ increases by at most one. All words
+through $2j-1$ agree by Proposition~\ref{orders:gram} on $W_{j-1}$,
+including compression there by exact averaging through degree $2j-1$.
+At $2j$, the column $\sin(jx)$ vanishes and the squared norm of
+$\sqrt2\cos(jx)$ is two. Indeed $2j$ sites cannot support the
+required $2j+1$ independent columns. The last Gram constraint is
+essential even when the local transfer equations hold exactly.
+\end{example}
+
+\section{Optimal finite size}
+
+\begin{theorem}[Linear cost of the half-space rank]\label{orders:size}
+For any nonempty set of times bounded below by $t_0>0$, a finite
+comparison through $N=2j$ or $2j+1$, $j\ge1$, exists precisely when
+$w(j)<\infty$. In that case the minimum number of sites lies between
+$w(j)$ and $Cw(j)$, with $C$ depending only on $M,V,t_0$. The upper
+construction works at once for all $t\ge t_0$, with strictly positive
+entries, commuting positive semidefinite steps and marks taking
+values in a fixed finite set independent of $j$. In $\mathbb R^n$
+the least diameter divided by the spacing is comparable to
+$w(j)^{1/n}$ when the jump bound is free.
+\end{theorem}
+
+\begin{proof}
+The lower bound is the Gram rank. For the upper bound enlarge $W_j$
+by a full low spectral prefix through $D>\Lambda$. Choose an
+orthonormal eigenbasis beginning with $1$ and including the observed
+basis. Denote the nonconstant basis functions by $\phi_i$, their
+energies by $\lambda_i$, and their sup norms by $M_i\ge1$. Denote
+the index sets below or at $D$ and above it by $I$ and $H$.
+We construct centered random variables $Y_i$ with
+\begin{equation}\label{orders:third}
+ \mathbb E Y_iY_k=\delta_{ik},\qquad
+ \mathbb E Y_pY_iY_k=\int_M f_p\phi_i\phi_k\,dm
+                         \quad(1\le p\le b).
+\end{equation}
+Only one observed insertion is needed. This permits a
+linear bound on the number of atoms.
+
+Fix $0<\epsilon<1/8$, and take an independent uniform sign $\xi$
+and a point $y$ with law $m$. Put
+\[
+ c=\frac{(1+\epsilon^2)^{3/2}-1}{3\epsilon^2},\qquad
+ a_0=\frac{1+\epsilon\sqrt c\,\xi}{\sqrt{1+\epsilon^2}},\qquad
+ \sigma^2=\frac{(1-c)\epsilon^2}{1+\epsilon^2}.
+\]
+Then $\mathbb E a_0^3=1$, $\mathbb E a_0^2+\sigma^2=1$,
+$|a_0-1|\le2\epsilon$ and $\sigma$ is comparable to $\epsilon$.
+First let $Y_i=a_0\phi_i(y)+\sigma V_i$. Given $y,\xi$, use
+independent $V_i$ with moments of degrees one through three equal
+to $0,1,0$. On $H$ use uniform signs. On $I$ also require
+$|V_i|\le3$ and $Y_i$ on a fixed finite mesh. To achieve this,
+start with $V_i$ at $-2,-1/2,1/2,2$, with a positive symmetric
+law of variance one. Round the corresponding four values of $Y_i$
+to multiples of $\delta\sigma$. For a small absolute $\delta>0$
+the four new $V_i$ values admit positive probabilities with the
+same moments, by continuity of the inverse Vandermonde matrix.
+All low ranges are bounded independently of $H$. Expanding the
+products proves \eqref{orders:third}, since a term with two noise
+factors leaves a centered eigenfunction.
+
+Condition on each low tuple of positive probability. For the
+remaining vector $Z=(e^{-t_0\lambda_i/2}Y_i)_{i\in H}$ retain
+just its conditional mean $z$ and covariance $C_H$. Write
+$S=\operatorname{tr}C_H$. If $S>0$, replace the conditional law by
+the pairs $z\pm\sqrt S\,v_l$ with probabilities $b_l/(2S)$ each,
+where $(b_l,v_l)$ are positive eigenpairs of $C_H$ in an
+orthonormal eigenbasis. If $S=0$ keep $z$. Undo the weighting.
+This preserves \eqref{orders:third}, which uses at most two high
+variables. Each new outcome satisfies
+\begin{align*}
+ |Y_i-\phi_i(y)|&\le 5\epsilon M_i\quad (i\in I)
+                    \quad\text{for one common }y,\\
+ \sum_{i\in H}e^{-t_0\lambda_i}|Y_i|^2
+     &\le C_0\sum_{i\in H}e^{-t_0\lambda_i} M_i^2 .
+\end{align*}
+Indeed the low tuple was retained, and the new squared norm is at
+most $2(\|z\|^2+S)=2\mathbb E(\|Z\|^2\mid Y_I)$. The old high
+variables were bounded by $3M_i$. The constant $C_0$ is absolute.
+
+Use the resulting law as the site masses, and as transition density
+relative to the destination law take
+\[
+             1+\sum_i e^{-t\lambda_i}Y_i(x)Y_i(x').
+\]
+The heat kernel on the compact connected manifold has positive
+minimum $\eta$ at $t_0$, hence is at least $\eta$ at every later
+time by the semigroup law. Uniformly over adapted orthonormal bases,
+the full sum $\sum_{\lambda_i>D}e^{-t_0\lambda_i}M_i^2$ tends to
+zero. Indeed the diagonal heat kernel at $t_0/2$ bounds
+$e^{-t_0\lambda_i/2}M_i^2$ and the heat trace at $t_0/2$ is finite.
+Choose $D$ first, so the omitted smooth tail and the new high sum
+together cost less than $\eta/3$, by Cauchy--Schwarz and the absolute
+bound above. Then choose $\epsilon$ so that perturbing the low terms
+costs less than $\eta/3$. Compare at the two points $y$ provided by
+the low tuples. This proves strict positivity uniformly in $j$.
+
+The variables and the unit are orthonormal, and the unused directions
+have multiplier zero. Thus the steps are Markov, have the stated
+spectral properties and the exact cutoffs. Map $\phi_i$ to $Y_i$.
+The compressed products are correct by \eqref{orders:third} and the
+second moments. In particular on $W_{j-1}$ the true products already
+belong to $W_j$, and every step kills the remaining discrepancy.
+Proposition~\ref{orders:gram} applies. There are at most $1+2|H|$
+outcomes per low tuple, and $|H|\le w(j)$. The number of low tuples
+is fixed after choosing $D,\epsilon$. Finally a lattice box gives the
+upper diameter bound and packing disjoint balls of radius half the
+spacing gives the lower bound.
+\end{proof}
+
+In particular all targets admit finite comparisons through three
+observations. Through four or five, finiteness is exactly finite
+spectral support of every product of two band elements. For the
+first phase band on the square $d$-torus the frequency set of $W_j$
+is the integer $\ell^1$ ball of radius $j$, so the optimal site
+count is of order $j^d$. Yet a single finite comparison can never
+work at every order for a nonconstant band. The powers of any
+nonconstant real letter are independent since its image contains
+an interval and $m$ has full support. They belong to the increasing
+half spaces even though all observed gaps are positive.
+
+\section{What a common jump bound forces}
+
+Fix a proposed dimension $n$. In this section assume the list
+contains $n+1$ times independent over $\mathbb Q$ or infinitely many
+distinct times. In either case there is one jump bound $Ja$ at
+spacing $a$, with $J\ge1$. Write $B_l(x)$ for sites reached by at
+most $l$ edges in the union support graph, using either direction.
+The arguments here use no complementary cutoff.
+
+\begin{lemma}[Finite radius for spectral selection]\label{orders:select}
+Take $l=1$ for infinitely many times. Otherwise take an integer
+$l$ such that
+\[
+          \binom{l+n+1}{n+1}-1>(1+2Jl)^n .
+\]
+Put $K=\lfloor(1+2Jl)^n\rfloor$. Every counting-coordinate row
+$h_x$ of the isometry in Proposition~\ref{orders:gram} meets at
+most $K$ distinct energies. Write $h_{x,i}=\Pi_{W_i}h_x$.
+For $1\le i\le j$ the following inclusions hold, with arbitrary
+finite $i$ allowed at infinite order,
+\begin{align}
+ E_\lambda h_{x,i}
+   &\in\operatorname{span}\{h_{y,i}:y\in B_l(x)\},\label{orders:local1}\\
+ \Pi_{W_{i-1}}M_{f_p} E_\lambda h_{x,i}
+   &\in\operatorname{span}\{h_{y,i-1}:y\in B_l(x)\}.\label{orders:local2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+There are more than $K$ distinct sums of one through $l$ times,
+by counting nonnegative multiplicity vectors for the independent
+sublist, or just by choosing single times. Packing gives
+$|B_l(x)|\le K$. By \eqref{orders:transfer}, every heat translate
+of $h_x$ at one of these sums belongs to the span of the ball
+rows. On any $q$ occupied energies, $q$ distinct translates have
+independent projections. Indeed a nonzero combination of $q$
+exponentials with distinct real exponents has at most $q-1$
+distinct real zeros, by division by the first exponential and
+Rolle induction. This proves the support bound and gives each
+energy selection by linear interpolation in the positive times.
+Projection proves \eqref{orders:local1}. For the second inclusion,
+prepend a letter on an input in $W_{i-1}$, then apply the
+composition. Taking adjoints in \eqref{orders:transfer} gives the
+same ball span with the neighboring rows multiplied by their
+marks. Interpolate on the input row before the adjoint
+multiplication. Reversal of any composition is allowed.
+\end{proof}
+
+For $N=2j$ or $2j+1$ this already forces $w(j-1)<\infty$, even
+with countably many sites. Indeed start at the unit and suppose
+$W_i$ finite dimensional with $i\le j-2$. Its vectors use only
+finitely many energies. At each such energy the projected rows
+$E_\lambda h_x$ span the entire corresponding part of $W_j$ by
+finite multiplicity and totality. Represent a basis of $W_i$
+by finite combinations of those rows. Upon multiplication the
+projection in \eqref{orders:local2} at depth $j$ loses nothing on
+the combination, since $M_{f_p}W_i\subset W_{j-1}$. Each resulting
+vector has finite spectral support, proving the induction.
+
+For $v\in H_\lambda=E_\lambda\mathcal H$ let $\mathcal O_k(v)$
+be the span of $v$ and all its images under at most $k$ operations
+$E_\mu M_{f_p}$, with arbitrary intermediate energies. Let $e$ be
+the maximum differential rank of the unital algebra $\mathcal A$
+generated by the letters under products and
+$\Gamma(f,g)=\langle df,dg\rangle$.
+
+\begin{theorem}[Uniform finite depths]\label{orders:uniform}
+Suppose comparisons as above exist through arbitrarily large finite
+orders, with common $n,J$. Each comparison may have its own list,
+marks, placement and law. No bound on the marks across comparisons
+or on the numerical times is required. Then
+\begin{equation}\label{orders:sum}
+             \sum_{k=1}^\infty\frac{w(k)}{k^{n+1}}<\infty ,
+             \qquad n\ge e+1 .
+\end{equation}
+Every $H_\lambda$ has a finite Parseval frame of vectors $v$
+satisfying simultaneously
+\[
+               \dim\mathcal O_k(v)\le C(1+k)^n\quad(k\ge0)
+\]
+with $C$ independent of $\lambda$. Each frame vector meets at most
+$K^2$ output energies per letter, taking a common $l$ from
+Lemma~\ref{orders:select} for all lists. In particular, if
+$\dim H_\lambda\le m_*$ uniformly, then
+\begin{equation}\label{orders:valence}
+ \sup_\lambda\#\{\mu:E_\mu M_{f_p}E_\lambda\ne0
+                          \text{ for some }p\}\le b m_* K^2
+\end{equation}
+on $\mathcal H$.
+\end{theorem}
+
+\begin{proof}
+The unit component of every $h_x$ is $\alpha_x1$ with
+$\alpha_x>0$. By \eqref{orders:local1} every ball of radius $l$
+spans the unit at depth $j$. Propagate a selected vector through
+one multiplication and one new selection using
+\eqref{orders:local2} summed over the occupied input energies and
+then \eqref{orders:local1}. This costs at most $2l$ edges and
+one half-depth. For $m_0=\lfloor j/2\rfloor$, all intermediate
+smooth products through $k\le m_0$ belong to the retained spaces,
+since $W_i\subset W_{j-i}$ for $i\le m_0$. Project all expansions
+finally to $W_{m_0}$. The projected products from the unit span
+$W_k$ after closure by \eqref{orders:halves}. The ball is finite,
+so for every $x$,
+\[
+     W_k\subset\operatorname{span}
+       \{h_{y,m_0}:y\in B_{(2k+1)l}(x)\}\quad(1\le k\le m_0).
+\]
+After division of positions by $a$, this ball lies in the
+sup-norm ball of radius $3Jlk$. The common-subspace counting
+lemma, Lemma~\ref{selectors:sum}, bounds the sum in
+\eqref{orders:sum} through $m_0$ by $C_n(3Jl)^n$. Let the orders
+increase. This uses only the common dimensions of subspaces of
+the smooth record.
+
+Each $W_i$ is now finite dimensional and $L$-invariant. A product
+of operators made of $L$ and band multiplications sends $1$ to
+$W_k$ when it uses at most $k$ multiplications. The identity
+\[
+                 [[L,M_f],M_g]=-2 M_{\Gamma(f,g)}
+\]
+shows that multiplication by any fixed element of $\mathcal A$
+has a finite expression of this kind. Choose $e$ such functions
+with independent differentials at a point. Their monomials through
+degree $k$ lie in $W_{ck}$ for a fixed integer $c$. The joint image
+contains an open set by the submersion theorem, so these monomials
+are independent. Hence $w(k)\gtrsim k^e$ for large $k$. The series
+forces $n>e$.
+
+For the frame assertion fix $\lambda$. There exists $a_0$ with
+$H_\lambda\subset W_{a_0}$, because the projected increasing union
+is dense in the finite-dimensional energy space. For any $k$
+take a comparison with $j\ge a_0+2k+2$. Start from each
+$v_x=E_\lambda h_x$. The same expansion starts at cost $l$
+and preserves all intermediate products since
+$W_{a_0+i}\subset W_{j-i}$ for $i\le k$. At each $i\le k$ project
+all expansions of length at most $i$ to $W_{j-i}$. Packing bounds
+the resulting dimension by $(1+2J(2i+1)l)^n$. For one multiplication
+\eqref{orders:local2} already gives at most $K^2$ output energies,
+since $M_{f_p}v_x\in W_{j-1}$.
+
+The $v_x$ form a Parseval family on $H_\lambda$. The unit
+directions satisfying the bounds through $k$ form a compact set,
+since the rank bounds are vanishing of finite Gram determinants
+and the support bound excludes any $K^2+1$ nonzero projections at
+once. The identity divided by $h=\dim H_\lambda$ is a barycenter
+of the corresponding rank-one projections, with weights
+$\|v_x\|^2/h$ on nonzero directions. The convex hull of a compact
+set in finite dimension is compact. By the finite-dimensional
+Carath\'eodory theorem at most $1+h(h+1)/2$ terms suffice.
+Take a convergent subsequence of weights and directions as $k$
+increases. Every fixed bound persists, and rescaling by the square
+roots of $h$ times the weights gives the claimed frame. Finally
+choose at most $m_*$ spanning vectors at each level and take the
+union of their output supports over the $b$ letters.
+\end{proof}
+
+The series in \eqref{orders:sum} is stronger than a polynomial
+upper bound on the separate ranks. In particular it excludes the
+critical integer $n=e$. Bound \eqref{orders:valence} uses a
+multiplicity hypothesis only to pass from individual directions
+to a whole energy. The finite-depth argument constructs no
+limiting microscopic law.
+
+\section{A single local test when times may be chosen}
+
+We give an exact converse test at each proposed dimension, including
+at an integer where a growth estimate alone might be inconclusive.
+It replaces a family of stochastic steps by one symmetric signed
+operator and finitely many symmetric signed insertions. The test
+does not prescribe the time at which a stochastic realization starts.
+For a prescribed interval, Theorem~\ref{placement:graph} will instead
+give a sufficient condition on a graph of measured multiplications.
+
+Fix $N\ge4$ or $N=\infty$. On an $a$-separated set in $\mathbb R^n$
+take a graph of bounded edge lengths. Its degree is bounded. Choose
+vectors $h_x\in W$ each meeting at most $K$ energies, with a common
+finite $K$, and set
+\[
+       (Rv)_x=\langle h_x,v\rangle,\qquad
+       \alpha=R1,\qquad \alpha_x>0,\qquad \|\alpha\|_2=1 .
+\]
+Initially $Rv$ is just a family of coordinates. Seek real symmetric
+matrices $S,D_1,\ldots,D_b$ supported on edges and the diagonal,
+and $s>0$. With $T=K_s|_W$ require the row identities
+\begin{equation}\label{orders:signedrow}
+           SR=RT,\qquad SD_p Rv=RT A_pv\quad(v\in W_-)
+\end{equation}
+and, with entrywise absolute values, the bounds
+\begin{equation}\label{orders:dom}
+ (|S|+\textstyle\sum_p|D_p|)\alpha\le C\alpha,\qquad
+                 S|_{\alpha^\perp}\le\gamma I,\qquad \gamma<1 .
+\end{equation}
+The first bound gives bounded operators by the weighted Schur test.
+Use the following boundary conditions on vectors $u,v\in W$ of
+finite spectral support.
+\begin{itemize}
+\item At finite even order require
+$\langle Ru,Rv\rangle=\langle u,v\rangle$.
+\item At finite odd order require
+$\langle Ru,D_pRv\rangle=\langle u,A_pv\rangle$ for $1\le p\le b$.
+\item At infinite order there are no additional conditions.
+\end{itemize}
+The inner products in these conditions are well defined by the
+next lemma. No positivity or commutation of the signed insertions
+is required, and even $D_p\alpha=Rf_p$ is unnecessary.
+
+\begin{lemma}[Completion of the frame]\label{orders:completion}
+Under \eqref{orders:signedrow}--\eqref{orders:dom} all finite
+spectral columns belong to $\ell^2$. With the stated boundary
+conditions $R$ is an isometry on $W$ and
+$R^*D_pR=A_p$ there at odd and infinite order.
+\end{lemma}
+
+\begin{proof}
+For an energy vector $v\in W_-$ with $Rv\in\ell^2$, put
+$w=SD_pRv$. At each site $x$ and for $k\ge0$,
+\[
+  (S^k w)_x
+     =\sum_{\lambda} r_\lambda^{k+1}
+           \langle h_x,E_\lambda A_p v\rangle,\qquad
+                r_\lambda=e^{-s\lambda}.
+\]
+All multiplications are rowwise finite, and the sum has at most
+$K$ nonzero terms. Let $F_S$ be the projection-valued spectral
+measure of $S$. The scalar signed measure
+$\langle \delta_x,F_S(\,\cdot\,) w\rangle$ therefore has the same
+moments as the finite measure with the indicated weights
+$r_\lambda\langle h_x,E_\lambda A_pv\rangle$ at $r_\lambda$.
+Both measures have compact support, so polynomial approximation
+identifies them. Reading one atom gives
+\[
+             F_S(\{r_\lambda\})w=r_\lambda R E_\lambda A_p v .
+\]
+In particular the new column is square summable. Starting at the
+unit gives every finite spectral column by induction through
+\eqref{orders:halves}. At each energy projection, the spanning
+set suffices algebraically since that energy has finite multiplicity.
+The same argument applies to the increasing union at infinite order.
+
+Different energy columns are orthogonal by $SR=RT$ and symmetry.
+On each energy space in $W$ let $G_\lambda$ denote the Gram
+operator of its columns. For $u$ of energy $\lambda$ in $W$
+and $v$ of energy $\mu$ in $W_-$, the atom identity yields
+\begin{equation}\label{orders:gtransfer}
+       \langle Ru,D_pRv\rangle
+              =\langle u,G_\lambda E_\lambda A_p v\rangle .
+\end{equation}
+At odd order the boundary condition forces $G_\lambda$ to fix
+every generating image $E_\lambda A_p v$, and $G_0=I$ by unit
+normalization. These images and the unit span each final level.
+At infinite order symmetry allows interchange of $u$ and $v$
+in \eqref{orders:gtransfer}, giving
+$G_\lambda E_\lambda A_p v=E_\lambda A_p G_\mu v$.
+Starting from $G_0=I$ again forces the identity on every level.
+At even order the Gram condition supplies it directly. The isometry
+extends by density, with the prescribed coordinate functionals by
+continuity. Equation~\eqref{orders:gtransfer} proves the remaining
+compression assertion.
+\end{proof}
+
+\begin{theorem}[Signed local criterion]\label{orders:signed}
+For the fixed order and dimension the following statements are
+equivalent.
+\begin{enumerate}
+\item A comparison exists on some finite list of rational rank
+greater than $n$.
+\item A comparison exists on some infinite set of distinct times
+with a common jump bound.
+\item The signed local test above has a solution.
+\item There is one comparison for all sufficiently late times,
+with positive semidefinite reversible steps, exact complete cutoffs,
+and a common jump bound on each compact subinterval of that ray.
+\end{enumerate}
+\end{theorem}
+
+In particular, the first assertion only requires one suitable list.
+Its times need not reappear in the last assertion. The fourth assertion
+gives both of the first two by restriction.
+Either of the first two gives the third by
+Proposition~\ref{orders:gram} and Lemma~\ref{orders:select}.
+Take $S$ to be a single step in counting coordinates and $D_p$
+the transported mark multipliers. Completeness of the band and
+the positive first eigenvalue give the upper gap in
+\eqref{orders:dom}. To prove the remaining implication we need
+a symmetric version of interpolation at the finitely many energies
+seen at each site.
+
+\subsection{A local symmetric functional calculus}
+
+From signed data satisfying the test, define for $x\ne y$
+\[
+ B_{xy}=\eta\bigl(|S_{xy}|+\textstyle\sum_p|D_p(x,y)|\bigr),
+ \qquad B_{xx}=1-\sum_{y\ne x}B_{xy}\alpha_y/\alpha_x .
+\]
+Choose $\eta>0$ so small that $B_{xx}\ge3/4$. Then $B\alpha=\alpha$,
+$I/2\le B\le I$ by the weighted Schur test on its off-diagonal
+part, and $|S|,\ |D_p|\le C_1 B$ entrywise. For $v\in\ell^2$,
+\[
+ \langle v,(I-B)v\rangle
+   =\frac12\sum_{x,y} B_{xy}\alpha_x\alpha_y
+      \left(\frac{v_x}{\alpha_x}-\frac{v_y}{\alpha_y}\right)^2
+   \ge \eta\langle v,(I-S)v\rangle .
+\]
+The signed identity on the right follows from $S\alpha=\alpha$,
+with absolute convergence by \eqref{orders:dom}. Hence
+$\rho=\|B|_{\alpha^\perp}\|<1$. Write $B_{[q]}=\sum_{k=0}^q B^k$.
+
+\begin{lemma}[Symmetric interpolation]\label{orders:interp}
+Let $m_1=K$ times the maximum size of a closed one-edge
+neighborhood. For $f\in C^{2m_1}([0,1])$ there is a symmetric
+matrix $Z_f$ such that
+\[
+       Z_f R=R f(T),\qquad
+       |Z_f|\le C_2\|f\|_{C^{2m_1}} B_{[3m_1]} .
+\]
+The constant is independent of gaps between the interpolation nodes.
+\end{lemma}
+
+\begin{proof}
+Write $\Sigma_x=\{r_\lambda:E_\lambda h_x\ne0\}$. Interpolate
+$f,f'$ on the union of $\Sigma_y$ over the closed neighborhood
+of $x$ by the Hermite polynomial $q_x$ of degree less than $2m_1$.
+In the Newton formula the order-$k$ divided differences, including
+repeated nodes, are bounded by $\|f^{(k)}\|_\infty/k!$ by Rolle's
+theorem and continuity. Products of $k$ linear factors with roots
+in $[0,1]$ have coefficient sum in absolute value at most $2^k$.
+Thus all coefficients are bounded by a constant times the stated
+norm. The matrix $X$ whose row $x$ is row $x$ of $q_x(S)$ satisfies
+$XR=Rf(T)$, but might fail symmetry.
+
+Put $H_x(z,r)=(q_x(z)-q_x(r))/(z-r)$, interpreted polynomially.
+For $S_{xy}\ne0$ let $K_{xy}(z,r)$ be the remainder of
+$H_x-H_y$ in the variable $r$ modulo
+$\prod_{a\in\Sigma_x}(r-a)$. Then
+\begin{align*}
+ K_{xy}(z,r)&=H_x(z,r)-H_y(z,r) &&(r\in\Sigma_x),\\
+ K_{xy}(z,r)&=0 &&(z\in\Sigma_y).
+\end{align*}
+Indeed on $\Sigma_y\times\Sigma_x$ the divided differences agree
+even at equal nodes by derivative interpolation. For the second
+line the remainder has fewer degrees than roots in $r$.
+Monic division preserves a uniform coefficient bound depending
+only on the degree bounds and the norm of $f$.
+
+With $K_{xy}=\sum_{a,b}k_{ab}^{xy} z^a r^b$ form
+\[
+ Y=\sum_{x,y}S_{xy}\sum_{a,b} k_{ab}^{xy}
+                  S^a\delta_y\delta_x^* S^b .
+\]
+Here $a\le2m_1-2$ and $b<K$. The middle matrix at each
+$(a,b)$ is dominated entrywise by a constant times
+$\|f\|_{C^{2m_1}}B$, and the same domination by powers of $B$
+applies to the outer factors. This gives the required bounds for
+$X,Y$ and their transposes. For $Tv=rv$, set $u=Rv$. Then
+\begin{align*}
+ (X^*-X)u
+   &=\sum_x H_x(S,r)(S-rI)\delta_x\,u_x\\
+   &=\sum_{x,y} S_{xy}(H_x(S,r)-H_y(S,r))\delta_y\,u_x\\
+   &=Yu .
+\end{align*}
+The second line uses $Su=ru$ and symmetry. The last uses the
+first remainder identity wherever $u_x\ne0$. On transposition
+$K_{xy}(r,S)\delta_x$ is multiplied by $u_y$, hence $Y^*u=0$
+by the second identity. All computations are finite per row.
+Thus $Z_f=(X+X^*-Y-Y^*)/2$ does the job by spectral density.
+\end{proof}
+
+\subsection{Selection and conditional moments}
+
+\begin{proof}[Proof of the signed criterion, construction]
+By Lemma~\ref{orders:completion} we may use $R$ as an isometry.
+For $F(f)=S Z_f S$ and $q_0=3m_1+2$ the identities are
+\begin{align}
+ F(f)R &= R T^2 f(T),\nonumber\\
+ F(f)D_p Rv &= R T^2 f(T)A_pv\qquad(v\in W_-),\label{orders:selector}\\
+ |F(f)|&\le C_3\|f\|_{C^{2m_1}} B_{[q_0]} .\nonumber
+\end{align}
+Write $H=W\ominus V$, $Q=R|_H$, $T_H=T|_H$,
+$z_{pi}=\Pi_H(f_pf_i)$, and $b_i=e^{-s\lambda_i}$ for $i\ge1$,
+with $b_0=1$. For $0\le i\le b$ choose $F_i=F(f)$ such that
+$r^2 f(r)$ selects $b_i$ on the spectrum of $T$. This is possible
+with a smooth function since each $b_i$ is isolated. The selection
+is of an entire energy, even at repeated eigenvalues. For $p,i>0$
+define
+\[
+ C_{pi}=\tfrac12(F_0D_i F_i D_p+F_0 D_p F_p D_i),\qquad
+ q=2q_0+2 .
+\]
+Then $|C_{pi}|\le C_4 B_{[q]}$ and
+\begin{align}
+ C_{pi}Qv &=\alpha\langle z_{pi},v\rangle
+                   &&(v\in H\cap W_-),\nonumber\\
+ C_{pi}^*\alpha&=(D_p Rf_i+D_i Rf_p)/2,\qquad
+ Q^*C_{pi}^*\alpha=z_{pi} .\label{orders:cross}
+\end{align}
+For the first line select the energy of $f_i$ after multiplication
+by $f_p$ and pair with $f_i$ by the unit selection. This intermediate
+vector is in $V\subset W_-$, since $N\ge4$. In the adjoint use
+$F_iD_i\alpha=Rf_i$. Finally $R^*D_pRv=A_pv$ on $W_-$ follows
+by applying $R^*$ to \eqref{orders:signedrow} and cancelling the
+injective $T$. This proves the last identity even at even order.
+
+Put $\beta=e^{-s\Lambda}$. Choose
+$\|T_H\|<\sigma_0<\sigma<\beta$, possible by completeness of
+the smooth band, and take a smooth $\chi$ equal to one on the high
+spectrum and zero above $\sigma_0$. For large real $u$ let
+$S_u=F(\chi(r)r^{u-2})$. By \eqref{orders:selector},
+\begin{align}
+ S_u R&=Q T_H^u\Pi_H,\qquad |S_u|\le C_5\sigma^u B_{[q_0]},\nonumber\\
+ S_u D_p Rv&=Q T_H^u\Pi_H A_pv\qquad(v\in W_-),\label{orders:high}\\
+ S_u C_{pi}^*\alpha&=Q T_H^u z_{pi} .\nonumber
+\end{align}
+The derivatives through $2m_1$ of the chosen function are bounded
+by $C(1+u)^{2m_1}\sigma_0^{u-2-2m_1}=O(\sigma^u)$. The last
+line uses the second line on the two band inputs of
+\eqref{orders:cross}. If $H=0$ take $S_u=0$.
+
+We next convert the signed insertions to genuine multiplication
+by labels. Define an isometry into finite blocks indexed by $x$,
+using only slots $(x,y)$ of positive coefficient,
+\[
+ a_{xy}=\frac{(B_{[q]})_{xy}}{\|B_{[q]}\delta_y\|},
+ \qquad (\mathcal I v)_{x,y}=a_{xy}v_y .
+\]
+The slot count in each block is uniformly bounded. Write
+$\widehat Q=\mathcal I Q$ and
+$\widehat S_u=\mathcal I S_u\mathcal I^*$. Between blocks $x,z$
+its entries are bounded by
+$C_6\sigma^u(B_{[3q]})_{xz}$ in absolute value, by expanding
+$B_{[q]}B_{[q_0]}B_{[q]}$.
+
+There are block diagonal symmetric matrices $D'_p$ with uniformly
+bounded entries satisfying
+\begin{equation}\label{orders:block}
+                       \mathcal I^*D'_p\mathcal I=D_p .
+\end{equation}
+Place $D_p(y,y)/a_{yy}^2$ in slot $(y,y)$ on the diagonal.
+For each unordered off-diagonal pair $y,z$ with $D_p(y,z)\ne0$,
+choose the earlier vertex $y$ in an enumeration. Place
+$D_p(y,z)/(a_{yy}a_{yz})$ in the two symmetric positions joining
+slots $(y,y)$ and $(y,z)$ of block $y$. Set other entries to zero.
+The assignment gives \eqref{orders:block} exactly and is bounded,
+since $a_{yy}\ge1/(q+1)$, $a_{yz}\ge B_{yz}/(q+1)$ and
+$|D_p(y,z)|\le C_1B_{yz}$.
+
+In block $x$ choose a finite law $\nu_x$ of centered orthonormal
+variables $Y_1,\ldots,Y_b$ and a vector $Z$ of such variables
+indexed by its slots, all jointly orthonormal. Require
+\begin{align}
+ \mathbb E_x Y_pY_iY_k &=\int_M f_p f_i f_k\,dm,\nonumber\\
+ \mathbb E_x Y_pY_i Z_y &= C_{pi}(x,y)/a_{xy},\label{orders:law}\\
+ \mathbb E_x Y_p ZZ^{\mathsf T}&=D'_p(x).\nonumber
+\end{align}
+These prescriptions form a bounded symmetric third tensor, with
+the triple-$Z$ entries set to zero. Indeed $C_{pi}=C_{ip}$ and
+$|C_{pi}|\le C_4 B_{[q]}$, while
+$a_{xy}\ge (B_{[q]})_{xy}/(q+1)$. In particular a missing slot
+has zero numerator.
+
+Here is an explicit reason such laws exist with both atom count
+and variable sizes uniformly bounded. In each of the finitely many
+possible dimensions, choose a basis of symmetric cubic tensors
+from pure cubes $v_l^{\otimes3}$, which span by polarization.
+Write the required tensor in this basis with bounded coefficients
+$c_l$. Take independent centered two-point variables of small
+fixed variance $\delta>0$ and third moments $c_l$. For each use
+the two roots of $z^2-(c_l/\delta)z-\delta=0$ with probabilities
+centering the law. Their moments follow from this quadratic, and
+their sizes are uniformly bounded. The sum of these variables
+times $v_l$ has the correct third tensor. Choose $\delta$ small
+enough that $\delta\sum_l v_lv_l^{\mathsf T}<I$, then supply the
+remaining covariance by its positive square root applied to a
+vector of independent signs, independently of the sum.
+
+\medskip
+\noindent\textit{Positive steps.}
+Give outcome $(x,\omega)$ mass $\alpha_x^2\nu_x(\omega)$.
+For the conditional mean and each conditional orthonormal variable
+use counting coordinates for the coefficients across $x$, that is,
+multiply each conditional coefficient by $\alpha_x$. Set
+\[
+ \epsilon_u=\beta^u/8,\qquad
+ B_u=(1-\epsilon_u)B^{k_u}
+                   +\frac{\epsilon_u}{3q+1}B_{[3q]},
+\]
+where $k_u\ge3q$ is the least such integer with
+$\rho^{k_u}\le\epsilon_u$. Use $B_u$ on conditional means,
+$b_i^u B_u$ on the $Y_i$ coefficients, $\widehat S_u$ on the
+$Z$ coefficients, and zero on the remaining orthogonal directions.
+Denote the resulting self-adjoint step by $P'_u$. In probability
+coordinates the transition from $(x,\omega)$ to $(z,\omega')$
+is $\nu_z(\omega')\alpha_z/\alpha_x$ times
+\[
+ (B_u)_{xz}\left(1+\sum_i b_i^u
+                       Y_i(x,\omega)Y_i(z,\omega')\right)
+        + Z(x,\omega)^{\mathsf T}(\widehat S_u)_{xz} Z(z,\omega').
+\]
+The low correction tends uniformly to zero relative to the
+constant term. The high correction is bounded relative to it by
+$C_7(\sigma/\beta)^u$ since $B_u$ dominates the indicated multiple
+of $B_{[3q]}$. Both vanish when $(B_u)_{xz}=0$. For all sufficiently
+large $u$ the transition is nonnegative. It fixes $1$ because
+$B_u\alpha=\alpha$, hence is Markov and reversible. The unit and
+the $Y_i$ have multipliers $1,b_i^u$, and on their orthogonal
+complement the norm is at most
+$\max(2\epsilon_u,C_8\sigma^u)<\beta^u$. This uses
+$\|\widehat S_u\|\le\|S_u\|$ and \eqref{orders:high}.
+
+\medskip
+\noindent\textit{The observation identities.}
+Send the unit to the unit, $f_i$ to $Y_i$, and $v\in H$ to
+\[
+       (U'v)(x,\omega)=Z(x,\omega)^{\mathsf T}
+                            (\widehat Qv)_x/\alpha_x .
+\]
+This is an isometry intertwining $P'_u$ with $T^u$.
+For $Y_pY_i$ the mean and low terms are correct by
+\eqref{orders:law}. Its high counting coefficients are
+$d_{x,y}=\alpha_x C_{pi}(x,y)/a_{xy}$, so
+$\mathcal I^*d=C_{pi}^*\alpha$. Its propagated high part is
+$\widehat Q T_H^u z_{pi}$ by \eqref{orders:high}.
+For $v\in H\cap W_-$ the product $Y_p U'v$ has zero conditional
+mean. Its $Y_i$ counting coefficients form the vector
+$C_{pi}Qv=\alpha\langle z_{pi},v\rangle$. Its propagated high
+coefficients are
+\[
+ \widehat S_u D'_p\widehat Qv
+      =\mathcal I S_u D_p Qv
+      =\widehat Q T_H^u\Pi_H A_pv ,
+\]
+using \eqref{orders:block}. These calculations and the unit case
+prove \eqref{orders:transfer}. At odd and infinite order the
+low-high compression on all $H$ follows from
+$Q^*C_{pi}^*\alpha=z_{pi}$, and the high-high compression is
+$Q^*D_pQ$ by \eqref{orders:block}, as required by
+Lemma~\ref{orders:completion}.
+
+Finally use $(P'_u)^2$ at time $2su$. This makes the steps
+positive semidefinite, preserves the propagated identities and
+keeps the complementary norm strictly below the new threshold.
+The law and marks are independent of $u$. On compact subintervals
+of the admissible ray the integers $k_u$ are bounded, so the jumps
+are bounded in the original graph. If at most $M_0$ outcomes lie
+over each site $x$, place them at
+$(M_0+1)x+ia e_1$ for $0\le i<M_0$ as needed. Different fibers
+remain at least $2a$ apart, and within a fiber the separation is
+at least $a$. This proves the fourth statement of
+Theorem~\ref{orders:signed}.
+\end{proof}
+
+In particular, let $s_N$ be the least positive dimension of a
+signed solution, taking value infinity if none exists. Fix a list
+of rational rank $r$ and let $n_N(c)$ be its minimum comparison
+dimension after multiplying all times by $c>0$. Then
+\[
+             \min\{r,n_N(c)\}=\min\{r,s_N\}
+                    \qquad\text{for all sufficiently large }c.
+\]
+Indeed a comparison below $r$ gives a signed solution at every
+scale where it exists, and any one signed solution supplies the
+eventual upper bound. This statement leaves open what happens
+at an individually prescribed early list.
+
+\section{A four-dimensional change between orders five and six}
+
+\begin{theorem}\label{orders:warped}
+There is a closed analytic four-manifold with a complete
+two-dimensional band having the following properties.
+\begin{enumerate}
+\item At any single positive time, four observations with arbitrary
+positive integer waits require infinitely many sites.
+\item Through five observations one countable comparison on a line
+works on every compact interval of sufficiently late times, with
+the jump bound allowed to depend on the interval.
+\item Through six observations no finite placement dimension works
+on any infinite set of distinct times with a common jump bound.
+For a finite list of rational rank $r$, six observations require
+at least $r$ dimensions.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On four circles of period $2\pi$, with coordinates $x,y,z,w$,
+take $0<c\le1/4$, $0<\epsilon\le1/2$ and
+\[
+ A=1+c\sin^2 x,\qquad
+ g=A^{-1}dx^2+\epsilon^2 A^{-2}dy^2+\epsilon^2(dz^2+dw^2).
+\]
+Volume in $x$ is proportional to $A^{-3/2}dx$. On functions of
+$x$ alone,
+\[
+ L=-A\partial_x^2+\tfrac12 A'\partial_x,\qquad
+ L\cos x=\cos x,\qquad L\sin x=(1+c)\sin x .
+\]
+The nonconstant transverse Fourier sectors have energy at least
+$\epsilon^{-2}$. On the $x$-circle the Rayleigh quotient is
+$\int A^{-1/2}|v'|^2/\int A^{-3/2}|v|^2$, hence at least
+$(1+c)^{-1/2}$ times the flat quotient. The min--max principle
+bounds the fourth eigenvalue counting zero and multiplicities
+below by $4/\sqrt{1+c}>1+c$. Thus the complete band through one
+is $\operatorname{span}\{1,f\}$ with $f=\cos x/\|\cos x\|_2$.
+
+Put $t=\cos x$. Direct differentiation gives
+\[
+   L F(t)=tF'(t)-(1-t^2)\bigl(1+c(1-t^2)\bigr)F''(t).
+\]
+For a polynomial of degree $k\ge2$ the degree increases by two
+and the leading coefficient is multiplied by $-ck(k-1)$.
+Consequently $L^k(f^2)$ are independent. The square has infinitely
+many active energies and $w(2)=\infty$. Theorem~\ref{orders:size}
+gives the first assertion. In fact the observed four-letter
+sequence at outer gaps $s,s$ and middle gap $ms$ is
+\[
+        e^{-2s}\sum_\lambda e^{-ms\lambda}
+                               \|E_\lambda(f^2)\|^2 .
+\]
+The matrices indexed by $m=i+j+1$, $0\le i,j\le D$, have rank
+$D+1$ since a nonzero polynomial of degree at most $D$ cannot
+vanish at all these multipliers. Factoring at the middle gap
+therefore excludes even finite directed realizations.
+For six observations the consequence $w(j-1)<\infty$ of
+Lemma~\ref{orders:select} with $j=3$ already proves the last
+assertion in the reversible class.
+
+It remains to construct the intermediate comparison. Enumerate
+the active nonconstant energies of $f^2$ increasingly by
+$\mu_i$, $i\ge1$, and write
+\[
+       f^2=1+\sum_{i\ge1} z_i e_i,\qquad
+       z_i=\|E_{\mu_i}f^2\|,\qquad e_i=E_{\mu_i}f^2/z_i .
+\]
+Translation by $\pi$ in $x$ negates $f$ and fixes all the $e_i$.
+Thus $W_2$ has orthonormal basis $1,f,e_1,e_2,\ldots$, and
+compressed multiplication by $f$ sends $1$ to $f$, $f$ to $f^2$
+and $e_i$ to $z_i f$.
+
+There are constants $C,\delta>0$ such that $z_i\le Ce^{-\delta i}$.
+Indeed these energies occur in the $x$-circle spectrum, so
+$\mu_i\ge c_0 i^2$ by the same min--max estimate. The coefficient
+$\ell^1$ norm of a polynomial of degree $k$ grows by a factor
+at most $C_1(1+k)^2$ under the displayed formula for $L$.
+As $|t|\le1$, for every integer $h\ge1$ this gives
+\[
+      z_i\le\mu_i^{-h}\|L^h f^2\|_2
+            \le C_2\left(\frac{C_3 h^2}{i^2}\right)^h .
+\]
+Choose $h=\lfloor c_1 i\rfloor$ for small fixed $c_1>0$ and
+absorb the first finitely many indices in $C$.
+
+Choose $e^{-\delta}<r<1$, put
+$p_i=\sqrt{1-r^2}\,r^{i-1}$ and arrange three consecutive sites
+at spacing $a$ for each $i\ge1$ along a ray. In each triple take
+an orthonormal basis $q_0,q_1,q_2$ with
+$q_0=(1,1,1)/\sqrt3$. Use the isometry
+\[
+ (R1)_i=p_iq_0,\qquad (Rf)_i=p_iq_1,\qquad
+                 (Re_j)_i=\mathbf1_{\{i=j\}}q_2 .
+\]
+Every row sees at most three energies. On the $q_0$ coefficients
+use $B_0=I-D^*D/4$, where $(Dv)_i=v_{i+1}-rv_i$.
+This tridiagonal operator fixes $p=(p_i)$ and has an upper gap
+on $p^\perp$. In fact $D^*$ is the forward unilateral shift
+minus $rI$, so $DD^*\ge(1-r)^2 I$. The range of $D^*$ is closed
+and equals $(\ker D)^\perp=p^\perp$, giving the same lower bound
+for $D^*D$ there. Use $e^{-1}I$ on the $q_1$ coefficients and
+$\operatorname{diag}(e^{-\mu_i})$ on the $q_2$ coefficients.
+Together these operators define the signed $S$ at $s=1$.
+
+Finally take the single signed insertion block on triple $i$ to be
+\[
+       D_1(i)=\begin{pmatrix}
+               0&1&0\\
+               1&0&z_i/p_i\\
+               0&z_i/p_i&0
+               \end{pmatrix}
+       \quad\text{in the basis }q_0,q_1,q_2 .
+\]
+Its entries are uniformly bounded by the exponential estimate.
+Adjacent $p_i$ have constant ratio, so \eqref{orders:dom} holds
+in the actual site coordinates. We have $D_1R1=Rf$,
+$D_1Rf=Rf^2$, and $R^*D_1R$ equals the full compression on
+$W_2$ by the parity calculation. Since $W_-=V$ at order five,
+these are exactly the signed equations and odd boundary condition.
+Theorem~\ref{orders:signed} gives the claimed line comparison.
+\end{proof}
+
+In this example the infinitely many directions of the square
+fit into successive triples of sites. A fifth observation tests
+the compression back onto the pair space, which parity makes
+particularly small. A sixth permits propagation of another
+multiplication on those directions. Spectral selection then
+forces finite support of the square itself when the time list
+has the stated richness. No choice of a finer positive spacing
+changes this conclusion.

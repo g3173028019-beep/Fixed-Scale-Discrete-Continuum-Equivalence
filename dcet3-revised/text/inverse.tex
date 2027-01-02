@@ -1,0 +1,1432 @@
+\chapter{Reading dynamics from dimension}\label{ch:inverse}
+
+The history of a finite observation carries a shift, whichever
+realization produced the record. In Chapter~\ref{ch:histories}
+the word probabilities determined dimensions. How much of the shift
+can be recovered if we keep only dimensions? For a countable family
+of events even the distinction between positive and zero dimension
+will recover the dynamics on a specified closed set. Recovering the
+probabilities takes one more bit per event.
+
+On a smooth manifold we can ask the same question using a cost
+assigned to each transition. We then reduce the data to graphs of
+real functions. On a torus, finitely many graph dimensions recover
+the fast expansion rates. Keeping one entire function instead lets
+us identify an expanding map up to an explicit ambiguity in its
+lifts. The distinction matters even on a circle.
+
+Entropy is in nats. The time unit stays fixed throughout. A discount
+changes how much of a trajectory is visible at a given resolution.
+
+\section{An inverse from the signs of event dimensions}
+
+Let \(T:X\to X\) be continuous on a compact metrizable space with a
+clopen base. Write \(F D=T^{-1}D\) for pullback. For each clopen event
+\(D\), form a real function
+\[
+ C_D(x)=\sum_{j\ge0}2\,3^{-j-1}\mathbf 1_D(T^jx).
+\]
+Two codes first differing at position \(j\) have distance between
+\(3^{-j-1}\) and \(3^{-j}\). In particular, the choice of base three
+fixes the dimension scale. The sign of dimension will suffice for
+much of the inverse.
+
+For an invariant probability \(\nu\), let \(h_\nu(D)\) denote the
+entropy rate of the binary process of visits to \(D\). Consider either
+of the following dimension functions, the second for an ergodic
+invariant probability \(\mu\).
+\[
+ \Delta_{\rm top}(D)=\dim_H C_D(X),\qquad
+ \Delta_\mu(D)=\dim_H(C_D)_*\mu .
+\]
+The dimension of a measure here is the infimum of the dimensions of
+its Borel sets of full measure. For either choice use all the clopens
+as vertices of a directed graph with possible loops. The only supplied
+relation is
+\begin{equation}\label{inverse:arc}
+       A\longrightarrow B
+       \quad\Longleftrightarrow\quad
+       \Delta(A\cap FB)>0 .
+\end{equation}
+There are countably many clopens by compactness and second
+countability. No order on them is supplied.
+
+\begin{lemma}\label{inverse:codes}
+The measured dimension is \(h_\mu(D)/\log 3\). The dimension
+of the full image \(\Delta_{\rm top}(D)\) equals
+\(\sup_\nu h_\nu(D)/\log 3\) over ergodic invariant probabilities.
+\end{lemma}
+\begin{proof}
+For a stationary ergodic finite-alphabet process the
+Shannon--McMillan--Breiman theorem \cite{invBreiman} gives cylinder mass
+\(\exp(-nh_\mu(D)+o(n))\) almost everywhere. Digit separation
+therefore gives local dimension \(h_\mu(D)/\log 3\) almost everywhere.
+Indeed balls at scale \(3^{-n}\) are bounded between cylinders differing
+by at most two levels, up to harmless constant changes of radius.
+The dimension conclusion follows by restricting to sets with uniform
+mass bounds at every sufficiently large level. The upper mass bound
+gives the lower dimension by summing over covers. The lower mass
+bound limits the number of occupied cylinders needed on each such
+set, giving the reverse inequality by countable union.
+
+Let \(W_n\) count the length-\(n\) words attained on \(X\).
+Submultiplicativity gives a rate \(h_*=\lim_n n^{-1}\log W_n\),
+and cylinder covers give the upper bound \(h_*/\log 3\).
+Put equal mass on one representative of each word and average its
+first \(n\) forward images to obtain \(\nu_n\). For the length-\(q\)
+name partition \(\mathcal P^q\), splitting a word into blocks of
+length \(q\) at each of the \(q\) offsets gives
+\[
+ q\log W_n\le nH_{\nu_n}(\mathcal P^q)+2q^2\log 2 .
+\]
+Indeed each start contributes at most one block entropy to the sum
+over offsets, concavity bounds their sum, and each offset leaves at
+most \(2q\) uncovered symbols. A weak limit along a subsequence is
+invariant and all finite name probabilities converge by clopenness.
+Dividing by \(nq\) and then taking the infimum over \(q\) gives
+indicator entropy rate at least \(h_*\). No rate can exceed \(h_*\).
+Ergodic decomposition and the entropy decomposition formula for the
+finite-alphabet factor \cite{foreWalters} give the same rate on
+almost every component.
+The measured formula now proves the lower bound.
+\end{proof}
+
+Write
+\begin{equation}\label{inverse:core}
+ X_+(T)=\overline{\bigcup_{\nu\ {\rm ergodic},\ h_\nu(T)>0}
+                       \operatorname{supp}\nu}.
+\end{equation}
+The union uses invariant probabilities. Their supports, and hence
+this closed set, are mapped onto themselves.
+
+\begin{theorem}[Event reconstruction]\label{inverse:events}
+The graph \eqref{inverse:arc} for \(\Delta_{\rm top}\) determines
+the restriction of \(T\) to \(X_+(T)\) up to topological conjugacy.
+When \(X_+(T)=X\), every graph isomorphism in this class is induced
+by a conjugacy.
+
+For \(\Delta_\mu\), if \(\mu\) has full support and positive entropy,
+every graph isomorphism in this class is again induced by a topological
+conjugacy. Marking each vertex \(D\) by the single bit
+\begin{equation}\label{inverse:bit}
+       \Delta_\mu(D)>\tfrac12\sup_A\Delta_\mu(A)
+\end{equation}
+recovers the probability as well. The measured assertion about the
+event algebra and pullback holds also on a standard probability space
+for any countable Boolean algebra of events modulo null sets, dense
+in measure and closed under pullback, with \(T\) ergodic and of
+positive entropy.
+\end{theorem}
+
+\begin{proof}
+First take \(X_+(T)=X\) in the topological version. Use the family of
+all positive-entropy ergodic measures in that case, and the singleton
+\(\{\mu\}\) in the measured case. Denote the test algebra by
+\(\mathcal B\). Each nonzero member has positive mass for at least
+one measure in the family, and \(\mathcal B\) is dense in measure
+for each of them. For clopens this follows by regularity. In
+particular \(F\) is injective. Let \(\mathcal P\) consist of events
+of indicator entropy zero for every member of the family. This is a
+Boolean subalgebra by subadditivity for joint names. By stationarity,
+\(D\in\mathcal P\) precisely when \(FD\in\mathcal P\). By
+Lemma~\ref{inverse:codes} an arc means \(A\cap FB\notin\mathcal P\).
+
+\paragraph{A local witness.}
+Every nonzero \(D\) admits \(C\in\mathcal B\) such that
+\(D\cap FC\notin\mathcal P\). To prove this, choose \(\nu\) giving
+\(D\) positive mass and suppose that all these intersections have
+zero \(\nu\)-entropy. Some finite partition \(\alpha\) in
+\(\mathcal B\) has positive rate under \(\nu\). Indeed, otherwise all
+binary measurable tests would have rate zero by density and
+\[
+ |h_\nu(A)-h_\nu(B)|
+ \le H_2\bigl(\nu(A\mathbin{\triangle}B)\bigr),
+\]
+where \(H_2\) is binary entropy. The inequality follows by recording
+the error bits of an entire name. Joining the binary tests for the
+atoms of a finite partition would force entropy zero.
+
+For any \(l\ge1\) the joint names of \(D\) and
+\(D\cap F^j A\), \(A\in\alpha,\ 1\le j\le l\), have zero rate by
+our supposition and closure under pullback. They determine the
+\(\alpha\)-symbol at every time \(i\ge l\) with a visit to \(D\)
+in the preceding \(l\) positions. Recording the missing symbols
+costs in conditional entropy at most
+\[
+ \left(l+n\,\nu\left(\bigcap_{0\le j<l}F^j D^c\right)\right)
+                         \log|\alpha|
+\]
+for a name of length \(n\). Divide by \(n\), then let \(n\) and
+finally \(l\) tend to infinity. Ergodicity gives zero, a contradiction.
+In particular every nonzero event contains a subevent outside
+\(\mathcal P\).
+
+\paragraph{Decoding the zero-entropy events.}
+Write \(N(B)\) and \(O(B)\) for the incoming and outgoing
+neighborhoods. The graph order \(B\preceq C\) defined by
+\(N(B)\subseteq N(C)\) satisfies
+\begin{equation}\label{inverse:order}
+ \begin{aligned}
+ B\preceq C\ \Longleftrightarrow\ &
+  B\subseteq C\ \text{and}\ FB\cap P\in\mathcal P\\
+ &\text{for all }P\in\mathcal P\text{ with }P\subseteq FC .
+ \end{aligned}
+\end{equation}
+Indeed a nonzero \(F(B\setminus C)\) contains a subevent outside
+\(\mathcal P\) distinguishing the columns. Test \(P\) itself for
+the second condition. Conversely if \(A\cap FC\in\mathcal P\),
+put \(P=A\cap FC\) in that condition. Thus columns are distinct.
+
+We claim that \(N(D)=O(D)\) exactly when \(F^2D=D\).
+For the forward implication put \(A=C\setminus FD\) for any \(C\).
+There is no arc \(A\to D\), hence none \(D\to A\).
+This puts \((D\setminus F^2D)\cap FC\) in \(\mathcal P\) for every
+\(C\). The local witness gives \(D\subseteq F^2D\), and stationarity
+of the detecting measures forces equality. The converse follows from
+\(D\cap FA=F(FD\cap A)\) in this case. All such \(D\) have periodic
+names, hence zero rate. By \eqref{inverse:order}, the greatest among
+them is the full event \(1\). Now \(\mathcal P\) is precisely the set
+of vertices below \(1\) under \(\preceq\), and for \(P\in\mathcal P\)
+we have \(P\preceq B\) exactly when \(P\subseteq B\). This recovers
+the Boolean operations inside \(\mathcal P\).
+
+\paragraph{Decoding all inclusions.}
+For \(P\in\mathcal P\), the vertices \(A,P\) have a common upper
+bound under \(\preceq\) exactly when \(A\cap P\in\mathcal P\).
+Given an upper bound \(U\), apply \eqref{inverse:order} with
+\(FP\subseteq FU\). Conversely use \(U=A\cup P\), since any
+\(R\in\mathcal P\) inside \(FU\) satisfies
+\[
+ R\cap FA=(R\setminus FP)\cup(R\cap F(A\cap P))\in\mathcal P .
+\]
+Thus \(A\cap P=\varnothing\) can be recognized by requiring this
+upper bound and the absence of a common nonzero lower bound in
+\(\mathcal P\). This detects \(A\subseteq P\) using \(P^c\).
+The local witness now gives two tests available from the graph.
+\begin{align*}
+ P\subseteq FB
+   &\iff A\to B\ \text{for every } A\subseteq P,\ A\notin\mathcal P,\\
+ P\cap FB=\varnothing
+   &\iff \text{no } A\subseteq P\ \text{has } A\to B .
+\end{align*}
+For example a nonempty \(P\setminus FB\) contains a subevent
+outside \(\mathcal P\), violating the first test.
+
+Ordinary inclusion \(B\subseteq C\) is equivalent to the following
+two graph conditions.
+\begin{enumerate}
+\item Every \(P\in\mathcal P\) contained in \(FB\) lies in \(FC\).
+\item If \(D\preceq B\) and \(FD\) misses every \(P\in\mathcal P\)
+      contained in \(FC\), then \(D\preceq C\).
+\end{enumerate}
+Necessity follows from \eqref{inverse:order}. If the first holds
+but \(B\not\subseteq C\), take \(D=B\setminus C\). Then \(FD\)
+misses every such \(P\) in \(FB\) by the first condition, so
+\(D\preceq B\). It misses all those in \(FC\) as well, yet
+\(D\not\preceq C\). This proves sufficiency. Finally \((FB)^c\)
+is the greatest event in ordinary inclusion none of whose subevents
+has an arc to \(B\), by the local witness. This recovers \(F\).
+
+For clopens each ultrafilter is the family of neighborhoods in the
+algebra of exactly one point, by compactness and separation. Thus the
+order recovers the space and pullback recovers the map. Conversely a
+conjugacy transports all topological tests. If \(X_+(T)\ne X\), every
+clopen of \(X_+(T)\) extends to \(X\) by clopen separation of disjoint
+compact sets. The graph depends only on these restrictions by
+Lemma~\ref{inverse:codes}. Equal incoming neighborhoods therefore
+identify exactly equal restrictions by the distinct-column result
+on \(X_+(T)\). An edgeless graph corresponds to the empty core.
+
+\paragraph{Decoding the probability.}
+Take any marked \(H\), which exists by the local witness. Boolean
+operations and pullback give the events
+\[
+ U_{n,t}(D)=
+ \left\{n^{-1}\sum_{j<n}\mathbf 1_{F^jD}>t\right\}.
+\]
+For \(t<\mu(D)\) the intersection \(H\cap U_{n,t}(D)\) converges to
+\(H\) in measure, and for \(t>\mu(D)\) it converges to the empty
+event, by the ergodic theorem \cite{foreWalters}. By entropy continuity the supremum of
+the rational \(t\in[0,1]\) for which this intersection is eventually
+marked, with zero adjoined, is \(\mu(D)\). The measure on clopens
+determines the Borel probability. In the general measured case take
+the completion in symmetric-difference distance to recover the
+probability algebra with its measure-preserving pullback.
+\end{proof}
+
+\begin{example}[What the extra bit buys]\label{inverse:bernoulli}
+On the one-sided binary full shift with any Bernoulli law of parameter
+\(0<p<1\), a proper nonempty clopen has positive indicator rate.
+Sampling at a stride longer than its defining window gives independent
+nonconstant binary variables, whose entropy per original tick is a
+positive lower bound for the full name rate. Thus all these measured
+graphs agree vertex by vertex, although the process entropies
+\(H_2(p)\) can differ. The law on a finite observation history as in
+Chapter~\ref{ch:histories} determines the graph and its bits.
+Conversely, when the hypotheses hold and the present-letter events
+are distinguished, the recovered measure and pullback give their
+entire word law by intersections. Forgetting those distinguished
+events allows a change of symbolic presentation. Even the full word
+law identifies no particular hidden realization by this argument.
+\end{example}
+
+\section{Discounted orbit geometry}
+
+Let \(T:M\to M\) now be a smooth self-map of a closed Riemannian
+\(d\)-manifold, \(d\ge1\), with distance \(\rho\le1\). No
+invertibility is required. Write \(h=h_{\rm top}(T)\), which is
+finite by the Lipschitz bound and finite box dimension. For
+\(\alpha>0\) consider
+\[
+ D_\alpha(x,y)=\sup_{n\ge0}e^{-\alpha n}\rho(T^nx,T^ny),
+ \qquad s_\alpha=\dim_H(M,D_\alpha).
+\]
+It is a compatible metric by uniform tail decay. It is also the
+metric of a graph. For a smooth embedding \(\iota\) in Euclidean
+space, the graph of
+\(x\mapsto(e^{-\alpha n}\iota(T^nx))_{n\ge0}\) in the product of
+\(M\) with the space of null sequences in the supremum norm has a
+bi-Lipschitz equivalent metric, by compactness and immersion.
+
+We need a variable version to locate the entropy. For a positive
+continuous \(q\) let
+\[
+ Q_n(x)=\sum_{j<n}q(T^jx),\qquad
+ b_T(q)=\sup_{\nu\ {\rm invariant}}\frac{h_\nu(T)}{\int q\,d\nu}.
+\]
+Call a compatible metric \(d'\) admissible for \(q\) if
+\[
+ \limsup_{\substack{y,z\to x\\ y\ne z}}
+        \frac{d'(Ty,Tz)}{d'(y,z)}\le e^{q(x)}
+                  \quad(x\in M).
+\]
+Define \(D_q\) to be the infimum of the total cost of finite chains
+from \(x\) to \(y\) with individual edge cost
+\[
+ C_q(y,z)=\sup_{n\ge0}e^{-\min(Q_n(y),Q_n(z))}
+                              \rho(T^ny,T^nz).
+\]
+Then \(\rho\le D_q\le C_q\), so this is a compatible metric.
+Shifting the endpoints of an edge multiplies its cost by at most
+\(\exp\max(q(y),q(z))\). Chains with nearly minimal cost between
+points tending to \(x\) stay close to \(x\) since each cost
+dominates ordinary distance. Taking relative errors tending to zero
+proves admissibility. For \(q=\alpha\) constant, \(C_q\) already
+satisfies the triangle inequality, yielding the preceding \(D_\alpha\).
+
+\begin{theorem}[Orbit dimensions]\label{inverse:orbit}
+For every positive continuous \(q\),
+\begin{equation}\label{inverse:cap}
+ b_T(q)\le \inf_{d'\ {\rm admissible}}\dim_H(M,d')
+       \le \dim_H(M,D_q)\le d+b_T(q).
+\end{equation}
+At constant rate the more precise bound is
+\begin{equation}\label{inverse:constant}
+ \max(d,h/\alpha)\le s_\alpha\le
+ \overline{\dim}_B(M,D_\alpha)\le d+h/\alpha.
+\end{equation}
+In the last upper bound one may start with any smooth
+\(g:M\to P\) and iterate a smooth self-map \(S\) of a closed
+Riemannian manifold \(P\). For
+\[
+ D_{\alpha,g}(x,y)=
+ \max\{\rho(x,y),D_\alpha^S(g(x),g(y))\}
+\]
+the upper box dimension is at most \(d+h_{\rm top}(S)/\alpha\).
+Here \(d\) is the dimension of the source.
+\end{theorem}
+
+\begin{proof}
+We use the variational principle for topological pressure
+\cite[Theorem~4.1]{invPressure} on a compact metric space with
+continuous map and continuous potential. For \(-tq\) the pressure is
+\[
+ P_T(-tq)=\sup_\nu\left(h_\nu(T)-t\int q\,d\nu\right),
+\]
+where \(\nu\) ranges over invariant probabilities. Equivalently, it
+is the limit as \(\delta\downarrow0\) of the upper exponential growth
+rate of the supremum of \(\sum_x e^{-tQ_n(x)}\) over sets separated
+by \(\delta\) in the maximum distance at times \(0,\ldots,n-1\).
+These definitions give the same value in every compatible metric.
+The pressure is strictly negative for \(t>b_T(q)\), and strictly
+positive for \(0\le t<b_T(q)\).
+
+\paragraph{Lower bound for all admissible metrics.}
+This part works on every compact metrizable space with a continuous
+map. It will also give the covering estimate for subsets in
+Lemma~\ref{metrics:lower}.
+Write \(m_0=\min q>0\) and \(M_0=\max q\). Take
+\(\dim_H(M,d')<s<t\). By compactness, for all pairs at sufficiently
+small \(d'\)-distance the one-step bound holds with \(q(y)+\epsilon\)
+in the exponent and the oscillation of \(q\) is at most \(\epsilon\).
+Choose any sufficiently small diameter threshold \(\delta\) for
+these estimates. On an open set \(V\) of diameter \(0<r<\delta\)
+choose \(x\in V\) and take the first \(n\) with
+\[
+ Q_n(x)+2\epsilon n\ge L,\qquad L=\log(\delta/r).
+\]
+Inductively through time \(j<n\) the diameter is at most
+\(r\exp(Q_j(x)+2\epsilon j)<\delta\).
+Since \(n\le L/m_0+1\),
+\[
+ \inf_V Q_n\ge L-3\epsilon n
+                \ge (1-3\epsilon/m_0)L-3\epsilon .
+\]
+Take \(\epsilon\) small enough that \(t(1-3\epsilon/m_0)>s\).
+A finite open Hausdorff cover of sufficiently small total \(s\)-cost
+therefore gives a cover by such \(V\) with
+\(\sum_V e^{-t\inf_V Q_{n(V)}}<1/2\). Here we can enlarge an arbitrary
+small-cost cover slightly and use compactness. An isolated singleton
+can be assigned any sufficiently large length.
+
+Concatenate these tests along the orbit, choosing the next set at
+the end of each block, until the total length first reaches \(N\).
+Each resulting set has orbit diameter below \(\delta\) through
+time \(N-1\). With \(l=\max_V n(V)\), the sum of weights at length
+\(N\) of any \(\delta\)-separated set is at most
+\[
+ e^{tM_0 l}\sum_{j\ge N/l}2^{-j}.
+\]
+Indeed each concatenation contains at most one such point, its
+product cost bounds the full-length weight from above, and the
+overshoot costs at most the displayed prefactor. Thus pressure is
+at most zero after taking exponential rates and then sending
+\(\delta\) to zero. This proves \(b_T(q)\le\dim_H(M,d')\).
+
+\paragraph{Smooth parameterizations of orbit segments.}
+We give the covering estimate for \(S,g\) in the statement.
+Fix integers \(r\ge2,\ p\ge1\) and put
+\(A=\max(1,\|DS^p\|_\infty)\).
+For sufficiently small fixed \(\delta>0\), the preimage under \(g\)
+of any length-\(N\) Bowen ball of radius \(\delta\) about an actual
+orbit can be covered, for \(0<u<1\), by at most
+\begin{equation}\label{inverse:reparam}
+ C_{p,r,\delta,g}\,(C_r A^{d/r})^{N/p}\,u^{-d}
+\end{equation}
+sets of diameter at most \(u\) both in the source and at every one
+of the \(N\) sampled positions. Here \(C_r\ge1\) can depend on the
+dimensions and fixed atlases but is independent of \(p,\delta,N\).
+
+For detail, use normal coordinates centered at the orbit every
+\(p\) steps, divided by \(\delta\). In these coordinates the map
+from one sampled center to the next is defined on the cube of
+supremum radius \(4\), with first derivative bounded by \(C A\)
+and derivatives of orders \(2,\ldots,r\) bounded by one, once
+\(\delta=\delta(p,r)\) is small enough. This follows by scaling,
+using compactness at fixed \(p\). The output chart is a full
+normal coordinate neighborhood before scaling. The entire cube
+need not map inside the next cube.
+
+Use parameter cubes of dimension \(d\) so that on each the source
+in a fixed chart and all the normalized sampled maps constructed
+so far have derivatives of orders \(1,\ldots,r\) bounded by one.
+Require also that normalized values lie in the cube of radius \(3\).
+Only the preimage in question needs to be covered. Small source
+patches meeting that preimage give the initialization with a number
+bounded independently of the center and \(N\), by smoothness of
+\(g\) and the fixed scale \(\delta\).
+
+Composing the last sampled map with the next coordinate map gives
+\(r\)-th derivative bounded by \(C_r A\). Subdivide and rescale to
+unit cubes at cost at most \(C_r A^{d/r}\) so that Taylor's formula
+of degree \(r-1\) gives a polynomial \(Q\) with error at most
+\(1/4\) in \(C^r\). The rescaled highest derivative is bounded by
+the original bound times the mesh to the power \(r\), and the
+lower-order Taylor errors obey the same estimate. Keep the graph
+of \(Q\) over the cube where \(|Q|_\infty\le2\), which includes all
+parameters still required.
+
+We use the Yomdin--Gromov algebraic lemma
+\cite[Theorem~1]{invYG}. A bounded semialgebraic set in a fixed box of
+fixed ambient dimension and bounded description complexity, of
+dimension at most \(d\), is covered by a bounded number of \(C^r\)
+parameterizations from cubes of dimension at most \(d\), with
+derivatives through order \(r\) uniformly bounded. The bounds
+depend on these data and \(r\), independently of polynomial
+coefficients. Apply it to the retained polynomial graph, whose
+complexity is bounded in terms of the dimensions and \(r\).
+Add dummy parameters if necessary. Compose the previous maps and
+the Taylor error with the parameter component of each chart, and
+add the graph's value component to the error. All derivatives are
+now bounded by \(C_r\), and the new values have norm below \(3\).
+One bounded subdivision restores the derivative bound one. This
+proves the inductive cost, enlarging \(C_r\) to absorb the chart
+counts. Iterates between successive sample times have Lipschitz
+constants in the final parameters bounded independently of \(N\)
+by the finite first \(p\) derivative bounds. A final mesh proportional
+to \(u\) proves \eqref{inverse:reparam}.
+
+\paragraph{Summing the covers.}
+At constant rate choose \(u=e^{-\alpha N}\), with distances on
+\(P\) normalized to at most one. The remaining orbit tail costs at
+most \(u\). A maximal separated set at the chosen Bowen radius
+provides covering balls, at most
+\(\exp(N(h_{\rm top}(S)+\eta))\) in number for large \(N\).
+Taking upper box growth at the geometrically spaced scales \(u\)
+gives
+\[
+ \alpha\,\overline{\dim}_B(M,D_{\alpha,g})
+ \le \alpha d+h_{\rm top}(S)+\eta+
+ \frac{\log C_r}{p}+\frac d r\log\max(1,\|DS\|_\infty).
+\]
+Let \(p\) grow at fixed \(r\), then \(r\) grow and \(\eta\) decrease
+to zero. For \(S=T\) and \(g\) the identity the base dimension
+lower bound follows from \(D_\alpha\ge\rho\). The other lower bound
+uses \(b_T(\alpha)=h/\alpha\).
+
+For variable \(q\) put \(S=T,\ g=\mathrm{id}\), and take
+\(t>b_T(q)\). Put \(-\gamma=P_T(-tq)<0\). Choose first \(r\)
+and then \(p\) making the exponential cost per step of the chart
+count in \eqref{inverse:reparam} less than \(\gamma/4\). Take
+\(\delta\) small enough for the proof and for the oscillation of
+\(tq\) on balls of radius \(\delta\) to be less than \(\gamma/4\).
+For each Bowen ball \(V\) about a maximal separated set use
+\(u_V=e^{-\inf_V Q_N}\). Intersect the pieces with \(V\), so the
+tail of \(C_q\) costs at most \(u_V\) there. The sum of the
+\((d+t)\)-powers of the \(D_q\)-diameters is bounded by
+\[
+ C e^{N\gamma/4}\sum_V e^{-t\inf_V Q_N}
+ \le C e^{N\gamma/2}\sum_{x\ {\rm centers}}e^{-tQ_N(x)} .
+\]
+The last sum has upper exponential rate at most \(-\gamma\).
+The mesh goes to zero since \(q\ge m_0\). This proves
+\eqref{inverse:cap}.
+\end{proof}
+
+The upper bound pays for the given smooth coordinates, since the
+term at time zero retains their distance. If the initial metric
+can be chosen freely, Theorem~\ref{metrics:optimal} computes the
+exact minimum. On an interval this distinction leads to the
+Roth--Roth question \cite{metRR}. For every continuous interval map
+of finite entropy the optimal dimension at the global Lipschitz cap
+\(e^\alpha\) is \(\max(1,h/\alpha)\)
+(Theorem~\ref{metrics:interval}). Here we keep the initial geometry
+and vary the cost of each step to locate the dynamics.
+
+\section{Locating the map by penalizing one transition}
+
+For continuous \(A>0\) on \(M\times M\) take the rate function
+\(q(x)=c A(x,Tx)\), \(c>0\). Write \(S_c(A)\) for
+\(\dim_H(M,D_q)\), or throughout use the infimum over all
+admissible metrics. Theorem~\ref{inverse:orbit} implies
+\begin{equation}\label{inverse:leading}
+ R(A)\le c S_c(A)\le R(A)+cd,\qquad
+ R(A)=\sup_{\nu\ {\rm invariant}}
+              \frac{h_\nu(T)}{\int A(x,Tx)\,d\nu(x)} .
+\end{equation}
+Thus \(R\) is recovered by testing positive \(c\)'s tending to zero.
+The dynamics in each test is the same. When \(A=1\) this recovers
+entropy. A spatially localized increase in \(A\) can recover more.
+
+\begin{theorem}[Two-time inverse]\label{inverse:rectangle}
+Assume \(h>0\). The graph of \(T\) over \(X_+(T)\), with
+\eqref{inverse:core} applied on \(M\), meets \(U\times V\) for open
+\(U,V\) precisely when for some positive continuous \(w\) on \(M\)
+and nonnegative continuous \(f,g\) supported in \(U,V\) one has
+\begin{equation}\label{inverse:drop}
+ R(w+f\otimes g)<R(w).
+\end{equation}
+Here \(w\) in a two-variable expression means \(w(x)\).
+Countably many tests suffice. If the probe space is supplied as the
+abstract unital real algebra \(C(M)\), the result recovers the map on
+its core up to homeomorphic identification.
+\end{theorem}
+\begin{proof}
+By ergodic decomposition and entropy affinity the reciprocal of
+\(R(A)\) is the infimum of \(\int A(x,Tx)\,d\sigma(x)\) over
+the weak-star closed convex hull \(L\) of the measures
+\(\nu/h_\nu(T)\) for positive-entropy ergodic \(\nu\).
+All elements of \(L\) are invariant, supported on the core and have
+mass at least \(1/h\). If the rectangle misses the indicated graph,
+the perturbation vanishes on every such measure.
+
+Otherwise choose \(f,g\) with \(b(x)=f(x)g(Tx)\) positive at a
+core point. Some positive-entropy ergodic \(\nu\) integrates \(b\)
+positively. Put \(L_0=\{\sigma\in L:\int b\,d\sigma=0\}\).
+For positive \(w\) the minimum of \(\int w\,d\sigma\) over \(L\)
+is attained, by the mass bound on sublevel sets and weak-star
+compactness there. If \eqref{inverse:drop} fails for every \(w\),
+minimizing \(w+b\) shows that every such minimum for \(w\) is
+attained on \(L_0\).
+
+The closed convex set \(L_0+\mathcal M_+(M)\), where
+\(\mathcal M_+\) denotes the positive finite measures, cannot
+contain \(\nu/h_\nu(T)\). Indeed a measure in \(L_0\) dominated
+by it would be a nonzero invariant multiple of \(\nu\) by
+ergodicity, contradicting its zero integral of \(b\).
+Closedness follows since a convergent net of sums eventually has
+bounded mass, bounding both positive summands. Strict separation
+of the point from this set gives a continuous function whose
+integral at the point lies below its infimum on the set. It must
+be nonnegative by upward closure, and adding a sufficiently small
+positive constant preserves the strict inequality. This contradicts
+attainment on \(L_0\) for every positive \(w\).
+
+Use a countable base of rectangles, countably many bumps with
+positive sets covering each base open set, and a countable dense
+list of positive \(w\)'s. Strict comparison is open by the relative
+bounds on the denominators in \eqref{inverse:leading}. Equivalently
+one can test \(c(S_c(w)-S_c(w+f\otimes g))>cd\) for some member
+of a fixed sequence \(c\downarrow0\). Rectangles determine a closed
+graph. Finally the real unital characters of \(C(M)\) are evaluations.
+If the kernel of such a character had no common zero, finitely many
+squares from the kernel would have invertible sum. Thus the algebra
+recovers the points and their topology of pointwise evaluation.
+\end{proof}
+
+The restriction to the core is essential for \(R\), which uses only
+positive-entropy ergodic measures. Even on the core, all one-state
+penalties together need not give direction. A hyperbolic toral
+automorphism and its inverse have the same invariant probabilities
+and the same entropy for each such probability. They agree on all
+\(R(w)\), while the ordered products in \eqref{inverse:drop} can
+distinguish their graphs in the given function algebra.
+
+\section{A scalar probe with a sharp reading threshold}
+
+We return to the smooth map \(T:M\to M\). Write \(Uf=f\circ T\)
+and, on continuous functions, put
+\[
+ R_\alpha=(I-e^{-\alpha}U)^{-1},\qquad
+ V_\alpha f=\sum_{i\ge0}\frac{e^{-\alpha i}}{i+1}f\circ T^i
+       = e^\alpha\int_0^{e^{-\alpha}}(I-tU)^{-1}f\,dt .
+\]
+Each uses one fixed smooth seed \(f\). There is a reason to integrate
+the ordinary resolvent before taking time delays. Indeed
+\begin{equation}\label{inverse:delay}
+ (R_\alpha f)(T^j x)
+ =e^{\alpha j}\left((R_\alpha f)(x)
+                -\sum_{i<j}e^{-\alpha i}f(T^i x)\right).
+\end{equation}
+All finite delay graphs of \(R_\alpha f\) are bi-Lipschitz to its
+single graph by projection and this smooth shear. The denominators
+\(i+1\) in \(V_\alpha\) remove that dependence.
+
+Use one of three lists \(Y\) of \(k\) real outputs.
+\begin{enumerate}
+\item Take \(R_\alpha^j f\) for \(1\le j\le k\), where the power
+      denotes operator composition. Equivalently use the value and
+      first \(k-1\) derivatives in \(\alpha\) of \(R_\alpha f\).
+\item Take \(R_{\alpha_j}f\) at distinct positive rates
+      \(\alpha_1,\ldots,\alpha_k\).
+\item Take \((V_\alpha f)\circ T^j\) for \(0\le j<k\).
+\end{enumerate}
+Let \(\alpha_-\) and \(\alpha_+\) denote the smallest and largest
+rate, both equal to \(\alpha\) in the first and third lists. All
+graphs below include \(x\) as base coordinate.
+
+\begin{theorem}[One smooth seed]\label{inverse:seed}
+There exists a centered Gaussian law on \(C^\infty(M,\mathbb R)\)
+chosen independently of \(T\). For every fixed smooth \(T\), every
+fixed smooth \(f_0\), and every prescribed countable family of these
+lists, \(f=f_0+\xi\) with \(\xi\) drawn from this law satisfies
+almost surely for all the lists
+\begin{equation}\label{inverse:bounds}
+ \max\{d,\min(k,h/\alpha_+)\}
+ \le \dim_H\operatorname{graph}Y
+ \le s_{\alpha_-}\le d+h/\alpha_- .
+\end{equation}
+If \(h>k\alpha_+\), then with \(B=\log\max(2,\operatorname{Lip}T)\)
+\begin{equation}\label{inverse:strict}
+ \dim_H\operatorname{graph}Y
+       \ge k+\frac{h-k\alpha_+}{B}>k .
+\end{equation}
+The upper bounds hold for every smooth seed.
+\end{theorem}
+
+Here is a consequence in which one need not know \(T\) to apply the
+test to the resulting functions. For a continuous real \(W\) define
+\[
+ \mathcal J_k(W)=
+ \sup_{g_1,\ldots,g_k\in C^\infty(M,M)}
+   \dim_H\{(x,W(g_1x),\ldots,W(g_kx)):x\in M\}.
+\]
+This uses the smooth structure of the domain. It is unchanged by a
+smooth change of coordinates or addition of a smooth function,
+by reindexing the tests or applying Lipschitz shears.
+
+\begin{corollary}\label{inverse:detector}
+For a seed as in Theorem~\ref{inverse:seed}, almost surely
+\[
+ h>0\quad\Longleftrightarrow\quad
+ \mathcal J_d(V_{1/n} f)>d\quad\text{for some integer }n\ge1 .
+\]
+One may take \(g_1=\mathrm{id}\). The numerical entropy itself is
+recovered, for example, by
+\[
+ h=\lim_{n\to\infty}\frac1n
+     \dim_H\operatorname{graph}
+                (R_{1/n}f,R_{1/n}^2 f,\ldots,R_{1/n}^{n^2} f).
+\]
+\end{corollary}
+\begin{proof}
+For \(h>0\) choose \(1/n<h/d\) and use the actual delays in
+\eqref{inverse:strict}. For the converse more generally allow
+\[
+ W=\sum_{i\ge0}e^{-\alpha i}\phi_i\circ T^i,\qquad
+ \|\phi_i\|_{C^1}\le C_\epsilon e^{\epsilon i}
+                    \quad\text{for every }\epsilon>0 .
+\]
+Use \(S=T^{\times k}\) and \(g=(g_1,\ldots,g_k)\) in
+Theorem~\ref{inverse:orbit}. For \(0<\theta<1\), distances at
+time \(i\) are bounded by
+\(\min(1,e^{\alpha i}D_{\alpha,g})\le e^{\theta\alpha i}
+D_{\alpha,g}^{\theta}\).
+The graph map is therefore \(\theta\)-H\"older from that metric,
+using \(\epsilon<(1-\theta)\alpha\). Product covers give
+\(h_{\rm top}(S)\le kh\). Letting \(\theta\uparrow1\) gives
+\(\mathcal J_k(W)\le d+kh/\alpha\), simultaneously for all tests.
+This proves the zero-entropy direction with no randomness. The
+numerical formula follows by squeezing \eqref{inverse:bounds}.
+\end{proof}
+
+The test concerns the capacity of the dynamics to produce rough
+graphs under a specified observation. A constant seed gives a smooth
+output for every map. Even nonconstant smooth seeds of the form
+\(f=g-e^{-\alpha}g\circ T\) give a smooth ordinary response \(g\)
+at that rate. The almost sure quantifier fixes the map first.
+
+\subsection{Entropy supplies separated orbit segments}
+
+We prove the two ingredients needed for Theorem~\ref{inverse:seed}.
+The first controls repeated visits within each individual orbit and
+separation between two orbits. Write \(x_i=T^ix\) and put
+\[
+ l_N=\lceil(\log(N+2))^2\rceil,\qquad r_N=2^{-l_N}.
+\]
+Call \(0\le i\le 2N\) bad for \(x\) if some other index in this
+range has image within \(20r_N\) of \(x_i\).
+
+\begin{lemma}\label{inverse:pairs}
+Given \(0<H<h\), there exist a probability \(\nu\) on a set \(E\),
+numbers \(\eta,\delta_0>0\) and a threshold \(N_0\) such that for
+every \(x\in E,\ N\ge N_0\) at most \(\eta N/8\) indices are bad,
+and
+\begin{equation}\label{inverse:mismatch}
+ \nu\{y\in E:\#\{i<N:\rho(x_i,y_i)>\delta_0\}<\eta N\}
+                  \le C e^{-HN}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the variational principle and ergodic decomposition
+\cite{invPressure,foreWalters} take an
+ergodic invariant \(\mu\) and a finite partition of entropy rate
+above \(H\). We may arrange that the partition \(\mathcal P\) still
+has rate \(h_{\mathcal P}>H\) and
+\[
+ \mu\{x:\rho(x,\partial\mathcal P)\le t\}\le C\sqrt t .
+\]
+Indeed take separated compact cores of the original atoms losing
+arbitrarily little mass. Partition by a sufficiently fine finite
+ordered cover by balls, with radii allowed to vary in small
+intervals. Off a set of mass \(\delta\) the new label predicts the
+old one, so the loss of entropy rate is at most
+\(H_2(\delta)+\delta\log b\) for \(b\) old atoms. Integrating the
+mass of a spherical collar over radii gives \(O(t)\), so Markov's
+inequality and Borel--Cantelli at dyadic \(t\) give the claimed
+bound for almost every choice of each radius.
+
+We give the needed direction of the Ornstein--Weiss recurrence
+estimate \cite{invOW}. For a stationary
+ergodic finite-alphabet process \(Z\) of rate \(h_{\mathcal P}\)
+and \(0<c<h_{\mathcal P}\), almost surely its initial length-\(l\)
+word has no return by time \(e^{cl}\) for all large \(l\).
+Indeed the negative log of the conditional probability of the
+actual block \(Z_0,\ldots,Z_{l-1}\) given \(Z_l,Z_{l+1},\ldots\)
+is the sum over \(0\le i<l\) of the information of \(Z_i\) given
+its strict future, by the conditional chain rule. This is a
+stationary ergodic sum of integrable terms of mean \(h_{\mathcal P}\).
+The mean equality follows by the reverse order chain rule on finite
+blocks and convergence of the conditional probabilities under
+increasing future information. Thus eventually the conditional
+probability is at most \(e^{-l(c+h_{\mathcal P})/2}\).
+Given the future from \(l\) onward, a proposed return time \(j\)
+determines at most one such initial word, even for \(j<l\), by
+copying backwards from \(i+j\) to \(i\). The conditional mass of
+returning words with the indicated small probability is at most
+\(e^{-l(h_{\mathcal P}-c)/2}\). Summation proves the assertion.
+
+By stationarity, the collar estimate and Borel--Cantelli, almost
+surely all first \(3N+1\) iterates avoid the collar of width
+\(\sqrt{r_N}\) for all large \(N\). A close pair \(i<j\le2N\)
+then has identical partition words of length
+\[
+ m_N=\left\lfloor \frac{l_N\log 2}{4B}\right\rfloor ,
+\]
+since \(20r_N e^{Bm_N}<\sqrt{r_N}\). Let \(A_m\) be the event of
+some length \(l\ge m\) having a return by time \(e^{cl}\).
+Its probability tends to zero by the recurrence estimate. For
+fixed \(m\), eventually each earlier index \(i\) of such a pair
+satisfies \(x_i\in A_m\), since \(2N\le e^{cm_N}\). The ergodic
+theorem and then \(m\to\infty\) show there are \(o(N)\) earlier
+indices. Bad indices without later neighbors are mutually separated
+by more than \(20r_N\) and lie within \(20r_N\) of earlier indices.
+Uniform local volume comparison bounds their number per earlier
+index, giving \(o(N)\) bad indices altogether.
+
+Choose \(\epsilon>0\) with \(h_{\mathcal P}-2\epsilon>H\), and
+then \(\eta>0\) so small that the number of words within Hamming
+distance \(2\eta N\) of any given length-\(N\) word is at most
+\(e^{\epsilon N}\) for large \(N\). This follows by summing the
+binomial coefficients times the alphabet size to the number of
+changed positions. Choose \(\delta_0\) with collar mass below
+\(\eta/2\). Restrict to a positive-measure set \(E\) on which for
+every \(N\ge N_0\) the bad-index bound holds, there are fewer than
+\(\eta N\) visits before \(N\) to that collar, and the initial word
+has mass at most \(e^{-N(h_{\mathcal P}-\epsilon)}\). This follows
+from the almost sure estimates, the ergodic theorem and
+Shannon--McMillan--Breiman \cite{invBreiman}. For pairs in \eqref{inverse:mismatch}
+the names differ in at most \(2\eta N\) symbols. Normalizing the
+restriction of \(\mu\) to \(E\) proves the claim.
+\end{proof}
+
+\subsection{One spatial randomization supplies all the readings}
+
+For every large integer \(l\) take a \(2^{-l}/8\)-net of at most
+\(C2^{dl}\) centers \(z\). At each take smooth bumps \(b_{l,z,s}\)
+of radii \(s\,2^{-l}\), \(s=1,4\), equal to one on the concentric
+half-ball, supported in the ball and valued in \([0,1]\).
+Normal coordinates give \(C^j\) norms at most \(C_j2^{jl}\). Set
+\begin{equation}\label{inverse:random}
+ \xi=\sum_{l,z,s} e^{-l^2}\xi_{l,z,s} b_{l,z,s},
+\end{equation}
+with independent standard real Gaussians. The sum of the expected
+\(C^j\) norms is finite for each \(j\). This gives a centered
+Gaussian law of smooth functions and uses no information about \(T\).
+
+\begin{lemma}[No cancellation of all readings]\label{inverse:variance}
+For fixed \(\eta,\delta_0>0\), assume both \(x,y\) have at most
+\(\eta N/8\) bad indices and there are at least \(\eta N\)
+mismatches \(\rho(x_i,y_i)>\delta_0\) before \(N\). For every
+one of the three lists formed from \(f=f_0+\xi\), the least
+eigenvalue of the covariance of \(Y(x)-Y(y)\) is bounded below by
+\[
+                   \exp(-2\alpha_+ N-o(N))
+\]
+uniformly for such pairs as \(N\to\infty\).
+\end{lemma}
+\begin{proof}
+In a real unit linear combination of the outputs let \(w_i\)
+denote the time-\(i\) coefficient. Outside a bounded number of
+exceptional integers, depending on the combination but with a
+uniform bound on their number, we have for \(i<N,\ j\ne i\)
+both nonexceptional
+\begin{equation}\label{inverse:weights}
+ \min(|w_i|,|w_i-w_j|)\ge
+            c(1+N)^{-2k}e^{-\alpha_+N}.
+\end{equation}
+For powers of the resolvent the weights are
+\(e^{-\alpha i}P(i)\), where the polynomial of degree at most
+\(k-1\) is a unit combination of
+\(\binom{i+j-1}{j-1}\), \(1\le j\le k\), by multiplication of
+absolutely convergent series. Thus its coefficient norm is bounded
+above and away from zero by a fixed change of basis. The derivative
+list uses \((-i)^j\) instead, by termwise differentiation on compact
+positive rate intervals. Delete the integers within
+\(K>1+2(k-1)/\alpha\) of the real part of any root. For retained
+\(i\) each root \(z\) satisfies
+\[
+ |i-z|\ge K,\qquad |i-z|\ge c(1+|z|)/(1+i).
+\]
+The leading modulus times the product of \(1+|z|\) dominates the
+largest coefficient. This bounds \(|P(i)|\) below by
+\(c(1+i)^{-(k-1)}\). For \(j>i\),
+\[
+ |w_j|/|w_i|\le e^{-\alpha(j-i)}
+       (1+(j-i)/K)^{k-1}\le e^{-\alpha(j-i)/2}.
+\]
+Apply this from the earlier retained time.
+
+For the delays of \(V_\alpha f\), discard \(i<k-1\). A unit
+combination with coordinates \(c_j\) gives
+\[
+ w_i=e^{-\alpha i}\sum_{j=0}^{k-1}
+         \frac{c_j e^{\alpha j}}{i-j+1}
+     =e^{-\alpha i}\frac{P(i)}{\prod_{j=0}^{k-1}(i-j+1)} .
+\]
+Evaluation of the numerator at \(i=j-1\) recovers \(c_j\) times
+a fixed nonzero number, so the same polynomial argument applies.
+The denominator increases on the retained range and costs at most
+\((N+1)^k\) in the lower bound.
+
+For distinct discounts write \(w_i=\sum_j c_j e^{-\alpha_j i}\),
+\(M_i=\max_j |c_j|e^{-\alpha_j i}\). Choose \(0<\delta<1\) with
+\(1-\delta>(1+\delta)e^{-\alpha_-}\). Delete integers where the
+ratio of any two nonzero term moduli belongs to
+\([\delta/k,k/\delta]\). The number per pair is bounded since the
+log ratio has fixed nonzero slope. Elsewhere \(|w_i|\) is between
+\((1-\delta)M_i\) and \((1+\delta)M_i\). Since
+\(M_j\le e^{-\alpha_-(j-i)}M_i\) for \(j>i\), the left side of
+\eqref{inverse:weights} is at least \(cM_N\), with
+\(M_N\ge k^{-1/2}e^{-\alpha_+N}\).
+
+Among mismatching indices remove bad indices of \(x\) and indices
+whose \(x_i\) is within \(6r_N\) of a bad \(y_j\), \(j\le 2N\).
+Each such \(y_j\) can remove at most one remaining \(x_i\).
+At least \(3\eta N/4\) indices remain. Each has at most one
+\(y_j\) through \(2N\) within \(6r_N\), with different matches for
+different \(i\) and \(j\ne i\). Discard exceptional indices and
+those matched to exceptional indices in the weight estimate.
+For large \(N\) at least one \(i\) remains.
+
+Choose a net center \(z\) within \(r_N/8\) of \(x_i\) at level
+\(l_N\). Use the radius \(r_N\) bump unless a \(y_j\) through
+\(2N\) is within \(r_N\) of \(z\). In that case use radius \(4r_N\)
+so the match is also on the plateau. Thus through \(2N\) the
+weighted difference on this bump is exactly \(w_i\) or \(w_i-w_j\).
+In the common-rate cases the remaining tail is at most
+\(C(1+N)^k e^{-2\alpha N}\). In the distinct-rate case it is at
+most \(C M_N e^{-\alpha_-N}\), negligible even for widely separated
+rates. This single independent coefficient in \eqref{inverse:random}
+therefore supplies the stated variance since \(l_N^2=o(N)\).
+Its choice may depend on the pair and the linear combination.
+The lower bound is uniform in both, proving the eigenvalue estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{inverse:seed}]
+All the time weights are bounded by
+\(C(1+i)^k e^{-\alpha_- i}\). Interpolation as in
+Corollary~\ref{inverse:detector} gives every H\"older exponent below
+one from \(D_{\alpha_-}\) to the graph. This proves the deterministic
+upper bound. Projection gives dimension at least \(d\).
+
+For positive entropy use Lemma~\ref{inverse:pairs} with \(0<H<h\).
+Increase \(N_0\) for Lemma~\ref{inverse:variance}, and let \(N(x,y)\)
+be the first \(N\ge N_0\) with at least \(\eta N\) mismatches.
+Failure through \(n\) implies failure at \(n\), so
+\((\nu\times\nu)\{N(x,y)>n\}\le C e^{-Hn}\) for \(n\ge N_0\).
+At success some iterate before \(N\) separates the pair by
+\(\delta_0\), hence \(R=\rho(x,y)\ge\delta_0e^{-BN}\).
+Let \(Z\) be the graph distance in the maximum metric. The Gaussian
+density bound, uniform in the mean, gives
+\[
+ \Pr\{Z\le t\}\le\mathbf 1_{t\ge R}
+             \min(1,C t^k e^{k\alpha_+N+o(N)}).
+\]
+Integrate against \(s t^{-s-1}\,dt\). For \(0<s<k\), split where
+the two bounds meet. For \(s>k\), integrate the second bound from
+\(R\). This gives respectively
+\[
+ \mathbb E Z^{-s}\le
+ \begin{cases}
+ C_s e^{s\alpha_+ N+o(N)},&0<s<k,\\
+ C_s e^{[k\alpha_++(s-k)B]N+o(N)},&s>k .
+ \end{cases}
+\]
+Whenever the indicated rate is below \(H\), integration in
+\(\nu\times\nu\) gives finite expected \(s\)-energy on the graph.
+Almost surely the energy is then finite, forcing Hausdorff dimension
+at least \(s\). Indeed, on a set of positive mass the potential
+\(\int Z^{-s}\,d\nu\) is bounded, giving an upper mass bound
+\(C r^s\) for balls centered there. Countable approximation of the
+strict inequalities and \(H\uparrow h\) proves both claims, without
+using a moment at \(s=k\).
+\end{proof}
+
+\section{What one discount can resolve on a torus}
+
+The preceding lower bound counts separated orbit segments. If we
+also count how close their starting points can be, the same seed
+can recover several independent rates of expansion.
+
+\begin{theorem}[Affine inverse]\label{inverse:affine}
+Let \(T(x)=Ax+b\) on \(\mathbb T^d\) with \(A\) integral, possibly
+singular. For its eigenvalues \(\lambda_i\), repeated algebraically,
+put
+\[
+ \chi_i=\log\max(1,|\lambda_i|),\qquad
+ p_i=\max(1,\chi_i/\alpha),\qquad p_1\ge\cdots\ge p_d .
+\]
+Fix \(\alpha>0\). Almost surely for the seed of
+Theorem~\ref{inverse:seed}, the graph of the first \(k\) powers of
+\(R_\alpha\) applied to \(f\), or the first \(k\) delays of
+\(V_\alpha f\), has Hausdorff and both box dimensions
+\begin{equation}\label{inverse:affineformula}
+ D_k=\min_{0\le\beta\le1}
+      \left\{\sum_{i=1}^d\max(1,\beta p_i)+k(1-\beta)\right\}
+       \qquad(k\ge1).
+\end{equation}
+Finitely many of these dimensions determine every \(\chi_i>\alpha\)
+with multiplicities.
+\end{theorem}
+\begin{proof}
+Take the flat torus distance, with a fixed rescaling if needed.
+In real Jordan coordinates, counting both real coordinates of a
+complex pair, the norm of the \(j\)-th power on each block is
+at most \(C(1+j)^d e^{\chi_i j}\). Fix \(0<\beta\le1\) and
+\(0<t<1/4\), and put \(L=1+\log(1/t)\). Cover a fundamental cube
+by rectangles of side lengths
+\(\min(t,t^{\beta p_i})L^{-d}\) in those coordinates.
+The ordinary diameters are \(O(t)\), and \(D_\alpha\)-diameters
+are \(O(t^\beta)\). Indeed through
+\(j\le \beta\log(1/t)/\alpha\) the factor
+\(e^{(\chi_i-\alpha)j}\) is at most
+\(t^{-\beta(p_i-1)}\), and later the discount suffices.
+The vertical diameters on these sets are \(O(t^\beta L^{k+1})\)
+by the polynomial time-weight bound, summing up to this same index
+and estimating the geometric tail. The number of \(t\)-boxes needed
+is bounded by a power of \(L\) times
+\[
+ t^{-\sum_i\max(1,\beta p_i)-k(1-\beta)} .
+\]
+For \(\beta=0\) use the ambient bound. This proves the upper box
+estimate. When all \(p_i=1\), base projection already gives equality.
+
+Otherwise the spectral radius exceeds one, so \(A^i-A^j\ne0\) for
+\(i\ne j\). A nonzero row sends Haar probability on the torus to
+uniform circle measure, implying
+\(\Pr_x\{\rho(x_i,x_j)\le20r_N\}\le C r_N\).
+Summing over pairs through \(2N\) and over \(N\) gives a finite
+sum. Restrict Haar probability to a positive-measure set with no
+bad indices for any \(N\) above some fixed threshold and normalize
+to \(\nu\). This uses Haar measure only at the starting time.
+
+For every \(\epsilon>0\) choose \(\delta_0>0\) small and then
+\(\eta>0\) sufficiently small. Uniformly in \(x\), the \(\nu\)-mass
+of \(y\) at distance at most \(t\) with fewer than \(\eta N\)
+mismatches before \(N\) is bounded by
+\begin{equation}\label{inverse:rectangles}
+       C_\epsilon e^{\epsilon N}
+                   \prod_i\min(t,e^{-\chi_i N}).
+\end{equation}
+Indeed take representatives \(z_j\) of \(y_j-x_j\) in a centered
+fundamental cube. Then \(z_{j+1}=A z_j+u_j\) with \(u_j\) in a
+fixed finite integer alphabet. Whenever both neighboring distances
+are at most \(\delta_0\), \(u_j=0\) by taking \(\delta_0\) small.
+Thus at most \(2\eta N\) corrections are nonzero, with at most
+\(C_\epsilon e^{\epsilon N/2}\) possible words by the binomial
+bound. In a fixed word, differences of terminal representatives
+equal \(A^{N-1}\) times differences of initial ones. Bounded terminal
+coordinates and inverse powers on expanding blocks bound the
+corresponding initial coordinate diameters by
+\(C(1+N)^d e^{-\chi_i N}\). All initial coordinate diameters are
+also \(O(t)\), giving \eqref{inverse:rectangles} by volume with
+the polynomial loss absorbed.
+
+Use the first successful \(N(x,y)\) as before, finite almost
+everywhere by \eqref{inverse:rectangles} for small \(\epsilon\).
+For \(N=n\) the pair failed at \(n-1\) unless \(n\) is the first
+allowed index. Applying \eqref{inverse:rectangles} at \(n-1\)
+and Lemma~\ref{inverse:variance} at \(n\) bounds the expected
+mass of pairs at graph distance at most \(t\) by
+\[
+ C_\epsilon\sum_{n\ge0} e^{\epsilon n}
+    \prod_i\min(t,e^{-\chi_i n})
+          \min\{1,t^k e^{(k\alpha+\epsilon)n}\}.
+\]
+The first allowed index is absorbed using the ordinary mass bound
+\(O(t^d)\) and the variance estimate there.
+Up to \(N_t=\log(1/t)/\alpha\), put \(\beta=n/N_t\).
+Without the two exponential losses the summand is exactly
+\(t^{\sum_i\max(1,\beta p_i)+k(1-\beta)}\le t^{D_k}\).
+The losses cost at most \(t^{-2\epsilon/\alpha}\).
+After \(N_t\) the product decreases at least geometrically at
+rate \(\sum_{\chi_i>\alpha}\chi_i>0\) from
+\(t^{\sum_i p_i}\). Thus for sufficiently small \(\epsilon\)
+the bound is \(C_\epsilon L t^{D_k-2\epsilon/\alpha}\).
+Integrating as in the energy argument and sending \(\epsilon\)
+to zero proves the lower bound.
+
+Finally put \(C_j=\sum_{i\le j}p_i,\ C_0=0,\ D_0=d\). Extend
+the right side of \eqref{inverse:affineformula} to real \(k\ge0\).
+On \(C_{j-1}\le k\le C_j\) with \(p_j>1\), the minimizing
+\(\beta=1/p_j\) follows by the one-sided slopes in \(\beta\).
+The value is
+\[
+ d+\sum_{i<j}(p_i-1)+(k-C_{j-1})(1-1/p_j).
+\]
+After the last such interval the value is constant. Once the
+preceding \(p_i\) are known, the integer
+\(\lfloor C_{j-1}\rfloor+1\) lies strictly beyond the known left
+endpoint and inside the next interval if \(p_j>1\). The observed
+slope from that endpoint gives \(p_j\), with zero slope indicating
+all remaining \(p_i=1\). This also handles repeated slopes.
+\end{proof}
+
+In particular the ordinary single resolvent graph has dimension
+\(d+1-1/p_1\) almost surely. The inverse recovers rates above the
+specified discount. Neither \(b\) nor the slower exponents occur
+separately in \eqref{inverse:affineformula}. The actual lists of
+readings matter here. A supremum over arbitrary changes of the
+argument, as in \(\mathcal J_k\), is a different datum.
+
+\begin{example}[The square four-torus]\label{inverse:four}
+On the torus of Corollary~\ref{scope:torus} use angular coordinates
+of period \(2\pi\). In the heat experiment of
+Example~\ref{cuts:torus}, a tick multiplies a character by a scalar.
+For the deterministic map \(T(x)=2x\), pullback instead sends the
+character with index \(p\) to the one with index \(2p\). The
+underlying torus and its characters are the same in both experiments.
+For doubling and \(\alpha=(\log 2)/2\), all four \(p_i\) in
+\eqref{inverse:affineformula} equal two. Hence
+\[
+                    D_k=4+\min(k/2,4).
+\]
+The single graph has dimension \(9/2\), and the eighth reading
+reaches dimension eight. These are dimensions of graphs over the
+torus. The placement dimensions in Corollary~\ref{scope:torus}
+count coordinates for separated sites carrying the heat record.
+\end{example}
+
+\section{Why fewer than \texorpdfstring{\(d\)}{d} readings can fail}
+
+\begin{theorem}[Sharp universal threshold]\label{inverse:sharp}
+For every \(d\ge2\) there is a smooth map of \(S^d\) of entropy
+\(\log 2\) such that the following holds. Take any \(k<d\) smooth
+self-maps \(g_j\) and any functions
+\[
+ W_j=\sum_{i\ge0}e^{-\alpha_j i}\phi_{j,i}\circ T^i,\qquad
+ \alpha_j>0,\qquad
+ \|\phi_{j,i}\|_{C^1}\le C_{j,\epsilon}e^{\epsilon i}
+                      \quad(\epsilon>0).
+\]
+The joint graph of the \(W_j\circ g_j\) has Hausdorff dimension
+exactly \(d\). Even arbitrarily many finite delays of a single
+ordinary \(R_\alpha f\) have graph dimension \(d\) on this example.
+\end{theorem}
+\begin{proof}
+In the chart \(\mathbb R^d\subset S^d\), let \(B_1\) be the closed
+unit ball. Choose a diagonal \(A\) with entries
+\[
+ 1/10>\lambda_1>\cdots>\lambda_d>\lambda_1^2>0
+\]
+and a vector \(v\) of norm \(1/2\) with every component nonzero.
+Set \(f_\pm(z)=\pm v+Az\). On the disjoint copies \(f_\pm(B_1)\)
+put \(T=f_\pm^{-1}\). On the shells with \(z=f_\pm^{-1}(x)\),
+\(1<|z|<2\), put \(T(x)=z/\beta(|z|)\), where a smooth cutoff
+\(0\le\beta\le1\) equals one up to a neighborhood of radius one,
+is positive below two and vanishes from two onward. Send every
+other point to \(\infty\), including \(\infty\) itself. In the
+inversion chart the shell map is \(\beta(|z|)z/|z|^2\), so the
+extension is smooth.
+
+The survivor \(E=\bigcap_{n\ge0}T^{-n}B_1\) is the two-branch
+Cantor set coded by \(f_\pm\), and \(T|_E\) is conjugate to the
+one-sided full shift. Every point off \(E\) has a neighborhood
+eventually sent to \(\infty\). Recurrence and the variational
+principle give \(h=\log 2\). Cylinder covers give
+\(\dim_H E\le\log 2/\log(1/\lambda_1)<1\).
+Each \(W_j\) is locally \(C^1\) off \(E\) and globally H\"older
+of some positive order \(\theta\), by interpolating the diameter
+and \(\operatorname{Lip}(T)^i\) bounds.
+
+For every proper vector subspace \(V\subset\mathbb R^d\) there are
+\(c_V,r_V>0\) such that every chord \(w\) of \(E\) with
+\(0<|w|<r_V\) satisfies
+\begin{equation}\label{inverse:chord}
+ \operatorname{dist}(w,V)\ge c_V |w|^\gamma,\qquad
+       \gamma=\log\lambda_d/\log\lambda_1<2 .
+\end{equation}
+Indeed if the two codes first differ after \(l\) symbols, each
+absolute coordinate of \(w\) is comparable to \(\lambda_i^l\),
+since the leading difference \(2|v_i|\lambda_i^l\) dominates
+the geometric tail. In the scalar product with a fixed unit normal
+to \(V\), its first nonzero coefficient dominates for large \(l\).
+The bound follows since \(|w|\le C\lambda_1^l\).
+
+We show that \(W\circ g\) for any one reading is Lipschitz on
+countably many pieces covering the complement of a set of Hausdorff
+dimension below one. Off \(g^{-1}E\) use local regularity. Full
+target rank over \(E\) gives an exceptional set of dimension at
+most \(\dim_H E\) by countably many inverse charts.
+
+For lower ranks use induction on the dimension of the smooth source
+patch, which may now be smaller than \(d\). Dimension zero is
+immediate. Near a rank-\(r\) point with \(r<d\), use \(r\)
+independent output coordinates as source parameters, so after
+permutation in the target
+\[
+                        g(u,z)=(u,H(u,z)).
+\]
+At rank-\(r\) points \(H_z=0\). Points where some higher derivative
+of \(H_z\) is nonzero lie on countably many smooth hypersurface
+patches. Indeed take a first nonzero derivative by total order and
+remove its last differentiation, obtaining a vanishing function with
+nonzero differential. Restrict \(g\) to those hypersurfaces and use
+induction. Full target rank cannot arise on a lower-dimensional
+source.
+
+At the remaining points all derivatives of \(H_z\) vanish. This
+condition is vacuous if there are no \(z\) variables. Work in a
+relatively compact coordinate box. For \(p=(u,z),p'=(u',z')\)
+over \(E\), put \(w=g(p')-g(p)\) and \(V_p=\operatorname{im}Dg(p)\).
+Taylor expansion at such a remaining point \(p\) gives for every
+integer \(N\ge2\) and all sufficiently close \(p'\)
+\[
+ \begin{aligned}
+ c_{V_p}|w|^\gamma
+ &\le\operatorname{dist}(w,V_p)\\
+ &\le C_N\bigl(|u'-u|^2+|p'-p|^N\bigr)
+ \le C_N\bigl(|w|^2+|p'-p|^N\bigr).
+ \end{aligned}
+\]
+All Taylor terms involving \(z\)-increments vanish. For each fixed
+\(p\) absorb the \(|w|^2\) term by \(\gamma<2\), shrinking the
+radius as needed. Thus
+\(|w|\le C_p |p'-p|^{N/\gamma}\). Choose \(N\theta>\gamma\).
+Decompose by integer bounds on \(C_p\) and the reciprocal allowed
+radius, using boundedness of \(W\) for more distant pairs. This
+gives countably many Lipschitz pieces, with no uniform transversality
+assumption on the varying planes \(V_p\). Countable charts and
+local bi-Lipschitz coordinate changes finish the induction.
+
+Intersect the regular covers for the \(k\) readings. Their joint
+graph there has dimension at most \(d\). The remaining graph lies
+over a set of Hausdorff dimension at most \(\dim_H E<1\), with
+values in a bounded \(k\)-cube. Covering the cube above each base
+ball at that ball's radius gives dimension at most
+\(\dim_H E+k<1+k\le d\). Projection gives equality for the whole
+graph. The ordinary resolvent delay assertion follows from
+\eqref{inverse:delay} and the case \(k=1\).
+\end{proof}
+
+The single graph in Example~\ref{inverse:four} already detects
+positive entropy by exceeding four. The sphere example shows why
+that observation cannot be made universal. Every three-reading
+test of the stated kind can fail in dimension four. Four readings
+of the integrated scalar response suffice by
+Corollary~\ref{inverse:detector}.
+
+\section{What one whole function retains}
+
+Suppose we keep a continuous scalar \(W\) on a smooth domain, up to
+the addition of a Lipschitz function. Given a trial self-map \(S\)
+and \(0<\mu<1\), ask whether \(W-\mu W\circ S\) is Lipschitz.
+This test depends only on the given class of \(W\) when \(S\) is
+\(C^1\). It needs neither a seed nor the original discount as input.
+For an expanding source the answer recovers a time step up to the
+ambiguity inherent in lifting through a covering map.
+
+\begin{theorem}[Recovery up to a lift]\label{inverse:substitution}
+Let \(M\) be closed, connected and of positive dimension. Suppose
+\(T:M\to M\) is smooth and
+\[
+       \Lambda |v|\le |DT_xv|\le L|v|,\qquad 1<\Lambda\le L .
+\]
+For a fixed smooth embedding \(H:M\to\mathbb R^p\), take
+\[
+ f=f_0+\sum_{\beta\in\mathbb N_0^p}
+       e^{-|\beta|_1^2}\xi_\beta H^\beta,\qquad
+ W_\lambda=\sum_{i\ge0}\lambda^i f\circ T^i ,
+\]
+where \(f_0\) is fixed and smooth and the \(\xi_\beta\) are independent
+standard real Gaussians. Almost surely, simultaneously for
+\(\Lambda^{-1}<\lambda<1\), \(0<\mu<1\) and all \(C^r\) maps
+\(S:M\to M\) of integer order \(r>\log L/\log\Lambda\),
+\begin{equation}\label{inverse:lifts}
+ W_\lambda-\mu W_\lambda\circ S\ \text{is Lipschitz}
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ \mu=\lambda^m,\quad m\ge1\ \text{an integer},\\
+ T^j\circ S=T^{j+m}\quad\text{for some integer }j\ge0 .
+ \end{cases}
+\end{equation}
+Every \(W_\lambda\) is nowhere differentiable. Testing smooth \(S\)
+alone, the largest accepted \(\mu\) equals \(\lambda\). Every map
+accepted there has entropy \(h_{\rm top}(T)\).
+\end{theorem}
+
+\begin{proof}
+The series for \(f\) converges almost surely in every smooth norm,
+since derivatives of any fixed order of the monomials grow at most
+exponentially in their degree. The reverse implication of
+\eqref{inverse:lifts} follows by canceling the tails beginning at
+times \(j+m\) and \(j\). For necessity we will test many increments
+in a single small inverse branch. The number of increments must
+be arbitrary so that a probability bound can pay for all possible
+branches and all approximating Taylor polynomials of \(S\).
+
+\paragraph{A uniform covariance bound.}
+Fix \(K\ge1\). On a compact connected parameter space \(V\) consider
+two continuous families \(A_i=T^i A_0,\ B_i=T^i B_0\). Suppose
+\[
+ \operatorname{diam} A_n(V)\ge b>0,\qquad
+ \operatorname{diam} A_{n-l}(V)+\operatorname{diam} B_{n-l}(V)
+                  \le C_0\Lambda^{-l}\quad(0\le l\le n).
+\]
+Fix \(v_*\in V\) and form the linear functionals on the seed
+\[
+ D_v f=\lambda^{-n}
+  \big[(W_\lambda\circ A_0-cW_\lambda\circ B_0)(v)
+       -(W_\lambda\circ A_0-cW_\lambda\circ B_0)(v_*)\big].
+\]
+Use compact ranges of \(\lambda\in(\Lambda^{-1},1)\) and \(c>0\)
+avoiding \(c\lambda^s=1\) for all integers \(s\), or a compact
+range with equality at one fixed integer \(s\). In the latter
+case, if \(n+s\ge0\), require
+\[
+ \inf_v \rho(A_n v,B_{n+s}v)\ge\delta_*>0
+ \quad\text{or}\quad \operatorname{diam} B_{n+s}(V)\le b/16 .
+\]
+We claim that one can choose \(K\) parameters giving a covariance
+matrix for \(D_v f\) with least eigenvalue uniformly bounded away
+from zero. The claim also holds with the second family omitted.
+
+Indeed the \(C^1\) dual norms of \(D_v\) are bounded by geometric
+summation in both directions from \(n\). Index time by \(n+i\),
+omitting negative absolute times. Choose \(D\) with \(c\lambda^i\ge2\)
+for \(i<-D\), and \(0<\eta<1/4\) with
+\(|1-c\lambda^i|\ge4\eta\) at every nonresonant index. These choices
+are uniform by compactness and the two geometric tails. On bumps
+of height one and derivative at most \(C/q\), where \(q=J^{-4}\),
+keep the window \(-J\le i\le P\). First take \(P\) large and then
+\(J\) large so each discarded tail contributes less than
+\(\eta/(4K)\). The earlier tail costs at most
+\(C' q^{-1}\sum_{l>J}(\Lambda\lambda)^{-l}\).
+
+Choose candidate centers \(z=A_n v\) more than \(10q\) apart.
+Exclude the \(4q\)-neighborhoods of both families at \(v_*\)
+in this window and of the small resonant image when applicable.
+Also exclude those neighborhoods of \(A_{n-l}(V)\) for
+\(J_0\le l\le J\), taking \(\sum_{l\ge J_0}C_0\Lambda^{-l}<b/16\).
+Finally discard \(z\) with \(\rho(z,T^l z)\le C_*q\) for
+\(1\le l\le J_0+D+P+1\), where
+\(C_*>10(1+L^{J_0+D+P+1})\). Each such iterate has only finitely
+many fixed points by expansion and compactness. These last
+exclusions therefore lie in finitely many balls of radii tending
+to zero. Distance to one endpoint of a diameter of \(A_n(V)\)
+covers \([0,b]\) by connectedness. The excluded images cost length
+at most \(b/8+O((J+P)q)+o(1)\), leaving at least \(c_0/q\)
+separated choices.
+
+For a candidate's own parameter, the first family hits the
+\(4q\)-ball only at \(i=0\). A second hit at a short lag would
+violate the periodic exclusions, and long backward lags were
+removed separately. The second family hits at most once for
+\(-D\le i\le P\) by the same periodic exclusions. No resonant
+hit is possible for small \(q\). Join candidates when either
+family of one enters the other's \(4q\)-ball in the window.
+Each candidate sends at most \(2(J+P+1)\) directed edges.
+Every induced subgraph therefore has a vertex of undirected degree
+at most \(4(J+P+1)\). Greedy deletion gives \(K\) mutually
+nonadjacent candidates.
+
+Use smooth radial bumps about these centers, one on the inner
+half-ball and zero outside the ball, valued in \([0,1]\).
+If any second-family hit for \(i<-D\) lies within \(2q\), use
+radius \(4q\). Its contribution is at most \(-2\), and the other
+second-family terms have the same sign. Otherwise use radius
+\(2q\) if a later hit lies within \(q\), and radius \(q\) if none
+does. In the former case that sole hit lies on the plateau and is
+nonresonant. Thus the window matrix on the bumps is diagonal with
+absolute entries at least \(4\eta\), and the tails preserve a
+uniform positive least singular value.
+
+At fixed \(q\) the bumps belong to a compact family in \(C^1\).
+Approximate it to sufficiently small \(C^1\) error by a finite
+list of polynomials in \(H\), using smooth extension to a box and
+polynomial approximation with first derivatives. For instance the
+derivatives of Bernstein approximants are averages of scaled first
+differences, which converge uniformly to the corresponding
+derivatives by uniform continuity and concentration of the binomial
+weights. The dual norm bound preserves the singular value estimate.
+For any unit linear combination of the \(K\) functionals, some
+polynomial on this list therefore gives a value bounded away from
+zero. Cauchy--Schwarz on its finitely many coefficients with weights
+\(e^{|\beta|_1^2}\) bounds this value by a fixed multiple of the
+standard deviation of the same combination on \(f\). This proves
+the claim.
+
+\paragraph{Choosing the expanding family.}
+Exhaust the discount pairs by compact sets avoiding all resonances
+\(\mu=\lambda^m\), and compact sets on each fixed resonance.
+In the latter case call \(x\) bad at \(N\ge m\) if
+\(\rho(T^Nx,T^{N-m}Sx)>\delta\). Otherwise, off the resonances,
+call every point bad and put \(m=0\) for indexing only.
+Take \(\delta\) below an expansivity constant of \(T\). Such a
+constant exists since sufficiently close points with sufficiently
+close images lift in the same inverse branch, which contracts by
+\(\Lambda^{-1}\).
+
+Choose \(0<\epsilon<\delta/8\) so small that balls of radius
+\(3L\epsilon\) are strongly convex. Cover \(M\) by finitely many
+closed convex balls \(V\) of positive diameter less than
+\(\epsilon/32\). The inverse branches \(g\) of \(T^N\) there
+number \(O(\kappa^N)\) for the sheet number \(\kappa\) of the
+covering \(T\). Lifting geodesics gives
+\(\operatorname{diam}T^i g(V)\le\Lambda^{i-N}\operatorname{diam}V\)
+for \(i\le N\). More generally a connected image of diameter
+at most \(L\epsilon\) lifts inside one inverse branch over a
+convex ball, giving the same geometric decay backwards.
+
+On a branch containing a bad point, if \(T^{N-m}Sg(V)\) has
+diameter below \(\epsilon\), use \(A_0=g,\ B_0=Sg,\ n=N,\ c=\mu\).
+The extra \(m\) steps change only the diameter constant. At resonance
+the two relevant images are separated pointwise by at least
+\(\delta/2\). Otherwise take the first \(n\le N-m\) for which
+\(T^n Sg(V)\) has diameter at least \(\epsilon\), and use
+\(A_0=Sg,\ B_0=g,\ c=1/\mu\). With bounded \(C^r\) norm of \(S\)
+and large \(N\) this first time is positive, so its image has
+diameter at most \(L\epsilon\). At resonance \(n+m\le N\) and
+the second image has diameter below \(\epsilon/32\).
+The claim in either case gives \(K\) increments of the residual on
+the branch with least covariance eigenvalue at least
+\(c_K\lambda^{2N}\), since the rescaling in the second case has
+absolute value \(\mu\lambda^n\).
+
+\paragraph{All substitutions at once.}
+Put \(a=-\log\lambda,\ b_0=\log\Lambda,\ B=\log L\).
+Splitting the series at \(\log(1/\rho(x,y))/B\) bounds
+\(|W_\lambda(x)-W_\lambda(y)|\) by
+\(C\|f\|_{C^1}\rho(x,y)^{a/B}\). Dependence on \(\lambda\) in
+uniform norm is Lipschitz on each compact range. Fix bounds on
+\(\|S\|_{C^r},\|f\|_{C^1}\) and the residual Lipschitz constant.
+Choose \(\tau>0\) so that
+\(\min(b_0,r b_0 a/B)>a+2\tau\) throughout the range.
+
+On each branch partition the deterministic triples
+\((S,\lambda,\mu)\) having a bad point there by rounding both
+discounts and the Taylor coefficients through degree \(r-1\) of
+\(H\circ S\) at one branch point to mesh \(e^{-QN}\),
+\(Q>r b_0+2\). Use a fixed finite atlas. There are at most
+\(Ce^{C_1N}\) cells, with \(C_1\) independent of \(K\).
+Taylor's bound puts two substitutions in a cell within
+\(O(e^{-r b_0N})\) on the branch. Before drawing the seed, choose
+one actual representative per occupied cell and the \(K\)
+increments just constructed for it.
+
+If any member passes the Lipschitz test with the stated bounds,
+the representative's increments are all
+\(O(e^{-(a+\tau)N})\) with its own \(a\). Indeed the original
+increments cost \(O(e^{-b_0 N})\) and replacement costs
+\(O(e^{-QN}+e^{-r b_0Na/B})\). The Gaussian density bound gives
+probability at most \(C_K e^{-K\tau N}\). Choose
+\(K\tau>C_1+\log\kappa+1\). Summation over cells, branches and
+\(N\) excludes bad points for every passing triple at all large
+\(N\), almost surely. Countable exhaustion removes the bounds.
+Off resonance this is impossible. At resonance, expansivity gives
+\(T^{N-m}S=T^N\) for a common sufficiently large \(N\) for the
+given triple. This proves \eqref{inverse:lifts}. With just the
+first family \(g\), the same estimate using only the discount mesh
+excludes oscillation \(O(\Lambda^{-N})\) on any branch for arbitrarily
+large \(N\). Differentiability at one point would give exactly
+this bound on the branches containing it.
+
+\paragraph{Entropy of a lift.}
+The source \(T\) itself passes at \(\lambda\), the largest possible
+discount. For any accepted pair put \(F=T^j\). Then
+\(FS=T^m F\), giving \(h_{\rm top}(S)\ge m h_{\rm top}(T)\).
+Choose \(\rho_0>0\) so \(F\) is injective on every ball of radius
+\(2\rho_0\). For sufficiently small \(t>0\), points within \(t\)
+have \(S\)-images within \(\rho_0\). By compactness points within
+\(\rho_0\) whose \(F\)-images are within some \(u(t)>0\) are within
+\(t\). Induction thus keeps an initially \(t\)-close pair
+\(t\)-close whenever its projected orbits stay \(u(t)\)-close.
+Refining a projected orbit cover by a fixed initial cover costs
+a factor independent of orbit length. This proves the reverse
+entropy inequality.
+\end{proof}
+
+For the doubling map of Example~\ref{inverse:four} the primitive
+substitutions are exactly
+\[
+        S(x)=2x+v,\qquad 2^jv=0\ \text{on the torus for some }j\ge0 .
+\]
+Indeed \(S(x)-2x\) takes values in a finite subgroup for each fixed
+lift equation, hence is constant by connectedness. Each translation
+in this list disappears after finitely many doublings, so its effect
+on the discounted sum is smooth. In general a single specified
+value of a primitive lift determines it uniquely, since two
+candidates lift through a common higher covering and lifts agreeing
+at one point agree everywhere. The recovered entropy needs no
+choice of lift.

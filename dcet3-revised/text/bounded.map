@@ -1,0 +1,3 @@
+work/dcet22/uv_shift QS section 1 and work/dcet22_delta/sharp J sections 1-2 give the full-rank bounded-multiplicity classification. Uniform reversible tests here need only ordinary words.
+N/angle sections 3-4 and N/lower-phase HC13-HC18 supply the attained labels and test spaces. Counting these labels replaces the fraction-algebra splitting in QS for this classification.
+D/sumrank and N/averaged give the comparison with averaged rank. The finite-depth row argument uses work/dcet22/depth_lower and work/dcet22_delta/sharp.

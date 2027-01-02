@@ -1,0 +1,1244 @@
+\chapter{The least dimension of a Lipschitz realization}\label{ch:metrics}
+
+The observation shift in Chapter~\ref{ch:histories} has a topology
+before we choose a numerical scale for agreement. How small can its
+Hausdorff dimension be if one step may enlarge distances by at most
+\(e^\alpha\)? For a full binary shift the answer is \(\log 2/\alpha\).
+On a general compact space a second cost enters. Several independent
+real measurements along a finite orbit may be forced to vanish
+simultaneously, however slightly the measurements are perturbed.
+We shall see that each such condition costs one dimension, in
+addition to the entropy that must persist on the common zero set.
+This gives a sharp version of the orbit estimates in
+Chapter~\ref{ch:inverse} when the compatible metric is free.
+
+The interval already tests the difference between choosing a metric
+and changing coordinates. Samuel Roth and Zuzana Roth asked whether
+the best dimension--expansion product could strictly exceed entropy
+for a continuous interval map \cite[\S2.1, preprint p.~4]{metRR}.
+The answer is no. Theorem~\ref{metrics:interval} gives the exact
+minimum dimension at \emph{every} positive expansion budget, even
+when no Euclidean change of coordinate approaches the required
+Lipschitz constant. The proof also explains which parts of this
+conclusion extend to products of four intervals.
+
+\section{The dimension formula}
+
+Throughout, \(T:X\to X\) is continuous on a nonempty compact
+metrizable space, \(h=h_{\rm top}(T)\), and \(\dim\) without a
+subscript denotes covering dimension. All metrics on \(X\) under
+consideration induce its given topology. We allow entropy and
+dimension to be infinite and assign both the value \(-\infty\)
+on the empty set in the formulas below.
+
+Fix any auxiliary distance \(d\). A set of length \(n\) is measured
+in \(d^{(n)}(x,y)=\max_{0\le i<n}d(T^ix,T^iy)\). Given a positive
+continuous function \(u\), put \(U_n=\sum_{i<n}u\circ T^i\), with
+\(U_0=0\). For \(E\ne\varnothing\) let \(b_u(E)\) be the infimum
+of \(s\ge0\) such that for every tolerance and minimum length,
+\(E\) has countable open covers by nonempty sets \(V\) of assigned
+lengths \(n_V\) at least that minimum, orbit diameters below the
+tolerance and arbitrarily small total cost
+\[
+              \sum_V \exp(-s\inf_V U_{n_V}).
+\]
+Write \(h_B(E)=b_1(E)\), Bowen's variable-length entropy
+\cite{metBowen}. No
+invariance is imposed on \(E\).
+
+For \(k\) nonnegative integer times \(t_i\), possibly repeated, and
+continuous real tests \(f=(f_1,\ldots,f_k)\) define
+\[
+ Z_t(f)=\{x:f_i(T^{t_i}x)=0\text{ for }1\le i\le k\}.
+\]
+The list forces a meeting if all sufficiently small independent
+uniform perturbations have a common zero in this sense. Let \(D\)
+be the supremum of such list sizes, counting the empty list. Define
+\begin{equation}\label{metrics:coefficients}
+ B_k(u)=\sup_{t,f,\delta>0}\ \inf_{\|g-f\|_\infty<\delta}
+                   b_u(Z_t(g)),\qquad H_k=B_k(1),
+\end{equation}
+with \(B_0(u)=b_u(X)\). Deleting a test can only enlarge a zero
+set. Thus these coefficients are nonincreasing in \(k\) and are
+nonnegative precisely for \(k\le D\).
+
+A metric \(\rho\) is admissible for \(u\) if for each \(x\)
+\[
+ \limsup_{\substack{y,z\to x\\y\ne z}}
+       \frac{\rho(Ty,Tz)}{\rho(y,z)}\le e^{u(x)} ,
+\]
+with zero at isolated points. By compactness this gives a finite
+global Lipschitz constant, and for every \(\epsilon>0\) it gives
+the bound \(e^{u(y)+\epsilon}\) on all sufficiently close pairs.
+
+\begin{theorem}[Optimal compatible metrics]\label{metrics:optimal}
+For every positive continuous \(u\),
+\begin{equation}\label{metrics:weighted}
+ \min_{\rho\ {\rm admissible\ for}\ u}\dim_H(X,\rho)
+                  =\sup_{k\ge0}\bigl(k+B_k(u)\bigr).
+\end{equation}
+In particular, with a global Lipschitz bound, for every \(\alpha>0\)
+\begin{equation}\label{metrics:cap}
+ \alpha\min_{\operatorname{Lip}_\rho T\le e^\alpha}\dim_H(X,\rho)
+                  =\sup_{k\ge0}(\alpha k+H_k).
+\end{equation}
+For \(h,D<\infty\) one common metric \(d_0\le1\) gives all the
+minimizers by taking the path metric of the edge costs
+\begin{equation}\label{metrics:edge}
+ c_u(y,z)=\sup_{n\ge0}e^{-\min(U_n(y),U_n(z))}
+                                     d_0(T^ny,T^nz).
+\end{equation}
+Here the path metric is the infimum over finite chains of the sum
+of their edge costs. For \(u=\alpha\) the edge cost itself is the
+metric \(d_\alpha\), and one can also arrange
+\(\underline{\dim}_B(X,d_\alpha)\le D+h/\alpha\) for every
+\(\alpha>0\).
+\end{theorem}
+
+The two limiting optimizations have different meanings. Following
+Roth and Roth \cite{metRR}, define \(\operatorname{HausLip}(X,T)\) as the infimum
+of \(\dim_H(X,\rho)\log\max(1,\operatorname{Lip}_\rho T)\) over
+metrics with both factors finite, taking \(+\infty\) if none exist.
+This convention assigns infinite cost even if the other factor is
+zero. The classical entropy bound of Dai, Zhou and Geng
+\cite{metDZG} gives \(h\le\operatorname{HausLip}(X,T)\).
+
+\begin{corollary}[Dichotomy and attainment]\label{metrics:hauslip}
+If either \(h\) or \(D\) is infinite, every Lipschitz realization
+has infinite Hausdorff dimension and HausLip is infinite. Otherwise
+\[
+ \inf_{\operatorname{Lip}_\rho T<\infty}\dim_H(X,\rho)=D,
+ \qquad \operatorname{HausLip}(X,T)=h .
+\]
+The dimension infimum is attained exactly when \(H_D=0\).
+At positive finite entropy and finite \(D\), the HausLip infimum
+is attained exactly when \(H_1<h\), allowing \(H_1=-\infty\).
+\end{corollary}
+\begin{proof}
+For finite \(h,D\), the minimum at cap \(e^\alpha\) lies between
+\(\max(D,h/\alpha)\) and \(D+h/\alpha\). Send \(\alpha\) to
+infinity for dimension and to zero for HausLip. For the lower
+bound on HausLip use the actual positive log Lipschitz constant
+in \eqref{metrics:cap}. A nonexpanding metric of finite dimension
+forces \(h=0\) by using every positive cap. The finite maximum in
+\eqref{metrics:cap} equals \(\alpha D\) for some \(\alpha>0\)
+exactly when \(H_D=0\). For \(h>0\) it equals \(h\) at a positive
+cap exactly when every \(H_k\) with \(1\le k\le D\) is strictly
+below \(h\). In this case a minimizing metric at that cap achieves
+the cost \(h\) by the lower bound. The infinite cases follow at
+each finite cap.
+\end{proof}
+
+\section{Entropy of a meeting and the dimension lower bound}
+
+Uniform continuity makes \(b_u\) independent of the auxiliary
+metric. Distributing a budget over countably many covers gives
+countable stability, meaning that the value on a countable union
+is the supremum of the individual values. Directly from the costs,
+\[
+ b_{cu}(E)=b_u(E)/c\quad(c>0),\qquad
+ \frac{h_B(E)}{\max u}\le b_u(E)\le\frac{h_B(E)}{\min u},
+ \qquad b_u(TE)=b_u(E).
+\]
+For the last equality, delete the first tick of a cover of \(E\)
+and enlarge the image sets slightly to open sets at their shorter
+lengths. This changes the infima of the sums by at most \(\max u+1\),
+using continuity at each finite length. Conversely pull a cover
+back one step and split by a fixed finite cover controlling the
+initial diameter. The cost factor is bounded in either direction.
+
+On the whole space we have
+\begin{equation}\label{metrics:pressure}
+ b_u(X)=\sup_{\nu\ {\rm invariant}}
+                 \frac{h_\nu(T)}{\int u\,d\nu},\qquad h_B(X)=h .
+\end{equation}
+Indeed the pressure variational principle \cite{invPressure} gives
+\(P_T(-su)=\sup_\nu(h_\nu(T)-s\int u\,d\nu)\).
+Pressure is also the limit at decreasing orbit tolerances of the
+upper exponential growth rate of the largest weight
+\(\sum_x e^{-sU_n(x)}\) on a separated set of length \(n\).
+Negative pressure gives arbitrarily cheap covers by taking maximal
+separated sets and their covering balls. The change from center
+values to infima costs an exponential rate at most \(s\) times
+the oscillation of \(u\) at the chosen tolerance, arbitrarily small.
+Conversely, for \(s>b_u(X)\) take a finite variable-length cover
+of cost below \(1/2\) at any small tolerance. The concatenation
+argument in Theorem~\ref{inverse:orbit} gives pressure at most
+zero. It uses only compactness and the bound on the overshoot by
+the longest member of this cover. The sign criterion using \(\min u>0\)
+proves \eqref{metrics:pressure}, also for infinite entropy.
+
+\begin{lemma}\label{metrics:lower}
+For any admissible \(\rho\) and any nonempty \(E\),
+\(b_u(E)\le\dim_H(E,\rho)\). If \(b=\dim_H(X,\rho)<\infty\),
+then \(D\le b\) and \(B_k(u)\le b-k\) for \(k\le D\).
+\end{lemma}
+\begin{proof}
+Take \(\dim_H(E,\rho)<s<t\). The diameter estimate in the same
+proof of Theorem~\ref{inverse:orbit}, with \(q=u\), applies to
+each open set \(V\) of sufficiently small positive diameter \(r\).
+At any small tolerance \(\delta\) it supplies an orbit length
+\(n\to\infty\) as \(r\to0\), with orbit diameter below \(\delta\)
+and \(e^{-t\inf_V U_n}\le C_\delta r^s\). Here we keep the
+countable cover of \(E\) and omit the concatenation. Summably small
+enlargements give open Hausdorff covers, and isolated singletons may
+be assigned arbitrarily large lengths. Hence \(b_u(E)\le t\).
+
+Inside any perturbation ball of \(k\) tests choose Lipschitz
+functions in its interior by uniform approximation, for example
+by infimal convolution with large multiples of \(\rho\).
+The vector \(F\) of their delayed evaluations is Lipschitz.
+If \(k>b\), its image has zero \(k\)-dimensional volume, so a small
+constant translation avoids the origin. For \(1\le k\le b\),
+almost every fiber has dimension at most \(b-k\). To see this,
+take \(p>b\) and finite closed covers of vanishing mesh with
+summable total \(p\)-cost, by closing finite open covers. Integrate
+the sum of \((\operatorname{diam}V)^{p-k}\) over members whose
+images contain the target point. The integral is at most a fixed
+multiple of the \(p\)-cost by Lipschitz continuity. Thus the fiber
+costs vanish almost everywhere as mesh decreases. Take a sequence
+\(p\downarrow b\). A small translation still within the test ball
+therefore gives \(b_u\)-value at most \(b-k\) on the zero set.
+Order zero follows directly from the subset assertion.
+\end{proof}
+
+\section{Generic comparisons along one orbit}
+
+Assume \(h,D<\infty\) for the upper bound. We shall approximate
+finitely many arbitrary continuous observations to a prescribed
+uniform accuracy. The approximants will permit efficient covers
+of long orbit segments. The approximation accuracy and the much
+finer resolution used to cover the approximants serve different
+purposes.
+
+\begin{lemma}[Distinct contacts]\label{metrics:generic}
+Fix \(u\) and a finite tuple \(g=(g_i)\) of continuous real
+functions. A contact is an equality \(g_i(T^t x)=\theta\) with
+\(\theta\in\mathbb Q\). For a residual set of tuples, for every
+prescribed list of \(k\) such equalities, the solutions where the
+pairs \((T^t x,i)\) are distinct have \(b_u\)-value at most
+\(B_k(u)\). In particular no orbit has more than \(D\) distinct
+point-index contacts.
+\end{lemma}
+\begin{proof}
+For separately indexed tests and a compact source, require a finite
+open cover of their zero set at every rational exponent above
+\(B_k(u)\), with arbitrarily small orbit tolerance and total cost
+and arbitrarily large minimum length. Use a countable set of these
+requirements. Each is open since no common zero remains on the
+compact complement of the covering union. It is dense by
+\eqref{metrics:coefficients}, choosing a perturbation with value
+strictly below the exponent. If \(B_k(u)=-\infty\) require
+emptiness instead. Constant levels are absorbed by subtraction.
+
+For repeated uses of one index first restrict to the compact set
+where its sampled states are separated by at least \(1/j\), for
+every index used more than once. Cover by finitely many compact
+patches on which the time images attached to each such index are
+disjoint, using continuity. On one patch we may make the separate
+changes above, prescribe them to the common function on its
+disjoint images, and extend the changes by Tietze with their norm
+bound. Thus each open requirement on that patch is dense. Intersect
+over patches, \(j\) and lists and use countable stability.
+\end{proof}
+
+We can choose \(g\) so that later auxiliary tuples \(z\) and then
+a last function \(v\) can each be chosen from a residual set making
+the combined tuple satisfy Lemma~\ref{metrics:generic}. Indeed
+for an open dense condition in a product of the separable function
+spaces, project its intersection with each basic cylinder in the
+second factor onto the first. These projections are open dense.
+Intersecting countably many and applying this twice gives the
+assertion. Conversely, even the dense avoidance of more than \(D\)
+zero-level contacts for each tuple bounds the size of forced
+meetings by \(D\), since their slots use separate indices.
+
+\subsection{A bound independent of the observation horizon}
+
+Fix continuous functions \(F_l:X\to[0,1]\), finitely many, an
+approximation tolerance \(\tau>0\) and a loss \(\eta>0\).
+Approximate each \(F_l\) by averaging its comparisons with the
+midpoints of a uniform grid in \([0,1]\). For every comparison use
+a distinct function \(g_i\) close to \(F_l\) minus its midpoint,
+jointly generic as above. Let \(q\) be the total number. We can
+make the mesh, perturbation and a rational \(c>0\) so small that
+any replacement comparisons in \([0,1]\) forced to zero on
+\(g_i\le-2c\) and one on \(g_i\ge c\) give uniform error below
+\(\tau\) after averaging. Only midpoints in an interval of length
+at most \(3c\) plus twice the perturbation can be misclassified.
+
+Set \(R=(D+2)^3\). Choose positive integers \(m,L\) with
+\[
+ \frac{D\log R}{m}<\frac\eta2,\qquad
+ \frac{2qR\log(L+1)}{L}<\frac\eta2,\qquad
+ P=m!,\qquad J=(L-1)P .
+\]
+Use two bits in \([0,1]\), at the levels \(-c,0\) of each \(g_i\).
+Outside a small tolerance \(\sigma\) of its level each bit agrees
+with the indicator of being above that level. Write \(A_{i,t}\)
+and \(B_{i,t}\) for their values at \(T^t x\), in that order.
+Use the comparison
+\begin{equation}\label{metrics:filter}
+      C_{i,t}=\min(A_{i,t},Q_{i,t}),\qquad
+      Q_{i,t}=\max_{0\le j<L} B_{i,t+jP}.
+\end{equation}
+The term \(j=0\) and the first bit force the required answers.
+We allow temporary substitutions in these arrays if they keep all
+forced bit values.
+
+There exists \(0<\zeta<c/4\) such that at most \(D\) pairs
+\((i,t)\) in any block of \(m\) consecutive times can satisfy
+\begin{equation}\label{metrics:ambiguous}
+ |g_i(T^t x)+c|\le\zeta,\qquad
+             \max_{0\le j<L}g_i(T^{t+jP}x)\ge-c/3 .
+\end{equation}
+Otherwise, by taking the starting state at the beginning of the
+block and passing to a limit, \(D+1\) exact contacts at \(-c\)
+satisfy the second inequality. Two share a state and index by
+Lemma~\ref{metrics:generic}. That state is periodic of period
+dividing \(P\), so every tested future value is \(-c\), impossible.
+
+Choose \(\epsilon_0>0\) so each \(g_i\) oscillates by less than
+\(\zeta/4\) at distances below \(\epsilon_0\), and require
+\(\sigma<\zeta/4\). On a set of \(d^{(n)}\)-diameter below
+\(\epsilon_0\), suppose each of the two arrays up to time
+\(n+J-1\) uses at most \(R\) possible expressions, including zero
+and one, in \(k\le D\) parameters in \([0,1]\). The expressions
+are uniformly Lipschitz with bounds depending only on \(D\).
+Allow boundedly many choices of the lists, also depending only
+on \(D\). We count arrays of expressions for the outputs through
+time \(n-1\).
+
+Record the weak order of the expressions, representing ties by one
+index. For each second-bit level, in each residue class modulo \(P\)
+the upper-level set of \(Q_i\) is a union of intervals of \(L\)
+successive positions restricted to the output range. On a block
+of \(L\) positions its complement is an interval, possibly empty.
+Thus all \(Q\) patterns together have at most
+\((L+1)^{2qR(n/L+2P)}\) choices. At fixed order and pattern the
+first bit matters only when \(Q>0\). If its expression can vary
+there, all candidates satisfy \(|g_i+c|\le\zeta\) by oscillation
+and the forced answers. Positivity of \(Q\) gives the second
+inequality of \eqref{metrics:ambiguous} for every candidate, even
+if the contributing time exceeds \(n-1\). Thus any one candidate
+bounds the number of variable positions by \(D\lceil n/m\rceil\).
+Their choices cost at most \(R^{D\lceil n/m\rceil}\).
+
+Together these counts give at most \(C_0 e^{\eta n}\) arrays of
+output expressions. Minima, maxima and averaging preserve their
+parameter Lipschitz bound. Cover the admissible parameter sets by
+a mesh of size \(r\), using only cells that meet the sets. If the
+substitutions had error at most \(\xi\), then for \(\xi\le r\le1\)
+we have a cover by at most
+\begin{equation}\label{metrics:templates}
+        C_0 e^{\eta n}(2/r)^k\quad
+              \text{sets of array diameter at most } C_D r
+\end{equation}
+in the maximum norm. Importantly, \(C_0\) is fixed before choosing
+\(n,\sigma,\xi\) or any of the covering sets.
+
+\subsection{Choosing the lengths before smoothing}
+
+Fix a minimum length \(n_0\) and a budget \(\gamma>0\). Each
+orbit which is not eventually periodic visits pairwise distinct
+states. Its complete list of hits
+\[
+ \mathcal L(x)=\{(t,i,\theta):t\ge0,\ \theta\in\{-c,0\},
+                                  \ g_i(T^t x)=\theta\}
+\]
+has at most \(D\) entries. For each possible list of length \(k\)
+the corresponding set has \(b_u\)-value at most \(B_k(u)\) by
+Lemma~\ref{metrics:generic}. This includes the empty list.
+There are countably many lists. Cover each set by open members
+\(V\) with assigned lengths \(n_V\ge n_0\), orbit diameters below
+\(\epsilon_0\), and index \(k_V=k\). Intersect each member with
+the open condition excluding every hit outside its list at the
+two levels for \(0\le t<n_V+J\). This loses none of the designated
+points.
+
+The eventually periodic set is a countable union of compact sets
+\(\{x:T^{l+p}x=T^lx\}\) with \(l\ge0,\ p\ge1\). On each such set
+the first \(l+p\) iterates control every length. A fixed finite
+cover there at that horizon works at arbitrary greater lengths,
+enlarging to ambient open sets at each finite length. Thus its
+Bowen entropy is zero when nonempty. Cover this union by further
+open members with the same tolerance and minimum length, labeled
+\(k_V=D\) and without hit exclusions. Call these members exceptional.
+Since \(B_D(u)\ge0\), distributing the budget over the lists and
+the exceptional set gives
+\begin{equation}\label{metrics:budget}
+ \sum_V\exp\bigl(-(B_{k_V}(u)+\eta)\inf_V U_{n_V}\bigr)<\gamma .
+\end{equation}
+Take a finite subcover and shrink to compact members still covering
+\(X\), which can only lower the cost. Write \(N=\max n_V\),
+\(K=N+J\). Now choose \(0<\sigma<\zeta/4\) below every positive
+minimum in the finitely many hit exclusions on their compact
+members. On each ordinary member at most \(k_V\) entries of the
+two arrays through time \(n_V+J-1\) can be fractional. Use those
+entries directly as parameters, with coordinate projections and
+the two constants for the lists of expressions. The count
+\eqref{metrics:templates} applies to every smoothing respecting
+the chosen tolerance.
+
+\subsection{A common smoothing at repeated visits}
+
+An exceptional member can contain long runs close to periodic
+states. Assigning a separate parameter at each near hit would
+destroy the dimension bound. We construct continuous bits valid
+on all members for which the arrays on exceptional members can
+be approximated to any prescribed \(\xi\in(0,1)\) with a total
+of \(D\) parameters.
+
+Choose an integer \(M>4K/\xi\). On the compact set
+\(Y=\bigcup_{1\le p\le2K}\operatorname{Fix}(T^p)\) the map is
+invertible, since \(T^{(2K)!}\) is the identity there. Extend
+\(g_i\circ(T|_Y)^{-M}\) continuously to \(X\), starting with
+arbitrary functions if \(Y\) is empty. Perturb the extensions by
+less than \(\sigma/8\) to functions \(z_i\) generic jointly with
+\(g\), retaining the option of one more generic test. On some
+open neighborhood \(V_0\) of \(Y\),
+\[
+                |z_i(T^M x)-g_i(x)|<\sigma/4 .
+\]
+Choose the last jointly generic function \(v\) with \(v>1\) on
+\(Y\) and \(v<-1\) off \(V_0\), possible by separation and
+density. Choose \(D+1\) increasing distinct rational numbers
+\(r_l\in(-\sigma/4,\sigma/4)\).
+
+For all sufficiently small \(0<\delta<\min(1/2,\sigma/4)\) the
+following three counts sum to at most \(D\) at every \(x\). The
+levels \(\theta\) in both arrays are \(-c,0\).
+\begin{enumerate}
+\item Count each \(l\) once if some \(i,\theta,\ 0\le j<3M+K\)
+      satisfy \(|z_i(T^j x)-\theta-r_l|\le\delta\).
+\item Count the triples \((t,i,\theta)\), \(0\le t<K\), where
+      \(|g_i(T^t x)-\theta|\le\delta\) and \(v(T^t x)\le1/2\).
+\item Count times \(0\le t<K\) with \(|v(T^t x)|\le\delta\).
+\end{enumerate}
+Otherwise fix \(D+1\) items and witnesses along a subsequence as
+\(\delta\to0\). Compactness supplies exact contacts. Distinct
+\(l\)'s cannot specify the same level for a fixed \(z_i\), even
+across the two separated level clusters. A repeated state at two
+times in either of the last two counts would belong to \(Y\),
+where the imposed condition on \(v\) is impossible. The three
+blocks use separate functions. This contradicts
+Lemma~\ref{metrics:generic}.
+
+Let \(0\le\kappa\le1\) be continuous, supported in
+\((-\delta,\delta)\), with \(\kappa(0)=1\). Set
+\begin{align*}
+ s_l(x)&=1-\max_{i,\theta,\ 0\le j<2M}
+                       \kappa(z_i(T^jx)-\theta-r_l),\\
+ v_l(x)&=s_l(x)/\sum_b s_b(x),\qquad
+ w_l(x)=\frac1M\sum_{p=0}^{M-1}v_l(T^p x),\\
+ I_{i,\theta}(x)&=\sum_l w_l(x)
+               \mathbf 1_{\{z_i(T^M x)>\theta+r_l\}} .
+\end{align*}
+At least one \(s_l\) is one. At an equality in an indicator, its
+weight vanishes since time \(M\) lies in every window
+\([p,p+2M)\) being averaged. Thus \(I_{i,\theta}\) is continuous.
+Let \(R_\delta\) be the linear ramp from zero to one across
+\([-\delta,\delta]\), constant beyond it. Use as the bit at level
+\(\theta\)
+\[
+  G I_{i,\theta}+(1-G)R_\delta(g_i-\theta),\qquad G=R_\delta(v).
+\]
+When \(G>0\) we are in \(V_0\), so every inner indicator agrees
+with the forced answer outside the \(\sigma\) tolerance. The
+outer ramp also agrees there. This constructs common continuous
+observations by \eqref{metrics:filter} and averaging.
+
+For the exceptional members only, replace each vector \(w(T^t x)\)
+for \(t<K\) in the array by \(w(x)\). The moving average changes
+by at most \(2K/M<\xi\) in the sum norm, and all forced answers
+remain exact. All indices \(l\) outside the first count have
+\(s_l(T^p x)=1\) for all \(0\le p<M\), hence identical \(w_l(x)\).
+The horizon \(3M+K\) covers even a starting offset \(t<K\)
+followed by an averaging offset below \(M\) and a window offset
+below \(2M\). Only the counted weights are required as parameters.
+The common value of the others is the remaining mass divided by
+their number, at least one. The ordered thresholds give prefix
+sums of the weights, at most \(D+2\) expressions. Every fractional
+outer ramp that matters is paid for by the second count, and every
+fractional \(G\) by the third. When \(G=1\) one can use zero for
+the irrelevant outer entry. Thus all blends use at most \(D\)
+real parameters and at most \(R=(D+2)^3\) expressions, including
+the constants. The choices of counted subsets and list sizes are
+bounded in terms of \(D\). Prefix sums and the blends are Lipschitz
+on the admissible parameter sets with bounds depending only on
+\(D\). The estimate \eqref{metrics:templates} therefore holds on
+each exceptional member with \(k=D\), for the same continuous
+observations as on the ordinary members.
+
+\section{One metric for all expansion bounds}
+
+\begin{proof}[Proof of Theorem~\ref{metrics:optimal}]
+The path metric \(\rho_u\) of \eqref{metrics:edge} satisfies
+\(d_0\le\rho_u\le c_u\) and is compatible by uniform decay of the
+tail. Shifting an edge multiplies its cost by at most
+\(\exp\max(u(y),u(z))\). For endpoints tending to \(x\), nearly
+minimizing chains with vanishing relative slack stay in a shrinking
+\(d_0\)-neighborhood of \(x\). Hence \(\rho_u\) is admissible.
+At constant \(u=\alpha\) the edge cost satisfies the triangle
+inequality and the global bound \(e^\alpha\) by shifting its
+supremum. Lemma~\ref{metrics:lower} proves all lower bounds, and
+settles the infinite cases for any \(d_0\). The singleton case
+is immediate.
+
+For finite \(h,D\) take a countable dense family of strictly
+positive continuous functions and repeat each infinitely often
+as \(u_s\) at the odd stages of a construction. Choose a sequence
+of pairs of disjoint closed sets whose interior rectangles cover
+the off-diagonal, using a countable base. At stage \(s\) add one
+new continuous coordinate in \([0,1]\) separating the designated
+pair by the values zero and one. Apply the preceding approximation
+to all current coordinates, with \(\eta=1/s\), minimum length
+\(n_0\ge s\) larger than the previous maximum, and approximation
+tolerance \(\tau_s\le2^{-s-4}\). The tolerance will also satisfy
+the finite set of bounds below.
+
+At an odd stage take \(u=u_s\) and
+\(\gamma=2^{-s}/\max(1,C_0)\) in \eqref{metrics:budget}.
+At an even stage use \(u=1\) for the generic tests and take instead
+a common length \(N\ge n_0\) with at most \(e^{(h+\eta)N}\)
+members of orbit diameter below \(\epsilon_0\). Such a cover
+exists for all large \(N\) by topological entropy. Treat all
+members as exceptional and take \(N\) large enough that
+\(\log\max(1,C_0)\le N/s\). These auxiliary stages will supply the
+lower box bound. In both cases let \(N_s\) be the maximum length
+chosen and perform the common smoothing with
+\[
+       \xi_s=e^{-b_s N_s},\qquad
+       b_s=s+\max\bigl(\{1\}\cup
+                    \{\|u_j\|_\infty:j\le s,\ j\ {\rm odd}\}\bigr).
+\]
+Impose \(\tau_s\le2^{-s}\xi_j\) for every earlier \(j\), which
+uses only past choices. Assign weight \(w_1=1\) and
+\(w_{s+1}=\xi_s\). The limiting coordinates \(F_l^\infty\)
+separate points by the summable changes, so
+\[
+       d_0(x,y)=\sup_l w_l|F_l^\infty(x)-F_l^\infty(y)|
+\]
+is a compatible metric by uniform tail decay and compactness.
+
+Fix a repeated weight \(u\) and use its odd stages. On each member
+\(V\) of length \(n=n_V\) use \(r_V=e^{-\inf_V U_n}\ge\xi_s\)
+in \eqref{metrics:templates}. The times from \(n\) onward cost at
+most \(r_V\) in \eqref{metrics:edge}. Later coordinates and all
+subsequent changes to old coordinates are bounded by \(\xi_s\).
+Thus the array covers pull back to \(\rho_u\)-covers of diameters
+at most \(C'_D r_V\). Take \(p>\max_{k\le D}(k+B_k(u))\).
+For all sufficiently large stages in this subsequence
+\[
+        p-k>B_k(u)+\frac{1+1/\min u}{s}\quad(0\le k\le D).
+\]
+Consequently their total \(p\)-cost is at most
+\begin{align*}
+ (C'_D)^p2^D C_0\sum_V e^{n_V/s}r_V^{p-k_V}
+ &\le (C'_D)^p2^D C_0\sum_V r_V^{B_{k_V}(u)+1/s}\\
+ &\le (C'_D)^p2^D\,2^{-s}.
+\end{align*}
+The mesh tends to zero since \(n_V\ge s\). For any positive
+continuous \(u\) approximate uniformly from below by members
+\(v\) of the dense family. Then \(\rho_u\le\rho_v\), and
+\((1-\epsilon)u\le v\le u\) implies
+\(B_k(u)\le B_k(v)\le B_k(u)/(1-\epsilon)\) for \(k\le D\).
+This proves the upper bound simultaneously for all \(u\).
+
+At even stages fix any \(\alpha>0\) and put \(r=e^{-\alpha N_s}\),
+which exceeds \(\xi_s\) eventually. The same pullback argument
+gives a cover at diameter \(C'_D r\) with at most
+\[
+                   e^{(h+3/s)N_s}(2/r)^D
+\]
+members. This proves the lower box bound along these scales.
+Finally \(B_k(\alpha)=H_k/\alpha\) by scaling, and the constant
+case of the constructed metric is globally admissible. This proves
+\eqref{metrics:cap} as well.
+\end{proof}
+
+For finite \(h,D\), \eqref{metrics:weighted} gives
+\[
+ b_u(X)\le c\min_{\rho\ {\rm admissible\ for}\ cu}\dim_H(X,\rho)
+                 \le b_u(X)+cD\qquad(c>0).
+\]
+Thus the two-time inverse in Theorem~\ref{inverse:rectangle}
+extends to every compact system with \(0<h<\infty,\ D<\infty\),
+using these optimal dimensions. Indeed \eqref{metrics:pressure}
+with \(u(x)=A(x,Tx)\) gives exactly the same functional of a
+positive continuous transition cost. The separation argument
+there uses only compactness, continuity and ergodic decomposition.
+The bound by \(D\) concerns compatible metrics. For a prescribed
+smooth starting metric the source dimension in
+Theorem~\ref{inverse:orbit} serves a different purpose.
+
+\section{Reading the coefficients from the fibers}
+
+The perturbations in \eqref{metrics:coefficients} can be eliminated.
+For a countable union \(A\) of compact subsets of \(X\) set
+\begin{align*}
+ E_r(A)&=\{y:\dim(A\cap T^{-1}y)\ge r\},\\
+ \Gamma_k(A)&=\min\{b_u(B):B\subset A,\ \dim(A\setminus B)<k\}.
+\end{align*}
+Here \(r,k\) are nonnegative integers, \(E_0(A)=T(A)\), and
+\(\Gamma_0(A)=b_u(A)\). The entropy in this section always uses
+the original \(T,u\), including on noninvariant subsets.
+Write \(B_{m,k}(A)\) for \eqref{metrics:coefficients} with all
+times in \(\{0,\ldots,m\}\) and solution sets intersected with
+\(A\). Tests still live on \(X\).
+
+\begin{theorem}[Fiber recursion]\label{metrics:recursion}
+The minimum defining \(\Gamma_k\) exists with a sigma-compact
+minimizer. Each \(E_r(A)\) is sigma-compact, and
+\begin{equation}\label{metrics:rec}
+ \begin{aligned}
+ B_{0,k}(A)&=\Gamma_k(A),\\
+ B_{m+1,k}(A)&=\max_{0\le r\le k} B_{m,k-r}(E_r(A)),\\
+ B_k(u)&=\sup_{m\ge0}B_{m,k}(X).
+ \end{aligned}
+\end{equation}
+In particular \(D\) is the supremum of the sums
+\(r_0+\cdots+r_m\) over finite chains
+\[
+ A_0=X,\qquad A_{i+1}=E_{r_i}(A_i)\ (i<m),\qquad \dim A_m\ge r_m .
+\]
+If all fibers of \(T\) are zero-dimensional or empty, then
+\(B_k(u)=\Gamma_k(X)\) for every \(k\) and \(D=\dim X\).
+\end{theorem}
+
+\subsection{The last step of a chain}
+
+For any fixed time list on a sigma-compact source, the entropy
+of the zero set is bounded residually by the supremum of the
+infima for that list. Indeed use the open dense cover requirements
+from Lemma~\ref{metrics:generic} on countably many compact pieces.
+No conditions are needed for an infinite upper bound. Intersecting
+these residual sets for countably many sources gives countable
+stability of this coefficient on their union. Taking the supremum
+over time lists preserves that property.
+
+Fix \(k\ge1\) and let \(b=B_{0,k}(A)\). Choose a sequence of
+continuous real functions \(f_i\) on \(X\) every tail of which is
+dense, with every simultaneous zero set in \(A\) from \(k\)
+distinct indices of \(b_u\)-value at most \(b\). These are
+countably many residual conditions on the product space of
+sequences, using the preceding observation and openness of finite
+coordinate projections. Remove the union \(B\) of those zero sets.
+It is sigma-compact and \(b_u(B)\le b\). On \(G=A\setminus B\),
+at most \(k-1\) indices vanish at a point. The sets \(\{f_i>0\}\)
+give a relative base even after finitely many indices are discarded.
+Indeed approximate a continuous function positive at the point and
+negative with a margin outside the desired ambient neighborhood.
+On any intersection in \(G\) of \(j<k\) specified zero sets the
+remaining positive sets still give a base, with boundaries contained
+in \((j+1)\)-fold intersections. Descending induction gives small
+inductive dimension at most \(k-1-j\) there. By the classical
+equality of small inductive and covering dimension on separable
+metric spaces \cite{metHW}, \(\dim G<k\).
+
+Conversely suppose \(G=A\setminus B\) has dimension below \(k\)
+for any deletion \(B\). For any continuous \(f:X\to\mathbb R^k\)
+and \(\epsilon>0\) we construct a perturbation of size less than
+\(\epsilon\) avoiding zero on \(G\). By the sphere extension
+characterization of covering dimension for metric spaces \cite{metHW}, every
+map from a relatively closed subset of \(G\) into \(S^{k-1}\)
+extends over \(G\). Apply this to \(f/|f|\) on
+\(G\cap\{|f|\ge\epsilon/4\}\). Extend the direction further to
+\(W=G\cup\{|f|\ge\epsilon/2\}\) using \(f/|f|\) on the added
+points. The two cutoffs ensure continuity at the join.
+
+For any \(\delta>0\) approximate this direction within \(\delta\)
+on \(W\) by a continuous sphere-valued map \(v\) on an open
+\(O\supset W\). Indeed take ambient open sets covering \(W\)
+on whose traces the direction oscillates by less than
+\(\min(1/4,\delta/4)\). On their union interpolate sample values
+by a subordinate partition of unity. Restrict to the open nonzero
+locus and normalize. For a continuous \(0\le w\le1\) positive
+precisely on \(O\), put
+\[
+    g=\bigl((|f|-\epsilon/2)_++\epsilon w/8\bigr)v
+           \ \text{on }O,\qquad g=0\ \text{elsewhere}.
+\]
+Its magnitude tends to zero at the excluded points. The error is
+at most \(5\epsilon/8\) where \(|f|<\epsilon/2\), and at most
+\(\epsilon/2+\delta\|f\|_\infty\) elsewhere. Take \(\delta\)
+small. Thus \(b\le b_u(B)\), which proves the terminal formula
+and existence of the minimum, including for nonclosed \(G\).
+
+\subsection{A dimension inequality after deletion}
+
+We need the following refinement of dimension lowering because a
+fiber bound can be worse on a smaller part of the image.
+
+\begin{lemma}\label{metrics:lowering}
+Let \(f:Z\to Y\) be a continuous surjection of compact metric
+spaces and \(G\subset Y\) arbitrary. Then
+\[
+ \dim f^{-1}G\le
+ \sup_{r\ge0}\left(r+\dim\{y\in G:\dim f^{-1}y\ge r\}\right).
+\]
+\end{lemma}
+\begin{proof}
+Assume the right side is finite, say \(b\), and \(G\ne\varnothing\).
+The restriction \(\pi:f^{-1}G\to G\) is perfect, that is, closed
+with compact fibers. This follows by restricting to the inverse
+image of the subspace. Both \(G\) and every fiber have dimension
+at most \(b\). The classical Hurewicz dimension-lowering theorem
+for closed surjections of separable metric spaces \cite{metHW} bounds source
+dimension by base dimension plus the supremum of fiber dimensions.
+Thus our source is finite-dimensional.
+
+We give the refinement using cohomology to avoid a closed-sum
+argument on differences of strata, which need not be closed.
+For an abelian sheaf on a metric space whose nonzero stalks lie
+in \(E\), cohomology in degrees \(p>\dim E\) vanishes.
+Indeed by the \v{C}ech comparison theorem on paracompact Hausdorff
+spaces \cite{metBredon} a class is represented by an alternating cocycle on a locally
+finite open cover. Shrink the cover with closures inside the
+corresponding original members. On intersections of these closures
+take the supports of the corresponding component sections of the
+cocycle. Their union \(K\) is closed by local finiteness and lies
+in \(E\), since having zero germ is open. For \(p\ge1\) refine
+the shrunken cover on \(K\) to multiplicity at most \(p\), extend
+the relative opens to ambient opens subordinate to the assigned
+shrunken members, and cover the complement by those members minus
+\(K\). No intersection of \(p+1\) distinct refined members meets
+\(K\), so the pulled-back cocycle vanishes. Empty support is
+immediate.
+
+For any abelian sheaf \(\mathcal F\) on the source, proper base
+change for a closed map with compact fibers between metric spaces
+\cite{metStacks}
+identifies the stalk of \(R^r\pi_*\mathcal F\) at \(y\) with the
+degree-\(r\) cohomology of the fiber with the restricted sheaf.
+It is zero if the fiber dimension is below \(r\), by the same
+cover argument. The Leray spectral sequence \cite{metBredon}
+\[
+ H^p(G,R^r\pi_*\mathcal F)\ \Longrightarrow\
+                H^{p+r}(f^{-1}G,\mathcal F)
+\]
+therefore vanishes on its second page for \(p+r>b\) by the support
+bound. All source cohomology above \(b\) vanishes for every such
+sheaf. In particular use the kernel of restriction of the constant
+integer sheaf to the sheaf on any closed subspace pushed forward
+by its inclusion. Its cohomology computes relative integer
+\v{C}ech cohomology by the closed-pair exact sequence. The classical
+Alexandroff theorem \cite[Theorem~2.1]{metDL} identifies covering
+dimension with integral cohomological dimension for finite-dimensional
+separable metric spaces, giving the asserted bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{metrics:recursion}]
+On a compact fiber, dimension at least \(r\ge1\) is equivalent to
+some open ball of \(r\) simultaneous tests forcing a zero there.
+This follows from the terminal formula on that fiber, since the
+coefficient is \(-\infty\) exactly when zero avoidance is dense.
+For compact \(A\), take a countable base of balls of test tuples.
+For each ball the set of \(y\) on whose fibers in \(A\) every
+tuple in the ball has a common zero is compact. It is the
+intersection over the tuples of the \(T\)-images of their zero
+sets in \(A\). These compact sets cover \(E_r(A)\) and furnish
+uniform forcing tests on each piece. For \(r=0\) use \(T(A)\).
+For sigma-compact \(A\), \(E_r\) commutes with countable unions
+of compact pieces by the countable closed sum theorem for covering
+dimension on each fiber. Thus \(E_r(A)\) is sigma-compact.
+Countable stability permits us to prove the recursion for compact
+\(A\).
+
+For the lower bound on \(B_{m+1,k}(A)\), take a piece of
+\(E_r(A)\) as just constructed. After choosing a tail list of
+\(k-r\) tests there, put its times one step later and adjoin the
+\(r\) forced tests at time zero. For all perturbations in the
+product of the two balls, the image of the full zero set contains
+the tail zero set on the piece. Use \(b_u(TE)=b_u(E)\) and take
+suprema over tests and pieces.
+
+Conversely let \(b\) be the maximum on the right of
+\eqref{metrics:rec}, and consider a list with \(l\) initial
+tests and \(k-l\) later tests. Reduce the later times by one.
+For each \(r\le l\), augment that tail by \(l-r\) fresh tests
+at time zero on \(E_r(A)\). This list has order \(k-r\), so for
+a residual set of tuples its zero set there has value at most \(b\).
+By the residual-section argument choose one tail tuple in any
+prescribed ball so that for every \(r\) the good sections in the
+additional tests are residual. Let \(C\) be the compact solution
+set of the tail in \(X\), using \(X\) for the empty tail.
+The additional tests are static on \(C\cap E_r(A)\). Their
+density at value at most \(b\) and the terminal formula give
+sigma-compact \(B_r\subset C\cap E_r(A)\) with
+\[
+ b_u(B_r)\le b,\qquad
+     \dim\bigl((C\cap E_r(A))\setminus B_r\bigr)<l-r.
+\]
+For \(r=l\) this removes the entire intersection. Put
+\(B=\bigcup_{r\le l}B_r\), \(G=(C\cap T(A))\setminus B\).
+Lemma~\ref{metrics:lowering} for \(T|_A\) now gives
+\(\dim(A\cap T^{-1}G)<l\), since all strata of order at least
+\(l\) are absent. The perturbation construction for the terminal
+formula lets us choose the \(l\) original tests in their ball
+avoiding common zeros on this set. If \(l=0\) it is already
+empty. The full solution set maps into \(B\), so has value at
+most \(b\). This proves the upper bound.
+
+Every finite list has a finite horizon, giving the last equality
+in \eqref{metrics:rec}. A terminal coefficient of order \(j\)
+is nonnegative precisely when the terminal set has dimension
+at least \(j\), proving the chain formula. For a light map,
+meaning one with zero-dimensional or empty fibers, all nonempty
+chains use only \(r=0\) until the terminal test. Their sets lie
+in \(X\), and the empty chain attains the upper bound by
+monotonicity. This proves the light-map assertion.
+\end{proof}
+
+In particular every finite-dimensional homeomorphism or finite-to-one
+map of finite entropy has HausLip equal to its entropy. For any map
+one has \(H_1=\Gamma_1(X)\) at \(u=1\). Indeed a single delayed
+test gives a zero set whose image at the tested time is contained
+in the corresponding static zero set, preserving Bowen entropy
+under that iterate. Thus at positive finite entropy and finite
+\(D\), attaining HausLip is equivalent to being able to delete a
+set of strictly smaller Bowen entropy leaving a zero-dimensional
+space.
+
+\section{The Roth--Roth interval question}\label{metrics:roth}
+
+On \(I=[0,1]\), Bobok and Roth \cite{metBR} showed that the infimum
+of the Euclidean Lipschitz constants of conjugates can exceed \(e^h\)
+even for countably piecewise monotone maps of positive finite entropy.
+Samuel Roth and Zuzana Roth \cite[\S2.1]{metRR} asked whether there is
+a continuous \(T:I\to I\) with
+\(\operatorname{HausLip}(I,T)>h_{\rm top}(T)\).
+The answer is no. We derive the equality for all continuous
+interval maps, including those with infinitely many turns. The
+argument uses the graph case of \cite[Chs.~10--11]{dcetJ} and
+the metric optimization of \cite[Chs.~1--3]{dcetD}.
+
+\begin{theorem}[The Roth--Roth question and finite graphs]\label{metrics:interval}
+Let \(X\) be a nondegenerate finite connected graph, including the
+case of a single closed interval. For every continuous \(T:X\to X\),
+\[
+ \operatorname{HausLip}(X,T)=h,\qquad
+ \min_{\operatorname{Lip}_\rho T\le e^\alpha}\dim_H(X,\rho)
+                      =\max\{1,h/\alpha\}\quad(\alpha>0).
+\]
+At \(0<h<\infty\) every \(0<\alpha\le h\) gives a product optimizer
+with actual Lipschitz constant \(e^\alpha\). In particular at
+\(\alpha=h\) its Hausdorff dimension is one. At \(h=\infty\) no
+Lipschitz metric has finite Hausdorff dimension. At \(h=0\) the
+product infimum is attained exactly when the iterates are
+equicontinuous, and in that case dimension one suffices.
+\end{theorem}
+
+\begin{proof}[Proof for positive caps]
+Two countability facts decide the coefficients.
+First, deleting a countable dense set of cuts on every edge leaves
+a zero-dimensional space. Subarcs and vertex stars bounded by
+deleted points give a clopen base. A countable set has zero Bowen
+entropy, so \(H_1=\Gamma_1(X)=0\).
+Second, only countably many fibers of \(T\) can have positive
+dimension. A closed subset containing no nondegenerate subarc has a
+clopen base by the same cuts in its complement. Distinct fibers
+containing arcs therefore use distinct members of a countable base
+of open subarcs. In Theorem~\ref{metrics:recursion} the first
+positive \(r_i\) must be one and, if nonterminal, leaves a countable
+set. All further images remain countable. Thus \(D=1\), even for
+maps constant on whole subintervals.
+
+Equations \eqref{metrics:weighted} and \eqref{metrics:cap} now give
+the stated minimum and, more generally, \(\max\{1,b_u(X)\}\) for
+the local bound, since \(B_1(u)=0\).
+Corollary~\ref{metrics:hauslip} gives equality of the product
+infimum and entropy. At \(0<\alpha\le h<\infty\) a smaller actual
+Lipschitz constant would violate the entropy lower bound.
+The zero-cap attainment assertion is proved below.
+\end{proof}
+
+\begin{proposition}[Dimension one and finite length]\label{metrics:length}
+For \(L<\infty\), an interval map admits a compatible metric \(d\)
+with \(\mathcal H^1_d(I)<\infty\) and \(\operatorname{Lip}_d T\le L\)
+exactly when an increasing homeomorphism \(H:I\to I\) makes
+\(HTH^{-1}\) Euclidean \(L\)-Lipschitz.
+\end{proposition}
+\begin{proof}
+Set \(H(x)=\mathcal H^1_d([0,x])/\mathcal H^1_d(I)\).
+Points have zero length and each nondegenerate subinterval has
+length at least its positive diameter by connectedness. Thus \(H\)
+is a homeomorphism. The interval between \(Tx\) and \(Ty\) lies in
+the image of the interval between \(x\) and \(y\). The Lipschitz
+inequality for Hausdorff measure gives the desired bound. Conversely
+pull Euclidean distance back along \(H\).
+\end{proof}
+
+Consequently in the strict-gap examples of \cite{metBR} every
+dimension-one optimizer at \(\alpha=h\) has infinite length.
+The following construction exhibits the extra freedom in a compatible
+metric and will let us synchronize the resolutions of several factors.
+
+\subsection{One coordinate for every positive cap}
+
+Give each edge length one and write \(\rho\) for the resulting path
+metric. For an increasing change of coordinate on each edge fixing
+its endpoints, write \(H\) for the induced graph homeomorphism. Put
+\[
+ d_{\alpha,H}(x,y)=\sup_{j\ge0}e^{-\alpha j}
+                         \rho(HT^jx,HT^jy).
+\]
+At finite entropy a residual set of \(H\) in the uniform topology
+gives, simultaneously for all \(\alpha>0\),
+\begin{equation}\label{metrics:graphbox}
+ \dim_H(X,d_{\alpha,H})=\underline{\dim}_B(X,d_{\alpha,H})
+                         =\max\{1,h/\alpha\}.
+\end{equation}
+The uniform tail and the term at \(j=0\) give compatibility, and
+the Lipschitz bound follows by shifting. We prove the upper bound
+along a common sequence of horizons.
+
+Choose finitely many cuts \(C\) in prescribed open subarcs, at
+least one per edge, so for \(j>0\)
+\[
+ c\in C,\quad T^jc\in C\quad\Longrightarrow\quad
+               T^j=\mathrm{id}\ \text{near }c .
+\]
+In the product of the prescribed arcs, equalities between an iterate
+of one coordinate and a different coordinate are closed nowhere
+dense, since the target can move. Exclude also coincidences and
+the boundaries of the fixed sets of all positive iterates. Baire's
+theorem gives the cuts.
+
+Use one letter per cut and one per component of its complement.
+The number \(P(n)\) of realized length-\(n\) names is at most
+\(K_\epsilon e^{(h+\epsilon)n}\). Indeed, fix \(p\) with
+\(\log(3)/p<\epsilon/2\). Near each cut, each of the first \(p\)
+iterates is either the identity or stays a positive distance from
+all cuts. In a sufficiently small Bowen ball a letter can vary only
+when the center visits a small cut neighborhood. From the first
+such time in a block of \(p\) steps, all later such visits in the
+block repeat the same state for each orbit. There are at most
+three choices per block, the two sides and the cut. Covering by
+Bowen balls at this fixed radius proves the claim.
+
+Fix \(N\). Take disjoint open intervals \(U_c\) around the cuts so
+each \(T^j\), \(0<j<N\), is the identity on \(U_c\) or maps it
+inside a single component away from all the intervals. Suppose the
+part of each component outside the intervals has \(H\)-image of
+diameter below \(e^{-sN}\), with \(s\ge\alpha\). At the first
+visit to \(U_c\), say at time \(n<N\), record the prefix of length
+\(n\), the cut, and the edge coordinate after \(H\) in a bin of
+width \(e^{-\alpha(N-n)}\). Each subsequent visit before \(N\)
+repeats this state, and all intervening letters are forced. Without
+a visit record just the full prefix of length \(N\). Including the
+discounted tail, the diameter per record is at most
+\((1+\operatorname{diam}_\rho X)e^{-\alpha N}\). The count is at most
+\[
+ P(N)+2|C|\sum_{n<N}P(n)e^{\alpha(N-n)}
+ \le K_\epsilon(1+2N|C|)e^{N\max(h+\epsilon,\alpha)} .
+\]
+The prefix and the uncertain coordinate use complementary lengths of
+time. This explains the maximum in \eqref{metrics:graphbox}.
+
+For each integer \(s\ge1\) use \(\epsilon=1/s\) and take the union
+of these strict diameter conditions over cuts, horizons \(N\ge s\)
+with \(K_\epsilon(1+2N|C|)\le e^{N/s}\), and suitable neighborhoods.
+It is open and dense. Given \(H_0\), choose cuts finely spaced in its
+coordinates, then \(N\), then the neighborhoods. Map each remaining
+closed gap linearly to an arbitrarily short interval near the midpoint
+of its \(H_0\)-image, anchoring the outer gaps at the endpoints.
+Interpolate increasingly across the neighborhoods. This stays close
+to \(H_0\) by the fine spacing. Across a vertex the short gaps meet
+at that vertex, so the same diameter constraint holds. Increasing
+homeomorphisms form a Baire space, being a \(G_\delta\) in the space
+of nondecreasing endpoint-fixing maps by strict inequalities at rational
+pairs. Intersect over \(s\). The counts prove the lower box upper
+estimate for every fixed \(\alpha>0\). Hausdorff dimension supplies
+the reverse bound.
+
+\subsection{When the discount vanishes}
+
+\begin{proof}[Completion of Theorem~\ref{metrics:interval}]
+At zero entropy an optimizer must be nonexpanding by connectedness,
+so its iterates are equicontinuous. Conversely equicontinuity gives
+compatibility of \(d_{0,H}\) and nonexpansion. We explain why a
+choice of coordinates gives dimension one even with the infinite
+undiscounted tail.
+
+The core \(J=\bigcap_{n\ge0}T^n X\) is compact connected and
+\(T(J)=J\) by nested compactness. The images \(T^n X\) eventually
+lie in every neighborhood of \(J\). On \(J\) a uniformly Cauchy
+subsequence of powers exists by equicontinuity. Surjectivity makes
+the powers at successive differences converge uniformly to the
+identity. Hence \(F=T|_J\) is an isometry in \(d_{0,\mathrm{id}}\).
+The core is a point or a graph with finite boundary in \(X\).
+Indeed unless contained in one open edge, it cannot meet the segment
+between two omitted points of that edge, by connectedness. Unless
+it is a circle, \(F^p=\mathrm{id}\) for some \(p>0\). For a nontrivial
+graph a power fixes the finitely many vertices of valency different
+from two and preserves each intervening arc with its orientation.
+An increasing interval homeomorphism with returning powers is the
+identity by monotonicity of each orbit. Such returns for the power
+follow by the same subsequence argument.
+
+In the periodic case equicontinuity and proximity to \(J\) give
+\[
+ \sup_{x\in X,\ l\ge0}\rho(T^{n+lp}x,T^n x)\longrightarrow0
+\]
+by comparison with a nearby core point. Choose cuts as above away
+from the boundary of \(J\), with closed neighborhoods inside or
+outside \(J\). Choose \(N_0\) so later images avoid exterior
+neighborhoods and the displayed bound is smaller than the clearance
+of the interior ones from \(X\setminus J\). Every later hit then
+repeats the identical state at its phase representative in
+\([N_0,N_0+p)\), since that representative lies in \(J\).
+Shrink the neighborhoods for the finite horizon \(N_0+p\) as
+before. Every hit along an orbit now uses a single state.
+Mark each time by the visited neighborhood or the trimmed component.
+Only finitely many infinite names occur. Indeed on phases with no
+late hit the marks stabilize after a uniform time by the displayed
+bound and positive separation of the finitely many compact trimmed
+components. With \(B\) such names, one bin of width \(r\) at the
+possible hit gives a cover by \(3B/r\) sets of diameter at most \(r\)
+once the gaps are compressed as above. Choose \(r<1/s\) with
+\(3B\le r^{-1/s}\) before compressing. The same open dense
+construction gives lower box dimension one.
+
+On a circle core, average the images of any nonatomic full-support
+probability under \(F\) and take a weak limit of the Ces\`aro means.
+Isometry preserves the uniform positive lower masses of balls of
+fixed radius and the vanishing upper masses as the radius decreases.
+These pass to the limit using smaller closed and larger open balls.
+The invariant measure therefore gives an arc length coordinate in
+which \(F\) is a rotation or reflection. Only irrational rotations
+remain. Every core orbit enters the relative interior of \(J\) in
+\(X\), since the boundary is finite. Finitely many preimages of that
+interior cover \(J\), so a neighborhood enters \(J\) by a common
+time and \(T^{N_*}X\subset J\) for some \(N_*\).
+
+Use the invariant arc lengths on \(J\), subdivide at its boundary
+and vary coordinates only on exterior edges. Record the exterior
+marks up to first entry and the entry time, treating boundary
+vertices separately. Their count is bounded in terms of the cuts
+and \(N_*\) before choosing \(r\). Shrink neighborhoods for horizon
+\(N_*+1\) so each \(T^jU_c\cap J\), \(0\le j\le N_*\), has
+intrinsic circle diameter at most \(r\). Bin the first exterior hit
+if present, otherwise the entry coordinate. In the former case the
+entry states are already within \(r\), and the subsequent intrinsic
+distances stay fixed. After compression this again gives a bound
+\(C/r\) with \(C\) fixed before \(r\). The preceding Baire argument
+finishes the proof.
+\end{proof}
+
+\subsection{Recovering factor entropies without the coordinates}
+
+\begin{theorem}[Products of graph maps]\label{metrics:graphproduct}
+Let \(T=\prod_{i=1}^m T_i\) on a product of nondegenerate finite
+connected graphs with finite entropies \(h_i\). Over \emph{all}
+compatible metrics,
+\[
+ Q_T(\alpha):=\alpha\min_{\operatorname{Lip}_d T\le e^\alpha}
+               \dim_H(X,d)=\sum_{i=1}^m\max\{\alpha,h_i\}.
+\]
+Thus \(Q'_{T,+}(\alpha)=\#\{i:h_i\le\alpha\}\), and the curve
+determines the multiset of factor entropies, including zeros.
+\end{theorem}
+\begin{proof}
+Choose the positive-cap coordinates in the product of the coordinate
+spaces. At each stage fix all cuts and counting constants, then a
+single large \(N\), then all neighborhoods. The open dense argument
+still applies. Multiplying the covers at this common horizon gives
+the upper bound in the maximum metric. Separate lower box estimates
+would not suffice.
+
+For the lower bound keep any subset \(S\) of factors and put
+\(r=m-|S|\). In each omitted factor choose a closed subarc and
+extend its coordinate minus \(1/2\) continuously to the graph.
+These \(r\) tests at time zero force a meeting above every point
+of the retained product under all sufficiently small perturbations,
+by the cube argument in Example~\ref{metrics:cone}. The zero set
+projects onto the retained product. Uniform continuity of projection
+transports Bowen covers, so \(H_r\ge\sum_{i\in S}h_i\) by the
+entropy product rule \cite{foreWalters}. Maximizing
+\(\alpha r+\sum_{i\in S}h_i\) in \eqref{metrics:cap} gives the
+formula. A conjugacy transports the admissible metrics and hence
+the curve, without preserving the displayed coordinates.
+\end{proof}
+
+There is a second way to read this curve. Order the entropies as
+\(h_1\ge\cdots\ge h_m\). For \(0\le r\le m\) and any continuous
+factor \(\pi:(X,T)\to(Y,S)\), put
+\(Y_r=\{y:\dim\pi^{-1}(y)\ge r\}\). Then
+\[
+ \max_\pi h_B(S,Y_r)
+   =\inf_{\alpha>0}\bigl(Q_T(\alpha)-r\alpha\bigr)
+   =\sum_{i=1}^{m-r}h_i .
+\]
+Indeed the countable compact decomposition in the proof of
+Theorem~\ref{metrics:recursion}, applied to \(\pi\), covers \(Y_r\)
+by pieces on each of which the same \(r\) static tests robustly
+force a zero on every fiber. Projecting the zero sets gives
+\(h_B(S,Y_r)\le H_r\) by countable stability, even when \(Y_r\)
+is noninvariant. Now apply \eqref{metrics:cap} and minimize the
+piecewise linear formula, allowing endpoint limits. Projection onto
+the first \(m-r\) coordinates attains the bound on the entire target.
+
+For example on a four-cube the minimum is four once
+\(\alpha\ge\max_i h_i\). The product infimum is
+\(\sum_i h_i\). If every \(h_i>0\), all positive caps with
+\(\alpha\le\min_i h_i\) attain it. With both zero and positive
+entropies no actual positive log Lipschitz constant can attain it.
+If all vanish, attainment again amounts to equicontinuity. In the
+zero-discount construction fix the finitely many counting constants
+before choosing a common \(r\) with their product at most
+\(r^{-1/s}\), then multiply the covers to obtain dimension \(m\).
+This distinction concerns the metric on the product of orbit spaces.
+It does not count independent microscopic jump directions.
+
+\section{Sharpness and the role of the time step}
+
+\begin{example}[A shift and a connected extension]\label{metrics:cone}
+For any compact zero-dimensional system \(D=0\), since each
+continuous test can separately be approximated by a nonvanishing
+function constant on a finite clopen partition. Hence at cap
+\(e^\alpha\) the optimal dimension of the observed binary full
+shift is \(\log 2/\alpha\). Its first-disagreement metric
+\(e^{-\alpha j}\) attains this by the cylinder count and the
+entropy lower bound. A particular forecast on the line can have
+different geometry. The cap calculation allows the metric to be
+chosen.
+
+For \(D\ge1\) and the two-sided full shift \((\Sigma,\sigma)\)
+on \(q\ge2\) symbols, form the cone
+\[
+ F=(\Sigma\times[0,1])/(\Sigma\times\{0\}),\qquad
+ X=F\times[0,1]^{D-1},\qquad
+ T([z,t],y)=([\sigma z,t],y).
+\]
+This is a homeomorphism of a path-connected compactum of dimension
+\(D\). For the upper dimension bound use the countable closed sum
+of the apex times the cube and the regions \(t\ge1/j\). Each such
+region has dimension at most \(D\) by projection to the real
+coordinates with zero-dimensional fibers. The lower bound follows
+from a cube. Entropy is \(h=\log q\) by the factor from the shift
+times a static cube and the invariant region \(t\ge1/2\).
+
+That region is a copy of the shift times the \(D\)-cube. Choose
+the \(D\) cube coordinates minus \(1/2\) there, and extend by
+Tietze. Every sufficiently small perturbation has a common zero
+on each cube by the multidimensional intermediate value theorem.
+Indeed a Brouwer fixed point of the coordinatewise clamping of
+\(v\mapsto v-g(v)\) to the cube lies in the interior by the
+opposite strict signs on the faces, so \(g(v)=0\).
+Projecting the zero set in this region onto \(\Sigma\) gives the
+whole shift, hence zero-set Bowen entropy at least \(h\).
+For this last assertion, a continuous intertwining projection
+takes small orbit-diameter covers to such covers by uniform
+continuity, with slight open enlargements at each length.
+We obtain \(H_D=h\), and the light-map conclusion gives
+\[
+        \min_{\operatorname{Lip}_\rho T\le e^\alpha}
+                 \dim_H(X,\rho)=D+h/\alpha
+                    \qquad(\alpha>0).
+\]
+Both unrestricted infima in Corollary~\ref{metrics:hauslip}
+fail to be attained. The dimension approaches \(D\) at large
+caps and HausLip approaches \(h\) at caps tending to one.
+\end{example}
+
+\begin{example}[A one-dimensional obstruction at zero entropy]
+\label{metrics:fan}
+Take a Cantor set \(C=\{0,1\}^{\mathbb N}\), and let
+\(F=(C\times[0,1])/(C\times\{0\})\) have apex \(o\).
+There is a continuous surjection \(p:C\to F\). Use the odd digits
+to specify a Cantor point and the even digits for the binary
+expansion of a real in \([0,1]\), then take the quotient. Put
+\(H_s([c,t])=[c,st]\). Join copies \(F_i\), \(i\ge1\), at their
+common apex, giving them diameters tending to zero. This can be
+done in disjoint planar angular sectors of radii \(2^{-i}\).
+The resulting space \(X\) is compact and path connected, of
+covering dimension one by the same truncated-product argument
+as for the preceding cone.
+
+Collapse \(F_1\) to \(o\) and for \(i>1\) send
+\[
+           [c,t]\in F_i \longmapsto
+               H_{\min(1,2t)}(p(c))\in F_{i-1}.
+\]
+The formulas agree at the apex and give a continuous surjection,
+since the diameters shrink and each preceding fan is covered.
+Every point reaches \(o\), so \(h=0\) by countable stability on
+the eventually periodic set. Yet over each point of \(F_{i-1}\)
+there is an entire radial interval \(1/2\le t\le1\) in \(F_i\)
+on which the map is constant. Start at any level \(N\), use the
+radius minus \(3/4\) on the successive levels down to \(1\),
+and extend each test to \(X\). Perturbing by less than \(1/8\)
+still forces all \(N\) zeros. First solve on a radial interval
+in \(F_1\), then solve backwards on the interval over each chosen
+point by the intermediate value theorem. Hence \(D=\infty\)
+and every compatible Lipschitz metric has infinite Hausdorff
+dimension.
+
+Keeping only the first \(N\) levels gives \(D=N\).
+The lower bound was just proved. For the upper bound, perturb all
+tests to avoid zero at the apex. At each time perturb any group
+of two or more tests to avoid simultaneous zero everywhere by
+the static dimension-one criterion. A surviving meeting can
+therefore use at most one test at each of at most \(N\) times.
+At stride \(l\ge1\) the same upper bound is \(\lceil N/l\rceil\).
+It is attained by sampling levels \(1,1+l,1+2l,\ldots\) in
+descending order, because intervening maps are surjective onto
+their preceding levels and the first step from a higher level
+still supplies the whole radial interval over each chosen lift.
+\end{example}
+
+In general \(D(T^l)\le D(T)\le lD(T^l)\). A list for \(T^l\)
+uses multiples of \(l\) for \(T\). Conversely split any forced
+list into residue classes modulo \(l\). Each sublist remains
+forced, and subtracting its residue from the times and advancing
+the starting point by that residue gives a list for \(T^l\).
+Together with the entropy power rule this proves
+\[
+        \operatorname{HausLip}(X,T^l)
+             =l\,\operatorname{HausLip}(X,T).
+\]
+The dimension effect already occurs with no recurrent complexity.
+For zero entropy and finite \(D\), the dimension infimum is
+attained, whereas the HausLip infimum can fail to be attained.
+For example \(x\mapsto x^2\) on \([0,1]\) has zero entropy by
+recurrence on the two fixed endpoints and \(D=1\) by injectivity.
+A zero-cost metric would have to be nonexpanding, which implies
+equicontinuity of all iterates. This fails at \(1\) independently
+of the compatible metric by compactness.
+
+\begin{proposition}[All finite profiles]\label{metrics:profiles}
+Every finite sequence \(h_0\ge h_1\ge\cdots\ge h_D\ge0\) occurs
+as \(H_0,\ldots,H_D\) with \(H_{D+1}=-\infty\).
+\end{proposition}
+\begin{proof}
+For any finite \(b\ge0\) build a zero-dimensional homeomorphism
+of entropy \(b\). For each \(l\ge1\) take \(l\) phases of a
+two-sided full shift on \(\lfloor e^{lb}\rfloor\) symbols, cycling
+through the phases and applying the shift once on wraparound.
+The entropy is \(l^{-1}\log\lfloor e^{lb}\rfloor\) by the power
+rule. Compactify the countable disjoint union by one fixed point
+at infinity. The map and inverse are continuous there, and entropy
+is the supremum \(b\) by countable stability. Denote a system so
+obtained for \(h_i\) by \(Y_i\).
+
+Take the finite disjoint union of \(Y_i\times[0,1]^i\), with
+identity on each cube. This is a homeomorphism. For order \(k\),
+deleting all components with \(i\ge k\) leaves dimension below
+\(k\), since the compact zero-dimensional factor does not raise
+the dimension of a cube. This bounds \(H_k\) above by \(h_k\)
+via the light-map formula, and gives emptiness for \(k>D\).
+On component \(k\) the perturbed cube-coordinate tests project
+their zero set onto \(Y_k\) as in Example~\ref{metrics:cone},
+giving the matching lower bound. Order zero follows by entropy
+of the union.
+\end{proof}
+
+Thus even the complete curve of optimal dimensions need not
+identify all the coefficients. For \(h>0\) both \((h,0,0)\)
+and \((h,h/2,0)\) give \(\max(h,2\alpha)\) in
+\eqref{metrics:cap}. The profile concerns the metric complexity of
+an orbit space. A positive-spacing Markov placement also constrains
+which transitions are available at a site. Its Euclidean dimension
+therefore requires the separate jump and word conditions of the
+realization theorems.

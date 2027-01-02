@@ -1,0 +1,406 @@
+\chapter{Recovering a manifold from a binary record}\label{ch:readout}
+
+The cosine experiment in Chapter~\ref{ch:histories} gives the same
+binary record on a circle and on a square four-torus. Even perfect
+recovery of every past from its forecast leaves three coordinates
+invisible. Can changing just the sensor reveal the whole torus?
+It can. For a suitable sensor, even a short open arc of the
+distribution graph determines the least smooth realization.
+The graph itself always has Hausdorff dimension one.
+
+Let \(K=e^{-L}\) be a positive-time heat step on a closed connected
+Riemannian manifold \(M\), with probability volume. We use the
+metric \(g/\tau\) for a tick of duration \(\tau>0\), so \(L\) is
+the nonnegative Laplacian in these units. At each tick draw a bit
+with likelihoods \(p_1=p,\ p_0=1-p\), conditionally independently
+given the stationary path, where \(0<p<1\) is smooth and nonconstant.
+Write \(P(w)\) for a word probability. If \(p\) is in the observed
+linear span including constants, expansion gives every \(P(w)\)
+from the original words, as in \eqref{histories:experiment}. A direct
+coin experiment on the sites additionally needs valid likelihoods
+there.
+
+\section{A law in any open arc}
+
+Write a one-sided record \(z\) as \(x(z)=\sum_{j\ge1}2^{-j}z_j\),
+with distribution \(\mu\) on the unit interval. Put
+\[
+ F_\mu(x)=\mu[0,x],\qquad G_\mu=\{(x,F_\mu(x)):0\le x\le1\}.
+\]
+With coordinates, a dyadic increment of \(F_\mu\) gives \(P(w)\)
+immediately. The following statement permits both coordinate axes
+and the positions of the endpoints to be forgotten.
+
+\begin{theorem}[Reconstruction from a plane arc]\label{readout:arc}
+For two such experiments, a \(C^1\) diffeomorphism of plane
+neighborhoods carries some nonempty open subarc of \(G_\mu\) onto
+an open subarc of \(G_\nu\) if and only if all word probabilities
+agree up to a simultaneous exchange of the bits.
+\end{theorem}
+
+The original graph argument uses Hochman's derivative rigidity for
+ergodic measures of intermediate dimension
+\cite[Theorem~1.1]{arcHochman}. We give the direct argument for
+heat laws, combining the arc and rescaling proofs in
+\cite[Chs.~19--21, G, GL and GM1]{dcetJ}.
+
+\begin{proof}
+\emph{Properties of the law.}
+Set \(S=K^{1/2}\), \(B_i=S M_{p_i}S\). The kernel of each \(B_i\)
+lies between common constants \(0<l<U\), and
+\[
+ P(i_1\cdots i_j)=\langle1,B_{i_j}\cdots B_{i_1}1\rangle.
+\]
+The law is mixing under doubling \(D(x)=2x\bmod1\), since
+\(K^k\) tends to projection onto constants. It is nonatomic with
+full support by the strict bounds on the likelihoods. It differs
+from fair independent bits since the lag-one covariance is
+\(\|S(p-\int p)\|_2^2>0\). Thus \(\mu\) and length are mutually
+singular, being distinct ergodic probabilities for \(D\).
+
+Let \(b_w\) prepend the bits \(w\) and \(g_w(z)\) be their
+conditional probability given the remaining tail \(z\). The
+one-letter functions \(g_i\) are positive and continuous with
+exponentially decreasing variations. Indeed, for positive \(u,v\)
+the ratios \(B_i u/B_i v\) average \(u/v\) against probabilities
+all dominating \((l/U)v\,dm/\int v\,dm\), where \(m\) is volume.
+The ratio of maximum to minimum minus one is multiplied by at
+most \(1-l/U\), and is uniformly bounded after one step.
+Apply this to the common initial block of two tails, multiplying
+from the far end and normalizing. The limiting conditional ratios
+therefore converge uniformly. The chain rule for \(g_w\) now bounds
+the oscillation of \(\log g_w\) by the sum of the one-letter
+variations, independently of \(w\). Consequently, for every Borel
+set \(A\), ignoring the null dyadic ambiguities,
+\begin{equation}\label{readout:prefix}
+ \mu(b_w A)=\int_A g_w\,d\mu\asymp P(w)\mu(A).
+\end{equation}
+
+The law has infinite memory. Indeed, the matrix pairing past and
+future words across a blank has infinite rank. Its Gram vectors
+span the reached space densely by Lemma~\ref{words:strict}, and
+that space contains all powers of the nonconstant continuous \(p\).
+If the first bit given its tail depended on a fixed number of
+digits, conditioning on that block would factor the matrix through
+a finite space.
+
+\emph{There is no nonzero rotation symmetry.}
+Set \(b=\max_i\|B_i\|\). Each compact positive operator \(B_i\)
+has a simple top eigenline with a strictly positive eigenfunction.
+Taking absolute values strictly improves the quadratic form on
+sign-changing functions, and the kernel makes the resulting
+eigenfunction strictly positive. A common top line would also be
+the positive eigenline of \(K=B_0+B_1\), hence constant, forcing
+\(p\) constant by injectivity of \(S\). Thus
+\(\theta=\|B_0B_1\|/b^2<1\) by compact norm attainment. A constant
+run of the maximizing digit has probability at least \(c b^j\)
+at length \(j\), by projection onto its top eigenline. A word
+with \(k\) changes of digit has probability at most
+\(b^j\theta^{k/2}\), by pairing disjoint switches.
+
+The constant run's cell abuts zero on the circle. At a fixed nondyadic
+point an interval of the same length \(2^{-j}\) abutting it has
+mass \(o(b^j)\). Its two possible cells share arbitrarily long
+prefixes with the point, hence exhibit unboundedly many changes.
+A rotation symmetry must therefore be dyadic. Any nonzero one
+would generate the half-turn, making the first bit fair given its
+tail, contrary to the covariance.
+
+\emph{A comparison on the line.}
+Suppose an increasing bi-Lipschitz map \(u\) between open intervals
+takes \(\mu\) to a measure comparable to \(\nu\) there. At every
+interior point of differentiability its slope \(a\) belongs to
+\(2^{\mathbb Z}\), and \(\mu=\nu\). To see this, rescale the
+depth-\(j\) cells of the point and its image to unit intervals.
+Along a subsequence the fractional positions converge, so the
+rescaled maps converge uniformly on the source cell to
+\(A(x)=ax+c\). Choose a fixed subinterval whose limiting image
+lies strictly inside one unit cell, adjusting \(c\) by an integer.
+By \eqref{readout:prefix} the masses of the original source and
+target cells used here are comparable, as is seen by testing this
+whole subinterval. Testing its subintervals and passing to the
+limit by nonatomicity gives local comparability under \(A\).
+
+Any translation by \(s\) taking a positive restriction of either
+law to a measure absolutely continuous with respect to that same
+law has dyadic offset. Indeed, doubling both normalized measures
+\(j\) times makes them converge weakly to that law by mixing.
+Every limit of \(2^js\bmod1\) is a rotation symmetry, hence zero.
+A small nonzero distance from zero doubles until it leaves a
+fixed small neighborhood, proving the assertion. Small dyadic
+translations preserve the local measure class by prefix exchange.
+Conjugating by \(A\) and by its inverse shows that \(a\) and
+\(1/a\) are dyadic rationals, so \(a=2^k\). Applying \(D^{j+k}\)
+on the source and \(D^j\) on the target now makes every limit of
+\(2^jc\bmod1\) translate \(\mu\) to \(\nu\). This limit is unique
+by absence of symmetries, hence fixed by doubling and equal to
+zero. This proves the comparison.
+
+\emph{Recovering the axes.}
+After a half-turn of the target if necessary, the correspondence
+preserves order along the graph. Its coordinate increments are
+the two columns of the differential integrated respectively
+against \(dx,dF_\mu\). This chain rule follows by summing the
+first-order remainders along a curve of bounded variation.
+The two output increments are again positive and mutually singular.
+Hence each column is nonnegative with one entry zero, first almost
+everywhere for its own input measure and then everywhere by
+continuity and full support. Invertibility and connectedness force
+one choice throughout. Integrating along the graph gives, locally,
+either
+\[
+ F_\nu(u(x))=v(F_\mu(x))
+ \quad\text{or}\quad F_\nu(u(F_\mu(x)))=v(x)
+\]
+for increasing \(C^1\) interval diffeomorphisms. The first gives
+the comparison just proved on a smaller interval.
+
+In the second case choose a closed dyadic cell inside the arc and
+put \(H=u\circ F_\mu\circ b_w\). Then \(H_*dx\asymp\nu\) on its
+image. Thus \(C_i=H b_i H^{-1}\) preserves the local measure class
+with bounded density in both directions. It is bi-Lipschitz by
+\eqref{readout:prefix} and the bounds on \(u'\). At every nondyadic
+\(x=x(z)\), taking ratios of increments in \eqref{readout:prefix}
+gives
+\[
+ C_i'(H(x))=g_i(z)\frac{V(iz)}{V(z)},\qquad
+ V(z)=u'(F_\mu(b_w x(z)))g_w(z).
+\]
+By the line comparison the derivative is a power of two. The
+right side is positive continuous on the symbolic space, so it
+has this property everywhere and depends on a fixed finite prefix.
+Call it \(a_i(z)\). Normalization gives \(W=1/V\) the recursion
+\(W(z)=\sum_i a_i(z)W(iz)\). For two tails sharing the determining
+prefix, iteration gives identical positive weights. The ratio of
+the two sums tends to one since corresponding arguments of \(W\)
+share increasingly long prefixes. Thus \(W\), and hence \(g_i\),
+has finite memory, a contradiction. Finally identical laws give
+identical graphs, and complementation gives the half-turn.
+\end{proof}
+
+There is a sharp loss if arbitrary ambient bi-Lipschitz changes are
+allowed. In coordinates \(s=x+y,\ t=y-x\), every graph above is
+\(t=f(s)\) with \(f\) 1-Lipschitz by monotonicity. Extend \(f\)
+constantly beyond the endpoints. The shear
+\((s,t)\mapsto(s,t-f(s))\) straightens the whole graph. This also
+proves the dimension-one assertion.
+
+\section{From the law to the least smooth realization}
+
+Write \(h_0=p,\ h_{j+1}=\Gamma(p,h_j)\), with \(\Gamma\) in
+sampling units. Say the sensor separates if this list distinguishes
+points. This property survives any nonconstant affine change of
+sensor. In particular the ambiguity of bit names is harmless.
+
+\begin{theorem}[One separating sensor]\label{readout:quotient}
+Suppose \(p\) separates on \(M\). A second smooth heat experiment
+on \(Y\) has an equivalent open arc precisely when, after a possible
+bit exchange, its sensor is \(p\circ\pi\) for a Riemannian
+submersion \(\pi:Y\to M\) with minimal fibers. Both metrics are
+in sampling units. For fixed bit names the submersion is unique.
+If both sensors separate it is an isometry.
+
+On each fixed closed connected \(d\)-manifold, \(d\ge1\), almost
+every centered direction in every sufficiently high complete
+Laplace band separates already through \(h_{2d}\), after scaling
+and translating into \((0,1)\).
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{readout:arc} and
+Corollary~\ref{geometry:separate}. More explicitly, the multipliers
+of the \(h_j\) are recovered by \eqref{words:double}. Their joint
+law on the unit gives their compact joint image by full support.
+Writing \(H_M=(h_j)\) and similarly on \(Y\), the only possible
+map is \(H_M^{-1}H_Y\). Smoothness follows from the heat
+intertwining on smooth vectors, as in Lemma~\ref{geometry:submersion}.
+
+Here is the dimension count behind genericity
+\cite[Ch.~22, I1--I2]{dcetJ}. A sufficiently high complete band
+including constants interpolates the \(2d\)-jets at every pair
+of distinct points independently. For fixed pairs this follows
+by smooth spectral approximation. For uniformity as the points
+coalesce, take the joining direction as the first coordinate
+in a chart. For each transverse derivative of order \(a\le2d\)
+replace the two lists of longitudinal derivatives through \(2d-a\)
+by Hermite divided differences. At coincidence they tend to
+the longitudinal derivatives through \(2(2d-a)+1\) divided by
+factorials. These are independent across transverse multi-indices,
+so compactness of base points and frames gives a single cutoff.
+
+At a noncritical point the list begins with \(p,|\nabla p|^2\).
+For \(j\ge2\) its new highest derivative is
+\(2\nabla^jp(\nabla p,\ldots,\nabla p)\). Thus equality of the
+lists imposes \(2d+1\) independent equations on sensor coefficients
+when at least one point is noncritical. At two critical points use
+instead \(dp(x)=dp(y)=0,\ p(x)=p(y)\). Centering leaves every
+difference unchanged. In either case projection off the \(2d\)
+point variables gives a Lebesgue null set, by covering the zero
+manifold by countably many charts. Homogeneity gives the same
+conclusion for surface measure on directions.
+\end{proof}
+
+In dimension four the nine functions \(h_0,\ldots,h_8\) suffice.
+The recovered four is a least smooth dimension. Products with
+unseen factors give every larger integer. A discrete placement
+dimension still requires the locality tests of
+Chapter~\ref{ch:placement}.
+
+\section{The price of shortening the record}
+
+Write \(s_q(m)\) for the probability of \(q\) ones with successive
+gaps \(m,m^2,\ldots,m^{q-1}\), and put
+\[
+ W_2=\overline{\operatorname{span}}\{1,K^a p,K^a M_p K^c p:
+                                      a,c\ge1\}.
+\]
+\begin{proposition}[Five or six readings]\label{readout:five}
+Assume separation and \(W_2=L^2(M)\). Agreement of \(s_5(m)\)
+on any unbounded set of positive integers implies a marked isometry
+when both sources satisfy these hypotheses. Agreement of \(s_6(m)\)
+on such a set against any smooth heat competitor gives the
+submersion of Theorem~\ref{readout:quotient} with the given bit
+names. The two hypotheses hold for a residual set of smooth
+sensors, simultaneously in any prescribed countable collection
+of smooth finite-dimensional metric families on a fixed manifold.
+\end{proposition}
+
+\begin{proof}
+We use the spectral block argument for residuality in
+\cite[Ch.~23, J2]{dcetJ}. For the identification argument expand
+the difference in the two discrete heat spectra as
+\(\sum_E a_E\exp(-\sum_{j=1}^{q-1}m^j E_j)\).
+It converges absolutely at \(m=1\) by trace class. The first
+nonzero coefficient in lexicographic order starting at the last
+index would fix the eventual sign. Indeed, at the last differing
+index \(j\) the energy increase is bounded below by a fixed
+positive gap, whereas possible savings at earlier indices are
+\(O(m^{j-1})\). Subtracting the exponent at \(m=1\) before this
+estimate bounds the entire relative tail by \(O(e^{-cm})\).
+Thus all coefficients agree, giving arbitrary positive gaps,
+and mixing off the last letter successively gives lower orders.
+The mean itself is the positive \(q\)-th root of the fully mixed
+value.
+
+Four readings give the Gram matrix of \(W_2\) by reversing one
+half at a blank. The matching isometry \(U\) into the competitor
+intertwines heat by increasing the first gap. A fifth central
+reading gives \(U^*M_{p'}U=M_p\), sufficient when both spans are
+full. Otherwise write \(D=M_{p'}U-UM_p\). Its range is orthogonal
+to the reducing image of \(U\). Two central readings one tick
+apart give \(D^*K'D=0\), hence \(D=0\) by positivity and
+injectivity of heat. All words follow, and
+Corollary~\ref{geometry:separate} applies. For the full spectral
+argument see \cite[Ch.~23, J and J3]{dcetJ}.
+\end{proof}
+
+\begin{example}[A phase invisible at any prescribed order]\label{readout:phase}
+On the square \(2\pi\)-torus take a large complete band of radius
+\(B\), a centered member \(f\), and
+\[
+ f_\phi=f+c\cos(Nx_1+\phi),\qquad
+ N>\max\{JB,B,2\},\quad c>0,\quad \phi=0,\pi/2.
+\]
+Choose integer \(N\). Almost every \(f\) makes all three sensors
+separating by the same jet argument, since the high term is fixed.
+Use a common affine change into \((0,1)\). In every moment through
+order \(J\) the high frequencies must balance, since the low
+frequencies cannot cancel even one excess \(Ne_1\). Heat preserves
+frequency, so every phase cancels at every gap. Yet a marked
+isometry would preserve the common low projection and therefore
+all its separating functions, forcing the identity. Thus the
+full laws differ \cite[Ch.~23, J5]{dcetJ}. Indeed, every fixed
+depth of a finite Fourier sensor reaches only finitely many
+frequencies. The generic smooth conclusion above and the generic
+finite-band conclusion concern different data.
+\end{example}
+
+\section{A Cantor set with no marked dynamics}
+
+There is another way to forget the coordinates. For chronological
+finite pasts define an angle by
+\[
+ \cos d(u,v)=\frac{P(u\,\operatorname{rev}v)}
+ {\sqrt{P(u\,\operatorname{rev}u)P(v\,\operatorname{rev}v)}}.
+\]
+Take limits over growing suffixes of infinite pasts and identify
+points at zero distance. Keep only this compact metric space \(X\).
+
+\begin{theorem}[A binary metric invariant]\label{readout:angular}
+On every closed connected positive-dimensional manifold at every
+fixed positive tick one can choose a balanced finite-band binary
+experiment, up to isometry, for which \(X\) is a Cantor set of
+positive finite Hausdorff dimension. Within this construction
+its isometry class determines deletion, the stationary law up
+to bit exchange and the manifold in sampling units. Isometric
+manifolds in those units give isometric sets.
+\end{theorem}
+
+\begin{proof}
+We give the reconstruction and describe the choice, using the
+quantitative separation estimates in \cite[Ch.~27, AC and AB]{dcetJ}.
+For a word \(u\) take the vector \(B_{u_j}\cdots B_{u_1}1\)
+normalized to unit length. The angle formula gives its Gram
+kernel by self-adjointness. The contraction in the proof of
+Theorem~\ref{readout:arc} gives uniform convergence on pasts.
+The two images are \(Y_i=F_{B_i}X\), where \(F_Ax=Ax/\|Ax\|\).
+The span of \(X\) is dense in the reached space. Its closure
+reduces \(K=\sum B_i\), contains \(1\) by applying \(K^n\) to a
+positive vector, and reduces \(S\). Canceling \(S\) on its dense
+range and using injectivity on the orthogonal complement gives
+invariance under \(M_{p_i}\).
+
+Choose the experiment so the diameter of either image is less
+than the distance between them. Joining pairs below a variable
+threshold gives a unique partition into two chain components
+whenever exactly two occur, by nesting. Thus \(X\) gives the
+pieces. It also gives their parametrizations. Indeed \(\cos d\)
+realizes \(X\) on a Hilbert sphere up to orthogonal equivalence.
+If two positive definite self-adjoint operators \(A,B\) have the
+same projective image of \(X\), with \(\langle Ax,y\rangle>0\)
+on \(X\times X\), put \(h=F_A^{-1}F_B\) and
+\(R(x)=\langle Bx,x\rangle/\langle Ax,x\rangle\).
+Writing \(Bx=sAy\) for \(y=hx\), Cauchy--Schwarz gives
+\[
+ \frac{R(y)}{R(x)}
+ \ge\frac{\langle Ax,x\rangle\langle Ay,y\rangle}
+          {\langle Ax,y\rangle^2}>1\qquad(y\ne x).
+\]
+A moving orbit would accumulate in forward and backward time at
+fixed points with distinct values of \(R\). Such points are
+orthogonal for the \(A\)-form by self-adjointness, impossible.
+Thus \(h\) is the identity and \(R\) constant by the same pairing
+argument. Density gives \(B=cA\). This recovers both branch maps
+and their common inverse operation on the disjoint pieces, deletion.
+
+For representatives \(D_0,D_1\) of the two recovered rays, minimize
+\(\|e^zD_0+e^{-z}D_1\|\) over real \(z\). The norm is coercive
+and strictly convex by testing a maximizing unit vector at an
+interior point. The true scales, shifted by a common factor to
+have product one, minimize it. Indeed the Rayleigh quotient at
+\(1\) is minimized there by equal marginals and equals the norm
+there. Dividing the two terms by the minimum restores \(B_0,B_1\).
+Their sum has the unit as its simple top eigenvector, which
+recovers every \(P(w)\). See \cite[Chs.~25--26, M and AS]{dcetJ}.
+
+For existence choose a sufficiently high complete embedding band
+with the jet property above. Take a centered unit vector \(w\)
+near a highest-energy mode so \(\sum_{j\ge1}\|K^jw\|_2<1/100\).
+Use \(p_{0,1}=(1\pm\epsilon S^{-1}w)/2\), with the inverse only
+on this finite band. Almost every such \(w\) separates after
+this invertible rescaling. On rays written as \(1+\epsilon u\)
+with \(u\perp1\), the update is \(Ku\pm w+O(\epsilon)\) uniformly
+on the radius-two ball. The tail bound and sufficiently small
+fixed \(\epsilon>0\) separate the newest signs. The spectral gap
+below the band gives the two exponential distance bounds for
+common prefixes in \cite[Ch.~27, (AC7)--(AC12)]{dcetJ}, proving
+the dimension assertion. The same chapter, sections 4--5, selects
+an eigenframe up to isometry by successive minimization of joint
+moments of coordinates and gradient pairings, then a separating
+direction in a compact subset of the allowed cap. This makes the
+assignment invariant. Theorem~\ref{readout:quotient} finishes the
+inverse.
+\end{proof}
+
+Deletion has entropy \(\log 2\) on both the circle and four-torus
+codes. The distances distinguish their sources.

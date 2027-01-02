@@ -1,0 +1,4 @@
+work/dcet2, circuits_upper sections 1-6 and placement PF. The quadratic specialization uses the fiber placement argument with four fixed displacement coordinates.
+work/dimensions_20261227, kernel_anytime sections 1-5 and kernel_lattice section 3. Equal replication of the collar and the real triple perturbation avoid a separate cluster probability.
+work/equivalence_20261227b, compact_tracks sections 2-3 and compact_reservoirs sections 1-6. The local Hermitian completion retains the complete first cutoff at any prescribed tick.
+work/dcet22, route_frozen RFQ sections 2-5 and critical_review_frozen KRF sections 1-3, using route_mesh RM sections 2-3, route_long RL sections 2-7 and placement_fibers EF sections 1-2. The two-stage Fourier construction attains every Lorentz index above one on a single full fifteen-dimensional lattice. The joint endpoint obstruction is proved in the chapter on words.
