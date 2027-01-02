@@ -1,0 +1,51 @@
+\documentclass[12pt,oneside,a4paper]{book}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{adjustbox,booktabs,array,longtable,calc,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={DCET. Rigidity and recovery at fixed scale},pdfauthor={Fixed-scale mathematics project},bookmarksdepth=-1]{hyperref}
+\usepackage{bookmark}
+\usepackage{fix-cm}
+\newcounter{none}
+\usepackage{xurl}
+\newcommand{\partlabel}{Research notes}
+\newcommand{\bookpage}{\fancyhf{}\fancyhead[L]{\sffamily\small\color{accent}DCET / Fractals and chaos}\fancyhead[R]{\sffamily\small\color{ink}Research synthesis}\fancyfoot[L]{\sffamily\footnotesize\color{ink}\partlabel}\fancyfoot[R]{\sffamily\small\color{accent}\thepage}}
+\pagestyle{fancy}\bookpage
+\fancypagestyle{plain}{\bookpage}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .1em minus .09em}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlist{nosep,leftmargin=1.9em}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{3em}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\LARGE}{\sffamily\color{accent}\normalsize CHAPTER \thechapter}{.35em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{.6em}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{\raggedright}
+\titlespacing*{\section}{0pt}{.98em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.8em}{.16em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\linespread{1.045}\selectfont
+\raggedbottom
+\newcommand{\ResearchDisplay}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{.1em}\noindent%
+\if\relax\detokenize{#1}\relax
+\makebox[\linewidth][c]{\adjustbox{max width=.994\linewidth}{\(\displaystyle #2\)}}%
+\else\makebox[.882\linewidth][c]{\adjustbox{max width=.875\linewidth}{\(\displaystyle #2\)}}\hfill\makebox[.116\linewidth][r]{\footnotesize(#1)}%
+\fi\par\endgroup}
+\makeatletter
+\renewcommand{\numberline}[1]{\hb@xt@3.15em{#1\hfil}}
+\makeatother
+
+\newcommand{\leaf}[3]{\clearpage\bookmark[page=\thepage,level=0]{#2}\renewcommand{\partlabel}{#1}\thispagestyle{plain}{\sffamily\color{accent}\bfseries\small #1\par}\vspace{3pt}{\sffamily\color{ink}\bfseries\fontsize{23}{26}\selectfont\raggedright #3\par}\vspace{7pt}}
+\newcommand{\guide}[1]{\vfill\noindent\textcolor{accent}{\rule{\linewidth}{.4pt}}\par{\footnotesize\color{ink}#1\par}}
+\newcommand{\chap}[1]{\csname pg#1\endcsname}
+\newcommand{\notes}[1]{\textcolor{accent}{\bfseries #1}}
+\input{chapterrefs}
+\begin{document}

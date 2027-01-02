@@ -21,6 +21,8 @@
 
 [阅读指南](dcet3-revised/README.md) · [数学索引](dcet3-revised/INDEX.md) · [参考文献](dcet3-revised/BIBLIOGRAPHY.md) · [PDF 和 LaTeX 源码](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/v3.0-revised-supplement)
 
+**[D、N 增补卷集](SUPPLEMENTS.md)**　两卷共 324 章、3,181 页证明，另附两篇综合稿和 3.0 各章对应的原始证明入口。
+
 ## 分形、预测与离散维数 · 2026 年 12 月 31 日
 
 **[5 页综合短稿](dcet-fractals-chaos/synthesis.pdf)** · [187 页证明集](dcet-fractals-chaos/proofs.pdf) · [51 章索引](dcet-fractals-chaos/README.md) · [下载本期合集](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/fractals-2026-12-31)
@@ -72,4 +74,4 @@ $$
 | 只能看到部分几何时，哪一维数起作用？ | [有效秩](dcet22/post_transverse.md) · [不可见纤维](dcet22/post_visible.md) |
 | 当谱重数无界时还能得到什么？ | [谱分组判据](dcet22/lead_packets.md) · [树分解](dcet22_delta/packet.md) |
 
-本项目使用 AI 辅助研究、推导、代码编写和交叉检查。全库 [1,002 章](chapters.tsv)包含不同版本的证明、内部审读、例子和未完成方向。章节数不代表独立定理数。成果尚未经外部同行评审，未作首创权认定。
+本项目使用 AI 辅助研究、推导、代码编写和交叉检查。全库 [1,326 章](chapters.tsv)包含不同版本的证明、内部审读、例子和未完成方向。章节数不代表独立定理数。成果尚未经外部同行评审，未作首创权认定。

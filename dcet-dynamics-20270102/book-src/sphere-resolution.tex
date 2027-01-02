@@ -1,0 +1,397 @@
+\chapter{The six-sphere under a full-rank complete band}\label{ch:sphere-resolution}
+
+Use the hypotheses on the total \(S^{2m}\) and its \textbf{standard} isometric \(m\)-torus in \textit{HS}. We take \(m=3\) unless otherwise indicated. The metric and the expression algebra satisfy the analytic, finite isometry quotient, full differential rank somewhere, finite spectral and finite geodesic signal assumptions there. A fixed positive spacing is allowed throughout. All deformations and scalings in this note are mathematical tests on the already obtained identities.
+
+Let \(H\) denote half the total squared speed in cotangent variables, \(\eta\) the three momenta of the standard torus, and \(S\) the signed reflected three-sphere with kinetic Hamiltonian \(H_S\). The letter \(s\) for phase rank refers to the reflected geodesic experiment. Additional angular variables upstairs will be indicated separately.
+
+\textbf{Six-sphere theorem.} Under these assumptions the original metric on \(S^6\) is round up to scale and torus-equivariant diffeomorphism. In particular no nonperiodic reflected case occurs.
+
+\textbf{Proof and reading order.} If the reflected motion has a common unit period, \textit{HS} applies directly. Otherwise use its invariant-expression reduction in \textit{NM §1}. The rank-one possibility is periodic by \textit{CV §4}, and the isotropic phase torus has dimension at most three. The remainder is exhausted by the following cases.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At \(s=3\), \hyperref[ch:spheres]{SD, ST, SV, SR3, SO, SE3} give three positive rotational sections and the full signed permutation group. \hyperref[ch:review-spheres]{XI, XC, XK and XL} force distinct axial lengths, a common conormal label, a second metric on the opposite mirror and four possible Euclidean frames. \hyperref[ch:signed-full]{NA--ND} exclude all four by the normal-momentum polynomials and tangential continuation.
+\item
+  At \(s=2\) with two signs, \hyperref[ch:spheres]{SS} gives a positive periodic square and a single axial rotation. Theorem TS below uses a periodic quadratic lifted to the \textbf{total} sphere, where the original spectral equations can be used to exclude the remaining negative correction.
+\item
+  In the dihedral case, \hyperref[ch:spheres]{SC1} and \hyperref[ch:review-spheres]{XI} show there is a nonperiodic mirror and its corrected rotation has an equatorial vertex. If the longest axis is unique, §§3 and 7 of the crossing analysis give exactly two equal shorter axes and the round metric alignment in all three possible lattice cases. The normal curvature and average test and its use of the two different metrics are recalled in §5 below. Apply \hyperref[ch:signed-full]{NW and NE} to exclude them. For two equal longer axes use \hyperref[ch:review-spheres]{XE and XO} and the ordinary crossing argument of §5 below. The resulting nonzero field at the vertex contradicts \hyperref[ch:spheres]{ST1}. This proves the theorem.
+\end{enumerate}
+
+This statement is conditional on the geometric and analytic hypotheses in HS. For its discrete comparison applications keep the precise high-time-rank or common infinite-time conditions giving those inputs via \textit{SR}. It does not supply that reduction for an arbitrary single sampling step.
+
+\textbf{A sharp placement consequence.} Take the ordinary heat family on a closed smooth six-sphere with its standard isometric three-torus, and a nonconstant complete finite Laplace band whose unital gradient algebra has full differential rank at some point. Compare all stationary mixed words on any prescribed nondegenerate compact interval of positive gaps, with bounded real marks including the unit, common stationary probability, common bounded jumps at fixed positive separation, and the concentration condition \(\log N_\pi(e^{-u})=o(u)\) of \textit{AC2}. Finite-dimensional directed placement exists \textbf{exactly for the round metric up to scale and equivariant diffeomorphism}. Its minimum dimension is six. The reversible minimum in the same class is seven. The positive examples can be made with the stronger cutoff hypotheses.
+
+Indeed \textit{SR §§1,5}, \textit{V} and \textit{AQ} provide the geometric inputs on the simply connected sphere. The six-sphere theorem proves necessity. The directed construction and sharp lower bound are \textit{NH} and AC. For the reversible model use the ordinary sphere harmonic labels along the orthogonal subgroup chain, a multiplicity-free fixed-space example of \textit{the reversible construction}. The lower bound is \textit{C}. No correspondence between measurement sites and sphere points enters these implications.
+
+The additional results below are TR on lifting phase rank by the original torus action, FR and FS on lower-dimensional coordinate faces, and FE on the irreducible rank-four possibility for the standard torus eight-sphere. The eight-sphere analysis gives necessary conditions only.
+
+\section{1. Adjoining the actual torus to the phase experiment}
+
+\textbf{Lemma TA.} For either rank-two reflected case remaining in \hyperref[ch:spheres]{the sphere classification}, a generic small deformation
+
+\ResearchDisplay{}{%
+H'=H+\tfrac12\eta^{\mathsf T}C\eta
+}
+
+by a constant real symmetric matrix gives a full-position-rank finite-signal experiment of phase dimension exactly five. Three action directions are the original linear momenta. On their orthogonal complement of dimension two the action form of \(H'\) is congruent to that of the reflected energy, and the two pairs of local actions are linearly related over a regular open zero-momentum patch. No new spectral hypotheses on \(H'\) are required.
+
+Take a finite torus-stable tuple of original expressions including the measured rank tuple and the invariant expressions used to define the reflected phase data. Include the gradient entries for the new metric. They are sums of the old pairings and constant combinations of products of torus derivatives, which are still original expressions by torus stability. Work in weights for the complex torus representation. On any original weight \(w\) the new geodesic signal is the old one multiplied by
+
+\ResearchDisplay{}{%
+\exp(it w^{\mathsf T}C\eta).
+}
+
+Indeed the added Hamiltonian commutes with \(H\). Full position rank and uniform finite trigonometric term bounds therefore hold. Use the analytic regular action and polynomial center arguments of \textit{AS}, \textit{PA--PB} and \textit{VI}. These arguments need the finite-rank tuple and gradient pairings, including their signal property. One can take the algebra of all original expressions for this purpose.
+
+On a regular patch choose the vector frequency list of the original weight tuple. Use a constant tuple enlarged by the old gradient pairings and separate torus derivatives as necessary before choosing \(C\), so all the finitely many new pairings are expressible from its components by sums and products. Products add characters and do not change the phase space. For generic \(C\), an integral relation among the shifted list must be a relation among the old frequencies with zero total weight. Indeed a nonzero total weight gives a proper affine condition on \(C\), since on a principal patch \(\eta\) takes an open set of values. There are only countably many relations. Frequencies in different weights are separated generically by the same argument. Within one weight keep the distinct original vector frequencies. The regular normalizations obtained by adding gradient products are equivalent on the angle tori, since both their values and their geodesic time derivatives are determined by the resulting trigonometric expansions.
+
+Consequently the new phase space contains the three vectors of weight components for the three base rotations. They are independent by full position rank on a principal patch. Their angular fields agree with the original cotangent torus lifts because they act in the prescribed weights on the position tuple and its first time jet, which are local coordinates on a dense open set. Their momenta are the corresponding linear functions of the actions by the canonical one-form formula. Thus \(\eta\) belongs to the polynomial center. These are exactly the fixed directions of the full ambiguity group, by VI with the full meromorphic coefficient field. Any further fixed direction would supply a central linear momentum. Its Killing field would commute with the torus, hence would be vertical by the one-jet argument of HS §1 at an isolated fixed point.
+
+Write the action space as the rational fixed subspace and its orthogonal complement \(E_0\), of dimension \(r\le3\) by isotropy. The Hessian preserves this decomposition by group invariance. The angular velocity in \(E_0\) is \(S_0 I_0\), with \(S_0\) symmetric and \(\ker S_0\) containing no nonzero rational vector. At \(\eta=0\) the velocity is entirely in this subspace. The original invariant expressions there give the actual reflected signals, by horizontal lifting. In particular their active frequencies occur among the specialized total list, allowing extra roots of multiplicity and silent roots. This follows by the monic recurrence and continuation. The reflected frequencies have rank two on generic states and span two independent functions on the reflected regular cone, since the reflected Hessian is invertible by \textit{VC}. Thus \(r\ge2\).
+
+Suppose \(r=3\), so the perturbed total experiment has full phase rank six. Use the bounded Liouville density of \textit{MO4} on bounded action sets. The moment image in \(E_0\), including its finite translates, of a compact box in the principal zero level of \(\eta\) of positive relative measure has positive three-volume. Otherwise a thickness \(\epsilon\) about this box in the \(\eta\)-coordinates has phase volume comparable to \(\epsilon^3\) but action image of volume \(o(\epsilon^3)\) by continuity, impossible. Take a box lying over a regular reflected patch. One may therefore choose a free label in this image where the restricted \(I_0\) has rank three and \(S_0 I_0\) generates a dense line in the three-torus. Indeed fixed spaces and rational relations on these velocities occupy null sets, and for the rank assertion use Sard on the analytic free charts.
+
+At this state the three nonlinear and three linear angular generators are independent, since the \(I_0\) derivatives are independent on the level of the submersive \(\eta\). Their compact torus acts near this fiber by MO2. The closure of the perturbed geodesic projects, modulo the original torus, to a set containing a three-dimensional immersed patch at the principal state. In fact the three \(E_0\) angles form the closure and their orbit tangent is transverse to the orbit of the three original angles. But the geodesic has \(\eta=0\), so its projection is the reflected geodesic modulo the finite sign reflections. We may choose the initial state in an open patch where these closures have dimension at most two. In the two-sign case every trajectory has this property by \hyperref[ch:spheres]{SS}. In the dihedral case use the free compact-action neighborhood of a regular reflected moment as in MO2. This contradicts the three-dimensional patch.
+
+Thus \(r=2\). On a regular open reflected cone the two independent reflected frequency functions \(\lambda_1,\lambda_2\) are selected from the specialized total list. More explicitly, with a choice of lifts each one is among finitely many fixed linear forms of \(S_0I_0\). The two-dimensional image of \((\lambda_1,\lambda_2)\) forces \(S_0\) to be invertible and selects an independent pair on an open set. To see the open-set assertion, exclude the images of dependent pairs. For each remaining pair solve for \(I_0\) and test equality of its invariant coordinates with the actual continuous orbit map. These finitely many closed tests cover the patch, so one holds on an open subpatch. Since the reflected frequencies are a fixed invertible linear change of the two reflected actions there, the claimed linear identification follows. The energy identity at zero momentum then gives congruence of the two quadratic forms. This proves TA.
+
+\section{2. A periodic quadratic on the total sphere}
+
+\textbf{Theorem TS.} The reflected rank-two case with two signs cannot occur.
+
+By \hyperref[ch:spheres]{SS}, a nonperiodic example of this type gives
+
+\ResearchDisplay{}{%
+2H_S=r^2+\kappa L^2
+}
+
+with \(r\) the cotangent norm of an analytic metric having a common unit period, \(L\) the primitive Killing momentum of the axial circle fixing the two vertices, and \(\kappa\ne0\). The coefficient of the definite component is positive by testing on \(L=0\). The field reverses under precisely the two signs in its rotating tangent plane, denoted 2 and 3, by the Killing one-jet property. The \((2,3)\)-sphere has this intrinsic rotation, with the original vertices as its poles. Indeed the field is tangent there and its half-turn agrees with the two signs by its derivative at the vertex. Its metric for \(r\) is round. For detail, the actual metric on this section satisfies the rotation formula of \textit{NM §4.1} by the rank descent SD and polar interpolation. Subtracting \(\kappa L^2\) retains the same round meridian term with a possibly different constant rotation correction. A nonzero such correction would have nonperiodic generic motion, so that constant must vanish. Thus on the actual section \(\kappa\) itself is the added rotation coefficient. By \hyperref[ch:review-spheres]{XI} a positive one is impossible at a rotation pole. Consequently \(\kappa<0\).
+
+The matrix \(S_0\) in TA is now indefinite with two distinct eigenvalues. Each eigenline is a rational sign line. Indeed it is invariant under the finite rational group and neither line is fixed pointwise. If the two signs coincided, the identity for repeated nonlinear signs used in \textit{RX2} would make both action components locally linear momenta. To recall the argument their squares and product are global quadratic polynomials. The product-square identity forces rank one for either square, since a square-free quadratic dividing a square divides its root and gives proportionality of the two momenta on a patch. The coefficient of proportionality is constant by the original elliptic geodesic equation. A local linear root would give a central Killing momentum by global continuation on the simply connected sphere, hence another fixed direction, impossible. The two sign lines are therefore distinct and rational as their one-dimensional group eigenspaces.
+
+The squares of these two components, with positive constant normalizations, restrict to \(r^2\) and \(L^2\) separately at \(\eta=0\). Indeed TA gives each as \((a r+b L)^2\) on an open patch with a fixed sign of \(L\). The restriction of a torus-invariant quadratic tensor to the signed zero-momentum space is a global analytic quadratic in the signed covectors, invariant under all the signs. This follows directly by the analytic slice division of \textit{HS §1} for invariant cometrics, which is linear in the tensor. Since \(r^2\) has rank three, polynomiality in the covectors forces \(ab=0\), by unique factorization or by squaring the putative cross term. The two independent restrictions match the positive and negative energy coefficients, respectively. Denote these total squares by \(A,B\), in that order. We have an identity on the entire total cotangent bundle
+
+\ResearchDisplay{TS1}{%
+2H=A+\kappa B+\eta^{\mathsf T}D\eta
+}
+
+for a constant symmetric \(D\), absorbing also the auxiliary deformation of TA. All terms commute. The positive roots of \(A,B\) have common periods on their respective positive loci by the regular sign-line formula and analyticity. The fields of \(A/2,B/2\) are complete by conservation of the original energy. The total expression tuple has finite trigonometric signals with a fixed list on the unit level of each square. Indeed each angular speed for that quadratic is proportional to its linear root on regular charts, and pairing both signs gives a global monic recurrence. The same applies to the original gradient pairings and to their pairings for the cometric \(A\), by the action-angle Poisson calculation of \textit{PA}.
+
+At a total pole \(o\), all tangent vectors are zero-momentum vectors for the torus. Their signed projections start at the vertex, where \(L=0\). Thus \(B(o)=0\), and \(A\) is positive definite there by (TS1). In fact \(A\) is positive definite everywhere. One can use \hyperref[ch:flows]{NT2--3}, or just the following elementary argument. The initial position jets of the measured tuple for the \(A/2\)-flow are polynomial in the momentum and bounded on every affine line parallel to the kernel of \(A\), by the bounded list and amplitude estimates. Thus the signals are independent of the kernel addition. If the trajectory meets a regular position of the tests, local injectivity and analyticity make the positions themselves independent of small such additions all along the trajectory. Differentiating also the velocity transports the vertical kernel into the vertical kernel at the other endpoint. Applying this in reverse, trajectories from a point of maximum rank and full test rank stay in the maximum-rank locus. On this locus the cometric is elliptic. The regular connected component through this point is complete by Hopf--Rinow from that one point. Periodicity bounds its diameter, making it open and compact. Hence it is the whole sphere.
+
+By the common prime period theorem used in HS1, normalize the total \(A\)-metric to prime length \(2\pi\), scaling all squared speeds together. Its torus quotient has signed metric \(r\). The \(A\)-meridians from \(o\) are actual \(H\)-meridians, since \(B=0\) on the initial fiber and the nonnegative quadratic has zero differential there. The commuting summands in (TS1) thus leave these motions unchanged. The global polar cylinder, period normalization and meeting at the opposite pole are exactly those of HS §1 applied to the \(A\)-metric. The meridian scale in the \((2,3)\)-sphere is one since those meridians between vertices lift from the pole. We now use these facts to rule out the negative coefficient too.
+
+\subsection{2.1. The total angular correction and the axial normal entries}
+
+At the pole of the \(A\)-metric the tensor \(B\) and its spatial first jet vanish by nonnegativity. In the \(A\)-polar chart \(s,v\), \(v\in S^5\), it is a purely angular tensor independent of \(s\). This is the polar bracket calculation of \textit{VA §4.1}, which uses no mirror hypotheses through this step. In normal Cartesian coordinates \(x=sv\), with covector \(\xi\), the result is exactly homogeneous of degree two in \(x\), since the angular covector is \(s(\xi-v\langle v,\xi\rangle)\). Thus it is polynomial in the direction coordinates, including at the axes, by smoothness at zero. This proves all the rationality needed for the correction in (TS1). In particular no lift of the \textbf{linear} field \(L\) to a Killing field of the total sphere is presumed.
+
+Write \(G_A\) for the total angular cometric of \(A\), and \(G\) for that of \(2H\). By the finite list on \(A=1\), real meridian interpolation from initial velocity at \(o\) gives Laurent polynomial expressions in \(Y=e^{is}\) with polynomial direction coefficients for every required expression and its original gradient pairings. Inversion gives rationality of \(G\), and subtraction in (TS1) gives rationality of \(G_A\). They are even in \(s\) by the simultaneous half-turn, hence rational in \(z=\cos s\) and the directions. All assertions use generic coordinates. Meromorphic restriction to an axis is justified by comparing the first nonzero coefficients of a generic transverse displacement, as in HS §4.
+
+Take the total coordinate axis with surviving plane 2, at the direction \(v=e_2\) with a real choice of phase. At this direction the angular tangent consists of its own phase direction and the two other real two-planes, 1 and 3. The independent rotations of those other planes diagonalize the angular matrix in these three blocks. A real radial tangent of either other plane in the polar \textbf{direction} variables measures the corresponding signed-base angular variation. More precisely the reflected angular cometric is the contravariant submatrix in the moduli variables on the principal part, by the quotient formula in XI. At the axis take directions with the vanishing phases kept fixed and real. The relative angular covectors of the two radial variations tend to the corresponding Cartesian covectors. This proves the same assertion at the axis by continuity, first on the real polar chart and then as a meromorphic identity.
+
+In the 3-plane \(G_A\) is exactly \(\csc^2 s\) times the identity by the corrected round \((2,3)\)-sphere. The tensor \(B\) there is the identity because the primitive axial momentum on the reflected sphere has unit angular speed in normal directions about the pole. Equivalently, its generator in the polar chart is the rotation of directions about that pole, with primitive weight one. On the 1-plane the tensor \(B\) is zero because the reflected generator rotates just the 2 and 3 directions. The correction in angular torus momenta vanishes on both normal blocks. In particular
+
+\ResearchDisplay{TS2}{%
+\left.G\right|_{\text{plane }3}=(\csc^2s+\kappa)\,1_2,\qquad
+                 \left.G\right|_{\text{plane }1}
+                            =\left.G_A\right|_{\text{plane }1}.
+}
+
+The surviving phase entry differs from its \(A\)-entry by a constant \(a\). No determination of \(a\) is needed.
+
+\subsection{2.2. Holomorphy on the finite axial cylinder}
+
+We use the axial argument of \textit{HS §4} through its all-orders axial test, before the step removing the constant torus correction. Here is a check of the changed inputs.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The \(A\)-metric is analytic, torus invariant and has common prime period \(2\pi\). Its fixed two-sphere in the surviving plane is round by the Abel-width argument of \textit{SPA §6}, since its inverse profile is rational in the meridian exponential. The full unit geodesic signals of every weight expression have fixed integral frequency lists for \(A\). The supplied expression field has full rank on a generic position patch. Its meridian rational field is a finite extension of the expression field, by equal transcendence degree. Even if a weight vanishes identically on the axial two-sphere, the first nonzero simultaneous Taylor terms in all normal planes give the rational normal Jacobi quotient in HS §4.
+\item
+  Apply the scalar calculation of \textit{SN §§2--5} on this round fixed sphere for \(A\). The only entry there requiring a spectral hypothesis beyond the finite Laurent data and common period is the odd ramification assertion at a real pole outside \([-1,1]\) in \(z\). For plane 1 the original imaginary-slice sign of XI and GI holds for \(G_A\) by (TS2), at both poles. For plane 3 the same sign for \(G_A\) follows directly from its known value \(\csc^2s\), or one can use its ordinary meridian Jacobi field \(\sin s\), which gives the pole-free coefficient \(U=1\) in (SN2). At the opposite pole one uses the opposite unit frame. The action on that plane of the angular transfer is a constant nonsingular real similarity at the axial direction by equivariance, so the sign is unchanged. Thus the same proof gives unit mixed sectional curvature for the \(A\)-metric on both normal planes.
+\item
+  The normal connection calculation of SN §6 with the simultaneous weight rows in HS §4 gives the meridian-parallel gauges and flat normal connections. The all-orders Taylor argument of \textit{ST §7} as extended there now gives joint holomorphy of \(G_A\) near the entire finite complex axial cylinder with \(\sin s\ne0\). That test uses rational polar coefficients, the round axial motion and normal fundamental matrices, and algebraic geodesic variation jets from the finite expression field extension. All are for the \(A\)-metric. In particular no assertion that the original spectral equations use the \(A\)-Laplacian has been made.
+\end{enumerate}
+
+By (TS1) the original cometric is therefore holomorphic there too. At the chosen axial direction it is
+
+\ResearchDisplay{TS3}{%
+1\ \oplus\ (\csc^2s+a)\
+                \oplus\ \csc^2s\,1_2\
+                \oplus\ (\csc^2s+\kappa)\,1_2 .
+}
+
+\subsection{2.3. A simultaneous zero of two or three angular entries}
+
+The negative correction satisfies \(-1<\kappa<0\) by positivity at the real equator. Choose a finite complex \(s_*\) with \(\csc^2s_*=-\kappa\). This zero of \(\csc^2s+\kappa\) is simple since \(\sin s_*\ne0\) and \(\cos s_*\ne0\). The order of the determinant on the axis is \(k=2\) or \(3\) according as \(a\ne\kappa\) or \(a=\kappa\). A nearby generic divisor needs a separate noncharacteristic check, since a simple determinant zero at the axis is unavailable.
+
+In regular angular coordinates write \(u\) for the omitted plane 1 variables and \(v\) for the plane 3 variables. The remaining angular coordinate is the phase in plane 2. Use an equivariant chart and its cometric determinant \(\Delta(t,u,v)\) with \(t=s-s_*\), independent of the phase. Its total Taylor order at zero is \(k\). Indeed (TS3) has corank \(k\), its radial linear part on the kernel is invertible, and the leading determinant is a nonzero constant times the determinant of the linear part compressed to the kernel, by block elimination. This compressed linear part is independent of \(u\), because the plane 1 circle acts trivially on the entire kernel and has no invariant linear form in \(u\). Thus the homogeneous leading determinant is a degree-\(k\) polynomial \(Q(t,v)\) with nonzero \(t^k\) coefficient.
+
+At generic small angular parameters all the nearby roots in \(t\) have a holomorphic local branch description, each with constant multiplicity between 1 and \(k\). We verify that there are such branches with nonisotropic normals. Set \((u,v)=\epsilon(U,V)\) near a generic pair \((U,V)\), and use \(t=\epsilon T\). The \(k\) rescaled roots remain uniformly bounded by Weierstrass preparation and the order-\(k\) calculation. The polynomial for them at \(\epsilon=0\) is proportional to \(Q(T,V)\). As in \hyperref[ch:signed-full]{NW} use the square-free part, a generic parameter polydisk and a finite power cover of \(\epsilon\). The roots \(T\) then extend holomorphically in the covered variable and \(U,V\). Their limiting values are independent of \(U\), since for fixed \(V\) these limits belong to the finite root set of \(Q(T,V)\). Hence along such a branch the physical derivatives \(\partial_u t\) tend to zero and \(\partial_v t\) stay bounded. Indeed for each fixed \(\epsilon\ne0\) these derivatives equal \(\partial_U T,\partial_V T\).
+
+The graph conormal \(dt-\partial_u t\,du-\partial_v t\,dv\) consequently has original cometric square tending to one. The \(v\)-directions are in the limiting kernel and the radial entry is one with no mixed term. For small nonzero parameters this is a smooth noncharacteristic divisor with determinant multiplicity \(1,2\) or \(3\). The original expression tuple is holomorphic there by its meridian representation and has full generic differential rank. Its original Laplace polynomial identities continue meromorphically from ordinary polar positions. The determinant-order conclusion of \textit{SI} requires a multiple of four, a contradiction. This proves TS.
+
+\section{3. Exact phase lifting beyond dimension six}
+
+The volume proof in TA has a stronger replacement. It also treats deficient action Hessians and any number of missing directions. We state the result for the same torus spheres, though the proof through the rank equality uses only a principal free torus chart, finite angular support and the stated analytic actions.
+
+\textbf{Theorem TR.} For the torus perturbation of TA on \(S^{2m}\), the generic full phase dimension is \textbf{exactly \(m+s\)}, where \(s\) is the reflected phase dimension. At generic principal zero-momentum states the total ambiguity stabilizer is trivial, and the restricted \(s\) complementary momenta are local actions on the reduced phase space. Up to a fixed invertible linear change, they agree with the reflected actions on a regular open patch. The two energy forms are congruent even when either is singular.
+
+Take the angular tuple in TA so it contains the given reflected invariant rank tuple and its required gradient pairings. As there, the torus momenta are central and span the entire fixed subspace. Write \(E_0\) for its rational orthogonal complement, \(G\) for the finite full ambiguity group, \(I_0\) for complementary action coordinates and \(S_0\) for the corresponding Hessian. The generic regular actions are submersive. All \(G\)-invariant polynomials in the actions are global analytic polynomials in the cotangent variables, by \textit{VI} with the larger meromorphic field. Their derivatives along the linear torus vanish. The resulting orbit-valued map is proper on bounded energy sets and has real lifts everywhere, as in MO1. Its local free lifts generate periodic Hamiltonians in fixed lattice directions by MO2. These conclusions use the analytic actions and finite-signal inputs, as checked in TA. In particular they apply to the deformed metric.
+
+\subsection{3.1. Resolving a label along transverse parameters}
+
+Use a principal cotangent chart \((z,\zeta;\phi,\eta)\), with angles \(\phi\) of period \(2\pi\). Set \(\eta=\epsilon u\), treating \(\epsilon\) as a parameter. On any given open patch of the zero level there are smaller open boxes in \(z,\zeta,u\) over which one can choose the action labels \textbf{analytically through} \(\epsilon=0\). We need only boxes with generic directions \(u\).
+
+Indeed take a real linear functional \(l\) separating a generic free \(G\)-orbit in \(E_0\). The polynomial
+
+\ResearchDisplay{}{%
+\prod_{g\in G}\big(X-l(g I_0)\big)
+}
+
+has analytic coefficients, real roots for all real states and generically nonzero discriminant by submersivity. Factor the first nonzero power of \(\epsilon\) from that discriminant and choose a generic parameter polydisk where the remaining factor is a unit. On a punctured disk times the polydisk the roots become single valued on a finite power cover \(\epsilon=t^n\), and boundedness gives joint removability. Each Taylor series in \(t\) has real coefficients for real parameters since it is real for \(t>0\). It is also real for \(t\) on the ray of argument \(\pi/n\), by hyperbolicity for negative \(\epsilon\). Hence only multiples of \(n\) occur. These are analytic branches in \(\epsilon\). To recover the full vectors solve the Vandermonde system with invariant vector sums \(\sum_g l(gI_0)^j\,gI_0\). The determinant is a power of \(\epsilon\) times a unit after shrinking. Boundedness of the real vectors removes its possible poles coefficient by coefficient. The limiting labels at \(\epsilon=0\) are independent of \(u\) since the orbit there is finite. All choices in this construction are independent of \(\phi\).
+
+\subsection{3.2. A disappearing direction would be a torus rotation}
+
+If an open part of the principal zero level had nonfree labels, the analytic branch just constructed at \(\epsilon=0\) would lie, on a smaller box, in a fixed proper rational subspace by finiteness. Choose a nonzero lattice vector \(a\) in its orthogonal complement within \(E_0\), and use the local Hamiltonian \(J=\langle a,I_0\rangle\) for \(\epsilon>0\). It generates a common period \(T\) by MO2, where the lift is chosen along its constant moment value. We have
+
+\ResearchDisplay{}{%
+J(z,\zeta,\epsilon u)=\epsilon f(z,\zeta,u)
+                                                      +O(\epsilon^2).
+}
+
+In the scaled coordinates its \((z,\zeta)\) vector field is \(O(\epsilon)\), \(u\) is fixed, and its angular velocity is \(\partial_u f+O(\epsilon)\). The estimates hold with derivatives on smaller boxes. In particular trajectories stay in this chart times the whole compact angular torus through time \(T\), for all sufficiently small \(\epsilon>0\). The label choice agrees along the trajectory by continuation with constant value.
+
+The period identity gives \(T\partial_u f\in2\pi\mathbb Z^m\), so \(\partial_u f=c\) is constant. The Hamiltonian \(J-c\cdot\eta\) has the same period \(T\) and its whole scaled vector field tends to zero in \(C^1\). It must vanish identically on a smaller box. Indeed its time maps through one period are uniformly close to identity in \(C^1\). In a local angular chart average the position in \textbf{all phase coordinates} over one period, starting in a still smaller box. The derivative of this map is invertible, while its derivative on the generating field is zero by periodicity. This contradicts independence of the full angular generators on a dense regular open set. Thus generic principal states at \(\eta=0\) have free labels.
+
+On this zero level, at generic free labels all angular infinitesimal generators are independent. Otherwise by Baire some lattice circle fixes an open part of the zero level. Its differential is the identity there on a coisotropic tangent space. A symplectic map fixing that space pointwise differs from the identity by an operator with square zero, so the differential is the identity by compactness. The invariant metric one-jet argument then contradicts generic independence. In particular the restricted \(I_0\) are submersive after reduction by the original torus.
+
+\subsection{3.3. Rank and identification}
+
+The restricted geodesic velocities \(S_0 I_0\) generate a dense line in the complementary torus at generic points of this patch. Indeed there is no rational vector in the radical by the defining rational relation space, and \(I_0\) has open image. Thus the actual horizontal closure modulo the original torus has dimension \(\dim E_0\) at a generic free position. Its projection is the signed reflected closure modulo the finite mirror signs, of dimension \(s\) by \textit{AS §2} at generic regular starts. For detail one can use the compact orbit of the joint torus upstairs, with the original torus divided out. On the zero level of the original momenta this is the quotient in the signed-state description of \textit{NSF §2}. The local projection to that quotient is regular at the principal starting state and the dense line identifies the image with the actual orbit closure. This proves the dimension equality.
+
+The two resulting descriptions of a generic horizontal closure are finite covers of the same torus with its dense translation. The comparison is affine on a common finite cover, since a map intertwining dense translations is affine by continuity on that dense subgroup. The tautological form restricts to the same form in both descriptions, by zero-momentum reduction and the local lift across a principal chamber. Its values on the angular generators give the action coordinates. Thus the two action vectors differ by an invertible rational matrix in the respective period bases. A countable list of such identifications suffices. One equation holds on an open patch by analyticity, since the nonresonant states here have full measure and a nontrivial real analytic equation has null set of zeros. Restriction of the energy gives congruence. This proves TR.
+
+\section{4. More normal directions and the scalar full-rank case in dimension eight}
+
+The following argument extends the mixed crossing in \hyperref[ch:review-spheres]{XC} to arbitrarily many transverse directions. In particular the finite set of exceptional angular lines used in two transverse dimensions can be replaced by a homogeneous polynomial in the leading tests. In this section a scalar twist means that the action matrix on the signed reflected space is a positive multiple of the Euclidean identity.
+
+\textbf{Lemma LG.} Let \(h\) be a nonzero homogeneous polynomial on a real Euclidean space of dimension \(l\), vanishing on \(l\) independent linear hyperplanes. The algebra generated by \(h\) under products and Euclidean gradient products has full differential rank somewhere.
+
+Choose a tuple \(f\) of maximum generic rank \(k\) in this algebra. On its rank patch every algebra function is locally a function of \(f\). The gradient Gram matrix of the tuple therefore defines a Riemannian cometric on its local range. This makes the tuple map a local Riemannian submersion, so a straight line with initial velocity \(\nabla h(x)\) stays horizontal for a short interval. For example one can lift the range geodesic by the orthogonal distribution, and the first variation or Hamilton equations give the ambient geodesic. Consequently
+
+\ResearchDisplay{}{%
+\nabla h(x)\wedge
+\nabla f_1(x+t\nabla h(x))\wedge\cdots\wedge
+\nabla f_k(x+t\nabla h(x))=0 .
+}
+
+This polynomial identity holds for all \(x,t\). Rescale the direction to unit length and approach a generic point of any given hyperplane. Factoring out the exact power of its defining equation in \(h\) shows that the limiting normalized direction is its unit normal up to sign. It follows that this normal is horizontal at generic points on every such line from the hyperplane and hence on an open dense subset of the space. Repeat for all the independent hyperplanes to get \(k=l\).
+
+If \(g\) is any other nonzero homogeneous polynomial, the algebra contains a nonzero homogeneous member vanishing on \(g=0\). Indeed the homogeneous generators include \(l\) algebraically independent ones by LG. Their restrictions to \(g=0\) have an algebraic relation by dimension. Use any nonzero homogeneous part of the resulting polynomial after substitution, which vanishes on this cone by scaling. This argument works equally after a fixed nonsingular linear change in the inputs of all the tests.
+
+\textbf{Theorem XM.} Suppose in the scalar-twist situation a coordinate axis \(i\) is a meridian of every incident two-sphere, all of these sections are nonperiodic with the positive correction of ST, and all the other axes are their equators. Then the entire unit conormal of the opposite mirror \(N=\operatorname{Fix}(R_i)\) has the same action orbit as the \(i\)-axis. The conormal geodesics have a common period.
+
+Use the local invariant \(P=|I|^2-\langle b,I\rangle^2\) about the unit axial label line of XC, and scale the label normalization to \(2H=|I|^2\). All the hypotheses on its local recurrence still hold, with arbitrary transverse rank, since the frequencies are fixed linear forms of \(2P_{b^\perp}I\). At the axial state over the original vertex put \(q=\xi_\perp,\ p=-x_\perp\), the swapped canonical pairs of XC. The \(q\)-quadratic of \(P\) is positive definite by the separate equatorial angular momenta. The signs kill the mixed entries and simultaneous inversion with reversal gives the needed parity. If \(P(0,1,0,p)\) has a first nonzero homogeneous term \(g(p)\) it is nonnegative of even degree \(n\ge4\) since it vanishes on every axis. Use
+
+\ResearchDisplay{}{%
+q=\epsilon^{n/2}Q,\quad p=\epsilon V,\quad
+         x_i=\epsilon^{n/2}u,\quad \xi_i=\rho,\quad
+                          t=\epsilon^{1-n/2}\tau .
+}
+
+As in XC §1.1, the limiting transverse Hamiltonian at \(\rho=1\) is \(Q^{\mathsf T}A Q+g(V)\), \(A>0\), with \(u,\rho\) frozen, and \(V'=-2AQ\). The initial parameters and every finite time jet converge by the analytic equations.
+
+At a generic short point on the axial arc take the first transverse homogeneous term \(h\) of the invariant gradient Gram determinant. It vanishes on every coordinate hyperplane since the actual determinant vanishes on every mirror. The leading terms of its successive ambient gradient products and ordinary products contain all the homogeneous tests of LG. To check this statement, along a short arc all lower transverse coefficients vanish. In a product pairing at degrees \(a,b\), the degree \(a+b-2\) coefficient is precisely the transverse gradient pairing with the Euclidean metric of an orthonormal normal frame. Longitudinal derivatives and higher metric coefficients have higher order. One can work with these indexed coefficients even when a particular pairing is zero at the chosen point. Every fixed nonzero resulting homogeneous coefficient thus occurs by this recursive calculation, with the indicated lower orders vanishing along the arc.
+
+After composing with the fixed original time to this axial point the leading displacement is \(\epsilon B V\), with \(B\) invertible by the short-time Jacobi equation. Each nonzero homogeneous test divided by its corresponding power of \(\epsilon\) gives a time polynomial along the limiting system, since the annihilator has bounded degree and scaled roots \(O(\epsilon)\). By LG take a nonzero such polynomial combination \(F(V)\), of degree \(L>0\), vanishing on \(g=0\). Conservation bounds \(Q\), so the trajectories are complete and \(V=O(1+|\tau|)\). Every limit of \(V(\tau)/\tau\) lies in \(g=0\). Thus \(F(V(\tau))=o(\tau^L)\), while at \(V(0)=0\) its order-\(L\) coefficient is \(F(-2AQ(0))\), nonzero for a suitable initial \(Q\). This contradiction proves the conormal identity locally. Homogeneity, analytic continuation of the invariant polynomials and reversal give it globally. The period assertion follows from the rational axial label by \textit{VL} and the common lift formula.
+
+\subsection{4.1. Full phase rank on every coordinate face}
+
+\textbf{Theorem FR.} Suppose the signed \(m\)-sphere has phase rank \(m\) and its action Hessian is positive definite. Every coordinate section of dimension \(l\ge2\) then has phase rank \(l\), with positive definite action Hessian in its own admissible experiment. In particular every coordinate two-sphere is a \textbf{positive} rotation correction of a round sphere. Its two original axes have distinct lengths. For \(m=4\) this gives six twisted surfaces, with four pairwise distinct axial lengths.
+
+It suffices to descend one reflection at a time. Use the mirror-invariant ambiguity group in the current dimension. We recall why the measure estimates apply here even if this is an intrinsic section. The regular phase actions, finite common carrier cover and polynomiality of the invariant moment map use the finite-signal full-rank tuple with its gradient products. The required tests on a coordinate section come from \hyperref[ch:spheres]{SD}. The contour argument of MO2 applies to the invariant group over the mirror-invariant meromorphic field as in SV. The full-rank density is bounded on compact action sets by MO3--4, which use only these properties. The isotropic Hessian-image test is the same fixed-state recurrence argument as in SV.
+
+Let \(M\) be the current signed sphere of dimension \(n\), and \(Y\) a coordinate mirror. On an open part of \(T^*Y\) choose lifts with constant stabilizer type and constant rank for the moment map, with value \(b\) in the fixed subspace \(F\) of this stabilizer. Such patches follow by choosing a maximal orbit size and then an ordinary constant-rank chart, using the local orbit projection of MO2. The resulting map to \(F\) has rank \(j\le n-1\), since the linear action fields preserve the mirror and are isotropic. In local symplectic normal coordinates \((u,v)\) to \(T^*Y\) the mirror negates the pair. For each tangential parameter \(w\) write \(b(w)\) for the chosen lift there and take
+
+\ResearchDisplay{}{%
+Q(w,u,v)=|I(w,u,v)-b(w)|^2 ,
+}
+
+using a nearby lift. This function is analytic by the fixed-space formula. Its Hessian in \(u,v\) has rank at most one. For each frozen \(b(w)\) the squared-distance Hamiltonian has isotropic Hessian image, and signs remove the mixed terms with the tangential variables. This proves the rank bound on the symplectic normal pair.
+
+Choose a small compact tangential box on a maximal-rank patch for this normal Hessian and rotate the normal variables so the \(v\)-axis lies in its kernel. Evenness gives \(Q\le C(u^2+v^4)\) uniformly. The mass of the \(\epsilon\)-tube of the tangential label image is thus at least \(c\epsilon^{3/2}\), by the box \(|u|\le c'\epsilon,\ |v|\le c'\sqrt\epsilon\). But the bounded full-rank density gives \(O(\epsilon^{n-j})\) on this tube, since the tangential image is contained in a smooth \(j\)-dimensional patch and its finitely many group translates. Thus \(j=n-1\).
+
+For precision we explain how this gives the \textbf{intrinsic} phase statement. The local compact torus of \(F\) on \(T^*Y\) has infinitesimal orbit dimension \(n-1\) here. Its stabilizer Lie algebra is rational. On a smaller connected rank patch it is constant, since it varies continuously among countably many rational planes. Write \(L\) for its orthogonal complement in \(F\). The moment image lies in \(L\) by homogeneity and the canonical one-form, and has interior there. The induced geodesic velocity on the effective torus is \(P_L S|_L\, b\), where \(S\) is the positive definite action Hessian. The compression is positive definite too, so a dense geodesic line occurs at generic such points. Its closure is the full \((n-1)\)-torus. A full-rank position tuple from SD detects this dimension on the patch by \textit{AS §2}. Comparing the action period bases on the dense torus as in TR gives a fixed invertible change on an open patch, with congruent intrinsic energy. For the next induction step one may take the mirror-invariant group of the intrinsic tuple anew.
+
+On the two-dimensional section use ST. A common unit period is incompatible with the attained two-torus closure. The linear restriction argument of SO works with a positive definite Hessian in place of the Euclidean form, so the correction is positive. By XI the vertices must be on the equator. The ratio of the squared meridian length to the squared equator length is \(1+\kappa>1\). This proves FR. The use of XI is on the \textbf{original} total sphere and its actual signed sections.
+
+\subsection{4.2. A three-dimensional face has a forced symmetry}
+
+\textbf{Theorem FS.} Under FR, on each coordinate three-sphere the intrinsic Killing algebra is exactly one-dimensional. At a vertex its field has nonzero value tangent to the shortest of the three axes and zero covariant derivative. With the longest axis length normalized to \(2\pi\), this face has the intrinsic model
+
+\ResearchDisplay{FS1}{%
+2H_{\rm face}=|p|_{\rm rd}^2+\lambda C_{0jk}+\mu Z_{0k}^2,
+                              \qquad \lambda,\mu>0,
+}
+
+where \(i,j,k\) denote the three axes in descending length order, \(Z_{ab}\) is rotation in a coordinate plane in momentum notation, and \(C_{0jk}\) is the sum of the three rotation squares in the indicated block. Here coordinate zero corresponds to the vertex direction in the round model. No claim is made that the extra circle extends to the larger signed space.
+
+We detail which steps of the three-sphere proofs transfer. Suppose first the Killing algebra were zero. The intrinsic three-sphere has the tests of SD and full rank by FR. The sign representation arguments VC, CR, CY, CU use only analytic polynomial descent, the mirror signs, recurrence and the absence of Killing fields. Two Killing fields would already contradict the assumption. The entirely split representation fails the proper-moment test VT. A reducible sign-line and plane representation is excluded exactly as in \hyperref[ch:spheres]{SR3 §§6.1--6.4}, using the alternative of \textbf{no fields}. The preliminary exclusion of an existing field by Theorem R is unnecessary. If a scalar vertex value occurs, the polar proof of VA through its Euler tests supplies a field or a metric with still larger symmetry. The extra-section step §6.2 of SR3 uses SD and the intrinsic rotation test, not any intrinsic spectral equations. Hence the same group list and exclusion of reducible alternatives apply. For the irreducible cases the twist is scalar. The determinant-one and even-underlying-permutation groups are excluded by SO and SE3 of that note, which use the full-rank density and finite character frequencies.
+
+For the last group the proofs \hyperref[ch:review-spheres]{XC and XK--XL} and \hyperref[ch:signed-full]{NA--ND} apply to this face. The needed equatorial conclusion and distinct lengths are already supplied by FR. The normal-family and signal arguments use only the intrinsic experiment, its real ambiguity at generic position points, and the actual lengths. The real identification is inherited by SD, including preservation of the two labeled sides after passing to a normal collar on the shortest-pair mirror. Individual orbit closures for the auxiliary angular metric there follow from the compact-action construction in XK. Thus no assertion about the Laplacian restricted to a three-sphere face is needed. The final contradiction in each of NA--ND is the existence of a Killing field. This proves that at least one field exists.
+
+At a vertex split the Killing algebra into characters of the signs. Its first-jet representation embeds in the values and infinitesimal rotations, with each character occurring at most once. An axial field fixing the vertex would preserve its coordinate two-sphere and rotate there about the vertex, impossible since every two-sphere has a unique rotation line with an equatorial vertex. A value field in direction \(k\) commutes with the other signs and restricts to a nonzero tangential rotation on each two-sphere through \(k\). The \(k\)-axis must be the equator in both, hence the shortest one. This leaves precisely one dimension.
+
+Finally use \textit{R §§1--5} through the intrinsic model determination, stopping before its use of the total equations. That proof uses the rotation on the reversing-mirror section, available by FR. The fixed circle of the auxiliary rotation of the three-sphere is the meridional side of that section. Indeed the auxiliary circle replaces the vertex coordinate by the plane \(0,k\). The other two independent axis signs commute with it, and the reversed sign is the half-plane reflection. The two-axis intersection of the two commuting signs is the \(0,k\) circle. In the section the auxiliary half-turn interchanges the two vertices, preserving each of the other signed axes as a set and their sides. In the nonround twisted round section the only such reflection is the meridian perpendicular to the vertex coordinate, since the other two reflections are a meridian and the equator. Thus the intrinsic formula is R6, with the three-block rotation involving the middle axis. The two coefficients in (FS1) are respectively \((2\pi/T_j)^2-1\) and \((2\pi/T_k)^2-(2\pi/T_j)^2\) by restriction to the axial circles, proving positivity.
+
+\section{5. Two details of the dihedral conclusion}
+
+\textbf{Normal curvature and the two means.} In the unique-longest case with \(h=6,\ \kappa=1/3\), the Jacobi equation normal to the periodic mirror uses the \textbf{ambient normal curvature} \(\mathcal R_\nu\) of a plane containing the given geodesic and the mirror normal. It can depend on direction. In the notation of \hyperref[ch:review-spheres]{the crossing analysis §7.3}, \(D=3\ell-9K\) is nonnegative by the normal polynomial at \(r=0\). Equation (XD2) gives \(D=\psi\ell\) with a position-dependent positive scalar near a vertex. Indeed \(D\) is positive definite there, so \(D\mid D'\) by the real binary quadratic identity. Hence \(D\mid D''\), giving \(D\mid\ell^2\). Continue using the metric trace. A zero of even order \(m>0\) along a unit geodesic would make the derivative terms of (XD2) have leading coefficient \(m(m-4)/16\) times a positive coefficient at order \(m-2\), with nonpositive limiting value. This contradicts the positive determinant. Thus \(0<\psi<3\), the upper inequality following from ellipticity of \(K\).
+
+With \(u=\psi^{1/4}\), the equation is \(u''+\mathcal R_\nu u=9c\,u^{-3}\). The normal Jacobi phase over a closed unit geodesic of prime period \(T\) is therefore
+
+\ResearchDisplay{}{%
+3\sqrt c\int_0^T\psi^{-1/2}\,dt .
+}
+
+Indeed \(u\exp(i\varphi)\), \(\varphi'=3\sqrt c/u^2\), is a solution independent of its conjugate. The phase increment is a rational multiple of \(2\pi\) by \textit{VL and VF}, hence constant on the connected unit bundle. The coordinate circle has \(\psi_0=3/4\). Averaging using geodesic invariance and the probability area measure gives
+
+\ResearchDisplay{}{%
+\mathbb E\,\psi^{-1/2}=\psi_0^{-1/2},\qquad
+\mathbb E\,(3-\psi)^{-1}=(3-\psi_0)^{-1}.
+}
+
+The second identity is the equal area formula for the cometrics \(\ell\) and \(4K=4(3-\psi)\ell/9\), which have the same prime period. The first function is strictly convex decreasing, the second strictly convex increasing. Thus Jensen gives opposite inequalities on the mean, forcing equality and \(\psi=\psi_0\). This proves the extra input of NE without any scalar-curvature hypothesis on the normal Jacobi operator.
+
+\textbf{The second ordinary wall.} In \hyperref[ch:review-spheres]{XE §8.5}, the two momentum directions \(m,l\) on the fixed-energy transversal are symplectically orthogonal. An isotropic Hessian by itself would allow positive coefficients of both squares. The following is an independent way to exclude the first possible residual \(l^2 g_0\). At \(m_0=0\) the result already follows from rank one of the quadratic on the conormal torus in XE §8.1. At the other ordinary crossing \(|p|^2=8m^2\), \(m_0\) is a nonzero constant times the square root of the energy, so \(m_0'\ne0\).
+
+Suppose \(g_0>0\) at some starting angles. With \(l=\epsilon u,\ m-M=\epsilon w\) in the notation there, the limiting transverse root Hamiltonian is
+
+\ResearchDisplay{}{%
+J=\sqrt{A_0 w^2+g_0(\theta,\phi)u^2}.
+}
+
+The limiting equation on the unwrapped ordinary geodesic time is \(\dot t=-m_0'\partial_w J\), up to the convention of the time-energy pair. The constant \(A_0>0\) is from the axial formula. These equations follow by the symplectic scaling of both momentum variables, using \(M=m_0+O(l^2)\). This limiting system on \(J>0\) is complete even where \(g_0=0\). Indeed the base is a compact torus and the nonnegative smooth \(g_0\) has gradient bounded by \(C\sqrt{g_0}\), which bounds the momentum growth by a linear function of its norm. The time derivative is bounded as well.
+
+Keep the initial angles fixed and vary the initial \((w,u)\) continuously from \((1,0)\) to \((-1,0)\) on the positive ellipse of this starting point. All scaled starts converge to the very same ambient state. The exact common period of the unscaled root puts the limiting terminal point on the original geodesic through that state, over the shortest axis. Since that geodesic is transverse initially, its return times to the axis are discrete. Thus the accumulated unwrapped time at the limiting period is constant along the arc of starts. At \(u=0,\ w=\pm1\) the transverse velocity is \(\partial_w J=\pm\sqrt{A_0}\) throughout, giving opposite nonzero accumulated times. This contradiction excludes the quadratic term. For higher orders the frozen-variable return argument of XE §8.5 applies.
+
+The remaining steps in XE have the following roles. The analytic square in XO follows from the complex oscillator on the zero-frequency wall, including the case where the first nondivisible formal term has nonconstant Laurent value there. The ordinary crossing argument just checked gives the second repeated-root locus in the sixth-order factorization. The cubic alternative is excluded by division on the smooth complex conic \(V=0\) and the rank-three identity for \(E\). Finally the equatorial velocity test uses its exact common period with the normal variables on the momentum plane held fixed. The two coefficients in its first nonzero mirror Taylor term have opposite parity, so cancellation in the averaged squared terms is impossible. This is where the linear Killing momentum is forced in XE §8.7.
+
+\section{6. Restrictions on an irreducible four-dimensional phase space}
+
+Suppose \(m=4,\ s=4\) and the full mirror-invariant representation on actions is irreducible. Its Hessian is scalar by the orthogonal eigenspace argument. Normalize \(2H_S=|I|^2\), and number the four axes so that
+
+\ResearchDisplay{}{%
+T_1=2\pi>T_2>T_3>T_4,\qquad
+             d_i=(2\pi/T_i)^2,\qquad a_i=\sqrt{d_i-d_{i-1}}
+                                    \quad(i=2,3,4).
+}
+
+These strict inequalities follow from FR. The conclusion is a restriction on the action group and on all four lengths.
+
+\textbf{Theorem FE.} In this setting \(d_i=i\) and, in the adapted orthonormal frame of the conormal construction below, the ambiguity group preserves the even-sum lattice of \(\mathbb Z^4\). It contains a non-monomial orthogonal matrix, necessarily with entries \(\pm1/2\). In particular the case of signed permutations in the adapted frame is excluded.
+
+\subsection{6.1. The nested angular metric}
+
+Let \(N\) be the mirror with axes 2, 3, 4. Its unit conormals have the action orbit of the longest axis by XM. For a lift \(b\) of that unit value set \(P=|P_{b^\perp}I|^2\) as in §4. The leading angular quadratic \(K\) of \(P\) in the collar of \(N\) is positive definite at the vertex with coefficients \(d_i-1\) in the primitive axis angles. It gives a positive definite metric on the whole three-sphere \(N\), a homogeneous angular label \(\nu\in b^\perp/W_b\) of full rank three, and a fixed-point-free involution \(\sigma\) preserving the metric. Here \(W\) denotes the mirror-invariant ambiguity group and \(W_b\) its stabilizer of \(b\).
+
+For detail use the argument of \hyperref[ch:review-spheres]{XK} with the following dimension changes. Taylor coefficients of local \(W_b\)-invariant polynomials in the perpendicular components give their analytic leading representatives on \(T^*N\), with \(K=|\nu|^2\). Scaling three angular momenta by \(\epsilon\) gives phase volume comparable with \(\epsilon^3\), so the image in \(b^\perp\) has positive three-volume by MO4. Thus the angular label has full rank somewhere. The finite-signal rank tests obtained by restricting to small normal tubes and their compact torus velocities work in dimension three without change. Ellipticity follows by completeness and recurrence as in XK. For an alternative detail about recurrence, take the starting point over a regular value of a rank-three angular position tuple whose fiber avoids the zero locus of the angular determinant. Such values exist by Sard and the null image of the proper analytic degeneracy locus. Arbitrarily late simultaneous returns of the tests along a minimizing ray would then accumulate over a regular point, contradicting minimization. The test rank exists on a small fixed tube by the original rank and regularity of the normal chart.
+
+Local compact actions on the angular fibers follow by the scaled contour projections of XK. At a generic free value their three directions are independent and the \(K\)-motion is dense, giving full angular rank and positive definite intrinsic action Hessian by comparison of the period bases. The original unit conormal half-return gives \(\sigma\) by composing with the reflection in \(N\). In fact the local linear action \(\alpha=\langle b,I\rangle\) has period \(2\pi\) by the axial one-jet argument in XK using all three incident surfaces, and it follows the unit meridians on the conormal. Its half-return switches the two normal sides as checked on an axis. A fixed point of the composite would give a geodesic reversing itself. The Hessian on the normal quotient gives the isometry of \(K\) as there.
+
+The three axes in the \(K\)-metric have lengths \(2\pi/\sqrt{d_i-1}\), hence distinct. The proof of FS therefore applies intrinsically to \(K\) too. Here are the points about the hypotheses. The inherited finite ambiguity for the position tests on \(N\) follows from the generic tubular identification in XK. The actual angular trajectories have torus closures on \textbf{every} fiber by the local compact actions. Restricting to a mirror preserves those closures. The rank estimate of FR descends one step, giving positive twist on the two-spheres by ST. For this application of ST the individual closures are already available and there is no need of a total geodesic lift. The sole use of XI in FS is to rule out a polar vertex on a two-sphere. Here the unequal lengths themselves rule that out, since two meridians of the rotational metric have equal lengths. Thus the same intrinsic classification, including its no-Killing contradiction and the subsequent one-field argument, gives (FS1).
+
+In an appropriate orthonormal frame \((b,w_2,w_3,w_4)\) the leading angular label is consequently
+
+\ResearchDisplay{FE1}{%
+\nu\sim a_2 r'w_2+a_3 t'w_3+a_4 L'w_4 .
+}
+
+Here \(r'\) is the round unit three-sphere norm in the \(K\)-model, \(t'\) is the nonnegative square root of \(C_{034}\), and \(L'=Z_{04}\) is signed. The square exponents are the successive differences because the axial squared speeds of \(K\) are \(d_i-1\). To justify linearity in (FE1), on \(r'>t'>|L'|>0\) the three commuting primitive motions are great-circle motion, great-circle rotation of the frame projected to the three-block, and rotation of the last plane. In polar coordinates first separating coordinate 2 from the three-block and then coordinate 3 from the last plane, the rotation momentum is the momentum of the last circle and both other motions have independent meridian derivatives away from the turning points. The regular common level is a three-torus since each successive meridian energy oval is a circle. These actions have fixed periods \(2\pi\) by operating on oriented frames. The velocities for \(K/2\) vary over an open set. The same dense-translation comparison as in TR gives a fixed linear map on a regular patch. Squared norm comparison makes the columns orthogonal, and polynomial identity extends (FE1) across the signs and all collisions. More precisely the positive square roots \(r',t'\) have independent square classes on generic cotangent fibers, of ranks three and two respectively. Any invariant polynomial of the lifted label is an ordinary polynomial there. Thus equality on a patch extends independently of either square-root sign, and the reflection reversing \(L'\) likewise preserves the label. In particular \(W_b\) contains the three independent changes of sign of \(w_2,w_3,w_4\), since invariant polynomials separate orbits and these variables take open sets of values.
+
+\subsection{6.2. The period lattice forces equal increments}
+
+Use times in the four action directions \(b,w_i/a_i\). The phase period lattice seen by \textbf{all original invariant position tests} on a regular chamber approaching the conormal has, in Euclidean coordinates, the form
+
+\ResearchDisplay{FE2}{%
+\pi\,\operatorname{diag}(1,1/a_2,1/a_3,1/a_4)\Lambda,
+            \quad \Lambda=\mathbb Z^4\ \text{or}\
+                   \{q\in\mathbb Z^4:\ \sum_i q_i\text{ even}\}.
+}
+
+We give details for the new angular direction. All these generators are rational in the period convention. This follows from (FE1) and the linear period comparison there on the rational space \(b^\perp\). On the scaled angular chamber they limit to the three primitive frame motions. The axial half-return on \(N\) acts by the antipode of the round \(K\)-model. Indeed \(\sigma\) preserves the three signed axes since it commutes with the signs. On each it is a free isometric involution, hence the half-turn. Its value and derivative at the vertex therefore agree with those of the antipode, an isometry in (FS1). The latter is determined by its one-jet.
+
+The first two angular half-turns, of \(r'\) and \(t'\), negate respectively the entire frame and its \(034\) block. In the second case both projected frame vectors lie in their rotation plane. The last half-turn negates the \(04\) block. The products of consecutive half-periods, starting with the conormal motion, therefore give the three sign reflections in order \(1,2,3\). The equalities at nonzero small angular momenta are exact by the finite-order averaging argument of \hyperref[ch:review-spheres]{XL}. Namely the limiting cotangent maps agree by the symplectic normal pairing. On a smaller regular box the discrepancies tend to identity in \(C^1\) and have bounded finite order by the common rational periods, using continuation of the first period identities throughout their label neighborhood. Thus they are identically trivial. This gives all shifts with even sum of integer half-times.
+
+Conversely take any shift fixing the tests. On shrinking the angular momenta and varying the initial angular covector, the changed angular position at a fixed starting point in \(N\) must be independent of that covector on a generic small box. Otherwise choose a varying arc and a small initial radial time for which the endpoint differential of the final normal exponential detects the arc. Such a time exists since the shifted normal exponential is regular when the total normal time is zero and the dependence on time is analytic. This would violate the finite real identification on the collar. In the round model the final coordinate 2 is \(x_2\cos t_2+v_2\sin t_2\), with \(v\) the initial unit round tangent and \(t_2\) the great-circle time. The other motions leave this coordinate fixed. Varying \(v_2\) forces \(t_2\in\pi\mathbb Z\). With this fixed, the coordinate 3 after the three-block motion detects \(t_3\) in the same way. For a fixed generic \(x\) the direction of the tangential component of the \(034\) projected velocity varies over an arc of the unit circle in that tangent plane, so \(\sin t_3=0\). This leaves a fixed rotation of the \(04\) plane up to signed changes. Taking the initial normal time to zero makes the changed position lie in the original labeled mirror \(N\). Thus the normal time shift takes all of \(N\) into \(N\), by analyticity, and is an integer multiple of \(\pi\) by an axial test. The final angular rotation must preserve the labeled fourth mirror, forcing \(t_4\in\pi\mathbb Z\). This proves (FE2). The lattice is \(W\)-invariant by the active-character and meromorphic recurrence argument of \hyperref[ch:spheres]{SP2}.
+
+In a rectangular lattice irreducibility forces all four edge lengths equal, since the span of the shortest vectors is invariant. In the even-sum case write \(l_i\) for the four positive diagonal lengths. A symmetry taking \(2l_i e_i\) to \(v=(l_j n_j)_j\) has
+
+\ResearchDisplay{}{%
+\sum_j n_j^2 l_j^2=4l_i^2,\qquad
+           v\cdot\operatorname{diag}(l)\Lambda
+                                   \subseteq 2l_i^2\mathbb Z .
+}
+
+If some entry vanishes, testing against pairs using that missing coordinate gives \(n_j l_j^2\in 2l_i^2\mathbb Z\) for all \(j\). Thus \(\sum |n_j|\le2\). The only possibilities are a single entry of magnitude two with the same length, or two entries of magnitude one of lengths \(\sqrt2 l_i\). If all entries are nonzero, testing against doubled axes gives \(n_j l_j^2\in l_i^2\mathbb Z\). Then \(\sum|n_j|\le4\) forces four ones in absolute value and equality of all four lengths. In particular unless all lengths coincide, the space spanned by the longest axes is invariant. This contradicts irreducibility. Thus \(a_2=a_3=a_4=1\), proving \(d_i=i\). In this normalization every symmetry is a signed permutation or has four entries \(\pm1/2\) in every column by orthogonality and the preceding test. Both groups in (FE2) imply preservation of the even-sum lattice.
+
+\subsection{6.3. The signed permutation pencil in dimension four}
+
+Suppose \(W\) consists only of signed permutations in the adapted frame, now identified with the standard one. In the unit round model for the actual mirror \(N\) denote the three actions by \(r,t,L\), using the same block conventions as the primed actions of (FE1). Its intrinsic cometric is \(2r^2+t^2+L^2\). The restricted ambient action orbit has the form
+
+\ResearchDisplay{}{%
+I\sim u r+v t+w L
+}
+
+with orthogonal columns of lengths \(\sqrt2,1,1\), by the same constant velocity-gradient calculation as in (FE1), now on the actual mirror. For this comparison use an open orbit-type patch and the local fixed-space projections of MO2. The two independent square classes again allow both nonnegative norm coordinates on the whole chart. At the three axes the lifted labels have absolute coordinate lists
+
+\ResearchDisplay{}{%
+(1,1,0,0),\qquad (1,1,1,0),\qquad (1,1,1,1)
+}
+
+up to permutation, in primitive units. Indeed the meridian sections involving the first axis give \(b\) plus the corresponding angular vector over each equator, and (FE1) gives those angular vectors by the incidences in the nested round frame. Thus \(u\), \(u+v\), \(u+v+w\) have the three indicated lists. Orthogonality gives \(\langle u,u+v\rangle=2\) and \(\langle u+v,u+v+w\rangle=3\). These are maximal pairings and force agreement of every previously nonzero entry. The squared label on the mirror is exactly \((r^2,r^2,t^2,L^2)\) up to ordering.
+
+At a fixed position in \(N\) add normal momentum \(p\), with \(s_0=p^2\). The monic polynomial of the four squared coordinates is
+
+\ResearchDisplay{FE3}{%
+(X-r^2)^2(X-t^2)(X-L^2)
+                   -s_0(X-r'^2)(X-t'^2)(X-L'^2).
+}
+
+In fact the coefficients are invariant polynomials and are even in \(p\). At infinity the three bounded roots have exactly the primed limits by (FE1) and homogeneity, while the fourth is \(s_0+O(1)\). These facts give (FE3). The largest limiting primed root cannot be greater than \(r^2\). Otherwise the largest actual root would cross this fixed value as \(s_0\) went from zero to infinity, whereas evaluation of (FE3) there is constant nonzero. Therefore \(r'^2\le r^2\). Both are round unit cometrics with the same total volume, forcing equality. Their designated coordinate reflections agree, so their \(034\) Casimirs and \(04\) rotation squares agree as well.
+
+The root \(L^2\) in (FE3) is now independent of \(p\) and simple near \(p=0\) on an open set. Apply \hyperref[ch:signed-full]{NF} to obtain a local Killing momentum on the four-dimensional signed sphere, constant in the normal chart, and continue it globally. Its square is invariant under all the mirror signs. Indeed the normal reflection preserves the field, the remaining signs preserve its square on \(N\), and this persists in the normal cylinder by equivariance. At full phase rank any linear integral is central by the Lagrangian torus argument. Its invariant square would therefore give a rank-one invariant quadratic on the irreducible action space, impossible. This proves FE.
+
+The rank-four case still permits non-monomial symmetry of the even-sum lattice. The individual symmetric functions of the four squares used in (FE3) need not be invariant under such a symmetry. This is precisely the step that must change to extend this pencil argument.
+
+\subsection{6.4. A surviving test for the half-entry matrices}
+
+Even in the remaining lattice case the two round three-sphere models have the \textbf{same polar latitude} measured from the positive 2-pole. Their unit round metrics agree on its equatorial two-sphere. The following proof uses the \href{https://arxiv.org/pdf/1411.1661\#page=1}{Helton--Vinnikov theorem, in Hanselka\textquotesingle s formulation, Theorem 1}.
+
+In the orthonormal action coordinates of FE, let \(\mathcal A\) be the set of the eight signed coordinate vectors together with the sixteen vectors with all four entries \(\pm1/2\). Let \(\mathcal B\) be the set of twenty-four vectors with exactly two nonzero entries equal to \(\pm1\). Both are preserved by every orthogonal lattice automorphism under consideration. For example the latter are the shortest shell of the even-sum lattice and the former are the shortest shell of its dual.
+
+At tangential states in \(N\), the unrestricted orbit under the \textbf{whole} automorphism group is still represented by \((r,r,t,L)\) up to coordinates. Indeed the axial matching in §6.3 now holds up to the larger group. The first column \(u\) is a long-root vector, so take \(u=e_1+e_2\). The second column \(v\) is in \(\mathcal A\). To check this use \(u+v\) in the orbit of \((1,1,1,0)\) and \(\langle u,u+v\rangle=2\). Its coordinates are either three signed ones or one signed \(3/2\) with three signed \(1/2\)\textquotesingle s by the lattice matrices. Subtracting \(u\) gives a coordinate vector or a half-entry vector perpendicular to \(u\). The stabilizer of \(u\) is transitive on these possibilities. For a half-entry vector \(v\), choose \(e=\pm e_3\) with \(\langle v,e\rangle=1/2\). Reflection in \(v-e\) fixes \(u\) and takes \(v\) to \(e\). This is a lattice automorphism since \(v-e\) is a half-entry vector, and testing the reflection on each vector of \(\mathcal B\) preserves that set. Hence take \(v=e_3\). Finally \(u+v+w\) is a vector of squared length four in the even-sum lattice. The possibilities are four signed ones or a single entry \(\pm2\). Its pairing with \(u+v\) is three, so only \(w=\pm e_4\) works.
+
+For \(\mathcal C=\mathcal A\) or \(\mathcal B\), fix \(y\in N\) and a tangential covector \(\eta\). Consider the ternary form
+
+\ResearchDisplay{}{%
+\prod_{\lambda\in\mathcal C}
+                        \left(X-\lambda\cdot I(p\,dR+q\eta)\right)
+}
+
+where \(R\) is signed distance to \(N\). This is a genuine homogeneous polynomial in \(X,p,q\) by invariant descent and is hyperbolic in \(X\). Thus it is \(\det(X1-pA-qB)\) for real symmetric matrices. At \(p=1\), the first-order rates of the roots issuing from zero as \(q\) becomes positive are the eigenvalues of the compression of \(B\) to \(\ker A\). This follows by splitting the invertible block off \(A\) and substituting \(X=q x\) before taking the limit. Consequently every one of these rates is bounded by the largest eigenvalue of \(B\), evaluated by the tangential formula above.
+
+The roots through zero correspond to the weights perpendicular to \(b=e_1\). Their first-order coefficients are precisely the pairings with \((r',t',L')\) in the transverse frame by (FE1). Taking the two maxima gives
+
+\ResearchDisplay{FE4}{%
+r'\le r+\tfrac12(t+|L|),\qquad
+                        r'+t'\le 2r .
+}
+
+Here \(0\le|L|\le t\le r\) and the analogous inequalities hold in the primed frame. The estimates require no simultaneous determinantal representation as \(\eta\) varies.
+
+Use ordinary unit polar distance \(\theta\) from the 2-pole in the unprimed round metric. That pole and its opposite agree in both models, by the common primitive angle on the 2-axis and its two vertex points. The covector \(d\theta\) has \(r=1,\ t=L=0\). Hence \(r'(d\theta)\le1\). Along any unit primed meridian the unprimed distance increases from zero to \(\pi\) in time \(\pi\). Its derivative is at most one by duality. Therefore the two polar distances coincide. On the common equator, taking tangential covectors with no unprimed radial part gives \(r=t\) and \(r'\ge t'\). Thus \(t'\le t\) on these covectors. The two equatorial round cometrics are both unit sphere cometrics. Area comparison forces equality and then (FE4) forces \(r'=t'\) on the indicated covectors. This also removes any meridian shear at the equator. Equations (FE4) alone do not yet identify the latitude-dependent angular change away from the equator.

@@ -1,0 +1,36 @@
+\clearpage\phantomsection\addcontentsline{toc}{part}{18  /  A partial construction and a spectral test}
+\renewcommand{\partlabel}{18 / A partial construction and a spectral test}
+\chapter{A compression geometry for two-arm controlled tails}\label{ch:two-arm}
+
+This is a geometric reduction toward the simultaneous two-arm bounds of \hyperref[ch:higher-stars]{HU and HG}, with no claim of a completed stochastic construction. The point is to bound the number of sites accessible at a given type cost, allowing an arbitrarily long sequence of low-cost choices.
+
+Let the controls generate a finite-index subgroup of the upper unitriangular group in dimension \(d\ge2\), with their inverse actions available. Use the affine group \(\Gamma\), \(p=\binom{d+2}3,\ n=p+1,\ q=d(d+1)/2\), and the powers \(a_i,\alpha_d=\sum_i a_i\) of HU. Let
+
+\ResearchDisplay{}{%
+F(v)=\max_i |v_i|^{1/a_i},\qquad \beta=a_1/d .
+}
+
+Use the frequency graph of the linear generators and unit translations, with inverses. Its rooted distance \(h(v)\) is comparable to \(\max_i |v_i|^{1/(d+1-i)}\) off the origin, by the elementary commutator construction and triangular growth. Translation by any vector in the corresponding radius-\(r\) box costs \(O(r)\) uniformly. General balls have size \(O((1+r)^p)\). Put
+
+\ResearchDisplay{}{%
+m(v)=\left\lceil\inf_w(F(w)^\beta+d(v,w))\right\rceil
+                         \qquad(v\ne0).
+}
+
+It is 1-Lipschitz and \(1\le m\le h\). The count through \(m\le R\) is \(O((1+R)^{d/(3\beta)+d(d-1)/2})\). Indeed each terminal coordinate is at most \(C R^{d-i+1/(3\beta)}\) by triangular propagation for \(R\) steps from \(|w_j|\le R^{a_j/\beta}\). The needed inequality is \(a_j/\beta+j\le d+1/(3\beta)\), equivalent to \(a_j-a_d\le (d-j)\beta\). This last inequality needs checking in large dimension. For certainty the reduction below is restricted to \textbf{\(d=2,3,4\)}, where it follows at once by substitution. The displayed count exponent is strictly below \(n\) in each of these dimensions.
+
+Use the lattice \(\mathbb N_0^n\), with aligned cubes of sides \(s_l=B^l\) for a large integer \(B\). For \(s_l\le h(v)<s_{l+1}\) assign each cluster \((v,C)\) of that side a seed traveling from the lower corner of \(C\) to its parent\textquotesingle s lower corner. Delete the corner offsets one coordinate at a time in fixed order, using one \(n\)-th of the height interval per coordinate. This makes the seed Lipschitz along adjacent types at shared original points, including crossings to the next generation. Apply \textit{PA} with admission height \(m(v)\). Its first ball condition follows from \(h\ge m\) and group growth, since intersecting cubes of comparable sizes are nested. Its annular seed count follows from the preceding count of labels, since at given \(v\) and \(m\asymp R\) the side is at least \(c_B R\) and the seed lies in the parent. Choose the Hölder correction exponent \(\eta<1\) sufficiently close to one. Use a nonnegative correction bounded by \(s_l/4\) and \(C_B m^\eta\), available by the nonnegative fields in PA §1 and the power estimate in §2, with sufficiently small displacement tolerance. Round down. Edge lengths and occupancy are bounded. Write \(T_v(x)\) for the position of the cluster containing \(x\).
+
+The closure \(X_u\) of the origin under all finite compositions of \(T_v\) with \(F(v)\le u\) has cardinality \(O(u^{\alpha_d})\). To see the intended count, each output lies inside its parent. A cube at the origin of side \(C_B u^{\beta\eta}\), rounded up to a generation, traps all compositions: larger generation moves have zero seed on that cube and the correction has the stated bound. For root cells the seed vanishes and the output function \(f(v)=T_v(0)\) has Hölder modulus \(C_B(1+d(v,w))^\eta\), using the common origin along paths. Paths through the omitted zero can be split there using the size bound.
+
+For \(s\le C_B u^{\beta\eta}\), the root outputs of admissible labels meet at most \(C_B u^{\alpha_d}s^{-q/\eta}\) cubes of side \(s\). Indeed a maximal separated set in label distance at scale \(s^{1/\eta}\) has disjoint smaller translated boxes of volume comparable to \(s^{q/\eta}\), all lying in a fixed enlargement of the cost box because \((d+1-i)\beta\le a_i\). This last inequality holds by substitution in the stated dimensions. The Hölder estimate supplies the cover.
+
+Let \(N_j\) count the occupied \(s_j\)-cubes. At generation \(j\), the possible child indices from one initial child, under any number of same-generation moves, are contained in a coordinate-deletion path of at most \(n B+1\) children. The nonnegative correction cannot change an already integral child coordinate, and subsequent deletions retain the same order. Smaller generations preserve the child. Thus one need only count root outputs and outputs of larger moves, then multiply by \(n B+1\). For a fixed occupied cell of side \(r=s_l>s=s_j\), the number of output \(s\)-cells from its generation is at most
+
+\ResearchDisplay{}{%
+C_n B r/s + C_B r^q s^{-(q-1)/\eta-1}.
+}
+
+When \(C_B r^\eta\le s\) this is the path-length bound alone. Otherwise cover its possible labels by \(O_B((r/s^{1/\eta})^q)\) translated boxes of radius comparable to \(s^{1/\eta}\), using the rooted box bound. In a box the correction varies by \(O_B(s)\) along common-point paths, and the seed path varies by \(O_B(s^{1/\eta})\). This gives the second term.
+
+Choose \(q<q'<q/\eta\), so \(q'>3\). Descending induction gives \(N_j\le C_B' u^{\alpha_d}s_j^{-q'}\) below the trapping scale. Indeed after normalizing by the target bound the first summand over larger generations costs at most \(C_n B^2\sum_{l>j}(s_l/s_j)^{1-q'}\), made small by large \(B\). The second costs at most \(C_B s_j^{-(q-1)(1/\eta-1)}\sum_{l>j}(s_l/s_j)^{q-q'}\), small above a fixed bottom scale. The root contribution is absorbed by increasing \(C_B'\). At the trapping scale the bound follows from \(q'\beta\eta<\alpha_d\) in these dimensions. At the finitely many bottom generations use ordinary subdivision. This proves the proposed counting reduction. The weight and transport interface to actual two-arm Markov steps has not been established in this note, and independent checking of the geometric reduction is outstanding.

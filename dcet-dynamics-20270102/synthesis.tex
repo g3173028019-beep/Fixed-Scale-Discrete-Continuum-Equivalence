@@ -1,0 +1,442 @@
+\input{synthesis-header}
+\leaf{01 \quad / \quad DCET \quad 2 JANUARY 2027}{Main findings}{What an observation determines}
+
+In dimension four the minimum directed placement is exactly \textbf{four or infinite} under the full-rank mixed-time hypotheses on page 20. A rank statistic of one fixed-tick word table decides between those outcomes.
+
+In general dimensions we give two recognition tests on the same stationary word probabilities. Together they characterize exact agreement of a separated countable model with bounded jumps and a smooth ordinary heat model. Neither test prescribes a correspondence.
+
+\section{What changed}
+Continuous likelihoods are allowed, even with infinite fibers. A minimal smooth realization need not be unique. A single analytic binary law in dimension five has exactly two cyclic smooth realizations up to marked isometry. Three independent records starting at the same unobserved point distinguish them.
+
+The existence tests allow us to leave the dimension open. Numerical classifications are sharper in specific families. A four-dimensional measured orbifold can force ten dimensions in every ordinary smooth realization. A different four-dimensional quotient has exact minima of four directed coordinates under concentration, five reversible coordinates, and seven smooth dimensions.
+
+\section{Fractal geometry at a fixed scale}
+At criticality the weak cosine forecast recovers the first fraction \(a\) of a length-\(N\) history, at exponential precision, with limiting optimal probability
+\[
+                         \frac{2}{\pi}\arccos\sqrt a .
+\]
+The missing coefficient in the previous bound is exactly one. This holds in every prescribed chart. At exact precision, one history carries the entire posterior almost surely, although a Cantor set of other histories with the same limiting word frequencies gives exactly the same forecast.
+
+\section{Precision has a geometric cost}
+For finite Fourier observations on a flat torus, the number of significant predictive directions grows like a power of log precision. A variational problem in the frequency lattice gives its coefficient. Reversibility can force a strictly larger leading number of states for the same prediction accuracy.
+
+\guide{Research proofs and targeted internal checks. The checkpoint lists assumptions, dependencies and open problems.}
+
+\leaf{02 \quad / \quad THE EXACT QUESTION}{Two-sided recognition}{How to test a table at one tick}
+
+Fix a finite alphabet. The data \(p[i_1\cdots i_j]\) are stationary word probabilities for every length. Summing over a letter makes a blank. On a smooth space the positive tick is absorbed into the metric and the step is \(K=e^{\Delta}\) with \(\Delta\le0\). The measured functions \(f_i\ge0\) sum to one and act by multiplication. The words are the numbers
+\[
+          \langle1,M_{f_{i_1}} K M_{f_{i_2}}\cdots K M_{f_{i_j}}1\rangle .
+\]
+The discrete model uses site probabilities and a stochastic transition on a finite or countable set. Its stationary word formula is the same matrix product. There is no map between sites and smooth points in this definition.
+
+\section{The countable test}
+In the earlier box criterion ED, choose integers \(J,b\) and test every finite box of \(\mathbb Z^n\). Seek site probabilities, a transition supported within distance \(J\) in maximum norm, and masses totaling at most one with mass at least \(1/b\) at the origin. Impose row sums and incoming masses exactly away from the boundary, and as upper bounds near it. The mass of paths staying in the box for any tested word may be at most its observed probability.
+
+These finite tests at increasing radii give a common infinite array by compactness. Mass can escape, but the origin retains positive mass. The surviving stationary word measure is dominated by the target. Ergodicity forces it to normalize to the entire law. Smooth connected heat laws are mixing, so the argument applies. Rounding any separated placement into sufficiently small cubes proves necessity. Scaling integer positions gives any prescribed positive spacing. Adding detailed balance gives the reversible test.
+
+\section{The smooth test}
+The new theorem AR tests a dimension \(d\) by a sequence of finite polynomial feasibility problems. The next page explains how the constraints force a manifold. The possible positive dimensions on either side are upward closed by padding sites or adding invisible circles. For a fixed table the two sets are independent constraints. This does not give a numerical formula for their minima in every family.
+
+\guide{Chapters \chap{atlas}--\chap{review-atlas} and the earlier ED, referenced in \chap{atlas}. Both criteria use entire word tables and unbounded test levels. These are exact existence tests. Finite termination is not asserted.}
+
+\leaf{03 \quad / \quad THE SMOOTH REALIZATION TEST}{Building a manifold from moments}{A manifold forced by its moments}
+
+Search in an ambient cube of dimension \(m=d(3d+11)/2\). The geometric unknowns are a probability measure \(\mu\) in the interior and a smooth vector function \(r\). On the support require
+\[
+              r(x)=x,\qquad P=Dr=P^\top=P^2,\qquad
+                           \operatorname{tr}P=d .
+\]
+This confines the support locally to a smooth \(d\)-dimensional patch, since \(r-\mathrm{id}\) has derivative of rank \(m-d\). Two integrated identities make the patch real geometry.
+
+\section{How to exclude spurious supports}
+For all polynomial vector fields \(V\) require
+\[
+                 \int\operatorname{tr}\big(P D(PV)\big)\,d\mu=0 .
+\]
+The support is invariant under every flow of a field \(Pv\) for constant \(v\). Indeed the divergence term supplies a smooth weight making the integral invariant, and a positive weight cannot change support. At every point these flows supply \(d\) independent directions. Their successive short motions fill the patch. On this manifold the identity says that the integral of every divergence vanishes. It forces volume measure, initially up to one constant per component. A Poincaré inequality with one finite constant forces connectedness. Conversely a smooth isometric embedding with the nearest-point map in a tube supplies the data.
+
+\section{A calculation using just the original tick}
+For \(L=-\Delta\), write \(A=(1+L)^{-1}\). A vector can be recorded by its integrals against polynomials and a quadratic norm bound. Testing \(v((1+L)f)=u(f)\) gives \(v=Au\) by density. The continuous function \(g(z)=\exp(1-1/z)\), with \(g(0)=0\), satisfies \(g(A)=K\). Rational polynomial approximations to \(g\) with specified errors now compute every word.
+
+All these operations become finite real polynomial constraints at each level. One integer bounds the geometry and an integer sequence controls approximation degrees and coefficients. Full consistency in the limit follows from compact boxes and the derivative tolerances. No decreasing microscopic mesh appears.
+
+\guide{Chapter \chap{atlas} gives the constraints and proof. Chapter \chap{review-atlas} removes mark regularity from the witness search and proves additional Borel results. The unrestricted descriptive complexity of smooth geometry is still a separate question.}
+
+\leaf{04 \quad / \quad OBSERVABLE GEOMETRY}{Positive reconstruction}{When a quotient carries the whole law}
+
+Word probabilities give inner products by reversing one half and joining the halves. Missing zero waits are recovered by the moment problem for the positive injective heat step. This determines a Hilbert space \(\mathcal H\), the closed span of the words applied to the unit. In a given realization this space can be smaller than the full \(L^2\) space. A dense span alone does not identify multiplication.
+
+\section{An intrinsic order test}
+Let \(C\) be the closed cone of nonnegative sums of vectors formed from the unit using positive rational heat waits and multiplication by nonnegative continuous functions of the observed tuple. Write \(C^*\) for the vectors pairing nonnegatively with \(C\). Then
+\[
+                               C=C^*
+\]
+holds exactly when these experiments generate the whole nonnegative cone of an \(L^2\) factor, with \(\mathcal H\) its entire linear space. In that case it holds in every realization. Self-duality makes orthogonal projection onto \(\mathcal H\) positive. Its square inequality becomes equality on its bounded range. Products and a compact quotient follow.
+
+\section{The continuum behind the factor}
+The quotient comes with a distance and probability. If \(L_b\) denotes the fiber over \(b\), then every \(x\in L_b\) has the same distance to \(L_{b'}\), namely the base distance \(d(b,b')\). The conditional probabilities over those fibers admit a coupling supported entirely on pairs at that distance. Conversely these conditions force heat to act on the quotient by the same operator. They suffice to recover every measured word.
+
+Even without self-duality there is a coarsest metric quotient carrying the observations. The wave equation enlarges an observable open region to its metric neighborhoods. Iterating this operation recovers the quotient, including singular fibers. Its marginal probability and distance need not determine the induced time dependence. Additional hidden directions can change the drift on observable coordinates.
+
+\guide{Chapters \chap{cone}--\chap{germs} and \chap{quotient}--\chap{review-quotient}. A submetry sends each ball onto the ball of the same radius in the quotient. In the smooth unweighted case, the heat-preserving map is a Riemannian submersion with minimal fibers.}
+
+\leaf{05 \quad / \quad FOUR DIMENSIONS}{The cost of smoothness}{How four dimensions can require ten}
+
+For a compact connected effective Riemannian orbifold of dimension \(r\ge2\), take its heat with a smooth strictly positive density and a continuous finite likelihood tuple separating points. Among all such tables, the largest possible minimum dimension of an ordinary closed smooth unweighted heat realization is
+\[
+                            r+\binom r2.
+\]
+In particular the sharp worst case in dimension four is \textbf{ten}. The number refers to the least smooth dimension of the same probability law. Singularities of the quotient and the choice of observation matter.
+
+\section{Where the extra dimensions come from}
+A frame of the quotient has \(r(r-1)/2\) angular degrees of freedom. Lifting to the orthonormal frame manifold removes the local finite stabilizers because an isometry fixing a frame is locally the identity. The vertical metric can supply the required density. This gives the universal upper bound.
+
+For sharpness the examples arrange the topology of the regular set so that local stabilizers have tightly constrained actions on the hidden fiber of any competitor. Their cohomological action and the degrees of the invariant polynomials force the fiber to have at least the full frame dimension. In dimension four even a local group of order 36 suffices for the lower bound. One version of the experiment certifies the lower bound with four categorical readings at independent mean-one exponential waits whose values are discarded. That certificate uses its specified random clock.
+
+\section{A different exact example}
+For the quotient of the round \(S^7\) by the cubic representation of \(SU(2)\), one separating family of strictly positive invariant polynomial likelihoods gives the following sharp minima at a single tick.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Metric quotient & Directed & Reversible & Smooth\\ \midrule
+\(4\) & \(4\) & \(5\) & \(7\)\\ \bottomrule
+\end{tabular}
+\end{center}
+The directed lower bound assumes stationary concentration. Reversibility suffices on its own. The ten-dimensional example and this seven-dimensional one have different geometry.
+
+\guide{Chapters \chap{excess}--\chap{excess-law} prove the general maximum, the topological checks and the two examples. The ordinary smooth minimum is measured against all smooth competitors, including ones with additional unobserved variables.}
+
+\leaf{06 \quad / \quad AMBIGUITY}{Two smooth geometries}{One analytic law, two nonisometric metrics}
+
+A stationary binary heat experiment on a closed real analytic five-manifold has exactly two cyclic smooth realizations up to marked isometry. They are nonisometric even if the sensor is erased. Here cyclic means that the linear span of all observed heat words applied to the unit is dense in the whole \(L^2\) space. The two models agree for every positive schedule. On each model the algebra obtained by products and gradient pairings has rank three.
+
+\section{The operation that exchanges them}
+The hidden fiber is a real projective plane. Its harmonic functions come from even degrees on a sphere. On degree \(2j\) multiply by \((-1)^j\). This defines an isometry of the function space fixing constants and commuting with the round fiber heat. A trace-free quadratic function on the sphere connects degrees \(2j\) only to \(2j\) and its two neighbors. Commuting that multiplication with the Laplacian removes the middle degree. The sign operation now changes the sign of the entire commutator.
+
+The two metrics couple the measured base to these vertical operators with opposite signs. A unitary intertwines the heat steps and measured multiplications, so it preserves every word probability. It can send a nonnegative function to a negative value somewhere. It therefore need not preserve the multiplication of two independently prepared hidden vectors. This is exactly the information the ordinary records miss.
+
+\section{How to distinguish them}
+Start independent records at one shared unobserved stationary point. Two records have the same law by ordinary reversibility. A suitable three-bit experiment, one bit on each branch, distinguishes the pair. The same distinction survives in three calibrated scalar forecasts, although several dimension and pressure statistics agree. By a separate rigidity argument every smooth competitor projects by a minimal-fiber Riemannian submersion onto exactly one of the two alternatives.
+
+\guide{Chapters \chap{transplant}--\chap{review-codim} and \chap{dual-readout}. The ambiguity uses incomplete observation rank. A single full-rank patch of the appropriate recovered algebra gives a different rigidity theorem. General cyclic ambiguity in dimension four is addressed separately in the checkpoint.}
+
+\leaf{07 \quad / \quad BRANCHING}{The third record}{Why three branches restore multiplication}
+
+Suppose a smooth source is cyclic. From a common stationary root run three independent copies after positive heat waits. Equality of all such records with a second smooth heat model is equivalent to a unique Riemannian submersion from the second space onto the first with minimal fibers and the marks pulled back. There is no cyclicity requirement on the competitor. If both models are cyclic, this is a marked isometry.
+
+\section{A defect with a sign}
+The ordinary words give a unital isometry \(J\) from \(L^2\) of the first model into the second, intertwining heat and measured multiplication. Three branches give equality of the trilinear forms \(\int uvw\) on smooth inputs. Use approximation by linear combinations of conditional branch probabilities followed by a fixed heat smoothing. Consequently
+\[
+             B(u)=(Ju)^2-J(u^2)\quad\text{is orthogonal to }\operatorname{ran}J.
+\]
+Let \(u_t=e^{t\Delta}u\). The range reduces heat, so the same orthogonality holds for the gradient energy. Integration by parts on the two manifolds yields
+\[
+  \frac{d}{dt}\|B(u_t)\|_2^2
+    =\frac{d}{dt}\left(\int(Ju_t)^4-\int u_t^4\right)
+    =-3\|\nabla B(u_t)\|_2^2 .
+\]
+A zero defect stays zero after a heat step. Multiplying by a measured letter also preserves it, and polarization propagates the identity to linear combinations. Cyclicity and smoothing now recover all products. The submersion follows from the product identity for the Laplacian.
+
+\section{Why the hypothesis matters}
+One fixed noncyclic analytic four-dimensional experiment has a different property. For each \(j\ge3\) there are arbitrarily small analytic changes agreeing on every star through order \(j-1\), yet distinguished at order \(j\). Every arm can be arbitrarily long. Thus counting arms at a single root need not yield any finite recognition order. A four-leaf tree with an internal edge can recover more.
+
+\guide{Chapter \chap{triple-extra} proves the dissipation formula. Chapters \chap{branches}--\chap{hierarchy-min} give the analytic family, its hierarchy and its smooth minimum. The extra joint experiments are not inferred from ordinary one-chain probabilities.}
+
+\leaf{08 \quad / \quad COUNTABLE ROOTS}{Three versus four}{How branching changes exact placement}
+
+A countable model can reproduce three independent futures of any finite smooth heat observation at a fixed positive waiting time. We can even match every ordinary record in each arm, with fresh independent emissions. The universal construction uses long jumps. For four futures no countable mixture works for any nonconstant continuous likelihood on a connected smooth space.
+
+\section{An elementary cubic construction}
+Take nested finite partitions, let \(E_j\) be cell averaging, and choose an independent positive integer \(N\) with \(\Pr(N=j)=2^{-j}\). Retain just \(N\), the cell at that level and a scalar \(Z_N\) with two possible values. Put
+\[
+      Ju=E_{N-1}u+Z_N(E_Nu-E_{N-1}u).
+\]
+At \(N=j\), choose the two roots of \(z^2-z=\Pr(N\le j)/\Pr(N=j)\) with mean zero. Expand a triple using the successive averaging differences. A single occurrence of the latest level integrates to zero. Two or three occurrences have the right contribution because the conditional second and third moments of \(Z_j\) agree. Thus the map preserves the required triple integrals and is an isometry.
+
+Fine enough partitions control every signed row on all heat-kernel sections at the specified half tick. The compressed heat matrices then give positive stochastic transitions. The more general construction in chapter \chap{review-cubic} also permits likelihoods that vanish.
+
+\section{The fourth branch and the cost of locality}
+A fourth copy tests the squared error of multiplication. On the nonconstant continuous metric quotient the resulting isometry would preserve all products. Evaluation at each root atom would then be a point evaluation. The nonatomic quotient law could not be recovered as their countable mixture.
+
+Locality can already fail for a tree of degree three. Take two children one tick after a common root. Give each child two independent arms. Agreement on all these tests forces every positive-mass hidden row to have infinitely many successors. Thus a bounded jump cap at positive spacing is impossible for this quartet.
+
+\guide{Chapters \chap{cubic}, \chap{review-cubic}, \chap{branches} §§8 and 13–15, and \chap{trees}. A vertex with four branches and a balanced tree with four leaves test different information.}
+
+\leaf{09 \quad / \quad CHAOS AND FORECASTS}{The all-chart arcsine theorem}{A Brownian maximum sets the readable length}
+
+Sample stationary circle heat with eigenvalues \(r^{j^2}\). At angle \(x\), emit sign \(s=\pm1\) with probability \((1+s\epsilon\sqrt2\cos x)/2\). Take a sufficiently small fixed positive \(\epsilon\) and
+\(r=1/2+\epsilon^2/2+\rho\epsilon^4\), \(|\rho|\le1\).
+Write \(h\) for the sign entropy rate and \(\chi\) for the average log contraction of scalar forecast intervals. At \(h=\chi\) the previous edition recovered the history from one exact signed forecast almost surely.
+
+\section{The finite-resolution law}
+Give the observer just the forecast cell of width \(e^{-\chi N}\). The forecast can be the actual next-plus probability in its affine normalization or any prescribed initial chart. The grid translation can be chosen arbitrarily. For \(0<a<1\) the limiting optimal probability of reading the newest \(\lfloor aN\rfloor\) signs exactly is
+\[
+             \Pr\{\arg\max_{[0,1]} B>a\}
+                    =\frac2\pi\arccos\sqrt a
+\]
+for a standard Brownian motion \(B\). The probabilities for one quarter, one half and three quarters of the nominal length are \(2/3,1/2,1/3\).
+
+\section{Where the coefficient comes from}
+Track the log probability of a sampled prefix minus the log width of its forecast interval. At criticality this centered sum converges after square-root scaling to \(X=vB\). The mass of the measured cell must see the earlier maximum. The difficult inequality bounds excess mass from other prefixes. Fourier cancellation near a heavily occupied cell, a bound on long common suffixes, and a search over earlier scales force that excess to be negligible at the fluctuation scale.
+
+The log posterior loss divided by \(\sqrt N\) converges to \(\max_{[0,1]}X-\max_{[a,1]}X\). A separate argument is needed when this difference is zero. The earlier endpoint comparison and a test on finer grids then show that the posterior of the sampled prefix actually tends to one on that part of the limit.
+
+\guide{Chapters \chap{contact}--\chap{check-contact}. For moving parameters with \(\sqrt N(\chi_N-h_N)\to b\) at a positive critical strength, use \(X(s)=vB(s)+bs\). This is a drift crossover at fixed sign spacing.}
+
+\leaf{10 \quad / \quad CONDITIONAL GEOMETRY}{A point mass and a Cantor set}{An exact forecast can hide a Cantor set}
+
+At the critical value, the conditional law given an exact sampled forecast is almost surely one point. Yet the full preimage contains a Cantor set of histories with every correct limiting word frequency. This statement concerns a typical forecast under the true singular distribution. An arbitrary history in that Cantor set need not be typical for the conditional law.
+
+\section{Why the statements coexist}
+Conditional probability is determined by how mass in shrinking neighborhoods is shared. The full fiber asks which infinite histories can hit a value at all. A construction using successive small changes of the statistical weights supplies many such histories. For each new extension one controls the transient before switching again. The construction preserves every finite test in the limit. It reaches the zero-dimensional endpoint of the multifractal spectrum of a fiber with positive total dimension.
+
+\section{What is still random}
+After observing one finite cell, the rescaled log mass-to-width path is recoverable through the time of its maximum. The remaining uncertainty has an explicit conditional law. After centering at the maximum, reversing the vertical sign and normalizing the remaining duration, the path is a Brownian meander, a Brownian path conditioned to stay positive for one unit of time. Its limiting law is independent of the decoded part. The scaling of unresolved blocks and the order of posterior moments contain information that the position of the maximum alone does not.
+
+\section{Where this law fails}
+The sharp arcsine result extends to a weak height sensor on every fixed round sphere, with the heat tick set at criticality. The balance \(h=\chi\) alone cannot imply it. A two-state example at arbitrarily weak critical strengths has exact coincidences of update products. It hides a positive rate of information even at infinite precision. The scalar overlap and separation estimates are therefore substantive hypotheses.
+
+\guide{Chapters \chap{check-contact}, \chap{posteriors} and \chap{local-blocks} distinguish the actual conditional law from the full fiber. Chapters \chap{universality}--\chap{check-universal} give extensions and failures, with further exceptional cases in \chap{resonances}.}
+
+\leaf{11 \quad / \quad INVERSE FRACTAL DATA}{Recovering a singular law}{Reading a singular law from length}
+
+Let \(\mu\) be the stationary critical forecast law in a fixed normalized chart, and \(I_J(y)\) the cell containing \(y\) in a translated grid of mesh \(2^{-J}\). For a Lebesgue-typical location the ordinary density of this singular law vanishes. A different statistic survives. The functions
+\[
+                    \sqrt{1+J}\,2^J\mu(I_J(y))
+\]
+converge in Lebesgue measure to a finite nonnegative function \(f\). This function has infinite integral and is positive at almost every location in the support with respect to length. It is independent of the deterministic grid translations.
+
+\section{The high peaks recover the measure}
+The actual singular distribution is recovered by thresholding this function. For every continuous test \(\Phi\) and fixed sufficiently weak positive critical strength,
+\[
+ \lim_{t\to\infty} t\int_{\{f>t\}}\Phi(y)\,dy
+       =\frac{1}{v}\sqrt{\frac{2\chi}{\pi\log 2}}\,\int\Phi\,d\mu .
+\]
+In particular conditioning uniform length on a sufficiently high superlevel set gives the original distribution in the weak limit. The formula needs no averaging over histories. The result is sensitive to which changes of scale and volume are allowed. A continuous Jacobian has a controlled effect. General bi-Lipschitz changes need not preserve the unaveraged limit.
+
+\section{What one typical point can reveal}
+In the specified product family of independent critical cosine experiments, record only the masses of balls of radii \(e^{-n}\) centered at one typical point, for all sufficiently large \(n\). Even with the unknown metric power and the allowed distortion, the fluctuations determine the number of factors, their strengths with multiplicities, and their heat multipliers. First-order local dimension would conflate the metric power with the number of factors. Fluctuations at the square-root log scale separate them.
+
+\guide{The rescaled density is F47 in chapter \chap{fourier}. The tail identity is DT in chapter \chap{density}. Use chapter \chap{crossover} for the product inverse and chapter \chap{universality-inverse} for coordinate changes.}
+
+\leaf{12 \quad / \quad PREDICTION}{Two halves of a record}{One cut measures a cubic action}
+
+Remove the present letter, read the past in reverse and the future forwards. Their joint law is determined by ordinary words. In a reversible continuum the two marginal laws agree. Relative to their product the density is a positive operator \(D=B^*B\), where \(B\) takes a function of the future to its conditional expectation at the current state.
+
+\section{How many predictive directions survive?}
+On a flat torus with positive heat tick \(\tau\) let \(Q\) be the quadratic form giving the energies of its Fourier characters. Let \(S\) be the joint Fourier support of a finite trigonometric likelihood tuple, \(C=\operatorname{conv}S\) and \(k\) the rank of its generated lattice. First assume the letters span all these characters. In the real span of the lattice form
+\[
+ A(p)=\inf\left\{\int_0^T Q(\gamma(s))\,ds:
+            \gamma(0)=0,\quad\gamma(T)=p,\quad\dot\gamma\in C\right\}.
+\]
+The duration is free. The cost is homogeneous of degree three. Let \(V\) be the volume of its unit sublevel in lattice units. Then
+\[
+         \#\{\lambda_j(D)\ge e^{-u}\}
+                    \sim m(u):=V\left(\frac{u}{2\tau}\right)^{k/3}.
+\]
+The same leading count holds for approximation of the joint law by a positive mixture of independent identical halves with the correct marginals.
+
+\section{Why a third power appears}
+One observed letter moves a frequency by a bounded distance. A path reaching a frequency of size \(R\) needs order \(R\) moves. At each high step heat multiplies a coefficient by an exponential whose negative logarithm is quadratic in frequency. Summing along the path gives a cubic cost. A signed cylinder statistic realizes a near-minimizing path. In reverse, every possible path must pay the same asymptotic lower cost. The two sides of the cut account for the factor two. The path integral describes the leading cost of discrete Fourier moves at the original tick.
+
+\guide{Chapter \chap{predict} gives the proof. The scalar extensions in \chap{hankel-scalar} also treat alphabets that do not supply separate quadratures. When a nontrivial finite symmetry preserves all letters, the leading count must take account of it.}
+
+\leaf{13 \quad / \quad STATIONARY APPROXIMATION}{Prediction by a stationary model}{A local prediction bound for every past}
+
+A factorization at one cut need not be realizable by one stationary model at every cut. In the character-spanning torus experiment the optimal leading counts agree. At precision \(e^{-u}\) a single directed model with \((1+o(1))m(u)\) sites approximates all finite and infinite past log predictions uniformly. Its stationary mismatch distance, the least probability of a different letter at one tick in a stationary joining, is at most \(e^{-u}\). Both relative entropy rates are at most \(e^{-2u}\). Each of these requirements alone needs this many sites to leading order.
+
+\section{A positive factorization for all words}
+Compress the operators \(K^{1/2} M_{f_i} K^{1/2}\) to the Fourier modes of low action. Any excursion beyond this region must pay for both the way out and the way back. The resulting probability error per inserted letter is exponentially small at twice the action cost. Positivity of the smoothed kernels controls filtering uniformly over histories.
+
+Tile the retained lattice points by large Fourier cubes. Make each cube periodic, so multiplication becomes diagonal with nonnegative letter probabilities. One state per frequency suffices for this main term. Only the edges of the cubes and the uncovered modes need corrections. Shifting signed factors by constants makes them positive. Their errors can be pooled by letter and absorbed in a finite low-frequency block. The total state cost of the corrections is of smaller order.
+
+\section{A cost of reversibility}
+At visible rank \(k\ge2\), for generating quadratures with strictly positive likelihoods, any reversible approximation at this accuracy requires a strictly larger leading count. The central letter between the two histories forces an almost square simultaneous dilation by probability matrices. A dilation at the free leading count would give an orthonormal basis of exponentials on the action body. But the body is strictly convex, by the quadratic cost on the last part of every pair of paths. In dimensions at least two it cannot tile by translations. The one-dimensional body is an interval and permits the free count.
+
+\guide{See chapters \chap{stationary}--\chap{dilation} and \chap{reversible-loss}. The comparison allows the finite model to change with accuracy. The geometric obstruction uses the convex spectral-set theorem of Lev and Matolcsi.}
+
+\leaf{14 \quad / \quad EXACT MODEL SIZE}{Hidden mass and spatial dimension}{How many sites carry the probability?}
+
+Let \(N_\pi(e^{-u})\) denote the smallest number of sites carrying stationary mass at least \(1-e^{-u}\). The model is now fixed and exact. In the torus experiment, any countable realization must satisfy
+\[
+                        N_\pi(e^{-u})\ge (1-o(1))m(u)
+\]
+because deleting the other root states gives a product decomposition at the cut with that error. This needs no hypothesis about jump range or tails.
+
+\section{Sharp spatial exponents}
+At prescribed positive spacing a directed placement in \(k\) coordinates attains order \(u^{k/3}\). Its probability outside radius \(R\) is at most \(C e^{-cR^3}\). A second chain of auxiliary states supplies exactly the missing return probabilities. Its fast localization follows by approximating the resolvent on a sequence of eigenvalues decreasing at least as fast as a Gaussian. In \(n\ge k\) coordinates the optimal mass-tail power is \(3n/k\). The lower bound follows from packing and the cut estimate.
+
+For the strictly positive generating trigonometric experiments the reversible count has the same order in \(k+1\) coordinates. The leading constant of the free cut is more delicate. Even a directed fixed realization of bounded outdegree must have a strictly larger lower limiting coefficient. Matching the leading constant when the model varies with precision does not contradict this.
+
+\section{Three simultaneous futures}
+At the minimum placement dimension the third branch doubles the exponent. A triple of Fourier modes can have nonzero moment only under an additive relation. Conversely every required triple must occur somewhere in the same discrete row. The argument combines the number of such triples with a bound on how many modes fit at a single site. For the stated positive torus experiment the order \(u^{2k/3}\) and dimension \(k+1\) are attainable together, even by a reversible family on any prescribed positive ray. A fourth branch rules out countably many sites.
+
+\guide{Chapters \chap{cubic-tail}--\chap{tail-constant} treat ordinary records. Chapters \chap{triple-jumps}--\chap{review-triple-tail} treat common roots. A mass-tail power is a bound on stationary mass in space, distinct from a bound on likelihood oscillation.}
+
+\leaf{15 \quad / \quad THE SENSOR MATTERS}{A continuum of prediction exponents}{Changing the sensor at the same heat tick}
+
+The prediction exponent is not generally a dimension divided by three. The cubic law uses bounded Fourier shifts. An observation with arbitrarily high frequencies can move much farther in one step. The cost of the move must then include the size of the Fourier coefficient of the likelihood itself.
+
+\section{Three regimes on a flat torus}
+Use a torus of dimension \(d\) and a fixed ordinary heat tick. The table describes the power of \(u\) in the eigenvalue count of the joint past--future law at threshold \(e^{-u}\), with full-dimensional examples in each row.
+
+\begin{center}
+\begin{tabular}{@{}lc@{}}\toprule
+Observation class & Power\\ \midrule
+Generating finite trigonometric alphabet & \(d/3\)\\
+Constructed entire likelihoods, \(s>2\) & \(d/(3-2/s)\)\\
+Analytic binary sensor under the stated random perturbation & \(d/2\)\\ \bottomrule
+\end{tabular}
+\end{center}
+
+The intermediate examples use tails of size \(\exp(-a|j|^s)\) and separate competing frequency jumps. They attain a continuum of powers. For the last row the probability-one statement is for a specified distribution of Fourier coefficients. Topological genericity is different. A residual set can have different exponents along different scales.
+
+\section{From prediction to a placement obstruction}
+In the random binary regime, the strict-cut coefficient involves the effective time
+\(\tau/(1-2^{-2/d})\).
+Moving the cut between adjacent letters instead of omitting the present changes the coefficient. The slow decay reflects fast access to new spectral directions. A common stationary realization with the specified concentration must have exponentially growing jump balls at one tick. For reversible models this growth is forced from every positive-mass starting site without any stationary tail hypothesis. In particular the dimension detected by prediction does not guarantee a finite Euclidean placement.
+
+\guide{Chapters \chap{infinite-hankel}--\chap{middle} give the sharp counting laws and specify the randomness, genericity and placement hypotheses. The scalar polynomial staircases in \chap{hankel-scalar} also distinguish filters with the same leading power.}
+
+\leaf{16 \quad / \quad TIME}{Elapsed-time rigidity}{Why changing the clock can forbid placement}
+
+Ordinary mixed-word agreement compares the given transitions and all measured compositions. It need not enforce equality of two hidden matrices whose total elapsed times happen to agree. Requiring that extra identity changes the problem even when every microscopic clock is bounded away from zero.
+
+\section{Exact addition}
+Let the allowed times form \(S\subset(0,\infty)\). If each state has finitely many possible successors across the schedules and the steps preserve a common stationary probability, an infinite communicating class with exact addition requires a nonzero group homomorphism
+\[
+        h:\langle S\rangle_{\mathbb Z}\longrightarrow\mathbb Z,
+                \qquad 0\le h(s)\le C\quad(s\in S).
+\]
+Its values count an integer contribution to elapsed time. In the spectrally local heat setting with an infinite-range readout, the sharper criterion is the existence of such a grading positive on every allowed gap. A constructive converse retains the same number of geometric coordinates as the assumed local spectral representation.
+
+On \(S=[a,c]\), \(0<a<c\), every positive-mass class has diameter at most
+\[
+                      \bigl(\lfloor a/(c-a)\rfloor+1\bigr)J
+\]
+for a common one-step jump cap \(J\). Separated states in finite dimensions then give finite classes. An ergodic heat law with a nonconstant continuous readout cannot be realized this way. Commutation by itself does not give that obstruction.
+
+\section{Where fractal structure enters}
+For suitably chosen perfect zero-dimensional schedules, permitting arbitrary choices, Borel choices or continuous choices of the hidden transition leads to distinct answers. The continuous problem involves probability polynomials in an auxiliary integer length. Their coefficients can vary continuously even where no positive integer length can be chosen continuously. In these examples the fractal schedule is supplied by construction. The arithmetic restriction is forced by agreement.
+
+\guide{Chapter \chap{schedule} audits and strengthens the earlier mixed-time theorem EM. See \chap{graded} for controlled versions and \chap{check-schedule} for further checks. No additivity of hidden elapsed times is assumed elsewhere unless stated.}
+
+\leaf{17 \quad / \quad A CONTROLLED CONTINUUM}{Controlled dynamics}{Why a four-torus can require 21 coordinates}
+
+Use finitely many integral automorphisms on a \(d\)-torus, each accompanied by a fixed positive Gaussian heat smoothing, and allow each reverse control. Measure a strictly positive trigonometric alphabet supplying all coordinate quadratures. Write \(H\) for the group generated by the induced integer matrices on frequencies and
+\[
+                            \Gamma=\mathbb Z^d\rtimes H .
+\]
+The \(\mathbb Z^d\) term records the translations supplied by multiplication by measured characters.
+
+\section{The exact group test}
+In the comparison requiring the corresponding forward and backward microscopic transitions to be stationary adjoints, finite placement exists exactly when \(\Gamma\) has polynomial growth. If its word balls grow as \(R^p\), the sharp dimension is \(p+1\), without a tail assumption. A concentrated directed realization with independently specified steps is possible in the polynomial case and needs at least \(p\) coordinates. Common-root agreement with two or three branches forces \(p+1\) even for directed steps in the stated setting.
+
+In dimension four the list of all finite adjoint minima is
+\[
+                      5,\quad 7,8,\ldots,19,\quad21 .
+\]
+The gaps at six and twenty have different origins. Counting the growth contributions from the successive linear and translation layers gives the possible group degrees. The sharp extra coordinate requires an obstruction to fitting the corresponding local geometry at its growth exponent.
+
+\section{One autonomous example}
+A separate construction puts the obstruction for the elementary upper-triangular shears into a single symmetric strictly positive analytic Markov kernel and one binary observation. On the four-torus the reversible minimum is 21 and the directed lower bound under concentration is 20. This kernel is nonlocal. These numbers are not claimed for ordinary Riemannian heat on the flat four-torus.
+
+\guide{Chapters \chap{tails}, \chap{review-tails} and \chap{graded} give the group calculation, its intrinsic interpretation and the autonomous construction. See \chap{check-triple-jumps} and \chap{higher-stars} for branching.}
+
+\leaf{18 \quad / \quad LOCALITY}{Stationary tails and jump graphs}{What bounded degree can and cannot do}
+
+At every finite list of positive clocks, an ordinary heat experiment with finitely many continuous likelihoods admits a common countable stationary model with a bounded number of possible neighbors. It can be made reversible. Its union graph can have exponential growth, which is incompatible with a separated finite-dimensional placement and bounded jump lengths.
+
+\section{Finitely many versus infinitely many clocks}
+On every flat torus of dimension at least three, a particular separating finite trigonometric probability tuple gives all the following conclusions.
+\begin{itemize}
+\item Every finite clock list admits a bounded-degree reversible model.
+\item On a compact positive interval a common concentrated directed model fits in the smooth dimension.
+\item No infinite set of distinct clocks permits a common bounded-degree reversible model.
+\end{itemize}
+The obstruction comes from positivity at the zeros of the likelihoods. Replacing each letter by an independent uniform letter with an arbitrarily small fixed positive probability removes it. With that noise the sharp reversible dimension becomes \(d+1\) on the interval. The measured linear span still recovers the original letters by signed linear combinations. Such recovery does not preserve nonnegativity on a hidden site.
+
+\section{When the tails are unrestricted}
+A stationary directed chain in \(n\) separated coordinates has at most \(O((1+L)^n)\) states within \(L\) jumps of any one start. This says little about how much mass lies near any fixed start. The stationary concentration condition used throughout is
+\[
+ \log N_\pi(e^{-u})=o(u).
+\]
+It holds for every stretched exponential spatial tail. Without it, entropy and spatial bottleneck estimates still restrict arbitrary realizations. For immersive alphabets even a line with one common jump ratio across all sufficiently short ticks fails in smooth dimension two. An arbitrary fixed tick with an independently chosen cap is a different question.
+
+\guide{Chapters \chap{realize}, \chap{review-realize}, \chap{noise} and \chap{tail-line} separate these hypotheses. The interval obstruction for the specified letter tuple uses ordinary likelihoods. Signed band tests and positive likelihood placements need to be distinguished.}
+
+\leaf{19 \quad / \quad LOCAL INFORMATION}{The curvature correction}{When sixteen successors are insufficient}
+
+For a finite-alphabet process, let \(h\) be its entropy rate. On an \(m\)-letter window, consider all ways of expressing its probability table as a mixture of products \(p_1\otimes\cdots\otimes p_m\) of single-letter probability vectors. Let \(S_m\) be the largest mean value of \(\sum_i H(p_i)\) in such a mixture. The difference
+\[
+                            \mathcal C=h-\inf_m S_m/m
+\]
+is a cost per tick imposed on the hidden movement. Conditional emissions can supply only the product part of the randomness.
+
+\section{Information and branching}
+Any exact countable stationary realization with at most \(D\) successors per state satisfies \(\log D\ge\mathcal C\). The approximation theorem in \chap{bar-d} gives a matching integer threshold \(\lceil e^{\mathcal C}\rceil\) for the specified finite stationary approximations, allowing the site sets to grow. The jump lengths there need not be uniformly bounded.
+
+\section{How the metric enters}
+Take ordinary heat on a fixed closed smooth manifold. For a suitably resolving family of finite positive likelihoods, with the observation alphabet allowed to depend on the positive heat time \(t\), the first-order expansion is
+\[
+        \mathcal C=d\log2-\frac{t}{2}\int_M\operatorname{Scal}\,d\mu+o(t).
+\]
+Here \(\mu\) is normalized volume and the round unit two-sphere has scalar curvature two. In dimension four a negative mean scalar curvature pushes the cost above \(\log16\), but below \(\log17\) for sufficiently small positive times. Some state in every exact countable realization must then have at least 17 successors. With positive mean the sharp integer for approximation is 16. Zero mean requires more information.
+
+This expansion compares different observation experiments. It is not a continuum limit of a discrete model. The separation of its sites can be fixed throughout. The number of neighbors and the required Euclidean dimension are separate quantities.
+
+\guide{Chapters \chap{tails}, \chap{bar-d} §§12--19 and \chap{curvature-bound}. The correction is proved for the specified resolving alphabets and the supremum over finite alphabets. It is not a universal expansion for a fixed weak binary sensor.}
+
+\leaf{20 \quad / \quad THE FOUR-DIMENSIONAL THEOREM}{Four coordinates or infinity}{Four coordinates or no finite placement}
+
+Let \(M\) be a closed connected smooth four-manifold with ordinary heat and a finite smooth readout. Generate functions from the readout and the unit by sums, products and gradient pairings \(\Gamma(f,g)=\langle df,dg\rangle\). Assume four of these functions have independent differentials at one point. Use all stationary words with gaps varying independently in one nondegenerate compact positive interval.
+
+\section{The two tests}
+There is a finite-dimensional directed placement with positive separation, bounded jumps and stationary concentration exactly when both statements hold.
+\begin{enumerate}
+\item Every finite word in the Laplacian and the measured multiplication operators, applied to the constant, has finite Laplace spectral support.
+\item On almost every complete unit geodesic, each measured function is a finite trigonometric sum with real frequencies. The number of terms need not be specified.
+\end{enumerate}
+When these tests pass, the minimum is \textbf{four}. The construction has commuting steps and exponential stationary tails. For a complete measured band the stronger norm-cutoff comparison also has minimum four. Under the two tests the lower bound already holds at one positive heat tick. Inferring the tests from existence at one tick would be a stronger statement.
+
+\section{A single statistic of the word table}
+The same criterion can be tested from one positive tick with all word lengths. Recover the heat energies and their projections \(P_\lambda\) on the word span. Let \(M_i\) multiply by the \(i\)-th measured function. The criterion is
+\[
+       \liminf_{R\to\infty} R^{-4}
+            \sum_{\lambda\le R^2}\sum_i\sum_\mu
+                    \operatorname{rank}(P_\mu M_i P_\lambda)<\infty .
+\]
+The sum counts the dimensions of the channels from each starting energy, including distinct orthogonal directions inside a multiple eigenvalue. Even a bounded subsequence forces spectral closure and finite geodesic signals. Turning those into a four-coordinate model requires separate constructions for each possible phase rank.
+
+\guide{See chapter \chap{averaged} for the statistic. Start at chapters \chap{geometric-criterion}--\chap{review-geometric}. The full-phase construction is in \chap{angle}--\chap{rational-end}, and the lower-phase arguments use \chap{lower-phase}, \chap{two-left} and \chap{final-phase}. The result assumes full gradient rank and does not remove directed concentration.}
+
+\leaf{21 \quad / \quad RIGIDITY}{What is necessary}{When can geodesic motion be chaotic?}
+
+At full position-gradient rank, the spectral and geodesic conditions in the preceding theorem are necessary in every dimension for the concentrated mixed-time comparison. They impose a sharp polynomial bound on the number of trajectories distinguishable through time \(T\) at fixed small accuracy. The exponent is the differential rank of the measured frequency vector on unit states. Thus positive topological entropy of geodesic motion is impossible in this class.
+
+\section{A six-dimensional consequence}
+On \(S^6\), let a three-torus act in the standard way by rotating the three complex planes in \(\mathbb R\oplus\mathbb C^3\). Take an invariant smooth metric and a complete finite band with full gradient rank. Under the stated finite-spectrum, analytic quotient and geodesic signal conditions, the metric is round up to scale and equivariant diffeomorphism. The proof reduces the question to the reflected three-dimensional motion and excludes its nonperiodic symmetry types. In particular the mixed comparison has the sharp minima six directed with concentration and seven reversible on the round model. The unrestricted corresponding eight-sphere argument is incomplete.
+
+\section{Where chaos can survive}
+A positive entropy shift of histories is compatible with the geodesic obstruction. The two maps act on different spaces. Furthermore, an incomplete observation can force positive geodesic entropy in every smooth realization of its law. A five-dimensional projective construction exhibits this effect together with two nonisometric cyclic alternatives. At the specified positive ticks it forces exponential growth of jump balls in concentrated directed realizations. It falls outside the full gradient and finite-propagation hypotheses.
+
+For controlled torus maps another mechanism appears. The growing number of frequency labels is dictated by the action of an integer matrix group. A one-way hyperbolic control with a finite trigonometric observation can admit a finite model. Allowing reversed controls can force exponential growth or even exclude countable realizations, depending on the schedule.
+
+\guide{Chapter \chap{sphere-resolution} ties together the six-sphere argument. See chapters \chap{place-dual}, \chap{tails} and \chap{review-tails} for the different entropy and growth mechanisms.}
+
+\leaf{22 \quad / \quad INTERPRETATION}{Limits and next questions}{What each equivalence retains}
+
+\section{Ordinary words}
+A common stationary word law transfers all measurable statistics of the output process. It transfers its conditional forecasts and the associated history-space geometry whenever the experiment specifies how distances are computed from the law. It does not in general transfer the pointwise multiplication of arbitrary hidden functions. The two projective models show that even full linear reach on both sides leaves room for genuine ambiguity.
+
+\section{Joint experiments}
+Restarting independent histories from one point changes the data. Three branches restore the smooth multiplication law for a cyclic heat source against another smooth heat model. The same conclusion would be false with unrestricted countable models. The cubic construction works because the hidden chain on its unused coordinates need not be an ordinary heat diffusion. The fourth branch detects a defect that the third branch alone cannot test on such a chain.
+
+\section{Which dimension is being asked for?}
+The minimum Euclidean placement counts separated coordinates with a common finite jump bound. The least smooth dimension counts the dimensions of connected closed ordinary heat realizations. The coarsest metric quotient counts observable distances. The geodesic phase rank counts the independent rotations of a typical orbit. Finally, a precision exponent counts the growth of significant predictive directions. These quantities can be compared only after specifying the observation protocol.
+
+\section{Questions left open}
+The geometric four-dimensional criterion still uses concentration for the directed lower bound. The general reversible upper bound in that theorem remains open at low phase rank. A numerical minimum in arbitrary dimension for unrestricted ordinary heat data does not follow from the polynomial feasibility criterion alone. The sharp leading state cost for reversible approximation of a nontiling action body is another problem. On the fractal side a general decision about interior in the disconnected positive-pressure regime is still missing.
+
+\guide{The checkpoint is a guide to the individual proof files and their reviews. The volume retains the succession of results. Later chapters sometimes resolve questions left open in earlier chapters. All comparisons keep the microscopic separation positive.}
+\end{document}

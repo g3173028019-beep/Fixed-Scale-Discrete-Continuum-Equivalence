@@ -1,0 +1,170 @@
+\chapter{Rank audit and sharp branching on unitary flags}\label{ch:review-sumrank}
+
+The small-power rank bounds \hyperref[ch:sumrank]{SR} and \hyperref[ch:review-multiplicities]{RM} pass the checks below. A consequence in the local elliptic setting is a finite-placement test on complex flag manifolds. The new upper-bound step also closes the two-pair case in \hyperref[ch:Lie]{LT} on \(SU(4)\). A multiplicity space of unbounded dimension costs \textbf{one} coordinate there. The coordinate is a vanishing order, measured transverse to a complex Borel orbit.
+
+\section{1. Rank and spectral interpolation checks}
+
+\begin{itemize}
+\tightlist
+\item
+  The determinant gauge in SR needs neither convexity nor bounds on its condition number. The length-zero term bounds its sublevel set, uniform convergence on each bounded set follows for \(t>\rho_q\), and column replacement works by positive homogeneity even when \(q<1\). A positive semidefinite matrix of rank \(r_i\) has nonzero characteristic coefficient of order \(r_i\). Its expression as a sum of principal minors is preserved by the nonorthogonal change of basis. The factorial in the estimate comes from expanding one determinant.
+\item
+  In RM the reciprocal minors must be selected in the \textbf{same pair} of input and output index sets. The trace of the exterior power of the product supplies exactly that by Cauchy--Binet. Both determinant gauges may depend on \(q\) and \(t\). Their dependence cancels in the product, leaving only the two factorials and a fixed positive coefficient. Pairing opposite edges yields the symmetric quadratic form for all nonnegative weights. Bounding absolute quadratic forms by evaluation on absolute values suffices even if that symmetric matrix is indefinite.
+\item
+  For both arguments the finite propagation statements must precede exact signed interpolation. The depth spaces reduce the heat, because one may absorb an extra positive heat into the leftmost gap after passing to the closed signed span. Finite-dimensionality and strong approximation at zero then put a measured multiplication into the next depth. On the resulting finite supports the restriction of spectral interpolation is exact. Taking the larger depth \(a+2m\) in SR also handles formal adjoints on the intermediate outputs. For RM the finite transition window is stable under every implemented block, as long as interpolation includes all intermediate energies reachable in one block from that window. Thus no interpolation coefficients change with the number of concatenated blocks.
+\item
+  In RM3 the left and right prepared labels belong to the string opposite the incident transition. Each interior vertex occurs once from each string, so every disagreement is killed, including both endpoints. There are \(k+1\) cuts and \(k\) intervals of at most \(m+1\) jumps. The first-cut tail estimate permits an arbitrary fixed exponential threshold, since after choosing the finite lists one can increase the concentration parameter. This justifies taking the large-product threshold separately for each fixed small power before sending the power to zero.
+\item
+  In RG3 a packet with the specified frequency spacing is a unit Fourier basis vector on its cube before applying the common cutoff. The cutoff preserves Bessel bound one and keeps squared norm above \(1-\eta\). For several left singular vectors at a given packet the same Bessel estimate follows by summing their orthogonal projections in the numerical factor. The cell volume is \(b^d(2\pi b)^d=(2\pi h)^d\). The strict singular-value threshold is open, permitting lower sums even when its boundary has positive measure. Compact momentum localization follows from the fixed energy margin and the spectral theorem. Telescoping the fixed list needs only the single-packet approximation for the original packet and bounded operator norms.
+\item
+  For the joint sumset, taking rational translates isolates each individual frequency along the trajectory under consideration. Generic coefficients and Fubini recover the count of all such frequencies even if one product cancels some of them. At the final promotion step the rank of the countable derivative matrix is constant along each complete geodesic, and its finite minors are fiber polynomials. A positive-volume base set with the bound in every direction suffices by surjectivity of the exponential map and preservation of null sets under locally Lipschitz maps in equal dimensions. The passage from almost-everywhere finite expansions to all directions may also be seen directly. On a positive-measure set a fixed Hankel \textbf{jet} rank bounds the signals, but a formal recurrence alone would not imply equality to the smooth signals. The promotion in SV or the independent pointwise argument of \hyperref[ch:horizontal]{PH} is important here. The packet check uses the ordinary fixed-time pseudodifferential calculus and Weyl law as in RG, not a multiplicity-free approximation.
+\end{itemize}
+
+The same full-reach proof of RG works for a smooth positive-density symmetric elliptic diffusion with nonnegative generator on a closed connected manifold. Use the principal cometric as the Riemannian cometric. Conjugation of the volume to the given density changes only lower-order terms. The heat still has the compact spectral calculus, and both the kinetic principal symbol in the fixed-time argument and the cotangent volume constant in the Weyl law are unchanged. For nonabelian compact nilmanifolds and separating marks, even the weaker finite trigonometric conclusion already prevents such a realization, as in \textit{AT}. A quantitative version appears below.
+
+\section{2. The local branching coordinate}
+
+Let \(G=U(4)\), \(K=U(2)\times U(2)\) on the two ordered pairs of coordinates. Take unitary irreducibles with dominant integral labels \(\lambda\) of \(G\), \(\alpha\) of \(K\), and multiplicity spaces
+
+\ResearchDisplay{}{%
+D_{\lambda,\alpha}
+                =\operatorname{Hom}_K(V_\alpha,V_\lambda).
+}
+
+Use the Hilbert--Schmidt inner product, scaled if desired by \(1/\dim V_\alpha\). The same spaces occur for \(SU(4)\) by lifting a top representation to \(U(4)\) and adjusting a common determinant twist. Below we use the usual highest-weight facts and multiplicity-free single-step restrictions as in \hyperref[ch:review-triaxial]{CB}.
+
+For a chosen nonzero highest vector \(u_\alpha\) and highest covector \(\ell_\lambda\) of the dual representation, define on \(GL_4(\mathbb C)\)
+
+\ResearchDisplay{}{%
+f_C(g)=\ell_\lambda\,\rho_\lambda(g)C u_\alpha .
+}
+
+This is a regular function there, allowing determinant denominators. The map \(C\mapsto f_C\) is injective by irreducibility on each side. Under left upper triangular matrices and right block upper triangular matrices, the function transforms by fixed characters depending only on the labels.
+
+There is a point \(g_0\) where the double orbit has complex codimension one. The left Borel has dimension ten and the right one six. The common stabilizer at a suitable flag consists just of scalars. Indeed in the right block Borel take the flag with first vector \((1,1,1,1)\) and second vector \((a,b,c,d)\) with \(a\ne b,\ c\ne d,\ b\ne d\), completing it arbitrarily. A stabilizer of the first line, after subtracting a scalar multiple of the identity, maps into the plane spanned by the first and third coordinate vectors, acting there by multiples of the respective coordinate differences on its inputs. This image plane meets the flag\textquotesingle s second plane only at zero. Preserving the latter forces both multiples to vanish. Choose \(g_0\) carrying the chosen flag to the standard flag. The orbit dimension is \(10+6-1=15\).
+
+At such a point the subspace of functions vanishing to order at least \(j\), modulo order \(j+1\), has dimension at most one. Indeed a transverse complex line and local coordinates on the orbit provide product coordinates by the inverse function theorem, and in the orbit directions dependence is given by the fixed nonvanishing character. Thus the leading Taylor coefficient on the transverse line detects the whole jet of order \(j\) when lower orders vanish. These vanishing conditions are linear and eventually cut the finite-dimensional space down to zero.
+
+For real bases it is convenient to impose the same order at a second point. Write \(\theta(g)=(g^*)^{-1}\) for compact conjugation and let \(w_G,w_K\) be the longest permutation matrices of the full and pair blocks. The involution
+
+\ResearchDisplay{}{%
+\iota(g)=w_G\theta(g)w_K
+}
+
+preserves the double-orbit codimension, as conjugation interchanges upper and lower triangular groups and the two permutations restore the Borels. Passing to the complex-conjugate unitary representations and intertwiners changes \(f_C(g)\) to a nonzero scalar multiple of \(\overline{f_C(\iota(g))}\), with the natural choices of extremal vectors. In fact conjugation turns highest vectors into lowest vectors for the compact duals, and the two longest Weyl elements restore highest vectors. A determinant renormalization multiplies by a nowhere-zero factor. Use
+
+\ResearchDisplay{}{%
+D^{\ge j}_{\lambda,\alpha}
+    =\{C:\ \operatorname{ord}_{g_0}f_C\ge j,\
+                \operatorname{ord}_{\iota(g_0)}f_C\ge j\}.
+}
+
+Each successive quotient now has dimension at most two. Use orthonormal bases of the orthogonal layers \(D^{\ge j}\ominus D^{\ge j+1}\). The layer \textbf{subspaces} are preserved by conjugation with dual labeling, which suffices for realification.
+
+\subsection{2.1. Uniform shifts under tensor coupling}
+
+For a fixed finite list of small representations \(V_\tau,V_\beta\) and maps
+
+\ResearchDisplay{}{%
+D\in D_{\tau,\beta},\quad J:V_\nu\to V_\lambda\otimes V_\tau
+\ \text{\(G\)-intertwining},\qquad
+ K':V_\delta\to V_\alpha\otimes V_\beta
+\ \text{\(K\)-intertwining},
+}
+
+consider
+
+\ResearchDisplay{SF1}{%
+C\longmapsto J^*(C\otimes D)K'.
+}
+
+There is one constant \(L\) depending only on the small list such that this map shifts the layer labels by at most \(L\). No bound on the number of layers is assumed.
+
+For the lower shift bound, the output matrix coefficient is
+
+\ResearchDisplay{}{%
+(\ell_\nu J^*)\,(\rho_\lambda(g)\otimes\rho_\tau(g))
+                          (C\otimes D)\,(K'u_\delta).
+}
+
+In each pure weight component of \(K'u_\delta\) the \(V_\alpha\) vector is at bounded lowering depth below its highest weight. Indeed \(\delta-\alpha\) is bounded by the fixed tensor factor as in CB, and the component weight equals \(\delta\) minus a weight of \(V_\beta\). By the triangular decomposition, vectors at such depth are spanned by products of boundedly many negative root operators on \(u_\alpha\). Exactly the same argument in the dual tensor product applies to the \(V_\lambda^*\) factor in \(\ell_\nu J^*\). Therefore the output function is a linear combination of bounded-order left and right derivatives of \(f_C\) multiplied by regular small-factor coefficients. The right derivatives work because \(C\) intertwines the complexified block action. Every such operation decreases the order of vanishing at either point by at most a fixed \(L\). No bound on the scalar coefficients is needed.
+
+For the other direction take the Hilbert adjoint of (SF1). Up to a harmless scalar from the choice of inner products it is another map of the same form with the small representations replaced by their duals. In indices this follows by moving the two small legs across the coupling using evaluation and coevaluation. More explicitly the new \(G\)-map \(V_\lambda\to V_\nu\otimes V_\tau^*\) is \(v\mapsto\sum_j J^*(v\otimes e_j)\otimes e_j^*\), and similarly the new \(K\)-map \(V_\alpha\to V_\delta\otimes V_\beta^*\) uses \(K'^*\). The small intertwiner is the coefficientwise conjugate of \(D\) under the unitary identifications with the duals. Substitution in the Hilbert--Schmidt pairing gives the adjoint. This proves both shift bounds.
+
+\section{3. Sharp dimensions with a two-pair junction}
+
+A binary hierarchy will be called admissible here if \textbf{each split} is either \(s=(s-1)+1\), or \(4=2+2\), up to order. This is a condition on the chosen tree. A repeated label can be refined by adjoining nodes with the same label. Use the tree of root-plane cometric coefficients in \hyperref[ch:Lie]{LT}.
+
+\textbf{Theorem SF.} On \(SU(N)\) every admissible hierarchy, with arbitrary positive Cartan cometric, has both placement minima \(N^2-1\) for a complete band of full differential rank somewhere in the sense of SR. On the full flag \(U(N)/U(1)^N\) the corresponding minima are \(N(N-1)\). The same holds after any finite free isometric quotient with the indicated rank condition downstairs. In particular \textbf{every finite case on \(SU(4)\) has minimum 15 and every finite case on the complex full flag of four lines has minimum 12}.
+
+Here are the details of the upper bound. Extend a top \(SU(N)\) representation to \(U(N)\) with last highest-weight entry zero. For the full flag instead take the \(U(N)\) top rows of sum zero, since central characters on the quotient are trivial. On the unrestricted side of a matrix coefficient use the ordinary multiplicity-free branching basis for the chain of unitary groups, down to a circle. On the acting side restrict down the binary tree. At a split \(s=(s-1)+1\), the \(U(1)\) character is the difference of the two row sums, and the branching is multiplicity-free. At a \(2+2\) split use the orthogonal layers of §2 with orthonormal intertwiners. Continue on both children down to circles. With normalized intertwiner inner products each chosen nonzero basis intertwiner is isometric by Schur\textquotesingle s lemma. This produces an orthonormal matrix coefficient basis with the usual Peter--Weyl normalization. The tree Casimirs and Cartan variables are diagonal since every cluster has a specified representation type and the final torus weights are recorded. On the full flag keep just the zero torus weight on the acting side.
+
+\textbf{Locality across a split.} The measured marks lie in finitely many top blocks by ellipticity and comparison with a bi-invariant metric. At each node multiplying by such a mark is tensoring with one of finitely many small types. The displacement of every subgroup highest weight is bounded, by the two-sided tensor-weight argument in \hyperref[ch:review-triaxial]{CB}. We explain why the layer coordinate remains local as well. In the product of two matrix coefficients, resolve the tensor product into irreducibles with orthonormal embeddings on the two sides. At the split the root projection is \(J^*\), and the two input vectors are \(C u\) and \(D v\) in their restricted types. Decompose \(u\otimes v\) into the restricted tensor product using the maps \(K'\). Projection onto the output multiplicity basis is therefore by the coefficients of exactly (SF1). Repeating at lower levels just contracts the remaining child vectors. Every nonzero full entry requires a nonzero contribution with the stated type and layer bounds. This argument is independent of how many small tensor terms vanish by cancellation.
+
+\textbf{Coordinate count.} At the single split \(s=(s-1)+1\) the number of independent labels below the parent, before further restriction, is \(s-1\). At \(4=2+2\) take three independent child weight entries after the row-sum relation and the one order label. Its two child pairs cost one more each. Thus the entire unrestricted count below a fixed top row on that side is \(s(s-1)/2\) in either recursion. Each order label has multiplicity at most two. The total count on \(SU(N)\) is \(N-1+N(N-1)=N^2-1\). On the full flag the \(N-1\) independent zero-torus equations reduce this by \(N-1\): leaf labels subject to their sum being the top sum are arbitrary linear coordinates on the unrestricted row space, ignoring inequalities. At each split choose the sum of one child\textquotesingle s entries and the independent differences in both rows, with the other sum fixed. Successive sum choices determine all leaf weights. The order coordinates are not involved in these constraints.
+
+Complex conjugation negates and reverses the rows, with a common determinant correction where the top extension is renormalized. The order is unchanged by §2. The resulting rational linear involution on the label space has a rational eigenbasis. Clear fixed denominators and fold the signs of the coordinates. Each folded label has bounded multiplicity and is closed under conjugation. Passing to a real orthonormal basis in the appropriate conjugate pairs of layers preserves bounded displacement, since a contributing matrix entry between real combinations must come from some pair of original entries. The columns for dual vectors within a layer need not individually be conjugate basis vectors. Spectral locality gives the placement by \hyperref[ch:realization]{realization §4}, and \hyperref[ch:descent]{finite descent} applies to a further finite free quotient. The chart lower bound from the gradient algebra gives equality. This proves SF assuming the identification of the flag operators in the next section.
+
+\section{4. Which flag metrics admit any finite dimension?}
+
+On a complex flag
+
+\ResearchDisplay{}{%
+U(N)\big/\prod_{a=1}^l U(n_a),\qquad \sum_a n_a=N,
+}
+
+every invariant cometric is specified by one positive weight \(a_{ij}\) on each pair of distinct blocks. Indeed the central circles distinguish the off-diagonal real modules by their characters up to sign. Each module is the underlying real space of an irreducible tensor product with nontrivial circle character, so invariant positive symmetric operators there are scalars. Use the trace normalization of LT. Assume a complete band with the rank condition of SF, also allowing a further finite free isometric quotient.
+
+\textbf{Theorem FLG.} Finite placement in either concentrated sense is equivalent to the same two forbidden patterns as in LT on the \(l\) \textbf{blocks}: a triangle with three distinct labels or a four-vertex path with one label on its edges and a different common label on its complement. Equivalently the labels come from a hierarchy. This yields a complete sharp classification of full flags through four lines by SF. In particular on \(SU(3)/T^2\) the minimum is six exactly when two of the three coefficients coincide, and infinite otherwise.
+
+\textbf{Sufficiency.} Refine a hierarchy of blocks to a tree of individual coordinates by adding subtrees in each block. Choose one positive scalar for all internal root planes of each block and the same scalar on its traceless diagonal, completing the remaining central directions by any positive invariant form. This gives a left-invariant metric on \(SU(N)\), right-invariant under \(K=S(\prod_a U(n_a))\), with the desired quotient cometric. The subgroup fibers are totally geodesic. Indeed the block-off-diagonal complement is orthogonal and invariant under the block subgroup, so the Koszul formula pairs the covariant derivative of two vertical invariant fields trivially with every horizontal field. Thus the Laplacian on the flag is the restriction to right \(K\)-invariants, by the horizontal trace formula for a Riemannian submersion with minimal fibers. This justifies also the tree-Casimir diagonalization for the full flag used in SF. Apply \hyperref[ch:Lie]{LT} on the group and its auxiliary diagonal construction to the pulled-back flag marks. Every such mark lies in a finite spectral sum upstairs. The right-invariant subspace reduces heat and multiplication by the marks and contains the unit. Use the hybrid compression in LT §4.3 directly with the downstairs low space on the flag or its finite quotient. This gives finite dimension for every hierarchy. No assertion that the entire high-energy basis is right \(K\)-invariant is needed.
+
+\textbf{Necessity.} If the comparison exists, the geodesic theorem \hyperref[ch:sumrank]{SR} gives finite trigonometric restrictions of the gradient expressions. Lift to the flag and collect the left translates of a finite tuple of full differential rank at some point. They lie in a finite-dimensional spectral sum, and a basis of their span gives an immersive tuple everywhere by transitivity. Every coordinate remains trigonometric on each geodesic. Thus every geodesic in the unit tangent bundle of the flag is recurrent. In detail, the map sending a tangent state to this tuple and its derivative along the state is an immersion, since the base differential detects the base variation and then the vertical variation. Restricted to a compact speed bundle its fibers are finite. Trigonometricity gives recurrence in the tuple and its derivative, but to obtain recurrence of the actual state one must handle these finite fibers. The following argument does so.
+
+The tuple is equivariant for the transitive compact group action. The stabilizer of its value at the base point contains \(K\) with finite index by immersion. The tuple therefore gives a finite covering onto a compact embedded homogeneous orbit. For any geodesic write its image as a finite trigonometric sum. On the closure torus of its phase rotations the same sum maps into that orbit by density. Pull back the finite covering along this torus map. The identity component of the covering space containing the chosen lifted point is a finite covering torus. The linear phase path lifts to a linear path there, and the original geodesic is precisely its projection by uniqueness of lifts. The projection map is smooth since the covering is locally a diffeomorphism. Thus both positions and velocities recur along some sequence of times tending to infinity.
+
+Choose one coordinate axis from each involved block and put initial body momentum in the real skew subalgebra on those axes. The Euler flow stays in this subalgebra, with the scalar weights of the corresponding block pairs. The lifted geodesic is horizontal throughout, and its projected tangent determines the \textbf{norm of each off-block momentum component} continuously, since the ambiguity in the body frame is precisely the block action. A rainbow triangle gives the triaxial solution of \hyperref[ch:Lie]{LT §2}, with the absolute value of its middle momentum starting at zero and tending to a positive limit. For the second pattern, rescale time by the difference of the two weights, with signs chosen so that the complementary color minus the path color equals one. For the path \(12,23,34\), set
+
+\ResearchDisplay{}{%
+p_{12}=p_{34}=p_{13}=-p_{24}=\frac{\operatorname{sech} t}{\sqrt2},
+\qquad p_{23}=p_{14}=-\tanh t .
+}
+
+Here \(p_{ij}\) are coefficients of \(E_{ij}-E_{ji}\). Direct substitution in \(\dot p_{ij}=\sum_k(a_{kj}-a_{ik})p_{ik}p_{kj}\) gives \(x'=xy,\ y'=-2x^2\) for the displayed common entries \(x,y\). In either time orientation the absolute value of \(p_{23}\) starts at zero and tends to one. Constant speed normalization changes only the time scale and common momentum factor. Distinct selected axes are in distinct blocks, so these absolute values are exactly the corresponding block norms. Both cases contradict recurrence. This proves FLG.
+
+\section{5. A uniform integral-period consequence of the additive estimate}
+
+Suppose the finitely many measured functions form a separating tuple \(F\), identified with a homeomorphism onto its compact image. The following argument needs only the conclusion of RG for that tuple. It also applies to smooth positive-density elliptic diffusions as above. For any fixed integral character \(\varphi:M\to S^1\), meaning a continuous circle-valued function, there is an integer \(L_\varphi\) such that on \textbf{every} complete geodesic an argument of \(\varphi(\gamma(t))\) satisfies
+
+\ResearchDisplay{SF2}{%
+\theta_\gamma(t)-\theta_\gamma(0)=D_\gamma t+O_\varphi(1),
+\qquad D_\gamma\in L_\varphi S_\gamma.
+}
+
+The constant and word length are uniform in the initial point, velocity, and all rational resonances. Moreover if the virtual abelian rank of \(\pi_1 M\) is \(b\), then
+
+\ResearchDisplay{SF3}{%
+V(m+1)\ge \sum_{j=0}^{b}
+                             2^j\binom bj\binom mj ,
+                    \qquad m\ge1.
+}
+
+One may recover virtual abelianity itself from this argument without regular-sheet hypotheses. This complements the more general singular-band analysis in \textit{AT}.
+
+To prove both claims, write \(F\circ\gamma\) as a linear combination of the coordinate characters of a torus of fixed dimension \(N=V(2)\), padding unused frequencies by zeros. Write \(C\) for the matrix of coefficients, bounded uniformly by time averaging, \(K\subseteq\mathbb T^N\) for the closed subgroup generated by the continuous phase path, and \(F_C(z)=Cz\) in unit-complex-number coordinates. Then \(F_C(K)\subseteq F(M)\) by density. Take the compact closure of these pairs in coefficient space times the Hausdorff space of nonempty compact subsets of the torus. Every limit \(K\) is a connected closed subgroup, hence a torus, and still has \(F_C(K)\subseteq F(M)\).
+
+Two elementary observations about such limits matter.
+
+\begin{itemize}
+\tightlist
+\item
+  For fixed \(K\), all nearby subgroups \(K'\) lie \textbf{inside} \(K\). Project them to the quotient torus. A sufficiently small identity neighborhood contains no nontrivial subgroup, as is seen in each circle coordinate by taking multiples. Thus their projected subgroups are trivial.
+\item
+  For each \(m\), any finite list of distinct products of \(m\) coordinate characters restricted to a limit \(K\) remains distinct on all sufficiently close subgroups, by approximating witness points of inequality. Hence the number of such products is at most \(V(m+1)\) by RG. The coordinate list includes a trivial character and is symmetric on \(K\), by taking a subsequence with fixed indexing of opposite frequencies and blanks. The dimension of a limit torus need not be the limit of the dimensions of its approximants. Counting the products at every \(m\) controls the possible increase.
+\end{itemize}
+
+For (SF2) the continuous circle function \(\varphi\circ F^{-1}\circ F_C\) on \(K\) is a character times the exponential of a bounded continuous real argument. This follows by lifting to the universal cover and removing the integral periods. Every character on \(K\) is a product of integer powers of ambient coordinate characters, by completing the primitive sublattice defining the subtorus to an integral basis. On a nearby \(K'\subseteq K\), the new circle map is uniformly close to the restriction of the old one by compactness and continuity of \(F^{-1}\). Their quotient has a bounded principal argument. Thus the same ambient integer vector and a common bound work throughout a neighborhood. A finite subcover gives \(L_\varphi\) as the maximum sum of absolute exponents in the chosen list. Opposite frequencies and the blank give exactly (SF2).
+
+For (SF3), fix a base point \(p\). Record triples \((C,K,z)\) for geodesic segments from \(p\) to itself, with \(z\in K\) the final phase. Again take the compact closure. On each limiting triple the map \(P=F^{-1}\circ F_C:K\to M\) sends \(1,z\) to \(p\). Every sufficiently close realized triple supplies a based loop in one right coset of \(P_*\pi_1(K)\). Indeed its phase path lies in \(K'\subset K\). Applying \(P\) instead of the nearby map changes the path by a uniformly small homotopy using short geodesics, keeping the initial point fixed and the endpoint in a contractible ball around \(p\). Join the new final phase \(z'\) to \(z\) inside a small neighborhood of \(z\) in \(K\), whose image lies in that same ball. This gives the same based class. Any two paths from \(1\) to \(z\) differ by a loop at \(1\), proving the coset claim.
+
+Every based homotopy class has a geodesic representative by minimizing between deck translates on the complete universal cover, with no requirement that endpoint velocities match. Compactness therefore gives a finite covering of \(\pi_1 M\) by such cosets. The elementary coset lemma as proved in \textit{AT §4} gives one subgroup of finite index. It is abelian, and the corresponding limit torus has dimension at least its free rank \(b\). Select \(b\) independent coordinate characters restricted to that torus. Together with their inverses and the trivial character, their \(m\)-fold products include the integral \(\ell^1\)-ball of radius \(m\) in rank \(b\). Counting by the number of nonzero entries gives (SF3), by the second observation above.

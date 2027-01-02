@@ -30,9 +30,9 @@ notes = ['# DCET 3.0 revised edition · Source concordance','',
  '| Key | Earlier source directory |','|---|---|']
 def earlier(label, path):
     name = path.removeprefix("work/")
-    if name.split("/")[0] in {"foundations_20261105", "dcet-dynamics-20270101-delta", "dcet-dynamics-20270102"}:
+    if name.split("/")[0] in {"foundations_20261105"}:
         return f"`{label}`"
-    link = ("https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/tree/v3.0-revised-supplement/" if name.endswith("/") else "https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/blob/v3.0-revised-supplement/") + name
+    link = ("https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/tree/dcet-supplements-2027-01-03/" if name.endswith("/") else "https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/blob/dcet-supplements-2027-01-03/") + name
     return f"[{label}]({link})"
 notes += [f"| {k} | {earlier(v, v+'/')} |" for k,v in SOURCES.items()]
 notes += ['','The concordance traces selected theorem families. It omits duplicate drafts and alternative calculations unless they clarify a change of hypotheses. The entries marked internal are deductions within this edition.','']

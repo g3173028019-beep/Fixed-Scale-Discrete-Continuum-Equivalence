@@ -1,0 +1,360 @@
+\input{synthesis-header}
+\leaf{01 \quad / \quad DCET \quad JANUARY CONTINUATION}{Rigidity and recovery}{Rigidity and recovery at fixed scale}
+
+\textbf{What does exact agreement force?} A countable chain can reproduce every measured word of a continuum process at a fixed positive spacing. Under full gradient rank and a concentration hypothesis, this constrains even the geodesics of the continuum. The number of distinguishable trajectories of length \(T\), at a small fixed accuracy, grows as
+\[
+                         N(T,\epsilon)\asymp_\epsilon(1+T)^r .
+\]
+The exponent \(r\) is the number of independent continuous variations in the frequencies of the original measured signals on unit geodesics. It is at most \(d-1\). The estimate includes geodesics lying entirely inside the singular set of the observations.
+
+\section{Four dimensions}
+For a closed connected locally homogeneous four-manifold with a full-rank complete band, the directed placement problem has only two outcomes in the mixed-time models studied here. Six families of universal covers admit four microscopic coordinates. All other such metrics require infinitely many. These conclusions concern a stationary experiment and its stronger band realization. Reversibility changes the cost.
+
+\section{Where chaos survives}
+Positive entropy is excluded for the geodesic flow in the first result. It can occur in the shift on observed histories. In the weak cosine experiment one exact scalar forecast almost surely determines every past sign exactly when the sign entropy rate \(h\) is at most the contraction rate \(\chi\). This can happen even when the scalar support is a complete interval. Above the threshold the conditional histories carry \(h-\chi\) nats per sign, which is also the optimal entropy cost of a supplementary sign record.
+
+\section{How to read this edition}
+The next pages distinguish three kinds of recovery. One recovers features of a continuum from exact observation words. Another recovers histories from a forecast. A third recovers a dynamical map from a rough function or from changes in metric dimension. Each requires its own retained data.
+
+\guide{This is a research continuation of the frozen January edition. Chapter numbers refer to the accompanying proof volume. Internal checks are included. No assertion of priority or external peer review is intended.}
+
+\leaf{02 \quad / \quad THE EXPERIMENT}{The experiment}{Equality before choosing a correspondence}
+Let \(K_t=e^{-tL}\) be a self-adjoint Markov heat family with stationary probability and let \(M_i\) multiply by a measured function. At most one mark is taken at a tick. Include a blank mark \(1\). The data are the numbers
+\[
+ \langle 1,M_{i_0}K_{t_1}M_{i_1}\cdots K_{t_m}M_{i_m}1\rangle
+\]
+for every permitted list. For probability-valued letters they are word probabilities. Equality is defined by comparing these numbers. No identification of states has been supplied. Closing the span of words acting on \(1\) gives the reached space. Reversal and concatenation recover its Gram matrices on the continuum side. Directions outside that space need not be identifiable.
+
+\section{What the integer \(n\) measures}
+The microscopic states form a separated subset of \(\mathbb R^n\), with a common upper bound on the length of a jump. The lower separation can be prescribed by rescaling. Thus the largest number \(V(m)\) of sites accessible within \(m\) jumps in the undirected support graph is \(O((1+m)^n)\). The chain may be directed. The principal mixed-time result assumes a common stationary law \(\pi\) satisfying
+\[
+ \log N_\pi(e^{-u})=o(u),\qquad
+ N_\pi(\eta)=\min\{|F|:\pi(F^c)\le\eta\}.
+\]
+It suffices to vary the successive gaps independently in one nondegenerate compact interval of positive times. Compositions use multiple steps. The spacing never tends to zero.
+
+\section{An intrinsic existence criterion}
+Suppose the compact full-support experiment has strictly positive continuous heat kernels, simple constants, a cyclic complete finite band and uniformly bounded energy multiplicities. From any starting energy \(e\), count all terminal energies reached by a nonzero product of at most \(m\) measured multiplications with spectral projections between them. Take the supremum \(D(m)\) over \(e\). A finite directed placement exists exactly when \(D(m)\) is polynomially bounded. For an infinite space its minimum dimension is between the growth exponent of \(D\) and an absolute multiple of that exponent. The same existence criterion holds for the stronger measured-band realization with its norm cutoff.
+
+\guide{Chapters \chap{realization}--\chap{quotient-rank} give the construction, optimal order and multiplicity limitations. The condition tests products of blocks. Counting paths of individually nonzero entries can overcount after cancellation.}
+
+\leaf{03 \quad / \quad FROM WORDS TO GEODESICS}{The rank obstruction}{Counting channels at every energy}
+
+Write \(P_\lambda\) for a reached energy projection of rank \(m_\lambda\), and \(\mathcal W_j\) for the span of the intervening spectral products of depth at most \(j\). Even without a uniform bound on multiplicity,
+\[
+ \sum_\mu\ \max_{A\in\mathcal W_j}
+       \operatorname{rank}(P_\mu A P_\lambda)
+              \le m_\lambda V(2j+2).
+\]
+Each terminal energy can use a different maximizing operator. A count of distinct energies alone loses information about how many independent vectors each channel transmits.
+
+\section{How the estimate works}
+Choose finitely many terminal channels. Alternate each channel with its adjoint on the continuum and repeat the experiment. The resulting positive matrices act on the fixed starting space. The growth rate of the sum of small positive powers of product norms is bounded below, as the power decreases to zero, by the sum of their ranks divided by \(m_\lambda\). On the countable side a cut through each repetition has at most \(V(2j+2)\) choices per preceding site. Concentration makes the cost of the first cut subexponential. A remote starting space must be prepared only once. Comparing the two growth rates gives the inequality.
+
+\section{From rank to a finite frequency list}
+On a closed smooth manifold take \(L=-\Delta\). The algebra generated by marks under linear combinations, products and
+\(\Gamma(f,g)=\langle df,dg\rangle\)
+is available because multiplication by \(2\Gamma(f,g)\) is the double commutator \([M_f,[L,M_g]]\). A symbol argument transfers the rank bound to frequency counts along reached geodesics. This is a test of the fixed continuum operators and does not change the discrete system.
+
+If the gradients span at just one point, every expression in this algebra is a trigonometric polynomial on every geodesic, with a uniform term bound for each expression. At partial rank the direct conclusion concerns reached directions. Unseen directions may have their own dynamics.
+
+\guide{The rank inequality is SR in chapter \chap{sumrank}. Chapters \chap{horizontal}--\chap{singular-entropy} treat horizontal reach, exact signal complexity and singular trajectories. The finite analytic cover and center constructions used next are specified in their proofs.}
+
+\leaf{04 \quad / \quad THE NEW RIGIDITY ARGUMENT}{Quadratic action law}{Why the energy must be quadratic}
+
+On a regular patch the signal frequencies give a phase torus with local Hamiltonian generators. Let \(I\) be the vector of their action variables, obtained by evaluating the canonical one-form on the generators. The geodesic energy \(H\) is locally a function of \(I\), with angular velocity \(\nabla_I H\). The inner product here comes from the list of observed characters.
+
+\section{The key closure property}
+The polynomial first integrals commuting with all polynomial first integrals form the Poisson center. Its degree-\(j\) piece \(V_j\) is finite dimensional. For \(K\in V_j\), the Hamiltonian flow of \(K\) multiplies each regular amplitude by a phase. Its rates are the components of \(\nabla_I K\) in the ambient character list. Applying the recurrence argument to this flow, and including generic linear combinations to retain repeated roots, gives polynomial symmetric functions of these rates. Consequently
+\[
+          \nabla_I K\cdot\nabla_I L\in V_{j+l-2},
+               \qquad K\in V_j,\ L\in V_l .
+\]
+The degree drops by two. In particular the quadratic space is closed under the evolution \(\partial_t K_t=-|\nabla K_t|^2/2\).
+
+\section{A finite-dimensional test for a constant Hessian}
+Write \(x=I\) and start this evolution at \(K\in V_2\). Its straight characteristics are \(y_t=x+t\nabla K(x)\). Transport a probe by \(F_t(y_t)=F(x)\). Its squared gradient along the characteristic equals
+\[
+       \sum_{\mu}\frac{\left|\Pi_\mu\nabla F(x)\right|^2}{(1+t\mu)^2},
+\]
+where \(\mu,\Pi_\mu\) are eigenvalues and projections of \(\nabla^2K(x)\). Closure confines these rational functions to a finite-dimensional span as \(x\) varies. Only finitely many poles can occur. Symmetric functions of \(\nabla K\) detect every nonzero eigenspace. The Hessian therefore has constant trace and norm. Its entries are harmonic, forcing the Hessian to be constant.
+
+\guide{Chapters \chap{phase-growth}, \chap{action-algebra} and \chap{action-normal} give three routes with shared inputs. In particular \(H=\tfrac12 I^\top S I\) on each regular piece. The constant matrix \(S\) may be singular.}
+
+\leaf{05 \quad / \quad UNIFORM COMPLEXITY}{All geodesics}{What happens when frequencies collide}
+
+The ordered roots of the real frequency polynomial are locally Lipschitz in initial state, including through collisions. But the observation coordinates need not separate positions everywhere. On a finite cover one has a finite quotient by isometries and separating functions \(h\) on that quotient. For a common denominator \(A\), both \(A\) and \(Ah\) have fixed finite character lists on each regular phase torus. The ratio itself may be unstable where \(A\) is small.
+
+\section{A small translation stabilizes the ratio}
+Let \(W=\operatorname{ran}S\). For \(a\in W\), write \(a=Sb\) using the inverse on the image. Then \(a\cdot I=b\cdot\nabla H\). The Lipschitz root bound controls the Hamiltonian vector field of \(a\cdot I\) uniformly by a constant times \(|a|\). This controls actual displacement for small phase translations in \(W\).
+
+Although \(W\) can be proper, its exponential is dense in the generic torus, since it contains the velocity of a dense line. Normalize the denominator by the norm of its coefficient vector. On every translate of any fixed small disk in \(W\), its maximum absolute value has a uniform positive lower bound. Otherwise compactness supplies a limiting polynomial of coefficient norm one vanishing on the disk, hence everywhere by analyticity and density.
+
+Move two nearby angles by the same short translation, divide at a good point, then move back. This gives uniform equicontinuity of quotient positions. Lifting connected short arcs through finitely many sheets and reading two nearby times gives equicontinuity of actual phase maps.
+
+\section{The optimal exponent}
+A finite net now suffices for the maps at fixed accuracy. Frequencies require mesh \(1/T\) on a smooth quadric of dimension \(\operatorname{rank}S-1\). Taking closures for each finite \(T\) covers even entirely singular orbits. Conversely a regular patch of that many independent frequencies needs at least this many powers of \(T\) by testing against its nonzero Fourier modes. The maximum rank over the pieces is the rank obtained from the original marks.
+
+\guide{See PC in chapter \chap{phase-growth} and AE in \chap{action-algebra}. This resolves the uniform count left open in chapters \chap{singular-entropy}--\chap{phase-shear}. Control of the derivatives in all initial directions is a separate question.}
+
+\leaf{06 \quad / \quad FOUR DIMENSIONS}{The four-dimensional classification}{When four coordinates suffice}
+
+For a closed connected locally homogeneous Riemannian four-manifold, measure a complete finite heat band whose gradient algebra has rank four somewhere. Allow mixed gaps in a nondegenerate compact interval of positive times. In the stationary directed model with concentration, and in the stronger band model, the minimum is four precisely for the following universal covers. In every other case it is infinite.
+\[
+\begin{gathered}
+ \mathbb R^4,\qquad S^2\times\mathbb R^2,\qquad S^3_{\rm B}\times\mathbb R,\\
+ S^2\times S^2,\qquad S^4,\qquad \mathbb C P^2 .
+\end{gathered}
+\]
+The factors have arbitrary positive scales. The spheres are round except for the Berger factor \(S^3_{\rm B}\), where two principal values of a left-invariant metric agree. The projective metric is Fubini--Study. Compact quotients may be twisted.
+
+\section{A local test}
+It suffices to know the curvature tensor up to an orthogonal change of frame and the one scalar \(\|\nabla R\|^2\) at a point. Check whether the pair matches a listed model. Local homogeneity is essential to this test. Curvature by itself does not suffice, even on a fixed smooth manifold. The construction uses finite propagation in representation labels and controlled descent to quotients. The obstruction uses finite geodesic signals and the classification on the universal cover.
+
+\section{Beyond local homogeneity}
+For an effective isometric two-torus action on \(S^4\), with the same complete-band and rank requirements, the result is roundness or infinite cost. The periodic branch combines spectral arithmetic with an exact high-cluster character identity and a heat invariant. The nonperiodic exclusion is a dependency from the preceding work. In higher even dimensions the standard torus action admits the same conclusion in the periodic reflected branch. This leaves a genuine restriction on the reflected dynamics.
+
+\guide{Chapters \chap{lowdim}--\chap{review-lowdim} give the local test. Chapters \chap{sphere}--\chap{review-higher} treat the spheres. A character identity counts representations in clusters and alone does not rule out splitting within a cluster.}
+
+\leaf{07 \quad / \quad THE DIMENSION GAP}{A continuum of dimension four}{Four smooth dimensions, four costs}
+
+For each \(d\ge3\) and \(1\le k\le d\) there is a complete low band for which the minimum smooth dimension is \(d\), yet the directed minimum is \(k\). The reversible minimum is \(k+1\). One positive observation time suffices for these sharp placement costs. In particular all the following rows are attained at fixed positive spacing.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+Least smooth & Gradient rank & Directed & Reversible\\ \midrule
+4 & 1 & 1 & 2\\
+4 & 2 & 2 & 3\\
+4 & 3 & 3 & 4\\
+4 & 4 & 4 & 5\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{A locally symmetric example at rank two}
+Take \(S^3\) of radius \(\sqrt3\) times the real line. Write \((x,y)\) for normalized sphere coordinates with one height \(x\). Identify \((x,y,t)\) with \((x,-y,t+2\pi)\). Any linear coordinate of \(y\) then needs a half-integer translation frequency and costs at least \(1+1/4\) in energy. The complete band through energy one consists precisely of the unit, \(x\), \(\cos t\) and \(\sin t\). The visible polynomial degrees form a two-dimensional grid, giving the directed construction and a three-dimensional reversible one.
+
+\section{Why two smooth coordinates cannot work}
+On every smooth competitor the height satisfies \(Lx=x\) and \(|dx|^2=(1-x^2)/3\). At \(x=1\), its Hessian \(B\) satisfies
+\[
+                       B^2=-B/3,\qquad \operatorname{tr}B=-1 .
+\]
+It therefore has rank three. Vanishing mixed gradient products put the independent circle direction in its kernel. At least four dimensions are necessary. This lower bound is visible at the extreme height, where the differential of the height itself vanishes.
+
+\section{One binary sensor}
+A carefully chosen affine combination of the height and one cosine per base circle retains all three minimum dimensions even at tied energies. The scalar has a unique maximum. Concentrating observation weights there recovers the full smooth dimension from the small-time growth of a conditional heat return. This uses the full word law. The short certificates below assume a spanning alphabet.
+
+\guide{See chapters \chap{horizontal-spectra} and \chap{dimension-rectangle}. Chapters \chap{review-rectangle}--\chap{check-heights} show that four readings with gaps at most two suffice here. For the four rows in order, the shortest consecutive records forcing smooth dimension four at the specified unit tick have lengths \(5,5,4,4\).}
+
+\leaf{08 \quad / \quad OBSERVATION COST}{Choosing the experiment}{What one time can already force}
+
+On a flat torus or a closed flat quotient, take any nonconstant finite trigonometric likelihood experiment at one positive heat time. Write \(k\) for the rank of the lattice generated by the frequencies present, using the covering torus. Require the site probabilities to approach positive constants at rate \(O(\exp(-c|x|^\beta))\). The exact directed placement law is
+\[
+                        n\ge k,\qquad 0<\beta\le 2n/k .
+\]
+The construction permits any prescribed strictly positive limiting probability vector. The lower estimate can already be tested by the expected one-step change of one nonconstant measured combination. This decay assumption and the earlier concentration condition constrain different objects.
+
+\section{Why positive gaps can replace spectral projections}
+For a compact homogeneous subgroup chain with quadratic joint energies satisfying the hypotheses of chapter \chap{chain-cut}, one positive heat time already forces \(n\ge d\) under directed concentration and \(n\ge d+1\) for a reversible placement. Full gradient rank suffices. An initial sequence of representation shifts at a fixed generic label rejects competing lists with wrong rational relations. Interpolation isolates a return on a growing finite energy window. Repeating chosen shifts shortens the return test enough to use nested cuts for the reversible obstruction. These are exact tests with no bound on coefficient sizes.
+
+\section{When the visible rank falls}
+For arbitrary finite spectral observations on compact rank-one symmetric spaces and finite free isometric quotients, the directed minimum under concentration is the gradient rank \(k\), even when the marks fail to separate positions. The reversible lower bound is \(k+1\). The matching construction covers \(k\le2\) and the stated join families. At full rank all compact normal homogeneous spaces admit directed placement in \(d\) coordinates for a complete band.
+
+\guide{See chapters \chap{one-tick}--\chap{partial-rank} and \chap{normal}--\chap{chains}. The cost of isolating a spectral contribution on the circle is of order \(m^{1/3}\) through frequency \(m\) with variable elapsed lengths, versus \(m^{1/2}\) with one common length.}
+
+\leaf{09 \quad / \quad CLOCKS}{Two clocks on one circle}{The same sensor at two clocks}
+
+Let \(0<a,q<1\). Use the real and imaginary parts of the single function
+\[
+                \frac{1+ae^{i\theta}}{1-ae^{i\theta}}
+\]
+as the two measured coordinates on a circle, encoded by small positive affine likelihoods spanning both and the constant. The sensor is analytic, separating and has infinitely many Fourier modes. The table compares exact stationary words under bounded jumps and the concentration hypothesis.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Multiplier at one step & Schedule & Directed minimum\\ \midrule
+\(q^{|j|}\) & One step and its repeats & \(1\)\\
+\(q^{|j|}\) & Mixed, positive accumulation & Infinite\\
+\(q^{|j|^\gamma},\ 1<\gamma\le2\) & One step and its repeats & Infinite\\ \bottomrule
+\end{tabular}
+\end{center}
+
+For the Poisson multiplier the geometric Fourier tails generate a nested sequence of finite-dimensional spaces. The step and symmetric letter operators have bounded width along this sequence. A positive realization on a line follows. With an accumulating set of times one can separate all the nonzero frequency channels in a single multiplication, violating the rank bound. For ordinary heat even one time creates exponentially many distinguishable directions in short words. The resulting lower bound on jump-ball size is \(c\,2^{N/2}/N\) for large radius \(N\).
+
+\section{Identifying an unknown clock}
+A different question compares two continuum models. On closed connected weighted manifolds with a smooth nonconstant binary sensor, suppose the transition is \(k(L)\) with \(k(s)=\int_{[0,1]}x^s\,d\nu(x)\) for \(s>0\), \(k(0)=1\), and positive mass in the open interval. Equality of the full stationary binary laws is equivalent to equality of all reached pure-heat word laws after one time rescaling, together with equality of the two clocks at the corresponding reached energies. Values away from these energies need not be determined by one setting.
+
+\guide{Chapters \chap{matrix-time}--\chap{review-heat-infinite} compare placements. Chapters \chap{clock-tests}--\chap{review-smooth-clock} treat the inverse. The Poisson generator is \(\sqrt{-\Delta}\). The exponent \(\gamma=2\) is the Laplace--Beltrami case.}
+
+\leaf{10 \quad / \quad FRACTAL FORECASTS}{A fixed forecast experiment}{Three thresholds for one scalar}
+
+Start with stationary circle heat, with eigenvalues \(r^{j^2}\) at one step. At angle \(x\) read a sign \(s\) with probability \((1+s\epsilon\sqrt2\cos x)/2\). The signal of interest is the conditional probability of the next plus sign given the entire sign history, read newest first. All the statements on this page use the actual stationary sign law and a fixed parameter
+\[
+      0<\epsilon\ \text{sufficiently small},\qquad
+      r=\tfrac12+\tfrac12\epsilon^2+\rho\epsilon^4,\quad |\rho|\le1 .
+\]
+The chart without a prescribed prefix is an affine normalization of this scalar. Additional charts rescale the remaining possibilities after a finite or limiting prefix.
+
+\section{Length, probability and connectivity}
+Let \(h\) be the entropy rate per sign, \(\phi\) the log contraction potential for widths of history cylinders and \(\chi=-\int\phi\,d\nu\) its mean contraction under the stationary sign law \(\nu\). Write \(S\) for the root of \(P(S\phi)=0\), with \(P\) topological pressure on the binary shift.
+\begin{itemize}
+\item The scalar support has positive Lebesgue length exactly when \(S>1\). This holds in every prescribed chart.
+\item The sign law projects to an absolutely continuous measure exactly when \(h>\chi\). In that case the density belongs to \(L^p\), \(1<p<\infty\), precisely when \(P(p\psi-(p-1)\phi)<0\), with \(\psi\) the normalized potential of the sign law.
+\item Connectivity changes at a separate boundary. As its parameter is approached from below, the largest genuine gap in the empty chart has a power law with a periodic modulation in the logarithm of the distance to the boundary. The power is close to \(4/3\).
+\end{itemize}
+
+Consequently positive length can coexist with a singular sampled law. The argument uses cancellation across neighboring normalized charts, then returns to each prescribed chart. It does not discard an exceptional set of strengths. Positive length does not by itself settle existence of interior in the disconnected regime.
+
+\guide{Chapters \chap{intervals}--\chap{baire} distinguish these thresholds. The earlier critical and zero-pressure theorems are used explicitly. The small positive parameter is fixed throughout each experiment.}
+
+\leaf{11 \quad / \quad DECODING}{Recovering a history}{How many past signs are missing?}
+
+The width of an \(n\)-sign cylinder is typically \(\exp(-n\chi+o(n))\). Its probability is \(\exp(-nh+o(n))\). Their ratio predicts the entropy balance. Turning that comparison into exact reconstruction requires identifying histories that could give the same real number.
+
+\section{Below the entropy threshold}
+When \(h<\chi\), one exact scalar determines the sampled history almost surely, even where the support is an interval. A proof by disjoint cylinder hulls could never imply this. Instead compare two positive-mass pieces that would give the same forecast values. At a randomized fine scale their rescaled local measures have to agree. Exponential control of distant branches makes the limiting comparison summable.
+
+Points of the limiting measures with distinctive one-sided masses identify constant-tail endpoints. The highest opposite-side masses select the single-switch histories. Those landmarks recover the relative scale and normalized chart. Matching both encodings at the same scale would synchronize their histories up to a vanishing proportion of edits. The edit-distance obstruction to distinct equal readings rules this out. The statement is almost sure and presumes an exact scalar.
+
+\section{Above the threshold}
+When \(h>\chi\), almost every conditional history distribution has no atoms and has information rate \(b=h-\chi\). Any zero-density record of sign queries leaves that rate unchanged, even with adaptive choices under the stated protocol. The smallest limiting entropy rate of a deterministic supplementary sign record giving exact recovery is \(b\) nats per original sign. It is attained. The rate counts the entropy of the sampled record, so it cannot generally be replaced by a density times \(\log 2\).
+
+\section{At equality}
+One exact signed forecast still suffices. The critical proof selects rare increases of local log density observable from the scalar alone. Two putative codings must account for the same increases at the same scales. A comparison of the limiting measures then contradicts the bounds on repeated matches. At precision \(e^{-\chi N}\), the optimal probability of recovering any \(o(N)\)-length prefix tends to one. At fixed positive fractions the full success curve remains open for arbitrary prescribed charts.
+
+\guide{Chapter \chap{one-reading} contains the sign-record theorem and the single-reading result O+. Use chapters \chap{review-one-reading} and \chap{review-tangents} for the separate endpoint and scenery arguments. The critical proof and checks are in chapters \chap{critical-reading}--\chap{review-critical}.}
+
+\leaf{12 \quad / \quad THE REVERSE QUESTION}{What one fiber determines}{A history tree without labels}
+
+Fix a weak cosine experiment with \(h>\chi\). At a reading \(y\), keep the entire compact set of histories producing \(y\), with its distance. Forget the posterior probabilities, the value of \(y\), the orientation of the branches and the names of all signs. Suppose the distance between two different histories is
+\[
+                 C\exp(-a\,|z\wedge z'|),\qquad C,a>0 ,
+\]
+where the exponent counts their common newest-first prefix. Neither constant is given. For almost every reading this metric space determines \(a\), the heat multiplier \(r\) and the strength \(\epsilon\). It thereby determines the entire stationary sign process.
+
+\section{What carries the information}
+The branching radii determine the basic unit. Counting descendants gives a dimension, but one real dimension is insufficient to recover both parameters of the experiment. Instead count pairs of splits separated by a selected number of levels along paths of maximal dimension. At the chosen gap the geometry forces a specific kind of word, one symbol followed by a long run of its opposite. Its frequency supplies the missing constraint. Exchanging the two children anywhere does not change the statistic.
+
+\section{Other choices of distance}
+With two incommensurate lengths, a typical fiber in Lebesgue length determines the model throughout the positive-pressure window under the stated conventions. One can read the count axes from singularities in the entropy of branch counts. For rationally related lengths the small-strength threshold can depend on the integer heights. With a posterior, an arbitrary positive Hölder length function is possible if its stationary mean is supplied.
+
+The distinction between typicality for length and for the forecast law matters when the sampled projection is singular. The distance is also information. Generic unlabelled compact sets without their metric are insufficient, and arbitrary bounded distortion need not preserve local split statistics.
+
+\guide{Chapters \chap{variational}--\chap{inverse-noise} give the separate inverse protocols. Chapters \chap{multifractal}--\chap{review-inverse} study the posterior and its spectrum. Chapter \chap{unmarked} treats the distance defined instead by the stationary probability of a prefix.}
+
+\leaf{13 \quad / \quad ROUGH FUNCTIONS}{Recovering an expanding map}{What the rough part remembers}
+
+For an expanding integer matrix \(A\) on \(\mathbb T^d\), write \(\Lambda\) for the least absolute eigenvalue. Take \(f\in C^1\) and \(1/\Lambda<\lambda<1\). Form the scalar
+\[
+                       W(x)=\sum_{j\ge0}\lambda^j f(A^jx).
+\]
+A proposed map \(B\) and discount \(\mu\in(0,1]\) must make \(W-\mu W\circ B\) smooth to order one. This test can be applied to the class of \(W\) modulo \(C^1\) functions. It does not require knowing the original seed or an orbit pairing.
+
+\section{The possible rivals}
+Put \(C=A^\top\). For \(k\in\mathbb Z^d\setminus C\mathbb Z^d\) take the limits \(d_k=\lim_{j\to\infty}\lambda^{-j}\widehat W(C^j k)\). Suppose the vectors \(C^i k\) with \(d_k\ne0\) and \(i\in\mathbb Z\) span \(\mathbb R^d\). Then every \(C^1\) rival is affine, with rational translation and a nonsingular integer linear part commuting with a power of \(A\). This also handles nontrivial Jordan blocks. The remaining alternatives have an exact frequency and amplitude test.
+
+There is a genuine ambiguity. After normalization the allowed discount exponents can form any numerical semigroup, an additive subset of the nonnegative integers containing zero and missing only finitely many integers. Thus even an exact scalar need not single out a primitive map.
+
+\section{How to remove an ambiguity}
+For the expanding affine class on a compact infranilmanifold and a residual set of seeds, supplement the scalar by the mixed moments of two successive values through total degree \(d+3\) under the reference probability. The temporal order is retained, while state labels are absent. These data give a one-step inverse under the admissible discount hypothesis. A hidden time gap requires its own primitivity convention.
+
+\guide{Chapters \chap{generic-seed}--\chap{review-generic} contain the circle and torus arguments. Read \chap{toral-inverse} together with the corrected central filtration and seed construction in \chap{review-toral-inverse}. These are inverse theorems for specific classes of sources.}
+
+\leaf{14 \quad / \quad INTRINSIC DIMENSION}{Dimension as a probe}{Can dimension recover a map?}
+
+Let \(T\) be any continuous map of a compact metrizable space. Consider all compatible metrics for which \(T\) has Lipschitz constant at most \(e^a\), \(a>0\). The least Hausdorff dimension is exactly
+\[
+                    \min_\rho \dim_H(X,\rho)=
+                        \sup_{k\ge0}\bigl(k+H_k/a\bigr).
+\]
+Here \(H_0=h_{\rm top}(T)\). For \(k>0\), choose \(k\) continuous real tests at prescribed nonnegative integer times. Take the Bowen entropy of points where all tests vanish, minimize in the sense of an infimum over a uniform neighborhood of the tests, then take a supremum over tests, times and neighborhoods. The empty set contributes \(-\infty\). Thus \(H_k\) measures entropy forced to survive \(k\) independently perturbed zero conditions.
+
+\section{How a transition is detected}
+Replace the constant bound by a local expansion cap \(\exp(cA(x,Tx))\) for positive continuous \(A\) on \(X^2\). The cap controls all pairs tending to the same point. Call the leading coefficient of the minimum dimension as \(c\downarrow0\)
+\[
+                          R_T(A)=\lim_{c\downarrow0}c\min_\rho\dim_H X.
+\]
+Assume positive finite entropy and a finite maximum number of robust zero conditions. Let \(X_+\) be the closure of the union of supports of positive-entropy ergodic measures. An open rectangle \(U\times V\) meets the graph over \(X_+\) precisely when
+\[
+                  R_T(w+t\,f\otimes g)<R_T(w)
+\]
+for some positive continuous \(w\) of the first coordinate, \(t>0\), and nonnegative continuous \(f,g\) supported in \(U,V\). These tests recover the map on \(X_+\). If this set is dense, the entire map is recovered. A penalty depending on a single state can instead lose temporal order, even in expansive systems.
+
+\guide{Chapters \chap{caps}--\chap{allscale} treat metric optimization and examples. Chapters \chap{pressure}--\chap{surfaces} give the inverse and its ambiguities. The topology and the ability to vary the penalties are part of these data.}
+
+\leaf{15 \quad / \quad SPECTRAL LABELS}{Exact quadratic labels}{When the torus has full dimension}
+
+Let \(s\) be the dimension of the generic geodesic orbit torus. A further result becomes available when \(s=d\) under the analytic, finite-spectral and full-rank assumptions of the action theorem. The geodesic energy gives an \emph{exact} arithmetic constraint on the reached heat spectrum. For one choice of integral angle coordinates there are a constant symmetric matrix \(S\) and an integer vector \(\ell\) such that every reached energy has the form
+\[
+                \lambda=m^\top S m-\tfrac12\ell^\top S m,
+                  \qquad m\in\mathbb Z^d .
+\]
+The shift \(\ell\) vanishes for nonsingular \(S\). In a basis adapted to a generic order on exponents, independent eigenvectors have distinct labels. The theorem gives an inclusion. An arbitrary integer point of this quadratic list need not correspond to a measured state.
+
+\section{Why the labels appear}
+On a regular torus the gradient expressions are Laurent polynomials in the phases. A reached spectral sum becomes a rational function by clearing a common determinant. Taking its leading exponent in a chosen direction gives an additive label. The full-dimensional projection and a residue-field argument give a basis of independent exponent directions. In the Poisson formula for the leading gradient products, derivatives of the amplitudes cancel by commutation of position functions. The surviving quadratic term comes from \(S\). The determinant of the angular cometric contributes the linear term.
+
+\section{A propagation estimate}
+A nonzero block from energy \(\lambda\) to \(\mu\) through \(j\) mark multiplications satisfies
+\[
+                       |\sqrt\mu-\sqrt\lambda|\le Cj .
+\]
+The bound has no dependence on multiplicity. Convex leading-order functions of the two spectral ranges control both directions of the comparison. Spectral collisions still matter for placing individual basis vectors. Under additional arithmetic hypotheses the sharp minima are \(d\) and \(d+1\).
+
+\guide{Chapters \chap{quantized}--\chap{review-quantized} give the valuation argument, the propagation estimate and sharp cases. The action and angle bases are dual. The matrix in integral angle coordinates need not be the numerical matrix in an orthonormal character frame.}
+
+\leaf{16 \quad / \quad THE INVERSE FROM WORDS}{From words to a canonical base}{Finding the continuum in the data}
+
+Given the exact stationary word probabilities of a discrete model at one tick, can one recognize a smooth heat model with a locally injective continuous readout? There is a necessary and sufficient test. It constructs a single candidate space from the table. The test uses all word lengths and requires a geometric verification of the result.
+
+\section{From histories to heat}
+Insert arbitrary runs of blanks between letters. For an ordinary heat realization, varying one run produces the moments of a finite signed spectral measure on \([0,1]\) without an atom at zero. Its positive moments determine the missing zeroth moment. This reconstructs coincident marks. Reverse one word and concatenate it with another to obtain a candidate inner product. Check positivity and the operator identities for multiplication by marks and for the heat step \(K\). On the resulting Hilbert space \(K^t\) gives the candidate positive-time operations.
+
+\section{Extracting points}
+Take normalized nonnegative word weights \(v\). Close the curves \(c_t=K^t v\) simultaneously at all positive rational times in the Hilbert norm at each time. Look for the dimension \(d\) at which the fixed-curve coefficients
+\[
+                         \lim_{t\downarrow0}(8\pi t)^{d/2}\|c_t\|^2
+\]
+are finite with a positive maximum. On the canonical base a curve is the smoothing of a probability \(\sigma\). Its coefficient equals the base volume times the sum of squared atom masses of \(\sigma\). Exactly the point masses maximize it. The underlying reason is geometric. The smallest finite supports that can be isolated by positive words propagate to nearby observation fibers on isometric sheets. Identifying these sheets leaves a base on which every point can be isolated.
+
+\section{Checking the candidate}
+For maximizing curves \(c,e\), the pairing \(k_t(c,e)=\langle c_{t/2},e_{t/2}\rangle\) gives the kernel. The limit of \(-4t\log k_t(c,e)\) gives the squared distance. Verify the resulting manifold, its ordinary heat kernels, the recovered marks and their action on the dense span of point sections. Equivalently, embed the candidate with finitely many kernel sections and check local first and second increment moments in spherical coordinates. This recovers the metric without solving a global heat equation.
+
+\guide{Chapters \chap{recognition}--\chap{local-test} give the recognition tests. Chapters \chap{volume}--\chap{canonical-base} explain why the space is canonical. The criterion covers locally injective readouts, including self-intersecting immersions. It is an infinite test with no finite-precision guarantee.}
+
+\leaf{17 \quad / \quad THE TWO DIRECTIONS}{The placement test}{Finding the microscopic dimension}
+
+The same stationary word table also gives an exact test of whether a countable realization fits in \(n\) Euclidean coordinates at fixed positive spacing. Use a finite likelihood alphabet. A closed connected heat source gives an ergodic output law \(P\). No tail bound on the discrete stationary probabilities is required for this test.
+
+\section{Look for two integers}
+Choose a jump radius \(J\) and an integer \(b\). For every integer \(R>J\) ask for a finite witness on the integer box \([-R,R]^n\). Each site carries a nonnegative mass \(p_x\), letter probabilities and a transition row supported within \(J\) in maximum distance. Require total mass at most one and \(p_0\ge 1/b\). Require the row sums to be at most one and the incoming mass at each site to be at most its mass. Both constraints are equalities in the interior box of radius \(R-J\).
+
+For every word \(w\) of length at most \(R\), require that the mass of its paths staying in the box be \emph{at most} \(P[w]\). These are finite polynomial tests. There is no requirement that different radii use compatible witnesses. For reversibility add detailed balance.
+
+\section{Why upper bounds alone work}
+Finite jump range lets a diagonal subsequence preserve all conservation equations at each fixed site. Mass can escape, but the origin retains positive mass. The limiting word measure is stationary and dominated by \(P\). Ergodicity forces it to be a constant multiple of \(P\). Normalizing the surviving site masses gives the exact target at all word lengths. Conversely any separated realization can be indexed by sufficiently small cubes with at most one site per cube, yielding such tests.
+
+\section{The combined criterion}
+The first \(n\) admitting some \(J,b\) that pass at all radii is the minimum positive microscopic dimension. Every larger dimension works by padding. Requiring in addition the preceding recognition test in dimension \(d\) characterizes tables admitting both models in these classes. This criterion does not impose a uniform preassigned jump cap, and it need not terminate after finitely many tests.
+
+\guide{Chapter \chap{directed-test} gives the proof, a nonergodic variant and the optional concentration constraint. Equality here means equality of every stationary word. A strict operator norm cutoff requires additional data.}
+
+\leaf{18 \quad / \quad LIMITS OF IDENTIFICATION}{Scope and next questions}{What has been classified}
+
+\section{The continuum dimension and the phase dimension}
+A regular torus closure has dimension \(s\le d\). The frequency rank on the unit bundle is \(r\le s-1\). Neither integer is the dimension of the microscopic placement. Even a periodic geodesic flow with \(r=0\) may require \(d\) coordinates to reproduce a full-rank band. A partial measurement can reduce the minimum to its visible rank, and a change of clock can make every finite placement impossible.
+
+The radial integral \(|I|^2/2\) belongs to the polynomial center even when \(S\) has a kernel. All regular angular fields are uniformly bounded. In every degree the center equals the polynomial invariant ring of the finite frequency splitting group. The attained action image lifts to a finite union of rational polyhedral cones.
+
+\section{An exact converse for smooth realizations}
+For ordinary heat on closed connected manifolds, a continuous locally injective observation determines a canonical base. The original manifold covers it by a finite local isometry. Exactly the same stationary words at one positive tick occur on another smooth model if and only if it admits a Riemannian submersion onto this base with minimal fibers and the observation pulled back. That map is unique. No state correspondence is an input.
+
+\section{Which conclusions survive a weaker experiment?}
+A finite table of moments is a different inverse problem from the complete stationary law. In the smooth dimension-four test discussed in chapters \chap{finiteband}--\chap{review-sharp-order}, the universal threshold for gradient-separating sensors lies between ten and thirty readings. Thirty is sharp for the stated determinant method. The upper bound of twenty-six for the indicated flat classes uses extra structure.
+
+Likewise, the rank inequalities for arbitrary directed placements generally use concentration. The single-time spatial-decay theorem and several normal-chain exclusions give alternatives for special cases. Completely unrestricted nonnormal chains with heavy tails remain a separate problem.
+
+\section{Where the remaining difficulty lies}
+For general full-rank spaces the geodesic condition is necessary. A spectral construction of a positive local realization still requires control of spectral multiplicities and multiplication within them. The sharp general reversible upper bound also requires more than separate directed copies of a frame.
+
+\guide{Chapters \chap{review-PA}, \chap{action-extension} and \chap{quantized} cover action and spectral labels. Chapters \chap{heat-return}--\chap{directed-test} give the submersion theorem and a recognition test starting from stationary words. The checkpoint lists remaining questions.}
+\end{document}

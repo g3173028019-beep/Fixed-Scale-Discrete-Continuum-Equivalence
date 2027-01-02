@@ -1,0 +1,81 @@
+\chapter{Joint blocks and a finite obstruction for the divergence operators}\label{ch:joint-blocks}
+
+The frequency propagation proof \hyperref[ch:review-label]{LF} and the joint splitting proof \hyperref[ch:review-quantized]{J} pass the checks below, including their different uses of numerical and refined spectral projections. The final section replaces preservation of all finite spectral sums by one finite-dimensional invariant-space test.
+
+\section{1. Frequency windows}
+
+Use one chamber of the common Laurent denominator in LC. For a fixed finite-dimensional subspace \(E\) inside one reached energy \(\lambda\), take a basis and the maximum of the leading orders of its vectors. The order triangle inequality shows this is exactly the profile of the entire subspace. After taking a common denominator of the basis, its maximizing exponent is fixed on the chamber, so the profile is convex and piecewise linear. At differentiable directions its gradient is almost everywhere a visible label at energy \(\lambda\). The bound by \(C(1+\sqrt\lambda)\) uses the two inclusions (LC2) and (LC4). Only \textit{SC §2} is needed for the latter; the overlap input of SC §3 is not required.
+
+For a block \(T=P_\mu U P_\lambda\) of cost \(j\), the restriction from \(\operatorname{ran}T^*\) onto \(\operatorname{ran}T\) is surjective. Noninjectivity on the larger initial level is irrelevant. Every term of \(U\) raises order by at most the sum of the costs of the genuine marks times a common constant. The adjoint between these two finite energy spaces has the formally reversed expression, even for unbounded numerical multipliers, because the calculation uses only finite intermediate spectra. Thus the two profiles \(F,G\) satisfy \(\|F-G\|_\infty\le Cj\).
+
+Mollify on a ball strictly inside the chamber. For a fixed unit-integral nonnegative interior test function \(\varphi\) the limit of
+
+\ResearchDisplay{}{%
+\int \varphi\,\nabla(F_\epsilon-G_\epsilon)\cdot
+                         S(\nabla(F_\epsilon+G_\epsilon)-h/2)
+}
+
+is \(\lambda-\mu\), by the quadratic identity at almost every pair of gradients and local uniform gradient bounds. Integrating the difference by parts costs \(Cj\) times the sum of the uniform gradient bound and the weighted total variation of the Hessian of the sum. The latter is controlled by the former: the positive Hessian has matrix trace norm equal to its trace, and \(\int\varphi\Delta(F_\epsilon+G_\epsilon)=-\int\nabla\varphi\cdot\nabla(F_\epsilon+G_\epsilon)\). This justifies the estimate also for indefinite \(S\). Division by the sum of frequencies gives LF outside the unit range, and \(j=0\) is diagonal. No common eigenbasis for different angular orders entered the proof.
+
+\section{2. Descent, joint signs and the one-time masks}
+
+The quotient convention in J matters. Let \(\mathscr K\) be the fraction field of global complex real-analytic functions on the analytic cotangent cover invariant under the reached finite isometric group \(D\). It embeds in the germ field on a regular patch. The scalar recurrence coefficients for the frequency roots are in \(\mathscr K\), as are the measured jets used in the amplitude interpolation. In the formula of \hyperref[ch:review-PA]{RA2} the expression \(p\circ(du)^{-1}\) in the chosen measured coordinates is invariant wherever defined: numerator and denominator can be written from the cometric Gram cofactors and \(p(\nabla u_i)\). Thus the action entries belong to the splitting field over this \textbf{invariant} base and transform by the corresponding rational permutation representation. A quadratic invariant for that group lies in \(\mathscr K\). The local integral-closure argument of RA gives its analytic extension, which remains invariant by uniqueness. This proves descent of its divergence operator. Using invariance under the smaller splitting group over the full meromorphic field alone would not establish this assertion.
+
+In the repeated sign blocks the local products \(I_i I_j\) give symmetric tensor products of commuting Killing fields. Their divergence operators act as \(-X_iX_j\), since both fields are divergence free. Commutation holds globally by analyticity of the differential coefficients, without choosing global signs for the fields. The determinant drift vanishes in these directions by the derivative of the projected angular metric under local Killing translations. In the rational label coordinates the joint scalar data thus determine all within-block products \(m_i m_j\), and the residual independent singleton coefficients determine the shifted squares. This gives a bounded orbit of rational affine sign changes. A joint block has bounded dimension by the order filtration. The strip argument applies at joint level because projections there are obtained by interpolating the commuting operators \textbf{after} restriction to one finite numerical energy. They weakly decrease order.
+
+A nonzero numerical path has at least one nonzero joint refinement. A joint path lifts consistently from any fixed representative at its start by successively applying the finite orbit group. At a path tied to the constant one can start at zero. For the square-root length argument one must use the \textbf{fixed} preparation of \hyperref[ch:review-selector]{the stepwise selector}, not let the target starting label change with the run length. The initial masks force an isometry \(P\) of the rational shift space and finitely many offsets \(k\). On a successful numerical path, the energies of the next partial displacement \(w\) then take the form
+
+\ResearchDisplay{}{%
+Q(p')+2(p')^{\mathsf T}SPw+2k(w)+Q(w).
+}
+
+All ingredients except the prescribed current \(p'\) range over fixed finite sets. Hence a bounded number of numerical energies suffices for the internal interpolations even at large numerical multiplicity. Off the target the expanded lists still use bounded original mark count per step. The interpolation residual lies in a fixed affine translate of the totally isotropic space in (V7), and the linear-coordinate estimate (V6) bounds every surviving representative because those coordinates change only by signs. Alternatively the coercivity of \hyperref[ch:review-label]{LC5} passes to the finitely many sign translates. The final input polynomial is consequently fixed. No joint projection has been inserted into a measured word. The fixed-tolerance variant of §8 is a separate application to bounded multiplicity: it uses the \(2d+1\) checkpoint union bound and a fixed repetition length before taking the limit in the window size.
+
+\section{3. A finite test for resolving all the surviving singleton directions}
+
+Let \(B\) be any invariant quadratic action matrix with descended tensor \(T_B\), and put \(D_B=-\operatorname{div}(T_B\,d)\) using the original volume. Choose \textbf{one} finite reached spectral window \(V\) containing functions with independent differentials on an open patch. Such a window exists by the finite spectral property of the gradient coordinates. Let \(P\) be its orthogonal projection. Then the following conditions are equivalent:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(D_B V\subset V\).
+\item
+  \([L,D_B]=0\) as a differential operator.
+\item
+  \(D_B\) preserves all finite reached spectral sums.
+\end{enumerate}
+
+For \(1\Rightarrow2\), use the leading multiplier formula of \hyperref[ch:review-quantized]{J §9}, which depends only on the classical tensor and the fixed original divergence density. An orthonormal basis adapted to one generic order inside each energy of \(V\) has distinct leading exponents also across energies. Under (1) the matrix is triangular in the increasing order, hence diagonal by symmetry. Thus the commutator annihilates \(V\). Its third-order symbol vanishes by the Killing equation. Its second-order symbol vanishes too, since a formally skew-adjoint real differential operator cannot have an even nonzero leading order. Both operators kill the constant, so the commutator is a vector field. Annihilating the coordinate tuple forces it to vanish on a patch, hence everywhere by analyticity. Descent and the full invariant energy spaces imply \(2\Rightarrow3\). For \(3\Rightarrow1\), the same triangular argument with every energy works since each expansion is finite.
+
+In particular choose a real basis \(B_a\) of the invariant quadratic space and any real orthonormal basis \(u_j\) of \(V\). The positive semidefinite matrix
+
+\ResearchDisplay{}{%
+\mathcal R_{ab}=\sum_j\left(
+\langle D_{B_a}u_j,D_{B_b}u_j\rangle
+       -\sum_l\langle D_{B_a}u_j,u_l\rangle
+                    \langle D_{B_b}u_j,u_l\rangle\right)
+}
+
+has kernel exactly the space of commuting quadratic operators. Computing it requires only finitely many smooth integrals once the geometry and invariant tensors have been recovered. This is a test on the recovered continuum, not a finite-word reconstruction assertion. It detects cancellations between unresolved \textbf{linear combinations} of singleton tensors, which separate tests of the individual coordinates would miss.
+
+\textbf{Extension of J.} In the elementary sign case let \(C\subset\mathbb R^a\) be the projection of \(\ker\mathcal R\) to the diagonal coefficients on the \(a\) nontrivial singleton characters in the rational sign basis. It suffices that \(C^\perp\cap\mathbb Q^a=\{0\}\). Indeed the divergence operators for a basis of the kernel are simultaneously diagonal by the same single-order triangular argument. Subtract the known contributions from repeated and trivial blocks, and add the known drift constants. Two labels in one joint block then have difference of singleton shifted-square vectors in \(C^\perp\cap\mathbb Q^a\), hence zero. The sign-orbit and numerical path arguments of J are unchanged. Thus the remaining obstruction to this \textbf{particular} separation test is a rational relation annihilating every compatible quadratic operator at once.
+
+\section{4. The fixed angular tolerance can be any number below one half}
+
+The \(1/(2d+1)\) tolerance of \hyperref[ch:review-quantized]{review-quantized §8} is sufficient as stated. It can be improved to \textbf{any fixed \(\epsilon<1/2\)} without a simultaneous good set for all energies. Retain the hypotheses of Theorem V there, with the action-matrix qualifications removed as in its §6. On one common bounded open ball of directions in the QL chamber, require that at each energy at most \(R\) labels cover \textbf{all} adapted labels off a set of relative measure at most \(\epsilon\), with \(R\) fixed. The exceptional sets may vary by energy. The conclusion here is that of V, not a dimension-\(d\) grid upper bound without further assumptions.
+
+The two-endpoint strip argument uses only \(1-2\epsilon>0\), so (V3), uniform multiplicity and the bounded numerical neighbor count hold. This also justifies the bounded interpolation cost of each fixed gradient expression. The uniform coercivity estimate (LC5) of \hyperref[ch:review-label]{review-label §4} is available on a smaller ball under the analytic regular-quotient hypotheses of (LC4); shrink by so little volume that the enlarged tolerance stays below \(1/2\). It bounds the residual isotropic cosets below. Without the extra (LC4) input use (V6)--(V7) of review-quantized instead. Neither the frequency comparison LF alone nor a single adapted basis at each energy supplies the angular coverage assumption.
+
+\textbf{Redundant checkpoints.} Take \(M>d\) fixed with \(2\epsilon M/(M-d)<1\). In the basis of independent leading labels \(\tau_1,\ldots,\tau_d\) choose \(v_j=\sum_{i=1}^d j^i\tau_i\), \(1\le j\le M\). Use successive cumulative target displacements
+
+\ResearchDisplay{}{%
+v_1,\ldots,v_M,\qquad
+                v_M+b v_1,\ldots,v_M+b v_M .
+}
+
+All increments are nonnegative integer combinations of the basis, so these are realized by the projected leading products of Theorem V, with \(O(1)\) and \(O(b)\) original marks per interval respectively. Fix \(b\) before the window parameter tends to infinity. For any proposed numerical path, a random direction misses on average at most \(\epsilon M\) checkpoints in each row. By Markov\textquotesingle s inequality and the union bound, on a fixed positive fraction of the ball both rows have at least \(d+1\) covered positions. Some choice of two \((d+1)\)-subsets works on a fixed positive fraction, since the number of choices depends only on \(M\). Within that set discard the strips of (V4) for the selected intervals and the prefix from the constant. The resulting lift has starting label of size \(O(m+C_b)\), short differences \(O(1)\), and long or cross differences \(O(b)\). These constants are independent of the numerical path. No intermediate direction constraint is used.
+
+\textbf{Compression of powers.} For every possible pair of subsets install a separate mask, and multiply the masks. Take the first selected short position as origin. The other short differences are a rational basis by the Vandermonde determinant. The \(d\) differences from the first selected long position to the others are \(b\) times another such basis. Apply the relation-kernel test of \hyperref[ch:chain-cut]{chain-cut §6} to the selected positions. Choose the generic starting label for the whole preparation simultaneously for the finitely many fixed-\(b\) tests, including the fixed offsets to their respective origins. The surviving normalized log ratios in the long differences equal \(b A\) times the short normalized log ratios for a fixed invertible rational matrix \(A\) depending only on the two subsets. This follows since every rational relation among target differences holds on the normalized logs after the masks; it does not require access to the lifted labels.
+
+The short-difference interpolation costs exponent vectors \(z\in\mathbb Z^d\) of size \(O(m)\) with a constant independent of \(b\), because only the bounded short shifts enter, and the interpolation estimate is uniform in the target. Round \(b^{-1}A^{-\mathsf T}z\) to an integer vector \(q\) in a fixed denominator multiple of \(\mathbb Z^d\) making \(A^{\mathsf T}q\) integral. Then \(z=b A^{\mathsf T} q+s\) with \(|q|=O(1+m/b)\), \(|s|=O(b)\). Use the long ratios to powers \(q\) and short ratios to powers \(s\). Clearing negative exponents across all terms costs \(O(m/b)+O_b(1)\) at the fixed number of positions. Every mask is normalized to one on the target. On any competing numerical path at least the mask for its covered subsets applies, so a survivor has bounded testing-start labels for fixed \(b\) by the same residual-coset test as in V. Bounded reverse propagation through the fixed prefix leaves only finitely many original energies to kill. Thus the selector length is \(o(m)\) after letting \(b\) increase, giving exactly the one-time conclusions of V. This argument does not give a square-root cost at this coverage tolerance.

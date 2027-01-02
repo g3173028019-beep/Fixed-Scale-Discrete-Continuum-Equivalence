@@ -1,0 +1,104 @@
+\chapter{Audit of the polynomial descent in dimension four}\label{ch:check-rational}
+
+I checked \hyperref[ch:rational-four]{R1--R3}, rederived the pole argument \hyperref[ch:angle]{TJ} for nonsingular \(S\), and checked the use of the new operators in R4--R6. I found no gap under the stated hypotheses. TJ belongs to my earlier note, so this is a fresh derivation by its author, not independent authorship of that lemma. The argument below takes the common angular chart, the finite alphabet of TS, the numerical and joint probe machinery, the reached finite-group quotient and the implementation theorems as inputs.
+
+\section{1. Poles and the unit of translation}
+
+Use \(q(x)=x^t Sx\), \(S\) nonsingular, and take positive losses in a finitely generated semigroup \(D\) on which every nonzero generator has positive \(\xi\)-weight and \(\xi\) is rationally independent. Only finitely many exponents occur through any fixed weight loss. For every shift \(u\ne0\) the indicial difference \(q(x-u)-q(x)\) has degree exactly one. The recursive triangular equation for \(F_x\) thus introduces only the displayed affine hyperplanes of TJ as possible divisors. Regularity on a hyperplane always means regularity in its local ring at the generic point.
+
+\subsection{Null hyperplanes}
+
+Fix a nonzero null loss \(b\), and \(H=\{x:b^t Sx=0\}\). At a generic point the other resonant losses are precisely the nonnegative integer multiples of the primitive vector parallel to \(b\) that belong to \(D\). Indeed a vanishing indicial difference on \(H\) requires a proportional normal and zero constant term. Translation by any such loss preserves \(H\).
+
+In a finite downward window consider the primary subspace at \(\lambda=q(x)\) after specialization to \(H\). Its dimension is the number of resonant indices, by triangularity. In this space there is a unique basis normalized to the identity at those indices. For each resonant index project its monomial to the primary space by a polynomial in the triangular matrix, then eliminate subsequent resonant positions. Every resulting vector is supported in the translate of \(-D\) below its starting position. Truncation intertwines the matrices and therefore these primary projections on the surviving indices. The normalization gives the same basis under restriction. One may also work inside the invariant translate below any fixed resonant index; its basis agrees with the corresponding columns of the full basis by the same uniqueness. These facts justify using a single translated coefficient in the next argument even when \(D\) has gaps on its null ray.
+
+If the primary nilpotent is not zero, let \(a\) be its smallest active loss over the function field of \(H\), starting from \(x\). The preceding translation argument ensures that any active loss anywhere in the primary block occurs already at that start, as a rational function after translating the parameter. In the window ending at \(x-ka\), the \(k\)-th nilpotent power on the first normalized vector has nonzero last component, a product of the \(k\) translates of this same nonzero coefficient. No larger loss can contribute, and only the last component can survive.
+
+Take a letter of top shift \(t\) with \(t^t S b\ne0\). In the corresponding output window denote its last position by \(y=x-ka+t\). The row extracting the last formal eigenbasis coefficient is regular on \(H\). It is the normalized left eigenrow, whose denominators are \(q(y+w)-q(y)\) at earlier indices. To vanish identically on \(H\) would require \(w\) parallel to \(b\), but then the difference is \(2t^t S w\ne0\). Before specialization, the finite shift formula gives the identity
+
+\ResearchDisplay{}{%
+l_y M_f\prod_{w\in\Omega_f}(L-q(y-w))=0.
+}
+
+This follows by testing on the generic triangular input basis. No individual scattering coefficient is being specialized. After restriction to the primary space at \(H\), factors unequal to \(L-\lambda\) are invertible there and all factors commute. Thus the row kills the \(k\)-th nilpotent power whenever \(k\ge|\Omega_f|\). But multiplication of its last nonzero component gives exactly the nonzero top coefficient of the letter times that component in the output\textquotesingle s last position, detected by \(l_y\). This contradiction kills the primary nilpotent.
+
+Diagonalizability in the special fiber is used here with truncation compatibility. Whenever the recursion meets a resonant denominator, the already specialized solution at smaller losses extends to an eigenvector in the enlarged primary space by the normalized basis. Therefore the numerator vanishes along this hyperplane. Since its denominator is simple, induction proves actual regularity. This last step is needed in addition to vanishing of the nilpotent.
+
+\subsection{Non-null hyperplanes}
+
+For \(q(b)\ne0\), \(H_b=\{2b^t Sx=q(b)\}\) identifies \(b\) uniquely. Proportional normals would replace \(b\) by \(r b\) and imply \(r=r^2\). Thus the loss recursion for \(F_x\) uses only one vanishing denominator at this divisor. The pole, if present, is simple. Its residue is a nonzero scalar rational multiple of \(F_{x-b}\) by taking the residue of the triangular eigen-equation. This lower series is regular there, since the only other index of energy \(q(x)\) is \(x-b\) itself.
+
+Omit the finitely many differences between shifts of the same alphabet. Also omit the finitely many \(b\) at which \(H_{-b}\) lies in the zero or pole locus of any nonzero rational shift coefficient or in an equal-energy hyperplane for two distinct shifts of one alphabet. The finiteness follows from uniqueness of each non-null hyperplane and the finite lists of rational polynomials involved. At every remaining pole the generic annihilator
+
+\ResearchDisplay{}{%
+\prod_{v\in\Omega_f}(L-q(x+v))\,fF_x=0
+}
+
+gives by residue the same annihilation of \(f F_{x-b}\) on \(H_b\). Now apply the polynomial isolating one shift \(w\) for this lower input. At the generic point before specialization its highest index is \(x-b+w\) with the nonzero multiplier in TJ. The specialized vector is regular by its construction from the lower input, and its top coefficient remains nonzero by the exclusions. One never needs to assume \(F_{x-b+w}\) itself regular there. Consequently
+
+\ResearchDisplay{}{%
+q(x+v)=q(x-b+w)\quad\text{on }H_b
+}
+
+for some \(v\in\Omega_f\). The product of the corresponding differences vanishes in an integral domain, so a fixed \(v\) suffices. Comparing linear parts gives \(v-w+b=r b\); comparing constants gives \(r((r-1)q(b)+2b^tSw)=0\). The discarded finite differences exclude \(r=0\), leaving the ordinary \(S\)-reflection
+
+\ResearchDisplay{}{%
+v=w-2b(b^t S w)/q(b).
+}
+
+This same map sends each alphabet into itself and hence onto itself. It is rational since the union spans and each image is integral. This proves precisely the finite-exception assertion of TJ used in R4.
+
+\section{2. R1 uses a single differential left factor}
+
+For a fixed sequence of letter positions, a shift \textbf{pattern} records its entire list of cumulative displacements, including zero. The numerical energy differences from the initial coordinate are affine-linear in \(x\). At a spanning pattern their linear parts have rank \(d\) by nonsingularity of \(S\), so the affine left inverse exists over \(\mathbb R\). At a deficient pattern the affine image of the differences has smaller dimension and cannot contain the preferred image. For a spanning competitor, the equations \(E=E_v(X_v(E))\) exactly cut out its image, with no missing boundary points, by the left inverse. If they all hold on the preferred image then
+
+\ResearchDisplay{}{%
+E_v(Bx+b)=E_u(x)
+}
+
+for an affine map. The zeroth coordinate implies \(B^t S B=S\), hence invertibility and \(b=0\) by the linear terms. The remaining differences give \(v_i=B u_i\) for each \(i\). Exhaustiveness of the preferred increments puts \(B\) in the finite alphabet group \(G\). In this case \(X_u(E_v(x))=B^{-1}x\), so invariance of \(p\) gives exactly the right factor in (R1).
+
+The polynomial excluding all other patterns is a product of nonzero restrictions on the preferred image, hence has nonzero restriction there. Distinct patterns have different energy lists at generic \(x\), even when their terminal indices agree: at an intermediate mismatch the energy difference has nonzero linear part. There is therefore a real \(x_0\) satisfying all the finitely many nonvanishing conditions. The extra interpolation \(P_0\) prevents cancellation of the preferred coefficient with other patterns having the same final shift. This proves that \(D_*\) is a nonzero differential operator. It uses only finitely many scattering coefficients at \(x_0\). The formal eigenseries specialization at \(x_0\) is irrelevant.
+
+For the placement of the operators in (R1), the weight \(p(X_u(E))\) on a surviving pattern is \(p(x)\) at the \textbf{input}. Thus it represents \(D_*R_p\), with \(R_p\) on the right. Passing to original monomials is legitimate by triangular inversion at all finite losses after allowing the finite total top shift of the word. The letter and \(L\) factors are real, hence \(D_*,D_p\) are real globally despite the complex monomial basis.
+
+\section{3. R2 is a polynomial calculation}
+
+Write \(F_x=z^x\sum_{a\in D}c_a(x)z^{-a}\), \(c_0=1\). The exact recursion reads
+
+\ResearchDisplay{}{%
+R_u(x)=p(x)c_u(x)-
+                  \sum_{\substack{a+v=u\\a\ne0}}c_a(x)R_v(x-a).
+}
+
+Here \(v\) is an earlier loss, including \(v=0\). If all earlier \(R_v\) are polynomial, the only possible poles are simple and inherited from \(c_a\). A nonzero residue along \(H_b\) requires \(u-b\in D\). At that loss the residue of the sum is the residue scalar of §1 times the coefficient of \(R_p F_{x-b}\) at loss \(u-b\). All terms in this last expression have smaller operator losses than \(u\). Thus the difference of residues has factor \(p(x)-p(x-b)\), zero by (R3). Each coefficient is a rational function of finitely many variables, so absence of divisorial poles proves polynomiality by canceling irreducible factors. Multiple resonance intersections add no further condition.
+
+The coefficient of \([L,R_p]\) at \(u\) contains \((q(x-u)-q(x))R_u(x)\). Products with the earlier \(R_v\) have potential degree \(m+2\), but their top homogeneous terms cancel between the two multiplication orders. What remains has degree at most \(m+1\); the current divisor has degree exactly one. Hence the whole family has degree at most \(m\). Reassembling in the logarithmic derivatives gives one finite-order operator with formal coefficients. This step gives neither convergence nor global descent by itself.
+
+\section{4. R3 is actual geometric descent}
+
+\textbf{Division.} The series of fixed-direction decreasing supports lie in a differential domain; at every finite threshold each expansion above the threshold is finite. One may use the common fraction field with the rational coefficients, expanding any needed extra finite denominator by enlarging the list of strictly decreasing generators. In (R1), the degree-\((r+m)\) part of the differential identity is multiplication by the degree-\(r\) symbol of \(D_*\). This map is injective on the homogeneous degree-\(m\) symbols even if \(D_*\) is nowhere elliptic, because the symbol polynomial ring over the rational coefficient field is a domain. Solve a nonzero full-column minor, subtract the recovered part and descend. This also proves any nominal orders above \(r+m\) on the right side vanish on the chart. Formal expansion of rational operators is injective by testing on the indeterminate \(z^x\). Consequently \(R_p\) and its commutator and product equations are rational differential objects there.
+
+\textbf{Global coefficients.} On the cover use real symmetrized covariant derivatives, transferring any \(i\) constants from the angular convention into the local coefficients. The symbol map has a real meromorphic left inverse \((M^*M)^{-1}M^*\) on the complement of the zero set of the nonzero top tensor of \(D_*\), where \(M^*\) denotes ordinary transpose for the real tensor metrics. The inverse is interpreted by its adjugate and determinant, not by complex conjugation of a holomorphic coordinate. The solution is unique in every degree. It agrees with the chart solution on their nonempty overlap, including the lower-order compatibility equations. Those equations extend meromorphically by connectedness. Construction with the original metric preserves the finite isometry invariance and gives real coefficients. There is no division of operator eigenvalues and no global invertibility assumption on \(D_*\).
+
+\textbf{Real singularities.} In a descending subtraction of already analytic parts \(P\), the next symmetric principal tensor \(K_j\) of the meromorphic remainder satisfies the transport equation \(X_H K_j=F_j\) with analytic \(F_j\), up to the fixed kinetic normalization. This is simply comparison at differential order \(j+1\). The meromorphic identity
+
+\ResearchDisplay{}{%
+K_j(G^t w)-K_j(w)=\int_0^t F_j(G^u w)\,du
+}
+
+holds on the connected real state-time manifold: it holds initially on an open regular box for short times and extends by analytic identity after clearing local denominators. In particular one need not integrate a meromorphic function through a pole. The integrand is already analytic, and the endpoint pullbacks of denominators are not identically zero since the geodesic maps are diffeomorphisms. At a missing position choose a time-one endpoint over a regular base point by geodesic connectivity. The endpoint minus the integral gives an analytic function throughout a small product box of initial states. A finite unisolvent set of momenta inside that box recovers the degree-\(j\) polynomial coefficients analytically at the position. Unisolvence follows because a polynomial zero on the open momentum box vanishes identically. This also covers \(j=0\) and permits the full downward induction.
+
+\textbf{Adjoint.} The angular volume factor has logarithmic derivatives of strictly decreasing order since \(\det a\) has nonzero constant leading part. In the bilinear transpose the logarithmic derivative acting by \(x_i\) has leading sign \(-x_i\); coefficient derivatives do not produce a new top term. Thus the transpose has multiplier \(p(-x)=p(x)\). It commutes with \(L\), and its difference from \(R_p\) would have a first strictly positive loss \(u\) with coefficient annihilated by \(q(x-u)-q(x)\), impossible. This proves equality of the bilinear transpose; reality from the previous step gives formal Hilbert symmetry. It is enough to restrict to the finite real energy eigenspaces. No additional unbounded-operator extension is being selected.
+
+\section{5. Use in the grid}
+
+The product \(U\) and \(UV\) in R4 are even and invariant under the enlarged group. At the finitely many exceptional poles both values in (R3) are zero, using \(-I\) for the shifted argument. At all other poles the jump is the fixed group reflection on that hyperplane. They therefore qualify for RQ. The resulting operators commute on each reached energy by their generic simultaneous triangular action and injectivity of rational expansion. On the true finite joint spectra the extra projection coordinates are obtained by polynomial interpolation. In the deformed finite windows R2 gives polynomial dependence of the monomial matrix entries on the perturbation. High Hermite zeros thus still remove nonmatching chains before taking the unperturbed limit. The generic preferred probes still have their prescribed coefficients by numerical separation on the required finite windows. This justifies the new use of the earlier joint argument even though the new operators need not have order two.
+
+A path in the quotient graph of overlapping probe spaces can lift edge by edge to actual representatives at fixed joint values, since the whole finite group preserves those values. These graph-edge lifts are used only to bound component geometry. The later estimate for an arbitrary product word requires a \textbf{single} lift of a nonzero operator product and is supplied separately by the probe test. At \(U\ne0\) the additional values determine the positive definite \(V\), so the bounded-component lemma applies. At \(U=0\) the colors in R5 range over finitely many non-null normals. In a sufficiently long simple path the repeated spanning step pattern and repeated color give a nonzero radical displacement \(z\), orthogonal to the color as well as the earlier position. A shorter nonspanning segment is handled by the indicated induction. Only bounded-length subpaths are used and the translated representatives have a common finite denominator, so only finitely many displacements \(z\) arise. The two independent normals in (R8) cut a genuine plane in dimension four. The null vector \(z\) belongs to its radical, giving the crucial rank bound of one. The argument would not work with a null color normal.
+
+For a large component label, bounded distance from a plane of nonpositive restriction forces bounded norm by (LC5). On each positive plane the restricted square root is an absolute value of a linear functional. Coercivity on the actual labels makes the square-root error bounded under the fixed-width displacement. One can choose closed polyhedral subcones of the planes covering those directions a fixed angular distance from the null locus, splitting at the sign changes, and refine by finitely many hyperplanes and all group translates. Thus the Lipschitz fold used in R6 has the stated prescriptions. In the barycentric subdivision the two lowest-dimensional rays of each maximal cone belong to distinct group orbits. Assigning generic invariant heights makes the first two coordinates independent there. The third and fourth coordinate vectors on the higher rays finish the invertible matrix, and finite piecewise invertibility gives bounded lattice occupancy.
+
+In any fixed finite joint space the filtration starts at zero, even if the height function is unbounded below on the full system: an image at layer \(l\) can pair only with probes of height at most \(l+A\) in that joint space, and they span. The reduction of the small components follows from the slack for generators of positive cost and the height diameter bound. A vector in the successive difference \(l\) can pair only with probes at heights in \([l,l+A]\), giving the rank estimate by the sum of their ranks. For a remaining layer use numerical frequency and the layer index. For a small component use one folded label. On a mixed mark entry the pairing of some original probes controls the frequency and last two coordinates, while the filtration and its adjoint control the actual layers. A small component meeting one of those layers has its own representative height within the bounded component diameter and filtration slack. These two estimates need not use the same pair of probes. This proves the mixed displacement bound without a condition number for the spanning families.
+
+Thus the nonsingular proof in R1--R6 passes this check. The independent treatment of singular \(S\) is supplied separately by \hyperref[ch:review-angle]{AFS}; no nonsingular affine recovery is being inferred in that case.

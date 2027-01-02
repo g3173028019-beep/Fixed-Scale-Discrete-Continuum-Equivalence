@@ -21,6 +21,8 @@ How much of a dynamical system can one real function reveal? This edition connec
 
 [Reading guide](dcet3-revised/README.md) · [Mathematical index](dcet3-revised/INDEX.md) · [References](dcet3-revised/BIBLIOGRAPHY.md) · [PDF and LaTeX sources](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/v3.0-revised-supplement)
 
+**[Additional proof volumes D and N](SUPPLEMENTS.md)** · 324 chapters, two syntheses and the longer proofs cited in Chapters 44 and 47 of the revised monograph.
+
 ## Fractals, prediction and discrete dimension · 31 December 2026
 
 **[Read the five-page synthesis](dcet-fractals-chaos/synthesis.pdf)** · [187-page proof volume](dcet-fractals-chaos/proofs.pdf) · [51 chapters](dcet-fractals-chaos/README.md) · [Download the edition](https://github.com/g3173028019-beep/Fixed-Scale-Discrete-Continuum-Equivalence/releases/tag/fractals-2026-12-31)
@@ -71,6 +73,6 @@ In four coordinates the necessary range grows slowly but without bound. Five all
 | Can a small change of metric exclude every finite dimension? | [Two axes](equivalence_20261227b/axes.pdf) · [Aspherical manifolds](dcet21/lead_lifts.md) |
 | How much of a manifold is visible? | [Effective dimension](dcet22/post_transverse.md) · [Invisible fibres](dcet22/post_visible.md) |
 | Which conclusions survive growing multiplicities? | [Packet criterion](dcet22/lead_packets.md) · [Tree decomposition](dcet22_delta/packet.md) |
-| Where can I check the proofs? | [Volume index](LIBRARY.md) · [Searchable list of 1,002 chapters](chapters.tsv) |
+| Where can I check the proofs? | [Volume index](LIBRARY.md) · [Searchable list of 1,326 chapters](chapters.tsv) |
 
 The research was developed with AI assistance. The library includes original arguments, internal checks, counterexamples and unfinished directions. Review labels describe the work recorded here. External peer review and historical priority remain open. [Build and integrity instructions](LIBRARY.md#using-the-sources)

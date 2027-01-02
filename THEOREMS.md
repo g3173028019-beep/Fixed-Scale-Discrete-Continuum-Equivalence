@@ -4,6 +4,8 @@
 
 The [supplementary monograph](dcet3-revised/README.md) has its own [statement index](dcet3-revised/INDEX.md). For the two-sided recognition criterion see [Theorem 1.3](dcet3-revised/DCET-3.0-revised.pdf#page=9), for the directed rank test see [Theorem 33.1](dcet3-revised/DCET-3.0-revised.pdf#page=293), and for the interval result see [Theorem 59.7](dcet3-revised/DCET-3.0-revised.pdf#page=547).
 
+[Supplementary volumes D and N](SUPPLEMENTS.md) provide the longer proofs, original chapter numbers and further examples.
+
 ## The data
 
 Let $M$ be closed, connected and smooth with a Riemannian metric and normalized volume. Fix its nonnegative Laplacian $L$ and a nonconstant complete band through energy $\Lambda$. For band functions $f_i$, write $A_f$ for multiplication. At order $m$ the record consists of

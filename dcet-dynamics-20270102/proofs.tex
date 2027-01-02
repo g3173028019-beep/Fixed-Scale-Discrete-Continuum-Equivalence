@@ -1,0 +1,185 @@
+\documentclass[11pt,oneside,a4paper]{book}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{adjustbox,booktabs,array,longtable,calc,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={DCET / Fractals and chaos. What an observation determines},pdfauthor={Fixed-scale mathematics project},bookmarksdepth=1]{hyperref}
+\usepackage{bookmark}
+\usepackage{fix-cm}
+\newcounter{none}
+\usepackage{xurl}
+\DeclareUnicodeCharacter{2033}{\ensuremath{{}^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{{}^{\prime}}}
+\newcommand{\partlabel}{Research notes}
+\newcommand{\bookpage}{\fancyhf{}\fancyhead[L]{\sffamily\small\color{accent}DCET / Fractals and chaos}\fancyhead[R]{\sffamily\small\color{ink}Fixed-scale equivalence}\fancyfoot[L]{\sffamily\footnotesize\color{ink}\partlabel}\fancyfoot[R]{\sffamily\small\color{accent}\thepage}}
+\pagestyle{fancy}\bookpage
+\fancypagestyle{plain}{\bookpage}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .1em minus .09em}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlist{nosep,leftmargin=1.9em}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{3em}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\LARGE}{\sffamily\color{accent}\normalsize CHAPTER \thechapter}{.35em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{.6em}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{\raggedright}
+\titlespacing*{\section}{0pt}{.98em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.8em}{.16em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\ResearchDisplay}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{.1em}\noindent%
+\if\relax\detokenize{#1}\relax
+\makebox[\linewidth][c]{\adjustbox{max width=.994\linewidth}{\(\displaystyle #2\)}}%
+\else\makebox[.882\linewidth][c]{\adjustbox{max width=.875\linewidth}{\(\displaystyle #2\)}}\hfill\makebox[.116\linewidth][r]{\footnotesize(#1)}%
+\fi\par\endgroup}
+\makeatletter
+\renewcommand{\numberline}[1]{\hb@xt@3.15em{#1\hfil}}
+\makeatother
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}\begin{titlepage}\thispagestyle{empty}
+\vspace*{1.2em}
+{\sffamily\bfseries\color{accent}DCET \hfill PROOF VOLUME \quad / \quad 2 JANUARY 2027\par}
+\vspace{1.1em}\hrule
+\vspace{3.3em}
+{\sffamily\bfseries\fontsize{31}{36}\selectfont\color{ink}What an observation\\determines\par}
+\vspace{1.4em}
+{\Large\itshape Smooth realizations, sharp dimension bounds and critical decoding\par}
+\vspace{2.6em}
+{\large Given the probabilities of every finite observation word, which geometries can produce them? The same question has distinct answers for state recovery, smooth dimension, and placement in a fixed grid.\par}
+\vspace{2em}
+{\sffamily\bfseries\color{accent}RECOGNITION\par}
+A hierarchy of finite polynomial tests covers continuous observations on arbitrary closed manifolds. Positive tests can determine a metric quotient even when a single observation identifies no point.
+\vspace{1.8em}
+
+{\sffamily\bfseries\color{accent}AMBIGUITY\par}
+One analytic binary experiment can have two nonisometric smooth realizations in minimal dimension. In this example the entire space of square-integrable functions is generated on both sides.
+\vspace{1.8em}
+
+{\sffamily\bfseries\color{accent}CRITICAL FORECASTS\par}
+An exact forecast and its finite-precision version have different reconstruction laws. At criticality the position of a Brownian maximum governs the proportion of the past one can recover.
+\vfill
+{\small\color{ink}Independent research notes and internal proof checks. Numbering is local to each chapter. Use the synthesis and checkpoint for the order of dependencies, scope and subsequent refinements. Markdown sources retain links to the earlier editions.\par}
+\end{titlepage}\hypersetup{pageanchor=true}
+\tableofcontents
+\mainmatter
+
+\input{book-src/atlas}
+\input{book-src/review-atlas}
+\input{book-src/cone}
+\input{book-src/check-cone}
+\input{book-src/germs}
+\input{book-src/heights}
+\input{book-src/wave-inverse}
+\input{book-src/quotient}
+\input{book-src/review-quotient}
+\input{book-src/excess}
+\input{book-src/review-excess}
+\input{book-src/extremal}
+\input{book-src/excess-law}
+\input{book-src/transplant}
+\input{book-src/small-dual}
+\input{book-src/check-dual}
+\input{book-src/family}
+\input{book-src/codim-one}
+\input{book-src/place-dual}
+\input{book-src/review-codim}
+\input{book-src/branches}
+\input{book-src/review-branches}
+\input{book-src/hierarchy}
+\input{book-src/hierarchy-min}
+\input{book-src/mixed-trees}
+\input{book-src/dual-readout}
+\input{book-src/triple-extra}
+\input{book-src/cubic}
+\input{book-src/review-cubic}
+\input{book-src/trees}
+\input{book-src/check-trees}
+\input{book-src/triple-jumps}
+\input{book-src/check-triple-jumps}
+\input{book-src/triple-tail}
+\input{book-src/review-triple-tail}
+\input{book-src/contact}
+\input{book-src/fourier}
+\input{book-src/check-contact}
+\input{book-src/crossover}
+\input{book-src/posteriors}
+\input{book-src/local-blocks}
+\input{book-src/check-local}
+\input{book-src/density}
+\input{book-src/universality}
+\input{book-src/check-universal}
+\input{book-src/universality-inverse}
+\input{book-src/interior}
+\input{book-src/resonances}
+\input{book-src/predict}
+\input{book-src/cubic-tail}
+\input{book-src/reversible-tail}
+\input{book-src/tail-constant}
+\input{book-src/hankel-scalar}
+\input{book-src/unlabeled}
+\input{book-src/review-hankel-scalar}
+\input{book-src/infinite-hankel}
+\input{book-src/check-predict}
+\input{book-src/check-binary}
+\input{book-src/middle}
+\input{book-src/audit-hankel}
+\input{book-src/review-middle}
+\input{book-src/stationary}
+\input{book-src/bar-d}
+\input{book-src/review-stationary}
+\input{book-src/dilation}
+\input{book-src/check-dilation}
+\input{book-src/reversible-loss}
+\input{book-src/curvature-bound}
+\input{book-src/local-degree}
+\input{book-src/schedule}
+\input{book-src/graded}
+\input{book-src/check-schedule}
+\input{book-src/tails}
+\input{book-src/review-tails}
+\input{book-src/autonomous}
+\input{book-src/higher-stars}
+\input{book-src/endpoints}
+\input{book-src/realize}
+\input{book-src/collapse}
+\input{book-src/review-realize}
+\input{book-src/noise}
+\input{book-src/tail-line}
+\input{book-src/matrix-rank}
+\input{book-src/angle}
+\input{book-src/review-angle}
+\input{book-src/isotropic}
+\input{book-src/rational-four}
+\input{book-src/check-rational}
+\input{book-src/rational-end}
+\input{book-src/angular-limit}
+\input{book-src/lower-phase}
+\input{book-src/quantum}
+\input{book-src/two-left}
+\input{book-src/final-phase}
+\input{book-src/geometric-criterion}
+\input{book-src/check-geometric}
+\input{book-src/review-geometric}
+\input{book-src/signs}
+\input{book-src/check-signs}
+\input{book-src/flows}
+\input{book-src/rank}
+\input{book-src/frames}
+\input{book-src/beyond-frames}
+\input{book-src/review-frames}
+\input{book-src/spheres}
+\input{book-src/review-spheres}
+\input{book-src/signed-full}
+\input{book-src/sphere-resolution}
+\input{book-src/two-arm}
+\input{book-src/averaged}
+\end{document}

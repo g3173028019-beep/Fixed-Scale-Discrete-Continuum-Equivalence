@@ -1,0 +1,21 @@
+"""Topical order within the mathematics continuation."""
+groups=[(a,b.split()) for a,b in [
+("Exact recognition at one tick", "atlas review-atlas cone check-cone germs heights wave-inverse"),
+("Metric quotients and dimension excess", "quotient review-quotient excess review-excess extremal excess-law"),
+("Ambiguity of smooth realizations", "transplant small-dual check-dual family codim-one place-dual review-codim"),
+("Branching and discrete models", "branches review-branches hierarchy hierarchy-min mixed-trees dual-readout triple-extra cubic review-cubic trees check-trees"),
+("Branch placement and stationary tails", "triple-jumps check-triple-jumps triple-tail review-triple-tail"),
+("The critical arcsine law", "contact fourier check-contact crossover posteriors local-blocks check-local"),
+("Geometry of forecasts", "density universality check-universal universality-inverse interior resonances"),
+("Prediction across one cut", "predict cubic-tail reversible-tail tail-constant hankel-scalar unlabeled review-hankel-scalar"),
+("Infinite spectrum and finite precision", "infinite-hankel check-predict check-binary middle audit-hankel review-middle"),
+("Stationary approximations", "stationary bar-d review-stationary dilation check-dilation reversible-loss curvature-bound local-degree"),
+("Additive schedules and fractal controls", "schedule graded check-schedule"),
+("Controlled dynamics and jump growth", "tails review-tails autonomous higher-stars endpoints"),
+("Support geometry and hidden tails", "realize collapse review-realize noise tail-line matrix-rank"),
+("Full-dimensional spectral labels", "angle review-angle isotropic rational-four check-rational rational-end angular-limit lower-phase quantum two-left final-phase geometric-criterion check-geometric review-geometric"),
+("Sign representations and phase geometry", "signs check-signs flows rank"),
+("Reversible placement and branching spaces", "frames beyond-frames review-frames"),
+("Periodic geometry in higher dimensions", "spheres review-spheres signed-full sphere-resolution"),
+("A partial construction and a spectral test", "two-arm averaged"),
+]]

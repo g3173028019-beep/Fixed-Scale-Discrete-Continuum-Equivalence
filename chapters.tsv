@@ -1,4 +1,328 @@
 volume	chapter	key	title	pdf_page
+dcet-dynamics-20270102	1	atlas	Exact two-sided recognition with no separation hypothesis on the observations	8
+dcet-dynamics-20270102	2	review-atlas	Intrinsic regularity and the descriptive complexity of heat recognition	12
+dcet-dynamics-20270102	3	cone	When the word law determines a canonical metric quotient	36
+dcet-dynamics-20270102	4	check-cone	The positive short-time experiments recover exactly the transverse quotient	41
+dcet-dynamics-20270102	5	germs	Local likelihood classes, paired sheets, and the obstruction at three	54
+dcet-dynamics-20270102	6	heights	One scalar on two spheres, four and six readings	72
+dcet-dynamics-20270102	7	wave-inverse	What one scalar distribution determines about a heat quotient	82
+dcet-dynamics-20270102	8	quotient	Geodesic continuation of observation kernels through branching	96
+dcet-dynamics-20270102	9	review-quotient	Essential support, topology and the metric quotient	115
+dcet-dynamics-20270102	10	excess	The largest smooth excess is the dimension of the frame group	128
+dcet-dynamics-20270102	11	review-excess	Audit of the extreme smooth excess and the cohomology rings at equality	136
+dcet-dynamics-20270102	12	extremal	A four-dimensional orbit law with sharp dimensions 4, 5 and 7	146
+dcet-dynamics-20270102	13	excess-law	Four readings certify the full frame-group excess	159
+dcet-dynamics-20270102	14	transplant	A cyclic heat law with two incompatible Riemannian geometries	172
+dcet-dynamics-20270102	15	small-dual	Three horizontal directions suffice for point–line ambiguity	184
+dcet-dynamics-20270102	16	check-dual	Projective half-density rigidity in every real dimension	194
+dcet-dynamics-20270102	17	family	Can a cyclic heat law have a continuous family of geometries?	203
+dcet-dynamics-20270102	18	codim-one	One invisible direction does not permit a cyclic heat ambiguity	213
+dcet-dynamics-20270102	19	place-dual	Placement obstructions for the projective duals	232
+dcet-dynamics-20270102	20	review-codim	Compact transport, Fourier rigidity and checks on the codimension arguments	246
+dcet-dynamics-20270102	21	branches	A single four-dimensional heat experiment with an infinite hierarchy of root tests	261
+dcet-dynamics-20270102	22	review-branches	Two separated coordinates suffice for three arms	285
+dcet-dynamics-20270102	23	hierarchy	One quartet determines every analytic BH model	295
+dcet-dynamics-20270102	24	hierarchy-min	The BH ordinary law already requires four smooth dimensions	310
+dcet-dynamics-20270102	25	mixed-trees	One measured differential direction can hide a point–line duality	317
+dcet-dynamics-20270102	26	dual-readout	The first branching separator and its forecast geometry	331
+dcet-dynamics-20270102	27	triple-extra	The fourth-moment defect dissipates under heat	347
+dcet-dynamics-20270102	28	cubic	Three branches admit countable realization at every positive tick	352
+dcet-dynamics-20270102	29	review-cubic	Removing the positive-likelihood restriction in cubic realization	357
+dcet-dynamics-20270102	30	trees	Four leaves force infinitely many successors	365
+dcet-dynamics-20270102	31	check-trees	Sharp quartet outdegree for spherical heights and finite spectral product spaces	381
+dcet-dynamics-20270102	32	triple-jumps	Local jumps and common-root tests without stationary concentration	394
+dcet-dynamics-20270102	33	check-triple-jumps	Three common-root branches at arbitrary fixed positive torus ticks	412
+dcet-dynamics-20270102	34	triple-tail	Twice the concentration exponent from three branches	440
+dcet-dynamics-20270102	35	review-triple-tail	Reversible attainment of both three-branch exponents	455
+dcet-dynamics-20270102	36	contact	An entropy increment before every heavy critical reading	466
+dcet-dynamics-20270102	37	fourier	Critical forecasts, exact inversion and the density seen from length	483
+dcet-dynamics-20270102	38	check-contact	Critical forecasts, checked estimates and a decoding consequence	522
+dcet-dynamics-20270102	39	crossover	Reading independent critical factors from one unmarked germ	534
+dcet-dynamics-20270102	40	posteriors	The unresolved signs at a critical reading	558
+dcet-dynamics-20270102	41	local-blocks	Exact cylinder counts and critical fibers	578
+dcet-dynamics-20270102	42	check-local	Finite empirical tests, full genericity and typicality at a critical reading	608
+dcet-dynamics-20270102	43	density	Ordinary high-density tails at a deterministic chart	618
+dcet-dynamics-20270102	44	universality	Critical decoding beyond the cosine, and exact block collapse	632
+dcet-dynamics-20270102	45	check-universal	Rank three, exceptional coincidences and the spherical inverse	656
+dcet-dynamics-20270102	46	universality-inverse	Which coordinate changes preserve the ordinary tail?	670
+dcet-dynamics-20270102	47	interior	The interior gap exponent and its history staircase	689
+dcet-dynamics-20270102	48	resonances	Rank-three resonances and the distinction between state and scalar data	697
+dcet-dynamics-20270102	49	predict	The dimension and a cubic cost from predictions across one cut	719
+dcet-dynamics-20270102	50	cubic-tail	Optimal concentration of stationary mass at fixed spacing	724
+dcet-dynamics-20270102	51	reversible-tail	Sharp concentration in reversible placement of ordinary heat words	727
+dcet-dynamics-20270102	52	tail-constant	Why a fixed local model cannot attain the single-cut constant	739
+dcet-dynamics-20270102	53	hankel-scalar	Scalar filters and the full spectrum of prediction across a cut	750
+dcet-dynamics-20270102	54	unlabeled	Unlabelled prediction spectra and the information in four readings	787
+dcet-dynamics-20270102	55	review-hankel-scalar	Resonant Fourier supports, product inverses and compact group generators	802
+dcet-dynamics-20270102	56	infinite-hankel	Sparse analytic sensors attaining the heat exponent	811
+dcet-dynamics-20270102	57	check-predict	The sharp predictive exponent for a generic analytic binary observation	832
+dcet-dynamics-20270102	58	check-binary	Almost-sure exponential jump growth from a two-ended spectral inverse	849
+dcet-dynamics-20270102	59	middle	Every intermediate predictive exponent at a fixed heat tick	868
+dcet-dynamics-20270102	60	audit-hankel	Intermediate powers and delayed crossings of the strict Hankel operator	880
+dcet-dynamics-20270102	61	review-middle	Intermediate spectral powers on oblique tori	894
+dcet-dynamics-20270102	62	stationary	The sharp number of sites for a finite-precision stationary process	904
+dcet-dynamics-20270102	63	bar-d	Prediction rank per unit time and uniform sequential testing	908
+dcet-dynamics-20270102	64	review-stationary	Sharp stationary counts with short jumps	943
+dcet-dynamics-20270102	65	dilation	Near-minimal commuting dilations force a spectral convex body	957
+dcet-dynamics-20270102	66	check-dilation	Quantitative audit of the dilation obstruction	970
+dcet-dynamics-20270102	67	reversible-loss	A strict number-of-states penalty for reversible prediction	979
+dcet-dynamics-20270102	68	curvature-bound	The intrinsic first curvature coefficient of the hidden entropy cost	982
+dcet-dynamics-20270102	69	local-degree	Local curvature tests from a fixed law and the role of the clocks	993
+dcet-dynamics-20270102	70	schedule	When exact addition of elapsed times permits an infinite placement	1001
+dcet-dynamics-20270102	71	graded	Graded controls, autonomous binary probes and unrestricted directed dimensions	1021
+dcet-dynamics-20270102	72	check-schedule	What equality of scheduled words can force on hidden matrices	1049
+dcet-dynamics-20270102	73	tails	Jump entropy, hyperbolic torus maps and the dimension cost of reversal	1053
+dcet-dynamics-20270102	74	review-tails	Fixed Gaussian controls suffice for every integral affine group	1082
+dcet-dynamics-20270102	75	autonomous	Local algebra, rooted tests and autonomous Gaussian heat	1106
+dcet-dynamics-20270102	76	higher-stars	Three branches under noncommuting Gaussian controls	1123
+dcet-dynamics-20270102	77	endpoints	The endpoint problem for directed Gaussian controls	1142
+dcet-dynamics-20270102	78	realize	Unrestricted stationary placement and universal bounded degree	1157
+dcet-dynamics-20270102	79	collapse	Intermediate growth and remote obstructions at one clock	1177
+dcet-dynamics-20270102	80	review-realize	Bounded degree and reversibility at finite schedules	1189
+dcet-dynamics-20270102	81	noise	Uniform letter noise, positive spectral decompositions and placement	1204
+dcet-dynamics-20270102	82	tail-line	Rooted return tests and the tails of line models	1217
+dcet-dynamics-20270102	83	matrix-rank	Channel ranks and bounded degree at arbitrary multiplicity	1236
+dcet-dynamics-20270102	84	angle	Triangular scattering, exact path lifts and one-clock bounds at full phase rank	1248
+dcet-dynamics-20270102	85	review-angle	Independent verification of triangular lifting and the one-clock lower bound	1260
+dcet-dynamics-20270102	86	isotropic	Polar tests for a second kinetic form at indefinite full phase rank	1279
+dcet-dynamics-20270102	87	rational-four	Polynomial spectral multipliers and the four-dimensional placement theorem	1291
+dcet-dynamics-20270102	88	check-rational	Audit of the polynomial descent in dimension four	1302
+dcet-dynamics-20270102	89	rational-end	The exceptional-wall path and orthogonal placement	1307
+dcet-dynamics-20270102	90	angular-limit	Fixed-scale placement at maximal transverse phase rank	1311
+dcet-dynamics-20270102	91	lower-phase	Single-clock bounds and orthogonal grids below full geodesic phase rank	1339
+dcet-dynamics-20270102	92	quantum	Quantum integrals and resonant translation strata	1368
+dcet-dynamics-20270102	93	two-left	Several transverse variables at low phase rank	1388
+dcet-dynamics-20270102	94	final-phase	Transverse germ lifts and scalar modules at low phase rank	1401
+dcet-dynamics-20270102	95	geometric-criterion	An intrinsic criterion for directed placement in dimension four	1414
+dcet-dynamics-20270102	96	check-geometric	Premises of the geometric criterion and the two-angle Cauchy argument	1422
+dcet-dynamics-20270102	97	review-geometric	Checking the measurement and implementation hypotheses of GC	1425
+dcet-dynamics-20270102	98	signs	Conormal reduction of nonlinear sign actions	1427
+dcet-dynamics-20270102	99	check-signs	Flags, wall reduction and a check of the sign classification	1461
+dcet-dynamics-20270102	100	flows	Uniform geodesic derivatives across action and observation singularities	1481
+dcet-dynamics-20270102	101	rank	Vertical transport, effective three-dimensional isotropy and the nonabelian rank gap	1497
+dcet-dynamics-20270102	102	frames	Reversible placement with redundant spectral coordinates	1506
+dcet-dynamics-20270102	103	beyond-frames	Local algebraic restrictions on reversible rows at a two-dimensional branching multiplicity	1524
+dcet-dynamics-20270102	104	review-frames	Frame checks and a general obstruction to differential selectors	1543
+dcet-dynamics-20270102	105	spheres	Descent to singular mirrors and rigidity of the intrinsic two-spheres	1560
+dcet-dynamics-20270102	106	review-spheres	Polar and equatorial crossings in the reflected three-sphere	1582
+dcet-dynamics-20270102	107	signed-full	Normal-momentum polynomials in the full signed permutation case	1604
+dcet-dynamics-20270102	108	sphere-resolution	The six-sphere under a full-rank complete band	1611
+dcet-dynamics-20270102	109	two-arm	A compression geometry for two-arm controlled tails	1628
+dcet-dynamics-20270102	110	averaged	A one-tick rank criterion for the four-dimensional mixed-time problem	1630
+dcet-dynamics-20270101-delta	1	caps	Exact Lipschitz budgets from robust entropy of meetings	12
+dcet-dynamics-20270101-delta	2	review-caps	Removing the scalar tests from the entropy spectrum	18
+dcet-dynamics-20270101-delta	3	meetings	Stable meetings are an iterated dimension calculation	23
+dcet-dynamics-20270101-delta	4	review-meetings	Checking the meeting recursion and classifying powers	28
+dcet-dynamics-20270101-delta	5	review-deletion	A single deletion for all schedules	31
+dcet-dynamics-20270101-delta	6	strata	Which entropy strata can local expansion tests recover?	34
+dcet-dynamics-20270101-delta	7	review-strata	What the complete family of local caps identifies	41
+dcet-dynamics-20270101-delta	8	profile	What an optimal Lipschitz cap sees on homogeneous spaces	47
+dcet-dynamics-20270101-delta	9	review-profile	Independent check of homogeneous slices and the Heisenberg construction	52
+dcet-dynamics-20270101-delta	10	nilpotent	Graded nilmanifolds, homological deformations and the optimal cap	54
+dcet-dynamics-20270101-delta	11	review-nilpotent	Products of graded nilmanifolds by local chain fillings	61
+dcet-dynamics-20270101-delta	12	box	Fixed horizons can force the full additive cost	71
+dcet-dynamics-20270101-delta	13	review-box	Packing costs and an all-scale upper box bound	75
+dcet-dynamics-20270101-delta	14	packing	Dense exceptional fibers and the packing optimum	79
+dcet-dynamics-20270101-delta	15	allscale	An all-scale metric without a periodic-boundary hypothesis	86
+dcet-dynamics-20270101-delta	16	pressure	Recovering the dynamics by changing the local expansion bound	92
+dcet-dynamics-20270101-delta	17	review-pressure	What survives an entropy discontinuity, and simultaneous iterate caps	97
+dcet-dynamics-20270101-delta	18	single-state	Recovering expanding maps from single-state dimension tests	103
+dcet-dynamics-20270101-delta	19	orbits	Unordered cycles, recovered orientation and the symbolic ambiguity	106
+dcet-dynamics-20270101-delta	20	anosov	Single-state tests for invertible hyperbolic systems	116
+dcet-dynamics-20270101-delta	21	review-anosov	Single-state rigidity with branching and stable directions	119
+dcet-dynamics-20270101-delta	22	surfaces	Surface rigidity from transverse variation	123
+dcet-dynamics-20270101-delta	23	seed	A single rough germ class recovers nonlinear expanding dynamics	128
+dcet-dynamics-20270101-delta	24	review-seed	First derivatives suffice for affine and bunched sources	134
+dcet-dynamics-20270101-delta	25	seeds2	A single forward scalar detects stable displacement too	138
+dcet-dynamics-20270101-delta	26	generic-seed	A deterministic rough inverse for nonlinear expanding circles	145
+dcet-dynamics-20270101-delta	27	review-generic	Toral residual inverses and arbitrary semigroups of discount exponents	152
+dcet-dynamics-20270101-delta	28	toral-inverse	A residual inverse on compact nilmanifolds	160
+dcet-dynamics-20270101-delta	29	review-toral-inverse	Central frequencies and an inverse without the discount or the seed	172
+dcet-dynamics-20270101-delta	30	sums	Unlabelled sums at random time gaps	184
+dcet-dynamics-20270101-delta	31	review-sums	Random-gap inverse audit and sums of several unlabelled readings	205
+dcet-dynamics-20270101-delta	32	check-sum-orders	When can the extra schedule moment matter?	218
+dcet-dynamics-20270101-delta	33	hyperbolic	Periodic containment without a Lipschitz competitor	220
+dcet-dynamics-20270101-delta	34	hyperbolic2	Fast periodic directions and a dimension-order scalar inverse	226
+dcet-dynamics-20270101-delta	35	review-hyperbolic2	Stable leaves from Lipschitz curves and the exact toral threshold	231
+dcet-dynamics-20270101-delta	36	traces	Reading entropy on a patch and drawing it without a clock	238
+dcet-dynamics-20270101-delta	37	review-traces	Sparse graph checks and the two-sided obstruction to single-state recovery	242
+dcet-dynamics-20270101-delta	38	unmarked	An unmarked metric fiber reveals a second dimension inside it	247
+dcet-dynamics-20270101-delta	39	transfer	The pressure function in the Hausdorff dimensions of one innovation	258
+dcet-dynamics-20270101-delta	40	review-transfer	From discounted marginal laws to the whole process	262
+dcet-dynamics-20270101-delta	41	innovations	One unlabelled scalar distribution at each setting determines the process	265
+dcet-dynamics-20270101-delta	42	review-innovations	One scalar marginal per setting on a positive-dimensional state space	272
+dcet-dynamics-20270101-delta	43	marginals	Recovering a process with an absolutely continuous forecast	278
+dcet-dynamics-20270101-delta	44	single-rate	Recovering nonlinear forecast dynamics from the unmodified innovation	282
+dcet-dynamics-20270101-delta	45	review-single-rate	Greedy use of one additional time at a single rate	289
+dcet-dynamics-20270101-delta	46	sensors	A scalar inverse with an unknown spectral clock	296
+dcet-dynamics-20270101-delta	47	review-sensors	Recovering the clock and testing it in one fixed dimension	302
+dcet-dynamics-20270101-delta	48	clock-tests	Finite tests with an unknown spectral clock	306
+dcet-dynamics-20270101-delta	49	smooth-clock	Universal spectral clocks forget no reached heat time	320
+dcet-dynamics-20270101-delta	50	review-smooth-clock	Two endpoint readings and a fixed auxiliary setting	330
+dcet-dynamics-20270101-delta	51	finiteband	Finite observation certificates for a single finite-band sensor	336
+dcet-dynamics-20270101-delta	52	finiteband2	Ten readings for smooth spectral probes	347
+dcet-dynamics-20270101-delta	53	review-finiteband	A differential certificate without a finite function field	359
+dcet-dynamics-20270101-delta	54	sharp-order	How many observations does local rank actually need?	366
+dcet-dynamics-20270101-delta	55	review-sharp-order	Four readings recover the entire rational energy span on a flat torus	378
+dcet-dynamics-20270101-delta	56	intervals	Uniform congestion, extremal fibers and the projected spectrum	385
+dcet-dynamics-20270101-delta	57	review-intervals	Projected Gibbs spectra, endpoint concentration and the Sobolev boundary	389
+dcet-dynamics-20270101-delta	58	bridges	Fourier cancellation in the chart parameter	393
+dcet-dynamics-20270101-delta	59	review-bridges	A Fourier audit and an entropy bridge to the prescribed chart	401
+dcet-dynamics-20270101-delta	60	fixed-chart	From averaged estimates to every prescribed chart	408
+dcet-dynamics-20270101-delta	61	interior	Counting the true gaps and filling overlap windows	417
+dcet-dynamics-20270101-delta	62	phase-boundary	The largest true gaps at the upper transition	425
+dcet-dynamics-20270101-delta	63	baire	The ancestral covering test for the stationary alternative	432
+dcet-dynamics-20270101-delta	64	posterior	Critical decoding at separated precisions	437
+dcet-dynamics-20270101-delta	65	decoding	The critical inverse on moving charts	444
+dcet-dynamics-20270101-delta	66	review-decoding	Reading near the full horizon and at fixed fractions	448
+dcet-dynamics-20270101-delta	67	fractions	Fractional reading at every strength	451
+dcet-dynamics-20270101-delta	68	arcsine	Reading a critical forecast in every initial chart	455
+dcet-dynamics-20270101-delta	69	stationary	A finite-history improvement to the critical forecast bounds	467
+dcet-dynamics-20270101-delta	70	review-arcsine	Fluctuations and multifractal spectra inside a single exact fiber	478
+dcet-dynamics-20270101-delta	71	one-reading	One exact forecast and the sharp cost of recovering a history	485
+dcet-dynamics-20270101-delta	72	review-one-reading	Distant blocks, optimal schedules and endpoint tests	512
+dcet-dynamics-20270101-delta	73	review-tangents	Two-sided sceneries and a check of the single-reading argument	539
+dcet-dynamics-20270101-delta	74	critical-reading	Decoding a single prescribed forecast at criticality	547
+dcet-dynamics-20270101-delta	75	critical-tangents	Critical log-density clocks and conditional dissipation	556
+dcet-dynamics-20270101-delta	76	review-critical	The marked critical limit and finite-resolution comparison	566
+dcet-dynamics-20270101-delta	77	precision	Finite precision at a prescribed chart	571
+dcet-dynamics-20270101-delta	78	full-arcsine	Critical prefix decisions and the limiting density clock	579
+dcet-dynamics-20270101-delta	79	critical-transfer	Shorter random histories and the arcsine transfer	592
+dcet-dynamics-20270101-delta	80	deletion	Reading a history from two scalar forecasts	600
+dcet-dynamics-20270101-delta	81	review-deletion-lag	Unknown lags, edit distance and a thin set of exceptional histories	609
+dcet-dynamics-20270101-delta	82	multifractal	Local dimensions of the exact posterior on a single forecast fiber	614
+dcet-dynamics-20270101-delta	83	review-multifractal	The frozen law, every extremal code, and negative posterior orders	623
+dcet-dynamics-20270101-delta	84	review-typical	What a single typical fiber determines without an address dictionary	636
+dcet-dynamics-20270101-delta	85	review-fiber	A single exact fiber identifies the law of deletion	643
+dcet-dynamics-20270101-delta	86	review-inverse	One conditional distribution recovers an unknown stationary source	652
+dcet-dynamics-20270101-delta	87	inverse-fiber	A single conditional distribution for arbitrary smooth sensors	660
+dcet-dynamics-20270101-delta	88	variational	Recovering the process from a single unlabelled metric fiber	670
+dcet-dynamics-20270101-delta	89	review-variational	Hidden metric units and the calibration of a single transfer response	681
+dcet-dynamics-20270101-delta	90	commensurate	Recovering the process from an unmarked tree with commensurate lengths	690
+dcet-dynamics-20270101-delta	91	review-commensurate	How accurately must an unmarked clock tick?	700
+dcet-dynamics-20270101-delta	92	inverse-noise	What an arbitrary bi-Lipschitz change leaves on an unmarked forecast fiber	710
+dcet-dynamics-20270101-delta	93	realization	Finite directed placement from every spectral starting point	720
+dcet-dynamics-20270101-delta	94	review-realization	Linear resolution of multiplicities and uniform compression review	725
+dcet-dynamics-20270101-delta	95	realization2	Unbounded multiplicities, short spectral tests and positive frames	729
+dcet-dynamics-20270101-delta	96	multiplicities	Cyclic cuts give a linear rank bound at arbitrary multiplicity	734
+dcet-dynamics-20270101-delta	97	review-multiplicities	Symmetric rank counts and the whole geodesic frequency sumset	738
+dcet-dynamics-20270101-delta	98	review-frames	Local Laplacians with placement dimensions four and infinity	743
+dcet-dynamics-20270101-delta	99	quotient-rank	Frequency counts through singular finite quotients	747
+dcet-dynamics-20270101-delta	100	sumrank	Sum of block ranks and geodesic rigidity at arbitrary multiplicity	752
+dcet-dynamics-20270101-delta	101	review-sumrank	Rank audit and sharp branching on unitary flags	756
+dcet-dynamics-20270101-delta	102	horizontal	Sharp geodesic frequency counts on every reached phase point	763
+dcet-dynamics-20270101-delta	103	review-horizontal	Check of the horizontal theorem and a differential rank bound	774
+dcet-dynamics-20270101-delta	104	singular-entropy	Polynomial complexity on singular geodesics by frequency gaps	779
+dcet-dynamics-20270101-delta	105	sharp-flow	A geometric obstruction to excess fixed-horizon complexity	785
+dcet-dynamics-20270101-delta	106	phase-shear	Uniform linear growth, invisible bounded Jacobi fields and the shear coefficient	794
+dcet-dynamics-20270101-delta	107	phase-growth	Derivatives in action coordinates from polynomial first integrals	802
+dcet-dynamics-20270101-delta	108	review-PA	The full radial action belongs to the polynomial center	807
+dcet-dynamics-20270101-delta	109	review-phase	Uniform linear coefficients on all states and review of the phase argument	814
+dcet-dynamics-20270101-delta	110	action-algebra	Quadraticity in the regular actions by straight characteristics	823
+dcet-dynamics-20270101-delta	111	action-normal	Quadratic rigidity in regular action coordinates	829
+dcet-dynamics-20270101-delta	112	action-extension	The full polynomial central algebra in effective actions	834
+dcet-dynamics-20270101-delta	113	review-AX	The derivative extension and arithmetic restrictions at full phase rank	842
+dcet-dynamics-20270101-delta	114	audit-radial	From the radial integral to all central degrees	847
+dcet-dynamics-20270101-delta	115	monodromy	The global action cone and its local Hamiltonian tori	855
+dcet-dynamics-20270101-delta	116	review-monodromy	Effective angular velocities, entropy on singular sets and the laws on exceptional fibers	865
+dcet-dynamics-20270101-delta	117	partial-actions	Partial rank: action quadrics and the complete continuous observation quotient	874
+dcet-dynamics-20270101-delta	118	review-horizontal-actions	The partial-rank boundary and a complete-band test example	885
+dcet-dynamics-20270101-delta	119	rank-gap	Checking the rank gap and extending the homogeneous rescue to six	895
+dcet-dynamics-20270101-delta	120	horizontal-spectra	Quadratic labels when the full phase rank is transverse	899
+dcet-dynamics-20270101-delta	121	dimension-rectangle	Every visible dimension in a fixed smooth dimension	912
+dcet-dynamics-20270101-delta	122	review-rectangle	Dimension rectangles with one heat clock and short records	915
+dcet-dynamics-20270101-delta	123	height-selector	Height experiments at one tick and a uniform four-reading certificate	921
+dcet-dynamics-20270101-delta	124	surface-rank	The missing surface entry in the dimension rectangle	925
+dcet-dynamics-20270101-delta	125	check-heights	A four-reading check and a shorter gap requirement	929
+dcet-dynamics-20270101-delta	126	single-height	One binary height retains the dimension rectangle	931
+dcet-dynamics-20270101-delta	127	sparse-height	One linear reading of the dimension rectangle	933
+dcet-dynamics-20270101-delta	128	one-height	One height at one positive time	936
+dcet-dynamics-20270101-delta	129	heat-return	The largest conditional heat return as a smooth dimension test	938
+dcet-dynamics-20270101-delta	130	return-bounds	Heat returns with no countable fibers	940
+dcet-dynamics-20270101-delta	131	return-orders	Finite observation order for a single height, and its limitation	942
+dcet-dynamics-20270101-delta	132	short-orders	Three scalar readings can be sharp for smooth dimension	944
+dcet-dynamics-20270101-delta	133	maximum	Unique maxima and finite observation order	946
+dcet-dynamics-20270101-delta	134	return-geometry	Curvature from a return, and what the return cannot determine	948
+dcet-dynamics-20270101-delta	135	volume	Quantization of volume at a singleton observation	950
+dcet-dynamics-20270101-delta	136	volume-ratios	Finite fibers with unequal weights and rational volume ratios	954
+dcet-dynamics-20270101-delta	137	positive-tests	Recovering smooth realizations by positive word tests	956
+dcet-dynamics-20270101-delta	138	canonical-base	A canonical base for every locally injective observation	959
+dcet-dynamics-20270101-delta	139	recognition	Recognizing the canonical continuum from the word table	961
+dcet-dynamics-20270101-delta	140	local-test	A local generator test on the extracted space	964
+dcet-dynamics-20270101-delta	141	directed-test	The directed dimension from finite tests without tail assumptions	966
+dcet-dynamics-20270101-delta	142	quantized	Exact spectral labels from a full-dimensional phase torus	969
+dcet-dynamics-20270101-delta	143	review-label	Leading labels on a common phase torus	975
+dcet-dynamics-20270101-delta	144	review-quantized	Simultaneous spectral paths without an orbit assumption	983
+dcet-dynamics-20270101-delta	145	joint-blocks	Joint blocks and a finite obstruction for the divergence operators	993
+dcet-dynamics-20270101-delta	146	lattice	Spectral collisions, sign actions and a cohomogeneity-one obstruction	997
+dcet-dynamics-20270101-delta	147	review-lattice	Quantitative collisions and the full-twist flatness test	1003
+dcet-dynamics-20270101-delta	148	sign-blocks	Bounded multiplicities at maximal phase rank: the case of one nonlinear action	1016
+dcet-dynamics-20270101-delta	149	check-signs	Sign blocks, curvature and finite quotients	1027
+dcet-dynamics-20270101-delta	150	symbols	Beyond the gradient algebra: reached eigenfunctions and complex poles	1031
+dcet-dynamics-20270101-delta	151	review-symbols	Transport at a characteristic phase divisor	1037
+dcet-dynamics-20270101-delta	152	pole-removal	Projective Fourier separation without removing a pole	1042
+dcet-dynamics-20270101-delta	153	review-pole	Phase lifts at collisions, smooth bandwidth and residual angular directions	1053
+dcet-dynamics-20270101-delta	154	finite-jets	Quaternionic spheres, Hopf quotients and a finite test on the fiber	1062
+dcet-dynamics-20270101-delta	155	review-HJ	The Hopf fiber test needs only 64 derivatives	1072
+dcet-dynamics-20270101-delta	156	Lie	Finite placement on SU(N) with torus symmetry	1078
+dcet-dynamics-20270101-delta	157	review-Lie	Sparse synthesis without orthogonal branching	1083
+dcet-dynamics-20270101-delta	158	Lie2	Sharp dimension along arbitrary compact subgroup chains	1088
+dcet-dynamics-20270101-delta	159	review-Lie2	Subgroup-chain assembly, commuting trees and homogeneous quotients	1094
+dcet-dynamics-20270101-delta	160	normal	Every compact normal homogeneous space has sharp directed placement	1099
+dcet-dynamics-20270101-delta	161	review-normal	Checking the joint slice and extending it to double quotients	1106
+dcet-dynamics-20270101-delta	162	reversible	Reversible placement one dimension above the continuum	1114
+dcet-dynamics-20270101-delta	163	reversible2	Local Parseval frames, and why independent copies cannot be made reversible	1119
+dcet-dynamics-20270101-delta	164	chains	Sharp reversible branching beyond multiplicity-free towers	1125
+dcet-dynamics-20270101-delta	165	couplings	All couplings on products of three-spheres and circles	1133
+dcet-dynamics-20270101-delta	166	review-CP	Coupled sphere classification and a finite polynomial test	1140
+dcet-dynamics-20270101-delta	167	triaxial	The exact placement transition on the three-sphere	1147
+dcet-dynamics-20270101-delta	168	review-triaxial	Triaxial check, coupled spins and compact group branching	1152
+dcet-dynamics-20270101-delta	169	axes	A four-dimensional classification without excluded parameter values	1159
+dcet-dynamics-20270101-delta	170	review-axes	Several torus directions and finite left quotients	1162
+dcet-dynamics-20270101-delta	171	descent	Descending the upper construction through a quotient	1167
+dcet-dynamics-20270101-delta	172	roots	A local classification in every simply laced type	1170
+dcet-dynamics-20270101-delta	173	review-roots	Exceptional root colors and the test on four independent roots	1177
+dcet-dynamics-20270101-delta	174	beyond-roots	A two-step Lie algebra test without torus symmetry	1182
+dcet-dynamics-20270101-delta	175	lowdim	Four-dimensional local homogeneity. A sharp test by curvature and its first derivative	1190
+dcet-dynamics-20270101-delta	176	review-lowdim	Independent review of the four-dimensional classification	1198
+dcet-dynamics-20270101-delta	177	sphere	Roundness of the periodic torus-invariant four-sphere	1205
+dcet-dynamics-20270101-delta	178	review-sphere	The meridian scaling and the reached spectrum on the four-sphere	1214
+dcet-dynamics-20270101-delta	179	sphere2	Exact torus characters of Zoll clusters from short times	1218
+dcet-dynamics-20270101-delta	180	review-wave	Equivariant wave review and a shorter proof by logarithmic means	1227
+dcet-dynamics-20270101-delta	181	wave-extension	Exact spectra from analytic returns and fixed-point heat coefficients	1233
+dcet-dynamics-20270101-delta	182	review-wave-extension	Analytic returns, first spherical modes and the finite quotient	1241
+dcet-dynamics-20270101-delta	183	higher-sphere	The periodic reduction on even spheres of arbitrary dimension	1251
+dcet-dynamics-20270101-delta	184	review-high-axes	Several normal planes and a single measured eigenspace on an even sphere	1262
+dcet-dynamics-20270101-delta	185	review-higher	Height separation, signed inertia and spheres with fewer rotations	1271
+dcet-dynamics-20270101-delta	186	nonperiodic	Symmetry restrictions on nonperiodic reflected dynamics	1279
+dcet-dynamics-20270101-delta	187	review-nonperiodic	One reflected rotation and a rotation on its section	1291
+dcet-dynamics-20270101-delta	188	involution	The two-pole problem without a continuous symmetry	1303
+dcet-dynamics-20270101-delta	189	review-involution	A check of the two-pole gap and further restrictions	1313
+dcet-dynamics-20270101-delta	190	vertex	Integral actions and the vertex of the reflected three-sphere	1320
+dcet-dynamics-20270101-delta	191	check-vertex	The reflected three-sphere: sign reflections, cubic integrals and singular phases	1335
+dcet-dynamics-20270101-delta	192	placement	A two-variable obstruction at a single positive time	1345
+dcet-dynamics-20270101-delta	193	review-placement	How much of a prediction can leave the past space?	1349
+dcet-dynamics-20270101-delta	194	heavy	Moving windows, conditional escape and the cost of tracking a path	1353
+dcet-dynamics-20270101-delta	195	excursion	Spectral excursions, escape on a line and a geodesic bound without concentration	1360
+dcet-dynamics-20270101-delta	196	rigiditycuts	An exponential cost of time reversal below the visible dimension	1374
+dcet-dynamics-20270101-delta	197	review-cuts	Reversal with a hidden change of labels	1378
+dcet-dynamics-20270101-delta	198	one-tick	Sharp single-time placement with decaying marks and random holding	1383
+dcet-dynamics-20270101-delta	199	review-tick	One-time placement through finite returns and energy windows	1394
+dcet-dynamics-20270101-delta	200	chain-cut	A single measured time on subgroup chains	1401
+dcet-dynamics-20270101-delta	201	review-selector	Torus interpolation and square-root length at one measured time	1410
+dcet-dynamics-20270101-delta	202	review-chain	Single-time subgroup chains and the sharp circle selector	1421
+dcet-dynamics-20270101-delta	203	schedule-growth	How many elapsed lengths buy an exact selector?	1430
+dcet-dynamics-20270101-delta	204	partial-rank	Exact placement at partial rank on compact rank-one symmetric spaces	1444
+dcet-dynamics-20270101-delta	205	review-partial	Sharp reversible placement for coupled radial blocks	1460
+dcet-dynamics-20270101-delta	206	matrix-time	Relative energy lists at one heat time	1470
+dcet-dynamics-20270101-delta	207	simultaneous	One-step transfer flags without eigenbasis or pointwise bounds	1478
+dcet-dynamics-20270101-delta	208	finite-schedules	Finite schedules, Gaussian loops and rational-rank obstructions	1487
+dcet-dynamics-20270101-delta	209	heat-infinite	Ordinary circle heat sees the same analytic sensor differently	1494
+dcet-dynamics-20270101-delta	210	review-heat-infinite	One ordinary heat time already forces exponential growth	1501
+dcet-dynamics-20270101-delta	211	check-exponential	Exponential cuts for infinite-spectrum circle sensors	1509
+dcet-dynamics-20270101-delta	212	generic-growth	A single generic binary sensor at all positive times on flat tori	1522
+dcet-dynamics-20270101-delta	213	no-decay	Directional forecasts must retain exponentially many coordinates	1534
+dcet-dynamics-20270101-delta	214	unrestricted	Prediction defects, line spectra and the cost of a hidden kernel	1542
 dcet-dynamics-20270101	1	readings	Positive entropy detected by one real function	6
 dcet-dynamics-20270101	2	phase	Reconstructing a map from one scalar response with an auxiliary rotation	11
 dcet-dynamics-20270101	3	review-P	Phase reconstruction and the exact arithmetic condition for its metric bound	14

@@ -1,0 +1,73 @@
+\documentclass[11pt,oneside,a4paper]{book}
+\usepackage[margin=23mm,top=25mm,bottom=24mm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,newpxtext,newpxmath,mathrsfs,microtype}
+\renewcommand{\sfdefault}{qhv}
+\usepackage{adjustbox,booktabs,array,longtable,calc,enumitem,titlesec,fancyhdr,xcolor,needspace}
+\definecolor{ink}{HTML}{173546}
+\definecolor{accent}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={DCET / Fractals and chaos. Rigidity and recovery at fixed scale},pdfauthor={Fixed-scale mathematics project},bookmarksdepth=1]{hyperref}
+\usepackage{bookmark}
+\usepackage{fix-cm}
+\newcounter{none}
+\usepackage{xurl}
+\DeclareUnicodeCharacter{2033}{\ensuremath{{}^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{{}^{\prime}}}
+\newcommand{\partlabel}{Research notes}
+\newcommand{\bookpage}{\fancyhf{}\fancyhead[L]{\sffamily\small\color{accent}DCET / Fractals and chaos}\fancyhead[R]{\sffamily\small\color{ink}Fixed-scale equivalence}\fancyfoot[L]{\sffamily\footnotesize\color{ink}\partlabel}\fancyfoot[R]{\sffamily\small\color{accent}\thepage}}
+\pagestyle{fancy}\bookpage
+\fancypagestyle{plain}{\bookpage}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .1em minus .09em}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlist{nosep,leftmargin=1.9em}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}}
+\setlength{\emergencystretch}{3em}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}\LARGE}{\sffamily\color{accent}\normalsize CHAPTER \thechapter}{.35em}{\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{.6em}
+\titleformat{\section}{\sffamily\large\bfseries\color{ink}}{}{0pt}{\raggedright}
+\titlespacing*{\section}{0pt}{.98em}{.25em}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{.8em}{.16em}
+\widowpenalty=9000\clubpenalty=9000\displaywidowpenalty=9000
+\raggedbottom
+\newcommand{\ResearchDisplay}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{.1em}\noindent%
+\if\relax\detokenize{#1}\relax
+\makebox[\linewidth][c]{\adjustbox{max width=.994\linewidth}{\(\displaystyle #2\)}}%
+\else\makebox[.882\linewidth][c]{\adjustbox{max width=.875\linewidth}{\(\displaystyle #2\)}}\hfill\makebox[.116\linewidth][r]{\footnotesize(#1)}%
+\fi\par\endgroup}
+\makeatletter
+\renewcommand{\numberline}[1]{\hb@xt@3.15em{#1\hfil}}
+\makeatother
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}\begin{titlepage}\thispagestyle{empty}
+\vspace*{1.2em}
+{\sffamily\bfseries\color{accent}DCET \hfill PROOF VOLUME \quad / \quad JANUARY CONTINUATION\par}
+\vspace{1.1em}\hrule
+\vspace{3.3em}
+{\sffamily\bfseries\fontsize{31}{36}\selectfont\color{ink}Rigidity and recovery\\at fixed scale\par}
+\vspace{1.4em}
+{\Large\itshape Which features of a dynamical system survive an exact observation?\par}
+\vspace{2.6em}
+{\large A rough scalar function can encode a dynamical law. A countable Markov chain can reproduce observations of a smooth space. In each direction the answer depends on what the measurements retain.\par}
+\vspace{2em}
+{\sffamily\bfseries\color{accent}DIMENSION AND ENTROPY\par}
+Varying the metric reveals a hierarchy of entropy costs. Perturbing the cost along short orbit segments can also distinguish the order of visits.
+\vspace{1.8em}
+
+{\sffamily\bfseries\color{accent}CONDITIONAL GEOMETRY\par}
+Forecast sets, the laws they carry and the histories above one value have different thresholds. Some inverse theorems need only the geometry of one conditional measure.
+\vspace{1.8em}
+
+{\sffamily\bfseries\color{accent}GEOMETRIC RIGIDITY\par}
+A bound on the sum of ranks of spectral transitions constrains every observed geodesic. Under full rank this gives strong restrictions on the continuum metric. Explicit placements show when the dimension bound is attained.
+\vfill
+{\small\color{ink}Working research proofs and internal checks. The synthesis identifies the hypotheses, status and dependencies of the principal results. Numbering is local to each chapter. Earlier editions are separate. Original Markdown notes retain source links.\par}
+\end{titlepage}\hypersetup{pageanchor=true}
+\tableofcontents
+\mainmatter

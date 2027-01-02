@@ -1,0 +1,183 @@
+\chapter{An intrinsic criterion for directed placement in dimension four}\label{ch:geometric-criterion}
+
+Let \(M\) be a closed connected smooth Riemannian four-manifold with probability volume. Write \(L=-\Delta\), \(K_t=e^{-tL}\), and let \(1,f_1,\ldots,f_b\) be a finite real list of smooth functions. Write \(\mathcal A\) for their unital real algebra closed under gradient pairings \(\Gamma(f,g)=\langle df,dg\rangle\). Assume only that four members of \(\mathcal A\) have independent differentials at one point. In particular the measured tuple itself need not immerse or separate the manifold. Let \(0<t_0<t_1<\infty\).
+
+The experiment consists of every stationary word, with one measured function at each occupied tick and arbitrary gaps in \([t_0,t_1]\). Inserting blanks allows nonempty compositions of the chosen steps. Marks may instead be probability letters spanning the same real functions, including the unit by summation. A discrete placement uses a single countable set in \(\mathbb R^n\), positive separation, a uniform bound on the jumps of the whole family of stochastic matrices, bounded marks and one common stationary probability \(\pi\). No commutation is required in the basic directed problem. The concentration condition is
+
+\ResearchDisplay{GC1}{%
+\log N_\pi(e^{-u})=o(u),\qquad
+    N_\pi(\eta)=\min\{|F|:\pi(F^c)\le\eta\}.
+}
+
+\textbf{Theorem GC.} The following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Such a directed placement satisfying (GC1) exists in some finite dimension.
+\item
+  Both of the following properties hold on the continuum:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Spectral closure.} Every finite word in \(L\) and the multiplications \(M_{f_i}\), applied to \(1\), has finite Laplace spectral support.
+  \item
+    \textbf{Geodesic signals.} For each measured \(f_i\), on almost every complete unit geodesic for Liouville measure, \(t\mapsto f_i(\gamma(t))\) is a finite trigonometric sum with real frequencies. No term bound common to the geodesics is stipulated.
+  \end{itemize}
+\item
+  For each prescribed compact positive gap interval and positive separation, there exists a common commuting directed placement on that interval in four coordinates with exponential stationary tails.
+\end{enumerate}
+
+When these conditions hold the least dimension under (GC1) is \textbf{four}. Otherwise no finite dimension suffices under (GC1). A positive gap interval is used for necessity. Under condition 2 even \textbf{one} fixed positive tick with all word lengths has the same minimum, but no converse from that one tick to condition 2 is asserted.
+
+Suppose now that the measured span is the \textbf{complete real band} \(V=\mathbf{1}_{[0,\Lambda]}(L)L^2(M;\mathbb R)\). Then conditions 1--3 are also equivalent to the following stronger comparison in some finite dimension, and its least dimension is again four. For each prescribed interval there are irreducible aperiodic commuting steps \(P_t\), and a single unital isometric embedding \(J:V\to L^2(\pi;\mathbb R)\) with bounded representatives, giving all stationary mixed moments and satisfying
+
+\ResearchDisplay{GC2}{%
+P_t Jf=P_t^*Jf=J K_t f\quad(f\in V),\qquad
+\left\|P_t|_{(JV)^\perp}\right\|<e^{-t\Lambda}.
+}
+
+The adjoint is for \(\pi\). The cutoff is in operator norm on a reducing complement, so no extra singular value reaches the cutoff. The construction uses real evaluations at finitely many quadrature nodes for the marked functions. It preserves the nonnegativity and normalization of any probability alphabet in \(V\). The jump bound may depend on the interval and prescribed spacing. There is no requirement or conclusion of \(P_tP_s=P_{t+s}\); on an interval that requirement is incompatible with this nonconstant experiment by \hyperref[ch:schedule]{SG and SH}.
+
+The criterion has no hypothesis on the dimension of a generic orbit closure, on rationality or sign of an action matrix, on bounded spectral multiplicity, on extra isometries, or on reaching the full ambient function space. It is an infinite exact criterion. It does not prove that an unrestricted stationary placement must have concentration, nor give a reversible upper bound in all four-dimensional cases.
+
+\section{GC1. Two equivalent ways to check the hypotheses}
+
+Let \(\mathcal H\) be the closed reached space from the constant by the measured multiplications and heat steps. This is reducing for each of these real self-adjoint operators; one positive heat operator suffices to recover the individual Laplace projections by spectral calculus. Write \(H_\lambda\) for its energy spaces. Spectral closure is equivalent to each \(M_{f_i}\) sending each \(H_\lambda\) into a finite sum of reached energy spaces, without any uniformity in \(\lambda\). Indeed under spectral closure the differential word span is stable under spectral projection on each individual vector, by polynomial interpolation on its finite spectrum. Its closure is the reached space since it contains \(1\) and is invariant under heat and measured multiplications. Conversely it lies in the reached space by the spectral calculus there. Its projection on each finite-dimensional \(H_\lambda\) is dense and therefore onto. Thus the span is exactly the algebraic direct sum of the reached energy spaces. The converse implication follows by applying the stated mapping property successively.
+
+The geodesic test on each letter is equivalent to a \textbf{single finite-order tensor identity} with an unspecified order. On \(TM\) let \(Z\) be the geodesic vector field, and view \(f_i\) as pulled back from \(M\). There must be some \(k\ge1\) such that
+
+\ResearchDisplay{GC3}{%
+\det[ Z^{r+j} f_i ]_{0\le r,j\le k}=0
+                                      \quad\text{on }TM .
+}
+
+Different letters may use different \(k\). This identity involves no trial frequencies.
+
+To verify the almost-everywhere direction, for a scalar signal \(g\) consider the rank of its kernel \(g(t+u)\) on two copies of the time line, defined by finite evaluation matrices. Rank at most \(k\) is a closed condition on the initial state since the flow is continuous. For an actual finite trigonometric sum with distinct frequencies and nonzero coefficients this rank and the rank of its infinite derivative Hankel matrix at zero are both the number of terms, by exponential independence and Vandermonde inversion.
+
+By speed rescaling and Fubini, at almost every base point almost every velocity has a finite trigonometric signal. At a positive-measure set of such base points a common \(k\) works on a positive-measure subset of the velocity ball at each point, by a countable union. At each of these points every order-\((k+1)\) minor of the infinite derivative Hankel matrix at zero vanishes on that velocity subset. These minors are polynomials in the velocity, by the geodesic equation. They therefore vanish for all velocities there. The bound on the signal rank follows first for almost all velocities by the finite-sum hypothesis, then for all velocities by closedness of the evaluation-minor test, with all speeds by rescaling.
+
+From any other good base point, the velocities reaching the preceding positive-measure set at time one have positive measure in a bounded ball. Indeed the exponential map is onto already on a compact ball by geodesic connectivity and sends null sets to null sets by smoothness. Every such velocity has the common rank bound by time translation. The same polynomial and closedness argument at this new point gives the bound on its entire fiber. Finally these good base points are dense, so the bound holds everywhere, proving (GC3).
+
+Conversely, on any complete geodesic choose the greatest \(j\le k\) for which the leading \(j\)-row derivative Hankel determinant is nonzero somewhere, treating the identically zero signal separately. Where it is invertible solve for the last column in the next Hankel matrix as a linear combination of the preceding \(j\) columns. The extra row of this identity holds by the zero next determinant, including when \(j=k\). Differentiating the first \(j\) row equations and subtracting the shifted equations shows that the coefficients have zero derivatives. The resulting constant-coefficient ordinary differential equation persists on the whole line: its Wronskian is a nonzero exponential on the component, so that component has no finite endpoint. Boundedness in both time directions reduces the solution to a finite trigonometric sum. This also proves directly that bounded scalar functions with the indicated smooth finite Hankel test have no growing time powers.
+
+The test for the original list suffices for \textbf{every} gradient expression. Evaluation ranks are subadditive, submultiplicative for pointwise products by their separated-variable expansions, and closed under pointwise limits at fixed rank bound. Thus first state derivatives of a scalar signal of uniform translate rank \(k\) have rank at most \(2k\), by difference quotients in initial data. A further time derivative costs at most another factor of two. On the full cotangent bundle the canonical flow identity is
+
+\ResearchDisplay{}{%
+\Gamma(f,g)\circ\pi G^t=
+                \{f\circ\pi G^t,\ \partial_t(g\circ\pi G^t)\}
+}
+
+with the bracket sign chosen so \(\{g,H\}=\partial_t(g\circ\pi G^t)|_{t=0}\). The right side is a fixed finite sum of products of such derivatives at any one start. It therefore has uniformly finite translate rank, without needing boundedness of the separate derivatives. The left side is bounded. Its derivative Hankel matrices inherit the same bound by taking finite differences of the evaluation matrices in the two time variables, and (GC3) gives finite trigonometric signals. This proves the claimed closure by induction.
+
+\section{GC2. Necessity and the reached geometry}
+
+For 1 implying 2 apply the sum-of-block-ranks theorem \textit{SR §§1--5}. A positive interval meets its spectral span hypothesis, the support growth is polynomial by packing, and the assumed mass condition is (GC1). Its finite-propagated-depth argument gives spectral closure on the reached space. Its block estimate and phase test give the geometric conclusion for every member of \(\mathcal A\), in particular the measured ones. No commutation on the hidden side is used.
+
+The strong condition (GC2) implies (GC1) already using any one fixed step. Its centered norm is some \(\rho<1\) by the positive first energy and the strict complement bound. Start at a positive-mass atom \(x\). After \(k\) transitions its density minus one has norm at most \(\rho^k/\sqrt{\pi(x)}\) since densities propagate by the adjoint. The mass outside the radius-\(k\) jump ball is bounded by the squared norm. Packing gives \(N_\pi(e^{-u})=O((1+u)^n)\), which suffices.
+
+Now assume condition 2 alone. By \textit{V §2} the localized position formulas require only spectral closure. The double commutator
+
+\ResearchDisplay{}{%
+2 M_{\Gamma(f,g)}=[M_f,[L,M_g]]
+}
+
+preserves the algebraic reached finite sums. The Gram determinant of independent gradient coordinates is a nonzero finite spectral sum, hence nonzero almost everywhere by strong unique continuation applied to its separated energy components. On that open set the inverse Gram matrix gives all coordinate derivatives in the algebra localized at the determinant, and the unweighted coordinate Laplace formula stays in this localization. It follows that each finite reached sum is a quotient of gradient expressions with a power of this determinant as denominator. The reached space is \(L^2(\sigma(\mathcal A))\) by polynomial approximation. These arguments do not use a uniform block-valence bound.
+
+For clarity, all the structural inputs of the four upper proofs follow at this stage.
+
+\begin{itemize}
+\tightlist
+\item
+  The geodesic and spectral properties just proved give the analytic metric and finite isometric quotient of \textit{AQ §§2--4}. In normal coordinates the radial Taylor series of each expression converges analytically near zero by the bounded finite trigonometric radial signals, the Baire bound on the homogeneous terms, and polynomial norm comparison. The smooth metric quotient from the coordinate Gram matrix extends analytically across its singular determinant. Matching gradient jets on regular sheets gives local isometries preserving the marks and continuation to the universal cover. Passing to the normal core gives a compact analytic cover \(X\) with finite group \(D\) such that the reached system is \(L^2(X)^D\), including its restricted heat and invariant multiplication operators. No freeness of \(D\) is needed.
+\item
+  The regular coordinate field is finite algebraic over four independent gradient coordinates by the finite-signal argument of \textit{PH §5}. The proof there uses algebraic recovery of the generic geodesic frequencies and amplitudes from velocity jets and the at-most-four-dimensional position image of the phase rotations. The polynomial relation extends by unique continuation of the finite spectral expressions. Separability and the coordinate gradient formulas give the common finite field as in \textit{SY §2}.
+\item
+  These are the analytic and time-signal inputs to \textit{SE §2}, \textit{PA--PB}, \textit{RA} and \textit{MO}. In particular their regular angular chart gives an isotropic phase torus of some dimension \(1\le s\le4\), finite Laurent supports of the measured gradient expressions, and kinetic energy \(I^t S I/2\). Density of the generic phase line excludes a rational vector in \(\ker S\) other than zero in the original \(s\) action coordinates. The matrix may be singular over the reals.
+\item
+  The invariant smooth sums on the cover separate finite orbits. A finite separating tuple can be cleared into \(\mathcal A\) by the position denominator, which itself is included as a test. At any regular value where this denominator is nonzero, equality of the cleared tuple identifies precisely the orbit. This is the localization required in \textit{SC §2} and \textit{LC4}. It gives \(O(1+R)\) measured preparation cost with intermediate numerical projections for every reached level of frequency at most \(R\). In its quantitative form a polynomial of this degree in the fixed gradient tests, with coefficient sum \(e^{O(1+R)}\), pairs with any normalized eigenfunction of this frequency to size at least \(e^{-O(1+R)}\). The proof uses local analytic continuation and the lower bound on a fixed open set, followed by a cutoff polynomial; it is independent of the angular dimension.
+\end{itemize}
+
+These applications use the analytic results through their explicit hypotheses, as detailed in SE §2. They do not invoke the existence of the desired placement in the sufficiency direction.
+
+\section{GC3. The four phase ranks}
+
+We use the integrated angular construction of \hyperref[ch:lower-phase]{HC13--HC18} and \hyperref[ch:rational-four]{R1--R6}. Briefly, in a local canonical chart with \(s\) first angles and \(4-s\) ordinary transverse position variables, the horizontal Laurent order can be chosen so the zero-loss Laplace operator is the scalar polynomial
+
+\ResearchDisplay{}{%
+Q(m)=m^t S m-h^t S m/2,\qquad m\in\mathbb Z^s .
+}
+
+The strict losses have transverse differential coefficients. The zero-loss assertion is important: no differential operator in the transverse variables remains on the diagonal. It follows from independence of the horizontal exponent directions and the transverse residues by HC13, with Wronskian projection of the isotropic fields to justify the chart. The propagation and finite-window lifting arguments of HC14 give a finite horizontal shift list per fixed multiplier, including the localizing tests. A nonzero numerical block has bounded square-root frequency displacement. The leading labels through frequency \(R\) have size \(O(1+R)\). The pole analysis gives the exceptional affine hyperplanes and the commuting differential tests of HC16 when needed. All these conclusions are on the observed continuum and are independent of any candidate hidden dimension.
+
+The following cases exhaust the possibilities for \(s\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Four phases.} \hyperref[ch:rational-four]{R4} constructs a real orthonormal reached eigenbasis on a four-dimensional bounded-occupancy grid with bounded multiplication jumps. The quotient argument there permits singular \(S\). Higher-order joint operators isolate the exceptional non-null hyperplanes. A repeated hyperplane on a constant-energy path places its long components close to finitely many two-planes of restricted rank at most one. The orthogonal height filtration resolves precisely these components.
+\item
+  \textbf{Three phases.} \hyperref[ch:lower-phase]{GU, HC16--HC18} uses three coordinates for the joint projected values and the order of vanishing of a transverse coefficient germ for the fourth. The bounded pole depth is for both columns and inverse rows. Only uniformly many coefficients in a generic exponent perturbation are needed. Requiring existence of a lift to a given order is essential since choosing arbitrary representatives would not justify bounded change of order. This gives another real orthonormal grid.
+\item
+  \textbf{Two phases.} \hyperref[ch:final-phase]{FC2} and \hyperref[ch:two-left]{TD4} give a directed synthesis in four coordinates. For rank-one \(S\) the two high-energy signs of the nonzero quotient separate, and the omitted deep resonances have no effect on the corresponding retained triangular coordinates. For nonsingular \(S\) use the Cauchy construction detailed in GC4 below. It works for indefinite \(S\) and with infinitely many reflected poles.
+\item
+  \textbf{One phase.} \hyperref[ch:two-left]{TD1} splits the high levels by the kernel of the upper quadratic-root coefficient and its orthogonal complement. Both branches reduce all high-to-high multiplication blocks. In each of them the retained coefficient function of three variables gives an injective encoding acted on by differential operators of bounded order from a fixed finite algebraic list. The finite free module encoding, adjoint synthesis and controlled norms give one first-index coordinate and three transverse coordinates.
+\end{enumerate}
+
+In the last two cases the coordinates may be redundant. They support the directed construction without an orthogonal or Parseval resolution. In all cases the local displacement estimates apply to the fixed list of original marks and hence to their real span.
+
+\section{GC4. Independent checks on the nondegenerate binary Cauchy argument}
+
+Here are the details of the additional step needed at \(s=2\) when \(S\) is nonsingular. They explain why a large resonant loss or a small gap \textbf{inside} a pair of energies does not enter the estimates.
+
+\textbf{Choice of normal data.} Take the horizontal operators of \hyperref[ch:lower-phase]{HC5--HC6 and HC16}, with the algebraic gradient tests for localization included from the outset in the finite shift list. For a nonempty exceptional list choose the product \(U\) of squared affine plane equations, including both signs and group translates. Its highest homogeneous part is a product of squared linear forms normal under \(S\) to non-null vectors. Their kernels in the complex binary space are nondegenerate lines. Hence the top form and \(q(x)=x^t S x\) have no common nonzero complex zero. If there are no exceptions, a squared product of all group transforms of a real linear functional avoiding the two complex null lines works instead.
+
+Let \(R_p\) be this operator and \(m=\deg p\). On the horizontal angular chart the pure normal principal symbols of \(L,R_p\) have the indicated forms as their constant leading coefficients. In the Sylvester determinant every term with a lower coefficient strictly lowers order. Its constant term is the nonzero binary resultant. Therefore there is a real regular position slice \(\theta=\theta_0\) in the angle variables where the actual two normal symbols are coprime locally in the remaining \(u\)-variables, by rational expansion and the identity theorem. Their coefficients and any fixed finite derivatives at this angle are algebraic in \(u\) by the section construction and differential symbol division. One chooses the slice off the fixed coordinate singularities.
+
+\textbf{Separation check.} Use centered labels \(x\), \(\delta_b(x)=2b^t S x-q(b)\) and rational orbit-separating polynomials \(R_i\) for the finite rational group. Include the tests \(UR_i\) and the midpoint tests \(P_i\) of (HC5). At large labels there is at most one small strip \(|\delta_b(x)|<\delta\), with \(\delta\) fixed: independent strips have bounded intersection and distinct parallel ones are separated. Include with a group orbit the orbit of \(x-b\) whenever \(x\) is in that strip. This is reciprocal and equivariant, hence leaves at most two orbits and two joint values together. When \(U=0\) exactly, the midpoint coefficient \(p_b\) of (HC5) is nonzero outside bounded sets, since translation gives the unique opposite strip. Equality of the midpoint orbits and numerical values then identifies the same pair of orbits. Indeed orient the midpoints identically. A large common midpoint orthogonal to both normals forces parallelism in dimension two, and equality of the quadratic values of the two normals forces equality up to sign.
+
+The distances of distinct packets in joint-value coordinates have a polynomial lower bound on a large frequency box of radius \(R\). For otherwise take two different packets with tuple differences smaller than every inverse power along a sequence. Their integer labels after centering have fixed bounded denominators and size \(O(R)\). If \(U\) is at least an inverse power along a subsequence, division by it recovers all \(R_i\) within errors smaller than every inverse power. Fixed-denominator rationality then identifies the orbits.
+
+Otherwise each point approaches one of the finite strips\textquotesingle{} central planes with errors smaller than every inverse power. The other factors at the point and at its opposite partner are bounded below by strip uniqueness. Hence \(P_0\) is bounded below, and taking the ratios \(P_i/P_0\) recovers the rational midpoint tests to the same accuracy. The oriented midpoints agree exactly. Their common value is unbounded and both normal pairings tend to zero, again forcing parallel normals. The numerical difference tends to zero, so the two fixed squared normal lengths agree, giving the same pair of orbits. This contradiction verifies separation without a bound on the internal gap. By the joint lift of any nonzero block and the boundedly many candidates per orbit pair, each packet has uniformly boundedly many neighbors. Its two folded label coordinates have bounded occupancy and movement at packet level.
+
+\textbf{Cauchy recursion and heat.} If a packet has numerical values \(\lambda_1,\lambda_2\) and \(R_p\)-values \(\mu_1,\mu_2\), allowing duplication, its functions obey both equations
+
+\ResearchDisplay{}{%
+(L-\lambda_1)(L-\lambda_2)\psi=0,\qquad
+           (R_p-\mu_1)(R_p-\mu_2)\psi=0 .
+}
+
+Their pure normal symbols are squares of the coprime binary forms. Their orders are \(4,2m\). At total normal degree \(4+2m-1\) the Sylvester map is invertible. Differentiating the equations solves for every normal derivative at that degree in terms of lower normal degrees and transverse derivatives. The same holds recursively in higher degree by multiplying the symbol relations by further normal monomials. Analyticity makes the fixed tuple \(\mathcal J\) of all lower normal jets injective. For an operation of fixed order only boundedly many reductions are necessary, with a packet-independent Sylvester denominator.
+
+The projection of a single multiplier output to a chosen neighboring packet is a bounded-degree polynomial in the joint operators. The interpolation formula of FC2 uses products of squared distances to other packets and thus divides only by the polynomially separated values just checked. After taking \(\mathcal J\) at the output, the fixed-order reductions consequently give transverse differential operators of bounded order with polynomial coefficient bounds. Use the doubled data \((\mathcal J\psi,\mathcal J L\psi)\), so that the lifted generator is exactly
+
+\ResearchDisplay{}{%
+C=\begin{pmatrix}
+                       0&I\\-\lambda_1\lambda_2 I&
+                                      (\lambda_1+\lambda_2)I
+                       \end{pmatrix}.
+}
+
+This equality persists on the actual image after restricting to the finite transverse boxes because the two data components have the same box. On the entire auxiliary array the defining quadratic identity still holds. The exponential is \(e^{-t\lambda_1}I\) plus the first divided difference of \(e^{-t\lambda}\) times \(C-\lambda_1 I\). That difference has magnitude at most \(t e^{-t\min\lambda_i}\), including at equality. Thus no small gap appears in heat propagation.
+
+The bounded-order algebraic transfer rule permits two ordinary polynomial exponent coordinates via \hyperref[ch:two-left]{TD1}, with a fixed finite number of slots. In the ring construction one clears only a fixed finite set of algebraic coefficients and the primitive-element discriminant before passing to a finite free module. The arbitrarily long Cauchy recursion used for injectivity never enters the finite list of coefficients needed for a mark. The quantitative preparations work in both directions on whole packets. The analytic upper bounds for two-mode sums follow from orthogonality and the individual estimates. The lower bound on a regular ball follows from the finite-chain Taylor propagation argument of TD2 without division by the internal energy gap. This gives support \(O(1+R)\) and coefficient norm and inverse-on-image norm \(e^{O((1+R)\log(2+R))}\). Taking adjoints of the injections supplies the surjective synthesis. This verifies the points of the binary proof needed for the implementation.
+
+\section{GC5. Actual stationary realization and minimum}
+
+In every case there is a real synthesis on finite energy packets with a bounded-fiber assignment of abstract labels in four coordinates, bounded displacement on mark entries, and subexponential norm and right inverse in the energy. In the orthonormal cases synthesis is just the basis identification. In the other cases use the adjoint of the coefficient injection, or its realification by two slots per complex label and real part of synthesis. A lifted multiplication \(T_f\) satisfies \(\mathcal S T_f=M_f\mathcal S\) for the synthesis \(\mathcal S\). The blank is the identity. The lifted heat \(D_t\) also intertwines and composes, with diagonal or bounded-displacement small packet matrices having exponentially decaying bounds at times bounded away from zero. Its entries on a high packet of least energy \(E\) are bounded by \(C(1+E)^C e^{-tE}\) on the fixed compact time range by the companion or triangular formula. All packet counts to frequency \(R\) are polynomial. Physical packet widths in frequency are bounded. Mixed entries at a high threshold therefore involve only frequencies tending uniformly to infinity. These properties are sufficient for the constructions in \textit{RZ §4}, \textit{PB1} and \hyperref[ch:two-left]{TD2}.
+
+Here are details concerning exactly which Hilbert space and marks enter the construction. Retain the true reached eigenspaces in whole low packets, and use the abstract high labels only above that threshold. Use a real orthonormal basis on the low part. For an input crossing from the finite head to the high part, insert the packet right inverse on the low input, and for the reverse direction use synthesis on the high input, as in (PB2). The hybrid matrices still intertwine; all powers from the constant therefore give the correct word after synthesis. The reached heat kernel is the ordinary kernel on \(X\) averaged over \(D\). It has a positive uniform lower bound on compact positive time intervals. The true low spectral truncations converge uniformly to it, by the heat kernel estimates and complete exhaustion of low frequencies. No extra low eigenfunctions of the analytic cover are inserted.
+
+For an arbitrary measured span use a real orthonormal basis of that span including the unit in the mark slots, and retain \textbf{every} low reached energy in the low heat slots. All measured functions belong to a fixed finite spectral sum, by condition 2. In the quadrature and sign construction \textit{C14--C18} the low triple integrals and orthogonality of these mark slots suffice for the word and stationary identities. In particular the transfer operators use \(D_{t_0/2}T_f D_{t-t_0/2}\), whose products supply exactly the specified gaps. The argument for the auxiliary high entries uses only that the low boundary misses the spectral supports of the mark slots, achieved by the frequency bound. The high heat can be a matrix on the redundant labels: the high receiving factor is a common right factor \(D_{t-t_0/2}\), and the high blank is \(D_t\). Thus the commutation check uses \(D_{t-t_0/2}D_u=D_{u-t_0/2}D_t\). For each replicated low eigenmode the receiving time factor is a scalar exponential, and the low blank multiplies by its exponential times the same carrier. These two checks use only the blank and the right heat factors. They do not require the measured span to be spectrally invariant. The sign perturbations are uniformly small relative to the stochastic baselines after the low threshold is chosen, by the heat and synthesis estimates and polynomial summability. Grouping labels into finite cells as in RZ and rescaling gives any requested spacing and a common finite jump bound. The carrier\textquotesingle s exponential tails give (GC1).
+
+For a complete measured band take an orthonormal eigenbasis of the band as the mark slots. The low projection contains all its modes exactly. Since the constant and every band mode on \(M\) are reached already by measurement, the invariant restriction introduces no missing band eigenfunctions. The site representatives are the real evaluations at the low quadrature nodes; the quadrature gives the unital isometry. Both forward and adjoint band equations hold by (C18) because all auxiliary corrections miss the band. For the complementary norm in (GC2), the low carrier may be chosen with centered norm strictly less than \(e^{-t_1\Lambda}\). In the unperturbed product the remaining low energies are bounded below by the first reached energy strictly above the complete cutoff. Their heat norms are strictly smaller than \(e^{-t\Lambda}\) uniformly in the compact time range, and the other components are controlled by the centered carrier bound or vanish.
+
+The corrected kernels differ from these baselines in operator norm by \(o(1)\) by relative kernel control and stationary Jensen, uniformly on the interval. Taking a sufficiently large threshold gives (GC2), retaining positivity on the prescribed carrier edges and hence irreducibility and aperiodicity. This is the \textbf{complete} band assertion. For a proper measured span the same construction gives commuting steps and the stationary words, but we do not assert a complement cutoff relative to that proper span or an eigenbasis interpretation of it. In particular a linear combination of different-energy eigenfunctions need not span an invariant line.
+
+Finally the lower bound \(n\ge4\) for the mixed comparison follows from SR or the alternating cut \textit{AC}: monomials in four independent gradient coordinates have order-four polynomial dimension growth in their degree and cost linear measured depth. For the single-tick consequence under condition 2, apply \hyperref[ch:lower-phase]{GL} at the same ordinary heat normalization. If probability letters are used, an invertible change of spanning list uses linear combinations only at the separate ticks. Conversely the constructed site marks for such letters are evaluations of the original probabilities and hence remain probability vectors. This proves GC. \(\square\)
+
+The criterion compares all stationary measured words and is silent about a pointwise identification of the hidden sites. The reversible lower bound from GL is five. The nonorthogonal syntheses at one and two phases do not establish a reversible realization in five coordinates.

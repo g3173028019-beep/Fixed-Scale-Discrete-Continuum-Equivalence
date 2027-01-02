@@ -1,0 +1,548 @@
+\clearpage\phantomsection\addcontentsline{toc}{part}{17  /  Periodic geometry in higher dimensions}
+\renewcommand{\partlabel}{17 / Periodic geometry in higher dimensions}
+\chapter{Descent to singular mirrors and rigidity of the intrinsic two-spheres}\label{ch:spheres}
+
+We use the hypotheses and notation of \textit{HS} and \textit{NM}, \textbf{without} assuming that the reflected flow is periodic. The original space is \(S^{2m}\) with its standard isometric \(m\)-torus. The signed orbit space is an analytic metric sphere \(S^m\) with independent coordinate reflections. A coordinate section retains coordinate zero and any specified subset of the signed axes. It is totally geodesic. No intrinsic Laplace spectral hypothesis on a section will be needed.
+
+\textbf{Main conclusions.} The old list in \textit{CV §4} contracts substantially. For a nonperiodic reflected three-sphere the following are necessary conditions. Here \(s\) is the number of independent regular phase directions, and the group is the one over the field of all mirror-invariant meromorphic coefficients. Existence of the residual cases remains open.
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Case
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Necessary structure
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(s=3\) & Only the \textbf{full signed permutation group} survives. No Killing fields exist. Every coordinate two-sphere is a positive rotation correction of a round sphere. See §§5--8. \\
+\(s=2\), two signs & Exactly one reflected Killing field up to scaling, axial at the vertices. The other square gives a positive definite cometric with periodic geodesics. See §4. \\
+\(s=2\), dihedral & Some coordinate two-sphere has a positive rotation correction. If all vertex rays in the mirrors close, all rays from that vertex close, including the former degree-six exception. In that case two nonperiodic mirrors imply three, with equal correction and \(D_4\) only. The unit-scale correction is \(1/4\) or \(1\). See §§3 and 9--11. \\
+\end{longtable}\endgroup
+}
+
+The dimension-independent input is descent to singular mirrors in §1. It gives the intrinsic dichotomy in §2. The proof uses Taylor coefficients of observations, angular actions and consequences of ordinary geodesic transport at fixed data. None of the rescalings below changes the spacing of the original discrete model.
+
+\section{1. Normal coefficients as observations}
+
+On a closed analytic Riemannian manifold \(X\), call a real analytic function admissible if its geodesic signals are finite trigonometric polynomials, with a uniform term bound depending on the function. The speed is arbitrary. Work initially with a unital real algebra \(A\) of such functions of full differential rank somewhere, closed under gradient products \(\Gamma\). Suppose an isometric reflection fixes a connected closed hypersurface \(B\) pointwise, acts as minus one in the normal, and fixes all functions in \(A\).
+
+\textbf{Theorem SD.} There is an intrinsic algebra on \(B\) with all the same rank, gradient and signal properties in dimension one less. It may be taken invariant under any further commuting reflections fixing the original functions. If two generic points on \(B\) have the same values of the new algebra, they are limits of pairs of points off \(B\) having equal values of the original algebra. In transverse charts one may choose both approximating points on a prescribed side. This applies even if every original function is constant on \(B\).
+
+\textbf{Closure and normal contraction.} Admissible functions are closed under gradient products. Use the Poisson bracket of \(f\) and \(X_H g\) on the cotangent bundle, with sign chosen to give \(\Gamma(f,g)\). At the evolved state it can be computed by applying the initial Poisson tensor to the first derivatives of the two transported functions. All initial derivatives of each fixed finite order are exponential polynomials in time with purely imaginary exponents and a uniform bound on the number of terms including polynomial powers. Indeed \textit{AC §3} gives an analytic monic recurrence of fixed degree, and differentiation in the initial data only increases multiplicities by a bounded amount at each order. Time derivatives preserve these assertions. At fixed speed the scalar bracket is bounded for all real time, hence is trigonometric. Sums and products are immediate.
+
+Let \(x\) denote signed normal distance and let \(f\in A\) have normal order \(k\) along \(B\), so
+
+\ResearchDisplay{}{%
+f=x^k f_k(y)+O(x^{k+1}).
+}
+
+The order is even and \(f_k\) is globally defined. For \(k=0\) the restriction is admissible on \(B\). For \(k>0\) the square \(f_k^2\) is admissible there. Apply the symplectic jet contraction of \textit{NSB §2} in arbitrary dimension. The jets of orders below \(k\) of \(f\) vanish along \(T^*B\) in the full cotangent space. The same holds for \(X_H^k f\) by invariance of \(T^*B\) and differentiation in time. Thus their \(k\)-jets are tensors there. Contract the two \(k\)-jets against \(k\) copies of the Poisson tensor. This gives \(k!\,|\nabla^k f|^2\), since the first jet tensor is purely horizontal and the pure momentum derivative of the second is the raised \(k\)-tensor times \(k!\). Only the normal component of \(\nabla^k f\) survives, so this is \((k!)^3 f_k^2\). Transport by geodesic flow commutes with the contraction. Along each intrinsic geodesic it is thus a bounded exponential polynomial of uniformly bounded rank, as above. Polarizing gives \(f_k g_k\) for two functions of the same order, including the case where a linear combination has higher order and its indicated coefficient is zero.
+
+Take the algebra generated by these contractions, restrictions and their intrinsic gradient products. Commuting symmetries descend because the normal orders are even.
+
+\textbf{Recovery of coefficients.} Choose \(d=\dim X\) independent members of \(A\) and let \(H_0\) be their gradient Gram determinant. It is nonnegative, nonzero and has positive even normal order \(l\), since reflection kills the normal differentials. At a generic point its leading coefficient \(h\) is positive. It and the leading coefficient \(l^2 h^2\) of \(R=\Gamma(H_0,H_0)\), of order \(2l-2\), are determined by the new algebra. In fact the leading coefficient of \textbf{each} member is determined with its sign. For a member of even order \(k\), multiply it by a power \(H_0^a\) so that \(k+al=bl+c(2l-2)\) for some \(b,c\ge0\). Such integers exist since the two generators have greatest common divisor two. Polarize at that order against \(H_0^b R^c\) and divide by the known positive factors. This only requires \(h>0\).
+
+Near such a point use the transverse coordinate \(z=H_0^{1/l}\) with signed choice positive on the positive side. As in \textit{SI §3}, transport coordinates from \(B\) so that
+
+\ResearchDisplay{}{%
+D=l H_0\Gamma(H_0,\cdot)/R=z\partial_z .
+}
+
+Indeed \(D/z\) extends analytically, has derivative one on \(z\), and is transverse. Reflection changes \(z\) to \(-z\). If \(f=\sum f_j^*(y)z^j\), then \(f_j^*\) is the value on \(B\) of
+
+\ResearchDisplay{}{%
+\frac{z^{-j}}{j!}\prod_{b=0}^{j-1}(D-b)f .
+}
+
+The product without \(z^{-j}\) is a fraction with numerator in \(A\) and denominator a power of \(R\). The preceding recovery of leading coefficients, with zero interpreted when the numerator has higher order, determines this value since \(z/x=h^{1/l}\) at the mirror. These formulas are analytic functions of finitely many new algebra members at \(h>0\) for each \(f,j\).
+
+The coefficients of the selected \(d\) members together have differential rank \(d-1\) somewhere on \(B\). Otherwise on a patch of their maximum rank every coefficient is locally a function of a common list of at most \(d-2\) coordinates. Differentiating their convergent series in the remaining directions contradicts the original rank. Hence the new algebra attains full rank. Equal values at two points with \(h>0\) determine equal values of every \(f\) along the corresponding transverse curves at the same sufficiently small \(z>0\), by equality of every coefficient. One common small real interval works by real analyticity on the fixed pair of charts. This proves SD.
+
+\textbf{Real identification on successive sections.} Start with the torus-invariant gradient expressions of NM §1. Their rank somewhere on \(S^m\) is \(m\). Equality at regular principal points identifies the chamber points up to the finite isometries of \textit{AQ}, as in \textit{NSP §6.1}. Indeed solve for a single torus element by compactness over all finite torus-stable sublists and invariant polynomial separation of the compact evaluation orbits. On a generic open set the total gradient rank is full. To guarantee this last regularity in applying SD, multiply \(H_0\) at the first step by the invariant sum of principal Gram minors of full size for a finite torus-stable spanning list in an orthogonal representation. This is a nonnegative invariant expression nonzero somewhere. Its nonvanishing ensures the required total rank. At every subsequent step one can similarly multiply by an already constructed nonnegative nonzero test whose positivity is needed on the preceding section, for instance the square of the preceding leading determinant coefficient. This does not alter the argument for \(D\).
+
+The finite AQ group centralizes the connected torus since the complete band is stable under it. Thus each induced isometry preserves the labeled sides and all coordinate sections, and extends by the signs across the mirrors. Taking limits of pairs provided by SD keeps the same identification by finiteness, at generic points on each successive section. In particular on a coordinate two-sphere the new algebra identifies generic real chamber points only up to isometries preserving the two labeled sides. Such isometries either fix or exchange the vertices. One fixing them is the identity on the chamber, by restriction to its sides and the isometry one-jet property.
+
+\section{2. The two-dimensional consequence}
+
+\textbf{Theorem ST.} On every coordinate two-sphere \(B\) the intrinsic flow either has a common unit period, or, up to scaling and an identification of its two mirrors, the cometric is
+
+\ResearchDisplay{}{%
+g_{\rm rd}^{-1}+\kappa Z^2,\qquad
+           -1<\kappa\ne0,\qquad Z=\partial_\psi .
+}
+
+Here \(Z\) is an ordinary axial rotation on the unit round sphere. The mirrors are either two orthogonal meridian reflections or a meridian and the equatorial reflection. In particular a nonperiodic section with finite intrinsic isometry group is impossible.
+
+We detail the transfer of the earlier two-dimensional arguments because the original complete band need not restrict to any intrinsic eigenfunctions. One argument involving a total harmonic polynomial requires replacement.
+
+\textbf{The foliation.} The inputs to \textit{NSF §§2--5} hold with the reflection-invariant analytic algebra of SD, a tuple of rank two somewhere and its gradient determinant. For the individual orbit closures in NSF §2, lift a geodesic horizontally in the total fixed submanifold of the removed circle factors. It is totally geodesic and the lifted geodesic stays in it. Its closure upstairs is a smooth embedded torus with minimal translation under the original full-rank hypotheses, by \textit{AG3}. Only the two retained circles act effectively on the fixed manifold. Their horizontal metric is the restriction defining \(B\), since the removed normal planes are orthogonal to the fixed tangent space by isotropy. As in NSF §2, for a state meeting the open chamber, minimality excludes contact of the closure with a state fixed by a retained mirror. On a crossing one has nonzero signed velocity in the collapsed retained coordinate, giving the same smooth local lift. The finite cover and quotient by the stabilizer yield a smooth torus closure on \(B\), of dimension at most two by isotropy. A geodesic contained in a retained mirror is periodic.
+
+The recurrence, existence of an integral and density of rank-two states in NSF §3 use only these properties. Its coarea and regular-reference arguments use the finite signals, their intrinsic gradient determinant and rank at a point on \(B\). Therefore \textit{FL §§4--6} applies. In the nonperiodic case there is the central periodic torus, with the two alternatives of a pole pair or a leaf-preserving mirror \(E\). Normalize the central unit period to \(2\pi\).
+
+\textbf{Leaf-preserving mirror.} Apply \textit{NB §1} and \textit{NSB §§2--6}, stopping at the production of the local Killing field. Normal arclength \(s\) and arclength angle \(b\) on \(E\) give the cometric \(P^2+D(s,b)T^2\) in squared-speed notation. In NSB §2 the repeated coordinate-derivative formula using the inverse Gram matrix takes place entirely on the surface. The jet-division and symplectic contraction use no eigenfunctions. Thus every test lies in \(\mathbb C(\cos b)[\cos s]\), and the normal leading coefficients are trigonometric polynomials including a nonconstant one. For the real identifications in §§3, 4 and 6 use SD. A generic real isometry preserving all evaluations preserves the labeled mirrors, hence preserves \(E\) and its normal family. In §3 this yields the angular fields generated by \(\cos(m_0 b)\), \(m_0=1\) or \(2\). The real identifications there only compare generic pairs of the two-dimensional charts. At \(E\) itself the conjugacy is obtained by continuation from the open collar. The first twist argument is intrinsic. The integral of degree at most six in §4 uses only the two-angle recurrence and gradient closure. The exclusion of three projective lines in §5 uses the vertical second derivative of that integral and the angular field, with no hypotheses on the total letters. Hence §6 gives \(D_b=0\), proving local rotation.
+
+\textbf{Pole pair.} Denote polar distance and azimuth at the vertex by \(s,b\), and set \(z=\cos s,\ x=\cos^2 b\). The proof of \textit{ASP} gives polynomial expressions in \(z,x\), the field identity \(K=E_0(z)=\mathbb C(z,x)\) for their fraction field \(E_0\) after adjoining \(z\), and orthogonal transfer of directions to the other pole. For the real step use SD. The group fixing the initial vertex cannot permute the two labeled mirrors. For the first nonzero twist of \textit{ASJ2} only intrinsic unit geodesic signals and their derivatives, the coefficient field \(\mathbb C(x)\), and polar rank are used. The slow angular test uses the real angular variable \(x\) and a nonconstant polynomial in it.
+
+The arguments of \textit{NP §§3--4,6} and \textit{NSP §§6.1--6.3} apply with SD for the generic real identification. They give an even first integral \(J\) of degree at most six with coefficients over \(E_0\) in observation coordinates, vanishing to constant leading angular order \(k\ge2\) on the meridian rays. A projective conjugate line of \(ds\) has multiplicity \(k\). A real alternate line at a generic point is excluded by the real Jacobi norm test and the labeled sides. Thus the number \(N\) of distinct lines is one or three. If it is three, normalize the leading coefficient as in NP. In covectors \(P,T\) one has
+
+\ResearchDisplay{}{%
+J=I^2,\qquad I=T(P^2+BPT+CT^2).
+}
+
+The other two lines are non-null at every point of the open cylinder by the pure holomorphic cubic test of NP §6. At any real coalescence they admit analytic local branches by the constant transverse order argument of NSP §6.3. In particular their unit representatives extend analytically. For each such germ the alternate coordinates \(s',x'\) extend holomorphically by the integration and Fourier coefficient argument in NSP §6.2, applied to the polynomial meridian coefficients supplied by ASP.
+
+\textbf{Replacement for the use of a total harmonic polynomial in NSP §6.4.} On the unit momentum circle let \(V\) be angular differentiation with speed one and \(W=\tfrac12 V^2 J\) at a double zero. This is orientation independent and rational in the metric and integral data, exactly as in NSB §5. At the usual radial covector \(W=D^{-1}\) since \(2H=P^2+DT^2\). Thus on an alternate sheet the identities
+
+\ResearchDisplay{}{%
+W D(s',x')=1,\qquad W\,\Gamma(x',x')=4x'(1-x')
+}
+
+hold meromorphically by conjugation. At coalescence the alternate zero has multiplicity four, so \(W=0\). The real trajectory through it remains a coalescence trajectory by NSP §6.3. On a small arc there \(x'=0\) or \(1\) by the second identity and holomorphy. Choose the sign of the unit alternate to obtain \(s'=t+c\) along that trajectory. Neither value of \(x'\) selects a denominator component of the reduced rational \(D\), since the two real mirrors are regular on the real open cylinder. The first identity is therefore impossible at a generic point of the arc. This excludes coalescence even if all test signals are constant on the arc.
+
+Now \textit{NSP §6.5} excludes three lines using the imaginary residues and the mirror argument of NP §§7--8, with the same real identification. If a pole-exchanging symmetry occurs as a generic equality then its restriction acts as \((s,b)\mapsto(\pi-s,b)\) on the chamber and fixes the test algebra by analyticity. Thus it supplies exactly the equatorial reflection in that case. With one line the angular variable \(x\) belongs to \(E_0\). The moving-pole test of NP §9 and the fixed and infinite pole tests of \textit{GP and GP2} force \(D_b=0\).
+
+The local field in either alternative continues on the complete simply connected analytic sphere. The rotation formula \textit{NM §4.1} now applies directly. Rationality of the meridian cometric follows by inversion against the SD tests and gradient pairings, using finite radial support and velocity interpolation at a rotation pole. The intrinsic rotational classification of \textit{R §2} gives the mirror alternatives. The round value has a common period. This proves ST.
+
+\textbf{Corollary ST1.} For every \(m\ge3\), the total metric is round if the connected reflected isometry group has cohomogeneity two and either its section in R+ is nonperiodic or the clique containing coordinate zero is active. Indeed for the nonperiodic section ST supplies the missing field in \textit{R+}. For a periodic section with an active first clique apply §10 there. Thus in the one-field three-sphere case a remaining field must fix the vertices, and its reversing-mirror section must have periodic geodesic flow and no continuous intrinsic isometries.
+
+\section{3. A half-period forced by a crossing}
+
+This section gives a different obstruction. It removes the exceptional degree-six wall of \textit{VP--VW} \textbf{and} the constant vertex alternative when all three mirror flows are periodic.
+
+\textbf{Lemma SC.} Let \(S^3\) have its three independent coordinate reflections \(R_i\). Let \(P\) be a nonnegative analytic, mirror-invariant, nonzero function on a connected open neighborhood of the three mirror cotangent spaces with their zero sections removed. Use the metric to embed each such space as the fixed locus of the lifted reflection. Assume \(P\) vanishes on all three. On \(P>0\) assume that the Hamiltonian of \(\sqrt P\) has one common positive time \(T\) of return and preserves the domain, and that at each zero of \(P\) the linearization of \(X_P\) has zero spectrum. These conditions are incompatible.
+
+\textbf{Taylor term at an axis.} At a nonzero state on the intersection of mirrors \(j,k\), use equivariant coordinates with an axial pair \(A\) and two transverse canonical pairs \(U=(x_j,p_j)\), \(V=(x_k,p_k)\). Independently negating \(U\) or \(V\) realizes the two reflections. Vanishing on the two mirror spaces and parity make the transverse order at least four. For an open set of axial parameters the first transverse term \(P_r\) has a common finite degree \(r\), by analyticity. If \(r>4\), scale \((U,V)\) by \(\epsilon\) and work near any fixed point with \(P_r>0\). The scaled vector field of \(\sqrt P\) is \(O(\epsilon^{r/2-2})\) in the transverse variables and \(O(\epsilon^{r/2})\) in the axial ones, with the same bounds in \(C^1\). The time maps therefore converge to the identity in \(C^1\) on a smaller ball, uniformly through time \(T\). A periodic vector field satisfying this estimate must be identically zero there for small \(\epsilon\). Indeed the map
+
+\ResearchDisplay{}{%
+y\longmapsto T^{-1}\int_0^T\Phi_\epsilon^t(y)\,dt
+}
+
+has invertible derivative and is locally invariant under the flow. This contradicts the first nonconstant homogeneous term. Thus \(r=4\).
+
+As in VW this biquadratic is a bilinear square
+
+\ResearchDisplay{}{%
+P_4=(U^\top B(A)V)^2 .
+}
+
+In fact at every point on \(U=0\) the Hessian is supported in the \(U\)-pair by nonnegativity and mirror vanishing. It has rank at most one by the linearization hypothesis, since otherwise the Hamiltonian matrix in this pair is invertible. Passing to the leading term gives rank at most one in every slice. The same applies to the \(V\)-slices. Writing \(P_4=a(V)u_1^2+2b(V)u_1u_2+c(V)u_2^2\) gives \(ac=b^2\), and after a possible change of basis \(a\) is a nonzero linear square by the other slice test. Division gives the assertion, with analytic \(B\) locally by fixing one nonzero coefficient.
+
+On a small ball where \(U^\top B(A)V\ne0\) the scaled limit is the signed linear Hamiltonian flow of \(U^\top B(A)V\), at frozen \(A\). Its generator has square \(-\det B(A)\) times the identity. The time-\(T\) relation passes to this flow in \(C^1\) by ordinary ODE dependence, since its finite-time trajectories stay in the same nonzero region. Thus \(\sqrt{\det B}=2\pi l/T\) for an integer \(l>0\), locally constant in \(A\). In particular at time \(\tau=T/(2l)\) this limiting flow is exactly \(R_jR_k\) on the transverse pairs.
+
+\textbf{From a limiting rotation to an exact one.} On the same ball the rescaled maps \(F_\epsilon=R_jR_k\Phi_\epsilon^\tau\) tend to the identity in \(C^1\) and satisfy \(F_\epsilon^{2l}=1\), by commutation. Averaging the finitely many iterates as maps into this coordinate chart gives a map \(C^1\)-close to the identity, hence injective on a smaller convex ball. Its invariance implies \(F_\epsilon=1\) on a still smaller ball. This argument applies for every sufficiently small \(\epsilon\). Analytic continuation gives
+
+\ResearchDisplay{}{%
+\Phi^\tau=R_jR_k
+                        \quad\hbox{on a component }D\subset\{P>0\}.
+}
+
+By following a fixed scaled starting point down to \(\epsilon=0\) we may choose one component accumulating at the axial state.
+
+\textbf{Transport along the mirror.} The closure of this component contains points of the \(j\)-mirror phase space away from the chosen axis. Indeed keep \(V\) at its fixed small scaled value and decrease \(U\) to zero along its ray. The leading square stays positive until the endpoint. The error after this additional scaling by \(a\in[0,1]\) is \(O(a^2\epsilon^6)\) since every monomial contains at least two \(U\)-factors.
+
+At a zero \(w\) with zero Hessian one has \(|d\sqrt P(z)|\le C |z-w|\) on the positive set close to \(w\). For detail the first possible Taylor order is four by nonnegativity. On a ball of radius \(2r\) the Hessian is \(O(r^2)\) and the gradient \(O(r^3)\). Taylor expansion from \(z\) with \(|z-w|=r\) in direction \(-\nabla P(z)\) over displacement \(-\nabla P(z)/(C_0r^2)\), taking \(C_0\) sufficiently large, gives \(|\nabla P(z)|^2\le 2C_0r^2 P(z)\). Grönwall\textquotesingle s inequality now shows \(\Phi^\tau z\to w\) as \(z\to w\) from \(D\). Thus every zero-Hessian point in \(\overline D\) must be fixed by \(R_jR_k\).
+
+On the \(j\)-mirror away from the \(i\)-axis, \(i\notin\{j,k\}\), that product fixes no state. Consequently each point there in \(\overline D\) has nonzero Hessian, necessarily of rank one by the slice argument. In local coordinates one may then complete the square to write \(P=u^2+q(y)\) with \(q\ge0\) and the mirror in \(\{u=q=0\}\). This follows by finding the analytic minimum in the single nondegenerate variable and absorbing a positive unit. In a small rectangular box each of the two halves \(u>0\) and \(u<0\) is connected in \(\{P>0\}\). At least one lies in \(D\), since \(D\) accumulates there. Hence \(\overline D\) contains a neighborhood in the mirror.
+
+Its intersection with the punctured \(j\)-mirror off the \(i\)-axis is therefore relatively open and closed and nonempty. This space is connected since the removed cotangent circle bundle of the axial geodesic has codimension two in the slit cotangent bundle of the two-sphere. In particular the closure contains points of the \(k\)-axis. There the Hessian vanishes by the crossing with the third mirror, while \(R_jR_k\) reverses the \(k\)-axis and fixes no nonzero state on it. This contradiction proves SC.
+
+\textbf{Corollary SC1.} In reflected dimension three with nonperiodic flow and phase dimension \(s=2\), at least one coordinate two-sphere has nonperiodic flow. For the irreducible groups \(D_4,D_6\), suppose instead all are periodic. The angular function \(C\) of VP has one value \(C_0\) on all three unit mirror spaces by \textit{VL}, since the scalar twist is positive and rational up to scale, so closed states have only countably many possible values. If \(|C_0|<1\), a transverse linear action \(K\) as in VP generates a circle near this fiber. At any axial state \(K\) has zero differential and zero Hessian since it vanishes on the two mirror phase spaces and is invariant under their signs. A circle fixing a point with trivial linearization fixes a neighborhood, impossible by the regular rank. If \(|C_0|=1\), take exactly \(P\) of (V13) on the connected component of a small interval around \(C_0\) containing the mirror spaces. The common period and the zero-spectrum linearization at a zero are proved in VW independently of (V12), by the linear action formula and vanishing-root recurrence. SC is a contradiction.
+
+For the two-sign case take the two squared action coordinates. On a connected unit mirror space their pair must be constant if the geodesic flow there has a common period. Otherwise the two positive square roots have independent differentials somewhere on its cotangent bundle, since their nonzero weighted sum of squares gives the kinetic energy. Their ambient flows are periodic on the common positive domain by the regular lattice formulas and density. They preserve this mirror bundle. On the open rank-two patch the torus action there is locally free. The time of common geodesic return would make its two continuously varying angular velocities torsion modulo the fixed periods after multiplying by that return time. The set of torsion points is countable, a contradiction. The constant pair is the same for all three mirrors by intersections. The first square is thus scalar at the vertex, and \textit{VA} makes its difference from that scalar multiple of energy a Killing square up to a constant, unless the metric is round. This square cannot vanish on all three mirror cotangent spaces. Indeed the axial field rotates a pair of coordinates and has nonzero tangential restriction on their two-sphere. Identical vanishing contradicts independence of the actions. This proves SC1.
+
+\section{4. Resolving the two-sign case with finite reflected isometry group}
+
+Here we use the transport argument of \hyperref[ch:flows]{NT2--3} together with the vertex calculation.
+
+\textbf{Lemma SL.} Suppose a nonzero nonnegative quadratic first integral \(K=B[p,p]/2\) on the reflected three-sphere is the projection onto a rational central sign line. The same conclusions hold for the square of a central Killing momentum. Then:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(K\) vanishes on all cotangents of a reflection two-sphere, \(K\) is a constant times a Killing square.
+\item
+  If on a closed embedded curve the image of \(B\) is everywhere tangent to that curve, again \(K\) is a constant times a Killing square.
+\end{enumerate}
+
+For detail the inputs to NT2--3 are the regular angle list, the finite rank position tuple and \(\sqrt{2K}\) generating a common-period flow on the positive locus. These all hold here by VI, VC, the sign-line formula and NM §1. The time jets of the tuple along \(K\) are polynomials in the initial momentum bounded by \(C_j(2K)^{j/2}\) from the finite angle list. On adding any kernel momentum these polynomials are bounded on a whole affine line, hence constant, giving the NT2 independence of the position signals. Therefore every trajectory starting at a basepoint of maximum tensor rank and full position-test rank stays over maximum tensor rank, by the inverse differential argument of NT3. The regular image distribution is involutive by \textit{MO5}. Equivalently the kernel test differentiating constant-in-conormal position jets gives the same brackets. A leaf from such a good start is complete, and every intrinsic unit geodesic through that start returns at the common time. In fact every intrinsic unit geodesic on that leaf returns, by projecting the same ambient common-period flow as long as the leaf geodesic exists. Its universal cover is compact by \textit{MO6} in rank at least two, using connectedness of the unit directions and doubling the period upstairs. This argument uses only the regular leaf, as in \hyperref[ch:signs]{the conormal reduction §2}.
+
+In case 1, on the given hypersurface the image lies in the normal line. The tensor cannot vanish identically there since geodesics crossing transversally would then imply vanishing on an open set of phase space. A \(K\)-trajectory with nonzero normal velocity crosses transversally, as do trajectories from an open set of nearby initial states. Take such a start of maximum rank and full position-test rank. Thus the maximum rank is at most one.
+
+In case 2 every sufficiently short normal geodesic from the curve has \(K=0\), so the image distribution is tangent to every small distance tube. The maximum rank is at most two. If it is two, take a good point in the punctured tubular neighborhood. Its complete regular leaf remains in the corresponding distance surface, since the distance has zero derivative on every plaque and a fixed small tube stays in the interior of the neighborhood. It is open there by dimension and closed by compactness. The distance surface is the connected circle bundle of the oriented normal bundle of the curve, a torus. It cannot have compact universal cover. This again gives rank one. In either case the local linear root of a rank-one tensor is Killing and continues globally by simple connectivity and analyticity.
+
+\textbf{Theorem SS.} In the nonperiodic reflected three-sphere, \(s=2\) with two signs forces a nonzero reflected Killing field. It is an axial rotation fixing the vertices. Up to constant coefficients the two squares then give a global Killing square and a positive definite cometric with common-period unit flow.
+
+Assume first the Killing algebra is zero. By \textit{VX and VA}, for the two squares \(A,B\) there are exactly two unit axial value pairs at a vertex. One pair is mixed and the other has precisely one zero, say in \(A\). Call these axes mixed and pure respectively. For any mixed-pure pair its intrinsic two-sphere has \(A\) the square of a nonzero rotation momentum along the mixed direction at the vertex. Indeed the restriction yielding a Killing square in VX must have a zero entry there. At the vertex the field is nonzero, the reflection in the pure axis reverses it and the reflection in the mixed axis preserves it. The meridian motion of this rotation metric has the twisted round law by \textit{NM §4.1}, with the required nonconstant admissible functions and rationality of the inverse warp furnished by SD and polar interpolation as in ST. This law allows zero twist in the periodic case.
+
+If there is one mixed axis, the two mixed-pure sections show that the image of \(A\) is tangent to the entire closed mixed axis. Indeed on either section this circle is the rotation orbit through the vertex since the sign fixing it preserves the field, and its zero-free orbit through the vertex fills the circle. The two other diagonal entries therefore vanish along it and the transverse signs kill the cross entries. Lemma SL contradicts the assumption.
+
+Suppose instead there is one pure axis \(i\) and the mixed ones are \(j,k\). In both mixed-pure sections the pure axis is a meridian through the vertex on the equator. Both have the same round scale, since their common meridian circle has the same length. After normalizing its length to \(2\pi\), the point \(q\) a quarter-turn along it from the vertex is a rotation pole in both sections. Thus \(A\) vanishes on both cotangent planes over \(q\), and by nonnegativity it vanishes on the entire cotangent fiber there. Its spatial first jet also vanishes by nonnegativity. To compare the twists, observe that on their mixed equators \(A\) has the same value on unit velocities by VX, and the constants relating its Killing root to the primitive rotation have the same magnitude. For the latter assertion, at the pole \(q\) the angular coefficients of \(A\) are determined as follows.
+
+Use \textit{VA §4.1} in normal polar coordinates about \(q\). The two signs in the \(j,k\) variables suffice. The vanishing of \(A\) and its first jet imply that \(A\) is a quadratic form in the direction-sphere angular momenta \(M=v\times\eta\), independent of radial position and momentum. The two signs diagonalize this form since the three components transform by distinct characters. The coefficients must all coincide. To see this, the flow of \(\sqrt A\) at fixed radial variables returns after a common period wherever \(A>0\). Three distinct coefficients contradict the Euler separatrix of VA §4.2, on which the middle coefficient is positive. For a repeated coefficient write \(A=a|M|^2+bM_i^2\) after relabeling the axis in this formula. If \(a=0\) this is a local Killing square, already excluded. For \(a>0\) and \(b\ne0\) the two rotations of VA §4.3 have irrational speed ratio on some nonaxial state, since this ratio varies with \(M_i/|M|\). The motion is not periodic there. Thus \(A=a|M|^2\), \(a>0\). Its restrictions on the two meridian sections have exactly the same coefficient \(a\) in primitive rotation units, as claimed. The unit equatorial value is \(a/(1+\kappa)\) on each, proving equality of twists.
+
+The angular cometric at every small radius about \(q\) now commutes with \(|M|^2\). By the round direction argument of VA §4.3 it has the form \(\sum q_l(s)M_l^2\), again diagonal by the two signs. The two meridian sections yield \(q_j(s)=q_k(s)=\csc^2 s+\kappa\). Consequently the full reflected metric admits a local axial rotation about the \(i\)-axis. It continues globally. This contradiction proves the first assertion of SS.
+
+By ST1 and NM the only nonround option has exactly one axial field fixing the two vertices. In rank two every Killing momentum need not be central automatically, so we give the needed argument. The Killing flow preserves both squares since they are central. By \textit{VA} a nontrivial scalar-at-vertex combination gives a central axial square. If no nonscalar-integral combination is scalar there, the axial rotation makes all values on its rotating plane equal. The same mixed-pure argument of VX still applies provided neither square is already a global Killing square since that proof only uses the absence of rank-one sign tensors. If there is one mixed axis, SL already gives a rank-one sign tensor. If there are two, the angular argument above gives either a rank-one sign tensor or the axial symmetry about the pure axis. In the latter alternative its reversing mirror has the rotational mixed-pure section, contradicting \textit{R}. Thus a sign tensor is rank one in these cases. In the scalar-at-vertex case the central Killing momentum belongs to the linear span of the actions by the full polynomial center theorem \textit{AR}. Its square is mirror invariant, so this linear form is on a single sign line by distinctness of the signs. Hence one sign tensor is rank one here as well.
+
+The other sign tensor is positive definite at the vertex since the axial square vanishes there. The maximum rank leaf argument of SL then gives a compact open leaf in the three-sphere, hence the whole sphere. The tensor is positive definite everywhere and its normalized geodesic flow has a common period. This proves SS.
+
+\section{5. A volume obstruction at full phase rank}
+
+We now work with \(s=m=3\). Let \(W\) denote the coordinate reflections on the base as before and \(G_0\) the mirror-invariant ambiguity group of \textit{CV §2}. Use the moment value \([I]\in E/G_0\). The conclusions of \textit{MO1--5} hold for this finite quotient. In particular the density bound below follows also by just pushing the full-center density through the further finite quotient. To recall why the local statements transfer, the invariant polynomial generators for \(G_0\) descend by VI and CV, and the same regular charts and lattice periods work. The contour average of MO2 thus gives all \(G_{0,b}\)-fixed linear actions locally near an orbit value \([b]\). For the square-zero test in MO5 one may use the jet argument of VW with the full-rank tuple and its first time derivatives, as described below. This avoids any requirement of intrinsic spectral completeness.
+
+\textbf{Lemma SV.} At full phase rank the unit moment value cannot be constant on any coordinate two-sphere\textquotesingle s unit cotangent bundle. This holds more generally for a reflection hypersurface in dimension \(m=s\ge3\) whenever these moment hypotheses hold.
+
+For unit covectors, the measure of the preimage of a radius-\(\epsilon\) ball around an orbit value \([b]\) is \(O(\epsilon^{s-1})\). Indeed, by MO4, the full image measure has bounded density on bounded action sets because the chamber polynomials have degree zero and there are only finitely many chambers. Thicken the unit shell by positive dilations in \([1,2]\). The volume in action space of the resulting finite union of thickened angular caps is \(O(\epsilon^{s-1})\) and the phase volume is a fixed multiple of the unit measure.
+
+Suppose \([I]=[b]\) on the unit mirror bundle. Choose lifts \(y\) near \(b\) and put \(Q=|y-b|^2\). This is analytic by the fixed-space projection formula of MO2. At every point over \([b]\) its Hamiltonian linearization has square zero. Indeed the action velocities are \(2(y-b)\). The local time recurrence for the measured position tuple and its first original time derivative is obtained by taking the product over the corresponding character frequencies, including all \(G_{0,b}\)-transforms. Its coefficients are analytic by the same local contour average as MO2. All characteristic roots vanish on the central fiber. At these fixed points of \(Q\) all transported finite jets are polynomial in time by successive differentiation. The formal full-rank argument of \textit{VF} gives zero infinitesimal spectrum. Nonnegativity and the skew sandwich of MO5 give square-zero linearization, equivalently an isotropic Hessian image in the Poisson pairing.
+
+Along the slit mirror the momentum image is the radial line through \(b\). At a unit point the Hessian of \(Q\) has, in addition to the radial part, only a block in the two-dimensional symplectic normal plane of that mirror. This follows from the reflection, \(Q\) being invariant, and from homogeneity on the mirror. The transverse block has rank at most one by isotropy. On the unit shell choose a relatively compact mirror patch of maximal block rank and coordinates \(u,v\) in its normal planes, with \(v\) a null direction of this block. The normal variables can be chosen linear on each normal fiber of a reflection-equivariant tubular chart. Uniform Taylor expansion and the simultaneous negation of \(u,v\) give
+
+\ResearchDisplay{}{%
+0\le Q\le C(u^2+v^4).
+}
+
+Thus a radius-\(C'\epsilon\) moment cap has unit phase mass at least \(c\epsilon^{3/2}\), using \(|u|\le\epsilon,\ |v|\le\sqrt\epsilon\). This contradicts the upper bound for \(s\ge3\).
+
+In particular when \(S\) is scalar \textbf{every coordinate two-sphere must be a nonperiodic twisted round sphere}. A periodic one would have constant label by the countability in VL and connectedness. The next argument will also handle a nonscalar twist without a definiteness assumption.
+
+\section{6. No reducible action at full phase rank}
+
+\textbf{Theorem SR3.} For nonperiodic reflected \(S^3\) with \(s=3\), the mirror-invariant action representation is irreducible. In all remaining cases the twist is scalar, the reflected Killing algebra is zero, and all three coordinate two-spheres have the nonzero twist of ST.
+
+By \textit{CV §4}, the only remaining reducible alternatives have action representation a sign line and an irreducible plane, with
+
+\ResearchDisplay{}{%
+A=x^2,\qquad B=|Y|^2,\qquad 2H=a A+b B,\qquad ab\ne0 .
+}
+
+We use real orthonormal coordinates \(I=(x,Y)\). A Killing field would give a linear polynomial in the actions since at full phase rank all polynomial integrals are central. In this reducible case the line is the only possibility by \textit{CV §7}. A reversing mirror then has \(A=0\). On it \(B\) is proportional to energy, with \(b>0\). If this section is periodic, its unit moment is constant. At any lift choose its stabilizer-fixed subspace \(F\) and use the local compact action of MO2. Since \(Y\) is the entire nonzero part of the action, \(SI=bI\). If the time-\(T\) geodesic returns, \(TbI\) belongs to the sum of the torus lattice (allowing a finite denominator) and the stabilizer Lie algebra at the state. The latter is rational and orthogonal to \(I\) by the homogeneous moment identity. Orthogonal projection onto its complement therefore leaves only countably many possibilities. This contradicts SV. For a nonperiodic reversing section, ST and R exclude the case. We can henceforth assume no Killing fields, in particular no scalar value of \(A\) at a vertex by VA. No restriction of \(A\) to a mirror vanishes identically by SL.
+
+\subsection{6.1. Restrictions to all coordinate two-spheres}
+
+On each mirror sphere the restricted \(A\) is either a nonzero rotation square or positive definite and proportional to the round squared speed in a twisted round model. In the latter case the twist is nonzero.
+
+First suppose the section has periodic geodesic flow. If \(A\) is proportional to its kinetic energy then \(B\) is as well. We verify that its moment value is constant even for indefinite \(S\). Write \(I=(x,Y)\) at a unit point. Both \(|x|\) and \(|Y|\) are constant. For each local fixed space \(F\), the actual stabilizer Lie algebra \(D\subset F\) of the compact torus at the state is rational and \(I\perp D\). Periodicity forces \(P_{F\cap D^\perp} S I\) to take only countably many possible values as above, using the common period. For a fixed such value, two possible lifts differ, after fixing the sign of \(x\), only by a vector \(v\) in the plane which belongs to \(F\cap D^\perp\). Since \(Sv=bv\), the projected equation gives \(v=0\). Thus the orbit values are countable and the continuous map is constant, contrary to SV.
+
+If \(A\) varies on the unit periodic section, the commuting roots \(\sqrt{2H}\), \(\sqrt A\) give a periodic torus action on the locus \(A>0\) there. The root of \(A\) is periodic by the rational sign line, also at singular values by restriction of the ambient analytic identity. The two roots are independent somewhere. Their moment map is proper into the positive quadrant. The proper-moment argument of \textit{VT}, applied on the section, forces \(A\) to have rank one, since a regular connected orbit fiber cannot support fixed-point-free inversion. This gives a rotational field. By SD and NM §4.1 the metric is twisted round, here round by common periodicity.
+
+Next assume the section nonperiodic and use ST. In its round frame use squared speed \(r^2\) of the round cometric and the primitive angular momentum \(L\). The commuting flows of \(r,L\) act transitively on the ordinary two-tori \(r>0,\ |L|<r\), up to scaling the round model to unit radius. The geodesic direction is dense for a dense set of ratios \(L/r\). Hence every continuous first integral is constant on these tori by continuity from the dense orbits. In particular \(A=c r^2+d L^2\) since at a point of the equator \(r^2=p_s^2+L^2\) and changing the sign of \(p_s\) keeps the torus. Its square-root flow has common period, and on this open family its angular velocities \(cr/\sqrt A,dL/\sqrt A\) must therefore be constant on intervals. Indeed the joint period lattice is fixed on the regular family by the ordinary round rotation description. Thus \(c=0\) or \(d=0\). If a section has a rotation square for \(A\), use that rotation axis in the round case. The mirrors normalize the axis by invariance of the square.
+
+We record extra information when \(A\) is positive definite on a section. On \(A=1\) the values of \(B\) are strictly increasing with \(L^2\). To prove this, use the regular round torus family above. Locally on a generic arc of its moment values choose lifts \(I=(x,Y)\) with fixed stabilizer. Such arcs exist by analytic invariant coordinates and finite stratification. The local linear action coordinates in the fixed space \(F\) are analytic functions of \(r,L\), and their flows for lattice generators have common periods on the section. In fact the lifted functions are mirror invariant and restrict to the same functions of \(r,L\) on the entire regular torus. The period lattice of \(r,L\) is fixed. Therefore each of the corresponding velocity gradients is constant, by discreteness of the lattice. The lift is linear homogeneous in \(r,L\). It follows that on the arc \(B=|u r+vL|^2\), while also \(B=(2H-aA)/b\) on the section. The latter expression is a diagonal quadratic in \(r,L\) with nonzero \(L^2\)-coefficient. That coefficient must be \(|v|^2>0\), proving the assertion on the entire section. In particular the meridian gives the minimum and the equator the maximum. Here the use of the local action is valid because on a generic arc the lift itself belongs to \(F\), and only its projection onto \(F\) is used.
+
+\subsection{6.2. A second pole argument}
+
+Here is a useful observation shared by the two cases below. Suppose \(D=A\) or \(B\) vanishes as a tensor at a point \(q\) on a coordinate circle \(i\). The two other reflections \(j,k\) fix \(q\). The cometric in normal polar coordinates there has the form
+
+\ResearchDisplay{}{%
+2H=P^2+\sum_{\ell=1}^3 q_\ell(s)M_\ell^2 .
+}
+
+Indeed \(D\ge0\) has zero first jet. VA §4.1 gives \(D=\sum d_\ell M_\ell^2\), using only the two reflections as in SS. The Euler separatrix would contradict recurrence of the central field if the \(d_\ell\) were distinct, by \textit{CV §1}. A single nonzero coefficient gives a local and hence global Killing field, excluded. In the other cases VA §4.3 gives the displayed form. The angular moment vectors at \(q\) use the orthogonal frame consisting of the axis tangent and the two independent mirror normals.
+
+This polar form forces a nonzero Killing field even without assuming \(q\) is an original vertex. The two meridian surfaces through the axis are the given mirror spheres. The third plane also gives a genuine reflected section. Indeed the displayed local metric admits the third sign as a local isometry fixing \(q\). It extends globally by analytic continuation on the simply connected complete analytic sphere, and is involutive by its germ. The fixed component through \(q\) is a closed embedded surface in \(S^3\). It separates, is orientable, and the reflection exchanges its sides. The closed side is a retract by folding across the fixed surface. Hence its first homology vanishes. Its boundary is this connected surface and has genus zero, for instance by the Euler characteristic identity for the double and \(H_2=0\) for the side by duality and the connected boundary. Thus the section is a two-sphere.
+
+For the extra section take the original position tests and their transforms by this reflection and form the reflection-invariant admissible algebra. It has full rank somewhere since symmetric polynomials in two evaluations preserve rank at generic points. If the two lists differ somewhere, prescribe polynomial jets independently there before averaging. If they agree identically, simply take the original list. Gradient closure follows by §1. SD supplies full-rank tests on the new section. All three sections have local rotations at \(q\) by the displayed cometric. Each extends on the corresponding two-sphere, so NM §4.1 and polar interpolation give
+
+\ResearchDisplay{}{%
+q_\ell(s)=\beta^2\csc^2(\beta s)+k_\ell .
+}
+
+The common \(\beta\) follows because each two sections share the closed meridian circle obtained by continuing the same line from \(q\). On each rotational sphere its length is twice the pole distance. This computation requires the polar formula only for small \(s\).
+
+After normalization \(\beta=1\) the metric germ is the round sphere with the three angular corrections \(\sum k_\ell M_\ell^2\). Every \(k_\ell>-1\) by its sectional rotation law. The model is globally positive since \(|M|^2\) is bounded by the round squared speed. By global continuation the two spheres are isometric. The Euler argument of VA §4.5 excludes three distinct coefficients for the actual geodesic flow. A repeated coefficient gives a nonzero Killing field. This proves the observation.
+
+\subsection{6.3. A zero entry at the original vertex}
+
+If any diagonal value of \(A\) at a vertex is zero, there are either one or two positive ones by VA. For a positive-zero pair the restricted tensor is an axial Killing square, nonzero along the positive axis and zero along the axis with zero initial diagonal value. The two circles are the equator and a meridian, respectively. If there is just one positive entry, the closed-curve argument of SL, exactly as in SS, gives a global Killing field. If there are two positive entries, both rotation poles a quarter-turn along the shared zero-entry meridian coincide. Then \(A\) vanishes at this point on both cotangent planes and hence everywhere on the fiber by nonnegativity. Apply §6.2.
+
+\subsection{6.4. All entries positive at the original vertex}
+
+Define \(\lambda_i=B(p,e_i)/A(p,e_i)\) on the three axes. They are not all equal by VA. Choose an axis \(i\) attaining the minimum \(\lambda\). On each incident sphere \(A\) is proportional to round squared speed by §6.1. The \(i\)-axis must be a meridian in each, since on that sphere the ratio is strictly greater on its equator than on its meridians. Thus \(B-\lambda A\) restricts in each case to a positive multiple of a rotation square with momentum zero at the axial state.
+
+In fact \(\lambda=0\). At that state the two restrictions show \(d(B-\lambda A)=0\). The Hamiltonian linearization has square zero. Indeed the axial block vanishes, each transverse block is the linearization of a square with vanishing linear root, and signs kill the cross terms. For a lift \(b_0=(x_0,Y_0)\), freeze the action gradient \(u=(-2\lambda x_0,2Y_0)\). The corresponding local linear action of MO2 differs from \(B-\lambda A\) up to a constant by a quadratic remainder with Hessian image contained in that of \(|I-b_0|^2\), by Taylor domination. Its Hamiltonian linearization has square zero by the isotropic Hessian test used in SV. These Hamiltonians commute, and the remainder has zero differential. The frozen generator fixes the point with nilpotent linearization, as the difference of commuting nilpotents. Since it belongs to a compact torus it is locally trivial, forcing \(u=0\) by generic submersivity. This proves the claim.
+
+If the minimum is attained only once, each of the two other axes is an equator, and \(B\) on each incident section is a positive multiple of the rotation square. At a common pole reached a quarter-turn along \(i\), \(B\) vanishes as a tensor. Apply §6.2 again.
+
+There remain precisely two minimizing axes and one larger axis \(k\). In the two sections containing \(k\), \(B\) is a rotation square along the equator \(k\). Hence along this whole closed circle the tensor \(B\) is positive tangentially and zero on its normal plane. Both claims follow from the restrictions and the two independent transverse reflections. Consequently every sufficiently short normal geodesic has \(B=0\), and on the tube of distance \(r>0\) about this circle the cometric \(B\) is purely tangential.
+
+Use arclength \(s\) along the circle and normal angle \(\phi\) measured in the two transverse sign directions. Each of these lines is parallel for the normal connection since its sign character is distinct. The frame may be chosen globally by the coorientations of the coordinate mirrors. Write \(2H=p_r^2+G_r\) in tube coordinates. In \(\{H,B\}=0\) the radial coefficient gives \(\partial_r B=0\). Taking \(r^2 G_r\to p_\phi^2\) gives \(\partial_\phi B=0\). The reflection \(\phi\mapsto-\phi\) removes the mixed term. Thus
+
+\ResearchDisplay{}{%
+B=c p_s^2+f(s)p_\phi^2,\qquad c>0,\quad f\ge0 .
+}
+
+The \(p_s^2\) coefficient is constant by its limiting value on the circle, where each sectional Killing root has constant speed. The angular limit used here holds with tangential derivatives by the smooth normal exponential chart.
+
+The function \(f\) must be constant. Otherwise take \(p_\phi=1\) and the \(B\)-energy equal to the maximum of \(f\). On an interval adjacent to a maximum choose \(p_s>0\) so the motion approaches the maximum monotonically in forward time. It takes infinite time by analytic even order of the maximum. The trajectory is not recurrent, contradicting CV §1. When \(f\) is constant, every \(G_r\) commutes with this constant quadratic on the torus. Its Fourier mode at \((h,l)\in\mathbb Z^2\) is therefore annihilated by the linear polynomial \(c h p_s+f l p_\phi\). For \(h\ne0\) this forces vanishing. Thus the metric is independent of \(s\) and has a local Killing field, again impossible.
+
+This exhausts the reducible representations. Scalar twist and absence of Killing fields for the remaining cases follow from \textit{CV §4}, and SV and ST give the sectional conclusion. This proves SR3.
+
+\section{7. Excluding the determinant-one group by a leading angular integral}
+
+\textbf{Theorem SO.} In SR3 the determinant-one signed permutation group is impossible. Thus the only full-rank groups left from CV §4 are all signed permutations and all signed permutations with even underlying permutation.
+
+We give a more general local obstruction. Suppose the full-rank scalar-twist case has a vertex \(p\) at which all rays are periodic. Then their unit action orbit is constant by VL and connectedness. For a lift \(b\) of that action, the stabilizer \(G_{0,b}\) must contain an orientation-reversing element. In particular it must contain a reflection fixing \(b\).
+
+Normalize Euclidean action coordinates so \(2H=|I|^2\), absorbing a common positive constant. On every mirror sphere through \(p\) the model of ST has nonzero twist. Its rotation poles are the two vertices. Otherwise all directions from an equatorial vertex would be periodic, contradicted by the irrational ratios on the regular round tori. In a unit-radius round frame write \(2H=d(r^2+\kappa L^2)\) for round squared speed \(r^2\), primitive rotation momentum \(L\), and \(d>0\). On the whole section the action orbit is represented by
+
+\ResearchDisplay{}{%
+I=u r+v L,\qquad
+           |u|^2=d,\quad \langle u,v\rangle=0,\quad |v|^2=d\kappa .
+}
+
+Indeed the local linear argument in §6.1 applies without the sign line, now to the entire vector. On a generic open arc use the local stabilizer-fixed action, whose lattice generators give constant velocity gradients. The resulting linear formula for each invariant polynomial extends across the whole slit section by analyticity. Norm comparison gives the asserted identities and proves \(\kappa>0\). This positivity in fact holds on \textbf{every} nonperiodic mirror in the scalar-twist case, regardless of periodicity at \(p\). Align \(u/\sqrt d=b\) by the ambiguity group.
+
+On a conic neighborhood of the vertex states choose lifts near the ray \(b\) and put \(y=P_{b^\perp}I\), \(P=|y|^2\). The function \(P\) is analytic in the state, and on a mirror near a meridian
+
+\ResearchDisplay{}{%
+P=d\kappa L^2 .
+}
+
+Suppose the stabilizer acts on \(b^\perp\) by rotations only. It is cyclic, of order \(h\) allowing \(h=1\). Put \(Z=(y_1+i y_2)^h\) in an orthonormal frame of this plane. The local invariant polynomial \(Z\) is analytic as well. The contour sum of MO2 works with any stabilizer-invariant polynomial in the numerator, selecting the cluster of group translates near \(b\). Thus \(P,Z\) are mirror invariant, homogeneous in momenta of degrees \(2,h\), and commute by the regular angular formulas.
+
+Take canonical normal coordinates \(x,\xi\) centered at \(p\). Write \(P_2\) for the term quadratic in \(x\), the first possible nonzero term since \(P\) vanishes at the whole vertex fiber and is nonnegative. The identity \(|Z|^2=P^h\) makes the first possible order of \(Z\) equal to \(h\). At a coordinate velocity \(\xi=e_i\), the form \(P_2\) is positive definite in \(x_j,x_k\), \(j,k\ne i\), by the two restrictions \(d\kappa L^2\) and the nonzero derivative of each rotation at its pole. The cross term is absent by signs. For every \(\xi\) near this velocity the form has rank two with kernel \(\mathbb R\xi\), since the leading first-integral identity gives \(\xi\cdot\partial_x P_2=0\). The analogous identity holds for \(Z_h\).
+
+On the two-dimensional quotient by that kernel write \(P_2=\ell\bar\ell\) with \(\ell\) complex linear in \(x\), choosing a smooth local frame in \(\xi\). Unique factorization yields
+
+\ResearchDisplay{}{%
+Z_h=c(\xi)\ell^a\bar\ell^{h-a},\qquad |c(\xi)|=1
+}
+
+with locally constant integer \(a\), since the monomials are independent in this moving frame. At \(e_i\) the single sign on \(x_j\) preserves \(Z_h\) and exchanges \(\ell,\bar\ell\) up to phases. Therefore \(a=h/2\). An odd \(h\) is already impossible. For even \(h\), \(Z_h=c(\xi)P_2^{h/2}\) on the open cone. The order \(h+1\) term in \(\{P,Z\}=0\) gives
+
+\ResearchDisplay{}{%
+\partial_x P_2\cdot\partial_\xi c=0 .
+}
+
+Since \(\partial_xP_2\) spans \(\xi^\perp\) and \(c\) is homogeneous of degree zero, \(c\) is constant.
+
+There is a loss of angular volume. Use the unit-shell transversal \(x\cdot \xi=0\), with \(\xi/|\xi|\) on a fixed small open patch around \(e_i\) and \(0<|x|<\epsilon\). Flow for a fixed short time to obtain a set of Liouville measure at least \(c_1\epsilon^2\) by the flow-box theorem. Uniformly on its image in moment space,
+
+\ResearchDisplay{}{%
+|y|\le C\epsilon,\qquad
+            \left|Z/P^{h/2}-c\right|\le C\epsilon ,
+}
+
+since \(P_2\ge c_2 |x|^2\) on the transversal and the moments are conserved. Thus the tangential disk of radius \(C\epsilon\) occupies only sectors of angular width \(O(\epsilon)\) around finitely many rays. The same thickening argument as in SV bounds the measure of its preimage by \(O(\epsilon^3)\), a contradiction. This proves the stabilizer assertion.
+
+For the determinant-one case \textit{VO} gives the periodic vertex rays, and every stabilizer preserves orientation. This proves SO. The argument uses the angular density at full rank. It would be invalid to infer a contradiction merely from the collapse of the leading polynomial on a single vertex cotangent fiber.
+
+\section{8. Excluding even underlying permutations by the normal speeds}
+
+There is a second use of the leading integral. This time the normal two-plane lies over an open set of basepoints and a fractional winding would rotate the angular speed by one third of the angle of the initial leaf covector.
+
+\textbf{Theorem SE3.} In SR3 the only remaining possibility is the full signed permutation group.
+
+It remains to exclude the group of all signs with even underlying permutation. In the coordinates of CV §4 put \(\omega=\exp(2\pi i/3)\) and
+
+\ResearchDisplay{}{%
+z=I_1^2+\omega I_2^2+\omega^2 I_3^2,\qquad
+        D=z\bar z,\qquad Z=z^3.
+}
+
+Then \(D,Z,\bar Z\) are central polynomial integrals, of degrees \(4,6,6\), with \(Z\bar Z=D^3\). Neither \(Z\) nor its conjugate is a constant times the cube of the kinetic energy by generic action submersivity. At \(D=0\) and nonzero energy the three squared coordinates are equal. On a compact annulus in momentum, MO4 gives the volume bound
+
+\ResearchDisplay{}{%
+{\rm vol}\{D\le\epsilon^2\}=O(\epsilon^2).
+}
+
+Indeed the map from the three action coordinates to squared norm and the real and imaginary parts of \(z\) has invertible derivative at all these equal-square values. Also \(D\) has isotropic Hessian image at its zeros. Locally there it is bounded by a constant times the squared distance to the central action value, in a choice of lift. The domination and SV apply.
+
+\textbf{Fiber factorization.} Work over a small generic open base patch, factoring over the complex numbers on the momentum fibers. Factors and multiplicities can be followed analytically there. For example factor first over the algebraic closure of the meromorphic coefficient field, normalizing one coefficient per factor. A primitive element for the finite extension gives analytic branches off its discriminant and denominators. The factors stay distinct and irreducible on a smaller generic patch, since the projective loci of reducible forms of each degree are closed algebraic sets by the projective multiplication maps. Include the conjugate factors, shrinking the real patch to keep their correspondence fixed.
+
+Every self-conjugate factor of \(D\) has even multiplicity by \(Z\bar Z=D^3\), with the corresponding multiplicity in \(Z\) divisible by three. For a non-self-conjugate pair of quadratics the whole quartic \(D\) is their product up to scale. Either \(Z\) is a cube or \(D\mid Z\) on the patch. The latter is impossible because the polynomial quotient extends as a central polynomial by \textit{CV §2}, whereas \(Z/D=z^2/\bar z\) is not polynomial in the independent action variables. Here the two nondegenerate ternary quadratics \(z,\bar z\) are irreducible over \(\mathbb C\) and nonassociate.
+
+A repeated nonreal linear pair in \(D\) is impossible by the volume bound. Its common real kernel is a line in each momentum fiber and a radius-\(c\sqrt\epsilon\) tube about an annular segment already gives volume comparable to \(\epsilon\). A real linear factor squared is excluded even more directly by radius \(c\epsilon\) about its plane. If a simple nonreal linear pair occurs, the remaining degree two must thus be another nonreal linear pair. Their real kernel lines are distinct generically since coincident lines give the same radius-\(c\sqrt\epsilon\) contradiction. It remains to rule out a \textbf{mixed exponent}, meaning a pair \(L,\bar L\) with exponents one and two in \(Z\), rather than zero and three.
+
+\textbf{Why a mixed exponent is impossible.} Over the real line \(L=0\), away from zero, the other factors are nonzero. The Hessian of \(D\) has rank two there, with image spanned by the differentials of the two real components of \(L\). Isotropy makes their Poisson bracket vanish there. Thus the two real vector fields whose momenta are these components span an involutive distribution, by the formula for the Poisson bracket of linear momenta. Choose real analytic foliated coordinates \((q_1,q_2,s)\) and momenta \((p_1,p_2,l)\) with this distribution tangent to \(s=\text{constant}\). The zero locus under consideration is \(p=0,\ l\ne0\). The leading terms in \(p\) are
+
+\ResearchDisplay{}{%
+D=D_2+O(|p|^3),\qquad Z=Z_3+O(|p|^4),\quad
+                     Z_3=D_2\,U,\qquad U\bar U=D_2 ,
+}
+
+where \(D_2\) is positive definite in \(p\) and \(U\) is complex linear in \(p\), because both \(L,\bar L\) divide the leading cubic. Here \(s,l\) are parameters.
+
+The first terms in \(\{D,Z\}=0\) give \(\{D_2,Z_3\}_{q,p}=0\), as brackets in \(s,l\) have higher order. Consequently \(\{D_2,U\}_{q,p}=0\) and hence \(\{\operatorname{Re}U,\operatorname{Im}U\}_{q,p}=0\). At fixed \(s,l\) these are two independent commuting linear momenta on the plaque. Choose their translation coordinates \(Q_1,Q_2\), so \(U=P_1+iP_2\) with momenta \(P\) dual to \(Q\). The \(D_2\)-flow is translation \(Q(t)=Q(0)+2tP\).
+
+Choose a measured position test \(f\) whose differential on this plaque is nonzero at its starting point. This is possible because the kernel lines project onto an open base set. In the original Hamilton equations for \(D\) scale \(p=\delta p'\) and use time \(t/\delta\). Then \(s,l\) have velocity \(O(\delta)\), and the \(q,p'\) equations converge with all derivatives on compact local boxes to the \(D_2\)-equations. Thus the initial time jets of the rescaled signal converge to those of \(f(Q+2tP,s)\). The choice of \(Q\) is for the fixed limiting parameters, so no assertion of canonical coordinates on the full space is needed.
+
+In action space the \(D\)-velocity is \(\nabla_I D\), with the fixed linear change of character coordinates understood. On regular states the measured signal satisfies the monic recurrence with roots \(i\ell(\nabla_I D)\), for finitely many linear forms \(\ell\) closed under the group. The identity extends to all states by invariance and analyticity. At the scaled initial point take lifts near a single equal-square vector \(b\). Then
+
+\ResearchDisplay{}{%
+\delta^{-1}z\longrightarrow
+             (D_2 U)^{1/3}=|P|\exp(i\arg(P_1+iP_2)/3)
+}
+
+up to a cube root of unity, since \(Z=z^3\). All choices merely permute the enlarged rate list. The limiting \(\delta^{-1}\nabla_I D\) is a fixed real-linear map of that complex number, by differentiating \(D=|z|^2\) at \(I\) and taking \(I\to b\). The vector \(b\) can be kept fixed when varying \(P\) at fixed basepoint and \(l\), since the unscaled limiting covector is fixed. Hence for \(P=(\cos\theta,\sin\theta)\) all possible limiting real frequencies lie in a finite list
+
+\ResearchDisplay{}{%
+a_j\cos(\theta/3)+b_j\sin(\theta/3).
+}
+
+The limiting local translation signal satisfies the corresponding constant-coefficient differential equation. In taking this limit use the annihilating equation in the rescaled time, equivalently its factors with rates divided by \(\delta\). All derivatives needed are covered by the scaled ODE convergence.
+
+On the other hand these local translation signals have a finite list of ordinary plane-wave frequencies. For detail, along the two coordinate directions the function on a small translation box satisfies constant-coefficient equations with fixed lists independent of \(Q\) in the box. Indeed on \(p=0\) the value of \(H\) is independent of \(q\) because the degree-one term in \(\{D,H\}=0\) is \(\partial_p D_2\cdot\partial_q H(q,s;0,l)=0\). Thus \(b\) can be kept fixed throughout. Solving in each variable successively yields a finite sum of products of polynomials with plane waves, with real frequencies. In fact the polynomial factors may be taken constant because the unscaled \(D\)-signals are trigonometric with a bounded number of terms by the recurrence and boundedness on the compact energy level. Their individual grouped coefficients are bounded by \(\|f\|_\infty\) by time averaging. Passing to subsequences in the finitely many scaled rates and coefficients gives pure trigonometric sums on the local translation intervals. For each coordinate the list is fixed throughout the box, so interpolation in the two coordinates gives a pure finite plane-wave sum there.
+
+At least one nonzero plane wave occurs, by the differential choice. Its frequency on a generic line is \(2(\nu_1\cos\theta+\nu_2\sin\theta)\) with \(\nu\ne0\). Shrink to an interval avoiding the finitely many coincidences. Uniqueness of exponential sums forces this frequency to belong to the displayed fractional-angle list throughout the interval. Analyticity then gives equality with a single member identically, impossible by the different angular frequencies. This excludes mixed exponents.
+
+\textbf{Global conclusion from the cube.} We have proved that \(Z\) is a cubic power of a complex quadratic form on a nonempty open base patch. The fiberwise cube identity extends everywhere because the cone of cubes is algebraic by the projective power map, so all its defining identities continue analytically. At basepoints with nonzero polynomial \(Z\) local analytic roots exist by taking one scalar branch on a small momentum box and interpolating that quadratic there. To pass a basepoint where the whole polynomial vanishes, transport by the geodesic flow to a root patch. Choose the initial velocity so that its time-one endpoint is in the patch and the root is nonzero at the transported state if possible. Even when all transported values from this particular basepoint vanish, the transported analytic root on a product box has cube \(Z\). On each nearby momentum box it is a quadratic. For a nonzero polynomial it agrees with a chosen algebraic quadratic root up to a constant cube root of unity by analytic continuation, and for a zero polynomial it vanishes. Interpolation gives the local analytic root over the original basepoint. The three distinct germs form a covering of the base, trivial by simple connectivity. Thus there is a global quadratic root. It is a first integral by differentiating the cube identity, impossible because CV §4 leaves only multiples of kinetic energy in the full quadratic space. This proves SE3.
+
+The volume step here concerns the full phase rank. The fractional-angle step uses the \textbf{actual finite geodesic signal list} via the angular derivative recurrence. A generic system of commuting polynomial integrals does not supply this restriction on its normal speeds.
+
+\section{9. The degree-six vertex exception and the direction sphere}
+
+We can resolve (V12) more generally, including mixed periodic and nonperiodic mirrors. Below \(s=2\), \(G_0=D_h\) with \(h=4\) or \(6\). In particular the twist matrix is a positive scalar. Use the hypothesis of VP that at a vertex \(p\) \textbf{all vertex rays in each coordinate mirror are periodic}.
+
+\textbf{Theorem SW.} All rays from \(p\) have a common period. At least one of the three mirrors has nonperiodic flow. If at least two do, all three do, and all three have exactly the same positive rotation correction at their common round scale.
+
+For the first conclusion the only case left by VP is (V12) with \(h=6,\ |C_0|=1\). Take \(P\) of (V13), multiplied by a fixed positive constant if convenient. The field of \(P\) has a finite list of measured frequencies bounded by \(C\sqrt P\). Its normalized root has common period. These facts hold also for any fixed invariant expression of NM and along its composition with a fixed time of the original geodesic flow, by commutation. To justify a finite list for extra tests one may include them in the original angular tuple or use the following observation. On a generic regular torus every admissible function has at most its uniform time term bound in phase characters by density and Fourier approximation. On a small analytic family of such tori the coefficients of each character are analytic, so Baire gives one common finite list there. Equivalently pull back along the commuting analytic flows on the free moment chart and integrate over the fixed carrier torus. A product of the time operators for that list and all ambiguity transforms then continues to the entire domain by analyticity and the local invariant formulas. For the wall operator of (V13) one may also choose the needed test as a polynomial in the original full-rank tuple and its gradient pairings.
+
+If all sections were periodic, SC1 already gives a contradiction. On any nonperiodic section ST and the angular restriction formula of SO apply. The proof of the linear formula uses only that \(S\) is scalar, and works for \(s=2\) as well. The vertices are rotation poles since all rays through them in the section are periodic. On a meridian collar \(P\) is a positive constant times \(L^2\), the rotation square.
+
+\textbf{An axis common to two nonperiodic sections.} Use geodesic normal coordinates \(x\) at \(p\), canonical momenta \(\xi\) and let the axis be \(i\). At \((0,e_i)\) the quadratic term of \(P\) in the two transverse positions is positive definite diagonal, by the two positive rotation coefficients. The function \(P\) is even in \(x\) at fixed \(\xi\), by simultaneous reflection and reversal. At \(x=0\) its leading term in \(\xi_j,\xi_k\) is \(c\xi_j^2\xi_k^2,\ c>0\), by (V12).
+
+Set the initial axial variables equal to \((0,1)\) and scale the transverse variables by
+
+\ResearchDisplay{}{%
+x_\perp=\epsilon^2 U,\qquad \xi_\perp=\epsilon V ,
+                       \qquad t=\tau/\epsilon
+}
+
+for the \(P\)-flow. For the axial position use \(x_i=\epsilon^2 u\), and retain \(\xi_i\) near 1. On bounded boxes \(\epsilon^{-4}P\) converges analytically to a positive diagonal quadratic in \(U\) plus \(c V_1^2V_2^2\) at \(\xi_i=1\). Its coefficients may depend smoothly on \(\xi_i\). There is no leading dependence on \(u\) since \(P\) vanishes on the axial trajectory and the spatial Hessian there has the axial direction in its kernel. The scaled axial equations are \(O(\epsilon)\). The transverse equations are the canonical system of this limiting Hamiltonian. This follows from the factors \(\epsilon^3,\epsilon^2\) in the transverse and axial symplectic blocks, respectively. Rescaling coordinates and time by positive constants gives
+
+\ResearchDisplay{SW1}{%
+V_1''=-V_1V_2^2,\qquad V_2''=-V_2V_1^2.
+}
+
+Choose a nonzero invariant test \(f\) vanishing along the axial circle, for example the determinant of the gradient Gram matrix in NM §1. On a small axial arc let \(m_0>0\) be its first nonzero transverse Taylor order. Choose a fixed small original geodesic time \(s_0>0\) reaching a point of this order from \(p\). The endpoint map of the original geodesic flow at \(s_0\) has invertible transverse derivative in the transverse initial velocities, by the normal exponential chart. Consequently the test \(f\circ\pi G_H^{s_0}\) on the rescaled \(P\)-trajectory, divided by \(\epsilon^{m_0}\), tends in all initial time jets to a fixed nonzero homogeneous polynomial \(h_0(V)\) of degree \(m_0\). Transverse initial positions contribute only at the next order. Variation of the axial variables changes only the coefficients of the transverse Taylor series since lower orders vanish identically along the chosen arc.
+
+The differential recurrence for this signal in the new time has a bounded number of roots of size \(O(\sqrt{P}/\epsilon)=O(\epsilon)\). Hence the limit is a polynomial in \(\tau\) of bounded degree for every initial state of (SW1). This is impossible. Take \(V_1=V_2=w\) with \(w''=-w^3,\ w(0)=1,\ w'(0)=0\). The energy oval gives a nonconstant periodic solution crossing zero. If \(h_0(1,1)\ne0\) the restriction is already nonconstant periodic. Otherwise factor \(h_0=(V_1-V_2)^l g\) with \(g(1,1)\ne0\). Differentiate the solution in the antisymmetric direction of the two initial positions, keeping the velocities zero. The variation is \((a,-a)\) with \(a''=w^2 a,\ a(0)=1,\ a'(0)=0\). The order-\(l\) parameter derivative of the test is a nonzero constant times \(a^l w^{m_0-l}\). This cannot be a polynomial either. At successive periods \(a\) grows at least geometrically since it stays positive nondecreasing by its equation and its increase over a period starting at \(t\) is at least \(a(t)\int_0^{T_w}(T_w-s)w(s)^2ds\). But derivatives in initial parameters preserve the uniform time-polynomial bound. This excludes (V12) when two sections are nonperiodic.
+
+\textbf{Exactly one nonperiodic section.} Choose an axis in that section. In the same scaling the quadratic term of \(P\) is positive in \(U_1\) only, numbering the transverse direction of the nonperiodic section first. The other term vanishes because the remaining incident section is periodic. Thus \(V_2\) is constant and \(V_1''=-c_1 V_2^2 V_1\) with \(c_1>0\). Take the same Gram determinant as test. It vanishes on the whole mirror containing the axis and direction two by reflection. Hence \(h_0(V)\) vanishes on \(V_1=0\), and for generic fixed \(V_2\ne0\) it is nonconstant in \(V_1\). A nonconstant harmonic oscillator for \(V_1\) gives the required contradiction. This exhausts (V12).
+
+\textbf{The direction metric.} We have proved the common vertex period by VP and the exclusion of (V12). The time-frequency argument of VP identifies one label orbit at the vertex, and in a nonperiodic section through \(p\) that value is a dihedral wall. Indeed the linear orbit formula \(I=u r+v L\) has independent orthogonal \(u,v\). Changing \(L\) to \(-L\) by a mirror leaves the orbit label fixed. For generic \(r,L\) one fixed group element implements the change, hence it fixes \(u\) and negates \(v\). Take \(P\) to be the squared perpendicular component of the actions relative to the line of this label. It is (V13) with a fixed positive multiplier, and on each nonperiodic incident section it equals \(d\kappa L^2\) in the normalization of SO.
+
+In ordinary polar coordinates \((r,v;p_r,\eta)\) about \(p\), for a fixed small radius and \(p_r=1\), write
+
+\ResearchDisplay{}{%
+P=K(v,\eta)+O(|\eta|^3)
+}
+
+with \(K\) quadratic in the angular momentum variables \(\eta\). This expression is independent of the radius at order two because \(P=0\) on the whole radial family by conservation, and the order-two term of \(\{H,P\}=0\) is its radial derivative times \(p_r\). Momentum homogeneity also makes the coefficient independent of positive \(p_r\). Thus \(K\) is an analytic nonnegative cometric on the sphere of initial directions. If there are two nonperiodic sections it is positive definite at their common axis by the restrictions \(d\kappa L^2\) and the signs.
+
+We give a completeness detail for this possibly singular cometric. The \(K\)-flow exists for all times on the whole direction cotangent bundle. In any finite system of compact charts, nonnegativity and bounded second base derivatives of \(K(v,\eta)/|\eta|^2\) imply
+
+\ResearchDisplay{}{%
+|\partial_v K|\le C|\eta|\sqrt K ,
+              \qquad |\partial_\eta K|\le C\sqrt K
+}
+
+by Taylor\textquotesingle s inequality and semidefiniteness. Equivalently the covariant vertical equation has the first bound in a fixed background connection. Conservation of \(K\) gives at most exponential growth of the momentum norm. Moreover the flow of \(\sqrt K\) on \(K>0\) has the same common period as \(\sqrt P\). Scale the initial angular momenta by \(\epsilon\), keeping \(r,p_r\) initially fixed. In the scaled variables the \(\sqrt P\) equations converge on compact sets of \(K>0\) to the \(\sqrt K\) equations with frozen radial variables. The latter trajectories are complete and have constant positive \(K\), so the time identity passes to every trajectory.
+
+For the same reason the polar readings \(v\mapsto f(\exp_p(rv))\) at a fixed small \(r>0\) have finite trigonometric signals with uniformly bounded frequencies for \(\sqrt K\) even before ellipticity is known. Use the recurrence of \(\sqrt P\) with constant finite integer-frequency list in common period units, then take the limit. Equivalently the \(K\)-signals use boundedly many terms of frequencies \(O(\sqrt K)\), with constant signals at \(K=0\). These tests at finitely many small radii have full rank somewhere by the original position rank. Now the maximum-rank proof of SL on this sphere gives a compact full-dimensional leaf. To spell out the only difference, completeness of the original phase dynamics used there is supplied here by the two differential bounds just proved. The same polynomial-in-momentum time jets along \(K\) are constant on adding any conormal. Thus a trajectory starting above a full-rank position of the tests and tensor stays over maximum rank. The intrinsic regular component is complete by Hopf--Rinow from this point and has bounded diameter by the common root period. It is an open compact component, hence the whole sphere.
+
+In particular a third periodic section is impossible because on it the label is constant by VL and \(K\) would vanish on the tangent angular covectors of its direction circle. The direction sphere metric is invariant under the antipodal map by the three signs. Every geodesic of the projective quotient closes. The projective-plane result used in \textit{R+ §10} makes the direction metric round up to scale. The three direction circles are fixed by reflections, hence are geodesic great circles of this round metric. Along each the angular cometric is \(d\kappa\) in the original unit direction angle by the sectional rotation formula, since on a meridian sphere the azimuthal momentum is precisely \(L\). All three lengths are equal, giving a common \(d\kappa\). The factors \(d\) coincide by their common meridian axes. This finishes SW.
+
+\section{10. Two refinements at a common vertex}
+
+\textbf{The quartic correction.} In SW with \(h=4\) and three nonperiodic sections, the direction metric is round in the \textbf{original orthogonal velocity coordinates}, with no change of angles. In fact write \(n\) for the original unit direction, \(M=n\times\eta\) for the angular momenta, and \(k>0\) for the common angular cometric coefficient of the three great circles. Then
+
+\ResearchDisplay{}{%
+K=k|M|^2 .
+}
+
+To prove this take the homogeneous degree-four invariant \((C_0-C)(2H)^2\), multiplied by a nonzero constant so its first angular term at \(p_r=1\) agrees with \(K\). In normal coordinates about \(p\) its term \(T(x,\xi)\) of degree two in the base variables has degree four in \(\xi\) and satisfies \(T(x+t\xi,\xi)=T(x,\xi)\) by the first-integral equation. Its value at \(\xi=n,\ x=\eta\perp n\) is \(K(n,\eta)\). One verification uses \(x=rn,\ \xi=n+\eta/r\) in the original tensor, with \(p_r=1\) and angular momentum variable \(\eta\). Take the coefficient of degree two in \(\eta\) and then send \(r\to0\). The higher spatial terms disappear. In the quadratic spatial term replace \(rn\) by \(-\eta\) using the translation identity. This gives exactly the stated formula.
+
+Any such \(T\) is quadratic in \(x\times\xi\) with coefficients quadratic in \(\xi\). Here is an elementary justification. Write \(T=x^t A(\xi)x\), so \(A\xi=0\). Each row relation \(\sum a_j(\xi)\xi_j=0\) can be written using skew coefficients multiplying \(\xi\), by differentiating the relation and Euler homogeneity. Thus \(A=B J_\xi\) with \(J_\xi v=\xi\times v\). From \(\xi^t A=0\), \(\xi^t B\) is a scalar polynomial \(c\) times \(\xi^t\), since the three coordinates have no common divisor. Apply the same row argument to the columns of \(B-c\,1\). This writes \(A\) as \(J_\xi D J_\xi+cJ_\xi\), and the last term vanishes in the quadratic form. Averaging over the signs, the remaining terms at \(\xi=n\) have the types \(n_i^2 M_j^2\) and \(n_i M_i n_j M_j\). On a coordinate great circle only the normal \(M_j\) remains. The known coefficient \(k\) therefore fixes the terms of the first type with \(i\ne j\). Using \(\sum n_i M_i=0\) to eliminate mixed products yields
+
+\ResearchDisplay{}{%
+K=k|M|^2+\sum_{i=1}^3 a_i n_i^2 M_i^2 .
+}
+
+At \(n=e_i\), in the local coordinates \(u=n_j,v=n_k\) the difference from the first term has quadratic jet
+
+\ResearchDisplay{}{%
+a_i(u p_v-v p_u)^2+a_j u^2p_v^2+a_k v^2p_u^2 .
+}
+
+The metric first derivatives vanish there. Inverting the cometric to second order, the contribution to the Gaussian curvature is \(3a_i+a_j+a_k\), by the formula \((2\partial_{uv}g_{uv}-\partial_{uu}g_{vv}-\partial_{vv}g_{uu})/(2\det g)\). The round metric of SW has curvature \(k\) by its great-circle lengths. Hence all three corrections vanish, forcing \(a_i=0\).
+
+\textbf{The full-rank label at a periodic vertex.} In SE3 suppose, in addition, that all rays through one vertex are periodic. Then its common label, up to signs and permutations and unit normalization, is
+
+\ResearchDisplay{}{%
+(1,0,0)\quad\hbox{or}\quad
+                              (1,1,0)/\sqrt 2 .
+}
+
+This also holds if the axial lengths are all equal. Indeed the positivity in SO makes the exceptional equator of a twisted mirror strictly shorter than its meridians, so equality of lengths forces both incident axes to be meridians in each mirror. The vertex rays in all three mirrors are then periodic, and \textit{CV §6.4} gives periodicity of the whole vertex fiber.
+
+First the stabilizer of the common unit label \(b\) has one-dimensional fixed space. A fixed linear action transverse to \(b\) vanishes on the whole vertex fiber. It is invariant under simultaneous reversal of the spatial normal coordinates at fixed momentum, since the full signed permutation group contains \(-1\). Hence it has zero differential there and its Hamiltonian linearization is square zero, since the mixed and momentum-momentum Hessians vanish. A generator of a compact torus cannot have these properties without being trivial near the state, contradicting generic independence. Thus all nonzero coordinates of \(b\) have the same absolute value.
+
+Suppose all three are nonzero, so the stabilizer acts as \(S_3\) on \(b^\perp\) with an invariant cubic \(F(y)\), where \(y=P_{b^\perp} I\). For instance use the product of the three centered coordinates after aligning all signs. Let \(P=|y|^2\). Use the polar scaling of SW to obtain its positive-at-the-axes quadratic term \(K\) on \(T^*S^2\). The first possible term of \(F\) is a cubic \(J(v,\eta)\), independent of \(p_r>0,r\) by homogeneity and the first-integral equation. It commutes with \(K\) by taking the leading angular bracket. It is nonzero. Otherwise on a fixed open family of small radii and directions near an axis, \(F=O(|\eta|^4)\) and \(P\asymp|\eta|^2\). The unit-shell sets \(|\eta|<\epsilon\) there have mass comparable to \(\epsilon^2\) but their transverse action angles concentrate on the finitely many lines \(F(y)=0\), giving mass \(O(\epsilon^3)\) as in SO.
+
+At a direction vertex \(e_i\) the two transverse signs make \(J\) vanish on the entire fiber. Its Hamiltonian field there is vertical, tangent to each \(K\)-ellipse, and vanishes on the axes of the ellipse by sign invariance and tangency. Any nonstationary orbit on that ellipse has a limit at positive infinity. This is impossible. Indeed the polar tests at small fixed radii have finite trigonometric signals on this orbit, also after composing with any fixed small time of the \(K\)-flow. To see this scale angular momenta by \(\epsilon\) and run the original local central cubic \(F\) at time \(t/\epsilon^2\). The angular equations converge to those of \(J\) while the radial variables freeze. The frequencies for the measured tuple are linear forms of \(\nabla_I F=O(|y|^2)\), so in the new time they are bounded, with a fixed term bound. Composing with the \(P\)-flow at time \(\tau/\epsilon\) preserves the list by commutation and gives the indicated \(K\)-translation in the limit. The local fields preserve both the orbit value and the original energy, hence are complete on their invariant action neighborhood. Boundedness of the original tests bounds every grouped coefficient, giving pure trigonometric limits by subselection. The scaled ODE convergence on any fixed finite interval identifies these limits with the stated signals.
+
+A trigonometric signal having a limit is constant. Thus all initial momenta on an open arc of the ellipse would give the same test values after every small \(K\)-time. Analyticity extends this to the whole ellipse. Since \(K\) is elliptic near \(e_i\), the tests would then be radial there, contrary to their generic rank two. Hence \(X_J\) vanishes on the fiber and the first spatial jet of \(J\) vanishes as well. Its even spatial orders vanish by simultaneous tangent sign and odd momentum degree. In ordinary polar coordinates of the local \(K\)-metric at \(e_i\), the polar coefficient induction of \textit{CU} now makes \(J\) purely angular and independent of radius. Its commutation with the limiting direction-circle kinetic energy makes it a constant times the cube of the angular momentum. A meridian sign reverses this cube while \(J\) is invariant. This contradicts nonvanishing, proving the label assertion.
+
+\section{11. The observed period lattice on a common polar family}
+
+\textbf{Theorem SP2.} In SW with three nonperiodic mirrors, only the quartic dihedral group \(D_4\) is possible. Normalize the common mirror-meridian length to \(2\pi\). In the notation of ST the common twist satisfies
+
+\ResearchDisplay{}{%
+\kappa\in\{1/4,1\}.
+}
+
+The possibility \(\kappa=1\) requires a chamber symmetry interchanging the two vertices in the original finite quotient.
+
+Use rescaled orthonormal action coordinates with \(2H=I_1^2+I_2^2\) and the unit vertex label \(b=(1,0)\). On a small conic neighborhood of this label write
+
+\ResearchDisplay{}{%
+\alpha=I_1,\qquad P=I_2^2,\qquad
+           \beta=\sqrt{P/\kappa} .
+}
+
+The first Hamiltonian is analytic through the wall and has a compact circle flow since the label line is rational. The second root Hamiltonian \(\beta\) is taken on \(P>0\). Restrict to the component of the conic neighborhood containing the unit vertex fiber, taking its open positive part for the root. Both preserve the original energy.
+
+\textbf{Periods and the half-turn.} The \(\alpha\)-flow at time \(2\pi\) is the identity. Indeed at an axial meridian it restricts on both incident mirrors to the unit round geodesic motion, because there \(\alpha=r\) by the angular restriction formula. The derivative at that state therefore fixes the two tangent spaces of the lifted mirrors, which span the ambient tangent space. The compact circle has an invariant metric, so its element is locally and hence globally the identity on this component. On \(\{P=0\}\) the flow of \(\alpha\) is the ordinary unit geodesic translation by its time, since \(dP=0\).
+
+In the angular scaling of SW, the limiting \(\beta\)-flow is unit round motion of period \(2\pi\) for the rescaled direction metric. Its time-\(\pi\) map is the antipodal cotangent lift. Here the ordinary antipodal map of the original directions is exactly the round antipodal of that metric since it is a fixed-point-free isometric involution of a round sphere. In polar coordinates it is the action of \(R_1R_2R_3\). On a regular scaled box the exact time-\(2\pi\) map of \(\beta\) tends to the identity in \(C^1\). The common period of \(\beta\) is an integer multiple of \(2\pi\) by the same limiting flow, so the maps have a fixed finite order bound. The finite-iterate averaging argument in SC gives the exact time-\(2\pi\) identity on an open set. Applying it to \(R_1R_2R_3\) composed with the time-\(\pi\) map now gives
+
+\ResearchDisplay{}{%
+\Phi_\beta^\pi=R_1R_2R_3
+}
+
+on the positive component meeting this scaled box. For clarity one can start with all scaled states at small radius in a fixed interval, all directions, and small nonzero angular momenta. They are connected since the angular momentum fibers have dimension two. They lie in the positive domain by the ellipticity of the direction metric. The full period identity first extends throughout their component, so the half-period averaging can be done in any of these boxes.
+
+\textbf{The period lattice seen by the tests.} Use the complete reflection-invariant expression algebra of NM §1 on the original reflected sphere, restricted to this chamber. In the joint angle coordinates of \(\alpha,\beta\) all Fourier supports are finite on an open family, as in SW. The effective time frequencies of an active character \((n,m)\in\mathbb Z^2\) are
+
+\ResearchDisplay{}{%
+n I_1+m\sqrt\kappa I_2,
+                         \qquad I_2>0 .
+}
+
+Here a character is active if its phase coefficient is not identically zero as the initial state varies in the open component. Each expression has a finite support on the component. Indeed generic independence of \(I_1,I_2\) gives a dense geodesic line on a residual set. On it the number of active coefficients is bounded by the term bound, and nonzero analytic coefficient functions are simultaneously nonzero on a dense set. The set of linear forms in the display is invariant under \(G_0\). For each real expression, take its monic least recurrence over the mirror-invariant meromorphic field at a generic initial state. Its roots are exactly the active forms by the dense line and Vandermonde independence. These forms lie in the original splitting field by the linear action formulas. Thus the meromorphic group permutes them. Equivalently one may use a compatible local embedding of the original field into the real root germs of this chamber.
+
+Let \(\Lambda_{\rm obs}\) consist of the joint time shifts of \(\alpha,\beta\) fixing every test on the component. It contains \((2\pi,0),(0,\pi)\), the second inclusion by the exact half-turn. We claim
+
+\ResearchDisplay{}{%
+\Lambda_{\rm obs}\subseteq\pi\mathbb Z^2 .
+}
+
+For a shift \((a,b')\) take the limit of small angular momentum at initial radius \(r>0\), direction \(v\) and positive radial momentum. Running \(\beta\) first changes \(v\) to a direction \(v'\) at time \(b'\) of the round direction flow, with arbitrary initial unit angular covector. Running \(\alpha\) next is regular across the limiting wall. Thus every invariant expression has identical values at
+
+\ResearchDisplay{}{%
+\exp_p(rv),\qquad \exp_p((r+a)v').
+}
+
+For a dense set of small \(r,v\) the first point is principal and the total measured tuple has full rank. Equal invariant evaluations there give equality up to the finite chamber group and signs by AQ, even for an initially unknown second point. The full-rank condition transfers by the invariant summed full Gram minors of SD, and invariance of the tuple under the torus action on its values identifies total evaluations after a torus translate. Passing to limits keeps this finite equivalence. Let \(r\) decrease to zero. Every possible \(v'\) must reach a vertex at time \(a\). In particular an axial direction does so, forcing \(a\in\pi\mathbb Z\). If \(a\) is an odd multiple of \(\pi\) there must be a pole exchange. For generic small \(r\), the map \(v'\mapsto\exp_p((r+a)v')\) is locally injective everywhere. At time \(a\) the geodesic flow maps the entire initial unit fiber diffeomorphically onto a vertex unit fiber by the antipodal time and geodesic uniqueness, and one then uses a short ordinary normal chart. If \(\sin b'\ne0\) the directions \(v'\) at a fixed \(v\) fill a genuine circle. Their images cannot belong to one finite orbit. This proves the claim.
+
+The lattice in the Euclidean action convention is consequently rectangular with axes of lengths \(a_0\in\{\pi,2\pi\}\) and \(\pi/\sqrt\kappa\), since the inequalities and known period \((0,\pi)\) leave only the two rectangular choices. The rescaling of the second length follows by pairing \((a,b'/\sqrt\kappa)\) against \((n,m\sqrt\kappa)\). As the dual period lattice of the active linear forms it is preserved by the dihedral group. A \(60\)-degree rotation of its first primitive axis has first coordinate half a primitive length, impossible. A \(90\)-degree rotation forces the two lengths equal. This yields SP2. In particular the direction correction in this case is the ordinary one in §10.

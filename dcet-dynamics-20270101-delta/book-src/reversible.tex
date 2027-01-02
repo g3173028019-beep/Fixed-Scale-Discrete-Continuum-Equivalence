@@ -1,0 +1,117 @@
+\chapter{Reversible placement one dimension above the continuum}\label{ch:reversible}
+
+The \hyperref[ch:normal]{directed construction for normal spaces and subgroup chains} uses a surjective system of spectral labels. Reversibility needs an isometric system. The difference is substantive for labels that mix many copies of a representation. Here is a sufficient criterion yielding \textbf{commuting positive semidefinite reversible} steps in the sharp dimension \(d+1\), including a new family with unbounded branching multiplicities. It does not settle the general \(G/H\) problem.
+
+\section{1. Precise comparison}
+
+Take the all-order positive-gap experiment on a closed connected Riemannian \(d\)-manifold with nonconstant complete finite band. Compare on an arbitrary compact interval of strictly positive times with nonempty interior. As in \textit{Theorem F}, a reversible comparison yields an isometry \(J\) on the reached space, with measured multiplication \(A_p\) and bounded diagonal marks \(D_p\) satisfying
+
+\ResearchDisplay{}{%
+P_tJ=JK_t,\qquad P_t D_p J=J K_t A_p,\qquad J^*D_pJ=A_p.
+}
+
+In particular the counting-coordinate rows of the isometry have Parseval covariance. In \hyperref[ch:review-Lie]{PB1}, by contrast, the sparse lift \(S T_p=M_p S\) and the right inverse of \(S\) have no prescribed relation to their adjoints. The natural normalization replacing \(S\) by \((SS^*)^{-1/2}S\) can mix a whole growing block and need not preserve the same sparse relations. The signed-packet criterion \textit{MP} separates covariance and null relations, and explicitly assumes bounded individual transition ranks. Neither that assumption nor its short-null certificates follow merely from PB1.
+
+There is already \textbf{some finite} reversible placement for every normal homogeneous space by \textit{HB} and \textit{HC}. That proof supplies positive semidefinite steps for every compact positive interval, with the model allowed to depend on the lower endpoint. It gives neither the sharp dimension in general nor commutation off the visible system. The lower bound \(d+1\) here follows from \textit{Theorem C} whenever the gradient algebra has full differential rank at one point: the algebra contains \(d\) functions with locally open joint image. For the upper bounds below we use \textit{Theorem S}, whose steps commute.
+
+\section{2. A useful form of the orthogonal criterion}
+
+Suppose a compact Riemannian covering manifold \(Y\) of dimension \(d\), possibly the space itself, has an orthonormal real heat eigenbasis labeled on an integer grid of dimension at most \(d\) with uniformly bounded fibers. Suppose multiplication by each pullback mark has bounded displacement in those labels. The covering may be a finite free isometric quotient map onto the target \(X\). Then a common reversible realization of the complete band of \(X\) in \(d+1\) coordinates exists on every such interval. It has the commuting, positive semidefinite and full-cutoff conclusions of S. The reverse bound applies with full gradient rank on \(X\).
+
+Here are details of the small extension of S that handles low modes of a cover and noncyclic bands. In its graph construction use the whole auxiliary lattice of labels, padded by a fixed number of slots per lattice point, with edges for every prescribed displacement and for nearest neighbors. Its growth is \(O((1+k)^d)\), meeting (S1) with \(n=d+1\). Unused slots may serve as auxiliary moving types; no eigenfunction channel is assigned to those slots. Use as core \(E\) all labels of upstairs energy through a large threshold \(D>\Lambda\), including the constant. Within the span through \(D\) retain only a basis from downstairs, adapted to the measured band and pulled back isometrically; above \(D\) keep all upstairs eigenvectors. Assign the retained low vectors arbitrarily to distinct core slots. A high vector linked by multiplication to a retained low vector is within one jump of the original core, by expansion in the original basis. Modified low-low entries need not have short grid edges.
+
+In \textit{S §§3--5} the core and its one-neighborhood use the same profile \(w_*\). Thus every modified edge incident to the core has overlap one and satisfies the channel identity (S9) exactly, regardless of its length between core slots. The small overlap corrections of (S6) on the remaining edges involve only the unchanged high graph of uniformly bounded degree. Unused core slots count in \(|E|\); unused moving types participate in the probability construction but carry no channel. The geometry and profile estimates therefore use the fixed grid growth and polynomial \(|E|\), with all choices before \(D\) uniform in that threshold.
+
+Use cubature on \(Y\) for the active low and high eigenfunctions in S §6. The low heat sum alone is precisely the truncated heat kernel of \(X\) pulled to \(Y\), hence uniformly positive for large \(D\). The tails above \(D\) obey (S10) by the smooth heat bound on \(Y\), and all low sup-norm sums are controlled independently by the corresponding bound on \(X\). The retained Hilbert space contains the pullback of \(L^2(X)\), which reduces the compressed multipliers and heat. Thus the triple calculation of S §6 for the compressed entries gives every required word. All extra eigenvalues are above \(D\) in energy, and (S9) gives the original cutoff and commuting positive semidefinite steps. This verifies the claimed extension without imposing a basis descending term by term.
+
+\section{3. A criterion allowing several independent growing multiplicities}
+
+Use the setting of \hyperref[ch:normal]{JC}, with connected compact \(G\), arbitrary closed \(H\) and a chain on the right Peter--Weyl factor ending with the \(H\)-fixed space. Assume the Laplacian scalar on each resulting list of types. On the opposite side \(V_0^*\) choose another subgroup chain terminating at the trivial group. Intermediate connected groups can be inserted on either side whenever they refine the decomposition. One may split product restrictions into separate tensor factors. Now each occurring full list \(\sigma\) of highest weights has block
+
+\ResearchDisplay{}{%
+\bigotimes_j D_{j,\sigma},
+}
+
+where each factor is an intertwiner space \(\operatorname{Hom}_K(V_\beta,V_\alpha)\) for one restriction \(U\supset K\), or a terminal \(V_\alpha^H\). The trivial restriction includes the final unrestricted vector factor. Repetition of a common type label is not another coordinate. Use normalized intertwiner inner products as in \hyperref[ch:Lie2]{LC}.
+
+At each factor \(j\) represent a vector \(C\) by the function on its parent group
+
+\ResearchDisplay{}{%
+h_C(g)=\ell_\alpha\,\pi_\alpha(g) C v_\beta ,
+}
+
+with highest covector and highest child vector, using \(C v_\beta=C\) for a terminal fixed vector. Consider all ratios \(h_C/h_{C'}\) within a single pair of types, over all pairs actually occurring there. Let \(c_j\) be the maximal complex rank of their differentials at a common point of definition, allowing arbitrary finite subfamilies. Equivalently use local complex Lie charts and generic rank, as in \hyperref[ch:normal]{the joint slice}. If a local multiplicity is always at most one, \(c_j=0\).
+
+\textbf{Theorem RO.} If each \(c_j\le1\), a sharp \(d+1\) reversible realization exists in the sense of §2, with sharpness under the stated rank hypothesis. The number of factors with \(c_j=1\) is unrestricted. It suffices that there exist \emph{one} such choice of chains.
+
+\textbf{Dimension count.} Denote by \(r\) the rank of the lattice generated by the occurring full lists. Then
+
+\ResearchDisplay{RO1}{%
+r+\sum_j c_j\le d.
+}
+
+In fact this inequality holds without \(c_j\le1\). Realize the tensor factors as separate functions on separate group variables. The resulting joint highest-function spaces form a graded algebra with the weight lists as degrees, by the argument of \hyperref[ch:normal]{NH §6.1}. Compatibility of the two top weights is preserved by addition since duality of highest weights is linear. The product of two nonzero functions does not vanish identically by connectedness and analyticity. Each local ratio can be realized as a ratio in this joint algebra by using identical nonzero elements in the other factors. The rank contributions add since the variables are separate. Clear the common denominator of a maximal independent family by multiplying the denominators, as in (NH11). In degrees obtained from \(n\) copies of this denominator and independent powers \(n\le k_i\le2n\) of representatives of \(r\) independent degrees, there are at least a constant times \(n^{\sum c_j}\) independent vectors per degree by algebraic independence. These are direct multiplicity dimensions, with no further outside representation factor. The top weights are \(O(n)\), so normal Casimir Weyl counting on \(G/H\) gives (RO1).
+
+\textbf{Orthogonal layers.} At a factor with \(c_j=1\) choose one ratio \(R\) of nonzero differential at a regular point. Choose the point \(g_*\) in this open set so that for every occurring pair of labels some fixed nonzero local representative of that pair does not vanish there. This is possible by Baire, since there are countably many pairs. For a fixed pair divide by its chosen nonvanishing representative near \(g_*\). Each ratio is a holomorphic function of \(R\) locally: the differential annihilates \(\ker dR\) by the rank-one condition and analytic continuation, so in a product chart it is constant along the connected fibers. Hence imposing order at least \(k+1\) on functions already vanishing to order \(k\) costs at most one complex dimension. For \(c_j=0\) every ratio is constant, so the factor is a line.
+
+For conjugation take also the point obtained by the longest Weyl representatives on the two sides as in \hyperref[ch:review-sumrank]{SF §2}. Explicitly, conjugating the compact representations converts the chosen highest vectors and covectors to lowest ones. On the real compact group the transformed functions are scalar multiples of
+
+\ResearchDisplay{}{%
+\overline{h_C(a g b)}
+}
+
+for fixed longest Weyl representatives \(a\in U,\ b\in K\), with the right representative omitted for a fixed-vector factor. Inverses of representatives give the same order condition since their squares belong to the corresponding tori acting by characters. Hence imposing order \(k\) simultaneously at \(g_*\) and \(a g_* b\) gives a filtration carried into itself under conjugation with dual labels. The order jump in dimension is at most two: the second-point bound follows by applying the first-point bound to the dual pair. The spaces eventually vanish by analyticity and finite dimensionality. Take orthonormal bases of their successive orthogonal differences, using the order as one integer coordinate with fiber at most two.
+
+\textbf{Locality.} Under tensoring with a fixed small type the coupling of each factor has the form
+
+\ResearchDisplay{}{%
+C\mapsto J^*(C\otimes D)K'
+}
+
+of \hyperref[ch:review-sumrank]{SF1}, with the fixed-vector version at the terminal step. The output function is a sum of bounded-order derivatives of the original function multiplied by analytic coefficients. Indeed both coupled extremal legs are a bounded number of lowerings from the highest vector by the bounded difference of weights, and child lowerings act by right derivatives. The adjoint has the same property by dualizing the small legs. These two estimates give bounded displacement of the orthogonal layers: a map dropping order by at most \(L\) cannot meet layers more than \(L\) below the input, and its adjoint excludes layers more than \(L\) above. The same holds independently at all factors. Decompose multiplication into such tensor couplings by inserting the representation projections between successive intertwiners, as in (NH13). A nonzero entry requires at least one contributing tensor term. Each type coordinate also shifts by bounded amounts.
+
+Count \(r\) lattice coordinates and one order for every factor with \(c_j=1\). The type lattice span has rational duality involution. Diagonalize that involution over the rationals, clear denominators and fold signs. The orders are invariant under conjugation. Every resulting folded block has bounded multiplicity, is preserved by complex conjugation and has a definite energy after separating coincident slots if necessary. Taking real orthonormal bases separately within the conjugate pairs of layers preserves locality. The grid dimension is at most \(d\) by (RO1). Section 2 now proves RO.
+
+\section{4. Testing a branching step by counting weights}
+
+There is a useful sufficient test avoiding the computation of differential ranks. For an unrestricted restriction \(U\supset K\) with connected groups, let \(r_{UK}\) be the rank of the lattice of occurring pairs \((\lambda,\mu)\). Let \(b'_K\) count active positive roots at the child. Then the local ratio rank satisfies
+
+\ResearchDisplay{RO2}{%
+c_{UK}\le b_U-b'_K-r_{UK}+r_U,
+}
+
+where \(b_U\) is the number of positive roots of \(U\) and \(r_U\) its rank. Indeed, in \(L^2(U)\) the left unrestricted representation contributes a dimension of order \(n^{b_U}\) on the additive family of labels used in (RO1), by the Weyl dimension formula. All top roots are active. The child representation contributes \(n^{b'_K}\). The branching multiplicity contributes at least a constant times \(n^{c_{UK}}\) by the independent ratio argument, and there are order \(n^{r_{UK}}\) pairs. Compare the sum with the Weyl count \(O(n^{r_U+2b_U})\). Restricting the allowed pair list to those occurring in a particular longer chain can only decrease the ratio rank.
+
+\subsection{4.1. Two further simple groups}
+
+For the long-root \(SU(3)\subset G_2\), the seven-dimensional representation restricts to \(1+3+\bar3\), and the adjoint to \(8+3+\bar3\). To see the weight check, the six short roots form the two opposite fundamental weight triangles of the long-root \(A_2\). The adjoint adds the long \(A_2\) roots and the two-dimensional Cartan. The highest short root gives the seven-dimensional representation by the Weyl dimension formula; the six orbit weights have multiplicity one and the remaining weight is zero by Weyl invariance. Thus the first branching supplies three pairs with parent the first fundamental weight and child weights \(0,\omega_1,\omega_2\), and the second supplies a new independent parent coordinate. Hence \(r_{UK}=4\), \(b_U=6\), \(b'_K=3\), \(r_U=2\), giving \(c_{UK}\le1\). Continue by the ordinary unitary chain.
+
+For \(Sp(3)\supset Sp(2)\times Sp(1)\) write the child weights as \((u,v;w)\) in fundamental weight coordinates. The parent fundamentals, in order, have child types
+
+\ResearchDisplay{}{%
+\begin{array}{c|l}
+ 1 &(1,0;0),\ (0,0;1)\\
+ 2 &(0,1;0),\ (1,0;1),\ (0,0;0)\\
+ 3 &(0,1;1),\ (1,0;0).
+\end{array}
+}
+
+Indeed the defining representation splits as \(4+2\). For the second fundamental take its exterior square minus the symplectic line. For the third take the exterior cube minus the defining representation. These identifications follow also by the highest vector in the kernel of symplectic contraction and the Weyl dimension formula, giving dimensions \(14,14\). The first two rows give the three independent child differences \((1,0;-1),(0,1;0),(1,0;1)\), and all three parent coordinates occur. Thus \(r_{UK}=6,\ b_U=9,\ b'_K=5,\ r_U=3\), again giving \(c_{UK}\le1\). Continue via \(Sp(2)=\operatorname{Spin}(5)\) down to \(\operatorname{Spin}(4)\), a multiplicity-free step, then along the two \(SU(2)\) factors to circles. The last circle restrictions to the trivial group are multiplicity free.
+
+These calculations use the ordinary \href{https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf}{highest-weight and Weyl dimension formulas}. Each top branching actually has unbounded multiplicity. For example, in \(Sp(3)\) the seven pairs satisfy a relation while generating rank six; more directly, uniformly bounded multiplicity would bound the number of vectors through parent weights \(O(n)\) by \(O(n^{r_{UK}+b_U+b'_K})\), one power below the group Weyl law. The same count works for \(G_2\).
+
+On the two groups themselves the sharp reversible minima at full gradient rank are therefore \textbf{15 for \(G_2\)} and \textbf{22 for \(Sp(3)\)}, also for their bi-invariant metrics modified by arbitrary quadratic forms in the torus generators with the total cometric positive definite. Indeed the displayed chains can be refined within equal-rank factors so that all torus weights on the acting side are specified. For the unitary chain they are differences of row sums. For \(Sp(3)\) the three final \(Sp(1)\) factors have the full torus. For a subtorus quotient use the same basis retaining exactly the trivial restricted weights, then apply (RO1) to the surviving labels. This last counting step can equally be implemented by keeping the full terminal torus as child and retaining the one-dimensional characters trivial on the subtorus. The quotient Laplacian is the restriction in the Riemannian submersion as in \hyperref[ch:Lie2]{LC §6.1}.
+
+\subsection{4.2. An exceptional quotient without a chain for the entire group}
+
+On the Cayley plane \(F_4/\operatorname{Spin}(9)\), with its normal homogeneous metric, the sharp reversible minimum at full gradient rank is \textbf{17}. Use the spherical terminal factor on one side, and restrict first to \(\operatorname{Spin}(9)\) on the opposite side. The 26-dimensional representation has a fixed vector and restricts as \(1+9+16\) (see \href{https://www.mdpi.com/2227-7390/14/15/2691}{the branching calculation, Proposition 8}). Thus three independent pairs occur, with child weights \(0,\omega_1,\omega_4\) of \(B_4\). At least \(13\) of the child\textquotesingle s \(16\) positive roots are active, since the remaining simple nodes \(2,3\) generate only an \(A_2\) subsystem.
+
+Run the count of (RO1) on this space \emph{before} resolving the child representation. The three independent pairs and the \(13\) active roots already give \(16\), the whole manifold dimension. Hence the local branching multiplicity on the occurring parent weights is one: otherwise two independent functions of the same pair would give a nonconstant ratio, adding at least one further power in the count. Continue along the multiplicity-free orthogonal chain. This proves the claim without needing a low-complexity branching rule for all representations of \(F_4\).
+
+More generally RO and \hyperref[ch:review-triaxial]{CB} give the sharp reversible result for normal homogeneous spaces with multiplicity-free fixed spaces whenever the unrestricted group factors have the unitary, orthogonal, \(Sp(3)\) or \(G_2\) chains above. The same argument covers products, and the tree models for which \hyperref[ch:review-sumrank]{SF} gives only singleton or \(2+2\) splits. In particular all the finite cases of \hyperref[ch:Lie]{LT} on \(SU(3),SU(4)\) have reversible minima nine and sixteen, respectively. Their forbidden-pattern cases remain excluded by the directed obstruction and the concentration implied by a full norm cutoff. The \textit{commuting positive construction} itself has an absolute cutoff gap; the full-rank lower bound for other reversible candidates uses only the assumptions of Theorem C.
+
+\section{5. What remains in the general problem}
+
+The first unresolved shape for this proof in the unitary tree construction is the unrestricted \(U(5)\) to \(U(3)\times U(2)\) split. A single vanishing order does not generally produce bounded layers in two transverse variables. At order \(j\) the homogeneous symbol space in those variables already has dimension \(j+1\). Successively orthogonalizing within each total-order layer would require a new argument controlling how the resulting inner products interact with the individual derivatives. The one-sided polynomial module in \hyperref[ch:normal]{NH §2} controls shifts before those orthogonalizations.
+
+For instance, one cannot generally take two complete one-variable order flags and demand that an orthonormal basis simultaneously resolve both. Orthogonal projections onto the flag spaces would have to commute. Even the lines of polynomials vanishing at two points in the space of affine polynomials need not be orthogonal or equal. This is a limitation of that attempted basis argument, not a lower bound excluding an alternative reversible realization. The sharp \(d+1\) assertion for every normal homogeneous space therefore remains open here.

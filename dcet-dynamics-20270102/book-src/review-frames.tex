@@ -1,0 +1,398 @@
+\chapter{Frame checks and a general obstruction to differential selectors}\label{ch:review-frames}
+
+For new bounds start with §8. The compulsory packet exponent on the two hard splits becomes \textbf{one third} at the sharp reversible target and \textbf{one half} on a sharp sparse coefficient grid. This includes one prescribed ordinary tick for their list-scalar metrics. Sections 7 and 9 give the high-window selectors even when the heat ignores the child labels. Section 6 gives additional positive realizations. Sections 3--5 cover broad pair obstructions, §10 handles terminal isotropy and §11 identifies all old list scalars without a measurement assumption. Letter names are local to this chapter.
+
+The principal extensions here concern invariant spectral packets. They cover arbitrary compact simple parents with an irreducible isotropy representation and every maximal connected subgroup of maximal rank. The proofs also identify the principal symbol of a bounded-packet selector at any connected full-rank inclusion. The assertions concern operators of fixed differential order. The sharp reversible dimension for a general branching multiplicity does not follow from them.
+
+\section{1. Checks on the positive constructions}
+
+I checked \hyperref[ch:frames]{PF--PF4} using the earlier \textit{S}, \textit{RO}, \textit{CH} and \textit{O1} as inputs. The following are the details where restrictions on the stabilizer or on the analysis space could matter.
+
+\textbf{Redundant eigenfunctions.} Parseval gives the high Gram projection \(P\), with row norm at most one and, by bounded spatial incidence, bounded row support. Consequently its row absolute sums are uniformly bounded. On each energy a basis of the vectors meets all others by nonzero Gram entries, which gives the asserted linear multiplicity bound. The additional independent signs in \((I-P)\sigma\) give precisely the missing covariance. The two-sign term in a triple vanishes for a centered measured letter. For the blank it instead corrects the Gram to the identity, which is required for the unmarked heat step. Thus the triple identity \(T_p=WM_pW^*\) on the \textbf{whole} coefficient space in PF is for the centered nonconstant letters. The blank there is the identity. After composing with the isometry \(W\), either identity or the Gram projection would have the same action on the visible inputs.
+
+On a finite cover take \(W\) on the full upstairs space to mean the partial analysis with the discarded low complement killed. Its low part uses lifted downstairs basis functions and its high part the upstairs frame. The desired downstairs space is reducing for the pulled-back multipliers and upstairs heat, so \(W^*W=I\) there. Cross triples are the upstairs inner products with this partial analysis. Their location bounds follow by expansion in the original low frame. The low kernel is the downstairs kernel at the projected nodes. No individual high vector has been required to descend. The lifted marks are the chosen downstairs band, even if there are extra low eigenvectors on the cover.
+
+\textbf{Arbitrary stabilizers in PF2 and PF3.} In PF2 distinct nonzero simple projections to one \(A_2\) factor cannot commute, since the only proper simple projection is a three-dimensional one with centralizer at most a circle. The child\textquotesingle s center therefore lies in the retained scalar circles, maximal tori of unused factors and the external torus. Combining the repeated simple projections diagonally after these restrictions retains the entire connected child. Compact torus restrictions at the end allow arbitrary rational central ties. For the diagonal \(A_2\) transition the first opposite flag leaves a two-dimensional torus in the Borel, and a generic line of the second flag kills its connected part. Thus the ratio rank is at most \(6-5=1\). For the irreducible three-dimensional child in \(A_2\), the generic projective binary quadratic has a two-dimensional orbit of the affine Borel, giving at most \(3-2=1\). These are bounds for the full transitions and persist upon restricting the lists. Disconnected stabilizers are dealt with by the finite covering by the identity component and the preceding PF argument.
+
+In PF3 the irreducible cubic child of \(Sp(2)\) specifically uses \textbf{terminal invariants}. All lines in the defining symplectic space are isotropic, and the stabilizer of a projective binary cubic with distinct roots is finite. This gives \(4-3=1\) using the full child. Replacing that terminal step by arbitrary \(SU(2)\)-types would lose the estimate. For the \(U(2)\) inclusion the generic symmetric graph has orthogonal stabilizer on its two-dimensional parameter space, cut to a finite subgroup by a generic line. Thus the child Borel acts locally freely as claimed. In the \(SU(4)\) orthogonal terminal case the two-sided diagonalization follows from the commuting real and imaginary parts of the symmetric unitary \(g^t g\). Correct signs of the orthogonal diagonalizer and of the chosen diagonal square root to have determinant one. The remaining left factor is both complex orthogonal and unitary, hence real. This justifies transpose invariance of every double coset. The single-simple-parent hypothesis of PF3 is important: its proper irreducible cases do not cover an additional diagonal merger with a second copy of that simple factor.
+
+\textbf{Coupled copies.} In PF4 both \(B_pW=WM_p\) and symmetry are used for the identities with \(R^*\). The polynomial averaging works on the finite sum of full isotypic spaces on the compact orbit; it need not preserve precisely the chosen copy of an isotypic component. The restriction to high columns only also matters, since deleting the corresponding rows of the polynomial stack could lose the equalities on the high inputs. The coefficient of the correction on level pair \(j,k\) is
+
+\ResearchDisplay{}{%
+(1-u_ju_k-v_jv_k)/(v_jv_k)
+       =(1-\cos(\theta_j-\theta_k))/(v_jv_k).
+}
+
+A fixed band in the levels and the positive lower bound on the sines give the operator bound by summing over diagonals. On the stack in §4.3 one has
+
+\ResearchDisplay{}{%
+\begin{aligned}
+       K^*K W_H&=W_H(U^2+V^2),\\
+       K^*D_p^{\rm slot}K W_H&=W_H(UA_pU+V(A_p+\Delta_p)V),\\
+       K^*J&=W_HE_0 .
+\end{aligned}
+}
+
+These give (O1.1) directly, without any bound on a Gram inverse. The exponential high damping absorbs polynomial energy growth and the polynomial-size enlarged head by the row and column estimates. The one-coordinate saving uses §3 of O1. For an interval, all bounds can be taken at the smallest half-time and worst cutoff slack as specified there. This check supplies no construction of the symmetric extensions \(B_p\) themselves.
+
+\section{2. Checks on the packet argument}
+
+I checked \hyperref[ch:beyond-frames]{BF3, BF7 and BF8} against the effective-space proof of \textit{AX §§2--6}. The unrestricted pair theorem passes under the stated separating and local-operation assumptions. The following details are also useful for generalization.
+
+\begin{itemize}
+\tightlist
+\item
+  The single-clock interpolation in BF3 is applied to the adjoint of a fixed expression on vectors of \textbf{one output list}. Only finitely many neighboring lists occur, in uniformly bounded number. One selects the required input list on those outputs before testing the countable-side row. Thus the selected equality does not rely on spectrum bounds on the row itself. For the mixed case the word identities act locally by the frame theorem. In the symbol argument one can choose a basis of \(E_N\) from these spanning packet-split vectors. Indeed \(E_N\) is bi-translation invariant, hence a sum of entire parent Peter--Weyl blocks, and every prescribed factor preserves them.
+\item
+  With row weights \(a_i\) and column weights \(b_j\), use \(s=\min_j(\operatorname{ord}_w u_j-b_j)\) in BF3. For row \(i\), the coefficient at \(w^{s-a_i}\) is the pure-normal symbol matrix with the claimed nonzero factorial scalings. A term containing a tangent derivative has smaller normal order, hence cannot enter. This is a rank bound on the whole matrix on a large subspace, not an assertion that every diagonal operator is elliptic. Arbitrary prescribed Hankel minors work with the same argument, which is enough for the finite-frequency implication. In BF9 the use of \emph{consecutive} indices is justified by taking a time translate where the Wronskian of the signal and its first \(k-1\) derivatives is nonzero whenever those analytic germs are independent. There is no need to take a common nonvanishing patch for different \(k\).
+\item
+  In BF7 the phase action is free for the embedded tuple: an infinitesimal stabilizer would annihilate all subsequent amplitudes separately. For a homogeneous Hamiltonian of degree \(m\), the extra term in the fixed-time pullback of the tautological form is \(t\langle I(\Phi_{t\lambda}z),d\lambda\rangle\). Dividing by \(t\) and taking dense-line subsequences gives \((m-1)dp\) at \textbf{each} phase. Subtracting this term in the original equation proves the fixed-phase invariance of the tautological form. Thus the submersion used for AX is on the body variables already, since \(I\) is independent of \(g\).
+\item
+  The monic pencil proof is valid for nonhomogeneous combinations as well. For generic pencil parameters the chosen detector sees all distinct velocities at the base state. The module spanned by all shifted derivative sequences over \(\mathbb C[X]\) injects into the first \(k\) slots by the recurrence over its fraction field. Noetherianity and the determinant identity give integrality of the roots. Integral closure gives polynomial coefficients, and interpolation extends these to every pencil parameter. In particular the derivatives of the real homogeneous elements of the effective algebra satisfy the required joint monic condition. The fraction-field intersection is exact by the submersion and tangential differentiation. The AX residue and ramification argument therefore applies with coefficient field \(\mathbb C\), and requires neither positivity of \(p\) nor a metric realization of the action variables. In its notation the span \(E\) of the gradients is constant, the projected actions \(J=P_EI\) are integral, and all functions of the algebra are polynomials in \(J\).
+\item
+  The rational hull of \(E\) is exactly \(V\), since \(E\subseteq V\) and the original velocity \(\lambda\) lies in \(E\) and spans \(V\) rationally. Thus \(Q=|P_EI|^2/2\) has dense generic lines in the very same phase tori despite a possible irrational kernel. Local identity of the quadratic field with the fixed phase translation extends along the dense \(p\)-line by commutation, and continuity then covers the torus. The full-wave bound for \(Q\) also extends off this patch. The finite Hankel identities for the position and body momenta hold on a dense subset of an open set and hence on the entire connected phase space by analyticity. Completeness and boundedness follow from compact coadjoint orbits. None of this uses AX7.
+\item
+  In BF8 the period argument needs containment of actual tori, not just equality of tangent spaces at one point. The preceding closure proves that containment. The quotient of the parent and child tori is embedded and compact. The kernel and the independent Weyl-wall step can in fact be handled for arbitrary chains as below. Lower-order subtraction is legitimate only when the removed operator is scalar on the lists for which the packet count is given. This is automatic in BF8 but matters for the principal-symbol extension in §5.
+\end{itemize}
+
+The argument for BF2 uses the normal Cauchy estimate on one local slice after dividing by a nonzero degree-one section, not a global differential equation on a presumed smooth projective quotient. Vanishing on that slice forces the normalized section to vanish on the patch by the chosen maximal-rank ratios. The incidence dimension bound uses the image of the differential family at the given degree. In particular algebraic identities acting as zero matrices on that degree do not count as annihilators. These checks concern the general packet obstruction and do not constitute a separate verification of every explicit low-order trajectory in BF §§4--6.
+
+\section{3. Ordered spectra for arbitrary connected subgroup chains}
+
+Let \(G\) be compact connected and \(G=G_0\supseteq G_1\supseteq\cdots\supseteq G_h\) a chain of closed connected subgroups. Use a single invariant inner product on \(\mathfrak g\), and denote orthogonal projection onto \(\mathfrak g_i\) by \(X\mapsto X_i\). The \textbf{chain polynomials} are generated by the restrictions of invariant polynomials of the \(\mathfrak g_i\) to these projections. They include the linear coordinates on the central summands. The enveloping version uses the centers of the \(U(\mathfrak g_{i,\mathbb C})\), which commute by nesting.
+
+\textbf{Lemma RW.} Suppose a polynomial \(p\) on \(\mathfrak g\) is, on a nonempty open set of simultaneous regularity, a polynomial in the ordered Cartan coordinates of all \(X_i\). Then \(p\) is a chain polynomial. The representing degree need not increase.
+
+\textbf{Proof.} Split each \(\mathfrak g_i\) into its center and simple ideals. Coincident embedded simple ideals have exactly the same orthogonal projection and are counted only once, after identifying chambers. For each distinct ideal \(\mathfrak a\), the singular set in its compact Lie algebra has codimension at least three. Here is the normal-space description needed in addition to that dimension estimate. At a point \(T\) on a single simple chamber wall the centralizer is an abelian algebra plus a compact root \(\mathfrak{su}(2)\). A slice is given by
+
+\ResearchDisplay{}{%
+(Z,U)\longmapsto\operatorname{Ad}_{\exp Z}(T+U),
+             \qquad Z\perp\mathfrak z_{\mathfrak a}(T),
+                 \quad U\in\mathfrak z_{\mathfrak a}(T).
+}
+
+Its derivative is invertible. Near \(T\) the singular points in the slice have zero component in the root three-plane. Thus that plane is the normal to the smooth wall stratum. Higher singular strata have greater codimension by counting the lost independent Cartan coordinates and the extra root dimensions of the centralizer. Pullback by the orthogonal projection preserves these codimensions and embeds the same normal planes in \(\mathfrak g\).
+
+Every chosen single-wall stratum has a point where \textbf{all the other} simple projections are regular. Otherwise one other singular locus contains an open part of that stratum, by finiteness and closedness. Higher singular strata cannot cover an open part of a codimension-three smooth piece, so locally two single-wall strata coincide there and have the same normal plane. Let \(\mathfrak a\) be the earlier of their two ideals in the chain and \(\mathfrak b\) the later. Vary the point by the adjoint action of the earlier simple subgroup near the identity. The earlier wall remains on the coincident piece, and its normal plane moves by those adjoint transformations. All these transformed planes therefore lie in \(\mathfrak b\). By linearity and analytic continuation the entire adjoint orbit of the plane lies there. Its span is the full simple ideal \(\mathfrak a\). This is impossible: \(\mathfrak a\subseteq\mathfrak b\) would make \(\mathfrak a\) an ideal in the simple algebra \(\mathfrak b\), and equality was already removed. The argument also covers simple projections with diagonal ties to several earlier factors.
+
+The simultaneous regular locus is connected by the codimension bound and the two-segment argument of BF8. Ordered Cartan projections are analytic there by the regular version of the slice above. Thus the given identity holds throughout this locus. Cross any chosen simple wall at a point with all other projections regular. Use a transverse Cartan line and keep the same analytic unsorted coordinates through zero for the crossing list; all other ordered coordinates are analytic through the crossing. This gives the same expression with that simple reflection applied. Vary the nearby Cartan representatives, conjugating elements and orthogonal complementary coordinates. They furnish an open set on the other side, since the regular Cartan slice has full rank. The reflected identity thus holds everywhere on the regular locus. Repetition and averaging give a separately Weyl-invariant polynomial of the same degree. No algebraic independence of the list coordinates was used.
+
+For clarity, invariant polynomials on each Cartan algebra lift to invariant polynomials on the corresponding simple algebra by a trace construction. Pure powers of integral weights span homogeneous polynomials, by Zariski density of the full weight lattice and polarization. Averaging these powers over the Weyl group suffices. The trace of a power in a highest-weight representation restricts, up to a scalar convention, to the orbit sum of the top weight powers plus sums of lower dominant weights. Subtract those by induction in the finite set of dominant weights below a given one. The simply connected compact cover can be used since only the Lie algebra is involved. Central torus coordinates lift directly. This proves RW. \(\square\)
+
+\textbf{Lemma RP.} Suppose the generic phase tori of BF7 are contained in the joint trajectory orbits of the chain polynomials above. Then the same conclusion holds for \(p\) as in RW.
+
+Indeed at a simultaneous regular point the available gradients of each list span its Cartan algebra. One can see this either by differentiating the invariant polynomials just constructed or by invariant polynomial interpolation of first jets on the finite free Weyl orbit. Put \(T_i=Z_{G_i}(X_i)^0\). The joint orbit is the image of the product of these tori by
+
+\ResearchDisplay{}{%
+(k_0,\ldots,k_h)\longmapsto
+           (g k_0\cdots k_h,\ \operatorname{Ad}_{(k_0\cdots k_h)^{-1}}X).
+}
+
+The fields commute by invariance and nesting. Applying a parent flow leaves every lower body projection unchanged at that stage, which proves the formula in the displayed order. On this orbit the parameter torus acts by translations; its kernel is a closed subgroup with potentially positive dimension. The image is an embedded torus, using the orbit map modulo the stabilizer and compactness. The pulled-back tautological form is
+
+\ResearchDisplay{}{%
+\sum_i\langle X_i,k_i^{-1}dk_i\rangle .
+}
+
+It vanishes on the kernel directions. A loop in the quotient lifts to a path ending in the kernel. Traverse a positive integer multiple to end in its identity component, then close inside that component. This gives the period as a \textbf{rational} linear combination of ordinary product-torus periods whatever the kernel is. The set of possible coefficients is countable and fixed in the chosen Cartan coordinates. There is no need to classify finite intersections of centralizers.
+
+For each integral phase cycle of BF7, equality of periods on a dense \(G_\delta\) and Baire\textquotesingle s theorem give a fixed linear expression on a small connected regular box, as in BF8. A basis of such cycles suffices to recover \(I\). Since \(p\) is polynomial in those actions, RW applies. \(\square\)
+
+\section{4. A packet theorem without a type restriction}
+
+Use a compact connected matrix group \(G\), a closed connected subgroup \(K\), and the unrestricted right branching lists \((\lambda,\beta)\) for \(G\downarrow K\) on the group itself. Use the separating and local row assumptions of BF3, including its one-clock setting when the heat is scalar on the lists. A packet bound means that each projected row on each such list meets at most a common finite number of eigenspaces of a fixed Hermitian \(D\in U(\mathfrak g_{\mathbb C})^K\). The following statements are necessary for that bound.
+
+\textbf{Theorem RQ.} Suppose every \(K\)-invariant polynomial on \(\mathfrak g\) homogeneous of degree one or two belongs to the two-level chain algebra for \(\mathfrak g\supset\mathfrak k\). Then \(D\) lies in the enveloping algebra generated by the centers of these two levels. Conversely these polynomials in the centers have one packet on every nonzero list.
+
+First note why BF3 and BF7 apply in this generality. Use any faithful unitary representation and its conjugate entries in \(E_N\). The infinitesimal operations are fixed words as in PF and BF1. A fixed operation shifts parent and child labels by bounded amounts by tensoring with fixed types. A required local window of labels is distinguished by central polynomials as in BF §1.2 for any Weyl group: on a fixed-radius weight-lattice window there are boundedly many lists, and shifted dominant weights are in distinct Weyl orbits. Interpolate on their finite orbits and symmetrize. The trace argument in RW gives homogeneous invariant lifts; symmetrization in the enveloping algebra gives operators whose leading highest-weight polynomials are these lifts. Shifted Weyl invariance of the scalar follows from the simple-root highest vector in the Verma module as in BF §1.2, independently for each simple root. Subtraction by degree now realizes the required shifted polynomials. Thus the local selector cost for BF3 is uniform. Bi-translation invariance and the normal-symbol argument of §2 carry over, and BF7 uses only compactness, polynomial momentum jets and the finite tuple of matrix entries.
+
+Let \(p\) be the principal symbol. By BF7 the generic closure of its flow is the generic closure for an invariant quadratic. The latter is a chain polynomial by the hypothesis, so RP puts \(p\) itself in the chain polynomial algebra. Lift its expression to a Hermitian polynomial in the commuting center operators by symmetrization, choosing real symbols in the self-adjoint momentum convention. The order drops on subtraction, and each projected packet count is unchanged since the subtraction on a list is scalar. At order one the assumption applies directly. This proves RQ.
+
+\textbf{Symmetric pairs.} RQ applies to every compact simple \(\mathfrak g\) with \(\mathfrak k\) the fixed algebra of a nontrivial involution. Write \(\mathfrak g=\mathfrak k\oplus\mathfrak m\) for the orthogonal eigenspaces. First \(\mathfrak m\) is irreducible over the reals. Indeed if it splits orthogonally into invariant \(U,V\), then \([U,V]\subset\mathfrak k\) pairs to zero with \(\mathfrak k\), hence vanishes. This makes \(U+[U,U]\) an ideal by the Jacobi identity, contradicting simplicity. The representation is faithful at the Lie algebra level, as its kernel in \(\mathfrak k\) would be an ideal of \(\mathfrak g\). It is nontrivial.
+
+A mixed invariant quadratic between \(\mathfrak k\) and \(\mathfrak m\) would identify \(\mathfrak m\) with the adjoint module of a simple ideal of \(\mathfrak k\). Faithfulness forces that ideal to be all of \(\mathfrak k\). Choose an equivariant isometry \(T:\mathfrak k\to\mathfrak m\), possible by the scalarity of an invariant symmetric form on a real irreducible module. Invariance of the compact inner product then gives
+
+\ResearchDisplay{}{%
+[TX,TY]=[X,Y].
+}
+
+Indeed pair both sides against \(\mathfrak k\) and use equivariance. The two graphs \(X\mapsto X\pm TX\) would be commuting ideals, impossible in a simple algebra. Thus the only additional invariant quadratic on the complement is its norm square, the difference of the two quadratic Casimirs. Linear invariants are in the child center. This proves the hypothesis of RQ.
+
+The same reasoning without the involution applies whenever the real orthogonal complement is an irreducible nontrivial module with no copy in \(\mathfrak k\). For the separate group-type pair \(\mathfrak l\oplus\mathfrak l\supset\Delta\mathfrak l\) with \(\mathfrak l\) compact simple, every invariant quadratic is a linear combination of the two norms and mixed pairing. The diagonal quadratic supplies the mixed pairing, so RQ applies there as well. Thus it includes the unrestricted tensor-product multiplicity problem for \textbf{every compact simple type}, and also all the orthogonal, symplectic and exceptional compact simple symmetric pairs, even at arbitrarily high multiplicities.
+
+\section{5. Full-rank inclusions and the hierarchy of the principal symbol}
+
+\textbf{Theorem RH.} Let \(K\) be any connected closed subgroup containing a maximal torus of \(G\). Under the same packet assumptions, the principal symbol of \(D\) belongs to the chain polynomial algebra for \textbf{some regular connected chain from \(G\) to \(K\)}. For \(K\) maximal among proper connected closed subgroups, the entire \(D\) belongs to the algebra of the two old centers. This conclusion for a maximal full-rank inclusion does not require irreducibility of the isotropy representation.
+
+\textbf{Proof.} Degree one is immediate since the centralizer algebra of \(K\) is \(\mathfrak z(\mathfrak k)\). Otherwise take the generic quadratic \(Q\) of BF7. It is \(K\)-invariant and therefore diagonal by real root planes with an arbitrary Cartan block. Its own trajectories have finite trigonometric signals as verified in §2. Add a multiple of the positive parent Casimir to obtain a strictly positive quadratic. This preserves the property: the flows commute, the added body velocity is zero and its group rotation is by an exponential of the fixed momentum times time. The faithful entries remain finite trigonometric sums. All representative entries do too, since the algebra in the faithful entries and conjugates is translation invariant and dense, and projecting onto an isotypic space preserves its finite-dimensional pieces. Apply the \textbf{geodesic-to-hierarchy} argument of \textit{RT} and \textit{EX}. Only the finite trigonometric test is used here, not the existence of any placement for this auxiliary quadratic. Subtracting the common Casimir shifts all colors equally.
+
+Here are details ensuring the hierarchy retains the prescribed child. In an active irreducible root component choose its exterior color \(a\) and form the closed subsystem \(R'\) generated by all roots of different color. It is proper by the hierarchy. If empty, record that component\textquotesingle s Casimir coefficient and retain the child portion at the next split. Otherwise every child root \(\beta\) outside \(R'\) commutes strongly with all the generating roots of \(R'\). Indeed if \(\alpha\) has color different from \(a\) and \(\alpha+\beta\) is a root, the root bracket and \(K\)-equivariance of the color endomorphism force the same color at \(\alpha+\beta\). Then \(\beta\) belongs to the closed subsystem generated by the differing colors, a contradiction. Use \(-\beta\) as well. Commutation extends to the generated semisimple Lie algebra by Jacobi; the coroot of \(\beta\) also commutes with it by the root-string identity. Adjoin all outside child roots to \(R'\). The enlargement is still proper since the outside portion commutes with the nonempty \(R'\) and the parent is irreducible. It is closed by the same argument and the child\textquotesingle s closure. Retain the full Cartan at each step. Continue on the still active components of \(R'\); restricting a hierarchy to a closed subsystem by intersections preserves a hierarchy, skipping identical levels.
+
+Thus the root-plane part of \(Q\) is realized by a sum of nested Casimirs with the usual differences of parent and child coefficients. Each summand is \(K\)-invariant. The residual Cartan form must vanish as a linear map on every child coroot, since it commutes with the corresponding root generators and is zero on their planes. It is therefore a quadratic in the linear coordinates of the child center. All recorded regular subgroups are closed, being products of the full torus with the compact root subgroups. This proves that \(Q\) belongs to a chain ending at \(K\). Applying RP proves the principal symbol assertion. For maximal \(K\) there is no proper intermediate connected closed group. Subtraction by the old centers preserves all packet counts, so induction as in RQ proves the full statement. \(\square\)
+
+For a nonmaximal \(K\) a polynomial of intermediate centers can split the very packets being tested. The principal-symbol conclusion by itself does not justify subtracting it in the lower-order induction. In particular the result is consistent with the availability of additional nested Casimirs on unrestricted torus-weight lists.
+
+\section{6. More stabilizers with the sharp positive construction}
+
+The preceding obstructions concern extra differential labels. The following two extensions instead produce \textbf{actual positive reversible realizations} by refining the available chains, including several cases with ties between factors. As in PF, use the complete band and mixed interval with full measured gradient rank for sharpness. Finite central covers and disconnected stabilizers can be handled as in §1.
+
+\subsection{\texorpdfstring{6.1. A product rule allowing \(A_3\) and \(C_2\)}{6.1. A product rule allowing A\_3 and C\_2}}
+
+Let the connected compact parent have any number of simple factors of types \(A_1,A_2,A_3,C_2\), and arbitrary central torus. Use the normal metric on \(G/H\). In each parent factor record the nonzero projections of the simple ideals of \(\mathfrak h\). Call one occurrence terminal if its ideal occurs in no other factor. The following sufficient conditions give the reversible minimum \(d+1\):
+
+\begin{itemize}
+\tightlist
+\item
+  Each child ideal of type \(A_3\) or \(C_2\) has at most two occurrences.
+\item
+  For an irreducible cubic \(A_1\) inside a \(C_2\) defining module, including via \(C_2\subset A_3\), that \(A_1\) is terminal.
+\item
+  In an irreducible \(2\otimes 2\) projection to an \(A_3\) defining module, at least one of the two simple ideals is terminal.
+\end{itemize}
+
+In the first condition a \(C_2\) occurrence in \(A_3\) may be the full symplectic subgroup, or an \(A_3\) occurrence just the full simple factor. The second condition concerns the actual projected ideal and not every abstract subalgebra of its image.
+
+To prove this use the individual restrictions in PF2--PF3 before merging the simple projections. A reducible \(A_3\) occurrence passes through \(3+1\) or \(2+2\) and then PF2. A reducible \(C_2\) occurrence passes through \(Sp(1)^2\) or \(U(2)\) and then PF2. These choices may first be made for the projection of the whole connected stabilizer, retaining all its central tori. The two irreducible \(C_2\) possibilities in \(A_3\) use the multiplicity-free \(\operatorname{Spin}(6)\to\operatorname{Spin}(5)\) transition. Terminal cubic occurrences use the fixed-vector argument of PF3.
+
+For \(2\otimes2\), the connected image is \(SO(4)\) up to central cover. The full \(SO(4,\mathbb C)\) has finite stabilizer at a generic ordinary full flag of the complex four-space: take the coordinate flag in an orthonormal basis, whose stabilizer is diagonal signs by successive orthogonal complements. The same holds for the subgroup made from one full simple factor and a Borel in the other. Its dimension is \(3+2=5\). The terminal condition means the corresponding child type must be trivial, so the ratios of local highest functions are invariant under this five-dimensional group. Their differential rank is at most \(6-5=1\). The other child factor can now be retained and merged elsewhere. There is no need for an order construction on unrestricted \(SU(4)\downarrow SO(4)\) multiplicities.
+
+When merging a pair of full \(A_3\) or \(C_2\) occurrences, its diagonal child has no further occurrences. The required trivial diagonal type has multiplicity zero or one, by duality and irreducibility, also for a twisted diagonal. All other mergers use PF2. Pure torus matches are imposed last. Every connected level contains the actual stabilizer, and the terminal conditions used in the counts follow from invariance under its corresponding simple ideal. The same counts on the free side follow from the usual unitary and orthogonal chains. Applying RO with the actual restricted lists, then PF, gives the claimed dimensions. The construction works as well for any metric scalar on all these refined lists.
+
+\subsection{6.2. A nearly exhaustive five-dimensional defining module}
+
+Suppose the derived algebra of \(G\) is a single \(\mathfrak{su}(5)\), with any central torus. On every normal quotient \(G/H\) the same sharp conclusion follows \textbf{except possibly} when the semisimple projection of \(H^0\) is one \(A_1\) acting by one of
+
+\ResearchDisplay{}{%
+\operatorname{Sym}^4\mathbb C^2,\qquad
+        \operatorname{Sym}^2\mathbb C^2\oplus\mathbb C^2 .
+}
+
+These two are exceptions to the proof, not impossibility statements.
+
+If the connected projection preserves a line, retain the \(4+1\) subgroup, whose restriction is multiplicity free, and apply PF3 to its remaining stabilizer. If the representation splits without a line, its irreducible dimensions are \(3+2\). On the two-dimensional summand the semisimple projection is the full \(SU(2)\). If this ideal occurs on the other summand the only possibility is the second displayed exception: an irreducible three-dimensional module cannot tensor two nontrivial factors. Otherwise the \(SU(2)\) block is terminal. It is essential here to allow arbitrary determinant characters and central ties.
+
+Here is a direct ratio bound for this \(3+2\) step. In \(V=U\oplus W\), \(\dim U=3,\dim W=2\), the complex group \(B_3\times GL(2)\) has generic full-flag stabilizer just the common scalar, where \(B_3\) is upper triangular in \(U\). Indeed let the first two-plane be the graph of an injection \(W\to U\). Preserving it determines the \(GL(2)\)-component by the restriction of the first component to its image plane. The first line supplies a flag in that plane. Choose this image flag opposite the fixed flag in \(U\), leaving the diagonal torus. In the quotient by the graph, identified with \(U\) by \((u,w)\mapsto u-Fw\) for the injection \(F\), choose the next line with all coordinates nonzero. Only scalars survive. Imposing determinant one on the product therefore gives an orbit of dimension \(6+4-1=9\) in the ten-dimensional flag variety. Terminal \(SU(2)\)-invariance makes the entire \(GL(2)\) part admissible for equal-degree ratios since its central character cancels. The ratio rank is at most one. This recovers the needed restricted count of \textit{ST3} with central ties included. Continue inside the block group by PF2.
+
+Finally an irreducible proper projection in dimension five has a single simple ideal by primality and finite projected center by Schur\textquotesingle s lemma. The proper possibilities are \(A_1\) in its five-dimensional module and \(C_2\) in the orthogonal five-dimensional module. For the dimension check, rank is at most four and the algebra dimension less than 24, leaving \(A_1,A_2,A_3,B_2,B_3,C_3,G_2\). In the last six cases the fundamental dimensions at most six are respectively \(3,3\), \(4,6,4\), \(4,5\), none, \(6\), none. The Weyl product is increasing in each Dynkin coefficient, and the doubles of the smaller possible defining weights have dimensions at least six. Mixed small fundamental weights give at least the adjoint eight in type \(A_2\), fifteen in \(A_3\), or a dimension greater than five in \(B_2\). This gives the list. The full \(SO(5)\) terminal case is multiplicity free by the transpose double-coset proof of PF3 in dimension five. The free side uses the unitary chain. This proves the assertion.
+
+\section{7. A translated one-clock selector with invisible labels}
+
+The following refinement of \hyperref[ch:beyond-frames]{BF11} is useful for inert child energies. It works on the group with a separating band and a list-scalar heat on the unrestricted pair \(G\supset K\). Write \(\sigma=(\lambda,\beta)\) in the rational span \(V\) of the occurring integral list lattice, and
+
+\ResearchDisplay{}{%
+E(x)=B(x,x)+\ell(x),\qquad
+          N_0=\{x\in V:B(x,V)=0\}.
+}
+
+Assume
+
+\ResearchDisplay{RF1}{%
+\ell(N_0)=0,\qquad
+\dim U+\dim U^{\perp_B}\le\dim(V/N_0)
+                   \quad\text{for all rational }U\subseteq V/N_0 .
+}
+
+Orthogonals in this formula use rational vectors in the quotient. The second condition is BF14 only \textbf{after} removing the rational radical. In particular it always holds for a bi-invariant metric on a compact group, with arbitrary inert child labels, since the energy then uses just the positive parent form and its linear shift.
+
+\textbf{Proposition RF.} For fixed window factor \(A_0>0\) and \(1\le t\le cN\), there is a signed one-clock operator of length \(O_{A_0}(t)\) isolating a target list \(\sigma\) of size \(O(N)\) from every other list in its radius-\(A_0t\) window. It preserves every list and is invertible on the target. The constants are uniform for \(\sigma\) outside fixed thin neighborhoods
+
+\ResearchDisplay{RF2}{%
+|\ell_j(\sigma)|<\delta N
+}
+
+of finitely many proper linear hyperplanes in \(V\), with \(c>0\) depending on \(\delta,A_0\). The list of functionals can be fixed before \(\delta\) is chosen.
+
+\textbf{Proof.} First use BF11 in the quotient list lattice. Choose fixed representative functions with linearly independent single-list degrees modulo \(N_0\), spanning that quotient, and take their successive top products. The injection of a specified input list into the sum list is exactly the one in BF §1.4. Each individual top projection can be performed on that current list by a bounded-length word, using the fixed output window and central interpolation. Across all possible initial labels, each such signed expression has its genuine multiplier shifts in one fixed finite list. Use the cumulative heat-ratio tests of BF11 with these quotiented shifts.
+
+For detail, if \(a_i\) are the target cumulative shifts and \(u_i\) the competitor\textquotesingle s, a mismatch modulo \(N_0\) is detected in the size-\(N\) term \(2B(\sigma,u_i-a_i)\), up to \(O(1+A_0t)\), by excluding the strips (RF2) associated with these nonzero rows. A deficient cumulative tuple gives an integral relation among its quotient shifts. The corresponding monomial of ratios is constant there and differs from the target by a further finite avoidance, since the \(a_i\) span independently in the quotient. For a full-rank tuple use the interpolation of BF11 on the translated box in the quotient lattice. The hypotheses of \textit{CC §2} hold by (RF1): annihilating characters of rank \(s-h\), \(s=\dim(V/N_0)\), cut preimage differences down to a rational subspace of dimension at most \(h\), with \(O((1+t)^h)\) products of \(h\) points in any fixed translated intersection. Thus the required degree is \(O_{A_0}(t)\), uniformly in the extra target. Equal ratios for a matching tuple leave only the coset \(\sigma+N_0\). The linear shift causes no ambiguity since it vanishes on \(N_0\). Multiplying the finitely many filters and clearing by one common Laurent monomial gives the signed word \(P\), injective on the target and killing the other cosets in the window.
+
+Next replace \(P\) by the average of \(P^*P\) under the left \(G\) and right \(K\) translations. Both translations are isometries since heat is scalar on lists, and they rotate the measured band into itself. The averaged operator is still a finite sum of signed words of the same doubled length: the translated words have finite-dimensional span by multilinearity in the translated marks. It preserves each list because the lists are precisely the full \(G\times K\) isotypic spaces. It is positive definite on the target by injectivity, and kills the other cosets in the window. No scalarity on the target multiplicity space is needed.
+
+Finally use the joint central selector of BF §1.2 on this window, realized as a polynomial of degree \(O_{A_0}(t)\) in fixed central generators. This realization has a particularly simple measured implementation now. Each generator preserves every list. On the remaining coset each fixed word representing it sees the \textbf{same finite set of intermediate numerical energies} at any one step, independently of the initial list in that coset. Indeed for \(x-\sigma\in N_0\) one has \(E(x+w)=E(\sigma+w)\) for every admissible partial displacement \(w\in V\). Hence a fixed amount of one-clock interpolation implements that generator simultaneously on every remaining input. Compositions can be iterated at linear cost since the exact operation returns to the same list. After this stage the target has retained the invertible action of the average, and the other nearby lists have disappeared. To preserve even remote lists, average the resulting expression once more under \(G\times K\), \textbf{without squaring}. On the target its action was already equivariant, hence unchanged, and on the window the zeros stay zero. This proves RF. \(\square\)
+
+Consequently BF10 on a generic ray of a bi-invariant group can charge the entire list lattice and spectators at one clock, even for arbitrarily many unused child labels of that single inclusion. As in BF11, only signed identities on finite list windows are used. In particular no infinite row is assumed to have finite spectral support.
+
+\subsection{7.1. All scalar metrics on the two test pairs}
+
+For \(U(5)\supset U(3)\times U(2)\) and \(Sp(4)\supset Sp(3)\times Sp(1)\), every left-invariant Laplacian scalar on the lists has the form needed in (RF1). Indeed scalarity implies right \(K\)-invariance by Peter--Weyl, so its principal form is \(K\)-invariant. On the complement there is one real irreducible representation, inequivalent to the diagonal summands. Thus the principal quadratic is a linear combination of simple parent and child Casimirs plus an arbitrary quadratic on the center coordinates. Lift it by the corresponding symmetric differential operators. The difference from the Laplacian is a real formally self-adjoint operator of order at most one killing the constant, hence zero.
+
+In the symplectic case the list span is the full direct sum by BF §1. In the unitary case it is the hyperplane of matching trace. Use separate traceless coordinates for each simple factor and the two child trace coordinates. These are rational changes of coordinates. The quadratic has separate rational nondegenerate simple forms times real scalars and, only in the unitary case, one possibly arbitrary real symmetric binary block. The linear shifts from the Casimirs vanish on every inactive simple block and there is no shift in the trace coordinates. This proves \(\ell(N_0)=0\).
+
+Write the full quadratic as \(\sum_i c_i B_i\) with \(c_i\) rationally independent reals and \(B_i\) rational matrices. On the quotient by \(N_0\) some rational combination of these matrices is nonsingular. To check this block by block, every surviving simple block is a fixed invertible matrix times a nonzero linear function of the combination coefficients. In dimension two a rational subspace of symmetric matrices consisting only of singular matrices has a common rational kernel: take one rank-one matrix and split its kernel, then compare the two coefficients of the determinant of its pencil with any other member. The latter has bottom-right and mixed entries zero in this basis. Thus a surviving two-dimensional block admits an invertible combination as well. The product of the finitely many nonzero determinant polynomials does not vanish identically, and admits a rational specialization. The rational orthogonal of a rational subspace for \(B\) is contained in its orthogonal for that nonsingular combination, proving (RF1). The argument is unchanged for \(U(a+b)\supset U(a)\times U(b)\) when the matching-trace condition is the only linear list relation, or the symplectic family with full list span.
+
+\section{8. A sharper packet cost by charging the spectators}
+
+Let \(d=\dim G\), let \(r\) be the rational rank of the unrestricted pair lists \((\lambda,\beta)\), let \(p\) count the active positive roots of the spectator \(S_{\lambda,\beta}=V_\lambda^*\otimes V_\beta\), and let \(k=d-r-p\). Thus the multiplicity spaces have uniform upper dimension \(O((1+N)^k)\) through parent size \(N\) by \textit{CH1}. Write \(K_D(R)\) for the worst number of eigenvalues used in a projected row, through parent size \(R\), as in BF9.
+
+\textbf{Theorem RC.} Assume the pair satisfies RQ or the maximal-subgroup case of RH. Let \(D\) be a fixed Hermitian invariant differential operator not scalar on the lists. Under the mixed comparison or sparse frame assumptions of BF3, and also at a single tick for a scalar metric satisfying (RF1), every sufficiently large \(R\) satisfies
+
+\ResearchDisplay{RC1}{%
+K_D(R)\ \ge\ c R^{1/(n-d+k)} .
+}
+
+Here \(n\) is the actual placement or sparse grid dimension, and the assertion is for \(n\ge d\), \(k>0\). In particular it holds at \textbf{one tick for every list-scalar metric on the two pairs of BF §1}. In those pairs \(k=2\). At the desired reversible dimension \(d+1\), some projected row must therefore use at least \(cR^{1/3}\) distinct eigenvalues of every such fixed operator, with constants depending on the operator and the model. On a sparse coefficient grid of dimension \(d\) this increases to \(cR^{1/2}\). Neither bound counts invisible spectral vectors. Without (RF1) at one tick the same proof still gives \(K_D(R)\ge c R^{1/(n-p)}\).
+
+\textbf{Step 1. A regular source and many distinct output eigenvalues.} Subtract old center polynomials in decreasing orders until the leading symbol \(p_D\) no longer belongs to their algebra. This must occur since the given \(D\) is nonscalar, and it does not change the row packet sizes or the individual within-list eigenspaces. In the case of RH, if the new top symbol were still of finite trigonometric type, the proof of that theorem would put it in the old center algebra. The same holds for RQ. Thus some fixed coordinate operator \(A\) from BF3, a body momentum or defining-entry multiplier, has the BF9 lower Hankel rank bound
+
+\ResearchDisplay{RC2}{%
+\operatorname{rank}\left(
+        \operatorname{ad}_{D}^{\,i+j} A
+         \right)_{0\le i,j<l}
+        \bigg|_{E_N^{\oplus l}}\ \ge c_0 N\dim E_N,\qquad
+                 l=\lfloor\epsilon_0 N\rfloor .
+}
+
+Here and below use the adjusted \(D\). This follows from the Wronskian and weighted normal estimates of §2, taking \(\epsilon_0>0\) sufficiently small. The space \(E_N\) has dimension comparable to \(N^d\): independent local coordinates in the defining entries give the lower bound, and the list and spectator count with CH1 gives the upper bound. All its lists have size \(O(N)\), as do the bounded neighboring lists of \(A\).
+
+Delete source lists within \(\delta N\) of a fixed finite collection of proper linear hyperplanes on the list span. Include all active spectator simple walls, and also the hyperplanes in (RF2) when using that test. Each strip contains \(O(\delta N^r+N^{r-1})\) possible lists by the elementary lattice box bound. Each list has dimension \(O(N^{p+k})\), so all deleted sources cost at most \(C(\delta+N^{-1})N\dim E_N\) in Hankel rank. Take \(\delta\) small and \(N\) large. The remaining source bound has the same form as (RC2) with a smaller constant. Their bounded-neighbor output lists also avoid the indicated strips with \(\delta/2\).
+
+Set \(K=K_D(C_1N)\) for a sufficiently large fixed \(C_1\). Choose in each retained list an independent spanning subfamily of eigenvectors split off individual projected rows. The BF3 interpolation produces each such vector at radius \(O(K)\) after projection onto that list. If every such source vector \(v\) had \(Av\) supported on fewer than \(c_2 N\) distinct eigenvalues, the outer-product rank count in BF3 would contradict (RC2) for small \(c_2\). Since \(A\) has bounded list incidence, there exist one source row location \(x\), one selected source vector \(v\) and one output list \(\tau\) for which \(\Pi_\tau Av\) has at least \(c_3N\) nonzero eigencomponents with \textbf{distinct} eigenvalues.
+
+\textbf{Step 2. Recover all these channels in the same small ball.} This is the step saving an extra power of \(K\) even before using the dimension of the list lattice. By (BF6),
+
+\ResearchDisplay{}{%
+\Pi_\tau Av\in
+                   \operatorname{span}\{\Pi_\tau h_y:y\in B_{C K}(x)\}.
+}
+
+Each projected row on the right uses at most \(K\) eigenvalues of \(D\) in the list \(\tau\). For a desired output eigenvalue, project \textbf{each summand separately} by interpolation of degree less than \(K\) on its own support, and sum. The fixed list-preserving identity for \(D\) can be iterated \(K\) times on projected rows. Thus every one of the \(c_3N\) components lies in the span of rows in one ball of radius \(C'K\) after projection to \(\tau\), irrespective of the number of different eigenvalues in the union of the rows. This use of a common linear span costs a radius, not the number of individual polynomials.
+
+If \(K\ge c_4N\) there is nothing to prove. Otherwise take \(c_4\) sufficiently small. Since \(\tau\) stays in the interior strips\textquotesingle{} complement, its spectator representation has dimension at least \(c_\delta N^p\) by the Weyl formula. On every nonzero vector in that spectator, the algebra of order \(O(K)\) generates dimension at least \(c'_\delta K^p\). This is the down-set argument of \hyperref[ch:frames]{PF8}: the spectral radius parameter in its proof is \(O(N)\), the matrix units have order \(O(N)\), and the total dimension lower bound is now uniform on the chosen region. For a vector entangled with a multiplicity space one can first test by a linear functional on the multiplicity giving a nonzero spectator vector. These operations are local on the projected rows and commute with \(D\), being left parent and right child operations. Different chosen eigenvalues therefore give \textbf{independent} spectator orbits, without any need to choose a common highest direction. We obtain
+
+\ResearchDisplay{RC3}{%
+\dim\operatorname{span}\{\Pi_\tau h_y:y\in B_{C''K}(x)\}
+                                      \ge c_5 N K^p .
+}
+
+Packing alone now gives the asserted weaker bound, even at a single tick without (RF1).
+
+\textbf{Step 3. Charge the list lattice as well.} For the mixed comparison and sparse lifts, use the radius-\(A_0 K\) central selector on the unprojected row combinations in (RC3) as in BF §1.2. In the single-tick case use RF at \(\tau\), permitted by the retained strips. It suffices that the selector acts injectively on the list, and its cost is \(O(K)\). Next multiply by top products with \(r\) independent single-list degrees, each used between zero and \(K\) times. On the selected component use the pure top-list implementations of BF11, tuned to the current list. They are injective, and the final lists are distinct for the \((1+K)^r\) choices of counts. In the ordinary mixed case one may equally use the triangular top-product argument of BF §1.4.
+
+For the one-tick implementation all uncontrolled inputs after the selector are outside the window. The selector can be taken list-preserving on the entire space by RF. All other expressions here have bounded genuine multiplier count per factor even on uncontrolled inputs. Hence starting labels outside the window cannot contribute to the final specified lists, for a fixed sufficiently large \(A_0\). The same holds for mixed lifts by the displacement bounds. Testing the result on the union of the final lists therefore gives at least \(c_6 N K^{p+r}\) independent row combinations in a common ball of radius \(O(K)\). The order of choices is harmless: the top-product displacement constants are fixed, then \(A_0\) is fixed, then the finite hyperplanes and \(\delta\) are fixed, finally \(c_4\) is taken small enough. Packing yields \(K^{n-p-r}\ge c_7 N\), proving (RC1) by monotonicity. \(\square\)
+
+In particular for the unbounded multiplicities in BF §1 the exponents depend on the excess dimension and the two-dimensional multiplicity growth, rather than the full ambient group dimension. This is a worst-case lower bound for packet sizes, not a construction of an optimal packet resolution.
+
+\section{9. A one-clock row theorem for every normal homogeneous chain}
+
+There is an additional conclusion even when no right translation by the child groups descends to the observed quotient. Use a compact connected \(G\), arbitrary closed \(H\), and an arbitrary connected subgroup chain from \(G\) down to a subgroup containing \(H\), with the terminal \(H\)-invariants as in \hyperref[ch:beyond-frames]{BF10}. Give \(G/H\) its \textbf{normal} homogeneous metric and assume a separating complete band. Then BF10, including its exceptional-cone conclusion on a rich ray, holds at \textbf{one measured positive tick}, regardless of the number of inert child labels. This statement concerns local rows in the existing comparison. It supplies neither existence nor a norm cutoff on that comparison.
+
+Here are the changes needed to prove it. Choose a rich ray avoiding the finitely many parent hyperplanes required by the translated selector of BF11 on \textbf{the parent list alone}. The parent quadratic is positive definite on that rational span, and the terminal space on the parent-only list is the full \(H\)-fixed multiplicity. The ray can be chosen after any refinement, because the occurring full lists project onto the occurring parent degrees. Rich degrees can be augmented by nonnegative combinations of spanning degrees without losing the independent ratio counts, as in BF11. Write \(\lambda\) for the target parent and \(\sigma\) for its target refinement.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Use the translated \textbf{parent} filter \(P\) of BF11. It has elapsed length \(O(t)\) on the parent window of radius \(A_0t\), and a bounded number of actual mark operations independent of \(t\). On the entire \(\lambda\)-space it is injective into the prescribed parent, and kills every other parent in the window. Average \(P^*P\) under the left \(G\)-action. Denote the result by \(F\). It preserves all parents and is positive definite on the entire \(\lambda\)-space. Its displacement in refined lists is bounded by a constant independent of \(t\), since left translations rotate the marks within a fixed finite representation. It need not preserve individual refined lists.
+\item
+  On the whole \(\lambda\)-space implement a central selector of the refined \(\sigma\) within radius \(A_0t\) in the refined list coordinates. The central generators of every intermediate subgroup descend as right differential operators since they are \(H\)-invariant. They commute with \(G\) on the left and are fixed differential words by PF §7.1. Each generator preserves every parent. While implementing this one generator by its fixed expression on \(\lambda\), the intermediate energies are in a uniformly bounded list, since the heat is scalar on parents. Therefore each generator has a uniform-cost one-clock implementation on the entire \(\lambda\)-space. Compose these at linear cost to realize the required central polynomial. There is no need to know which child list is present during the intermediate operations.
+\item
+  Average this last signed word alone over left \(G\), obtaining \(Q\). It now preserves every parent and has kept the prescribed operation on \(\lambda\), because that operation is \(G\)-equivariant. On \(\lambda\) it acts by a scalar on \textbf{every} child list, including the uncontrolled ones. Use the sandwich \(Q^*FQ\). Restricted to the target list and then projected there, its action is positive definite. Moreover the \textbf{full} image of the target is in that same list: \(F\) can only reach boundedly many nearby child lists, all of which are removed by \(Q^*\) except the target. The sandwich kills all other input lists of the testing window. Remote parents remain in their own parent spaces. On the one surviving parent, remote refined lists shift by only the fixed displacement of \(F\), since both copies of \(Q\) are diagonal there.
+\end{enumerate}
+
+Choose \(A_0\) larger than the fixed displacement allowance and the total \(O(t)\) displacement constants of the later multiplications. The displacement bound for \(F\) is independent of the size of the parent interpolation window. As in BF11 the untouched remote terms cannot contaminate the target window in the rank count. The sandwich thus permits precisely the injection needed in the counting argument of BF11 on the refined ray at cost \(O(t)\). This proves the assertion. The distinction between averaging \(Q\) separately and simply using the pointwise parent identity is important: that unaveraged identity would not prohibit an uncontrolled input from entering the specified parent.
+
+\section{10. Terminal stabilizers and algebraic descent on the multiplicity ray}
+
+The next extension treats multiplicities on the quotient itself. It does not rely on extending a packet bound to unobserved representations of a covering group. A filtered dimension argument replaces the independent-wall argument when only a singular set of body momenta occurs.
+
+Let \(X=G/H\) for a compact connected \(G\) and any closed \(H\). Fix an invariant inner product, let \(\mathfrak m=\mathfrak h^\perp\), and use normal homogeneous heat and a separating complete band. Let \(D\) be a fixed formally self-adjoint \(G\)-invariant differential operator on \(X\). The parent list at \(\lambda\) is the whole space \(V_\lambda^*\otimes V_\lambda^H\). Assume a uniform bound on the number of \(D\)-eigenvalues occupied by each projected row on each parent list, in the single-tick reversible comparison or the mixed or local lift versions of BF3.
+
+\textbf{Theorem RZ.} Suppose every real \(H\)-invariant linear and quadratic form on \(\mathfrak m\) is a restriction of an \(\operatorname{Ad}G\)-invariant polynomial of the corresponding degree on \(\mathfrak g\). Then \(D\) acts by a scalar on every parent list. In particular this holds whenever the real isotropy representation is nontrivial and irreducible. The proof also works under the weaker condition that the Hamiltonian flows of all these low-degree forms generically stay inside the parent central torus orbits of §10.2.
+
+\subsection{10.1. The packet reduction on the quotient cotangent bundle}
+
+Every intrinsic \(G\)-invariant differential operator is a fixed word combination in the measured generators and \(L\). Its principal part at \(eH\) is an \(H\)-invariant polynomial on \(\mathfrak m\). Extend it to \(\mathfrak g\) by projection, symmetrize and use the right differential action on \(H\)-invariant functions. Subtract and induct in order. Now apply PF §7.1. Parent central operators are among these and preserve the lists. For the phase coordinates use the band position entries and the \textbf{spatial} momentum entries, namely the symbols of the infinitesimal left actions. Together they embed the cotangent bundle: the position orbit map is an immersion by transitivity and injectivity, and the infinitesimal actions span the tangent at every point.
+
+The proof of BF3 works using \(E_N\) equal to the entire normal Casimir spectral window through frequency \(N\). Its dimension has the usual Weyl asymptotic. Multiplication by a fixed band entry changes frequency by a bounded amount by the small tensor rule and the shifted norm formula for the Casimir. Thus \(w^M E_{N-CM}\subseteq E_N\) in the weighted normal argument, taking \(w\) from the immersion and its constant translate. A fixed \(M\) costs asymptotically no fraction of the dimension. Each projected row splits locally into its boundedly many occupied eigenvalues since \(D\) preserves the parent list. When testing a fixed operation between distinct neighboring lists, select the input list on the bounded output window by the central interpolation of §4. The degree-one spatial momentum operators preserve the list. The weighted Hankel argument therefore gives finite trigonometric signals for both parts of the tuple for the principal Hamiltonian. Its real flow is complete: the spatial momentum is conserved and determines the norm of the covector for the normal metric, on a compact base.
+
+For the action-algebra reduction evaluate the tuple initially over \(eH\), with momentum \(X_0\in\mathfrak m\). Every time jet is polynomial in \(X_0\), by the formula for a Hamiltonian derivative of a fiber polynomial. The tuple transforms linearly under \(G\), so its generic frequency list is independent of translation of the start and invariant under \(H\) on the fiber. The phase translation construction and tautological calculation of BF7 use only this tuple, its analytic local inverse on its image, and the homogeneous Hamiltonian. The phase translates are obtained by limits of actual translates at dense-line states, then by continuation as in BF7. At the basepoint the position component used in \(\theta(U_c)\) is recovered by a constant left inverse of the differential of the immersion, and the tautological form pairs it with \(X_0\). The local actions have full rank on \(\mathfrak m\) by \(G\)-invariance and are algebraic there.
+
+Take the effective algebra of polynomials on \(\mathfrak m\) locally depending only on these actions and invariant under \(H\). Its fraction-field intersection with \(\mathbb C[\mathfrak m]\) is exact by tangential differentiation and invariance of fractions. The monic pencil proof works for its members. They define globally invariant Hamiltonians, so their frequency polynomial coefficients obtained by interpolation are \(H\)-invariant: on the generic detector locus the unordered frequency set is unchanged by \(H\) because the measured tuple transforms invertibly, also for a disconnected stabilizer. Thus AX §§2--6 produce an \(H\)-invariant homogeneous quadratic with the same generic orbit closure as the principal symbol. This argument works for every invariant Hermitian differential operator with the same packet condition.
+
+\subsection{10.2. The parent central orbits at singular momenta}
+
+Let \(Z_1,\ldots,Z_b\) be Hermitian parent central operators with symbols taken from a finite homogeneous generating family of invariant polynomials on \(\mathfrak g\). Generators whose top symbols restrict to zero can be omitted. Use the Cartan construction in RW, finite-group generation by the Noetherian averaging argument, and symmetrization. Write \(z_i\) for the respective restrictions to \(\mathfrak m\) and \(r\) for the generic rank of their differentials.
+
+At a body point \(X_0\in\mathfrak m\), the parent invariant gradients span the center of the Lie algebra centralizing \(X_0\). Indeed choose a Cartan through \(X_0\). The Weyl stabilizer fixes exactly the intersection of the root hyperplanes through \(X_0\), the center in question. Prescribe a first jet with any such invariant differential at the point, transport it around the finite orbit and average an interpolating polynomial. RW gives an invariant polynomial on the Lie algebra with this differential. Its gradient centralizes the centralizer, and generators suffice by the chain rule. This works even if every admissible \(X_0\) is singular.
+
+In spatial momentum variables the central flows are the group actions by the corresponding fixed gradients along the trajectory. Their common orbit is the image of the compact central torus of the centralizer, since the gradients span its Lie algebra. The gradients of any omitted zero restrictions have zero Hamiltonian fields on the quotient, so omitting them does not shrink that image. In particular the quadratic given by §10.1 flows inside this closed orbit by the low-degree assumption. The principal Hamiltonian does too at generic points by equality of closures. Its vector field belongs to the span of the central fields there. By symplectic duality its differential thus belongs to the span of the central differentials, also after restriction to \(\mathfrak m\). The resulting polynomial rank identities hold everywhere. In order zero or one the same conclusion holds by assumption.
+
+\subsection{10.3. Filtered algebraicity}
+
+Take \(r\) of the \(Z_i\) with generically independent top symbols, renumbered first. Consider all real polynomials in \(D,Z_1,\ldots,Z_r\). They are commuting Hermitian operators, and every such polynomial has the \textbf{same} uniform packet bound, since on each parent list its decomposition is obtained by evaluating a scalar polynomial on the \(D\)-eigenvalues. This remains true after cancellations of the highest differential orders. Thus every nonzero element\textquotesingle s actual principal symbol satisfies §10.2.
+
+Take the filtration by actual differential order. Each graded piece injects by the symbol at \(eH\) into homogeneous polynomials on \(\mathfrak m\), by transitivity. On a small regular box every such polynomial is locally a function of the independent \(z_1,\ldots,z_r\), by the rank identities. The same fixed box works for all of them because the identities hold everywhere and the fibers can be taken connected there. Restrict the symbols to an affine \(r\)-plane transverse to these fibers at a point of the box. This restriction is injective even on finite sums of the symbols as polynomials: a zero restriction gives vanishing on the box and therefore identically. The sum of the graded dimensions through order \(M\) is consequently \(O((1+M)^r)\). Using an affine plane is harmless since homogeneous pieces of different degrees are independent \emph{before} this injective restriction.
+
+The \(r\) central operators are algebraically independent by their independent top symbols and the weighted-degree filtration. If \(D\) were transcendental over them, counting monomials of weighted degree at most \(M\) would give a lower bound of order \(M^{r+1}\). Hence there is a relation
+
+\ResearchDisplay{RZ1}{%
+\sum_{j=0}^{a} P_j(Z_1,\ldots,Z_r)D^j=0,
+                      \qquad P_a(Z_1,\ldots,Z_r)\ne0.
+}
+
+The leading coefficient acts by a scalar polynomial \(b(\lambda)\) on each parent list, by highest-weight evaluation. It is nonzero on some occurring list, since otherwise the nonzero central operator would kill every Peter--Weyl summand and hence vanish by smooth density. On lists with \(b(\lambda)\ne0\), the total number of eigenvalues of \(D\) is at most \(a\). This conclusion concerns the \textbf{entire} list, rather than a single row.
+
+\subsection{10.4. Removing the algebraic ambiguity}
+
+Fix a nonzero occurring ray direction \(\eta\) for which \(b(t\eta)\) is not the zero polynomial. Realize \(V_{t\eta}^H\) by its highest functions as in PF §7.2. After a Veronese choice the ray algebra is generated in degree one, with Hilbert function \(d_t\) in the new indexing. At every sufficiently large degree the eigenvalue count is at most \(a\). If \(D\) is nonscalar there, then \(D-\alpha\) is a nonzero differential operator on this space for every eigenvalue \(\alpha\). By the Cauchy rank bound (BF5), with \(l\) the fixed differential order,
+
+\ResearchDisplay{}{%
+\dim\ker(D-\alpha)\ \le\ d_t-d_{t-l}=o(d_t).
+}
+
+This cannot cover the space by at most \(a\) eigenspaces. The same conclusion is immediate if the Hilbert function is eventually constant. Thus \(D\) is scalar at all sufficiently large Veronese multiples of the ray. The multiplicity action is detected faithfully by the highest functions, since the parent irreducible leg is a spectator.
+
+Now let \(\lambda\) be any occurring weight and \(f,g\) two nonzero highest functions for its fixed-vector space. Choose an occurring \(\mu\) with \(b(\mu)\ne0\) and a nonzero highest function \(h\) there. The polynomial \(b(u\lambda+v\mu)\) is nonzero by evaluation at \((0,1)\). For all but finitely many positive integers \(j\), the ray \(t(\lambda+j\mu)\) therefore has nonidentically zero restriction. The products of highest functions show occurrence. At infinitely many positive integers \(t\) on each such ray, scalarity gives
+
+\ResearchDisplay{}{%
+\frac{D(f^t h^{jt})}{f^t h^{jt}}
+                    =\frac{D(g^t h^{jt})}{g^t h^{jt}}.
+}
+
+On a common nonvanishing patch, each side with exponents \(u,v\) is polynomial in those exponents by the finite differential order and the product rule. Equality along the infinitely many rays is a polynomial identity. Evaluate at \((u,v)=(1,0)\) to obtain \(g Df=f Dg\) everywhere by analyticity. Taking \(f\) to be a nonzero eigenvector gives the same eigenvalue on every \(g\). Trivial weights are automatic. This proves RZ. \(\square\)
+
+\textbf{Examples with large multiplicity.} Take
+
+\ResearchDisplay{}{%
+SU(ab)/(SU(a)\otimes SU(b)),\qquad a,b\ge2,
+}
+
+with the tensor-product image as stabilizer. The traceless Hermitian matrices split over the reals into the two individual traceless Hermitian summands and their real tensor product. The last is the isotropy complement, irreducible since its complexification is the exterior tensor product of simple adjoint modules of the two factors. The quotient dimension is \((a^2-1)(b^2-1)\). At \(a=b=3\) it is \(64\), whereas the parent labels use at most eight coordinates and the free roots at most \(36\). CH1 therefore gives a fixed-vector multiplicity growth exponent at least \(20\). RZ excludes every nonscalar invariant differential operator with bounded per-row packets there, already at one tick. This does not exclude a realization that mixes unboundedly many eigenvalues of each candidate operator.
+
+\subsection{10.5. A quantitative quotient consequence}
+
+Put \(r_0\) equal to the rank of the occurring parent weights, \(p_0\) the active free positive-root count, and \(k_0=d-r_0-p_0\) for \(d=\dim X\). No identification of \(r_0\) with the differential rank in §10.2 is needed. Under the geometric hypothesis of RZ, for every nonscalar-on-lists \(D\) one has
+
+\ResearchDisplay{RZ2}{%
+K_D(R)\ge c R^{1/(n-d+k_0)}
+}
+
+in the same comparisons, with \(k_0>0,\ n\ge d\). In this formula list size means the norm of the parent weight. In particular the \(64\)-dimensional example above has unbounded packet demand at any finite placement dimension.
+
+To see this without assuming that the leading symbol of \(D\) itself is noncentral, consider again all real polynomials in \(D\) and the chosen independent parent centers. If every principal symbol of every such polynomial had uniformly finite trigonometric signals, with the bound allowed to depend on the polynomial, §§10.1--10.4 after the Hankel step would still prove scalarity. Consequently there is one \textbf{fixed} polynomial differential operator in the family for which a coordinate of its principal flow has no uniform trigonometric bound. The row packet counts of this operator are bounded above by those of \(D\) list by list. Its order is at least two by the assumptions on the linear symbols.
+
+Use this operator for the weighted Hankel lower bound, now on the quotient spectral windows of §10.1 with \(l=\lfloor\epsilon_0N\rfloor\) and \(N-CM\ge N/2\). The Wronskian gives a nonzero minor of consecutive indices, as in §2. Discard thin strips of the active root and list hyperplanes exactly as in RC, using CH1 for the upper count per list. The remaining spectator on each retained target has dimension at least \(c_\delta N^{p_0}\). The same projected-row splitting argument gives \(c N K^{p_0}\) independent components in radius \(O(K)\) at one target. BF11 applies directly to the parent-only list with a positive definite parent Casimir and supplies the additional factor \(K^{r_0}\). This proves (RZ2). It also transfers the linear total spectral rank obstruction of BF §9 to this fixed polynomial adjustment. Within each list the original \(D\)-projections refine the adjusted ones, so splitting the input and output blocks only increases the sum of ranks by subadditivity.
+
+\section{11. A converse for old list scalars, without a measured experiment}
+
+For arbitrary compact connected \(G\) and connected closed \(K\), the Hermitian differential operators on \(G\) acting by a scalar on each complete unrestricted \(G\downarrow K\) list are \textbf{exactly} the real self-adjoint polynomials in the two centers. This assertion does not require the low-degree hypothesis of RQ. Equivalently after complexification the center of \(U(\mathfrak g_{\mathbb C})^K\) is generated by the two enveloping centers. The proof here uses BF7 and the period lemma, without invoking a classification of multiplicity algebras.
+
+First, an operator acting by list scalars commutes with left \(G\) and right \(K\) translations on representative functions, hence on smooth functions by density. Thus it is in \(U(\mathfrak g_{\mathbb C})^K\). It commutes with all of that algebra by its list action. Conversely the invariant algebra acts on each nonzero multiplicity space by its entire matrix algebra, by the invariant averaging argument of PF7, so its central elements have the stated scalar action.
+
+Let \(p\) be a real homogeneous principal symbol of such a Hermitian operator. Every \(K\)-invariant polynomial in the body momentum lifts by symmetrization to an invariant differential operator. The vanishing commutators thus imply that every such polynomial is constant along the body motion of \(p\). Invariant polynomials separate the compact \(K\)-orbits: separate two disjoint compact orbits by a continuous function, approximate uniformly there by polynomials and average over \(K\). Consequently the body trajectory stays in the \(K\)-orbit of its start. At any point \(X\) one may therefore write
+
+\ResearchDisplay{}{%
+\nabla p(X)=Y_0+Y_1,\qquad
+                Y_0\in\mathfrak g_X,\quad Y_1\in\mathfrak k .
+}
+
+Indeed \([X,\nabla p(X)]\) is tangent to this orbit. Since \(p\) is \(K\)-invariant, the \(\mathfrak k\)-projection of that bracket vanishes, which gives \(Y_1\in\mathfrak k_{X_K}\). Equivariance now gives the full flow
+
+\ResearchDisplay{}{%
+g(t)=g\exp(tY_0)\exp(tY_1),\qquad
+             X(t)=\operatorname{Ad}_{\exp(-tY_1)}X
+}
+
+in the body convention of BF7. This is verified by differentiation; only the initial decomposition is used. The entries have uniformly finite trigonometric count because they are products of matrix exponentials of fixed compact representation dimensions. At simultaneous regularity the closure lies in the old two-level torus.
+
+Apply the action calculation of BF7 for the given homogeneous Hamiltonian, then RP and RW to this containment. This puts \(p\) in the polynomial algebra of the two old centers. Subtract their Hermitian lift and induct. Constant order is immediate. Taking real and imaginary Hermitian parts handles the complex center. In particular the list-scalar assumption for a Laplacian on a compact group entails a quadratic-plus-linear energy polynomial even when the subgroup has substantial multiplicities. It does not by itself imply (RF1) on an arbitrary high-dimensional central block.

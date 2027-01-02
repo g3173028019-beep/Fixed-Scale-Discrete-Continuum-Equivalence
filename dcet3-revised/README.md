@@ -7,6 +7,8 @@ Supplement to the [existing DCET collection](https://github.com/g3173028019-beep
 
 The central question is which observations can be reproduced exactly on sites that remain a positive distance apart. Begin with the recognition theorem. Then compare the dimension required by a record with the dimension of a space on which that record can be realized. The closing chapter returns to the same four-torus under several choices of observation.
 
+[Supporting volumes D and N](../SUPPLEMENTS.md) include the earlier long proofs and a chapter crosswalk.
+
 ## Two routes through the book
 
 The links open PDF pages. The right column gives the printed page, six places behind the PDF page number.
